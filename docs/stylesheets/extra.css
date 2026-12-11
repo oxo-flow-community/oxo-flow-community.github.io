@@ -1510,3 +1510,41 @@ details.ox-evidence > summary {
 details.ox-evidence > summary::before { content: "▸ "; }
 details.ox-evidence[open] > summary::before { content: "▾ "; }
 details.ox-evidence[open] > summary { color: var(--ink-2); }
+
+/* Fleet status page */
+.ox-status-banner {
+  margin: 1rem 0;
+  padding: .55rem .75rem;
+  border-left: 3px solid var(--accent, #2b6cb0);
+  background: var(--surface-2, rgba(127, 127, 127, .08));
+  font-size: .85rem;
+}
+.ox-status-banner.ox-status-stale {
+  border-left-color: #b42318;
+  color: #b42318;
+}
+.ox-status-scroll { overflow-x: auto; }
+.ox-status-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: .82rem;
+}
+.ox-status-table th,
+.ox-status-table td {
+  padding: .4rem .55rem;
+  border-bottom: 1px solid var(--line, rgba(127, 127, 127, .25));
+  text-align: left;
+  white-space: nowrap;
+}
+.ox-status-table thead th { font-weight: 600; }
+.ox-status-table tr.ox-status-bad th,
+.ox-status-table tr.ox-status-bad td { color: #b42318; }
+
+.ox-bench-panel {
+  margin: 1rem 0;
+  padding: .55rem .75rem;
+  border-left: 3px solid var(--accent, #2b6cb0);
+  background: var(--surface-2, rgba(127, 127, 127, .08));
+  font-size: .85rem;
+}
+.ox-bench-panel.ox-status-stale { color: #b42318; border-left-color: #b42318; }

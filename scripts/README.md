@@ -52,3 +52,15 @@ each map (rule-level vs overview).
 
 - `oxo-flow` ≥ 0.17.3 (needs `graph --granularity module`)
 - nf-metro 1.1.0 in the repo-local `.regen-venv` (created on first run)
+
+## Fleet governance
+
+- `python -m scripts.fleet_status plan|verify|aggregate|publish` — resolve engines,
+  verify one repository, aggregate the status tree, publish the orphan `status`
+  branch. See `docs/about/curation.md` and `docs/status.md`.
+- `python -m scripts.badge_row --repo-dir <clone> --name <name> --write` — insert or
+  update the fixed README badge row.
+- The surface hash is derived from `.oxoflow` sources and `envs/` pins. TOML-parseable
+  sources normalize comments/indentation; non-TOML fragments use a conservative text
+  fallback (formatting edits there can invalidate evidence). README/metadata are
+  excluded, and live evidence is bound to the hash.

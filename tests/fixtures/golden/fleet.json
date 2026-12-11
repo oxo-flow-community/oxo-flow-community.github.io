@@ -1,0 +1,117 @@
+{
+  "engine": {
+    "asset_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "version": "0.31.0"
+  },
+  "entries": [
+    {
+      "checks": {
+        "dry_run": {
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 0
+        },
+        "repo_ci": {
+          "state": "unknown"
+        },
+        "validate": {
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "version": "0.31.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-a",
+      "rating": {
+        "derived": "community",
+        "reason": "author-maintained or unattested",
+        "registry": "verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-a",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:6f514656b09585098729f2a5b00943115af833f76a330c8df238bcbc065cb1d7",
+        "rule_count": 2,
+        "version": 1
+      },
+      "upstream": {
+        "state": "current"
+      }
+    },
+    {
+      "checks": {
+        "dry_run": {
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 0
+        },
+        "repo_ci": {
+          "state": "unknown"
+        },
+        "validate": {
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "version": "0.31.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-b",
+      "rating": {
+        "derived": "community",
+        "reason": "author-maintained or unattested",
+        "registry": "verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-b",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:6f514656b09585098729f2a5b00943115af833f76a330c8df238bcbc065cb1d7",
+        "rule_count": 2,
+        "version": 1
+      },
+      "upstream": {
+        "state": "current"
+      }
+    }
+  ],
+  "schema_version": 1
+}

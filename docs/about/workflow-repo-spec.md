@@ -114,3 +114,45 @@ The path is what the site's "Try it" note points at.
 6. **Updates**: bump `metadata.json` (tag/sha, created, scope) and the
    README fidelity notes together; the semantic overview must be updated
    when rules change — the site gate refuses staged rule-name drift.
+
+## Status badges
+
+Catalog workflows carry a fixed badge row whose URLs never change; the JSON behind
+them is refreshed by the fleet job:
+
+```markdown
+<!-- oxo-flow-badges:start -->
+[![oxo-flow](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/<name>-rating.json&cacheSeconds=300)](https://oxo-flow-community.github.io/status/)
+[![live](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/<name>-live.json&cacheSeconds=300)](https://oxo-flow-community.github.io/status/)
+[![upstream](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/<name>-upstream.json&cacheSeconds=300)](https://oxo-flow-community.github.io/status/)
+<!-- oxo-flow-badges:end -->
+```
+
+`python -m scripts.badge_row --repo-dir <clone> --name <name> --write` inserts or
+updates the block. Message text carries an evidence date or an explicit state
+(`stale`, `legacy`, `—`); a failing check is red, never green.
+
+## Metadata ownership
+
+`metadata.json` owns repository facts (`title`, `description`, `origin`, `engine`,
+`source`, `scope`, `excluded`, `tools`, `rule_count`, `installation`, `license`,
+`upstream_license`, `repo_url`, optional `entry`). The site registry owns curation
+(`domain`, `tags`, `created`, `coverage`, `quickstart`, `quickstart_note`, review
+notes). A daily sync opens one bot PR when repo facts differ; it never deletes a
+registry field, never copies `rating` from metadata, and preserves a field that is
+missing from `metadata.json` with a warning. `rating` is derived by the fleet, not
+declared by the repository.
+
+## Live evidence
+
+A workflow that has passed an end-to-end run may ship the evidence pair under
+`evidence/live/` (see [live testing](live-testing.md)):
+
+```
+evidence/live/<surface-version>-<surface-hash>.json
+evidence/live/<surface-version>-<surface-hash>.report.json
+```
+
+The fleet validates the surface hash, `exit`, engine/date fields, and the report
+SHA-256 before the evidence can back the live-tested rung. A material workflow change
+invalidates it; the status page then shows `stale <date>` until the bench re-runs.

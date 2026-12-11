@@ -7,6 +7,9 @@ site_description: >-
 repo_url: https://github.com/oxo-flow-community/oxo-flow-community.github.io
 edit_uri: edit/main/docs/
 
+exclude_docs: |
+  superpowers/
+
 theme:
   name: material
   custom_dir: overrides
@@ -45,6 +48,8 @@ extra_javascript:
   # the 0.5 MB pipelines-data.js registry is NOT listed here — catalog.js
   # loads it lazily only on pages that host a catalog mount.
   - javascripts/catalog.js
+  # status.js only acts on the /status/ page (it exits without #ox-fleet).
+  - javascripts/status.js
 
 markdown_extensions:
   - attr_list
@@ -70,6 +75,7 @@ nav:
       - Workflow repo spec: about/workflow-repo-spec.md
       - Live testing: about/live-testing.md
   - Project:
+      - Status: status.md
       - Contributing: about/contributing.md
       - Audits:
           - 2026 08 Campaign Summary: about/audits/2026-08-campaign-summary.md

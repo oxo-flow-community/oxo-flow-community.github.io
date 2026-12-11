@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+import pathlib
+
+import yaml
+
+
+def test_status_page_mount_and_nav():
+    page = pathlib.Path("docs/status.md").read_text()
+    assert 'id="ox-fleet"' in page
+    mk = pathlib.Path("mkdocs.yml").read_text()
+    assert "status.md" in mk
+    assert "javascripts/status.js" in mk
+    assert "superpowers/" in mk
+    assert "ox-bench" in page
+    js = pathlib.Path("docs/javascripts/status.js").read_text()
+    assert "BENCH_URL" in js
+    assert "ratingText" in js and "statusUrl" in js
+
+
+def test_engine_compat_covers_ci_declared_pins():
+    import json
+    compat = json.loads(pathlib.Path("data/engine-compat.json").read_text())
+    for name in ("oxo-flow-rnaseq", "oxo-flow-sarek", "oxo-flow-circrna",
+                 "oxo-flow-ampliseq", "oxo-flow-fetchngs",
+                 "oxo-flow-varlociraptor"):
+        assert compat[name]["engine"]
+        assert compat[name]["issue"]
+
+
+def test_sync_workflow_writes_before_open_pr():
+    wf = yaml.safe_load(pathlib.Path(
+        ".github/workflows/sync-registry.yml").read_text())
+    scripts = " ".join(step.get("run", "") for step in wf["jobs"]["sync"]["steps"])
+    assert "--write" in scripts
+    assert "--open-pr" in scripts
+
+
+def test_fleet_workflow_shape():
+    wf = yaml.safe_load(pathlib.Path(".github/workflows/fleet.yml").read_text())
+    # PyYAML (YAML 1.1) parses the unquoted key `on` as boolean True.
+    triggers = wf.get("on") or wf.get(True)
+    assert "schedule" in triggers and "workflow_dispatch" in triggers
+    assert {"plan", "verify", "aggregate"} <= set(wf["jobs"])
+    assert wf["permissions"]["contents"] == "read"
+    assert wf["jobs"]["aggregate"]["permissions"]["contents"] == "write"
+    assert wf["jobs"]["aggregate"]["permissions"]["issues"] == "write"
+    aggregate_scripts = " ".join(
+        step.get("run", "") for step in wf["jobs"]["aggregate"]["steps"])
+    assert "--attestations data/attestations.json" in aggregate_scripts
+    names = [step.get("name", "") for step in wf["jobs"]["aggregate"]["steps"]]
+    assert names.index("Publish status branch") < names.index(
+        "Update upstream digest")
