@@ -1,8 +1,38 @@
 from __future__ import annotations
 
-from scripts.fleet.attestations import valid_attestation
+from scripts.fleet.attestations import seed_attestation, valid_attestation
 from scripts.fleet.surface import Surface
-from tests.helpers import write_json
+
+
+def _surface() -> Surface:
+    return Surface(1, "sha256:" + "c" * 64, ("main.oxoflow",))
+
+
+def test_seed_table_roles():
+    surface = _surface()
+    commit = "a" * 40
+    assert seed_attestation("oxo-flow-rnaseq", "port", "verified", surface,
+                            "2026-12-11", commit)["maintainer"] == "community-team"
+    assert seed_attestation("oxo-flow-erv", "port", "dry-run-verified", surface,
+                            "2026-12-11", commit)["review"] is None
+    assert seed_attestation("oxo-flow-venus", "original", "community", surface,
+                            "2026-12-11", commit)["maintainer"] == "author"
+    assert seed_attestation("oxo-flow-circrna", "original", "live-verified",
+                            surface, "2026-12-11", commit)["review"] == "maintainer"
+
+
+def test_live_verified_seed_has_legacy_marker():
+    seeded = seed_attestation("oxo-flow-mag", "port", "live-verified", _surface(),
+                              "2026-12-11", "a" * 40)
+    assert seeded["legacy_live"]["note"]
+    assert seeded["reviewed_commit"] == "a" * 40
+
+
+def test_approved_rating_equals_registry_in_shadow():
+    seeded = seed_attestation("oxo-flow-venus", "original", "community",
+                              _surface(), "2026-12-11", "a" * 40)
+    assert seeded["approved_rating"] == "community"
+    assert seeded["maintainer"] == "author"
 
 
 def make_attestations(tmp_path, surface: Surface) -> dict:

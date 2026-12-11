@@ -114,6 +114,19 @@ def digest_markdown(fleet: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def upsert_issue(gh, repo: str, label: str, title: str, body: str,
+                 transition_lines: list[str]) -> int:
+    issues = gh.list_issues(repo, label)
+    if issues:
+        number = issues[0]["number"]
+        gh.update_issue(repo, number, body)
+    else:
+        number = gh.create_issue(repo, title, body)["number"]
+    for line in transition_lines:
+        gh.comment_issue(repo, number, line)
+    return number
+
+
 def transitions(previous: dict | None, current: dict) -> list[str]:
     previous_states = {
         entry.get("name"): (entry.get("upstream") or {}).get("state")

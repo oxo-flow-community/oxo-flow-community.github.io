@@ -1,0 +1,521 @@
+{
+  "entries": {
+    "oxo-flow-ampliseq": {
+      "approved_rating": "verified",
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "97ffcd03bb318174d09e673583b91bafd423cac4",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/ampliseq",
+        "sha": "b9bd579c0480ee23ecf24655f51c0c67777cd6b3",
+        "tag": "3.1.0",
+        "url": "https://github.com/nf-core/ampliseq"
+      },
+      "surface_hash": "sha256:a4448b75f944def112748e459e3e1d583870cd01bc457ead8c09e005589f84d1",
+      "surface_version": 1
+    },
+    "oxo-flow-atacseq": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "3fcb3d6bbbef4a3a52e50f23c23a3a098044104b",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/atacseq",
+        "sha": "1a1dbe52ffbd82256c941a032b0e22abbd925b8a",
+        "tag": "2.1.2",
+        "url": "https://github.com/nf-core/atacseq"
+      },
+      "surface_hash": "sha256:302fb47432c908655fa57ebc41f8c1fa3cf48bfd0b0f188b3da0d847ea25c23e",
+      "surface_version": 1
+    },
+    "oxo-flow-auto-sra-rnaseq-pipeline": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "08e5d66e29ff882321dc11596e9ce21c867e804e",
+      "source": {
+        "license": "none",
+        "repo": "xuzhougeng/auto_sra_rnaseq_pipeline",
+        "sha": "923b9e98669a02d7b63ac8743e7ed960f3d0a86e",
+        "tag": "v1.0",
+        "url": "https://github.com/xuzhougeng/auto_sra_rnaseq_pipeline"
+      },
+      "surface_hash": "sha256:f8dbe6b089b3365e3e2b05bcbeb6066a4e00fc772775054fbf93160bee953839",
+      "surface_version": 1
+    },
+    "oxo-flow-bgcflow": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "7987121c51280ada94f4c44b7d29b91c52ef46a7",
+      "source": {
+        "license": "MIT",
+        "repo": "NBChub/bgcflow",
+        "sha": "f668687aca98a7651eb0cb5a29e55286270c318d",
+        "tag": "v1.1.2",
+        "url": "https://github.com/NBChub/bgcflow"
+      },
+      "surface_hash": "sha256:f9bb0a4a0c3444c607ef2d349a78042a519d53970301253980097d4b7f7f90ec",
+      "surface_version": 1
+    },
+    "oxo-flow-chipseq": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "b85634b87a35ab6e248fef23c6bb1c99a9922bca",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/chipseq",
+        "sha": "76e2382b6d443db4dc2396e6831d1243256d80b0",
+        "tag": "2.1.0",
+        "url": "https://github.com/nf-core/chipseq"
+      },
+      "surface_hash": "sha256:04aea58cd3b4ef03ea66b0c3992b1692e2a592b77d8b9bbe033b85ccadf3b486",
+      "surface_version": 1
+    },
+    "oxo-flow-circrna": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "maintainer",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "89c1b8fec0c978a0fc4676a3eae29b86c058bb79",
+      "source": {
+        "license": "Apache-2.0",
+        "repo": "WangLabCSU/oxo-flow-circrna",
+        "sha": "13660b0548f4df448ea838a3ced52bd82116973a",
+        "tag": "main",
+        "url": "https://github.com/WangLabCSU/oxo-flow-circrna"
+      },
+      "surface_hash": "sha256:cc4c3d9b98793766b3fcf56592d5617602252197ef02de1c17e69ed94370dcb4",
+      "surface_version": 1
+    },
+    "oxo-flow-clindet": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "70e70a644e53d98971345abdaa16980be2f06619",
+      "source": {
+        "license": "MIT",
+        "repo": "zyllifeworld/clindet",
+        "sha": "582a9131bc806ee36c8176573d029a260d90e6a9",
+        "tag": "582a9131",
+        "url": "https://github.com/zyllifeworld/clindet"
+      },
+      "surface_hash": "sha256:da45e3bfaa278608d254ce72673cc0d2b63d83f7c1bffa40fce2d27637d6d6eb",
+      "surface_version": 1
+    },
+    "oxo-flow-eager": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "7d4e154212c0f58b38da6dcfa0f83ff1a491e4aa",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/eager",
+        "sha": "3f9d64ced5e287391bcd5517a0c40153a01268e5",
+        "tag": "2.5.3",
+        "url": "https://github.com/nf-core/eager"
+      },
+      "surface_hash": "sha256:0e2a354623c389aa91465fe7699e39d355ce076d4aac4f6b3821fecfba1b72d1",
+      "surface_version": 1
+    },
+    "oxo-flow-enrichment": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "a596386f672f65c42f4be483aeb6e4076b3c9010",
+      "source": {
+        "license": "MIT",
+        "repo": "epigen/enrichment_analysis",
+        "sha": "cd347fe1614985f30c8fa295aab94373890199dd",
+        "tag": "v3.0.1",
+        "url": "https://github.com/epigen/enrichment_analysis"
+      },
+      "surface_hash": "sha256:1a9c6460bd61f56eef5ff276b05a6fbd2c2e99a9955d2de6af4aa75b6bb924d2",
+      "surface_version": 1
+    },
+    "oxo-flow-erv": {
+      "approved_rating": "dry-run-verified",
+      "maintainer": "community-team",
+      "review": null,
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "197e20895c22fce6e08983b0b93a01e7b52c32fc",
+      "source": {
+        "license": "MIT",
+        "repo": "SunPast/ERV-pipeline",
+        "sha": "02ae7481ff8e967ee6532830d0060547b967e57d",
+        "tag": "main@02ae748",
+        "url": "https://github.com/SunPast/ERV-pipeline"
+      },
+      "surface_hash": "sha256:42d888f478d95fee4fc36d31eb09efeedfb8d6f4994e610a41c00900a2053129",
+      "surface_version": 1
+    },
+    "oxo-flow-fetchngs": {
+      "approved_rating": "verified",
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "44a0797795bf008afbabb392c0e1ba1adaa042a8",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/fetchngs",
+        "sha": "955c892d80927cee633765e6e390f9cc6b7235c9",
+        "tag": "1.13.0",
+        "url": "https://github.com/nf-core/fetchngs"
+      },
+      "surface_hash": "sha256:ccbd2191ebcf3f96dbe87c2f23565032223e38c8efaafc4be6ece16fa57b1d9e",
+      "surface_version": 1
+    },
+    "oxo-flow-genome-tracks": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "525b582edac0f06db47e6102fcfbc04495157678",
+      "source": {
+        "license": "MIT",
+        "repo": "epigen/genome_tracks",
+        "sha": "e7016b746d98be1e824ed6a3b767574458ce7cf7",
+        "tag": "v2.0.5",
+        "url": "https://github.com/epigen/genome_tracks"
+      },
+      "surface_hash": "sha256:7440e7adae64b6d469988cd954973f911924257b518f34b697f686c11c02c549",
+      "surface_version": 1
+    },
+    "oxo-flow-immune-repertoire": {
+      "approved_rating": "community",
+      "maintainer": "author",
+      "review": null,
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "04c22682f6fb522740ff8ed9be28438a58a06aeb",
+      "surface_hash": "sha256:715ecae5fd6d57c152d16e194fcb14d72dddcd7bb02a0c6d50a755ef1b82a8da",
+      "surface_version": 1
+    },
+    "oxo-flow-mag": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "0c901165af4a23d86a1bae38698ea68df2d830ff",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/mag",
+        "sha": "56abab5b023ce953c9c43fe21090d156ad0e18af",
+        "tag": "5.5.0",
+        "url": "https://github.com/nf-core/mag"
+      },
+      "surface_hash": "sha256:6f417004c1749c5bc7d2a182bed7536e22adb5cb026ef14bc8d61cf23faef1b4",
+      "surface_version": 1
+    },
+    "oxo-flow-methylseq": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "996caa954e79a62ddeea9e71066dd4985f6573ea",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/methylseq",
+        "sha": "5aa56467a85a5e2d6795ea72dfa5a5f0c9babc23",
+        "tag": "4.2.0",
+        "url": "https://github.com/nf-core/methylseq"
+      },
+      "surface_hash": "sha256:8c18db7d172c1ec946936104f4029d8f8a933e7f5c9676d5717c306892927362",
+      "surface_version": 1
+    },
+    "oxo-flow-mixscape": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "21a236c3bdb32cb8d60c61a0e9ece5c9b3e9e078",
+      "source": {
+        "license": "MIT",
+        "repo": "epigen/mixscape_seurat",
+        "sha": "bcf72d5769e2fc7246ba9813892fb438288b6160",
+        "tag": "v2.0.3",
+        "url": "https://github.com/epigen/mixscape_seurat"
+      },
+      "surface_hash": "sha256:69a98b48603ca5836060fa0acefc29313801682486a1ad8e681d38215e3b787b",
+      "surface_version": 1
+    },
+    "oxo-flow-nanoseq": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "2464c1e3382b5ea247e37a2fb3206beda5976cbd",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/nanoseq",
+        "sha": "6e563e54362cddb8e48d15c156251708c22d0e8d",
+        "tag": "3.1.0",
+        "url": "https://github.com/nf-core/nanoseq"
+      },
+      "surface_hash": "sha256:85e5657bf118a60cc613780d34d3036493c16a6be6587f79b9d4a4f27558a37a",
+      "surface_version": 1
+    },
+    "oxo-flow-rnaseq": {
+      "approved_rating": "verified",
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "056e3af12e3d4b10bbc3af67731bc516d99435a4",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/rnaseq",
+        "sha": "f24c6c0e9469d04975d87c3a8bf9020800978782",
+        "tag": "3.28.0",
+        "url": "https://github.com/nf-core/rnaseq"
+      },
+      "surface_hash": "sha256:925f6e0f91c8b468e3b7e18e7b4b34e151e8ab2a15d9ed69071dcd173a194140",
+      "surface_version": 1
+    },
+    "oxo-flow-rnaseq-star-deseq2": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "7a82d314c5a72b06be649a1b6b857d3cff962318",
+      "source": {
+        "license": "MIT",
+        "repo": "snakemake-workflows/rna-seq-star-deseq2",
+        "sha": "b9617cfe8945b5747a0e93ef3b94833807c844c7",
+        "tag": "v3.1.2",
+        "url": "https://github.com/snakemake-workflows/rna-seq-star-deseq2"
+      },
+      "surface_hash": "sha256:f26ec597950b285df6dbfa227c889fa2eb72ee3c9ba63fd8f9f902009dba29a4",
+      "surface_version": 1
+    },
+    "oxo-flow-sarek": {
+      "approved_rating": "verified",
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "62b687e2430a0385548f76b84ab22e9b8bc002a4",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/sarek",
+        "sha": "786a11bb4f989751d1c4bb87908ffc6096635ff3",
+        "tag": "3.12.0",
+        "url": "https://github.com/nf-core/sarek"
+      },
+      "surface_hash": "sha256:43e5815cbdbab77dd0ce8236ccc5a1bd9c5a88776536706083887bb6cb13aaed",
+      "surface_version": 1
+    },
+    "oxo-flow-scrnaseq": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "ed8d3c33bf426558b86f90f29f57e5e6bd87e196",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/scrnaseq",
+        "sha": "3fc17b4f971a89e47c88337de71d0e777ffad8cc",
+        "tag": "4.2.0",
+        "url": "https://github.com/nf-core/scrnaseq"
+      },
+      "surface_hash": "sha256:f6e0009f2da26cac06f6d14e9e56249aff4e22db312b184502b66701df4e6889",
+      "surface_version": 1
+    },
+    "oxo-flow-snparcher": {
+      "approved_rating": "verified",
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "4ae3984af70e4711e83b072e6b34cb3182351e6e",
+      "source": {
+        "license": "MIT",
+        "repo": "harvardinformatics/snparcher",
+        "sha": "445797b54273f1feb28556e134bea3e616bc321d",
+        "tag": "v2.3.0",
+        "url": "https://github.com/harvardinformatics/snparcher"
+      },
+      "surface_hash": "sha256:49ee4498d0b63fde1b2cef0d05c3acbb646a305a2a6ef1e4af3ebb96745e3bf5",
+      "surface_version": 1
+    },
+    "oxo-flow-tcasia": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "3ccc0c634d5a26e522c276244a5c8418ddf7d251",
+      "source": {
+        "license": "MIT",
+        "repo": "OncoHarmony-Network/TCASIA_pipeline",
+        "sha": "06564ff19e7f5d952f5d98175ee6b5d86c08ec49",
+        "tag": "main@06564ff1",
+        "url": "https://github.com/OncoHarmony-Network/TCASIA_pipeline"
+      },
+      "surface_hash": "sha256:1ab161b23b8a43c1b6aa8ffaf5ebd72b250d6af34a1b8fe58755bb753005ec69",
+      "surface_version": 1
+    },
+    "oxo-flow-unsupervised": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "1afb469ab7a4ed0f49fed41b3cb365c09a8769e7",
+      "source": {
+        "license": "MIT",
+        "repo": "epigen/unsupervised_analysis",
+        "sha": "4da72e9e8792ecdfa474a67c17b3f9b564eb462e",
+        "tag": "v4.0.2",
+        "url": "https://github.com/epigen/unsupervised_analysis"
+      },
+      "surface_hash": "sha256:63d0a0fd81bc8c2318a2b833437015dfef3330d9a90c76405d841ac62ccb4b82",
+      "surface_version": 1
+    },
+    "oxo-flow-varlociraptor": {
+      "approved_rating": "verified",
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "7963c6bf7d3550778a89ae48c9c61e86bbca5338",
+      "source": {
+        "license": "MIT",
+        "repo": "snakemake-workflows/dna-seq-varlociraptor",
+        "sha": "ed905978c61079b7abc024311ad63d884fa1ca36",
+        "tag": "v6.11.4",
+        "url": "https://github.com/snakemake-workflows/dna-seq-varlociraptor"
+      },
+      "surface_hash": "sha256:f6943a4555243963bb0ad64bc37836ab496f46cfe335525d55be2b9c838f7357",
+      "surface_version": 1
+    },
+    "oxo-flow-venus": {
+      "approved_rating": "community",
+      "maintainer": "author",
+      "review": null,
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "f29aadd0b65e720e36413eef37458ff92b5cd4e6",
+      "source": {
+        "license": "Apache-2.0",
+        "repo": "WangLabCSU/oxo-flow-venus",
+        "sha": "5f8d16853cb5cbb6613049cb2df898d2eaca4813",
+        "tag": "v0.5.0",
+        "url": "https://github.com/WangLabCSU/oxo-flow-venus"
+      },
+      "surface_hash": "sha256:5434577f5ccb178e730405e0ad1613d64382cd6fef9c5480f9aac16332eacd20",
+      "surface_version": 1
+    },
+    "oxo-flow-viralrecon": {
+      "approved_rating": "live-verified",
+      "legacy_live": {
+        "date": null,
+        "engine": null,
+        "note": "pre-evidence-schema campaign; re-test pending"
+      },
+      "maintainer": "community-team",
+      "review": "fidelity",
+      "reviewed_at": "2026-12-11",
+      "reviewed_commit": "baec5504639009a13838fb5fe49bdfcd55a729d7",
+      "source": {
+        "license": "MIT",
+        "repo": "nf-core/viralrecon",
+        "sha": "395079f1d24dce731ac22e03d7a5e71f110103fc",
+        "tag": "3.0.0",
+        "url": "https://github.com/nf-core/viralrecon"
+      },
+      "surface_hash": "sha256:622cc37a8e6b2acc7785dae638160a8a82e73f970b103ecf101e12055d63651b",
+      "surface_version": 1
+    }
+  },
+  "policy": "shadow",
+  "schema_version": 1
+}

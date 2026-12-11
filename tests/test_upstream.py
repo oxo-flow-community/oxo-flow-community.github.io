@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from scripts.fleet.upstream import check_upstream, digest_markdown, transitions, upstream_state
+from scripts.fleet.upstream import (check_upstream, digest_markdown, transitions,
+                                    upsert_issue, upstream_state)
 
 
 @pytest.mark.parametrize("pinned,latest,expected", [
@@ -78,6 +79,30 @@ def test_digest_markdown_contains_all_entries_and_compare_links():
                      "latest_tag": "3.28.1", "state": "behind"}}]})
     assert "oxo-flow-rnaseq" in md and "3.28.0" in md and "3.28.1" in md
     assert "compare/3.28.0...3.28.1" in md
+
+
+def test_upsert_issue_updates_existing_and_comments_on_transition():
+    class FakeGH:
+        def __init__(self):
+            self.calls = []
+            self.comments = []
+
+        def list_issues(self, repo, label):
+            return [{"number": 7, "body": "old"}]
+
+        def update_issue(self, repo, number, body):
+            self.calls.append((number, body))
+            return {"number": number}
+
+        def comment_issue(self, repo, number, body):
+            self.comments.append((number, body))
+
+    gh = FakeGH()
+    number = upsert_issue(gh, "o/r", "upstream-digest", "title", "new body",
+                          ["a: current -> behind (2)"])
+    assert number == 7
+    assert gh.calls == [(7, "new body")]
+    assert gh.comments == [(7, "a: current -> behind (2)")]
 
 
 def test_transitions_only_current_to_behind():

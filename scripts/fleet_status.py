@@ -14,7 +14,7 @@ import pathlib
 import subprocess
 import sys
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from scripts.fleet.attestations import load_attestations, valid_attestation
 from scripts.fleet.badges import live_badge, rating_badge, upstream_badge
@@ -28,7 +28,8 @@ from scripts.fleet.registry import load_registry, repo_slug
 from scripts.fleet.security import validate_name, validate_repo_url
 from scripts.fleet.status import build_entry_status, build_fleet
 from scripts.fleet.surface import Surface, compute_surface
-from scripts.fleet.upstream import check_upstream
+from scripts.fleet.upstream import (check_upstream, digest_markdown, transitions,
+                                    upsert_issue)
 
 IDENTITY_FIELDS = ("name", "title", "description", "origin", "repo_url")
 
@@ -157,6 +158,47 @@ def _ensure_engine(gh, version: str, engine_dir: str | pathlib.Path):
     if actual and actual != version:
         raise RuntimeError(f"engine {version} reports {actual}")
     return binary, release
+
+
+def seed_attestations(registry: list[dict], download_root: pathlib.Path,
+                      out: pathlib.Path, verify_head: bool = False,
+                      reviewed_at: str | None = None) -> dict:
+    from scripts.fleet.attestations import seed_attestation
+
+    root = pathlib.Path(download_root)
+    root.mkdir(parents=True, exist_ok=True)
+    reviewed_at = reviewed_at or date.today().isoformat()
+    entries = {}
+    for entry in registry:
+        name = entry["name"]
+        dest = root / name
+        if dest.is_dir():
+            subprocess.run(["git", "-C", str(dest), "fetch", "--depth", "1",
+                            "origin"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(dest), "reset", "--hard",
+                            "FETCH_HEAD"], check=True, capture_output=True)
+        else:
+            subprocess.run(["git", "clone", "--quiet", "--depth", "1",
+                            entry["repo_url"], str(dest)], check=True,
+                           capture_output=True)
+        head = subprocess.run(["git", "-C", str(dest), "rev-parse", "HEAD"],
+                              check=True, capture_output=True,
+                              text=True).stdout.strip()
+        if verify_head:
+            remote = subprocess.run(["git", "-C", str(dest), "ls-remote",
+                                     "origin", "HEAD"], check=True,
+                                    capture_output=True,
+                                    text=True).stdout.split()[0]
+            if remote != head:
+                raise SystemExit(f"{name}: clone HEAD {head} != remote {remote}")
+        surface = compute_surface(dest)
+        entries[name] = seed_attestation(
+            name, entry.get("origin", ""), entry.get("rating", "community"),
+            surface, reviewed_at, head, entry.get("source"),
+        )
+    data = {"schema_version": 1, "policy": "shadow", "entries": entries}
+    _dump(pathlib.Path(out), data)
+    return data
 
 
 def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
@@ -323,6 +365,14 @@ def run_aggregate(registry_path, verdicts_dir, out_dir,
                 upstream = {"state": "untracked", "checked_at": generated_at}
         live = verdict.get("live") or {"state": "missing", "evidence": None}
         attestation = valid_attestation(attestations, name, surface)
+        if (live.get("state") == "missing" and attestation
+                and attestation.get("legacy_live")):
+            legacy = attestation["legacy_live"]
+            live = {
+                "state": "legacy",
+                "evidence": {"date": legacy.get("date"),
+                             "engine": legacy.get("engine")},
+            }
         rating = derive_rating(RatingInputs(
             health=checks.health,
             registry_rating=registry_entry.get("rating", "community"),
@@ -395,6 +445,20 @@ def main(argv: list[str] | None = None) -> int:
     publish.add_argument("--message", required=True)
     publish.add_argument("--token")
 
+    digest = sub.add_parser("digest")
+    digest.add_argument("--fleet", required=True)
+    digest.add_argument("--repo", required=True)
+    digest.add_argument("--previous")
+    digest.add_argument("--dry-run", action="store_true")
+    digest.add_argument("--token")
+
+    seed = sub.add_parser("seed-attestations")
+    seed.add_argument("--registry", required=True)
+    seed.add_argument("--download-root", required=True)
+    seed.add_argument("--out", required=True)
+    seed.add_argument("--verify-head", action="store_true")
+    seed.add_argument("--reviewed-at")
+
     plan = sub.add_parser("plan")
     plan.add_argument("--registry", required=True)
     plan.add_argument("--out", required=True)
@@ -404,6 +468,31 @@ def main(argv: list[str] | None = None) -> int:
     plan.add_argument("--compat", default="data/engine-compat.json")
 
     args = parser.parse_args(argv)
+    if args.command == "digest":
+        fleet = json.loads(pathlib.Path(args.fleet).read_text())
+        previous = (json.loads(pathlib.Path(args.previous).read_text())
+                    if args.previous and pathlib.Path(args.previous).is_file()
+                    else None)
+        body = digest_markdown(fleet)
+        moved = transitions(previous, fleet) if previous else []
+        if args.dry_run:
+            print(body)
+            print("\n".join(moved))
+            return 0
+        token = (args.token or os.environ.get("GITHUB_TOKEN")
+                 or os.environ.get("FLEET_TOKEN"))
+        number = upsert_issue(GitHub(token), args.repo, "upstream-digest",
+                              "Upstream drift digest", body, moved)
+        print(f"updated upstream digest issue #{number}")
+        return 0
+    if args.command == "seed-attestations":
+        data = seed_attestations(
+            load_registry(args.registry), pathlib.Path(args.download_root),
+            pathlib.Path(args.out), verify_head=args.verify_head,
+            reviewed_at=args.reviewed_at,
+        )
+        print(f"seeded {len(data['entries'])} attestations into {args.out}")
+        return 0
     if args.command == "plan":
         registry = load_registry(args.registry)
         selected = [name for name in args.names.split(",") if name]

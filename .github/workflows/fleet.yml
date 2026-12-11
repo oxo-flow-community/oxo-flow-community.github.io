@@ -141,6 +141,19 @@ jobs:
         with:
           name: status-out
           path: status-out/
+      - name: Update upstream digest
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git fetch origin status && git show origin/status/fleet.json \
+            > /tmp/previous-fleet.json || true
+          ARGS=(--fleet status-out/fleet.json --repo "$GITHUB_REPOSITORY")
+          if [ -s /tmp/previous-fleet.json ]; then
+            ARGS+=(--previous /tmp/previous-fleet.json)
+          fi
+          python -m scripts.fleet_status digest "${ARGS[@]}"
       - name: Publish status branch
         if: ${{ github.event.inputs.dry_run != 'true' }}
         env:

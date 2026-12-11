@@ -182,6 +182,38 @@ def test_aggregate_repo_ci_states(tmp_path, payload, error, expected):
     assert fleet["entries"][0]["checks"]["repo_ci"]["state"] == expected
 
 
+def test_legacy_live_evidence_and_derived_rating(tmp_path):
+    registry = _registry(tmp_path, ["oxo-flow-a"])
+    verdicts = _write_verdicts(tmp_path, [_verdict("oxo-flow-a")])
+    attestations = tmp_path / "attestations.json"
+    write_json(attestations, {
+        "schema_version": 1,
+        "policy": "shadow",
+        "entries": {
+            "oxo-flow-a": {
+                "maintainer": "community-team",
+                "review": "fidelity",
+                "surface_version": 1,
+                "surface_hash": "sha256:" + "c" * 64,
+                "approved_rating": "verified",
+                "legacy_live": {"date": None, "engine": None,
+                                "note": "pre-schema"},
+            }
+        },
+    })
+    out = tmp_path / "out"
+    fleet = run_aggregate(registry, verdicts, out,
+                          attestations_path=attestations,
+                          generated_at="2026-12-11T05:00:00Z",
+                          engine_json={"version": "0.31.0"},
+                          upstream_fixtures={"oxo-flow-a": {"state": "current"}})
+    entry = fleet["entries"][0]
+    assert entry["live"]["state"] == "legacy"
+    assert entry["rating"]["derived"] == "verified"
+    badge = json.loads((out / "badges" / "oxo-flow-a-rating.json").read_text())
+    assert "verified" in badge["message"]
+
+
 def test_unknown_verdict_keeps_registry_rating(tmp_path):
     registry = _registry(tmp_path, ["oxo-flow-a"])
     verdicts = _write_verdicts(tmp_path, [_verdict("oxo-flow-a", health="unknown")])
