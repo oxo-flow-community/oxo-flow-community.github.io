@@ -19,7 +19,8 @@ from datetime import datetime, timezone
 from scripts.fleet.attestations import load_attestations, valid_attestation
 from scripts.fleet.badges import live_badge, rating_badge, upstream_badge
 from scripts.fleet.checks import CheckResult, Checks, run_checks
-from scripts.fleet.engine import parse_engine_version
+import scripts.fleet.engine as engine_mod
+from scripts.fleet.engine import EngineError, parse_engine_version
 from scripts.fleet.github import GitHub
 from scripts.fleet.publish import publish_status_tree
 from scripts.fleet.rating import RatingInputs, derive_rating
@@ -98,6 +99,64 @@ def _engine_version(engine_bin: pathlib.Path) -> str | None:
         return parse_engine_version(proc.stdout)
     except ValueError:
         return None
+
+
+def build_plan(registry: list[dict], *, names: list[str] | None = None,
+               engine_bin: str | None = None, engine_dir: str | None = None,
+               compat: dict | None = None, latest: str | None = None,
+               pinned_bins: dict | None = None) -> dict:
+    selected = set(names or [])
+    compat = compat or {}
+    pinned_bins = pinned_bins or {}
+    include = []
+    engine_versions = [latest] if latest else []
+    for entry in registry:
+        if selected and entry["name"] not in selected:
+            continue
+        pin = (compat.get(entry["name"]) or {}).get("engine")
+        version = pin or latest
+        item = {
+            "name": entry["name"],
+            "repo_url": entry.get("repo_url", ""),
+            "entry": entry.get("entry", ""),
+            "engine_bin": pinned_bins.get(version) or engine_bin,
+            "engine_version": version,
+            "engine_compat_bin": "",
+        }
+        if pin:
+            item["engine_compat_version"] = latest
+            item["engine_compat_bin"] = (pinned_bins.get(latest) or engine_bin
+                                         or "")
+            if pin not in engine_versions:
+                engine_versions.append(pin)
+        include.append(item)
+    return {"matrix": {"include": include}, "engine_versions": engine_versions}
+
+
+def _read_compat(path: str | pathlib.Path) -> dict:
+    file = pathlib.Path(path)
+    if not file.is_file():
+        return {}
+    return json.loads(file.read_text())
+
+
+def _ensure_engine(gh, version: str, engine_dir: str | pathlib.Path):
+    try:
+        release = engine_mod.resolve(gh, f"v{version}")
+    except EngineError:
+        release = engine_mod.resolve(gh, version)
+    archive = engine_mod.download(
+        release["url"], pathlib.Path(engine_dir) / f"{version}.tar.gz",
+        token=getattr(gh, "token", None),
+        expected_sha256=release.get("sha256"),
+    )
+    binary = engine_mod.extract_engine(
+        archive, pathlib.Path(engine_dir) / version,
+    )
+    actual = _engine_version(binary)
+    if actual and actual != version:
+        raise RuntimeError(f"engine {version} reports {actual}")
+    return binary, release
 
 
 def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
@@ -336,7 +395,43 @@ def main(argv: list[str] | None = None) -> int:
     publish.add_argument("--message", required=True)
     publish.add_argument("--token")
 
+    plan = sub.add_parser("plan")
+    plan.add_argument("--registry", required=True)
+    plan.add_argument("--out", required=True)
+    plan.add_argument("--names", default="")
+    plan.add_argument("--engine-dir", default="engine")
+    plan.add_argument("--engine-bin")
+    plan.add_argument("--compat", default="data/engine-compat.json")
+
     args = parser.parse_args(argv)
+    if args.command == "plan":
+        registry = load_registry(args.registry)
+        selected = [name for name in args.names.split(",") if name]
+        compat = _read_compat(args.compat)
+        engine_dir = pathlib.Path(args.engine_dir)
+        pinned_bins: dict[str, str] = {}
+        if args.engine_bin:
+            binary = pathlib.Path(args.engine_bin)
+            latest = _engine_version(binary)
+            engine_payload = {"version": latest, "asset_sha256": None}
+        else:
+            gh = GitHub(os.environ.get("FLEET_TOKEN"))
+            release = engine_mod.resolve(gh, None)
+            latest = release["version"]
+            binary, _ = _ensure_engine(gh, latest, engine_dir)
+            for entry in registry:
+                pin = (compat.get(entry["name"]) or {}).get("engine")
+                if pin and pin not in pinned_bins:
+                    pinned_bins[pin] = str(_ensure_engine(gh, pin, engine_dir)[0])
+            engine_payload = {"version": latest,
+                              "asset_sha256": release.get("sha256")}
+        result = build_plan(registry, names=selected, engine_bin=str(binary),
+                            engine_dir=str(engine_dir), compat=compat,
+                            latest=latest, pinned_bins=pinned_bins)
+        result["engine"] = engine_payload
+        _dump(pathlib.Path(args.out), result)
+        print(f"planned {len(result['matrix']['include'])} entries")
+        return 0
     if args.command == "verify":
         verdict = run_verify(
             args.name, pathlib.Path(args.repo_dir),

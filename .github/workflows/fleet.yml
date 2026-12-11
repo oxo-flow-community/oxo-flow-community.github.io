@@ -1,0 +1,152 @@
+name: fleet
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "comma-separated registry names (empty = all)"
+        required: false
+        default: ""
+      dry_run:
+        description: "aggregate and upload only; do not publish the status branch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fleet-status
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      engine_version: ${{ steps.matrix.outputs.engine_version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-fleet.txt
+      - name: Resolve engines and build the matrix
+        id: matrix
+        env:
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
+        run: |
+          python -m scripts.fleet_status plan \
+            --registry data/pipelines.json \
+            --out plan.json \
+            --engine-dir engine \
+            --names "${{ github.event.inputs.names }}"
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          plan = json.load(open("plan.json"))
+          print("matrix=" + json.dumps(plan["matrix"]))
+          print("engine_version=" + str(plan["engine"]["version"]))
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fleet-plan
+          path: |
+            plan.json
+            engine/
+          if-no-files-found: error
+
+  verify:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-fleet.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: fleet-plan
+          path: .
+      - name: Clone workflow repository
+        env:
+          GIT_ALLOW_PROTOCOL: https
+        run: |
+          git -c protocol.ext.allow=never clone --depth 1 \
+            "${{ matrix.repo_url }}" "$RUNNER_TEMP/repo"
+      - name: Verify
+        run: |
+          set -euo pipefail
+          ARGS=(
+            --name "${{ matrix.name }}"
+            --repo-dir "$RUNNER_TEMP/repo"
+            --engine-bin "${{ matrix.engine_bin }}"
+            --head-sha "$(git -C "$RUNNER_TEMP/repo" rev-parse HEAD)"
+            --out "verdicts/${{ matrix.name }}.json"
+          )
+          if [ -n "${{ matrix.engine_compat_bin }}" ]; then
+            ARGS+=(--compat-engine-bin "${{ matrix.engine_compat_bin }}")
+          fi
+          python -m scripts.fleet_status verify "${ARGS[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verdict-${{ matrix.name }}
+          path: verdicts/
+          if-no-files-found: error
+
+  aggregate:
+    needs: [plan, verify]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-fleet.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: fleet-plan
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verdict-*
+          merge-multiple: true
+          path: verdicts
+      - name: Aggregate
+        env:
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
+        run: |
+          python -m scripts.fleet_status aggregate \
+            --registry data/pipelines.json \
+            --verdicts verdicts \
+            --out status-out \
+            --engine-json plan.json \
+            --generated-at "$(date -u +%FT%TZ)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: status-out
+          path: status-out/
+      - name: Publish status branch
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m scripts.fleet_status publish \
+            --status-dir status-out \
+            --branch status \
+            --message "chore(status): fleet $(date -u +%F)"
