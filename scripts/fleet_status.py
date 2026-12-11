@@ -21,6 +21,7 @@ from scripts.fleet.badges import live_badge, rating_badge, upstream_badge
 from scripts.fleet.checks import CheckResult, Checks, run_checks
 import scripts.fleet.engine as engine_mod
 from scripts.fleet.engine import EngineError, parse_engine_version
+from scripts.fleet.evidence import load_live
 from scripts.fleet.github import GitHub
 from scripts.fleet.publish import publish_status_tree
 from scripts.fleet.rating import RatingInputs, derive_rating
@@ -219,9 +220,11 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
     if metadata_valid:
         checks = run_checks(repo_dir, resolved, engine_bin)
         surface = compute_surface(repo_dir)
+        live = load_live(repo_dir, surface, None)
     else:
         checks = _unknown_checks()
         surface = None
+        live = {"state": "missing", "evidence": None}
 
     engine_version = _engine_version(engine_bin)
     engine_compat = None
@@ -253,7 +256,7 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
         "surface": None if surface is None else {
             "version": surface.version, "hash": surface.hash},
         "info": checks.info,
-        "live": {"state": "missing", "evidence": None},
+        "live": live,
     }
 
 

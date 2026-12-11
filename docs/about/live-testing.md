@@ -220,3 +220,21 @@ The `/status/` page shows `bench online/offline`, the running lanes, queue lengt
 free disk. The heartbeat is operational state, not evidence: a stale heartbeat is
 displayed as offline, and live evidence still comes from the committed per-workflow
 evidence pair.
+
+## Live evidence
+
+A passing run becomes machine-checkable evidence only when the operator commits the
+pair under the workflow repository:
+
+```
+evidence/live/<surface-version>-<surface-hash>.json
+evidence/live/<surface-version>-<surface-hash>.report.json
+```
+
+`python scripts/live-test/publish-evidence.py --repo-dir <clone> \
+  --commit <sha> --engine-version <version> --report .oxo-flow/reports/report-*.json \
+  --operator <handle> [--push]` computes the surface hash, copies the report, writes the
+evidence JSON with its SHA-256, commits on an `evidence/<hash>` branch, and (with
+`--push`) opens the PR. The fleet accepts the evidence only when the surface hash
+matches the current workflow, `exit == 0`, and the report hash verifies. A stale entry
+shows `stale <date>`, not a green badge.

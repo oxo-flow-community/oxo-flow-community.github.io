@@ -8,7 +8,7 @@ import pytest
 
 from scripts.fleet.publish import auth_header, publish_status_tree
 from scripts.fleet_status import run_aggregate, run_verify
-from tests.helpers import make_mini_repo, write_json
+from tests.helpers import make_mini_repo, make_repo_with_evidence, write_json
 
 
 def _registry(tmp_path: pathlib.Path, names: list[str]) -> pathlib.Path:
@@ -81,6 +81,13 @@ def test_run_verify_resolves_metadata_entry(tmp_path, fake_engine):
                          head_sha="a" * 40)
     assert verdict["entry"] == "circrna.oxoflow"
     assert verdict["entry_source"] == "metadata"
+
+
+def test_run_verify_reads_valid_live_evidence(tmp_path, fake_engine):
+    repo = make_repo_with_evidence(tmp_path)
+    verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                         head_sha="a" * 40)
+    assert verdict["live"]["state"] == "valid"
 
 
 def test_run_verify_missing_metadata_is_unknown(tmp_path, fake_engine):
