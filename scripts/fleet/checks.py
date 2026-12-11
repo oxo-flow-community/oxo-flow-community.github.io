@@ -99,6 +99,10 @@ def run_checks(
 ) -> Checks:
     repo_dir = pathlib.Path(repo_dir)
     engine = pathlib.Path(engine)
+    # The engine path is relative to the invocation directory (the CI workspace),
+    # not to the workflow clone used as subprocess cwd.
+    if not engine.is_absolute():
+        engine = (pathlib.Path.cwd() / engine).resolve()
     _ensure_executable(engine)
     engine = str(engine)
 

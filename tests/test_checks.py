@@ -42,6 +42,23 @@ def test_non_executable_engine_is_chmodded(tmp_path, fake_engine):
     assert checks.health == "ok"
 
 
+def test_relative_engine_path_is_resolved_from_invocation_dir(tmp_path, monkeypatch):
+    engine = tmp_path / "engine" / "oxo-flow"
+    engine.parent.mkdir()
+    engine.write_text(
+        "#!/usr/bin/env python3\n"
+        "import json, sys\n"
+        "cmd = sys.argv[1]\n"
+        "print(json.dumps({'command': cmd, 'diagnostics': [], "
+        "'checkpoint_preview': {'plan': []}, 'sample_groups': []}))\n"
+    )
+    engine.chmod(0o755)
+    repo = make_mini_repo(tmp_path / "repo-parent")
+    monkeypatch.chdir(tmp_path)
+    checks = run_checks(repo, "main.oxoflow", "engine/oxo-flow")
+    assert checks.health == "ok"
+
+
 def test_no_samples_flag_when_workflow_has_no_sample_groups(tmp_path, fake_engine, monkeypatch):
     monkeypatch.setenv("FAKE_SAMPLE_GROUPS", "[]")
     monkeypatch.setenv("FAKE_ARGV_LOG", str(tmp_path / "argv.log"))
