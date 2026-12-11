@@ -1,16 +1,14 @@
-{# Custom header link: "Report an issue" next to the GitHub repo icon.
-   Quiet text link — no pill, border, or icon; Material's header chrome
-   is borderless icon buttons, so a bordered pill fought it. #}
 {% extends "base.html" %}
-
-{% block header %}
-  {{ super() }}
-  <a href="https://github.com/oxo-flow-community/oxo-flow-community.github.io/issues/new"
-     class="ox-issue-link">Report an issue</a>
-{% endblock %}
 
 {% block extrahead %}
   {{ super() }}
+  <noscript>
+    <style>
+      @media screen and (min-width: 76.25em) {
+        .md-sidebar--primary { display: block !important; }
+      }
+    </style>
+  </noscript>
   {# Self-hosted woff2 with font-display:swap — without preload the faces
      are only discovered after extra.css parses, causing visible FOUT on
      the hero title (SG 700) and command text (JB 400), the two above-the-
@@ -33,20 +31,3 @@
   <meta name="twitter:image" content="{{ config.site_url }}assets/logo.png">
 {% endblock %}
 
-{% block scripts %}
-  {{ super() }}
-  <script>
-    // The link is appended OUTSIDE the header element by the block above
-    // and would be laid out by the page flow. Relocate it into the header's
-    // inner bar, just before the GitHub source icon, so Material's flexbar
-    // positions it correctly.
-    document.addEventListener("DOMContentLoaded", function () {
-      var link = document.querySelector(".ox-issue-link");
-      var inner = document.querySelector(".md-header__inner");
-      var source = document.querySelector(".md-header__source");
-      if (link && inner) {
-        inner.insertBefore(link, source);
-      }
-    });
-  </script>
-{% endblock %}

@@ -7,6 +7,7 @@ description: "circRNA detection: four callers with ensemble aggregation — the 
 <div class="ox-detail-main">
 <h1>circRNA detection: four callers with ensemble aggregation</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--live">✔ Live-tested · full-line</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">circrna</span><span class="ox-tag">ciriquant</span><span class="ox-tag">circexplorer2</span><span class="ox-tag">find-circ</span><span class="ox-tag">circrna-finder</span><span class="ox-tag">ensemble</span></div>
+<div class="ox-fleet-line" data-fleet-name="oxo-flow-circrna" data-fleet-mode="full"></div>
 <p class="ox-desc">Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of calls supported by at least two methods. Indexes and conda environments are built automatically on first run from a single reference_dir; samples are auto-discovered from raw/ with no CSV.</p>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-circrna" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run circrna.oxoflow -j 16</code></div>
 </div>

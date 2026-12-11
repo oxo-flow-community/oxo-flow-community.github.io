@@ -107,14 +107,18 @@
       rows.join("") +
       "</tbody></table></div>";
     if (banner) {
+      const count = (state) => entries.filter((e) => e.health === state).length;
+      const summary = `${count("ok")} ok · ${count("failing")} failing · ` +
+        `${count("unknown")} unknown`;
       const generated = Date.parse(fleet.generated_at || "");
       const age = Date.now() - generated;
       if (!Number.isFinite(generated) || age > STALE_MS) {
         banner.textContent =
-          `Fleet status is stale — last checked ${fleet.generated_at || "unknown"}.`;
+          `Fleet status is stale — last checked ${fleet.generated_at || "unknown"} ` +
+          `(${summary}).`;
         banner.classList.add("ox-status-stale");
       } else {
-        banner.textContent = `Fleet checked ${fleet.generated_at}.`;
+        banner.textContent = `Fleet checked ${fleet.generated_at} · ${summary}.`;
         banner.classList.remove("ox-status-stale");
       }
     }

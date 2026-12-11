@@ -1,0 +1,159 @@
+/* Decorate pipeline pages, catalog cards, and summaries with fleet evidence. */
+(() => {
+  "use strict";
+  const FLEET_URL =
+    "https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/fleet.json";
+  const mounts = document.querySelectorAll(
+    "[data-fleet-name], [data-fleet-mode='summary']");
+  if (!mounts.length) return;
+
+  const esc = (value) =>
+    String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
+
+  const statusUrl = (name) =>
+    "https://raw.githubusercontent.com/oxo-flow-community/" +
+    `oxo-flow-community.github.io/status/status/${encodeURIComponent(name)}.json`;
+
+  const health = (entry) => {
+    const state = entry.health || "unknown";
+    if (state === "ok") return { cls: "ok", label: "✔ ok" };
+    if (state === "failing") return { cls: "bad", label: "✘ failing" };
+    return { cls: "warn", label: "? unknown" };
+  };
+
+  const rating = (entry) => {
+    const value = entry.rating || {};
+    if (value.registry && value.derived && value.registry !== value.derived) {
+      return `${value.derived} (registry ${value.registry})`;
+    }
+    return value.derived || value.registry || "community";
+  };
+
+  const live = (entry) => {
+    const value = entry.live || {};
+    const date = (value.evidence || {}).date || "";
+    if (value.state === "valid") return `live ${date}`.trim();
+    if (value.state === "stale") return `live stale ${date}`.trim();
+    if (value.state === "legacy") return `live legacy ${date}`.trim();
+    return "live —";
+  };
+
+  const upstream = (entry) => {
+    const value = entry.upstream || {};
+    if (value.state === "behind" && value.latest_tag) {
+      return `upstream ${value.latest_tag} ↑`;
+    }
+    return `upstream ${value.state || "untracked"}`;
+  };
+
+  const checked = (entry) => String(entry.checked_at || "").slice(0, 10);
+
+  function badge(entry, compact) {
+    const state = health(entry);
+    const title = [
+      `fleet: ${state.label}`,
+      `rating: ${rating(entry)}`,
+      live(entry),
+      upstream(entry),
+      `checked ${checked(entry)}`,
+    ].join(" · ");
+    const text = compact ? state.label.split(" ")[0] : state.label;
+    return `<a class="ox-fleet-badge ox-fleet-badge--${state.cls}" ` +
+      `href="/status/" title="${esc(title)}" aria-label="${esc(title)}">` +
+      `${text}</a>`;
+  }
+
+  function full(entry) {
+    return [
+      '<span class="ox-fleet-label">Fleet</span>',
+      badge(entry, false),
+      '<span class="ox-fleet-sep">·</span>',
+      `<span>${esc(rating(entry))}</span>`,
+      '<span class="ox-fleet-sep">·</span>',
+      `<span>${esc(live(entry))}</span>`,
+      '<span class="ox-fleet-sep">·</span>',
+      `<span>${esc(upstream(entry))}</span>`,
+      '<span class="ox-fleet-sep">·</span>',
+      `<a href="${statusUrl(entry.name)}">checked ${esc(checked(entry))}</a>`,
+    ].join(" ");
+  }
+
+  function summary(fleet) {
+    const entries = fleet.entries || [];
+    const count = (state) => entries.filter((e) => e.health === state).length;
+    const ok = count("ok");
+    const bad = count("failing");
+    const unknown = count("unknown");
+    const date = String(fleet.generated_at || "").slice(0, 10);
+    const parts = [
+      '<span class="ox-fleet-label">Fleet now</span>',
+      `<span class="ox-fleet-badge ox-fleet-badge--ok">✔ ${ok} ok</span>`,
+    ];
+    if (bad) {
+      parts.push(`<span class="ox-fleet-badge ox-fleet-badge--bad">✘ ${bad} failing</span>`);
+    }
+    if (unknown) {
+      parts.push(`<span class="ox-fleet-badge ox-fleet-badge--warn">? ${unknown} unknown</span>`);
+    }
+    parts.push(`<a href="/status/">checked ${esc(date)}</a>`);
+    return parts.join(" ");
+  }
+
+  let fleetData = null;
+  const byName = new Map();
+
+  function decorate(node) {
+    if (!fleetData || node.dataset.fleetReady === "1") return;
+    const mode = node.getAttribute("data-fleet-mode") || "full";
+    if (mode === "summary") {
+      node.innerHTML = summary(fleetData);
+      node.dataset.fleetReady = "1";
+      return;
+    }
+    const entry = byName.get(node.getAttribute("data-fleet-name"));
+    if (!entry) {
+      node.hidden = true;
+      return;
+    }
+    node.innerHTML = mode === "compact" ? badge(entry, true) : full(entry);
+    node.dataset.fleetReady = "1";
+  }
+
+  function decorateAll() {
+    document.querySelectorAll(
+      "[data-fleet-name], [data-fleet-mode='summary']").forEach(decorate);
+  }
+
+  fetch(FLEET_URL, { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then((fleet) => {
+      fleetData = fleet;
+      (fleet.entries || []).forEach((entry) => byName.set(entry.name, entry));
+      decorateAll();
+      // Catalog cards and home cards are rendered after this script runs.
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          mutation.addedNodes.forEach((node) => {
+            if (node.nodeType !== Node.ELEMENT_NODE) return;
+            if (node.matches(
+              "[data-fleet-name], [data-fleet-mode='summary']")) {
+              decorate(node);
+            }
+            node.querySelectorAll?.(
+              "[data-fleet-name], [data-fleet-mode='summary']").forEach(decorate);
+          });
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    })
+    .catch(() => {
+      document.querySelectorAll("[data-fleet-name]").forEach((node) => {
+        node.hidden = true;
+      });
+    });
+})();

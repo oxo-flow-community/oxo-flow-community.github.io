@@ -12,13 +12,26 @@ def test_status_page_mount_and_nav():
     assert "status.md" in mk
     assert "javascripts/status.js" in mk
     assert "javascripts/site.js" in mk
-    assert "navigation.tabs" in mk
+    assert "navigation.tabs" not in mk
+    assert "ox-topnav" in pathlib.Path("docs/javascripts/site.js").read_text()
     assert "superpowers/" in mk
     assert "Legend" in page
     assert "ox-bench" in page
     js = pathlib.Path("docs/javascripts/status.js").read_text()
     assert "BENCH_URL" in js
     assert "ratingText" in js and "statusUrl" in js
+
+
+def test_fleet_widgets_are_mounted_across_pages():
+    page = pathlib.Path("docs/pipelines/oxo-flow-rnaseq.md").read_text()
+    assert 'data-fleet-name="oxo-flow-rnaseq"' in page
+    assert "data-fleet-name" in pathlib.Path(
+        "docs/javascripts/catalog.js").read_text()
+    assert 'data-fleet-mode="summary"' in pathlib.Path(
+        "docs/index.md").read_text()
+    assert 'data-fleet-mode="summary"' in pathlib.Path(
+        "docs/pipelines/index.md").read_text()
+    assert "javascripts/fleet-status.js" in pathlib.Path("mkdocs.yml").read_text()
 
 
 def test_engine_compat_covers_ci_declared_pins():

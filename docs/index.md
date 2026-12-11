@@ -30,6 +30,7 @@ description: >-
 </div>
 </div>
 <div class="ox-stats" id="ox-stats" role="group" aria-label="Catalog statistics"><noscript><p class="ox-empty">Live catalog statistics are rendered with JavaScript — the <a href="/pipelines/">full catalog</a> shows every entry with its rating badge.</p></noscript></div>
+<div class="ox-fleet-summary" data-fleet-mode="summary"><noscript><p class="ox-empty">Fleet evidence is on the <a href="/status/">status page</a>.</p></noscript></div>
 </div>
 </div>
 

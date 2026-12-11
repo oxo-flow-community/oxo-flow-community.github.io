@@ -110,6 +110,7 @@
       <p class="title">${esc(p.title)}</p>
       ${compute}
       <div class="meta">
+        <span class="ox-card-status" data-fleet-name="${esc(p.name)}" data-fleet-mode="compact"></span>
         <span class="ox-badge">${p.rule_count != null ? `${Number(p.rule_count) || 0} rules` : "rules —"}</span>
         ${toolChips}
         ${more}

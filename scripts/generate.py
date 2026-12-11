@@ -695,6 +695,8 @@ def make_page(p: dict, configs: dict) -> str:
         "<div class=\"ox-detail-main\">",
         f"<h1>{_esc(p['title'])}</h1>",
         badge_row(p),
+        f'<div class="ox-fleet-line" data-fleet-name="{_esc(p["name"])}" '
+        'data-fleet-mode="full"></div>',
         f"<p class=\"ox-desc\">{_desc_html(p.get('description', ''))}</p>",
         hero_cta(p, "preview-the-plan" if "dry-run" in p["quickstart"] else "run-it"),
         "</div>",
