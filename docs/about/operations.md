@@ -184,7 +184,8 @@ representative repositories against the engine.
 | `GitHub API 403 … fine-grained personal access tokens … greater than 366 days` | Traitome org token-lifetime policy | shorten `FLEET_TOKEN` expiration to ≤366 days, update the secret |
 | `remote: Duplicate header: "Authorization"` in a probe | checkout credentials plus explicit token header | set `persist-credentials: false` on checkout (bench-check does) |
 | `E023 … empty value domain` during verify | unportable fan-out over an empty config list | remove/gate the rules in the workflow repo; do not silence validation |
-| `health: unknown` | missing verify artifact, engine/runtime failure | inspect Actions verify log and `status/status/<name>.json` |
+| `metadata identity invalid; not synced` | `metadata.json` is missing one of `name`, `title`, `description`, `origin`, `repo_url` | add the fields to the workflow repository; the fleet also marks the entry `unknown` until identity passes |
+| `health: unknown` | missing verify artifact, metadata identity, engine/runtime failure | inspect Actions verify log and `status/status/<name>.json` |
 | `live: stale` / `legacy` | live evidence predates the current surface, or is historical only | re-run live testing; do not expect a green badge |
 | Banner says status is stale | last fleet run older than 26 h | dispatch `fleet.yml`; check schedule/permissions |
 | `/status/` shows “unavailable” | `status` branch or `fleet.json` missing | run fleet and confirm the publish step |
