@@ -291,6 +291,19 @@ def test_fleet_json_stays_compact(tmp_path):
     assert "plan" not in payload
 
 
+def test_aggregate_deadline_marks_api_results_unknown(tmp_path):
+    registry = _registry(tmp_path, ["oxo-flow-a"])
+    verdicts = _write_verdicts(tmp_path, [_verdict("oxo-flow-a")])
+    out = tmp_path / "out"
+    fleet = run_aggregate(registry, verdicts, out,
+                          generated_at="2026-12-11T05:00:00Z",
+                          engine_json={"version": "0.31.0"},
+                          gh=object(), deadline_s=-1)
+    entry = fleet["entries"][0]
+    assert entry["upstream"]["state"] == "error"
+    assert entry["checks"]["repo_ci"]["state"] == "unknown"
+
+
 def test_unknown_verdict_keeps_registry_rating(tmp_path):
     registry = _registry(tmp_path, ["oxo-flow-a"])
     verdicts = _write_verdicts(tmp_path, [_verdict("oxo-flow-a", health="unknown")])
