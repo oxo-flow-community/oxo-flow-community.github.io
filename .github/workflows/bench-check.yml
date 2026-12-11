@@ -14,6 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The bench publisher supplies BENCH_TOKEN as an explicit git auth
+          # header; checkout's ambient header would duplicate it.
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
