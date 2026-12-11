@@ -102,9 +102,8 @@ def run_checks(
     dry_cmd = [engine, "dry-run", entry, "--json"]
     groups = (info or {}).get("sample_groups") or []
     if groups:
-        name = groups[0].get("name")
-        if name:
-            dry_cmd += ["--samples", f"{name}:1"]
+        # Engine syntax: names, `first:N` (pilot), or `ready`.
+        dry_cmd += ["--samples", "first:1"]
     dry_run, dry_data = _result(*_run(dry_cmd, repo_dir, timeout_s))
     plan = ((dry_data or {}).get("checkpoint_preview") or {}).get("plan") or []
     dry_run = CheckResult(

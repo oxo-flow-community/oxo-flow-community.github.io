@@ -52,4 +52,4 @@ def test_samples_flag_uses_first_group(tmp_path, fake_engine, monkeypatch):
     run_checks(make_mini_repo(tmp_path), "main.oxoflow", fake_engine)
     dry = [line for line in (tmp_path / "argv.log").read_text().splitlines()
            if "dry-run" in line]
-    assert dry and "--samples samples:1" in dry[0]
+    assert dry and "--samples first:1" in dry[0]
