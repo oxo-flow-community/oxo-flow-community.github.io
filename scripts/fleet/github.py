@@ -13,6 +13,17 @@ class GitHubError(RuntimeError):
     pass
 
 
+class GitHubHTTPError(GitHubError):
+    def __init__(self, code: int, path: str, detail: str = ""):
+        self.code = code
+        self.path = path
+        self.detail = detail
+        message = f"GitHub API {code} for {path}"
+        if detail:
+            message += f": {detail}"
+        super().__init__(message)
+
+
 class GitHub:
     def __init__(self, token: str | None = None, timeout: int = 30,
                  api: str = API):
@@ -44,7 +55,11 @@ class GitHub:
             except urllib.error.HTTPError as exc:
                 if exc.code >= 500 and attempt == 0:
                     continue
-                raise
+                try:
+                    detail = exc.read().decode("utf-8", "replace")[:500]
+                except Exception:
+                    detail = ""
+                raise GitHubHTTPError(exc.code, path, detail) from exc
             except urllib.error.URLError as exc:
                 if attempt == 0:
                     continue
@@ -57,7 +72,7 @@ class GitHub:
     def get_optional(self, path: str):
         try:
             return self.get(path)
-        except urllib.error.HTTPError as exc:
+        except GitHubHTTPError as exc:
             if exc.code == 404:
                 return None
             raise
@@ -89,7 +104,7 @@ class GitHub:
         try:
             self.request("POST", f"/repos/{repo}/labels",
                          {"name": label, "color": "ededed"})
-        except urllib.error.HTTPError as exc:
+        except GitHubHTTPError as exc:
             if exc.code != 422:
                 raise
 
