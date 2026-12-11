@@ -1,0 +1,243 @@
+from __future__ import annotations
+
+import json
+import pathlib
+import subprocess
+
+import pytest
+
+from scripts.fleet.publish import auth_header, publish_status_tree
+from scripts.fleet_status import run_aggregate, run_verify
+from tests.helpers import make_mini_repo, write_json
+
+
+def _registry(tmp_path: pathlib.Path, names: list[str]) -> pathlib.Path:
+    entries = [{
+        "name": name,
+        "title": name,
+        "repo_url": f"https://github.com/oxo-flow-community/{name}",
+        "rating": "verified",
+        "origin": "port",
+        "domain": "test",
+        "tags": [],
+    } for name in names]
+    path = tmp_path / "registry.json"
+    write_json(path, entries)
+    return path
+
+
+def _verdict(name: str, health: str = "ok", sha: str = "a" * 40) -> dict:
+    ok = {"state": "pass", "detail": "", "data": {}, "at": "2026-12-11T05:00:00Z"}
+    fail = {"state": "fail", "detail": "bad", "data": {}, "at": "2026-12-11T05:00:00Z"}
+    unknown = {"state": "unknown", "detail": "timeout", "data": {},
+               "at": "2026-12-11T05:00:00Z"}
+    if health == "ok":
+        validate = ok
+    elif health == "failing":
+        validate = fail
+    else:
+        validate = unknown
+    return {
+        "schema_version": 1,
+        "name": name,
+        "repo_url": f"https://github.com/oxo-flow-community/{name}",
+        "entry": "main.oxoflow",
+        "entry_source": "metadata",
+        "head": {"sha": sha, "ref": "main", "metadata_valid": True},
+        "engine": {"version": "0.31.0"},
+        "checks": {"health": health, "validate": validate, "lint": ok,
+                   "dry_run": ok},
+        "surface": {"version": 1, "hash": "sha256:" + "c" * 64,
+                    "rule_count": 2},
+        "info": {"rule_count": 2},
+        "live": {"state": "missing", "evidence": None},
+    }
+
+
+def _write_verdicts(tmp_path: pathlib.Path, verdicts: list[dict]) -> pathlib.Path:
+    out = tmp_path / "verdicts"
+    for verdict in verdicts:
+        write_json(out / f"{verdict['name']}.json", verdict)
+    return out
+
+
+def test_run_verify_ok(tmp_path, fake_engine):
+    repo = make_mini_repo(tmp_path)
+    verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                         head_sha="a" * 40)
+    assert verdict["checks"]["health"] == "ok"
+    assert verdict["surface"]["hash"].startswith("sha256:")
+    assert verdict["entry"] == "main.oxoflow"
+    assert verdict["entry_source"] == "convention"
+
+
+def test_run_verify_resolves_metadata_entry(tmp_path, fake_engine):
+    repo = make_mini_repo(tmp_path)
+    (repo / "circrna.oxoflow").write_text('[workflow]\nname = "circrna"\n')
+    meta = json.loads((repo / "metadata.json").read_text())
+    meta["entry"] = "circrna.oxoflow"
+    write_json(repo / "metadata.json", meta)
+    verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                         head_sha="a" * 40)
+    assert verdict["entry"] == "circrna.oxoflow"
+    assert verdict["entry_source"] == "metadata"
+
+
+def test_run_verify_missing_metadata_is_unknown(tmp_path, fake_engine):
+    repo = make_mini_repo(tmp_path)
+    (repo / "metadata.json").unlink()
+    verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                         head_sha="a" * 40)
+    assert verdict["head"]["metadata_valid"] is False
+    assert verdict["checks"]["health"] == "unknown"
+
+
+def test_run_verify_missing_identity_field_is_unknown(tmp_path, fake_engine):
+    repo = make_mini_repo(tmp_path)
+    meta = json.loads((repo / "metadata.json").read_text())
+    meta.pop("description")
+    write_json(repo / "metadata.json", meta)
+    verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                         head_sha="a" * 40)
+    assert verdict["head"]["metadata_valid"] is False
+    assert verdict["checks"]["health"] == "unknown"
+
+
+def test_run_verify_rejects_unsafe_name_or_url(tmp_path, fake_engine):
+    repo = make_mini_repo(tmp_path)
+    with pytest.raises(ValueError):
+        run_verify("../evil", repo, engine_bin=fake_engine, head_sha="a" * 40)
+    meta = json.loads((repo / "metadata.json").read_text())
+    meta["repo_url"] = "javascript:alert(1)//github.com/o/r"
+    write_json(repo / "metadata.json", meta)
+    with pytest.raises(ValueError):
+        run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                   head_sha="a" * 40)
+
+
+def test_aggregate_writes_entries_and_badges(tmp_path):
+    registry = _registry(tmp_path, ["oxo-flow-a", "oxo-flow-b"])
+    verdicts = _write_verdicts(tmp_path, [_verdict("oxo-flow-a"),
+                                          _verdict("oxo-flow-b")])
+    out = tmp_path / "out"
+    fleet = run_aggregate(registry, verdicts, out,
+                          generated_at="2026-12-11T05:00:00Z",
+                          engine_json={"version": "0.31.0",
+                                       "asset_sha256": "b" * 64},
+                          upstream_fixtures={"oxo-flow-a": {"state": "current"},
+                                             "oxo-flow-b": {"state": "current"}})
+    assert len(fleet["entries"]) == 2
+    assert (out / "fleet.json").is_file()
+    for name in ("oxo-flow-a", "oxo-flow-b"):
+        assert (out / "status" / f"{name}.json").is_file()
+        for badge in ("rating", "live", "upstream"):
+            assert (out / "badges" / f"{name}-{badge}.json").is_file()
+
+
+def test_aggregate_partial_fleet_and_missing_verdict(tmp_path):
+    registry = _registry(tmp_path, ["oxo-flow-a", "oxo-flow-b", "oxo-flow-c"])
+    verdicts = _write_verdicts(tmp_path, [
+        _verdict("oxo-flow-a", health="ok"),
+        _verdict("oxo-flow-b", health="failing"),
+    ])
+    out = tmp_path / "out"
+    fleet = run_aggregate(registry, verdicts, out,
+                          generated_at="2026-12-11T05:00:00Z",
+                          engine_json={"version": "0.31.0"},
+                          upstream_fixtures={n: {"state": "current"}
+                                             for n in ("oxo-flow-a", "oxo-flow-b",
+                                                       "oxo-flow-c")})
+    by_name = {entry["name"]: entry for entry in fleet["entries"]}
+    assert by_name["oxo-flow-b"]["health"] == "failing"
+    assert by_name["oxo-flow-c"]["health"] == "unknown"
+    assert by_name["oxo-flow-c"]["surface"] is None
+    assert by_name["oxo-flow-c"]["rating"]["registry"] == "verified"
+
+
+class FakeGH:
+    def __init__(self, payload=None, error=None):
+        self.payload = payload
+        self.error = error
+
+    def check_runs(self, repo, sha):
+        if self.error:
+            raise self.error
+        return self.payload
+
+
+@pytest.mark.parametrize("payload,error,expected", [
+    ({"check_runs": [{"status": "completed", "conclusion": "success"}]}, None, "pass"),
+    ({"check_runs": [{"status": "queued", "conclusion": None}]}, None, "pending"),
+    (None, RuntimeError("boom"), "unknown"),
+])
+def test_aggregate_repo_ci_states(tmp_path, payload, error, expected):
+    registry = _registry(tmp_path, ["oxo-flow-a"])
+    verdicts = _write_verdicts(tmp_path, [_verdict("oxo-flow-a")])
+    out = tmp_path / "out"
+    fleet = run_aggregate(registry, verdicts, out,
+                          generated_at="2026-12-11T05:00:00Z",
+                          engine_json={"version": "0.31.0"},
+                          upstream_fixtures={"oxo-flow-a": {"state": "current"}},
+                          gh=FakeGH(payload, error))
+    assert fleet["entries"][0]["checks"]["repo_ci"]["state"] == expected
+
+
+def test_unknown_verdict_keeps_registry_rating(tmp_path):
+    registry = _registry(tmp_path, ["oxo-flow-a"])
+    verdicts = _write_verdicts(tmp_path, [_verdict("oxo-flow-a", health="unknown")])
+    out = tmp_path / "out"
+    fleet = run_aggregate(registry, verdicts, out,
+                          generated_at="2026-12-11T05:00:00Z",
+                          engine_json={"version": "0.31.0"},
+                          upstream_fixtures={"oxo-flow-a": {"state": "current"}})
+    assert fleet["entries"][0]["rating"]["derived"] == "verified"
+
+
+def _git(*args, cwd):
+    return subprocess.run(["git", *args], cwd=cwd, check=True,
+                          capture_output=True, text=True).stdout
+
+
+def _make_remote(tmp_path):
+    origin = tmp_path / "origin.git"
+    subprocess.run(["git", "init", "--bare", "-q", str(origin)], check=True)
+    work = tmp_path / "work"
+    subprocess.run(["git", "init", "-q", str(work)], check=True)
+    _git("config", "user.name", "Tester", cwd=work)
+    _git("config", "user.email", "tester@example.invalid", cwd=work)
+    (work / "a.txt").write_text("a\n")
+    _git("add", "a.txt", cwd=work)
+    _git("commit", "-q", "-m", "init", cwd=work)
+    _git("remote", "add", "origin", str(origin), cwd=work)
+    _git("push", "-q", "-u", "origin", "HEAD:main", cwd=work)
+    return origin, work
+
+
+def test_publish_force_single_commit_and_removal(tmp_path):
+    origin, work = _make_remote(tmp_path)
+    tree = tmp_path / "tree"
+    write_json(tree / "fleet.json", {"schema_version": 1})
+    write_json(tree / "status" / "a.json", {"name": "a"})
+    publish_status_tree(tree, "status", "first", cwd=work)
+    count = _git("--git-dir", str(origin), "rev-list", "--count", "status", cwd=work)
+    assert count.strip() == "1"
+    assert _git("--git-dir", str(origin), "show", "status:status/a.json",
+                cwd=work)
+
+    write_json(tree / "fleet.json", {"schema_version": 2})
+    (tree / "status" / "a.json").unlink()
+    publish_status_tree(tree, "status", "second", cwd=work)
+    assert int(_git("--git-dir", str(origin), "rev-list", "--count", "status",
+                    cwd=work).strip()) == 1
+    files = _git("--git-dir", str(origin), "ls-tree", "-r", "--name-only",
+                 "status", cwd=work)
+    assert "status/a.json" not in files
+
+    before = _git("--git-dir", str(origin), "rev-parse", "status", cwd=work)
+    publish_status_tree(tree, "status", "third", cwd=work)
+    after = _git("--git-dir", str(origin), "rev-parse", "status", cwd=work)
+    assert before == after
+
+
+def test_auth_header_shape():
+    assert auth_header("abc").startswith("AUTHORIZATION: basic ")
