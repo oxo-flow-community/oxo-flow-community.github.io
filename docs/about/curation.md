@@ -62,7 +62,7 @@ under the same layout and criteria.
 
 ## Machine-derived content
 
-Three parts of every workflow page are not hand-written — they are derived
+Several parts of every workflow page are not hand-written — they are derived
 from the workflow file itself, so they cannot drift from the code:
 
 - **Parameters table.** Every run-notes page lists the workflow's `[config]`
