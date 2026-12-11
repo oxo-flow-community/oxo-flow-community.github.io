@@ -90,7 +90,8 @@
       const checked = (entry.checked_at || "—").slice(0, 10);
       return [
         `<tr class="${state === "failing" ? "ox-status-bad" : ""}">`,
-        `<th scope="row"><a href="/pipelines/${esc(entry.name)}/">${esc(entry.name)}</a></th>`,
+        `<th scope="row"><a href="/pipelines/${esc(entry.name)}/" ` +
+          `title="${esc(entry.name)}">${esc(entry.name)}</a></th>`,
         `<td title="${esc(reason)}">` +
           `<span class="ox-status-health ox-status-health--${healthClass}">${esc(state)}</span>` +
           `${esc(ratingText(entry))}` +
@@ -103,13 +104,23 @@
       ].join("");
     });
     mount.innerHTML =
-      '<div class="ox-status-scroll"><table class="ox-status-table">' +
+      '<div class="ox-status-scroll" tabindex="0" role="region" ' +
+      'aria-label="Fleet status table"><table class="ox-status-table">' +
       "<thead><tr><th scope=\"col\">Workflow</th>" +
       "<th scope=\"col\">Rating / live</th><th scope=\"col\">Checks</th>" +
       "<th scope=\"col\">Engine / upstream</th><th scope=\"col\">Checked</th>" +
       "</tr></thead><tbody>" +
       rows.join("") +
       "</tbody></table></div>";
+    const hint = document.querySelector(".ox-status-hint");
+    const scroll = mount.querySelector(".ox-status-scroll");
+    if (hint && scroll) {
+      const updateHint = () => {
+        hint.hidden = scroll.scrollWidth <= scroll.clientWidth + 1;
+      };
+      updateHint();
+      window.addEventListener("resize", updateHint);
+    }
     if (banner) {
       const count = (state) => entries.filter((e) => e.health === state).length;
       const summary = `${count("ok")} ok · ${count("failing")} failing · ` +

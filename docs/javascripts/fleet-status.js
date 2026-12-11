@@ -58,7 +58,8 @@
   };
 
   function paintRating(el, entry) {
-    const tier = (entry.rating || {}).derived || "community";
+    const rating = entry.rating || {};
+    const tier = rating.derived || rating.registry || "community";
     const failing = entry.health === "failing";
     const coverage = el.getAttribute("data-rating-coverage") || "";
     const [label, cls] = TIER[tier] || TIER.community;
@@ -72,7 +73,7 @@
       el.className = "ox-badge " + (failing ? "ox-badge--bad" : cls);
     }
     el.title = `fleet: ${entry.health}; derived: ${tier}; ` +
-      `registry: ${(entry.rating || {}).registry || "—"}; ` +
+      `registry: ${rating.registry || "—"}; ` +
       `${live(entry)}; ${upstream(entry)}`;
     const card = el.closest(".ox-card");
     if (card) {
@@ -92,9 +93,11 @@
     const stat = document.getElementById("ox-stat-live");
     if (!stat || !fleetData) return;
     const entries = [...byName.values()];
-    const live = entries.filter(
-      (entry) => (entry.rating || {}).derived === "live-verified"
-        && entry.health === "ok").length;
+    const live = entries.filter((entry) => {
+      const rating = entry.rating || {};
+      return (rating.derived || rating.registry) === "live-verified"
+        && entry.health === "ok";
+    }).length;
     stat.textContent = `${live}/${entries.length}`;
     const label = document.getElementById("ox-stat-live-label");
     if (label) label.textContent = "fleet live-tested";
@@ -102,7 +105,7 @@
       `${stat.dataset.registryLive || "?"}/${entries.length}`;
   }
 
-  function badge(entry, compact) {
+  function badge(entry) {
     const state = health(entry);
     const title = [
       `fleet: ${state.label}`,
@@ -120,7 +123,7 @@
   function full(entry) {
     return [
       '<span class="ox-fleet-label">Fleet</span>',
-      badge(entry, false),
+      badge(entry),
       '<span class="ox-fleet-sep">·</span>',
       `<span>${esc(rating(entry))}</span>`,
       '<span class="ox-fleet-sep">·</span>',
@@ -169,7 +172,7 @@
       node.hidden = true;
       return;
     }
-    node.innerHTML = mode === "compact" ? badge(entry, true) : full(entry);
+    node.innerHTML = mode === "compact" ? badge(entry) : full(entry);
     node.dataset.fleetReady = "1";
   }
 

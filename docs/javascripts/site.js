@@ -210,8 +210,8 @@
 
     label.setAttribute("role", "button");
     label.setAttribute("tabindex", "0");
-    label.setAttribute("aria-label", "Open navigation");
-    label.setAttribute("aria-controls", "__drawer");
+    if (!sidebar.id) sidebar.id = "ox-primary-nav";
+    label.setAttribute("aria-controls", sidebar.id);
 
     const firstVisible = (selector) =>
       [...sidebar.querySelectorAll(selector)]
@@ -235,6 +235,7 @@
 
     const sync = (open, focusFirst) => {
       label.setAttribute("aria-expanded", String(open));
+      label.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       if (open) {
         sidebar.removeAttribute("inert");
         if (focusFirst) {
@@ -248,11 +249,12 @@
     sync(drawer.checked, false);
     drawer.addEventListener("change", () => sync(drawer.checked, drawer.checked));
     label.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
+      // Enter is handled natively by the label (a synthesized click on the
+      // checkbox). Space is not, so toggle it once here; handling Enter too
+      // toggled twice — the manual toggle plus the native click.
+      if (event.key === " " && !event.repeat) {
         event.preventDefault();
-        drawer.checked = !drawer.checked;
-        drawer.dispatchEvent(new Event("change", { bubbles: true }));
-        sync(drawer.checked, drawer.checked);
+        drawer.click();
       }
     });
     document.addEventListener("keydown", (event) => {
@@ -265,7 +267,22 @@
     });
   }
 
+  function setupMoreToggles() {
+    document.addEventListener("click", (event) => {
+      const toggle = event.target.closest(".ox-more-toggle");
+      if (!toggle) return;
+      const scope = toggle.closest(".ox-page-badges, .chips");
+      if (!scope) return;
+      scope.querySelectorAll(".ox-more-item").forEach((item) => {
+        item.classList.remove("ox-more-item");
+      });
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.remove();
+    });
+  }
+
   setupDescription();
   setupDrawer();
+  setupMoreToggles();
 
 })();

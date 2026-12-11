@@ -287,9 +287,12 @@ def badge_row(p: dict) -> str:
     shown = all_tags[:6]
     tags = "".join(f'<span class="ox-tag">{_esc(t)}</span>' for t in shown)
     if len(all_tags) > len(shown):
-        rest = " · ".join(all_tags[len(shown):])
-        tags += (f'<span class="ox-tag ox-tag--more" title="{_esc(rest)}">'
-                 f'+{len(all_tags) - len(shown)}</span>')
+        rest = all_tags[len(shown):]
+        tags += "".join(
+            f'<span class="ox-tag ox-more-item">{_esc(t)}</span>' for t in rest)
+        tags += (f'<button type="button" class="ox-tag ox-more-toggle" '
+                 f'aria-expanded="false" title="{_esc("Show all tags")}">'
+                 f'+{len(rest)}</button>')
     return (f'<div class="ox-page-badges">{star} <span class="ox-badge ox-badge--origin">{origin}</span> '
             f'{eng}{("<span class=ox-tag-sep></span>" + tags) if tags else ""}</div>')
 
@@ -376,9 +379,13 @@ def glance_panel(p: dict) -> str:
         for t in all_tools[:2]
     )
     if len(all_tools) > 2:
-        chips += (f'<span class="tchip tchip--more" '
-                  f'title="{_esc(" · ".join(all_tools[2:]))}">'
-                  f'+{len(all_tools) - 2}</span>')
+        rest = all_tools[2:]
+        chips += "".join(
+            f'<span class="tchip ox-more-item" title="{_esc(t)}">{_esc(t)}</span>'
+            for t in rest)
+        chips += (f'<button type="button" class="tchip tchip--more ox-more-toggle" '
+                  f'aria-expanded="false" title="{_esc("Show all tools")}">'
+                  f'+{len(rest)}</button>')
     return (
         '<div class="ox-glance">\n'
         '<div class="ox-glance-title">At a glance</div>\n'
@@ -940,23 +947,18 @@ def page_meta(p: dict) -> str:
     """Per-page front matter: a real description so Material emits a unique
     meta description + og:description per pipeline page (the site-wide
     fallback made every page read identically in search/IM previews).
-    Built from registry facts only — rating label, engine, counts."""
-    rating = p.get("rating", "community")
-    label = {
-        "live-verified": "live-tested (✔)",
-        "verified": "verified (★)",
-        "dry-run-verified": "dry-run verified (◆)",
-    }.get(rating, "community-listed (☆)")
-    bits = [f"{p['title']} — the {label} entry"]
-    if p.get("domain"):
-        bits.append(p["domain"].strip())
-    if p.get("engine"):
-        bits.append(f"{str(p['engine']).strip()} workflow")
+    Rating-neutral: the fleet-derived tier can differ from the registry
+    claim, so the snippet must not advertise a tier the page now corrects."""
+    engine = str(p.get("engine") or "").strip()
+    domain = str(p.get("domain") or "").strip()
+    kind = f"{engine} workflow" if engine else "workflow"
+    where = f" in {domain}" if domain else ""
+    bits = [f"{p['title']} — a {kind}{where}"]
     if p.get("rule_count"):
         bits.append(f"{str(p['rule_count']).strip()} rules")
     if p.get("tools"):
         bits.append(f"{len(p['tools'])} tools")
-    desc = ", ".join(bits) + "."
+    desc = ", ".join(bits) + "; run notes and fleet evidence included."
     # title: beats Material's filename→titlecase ("oxo-flow-rnaseq" would
     # otherwise surface as "Oxo flow rnaseq" in <title>/og:title).
     return ("---\ntitle: " + _yaml_scalar(p["title"]) + "\n"

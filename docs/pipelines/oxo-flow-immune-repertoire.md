@@ -1,12 +1,12 @@
 ---
 title: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUST4)
-description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUST4) — the community-listed (☆) entry, immunology, oxo-flow workflow, 2 tools.
+description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUST4) — a oxo-flow workflow in immunology, 2 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-immune-repertoire</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUST4)</h1>
-<div class="ox-page-badges"><span class="ox-badge " data-rating-badge="oxo-flow-immune-repertoire">☆ Community</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">immune-repertoire</span><span class="ox-tag">TCR</span><span class="ox-tag">BCR</span><span class="ox-tag">CDR3</span><span class="ox-tag">MiXCR</span><span class="ox-tag">TRUST4</span><span class="ox-tag ox-tag--more" title="TCGA · RNA-seq · AIRR · clonotypes">+4</span></div>
+<div class="ox-page-badges"><span class="ox-badge " data-rating-badge="oxo-flow-immune-repertoire">☆ Community</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">immune-repertoire</span><span class="ox-tag">TCR</span><span class="ox-tag">BCR</span><span class="ox-tag">CDR3</span><span class="ox-tag">MiXCR</span><span class="ox-tag">TRUST4</span><span class="ox-tag ox-more-item">TCGA</span><span class="ox-tag ox-more-item">RNA-seq</span><span class="ox-tag ox-more-item">AIRR</span><span class="ox-tag ox-more-item">clonotypes</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-immune-repertoire" data-fleet-mode="full"></div>
 <p class="ox-desc">Extracts TCR/BCR clonotypes from bulk RNA-seq BAMs (TCGA GDC harmonized) with MiXCR and TRUST4, normalizes both tools&#x27; outputs into one 14-column unified clonotype schema, and reports per-sample repertoire metrics; designed for Slurm clusters (shard layout for production cohorts).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>

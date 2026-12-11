@@ -1,12 +1,12 @@
 ---
 title: "Fetching public sequencing data: FastQ download, metadata and samplesheets"
-description: "Fetching public sequencing data: FastQ download, metadata and samplesheets — the verified (★) entry, genomics, nextflow workflow, 17 rules, 8 tools."
+description: "Fetching public sequencing data: FastQ download, metadata and samplesheets — a nextflow workflow in genomics, 17 rules, 8 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-fetchngs</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Fetching public sequencing data: FastQ download, metadata and samplesheets</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--star" data-rating-badge="oxo-flow-fetchngs">★ Verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">sra</span><span class="ox-tag">ena</span><span class="ox-tag">ddbj</span><span class="ox-tag">geo</span><span class="ox-tag">fetch</span><span class="ox-tag">fastq-download</span><span class="ox-tag ox-tag--more" title="samplesheet · nf-core">+2</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--star" data-rating-badge="oxo-flow-fetchngs">★ Verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">sra</span><span class="ox-tag">ena</span><span class="ox-tag">ddbj</span><span class="ox-tag">geo</span><span class="ox-tag">fetch</span><span class="ox-tag">fastq-download</span><span class="ox-tag ox-more-item">samplesheet</span><span class="ox-tag ox-more-item">nf-core</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-fetchngs" data-fleet-mode="full"></div>
 <p class="ox-desc">Fetch metadata and raw FastQ files from public sequence databases (SRA/ENA/DDBJ/GEO). Given a list of database identifiers — run accessions (SRR/ERR/DRR), experiments, studies, biosamples or GEO series — the pipeline retrieves the ENA run metadata, downloads the FastQ files over FTP, validates every download against its ENA md5 sum, and auto-creates a samplesheet plus sample id-mappings and a MultiQC mappings config, ready for downstream nf-core pipelines such as rnaseq, atacseq or taxprofiler.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -27,7 +27,7 @@ description: "Fetching public sequencing data: FastQ download, metadata and samp
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2289.1"><code>10.48546/workflowhub.workflow.2289.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="python">python</span><span class="tchip" title="wget">wget</span><span class="tchip tchip--more" title="coreutils · curl · sra-tools · pigz · fastq-dl · aspera-cli">+6</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="python">python</span><span class="tchip" title="wget">wget</span><span class="tchip ox-more-item" title="coreutils">coreutils</span><span class="tchip ox-more-item" title="curl">curl</span><span class="tchip ox-more-item" title="sra-tools">sra-tools</span><span class="tchip ox-more-item" title="pigz">pigz</span><span class="tchip ox-more-item" title="fastq-dl">fastq-dl</span><span class="tchip ox-more-item" title="aspera-cli">aspera-cli</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+6</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-fetchngs</p>
 </div>

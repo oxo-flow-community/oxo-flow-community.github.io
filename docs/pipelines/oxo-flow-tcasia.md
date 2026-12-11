@@ -1,12 +1,12 @@
 ---
 title: Paired-end RNA-seq alignment and four-caller alternative-splicing analysis
-description: Paired-end RNA-seq alignment and four-caller alternative-splicing analysis — the live-tested (✔) entry, transcriptomics, snakemake workflow, 17 rules, 11 tools.
+description: Paired-end RNA-seq alignment and four-caller alternative-splicing analysis — a snakemake workflow in transcriptomics, 17 rules, 11 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-tcasia</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Paired-end RNA-seq alignment and four-caller alternative-splicing analysis</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-tcasia" data-rating-coverage="full-line">✔ Live-tested · full-line</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">alternative-splicing</span><span class="ox-tag">rna-seq</span><span class="ox-tag">rmats</span><span class="ox-tag">majiq</span><span class="ox-tag">suppa2</span><span class="ox-tag">spladder</span><span class="ox-tag ox-tag--more" title="star · snakemake">+2</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-tcasia" data-rating-coverage="full-line">✔ Live-tested · full-line</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">alternative-splicing</span><span class="ox-tag">rna-seq</span><span class="ox-tag">rmats</span><span class="ox-tag">majiq</span><span class="ox-tag">suppa2</span><span class="ox-tag">spladder</span><span class="ox-tag ox-more-item">star</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-tcasia" data-fleet-mode="full"></div>
 <p class="ox-desc">Paired-end RNA-seq from FASTQ to per-sample alternative-splicing calls: reads are trimmed with fastp, aligned with two-pass STAR and counted per gene with featureCounts; each sample&#x27;s splicing is then quantified independently with four callers — rMATS, MAJIQ (with Voila export), SUPPA2 (via Salmon transcript quantification) and SplAdder. The alignment and AS-calling stages are one chained DAG (run one stage with -t alignment / -t as_calling).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -26,7 +26,7 @@ description: Paired-end RNA-seq alignment and four-caller alternative-splicing a
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2301.1"><code>10.48546/workflowhub.workflow.2301.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="star">star</span><span class="tchip tchip--more" title="samtools · subread · salmon · suppa · rmats · majiq · voila · spladder · perl">+9</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="star">star</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="subread">subread</span><span class="tchip ox-more-item" title="salmon">salmon</span><span class="tchip ox-more-item" title="suppa">suppa</span><span class="tchip ox-more-item" title="rmats">rmats</span><span class="tchip ox-more-item" title="majiq">majiq</span><span class="tchip ox-more-item" title="voila">voila</span><span class="tchip ox-more-item" title="spladder">spladder</span><span class="tchip ox-more-item" title="perl">perl</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+9</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-tcasia</p>
 </div>

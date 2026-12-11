@@ -82,3 +82,20 @@ def test_pipeline_header_compaction_and_fleet_hooks():
     status_js = pathlib.Path("docs/javascripts/status.js").read_text()
     assert "ox-status-health" in status_js
     assert "ox-status-sub" in status_js
+
+
+def test_pipeline_meta_does_not_hardcode_registry_rating():
+    for path in pathlib.Path("docs/pipelines").glob("oxo-flow-*.md"):
+        meta = path.read_text().split("---", 2)[1]
+        for claim in ("live-tested", "verified (", "dry-run verified",
+                      "community-listed"):
+            assert claim not in meta, f"{claim} in {path} metadata"
+
+
+def test_status_hint_follows_actual_overflow():
+    page = pathlib.Path("docs/status.md").read_text()
+    assert 'class="ox-status-hint" hidden' in page
+    js = pathlib.Path("docs/javascripts/status.js").read_text()
+    assert "scrollWidth <= scroll.clientWidth" in js
+    css = pathlib.Path("docs/stylesheets/extra.css").read_text()
+    assert "position: sticky" in css

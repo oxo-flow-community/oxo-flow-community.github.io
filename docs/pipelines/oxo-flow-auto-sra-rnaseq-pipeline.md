@@ -1,12 +1,12 @@
 ---
 title: "SRA-powered RNA-seq: .sra archives to differential expression"
-description: "SRA-powered RNA-seq: .sra archives to differential expression — the live-tested (✔) entry, transcriptomics, snakemake workflow, 13 rules, 9 tools."
+description: "SRA-powered RNA-seq: .sra archives to differential expression — a snakemake workflow in transcriptomics, 13 rules, 9 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-auto-sra-rnaseq-pipeline</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>SRA-powered RNA-seq: .sra archives to differential expression</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-auto-sra-rnaseq-pipeline">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">bigwig</span><span class="ox-tag">deseq2</span><span class="ox-tag">differential-expression</span><span class="ox-tag">encode</span><span class="ox-tag">fasterq-dump</span><span class="ox-tag">fastp</span><span class="ox-tag ox-tag--more" title="rna-seq · sra · star">+3</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-auto-sra-rnaseq-pipeline">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">bigwig</span><span class="ox-tag">deseq2</span><span class="ox-tag">differential-expression</span><span class="ox-tag">encode</span><span class="ox-tag">fasterq-dump</span><span class="ox-tag">fastp</span><span class="ox-tag ox-more-item">rna-seq</span><span class="ox-tag ox-more-item">sra</span><span class="ox-tag ox-more-item">star</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+3</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-auto-sra-rnaseq-pipeline" data-fleet-mode="full"></div>
 <p class="ox-desc">Automated RNA-seq analysis from locally downloaded SRA archives to differential expression results: verify and symlink .sra files, fasterq-dump conversion to FASTQ, read merging across multiple SRR runs per sample, fastp trimming, STAR alignment with gene counts, BAM indexing, BPM-normalized bigWig signal tracks, a merged count matrix, and DESeq2 differential analysis with ashr shrinkage. Every tool is pinned to an exact conda version for reproducibility. Paired- and single-end samples are routed per sample via metadata (sample-group metadata + wildcard-scoped when predicates), and a second entry point (main_encode.oxoflow) covers the upstream ENCODE execution path.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -26,7 +26,7 @@ description: "SRA-powered RNA-seq: .sra archives to differential expression — 
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2300.1"><code>10.48546/workflowhub.workflow.2300.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="sra-tools">sra-tools</span><span class="tchip" title="fastp">fastp</span><span class="tchip tchip--more" title="star · samtools · deeptools · pandas · bioconductor-deseq2 · r-ashr · r-data.table">+7</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="sra-tools">sra-tools</span><span class="tchip" title="fastp">fastp</span><span class="tchip ox-more-item" title="star">star</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="deeptools">deeptools</span><span class="tchip ox-more-item" title="pandas">pandas</span><span class="tchip ox-more-item" title="bioconductor-deseq2">bioconductor-deseq2</span><span class="tchip ox-more-item" title="r-ashr">r-ashr</span><span class="tchip ox-more-item" title="r-data.table">r-data.table</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+7</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline</p>
 </div>

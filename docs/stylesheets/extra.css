@@ -1172,6 +1172,12 @@ a.ox-cta:hover {
   width: 0.5rem;
 }
 .ox-page-badges .ox-tag { margin-inline: 0.08rem; }
+.ox-more-item { display: none; }
+.ox-more-toggle {
+  cursor: pointer;
+  line-height: 1.2;
+}
+.ox-more-toggle:hover { border-color: var(--brand); color: var(--brand-deep); }
 
 /* Hero call-to-action row */
 .ox-hero-cta {
@@ -1493,7 +1499,7 @@ table.ox-params tr:hover td { background: var(--brand-soft); }
 /* ---- touch targets: the chip/pill/tab rows render ~26-27px tall, under
    the 44px recommendation for coarse pointers ---- */
 @media (pointer: coarse) {
-  .ox-chip, .ox-tabs a, .ox-domain-pill {
+  .ox-chip, .ox-tabs a, .ox-domain-pill, .ox-desc-toggle {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -1532,14 +1538,30 @@ details.ox-evidence[open] > summary { color: var(--ink-2); }
   color: #b42318;
 }
 .ox-status-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.ox-status-hint { display: none; }
-@media (max-width: 44.9375em) {
-  .ox-status-hint {
+.ox-status-hint {
+  display: block;
+  margin: 0.35rem 0 0.15rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.ox-status-hint[hidden] { display: none; }
+@media (max-width: 65em) {
+  .ox-status-table th:first-child,
+  .ox-status-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--panel);
+    box-shadow: 1px 0 0 var(--edge);
+  }
+  .ox-status-table th:first-child { z-index: 2; }
+  .ox-status-table th:first-child a {
     display: block;
-    margin: 0.35rem 0 0.15rem;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    color: var(--muted);
+    max-width: 9.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 .ox-status-table {

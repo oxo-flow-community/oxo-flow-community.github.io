@@ -106,7 +106,7 @@
     const toolChips = tools.slice(0, 2)
       .map((t) => `<span class="tchip">${esc(t)}</span>`).join("");
     const more = tools.length > 2
-      ? `<span class="tchip tchip--more">+${tools.length - 2}</span>` : "";
+      ? `<span class="tchip tchip--more" title="${esc(tools.slice(2).join(" · "))}">+${tools.length - 2}</span>` : "";
     const cls = p.rating === "live-verified" ? "ox-card live-card" : "ox-card";
     return `<article class="${cls}">
       <div class="row">
@@ -264,7 +264,6 @@
 
     function apply() {
       const shown = P.filter(matches);
-      const filtering = state.q.trim() || state.domains.size || state.origins.size || state.engines.size;
       // One grid, sorted by domain then name. The old per-domain groups
       // halved the columns and doubled page length; the domain badge on each
       // card already carries the facet.

@@ -1,6 +1,6 @@
 ---
 title: "ATAC-seq: peak calling and QC"
-description: "ATAC-seq: peak calling and QC — the live-tested (✔) entry, epigenomics, nextflow workflow, 43 rules, 20 tools."
+description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomics, 43 rules, 20 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-atacseq</span></div>
 <div class="ox-detail-cols">
@@ -26,7 +26,7 @@ description: "ATAC-seq: peak calling and QC — the live-tested (✔) entry, epi
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2284.1"><code>10.48546/workflowhub.workflow.2284.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastqc">fastqc</span><span class="tchip" title="trim-galore">trim-galore</span><span class="tchip tchip--more" title="bwa · bowtie2 · chromap · star · samtools · picard · bamtools · bedtools · macs2 · homer · subread · preseq · ataqv · r · deseq2 · ucsc-bedgraphtobigwig · deeptools · multiqc">+18</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastqc">fastqc</span><span class="tchip" title="trim-galore">trim-galore</span><span class="tchip ox-more-item" title="bwa">bwa</span><span class="tchip ox-more-item" title="bowtie2">bowtie2</span><span class="tchip ox-more-item" title="chromap">chromap</span><span class="tchip ox-more-item" title="star">star</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="picard">picard</span><span class="tchip ox-more-item" title="bamtools">bamtools</span><span class="tchip ox-more-item" title="bedtools">bedtools</span><span class="tchip ox-more-item" title="macs2">macs2</span><span class="tchip ox-more-item" title="homer">homer</span><span class="tchip ox-more-item" title="subread">subread</span><span class="tchip ox-more-item" title="preseq">preseq</span><span class="tchip ox-more-item" title="ataqv">ataqv</span><span class="tchip ox-more-item" title="r">r</span><span class="tchip ox-more-item" title="deseq2">deseq2</span><span class="tchip ox-more-item" title="ucsc-bedgraphtobigwig">ucsc-bedgraphtobigwig</span><span class="tchip ox-more-item" title="deeptools">deeptools</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+18</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-atacseq</p>
 </div>

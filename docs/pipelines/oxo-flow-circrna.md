@@ -1,6 +1,6 @@
 ---
 title: "circRNA detection: four callers with ensemble aggregation"
-description: "circRNA detection: four callers with ensemble aggregation — the live-tested (✔) entry, transcriptomics, oxo-flow workflow, 9 rules, 7 tools."
+description: "circRNA detection: four callers with ensemble aggregation — a oxo-flow workflow in transcriptomics, 9 rules, 7 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-circrna</span></div>
 <div class="ox-detail-cols">
@@ -25,7 +25,7 @@ description: "circRNA detection: four callers with ensemble aggregation — the 
 <div class="ox-kv"><span class="k">Added</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2298.1"><code>10.48546/workflowhub.workflow.2298.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="ciriquant">ciriquant</span><span class="tchip tchip--more" title="circexplorer2 · find_circ · circrna_finder · r-base · multiqc">+5</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="ciriquant">ciriquant</span><span class="tchip ox-more-item" title="circexplorer2">circexplorer2</span><span class="tchip ox-more-item" title="find_circ">find_circ</span><span class="tchip ox-more-item" title="circrna_finder">circrna_finder</span><span class="tchip ox-more-item" title="r-base">r-base</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+5</button></div></div>
 <p class="cmd">$ oxo-flow pull gh:WangLabCSU/oxo-flow-circrna</p>
 </div>
 </div>

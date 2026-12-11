@@ -1,6 +1,6 @@
 ---
 title: Pooled CRISPR perturbation analysis with Seurat Mixscape
-description: Pooled CRISPR perturbation analysis with Seurat Mixscape — the live-tested (✔) entry, single-cell, snakemake workflow, 7 rules, 11 tools.
+description: Pooled CRISPR perturbation analysis with Seurat Mixscape — a snakemake workflow in single-cell, 7 rules, 11 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-mixscape</span></div>
 <div class="ox-detail-cols">
@@ -26,7 +26,7 @@ description: Pooled CRISPR perturbation analysis with Seurat Mixscape — the li
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2295.1"><code>10.48546/workflowhub.workflow.2295.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="Seurat">Seurat</span><span class="tchip" title="seuratobject">seuratobject</span><span class="tchip tchip--more" title="irlba · matrix · mixtools · ggplot2 · scales · patchwork · data.table · pyyaml · conda">+9</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="Seurat">Seurat</span><span class="tchip" title="seuratobject">seuratobject</span><span class="tchip ox-more-item" title="irlba">irlba</span><span class="tchip ox-more-item" title="matrix">matrix</span><span class="tchip ox-more-item" title="mixtools">mixtools</span><span class="tchip ox-more-item" title="ggplot2">ggplot2</span><span class="tchip ox-more-item" title="scales">scales</span><span class="tchip ox-more-item" title="patchwork">patchwork</span><span class="tchip ox-more-item" title="data.table">data.table</span><span class="tchip ox-more-item" title="pyyaml">pyyaml</span><span class="tchip ox-more-item" title="conda">conda</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+9</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-mixscape</p>
 </div>

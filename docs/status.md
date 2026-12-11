@@ -23,7 +23,7 @@ latest upstream-tag drift.
 state; the checked date links to the per-entry JSON.
 
 <div id="ox-status-banner" class="ox-status-banner" role="status" aria-live="polite"></div>
-<p class="ox-status-hint">Swipe the table sideways →</p>
+<p class="ox-status-hint" hidden>Swipe the table sideways →</p>
 <div id="ox-fleet" aria-live="polite">
   <p class="ox-empty">Loading fleet status…</p>
 </div>
