@@ -1,0 +1,117 @@
+"""Run the fixed validate/lint/dry-run/info checks with fail/unknown semantics."""
+from __future__ import annotations
+
+import json
+import pathlib
+import subprocess
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+
+@dataclass(frozen=True)
+class CheckResult:
+    state: str
+    detail: str = ""
+    data: dict = field(default_factory=dict)
+    at: str = ""
+
+
+@dataclass(frozen=True)
+class Checks:
+    validate: CheckResult
+    lint: CheckResult
+    dry_run: CheckResult
+    info: dict | None
+    warnings: int
+    errors: int
+
+    @property
+    def health(self) -> str:
+        states = (self.validate.state, self.lint.state, self.dry_run.state)
+        if "fail" in states:
+            return "failing"
+        if "unknown" in states:
+            return "unknown"
+        return "ok"
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _run(cmd: list[str], cwd: pathlib.Path, timeout_s: int):
+    try:
+        return subprocess.run(
+            cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout_s
+        ), ""
+    except FileNotFoundError as exc:
+        return None, f"engine not found: {exc}"
+    except subprocess.TimeoutExpired:
+        return None, f"timed out after {timeout_s}s"
+    except OSError as exc:
+        return None, f"could not run engine: {exc}"
+
+
+def _parse(stdout: str) -> dict | None:
+    try:
+        value = json.loads(stdout)
+    except json.JSONDecodeError:
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def _result(proc, error: str, *, parse: bool = True) -> tuple[CheckResult, dict | None]:
+    at = _now()
+    if proc is None:
+        return CheckResult("unknown", error, {}, at), None
+    data = _parse(proc.stdout) if parse else None
+    state = "pass" if proc.returncode == 0 else "fail"
+    detail = "" if proc.returncode == 0 else (proc.stderr.strip().splitlines() or [""])[-1]
+    return CheckResult(state, detail, data or {}, at), data
+
+
+def run_checks(
+    repo_dir: pathlib.Path,
+    entry: str,
+    engine: pathlib.Path,
+    timeout_s: int = 300,
+) -> Checks:
+    repo_dir = pathlib.Path(repo_dir)
+    engine = str(engine)
+
+    info_proc, info_error = _run([engine, "info", entry, "--json"], repo_dir, timeout_s)
+    info = None
+    if info_proc is not None and info_proc.returncode == 0:
+        info = _parse(info_proc.stdout)
+
+    validate, _ = _result(*_run([engine, "validate", entry, "--json"], repo_dir, timeout_s))
+
+    lint, lint_data = _result(*_run([engine, "lint", entry, "--json"], repo_dir, timeout_s))
+    diagnostics = (lint_data or {}).get("diagnostics", [])
+    errors = len([d for d in diagnostics if d.get("severity") == "error"])
+    warnings = len([d for d in diagnostics if d.get("severity") == "warning"])
+    if lint.state == "pass" and errors:
+        lint = CheckResult("fail", f"{errors} lint error(s)", lint.data, lint.at)
+    lint = CheckResult(
+        lint.state,
+        lint.detail,
+        {**lint.data, "policy": "warnings-accepted"},
+        lint.at,
+    )
+
+    dry_cmd = [engine, "dry-run", entry, "--json"]
+    groups = (info or {}).get("sample_groups") or []
+    if groups:
+        name = groups[0].get("name")
+        if name:
+            dry_cmd += ["--samples", f"{name}:1"]
+    dry_run, dry_data = _result(*_run(dry_cmd, repo_dir, timeout_s))
+    plan = ((dry_data or {}).get("checkpoint_preview") or {}).get("plan") or []
+    dry_run = CheckResult(
+        dry_run.state,
+        dry_run.detail,
+        {**dry_run.data, "plan_lines": len(plan)},
+        dry_run.at,
+    )
+
+    return Checks(validate, lint, dry_run, info, warnings, errors)
