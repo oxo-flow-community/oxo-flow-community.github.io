@@ -125,3 +125,20 @@ confusion never appears:
   than two wrapped lines, the legend pinned to the card surface, and the
   primary figure always at module/module-stage granularity with
   rule-level figures behind a collapsed card.
+
+## Status and freshness
+
+Every catalog entry also has a machine-readable status entry
+(`status/<name>.json` on the repository's `status` branch), rendered on the
+[status page](../status.md). The fleet re-checks each workflow daily with the released
+engine and records the engine version, check results, surface hash, upstream pin
+state, and the date of the last live evidence. Badges are views of that data: their
+message carries the evidence date, and `stale`, `legacy`, and failing states are
+visibly distinct from a fresh pass.
+
+Ratings are derived from evidence by an executable policy: an attestation is valid
+only for the workflow surface it reviewed, a material workflow change invalidates live
+evidence, and a failed check demotes the derived rating without hiding the last
+committed one. During migration the status page shows the derived rating next to the
+registry rating; badge claims switch to the derived value only when the maintainers
+flip `policy` from `shadow` to `active`.
