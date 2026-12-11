@@ -365,6 +365,23 @@ def test_auth_header_shape():
     assert auth_header("abc").startswith("AUTHORIZATION: basic ")
 
 
+def test_publish_cli_does_not_inject_ambient_github_token(tmp_path, monkeypatch):
+    from scripts import fleet_status
+
+    calls = {}
+
+    def fake_publish(*args, **kwargs):
+        calls.update(kwargs)
+
+    monkeypatch.setattr(fleet_status, "publish_status_tree", fake_publish)
+    monkeypatch.setenv("GITHUB_TOKEN", "ambient-secret")
+    assert fleet_status.main([
+        "publish", "--status-dir", str(tmp_path),
+        "--branch", "status", "--message", "m",
+    ]) == 0
+    assert calls["token"] is None
+
+
 def test_build_plan_rejects_unsafe_values():
     with pytest.raises(ValueError):
         build_plan([{"name": "../evil",

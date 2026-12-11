@@ -28,8 +28,8 @@ jobs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       engine_version: ${{ steps.matrix.outputs.engine_version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements-fleet.txt
@@ -49,7 +49,7 @@ jobs:
           print("matrix=" + json.dumps(plan["matrix"]))
           print("engine_version=" + str(plan["engine"]["version"]))
           EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fleet-plan
           path: |
@@ -70,12 +70,12 @@ jobs:
       max-parallel: 4
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements-fleet.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: fleet-plan
           path: .
@@ -104,7 +104,7 @@ jobs:
             ARGS+=(--compat-engine-bin "$COMPAT_BIN")
           fi
           python -m scripts.fleet_status verify "${ARGS[@]}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: verdict-${{ matrix.name }}
           path: verdicts/
@@ -120,16 +120,16 @@ jobs:
       contents: write
       issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements-fleet.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: fleet-plan
           path: .
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: verdict-*
           merge-multiple: true
@@ -145,7 +145,7 @@ jobs:
             --engine-json plan.json \
             --attestations data/attestations.json \
             --generated-at "$(date -u +%FT%TZ)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: status-out
           path: status-out/

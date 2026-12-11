@@ -613,8 +613,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"aggregated {len(fleet['entries'])} entries into {args.out}")
         return 0
     publish_status_tree(pathlib.Path(args.status_dir), args.branch,
-                        args.message,
-                        token=args.token or os.environ.get("GITHUB_TOKEN"))
+                        args.message, token=args.token)
     print(f"published {args.status_dir} -> {args.branch}")
     return 0
 
