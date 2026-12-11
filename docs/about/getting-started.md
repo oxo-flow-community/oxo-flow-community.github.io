@@ -36,7 +36,7 @@ oxo-flow --help
 Every card's **Semantic overview** on the workflow page tells you what the
 pipeline does *before* you run it, in plain language — each step named with
 its real rule. Start with **RNA-seq: STAR alignment, DESeq2 differential
-expression and QC** ([oxo-flow-rnaseq-star-deseq2](../pipelines/oxo-flow-rnaseq-star-deseq2/)):
+expression and QC** ([oxo-flow-rnaseq-star-deseq2](../pipelines/oxo-flow-rnaseq-star-deseq2.md)):
 a full RNA-seq differential-expression pipeline with built-in test data.
 Its current evidence tier and fleet checks are on the card and the
 [status page](../status.md) — the rating is derived from today's snapshot,
