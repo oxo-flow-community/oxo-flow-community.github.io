@@ -36,6 +36,13 @@
     return upstream.state || "untracked";
   }
 
+  function engineText(entry) {
+    const version = (entry.engine || {}).version || "—";
+    const latestState = (entry.engine_compat || {}).latest_state;
+    if (!latestState) return version;
+    return `${version} (latest ${latestState === "pass" ? "✔" : "✘"})`;
+  }
+
   function liveText(entry) {
     const live = entry.live || {};
     const date = (live.evidence || {}).date || "";
@@ -55,7 +62,7 @@
         `<th scope="row"><a href="/pipelines/${esc(entry.name)}/">${esc(entry.name)}</a></th>`,
         cell(`${rating.derived || rating.registry || "community"}${health}`),
         cell(checksText(entry)),
-        cell((entry.engine || {}).version || "—"),
+        cell(engineText(entry)),
         cell(upstreamText(entry)),
         cell(liveText(entry)),
         cell(entry.checked_at || "—"),

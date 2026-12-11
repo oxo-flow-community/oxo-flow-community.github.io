@@ -7,7 +7,7 @@ import subprocess
 import pytest
 
 from scripts.fleet.publish import auth_header, publish_status_tree
-from scripts.fleet_status import run_aggregate, run_verify
+from scripts.fleet_status import build_plan, run_aggregate, run_verify
 from tests.helpers import make_mini_repo, make_repo_with_evidence, write_json
 
 
@@ -280,3 +280,32 @@ def test_publish_force_single_commit_and_removal(tmp_path):
 
 def test_auth_header_shape():
     assert auth_header("abc").startswith("AUTHORIZATION: basic ")
+
+
+def test_plan_includes_pin_and_latest():
+    registry = [{"name": "x", "repo_url": "https://github.com/o/x"}]
+    compat = {"x": {"engine": "0.21.1", "reason": "r", "issue": "i"}}
+    plan = build_plan(registry, names=[], compat=compat, latest="0.31.0",
+                      engine_bin="engine/oxo-flow",
+                      pinned_bins={"0.21.1": "engine/0.21.1/oxo-flow"})
+    include = plan["matrix"]["include"][0]
+    assert include["engine_version"] == "0.21.1"
+    assert include["engine_compat_version"] == "0.31.0"
+    assert plan["engine_versions"] == ["0.31.0", "0.21.1"]
+
+
+def test_plan_filters_names():
+    registry = [{"name": "a", "repo_url": "https://github.com/o/a"},
+                {"name": "b", "repo_url": "https://github.com/o/b"}]
+    plan = build_plan(registry, names=["b"], compat={}, latest="0.31.0",
+                      engine_bin="engine/oxo-flow", pinned_bins={})
+    assert [entry["name"] for entry in plan["matrix"]["include"]] == ["b"]
+
+
+def test_pinned_engine_controls_health(tmp_path, fake_engine_pass, fake_engine_fail):
+    repo = make_mini_repo(tmp_path)
+    verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine_pass,
+                         head_sha="a" * 40,
+                         compat_engine_bin=fake_engine_fail)
+    assert verdict["checks"]["health"] == "ok"
+    assert verdict["engine_compat"]["latest_state"] == "fail"

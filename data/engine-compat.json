@@ -1,0 +1,12 @@
+{
+  "oxo-flow-rnaseq": {
+    "engine": "0.21.1",
+    "reason": "Deterministic pin for the 3.28.0 re-port; 0.31.0-era builds prune the MultiQC chain.",
+    "issue": "https://github.com/Traitome/oxo-flow/issues"
+  },
+  "oxo-flow-sarek": {
+    "engine": "0.31.0",
+    "reason": "ci.yml pins v0.31.0 for the 3.12.0 re-port; latest is a compatibility signal only.",
+    "issue": "https://github.com/Traitome/oxo-flow/issues"
+  }
+}
