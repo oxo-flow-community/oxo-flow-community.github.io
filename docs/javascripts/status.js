@@ -3,10 +3,14 @@
   "use strict";
   const FLEET_URL =
     "https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/fleet.json";
+  const BENCH_URL =
+    "https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/bench/bench.json";
   const STALE_MS = 26 * 60 * 60 * 1000;
+  const BENCH_STALE_MS = 15 * 60 * 1000;
   const mount = document.getElementById("ox-fleet");
   if (!mount) return;
   const banner = document.getElementById("ox-status-banner");
+  const benchMount = document.getElementById("ox-bench");
 
   const esc = (value) =>
     String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({
@@ -80,6 +84,22 @@
     }
   }
 
+  function renderBench(bench) {
+    if (!benchMount) return;
+    const heartbeat = Date.parse(bench.heartbeat_at || "");
+    const age = Date.now() - heartbeat;
+    const online = Number.isFinite(heartbeat) && age <= BENCH_STALE_MS;
+    const lanes = (bench.lanes || []).map(
+      (lane) => `${esc(lane.repo)}${lane.rule ? ` · ${esc(lane.rule)}` : ""}`);
+    benchMount.innerHTML =
+      `<strong>Bench ${online ? "online" : "offline"}</strong>` +
+      ` · heartbeat ${esc(bench.heartbeat_at || "unknown")}` +
+      ` · running ${lanes.length ? lanes.join(", ") : "—"}` +
+      ` · queue ${(bench.queue || []).length}` +
+      ` · disk ${esc(bench.disk_free_gb)} GB free`;
+    benchMount.classList.toggle("ox-status-stale", !online);
+  }
+
   fetch(FLEET_URL, { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -94,4 +114,17 @@
         banner.classList.add("ox-status-stale");
       }
     });
+
+  if (benchMount) {
+    fetch(BENCH_URL, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then(renderBench)
+      .catch(() => {
+        benchMount.textContent = "Bench status is unavailable.";
+        benchMount.classList.add("ox-status-stale");
+      });
+  }
 })();

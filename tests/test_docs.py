@@ -12,6 +12,8 @@ def test_status_page_mount_and_nav():
     assert "status.md" in mk
     assert "javascripts/status.js" in mk
     assert "superpowers/" in mk
+    assert "ox-bench" in page
+    assert "BENCH_URL" in pathlib.Path("docs/javascripts/status.js").read_text()
 
 
 def test_fleet_workflow_shape():

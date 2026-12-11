@@ -205,3 +205,18 @@ fix pattern, live in the [failure catalog](https://github.com/oxo-flow-community
 Either way, the acceptance bar is the same: **every catalog workflow
 runs end-to-end via the CLI on real minimal data, or it is honestly
 documented as gated.**
+
+## Bench heartbeat
+
+The bench server publishes an operational heartbeat to the site's orphan `bench`
+branch every five minutes:
+
+```cron
+*/5 * * * * BENCH_TOKEN=... python3 /path/to/site/scripts/live-test/publish-bench.py --runs-root "$HOME/community-runs" --branch bench
+```
+
+`BENCH_TOKEN` is a fine-grained token with `contents:write` on the site repository only.
+The `/status/` page shows `bench online/offline`, the running lanes, queue length, and
+free disk. The heartbeat is operational state, not evidence: a stale heartbeat is
+displayed as offline, and live evidence still comes from the committed per-workflow
+evidence pair.

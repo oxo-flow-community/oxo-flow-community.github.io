@@ -17,6 +17,7 @@ claims what its evidence supports.
 <div id="ox-fleet" aria-live="polite">
   <p class="ox-empty">Loading fleet status…</p>
 </div>
+<div id="ox-bench" class="ox-bench-panel" aria-live="polite"></div>
 
 <noscript>
   <p class="ox-empty">
