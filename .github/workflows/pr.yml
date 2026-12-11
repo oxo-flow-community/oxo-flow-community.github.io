@@ -33,6 +33,16 @@ jobs:
           # content fails) and the page-presence / live-200 checks below.
           mkdocs build
 
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
 # Engine-level validation (oxo-flow pull + validate on representative repos)
 # runs in the deploy workflow, where it gates publication — PRs stay fast
 # with the static checks above, which already catch the registry failure
