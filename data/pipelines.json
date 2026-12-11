@@ -3061,22 +3061,16 @@
    "annot_export",
    "config_export",
    "gene_ORA_GSEApy_Azimuth_2023",
-   "gene_ORA_GSEApy_Azimuth_2023_txt",
    "gene_ORA_GSEApy_Reactome",
-   "gene_ORA_GSEApy_Reactome_txt",
    "gene_motif_enrichment_analysis_RcisTarget",
-   "gene_motif_enrichment_analysis_RcisTarget_txt",
    "gene_preranked_GSEApy_Azimuth_2023",
    "gene_preranked_GSEApy_Reactome",
    "plot_enrichment_result_GREAT_Azimuth_2023",
    "plot_enrichment_result_GREAT_Reactome",
    "plot_enrichment_result_LOLA_LOLACore",
    "plot_enrichment_result_ORA_GSEApy_Azimuth_2023",
-   "plot_enrichment_result_ORA_GSEApy_Azimuth_2023_txt",
    "plot_enrichment_result_ORA_GSEApy_Reactome",
-   "plot_enrichment_result_ORA_GSEApy_Reactome_txt",
    "plot_enrichment_result_RcisTarget_hg38_500bp_up_100bp_down_v10clust",
-   "plot_enrichment_result_RcisTarget_hg38_500bp_up_100bp_down_v10clust_txt",
    "plot_enrichment_result_preranked_GSEApy_Azimuth_2023",
    "plot_enrichment_result_preranked_GSEApy_Reactome",
    "plot_enrichment_result_pycisTarget_hg38_screen_v10clust",
@@ -3099,9 +3093,10 @@
    "visualize_pycisTarget_hg38_screen_v10clust_ATAC"
   ],
   "excluded": [
-   "report rendering — upstream renders an HTML report via snakemake's report() wrapping outputs with .rst captions, categories and labels; the captions half is ported as `report` annotations on all 23 wrapped rules (needs engine 0.17.0+, rendered by the rule-captions report section), while the artifact-catalog book form (self-contained HTML, figures embedded, categories/labels) has no oxo-flow equivalent and remains unported"
+   "report rendering — upstream renders an HTML report via snakemake's report() wrapping outputs with .rst captions, categories and labels; the captions half is ported as `report` annotations on all 23 wrapped rules (needs engine 0.17.0+, rendered by the rule-captions report section), while the artifact-catalog book form (self-contained HTML, figures embedded, categories/labels) has no oxo-flow equivalent and remains unported",
+   "annotation rows ending in .txt (raw gene lists analyzed by gene_ORA_GSEApy and gene_motif_enrichment_analysis_RcisTarget) — oxo-flow 0.35 rejects a statically empty optional fan-out (E023: empty scatter value domain) and has no conditional scatter/include, so a default-empty .txt branch cannot validate or dry-run; the default annotation declares no .txt rows, so the port's scope is the region-set fan-out (upstream genes_dict is empty on the default path)"
   ],
-  "rule_count": 48,
+  "rule_count": 42,
   "tools": [
    "gseapy",
    "pandas",
@@ -3120,7 +3115,7 @@
   ],
   "description": "Run a complete region set and gene set enrichment analysis on your own data: region overlap enrichment (LOLA), genomic region enrichment of annotated terms (rGREAT), region TFBS motif enrichment (pycisTarget), gene TFBS motif enrichment (RcisTarget), and gene over-representation analysis (ORA) and preranked GSEA (GSEApy). Every tool applies its own multiple-test correction; the workflow produces per-set enrichment plots, per-group summary plots, and reproducibility exports (configs/ and envs/). Official port of epigen/enrichment_analysis v3.0.1 with tool versions and commands pinned to the source.",
   "installation": {
-   "engine": "oxo-flow > 0.16.0 (needs the #254 empty-product fix for the optional txt_gene_sets fans; the default plan also runs on 0.16.0 with a warning-free test); report annotations need 0.17.0+ (ignored by older engines)",
+   "engine": "oxo-flow >= 0.17.0 (report annotations; older engines ignore them; main.oxoflow declares min_version 0.11.0)",
    "toolchain": "conda envs — pinned (conda/mamba at runtime; five environments declared in main.oxoflow, exact pins from upstream)",
    "requirements": [
     "annotation.csv declaring each feature set (region set or ranked gene set), its path, background, and group",
@@ -3131,8 +3126,7 @@
     "pycisTarget cisTarget rankings (.feather) and motif annotation table",
     "RcisTarget gene-motif rankings (.feather) and motif-to-TF annotation table (optional; both empty by default)",
     "compute: up to 10 CPUs and 32 GB RAM per rule (defaults: 1 thread / 32 GB per rule; pycisTarget uses 10 threads as upstream)",
-    "disk: modest — enrichment tables, per-set plots, and pycisTarget HDF5 outputs (a few GB)",
-    "RcisTarget .txt gene sets (optional): raw gene lists, one gene per line, plus a shared background gene list — config.txt_gene_sets/txt_gene_set_dir/txt_gene_set_background (feed gene_ORA_GSEApy_*_txt, gene_motif_enrichment_analysis_RcisTarget_txt, and the ORA_GSEApy/RcisTarget group aggregates, as upstream)"
+    "disk: modest — enrichment tables, per-set plots, and pycisTarget HDF5 outputs (a few GB)"
    ]
   },
   "repo_url": "https://github.com/oxo-flow-community/oxo-flow-enrichment",
@@ -3153,7 +3147,7 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2293.1"
   },
   "repo_head": {
-   "sha": "a596386f672f65c42f4be483aeb6e4076b3c9010",
+   "sha": "4d858f917b332625fc1fbcbf67885646c7471ce2",
    "ref": "main"
   },
   "synced_at": "2026-12-11"
