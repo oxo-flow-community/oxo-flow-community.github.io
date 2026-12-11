@@ -526,7 +526,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- Parabricks fq2bammeth GPU alignment path (gpu profile; `PARABRICKS_FQ2BAMMETH` in fastq_align_dedup_bwameth + process_gpu accelerator) — not ported; the port runs bwameth on CPU only
+- none
 
 ## Fidelity
 
