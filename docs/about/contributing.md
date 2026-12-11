@@ -24,12 +24,13 @@ listing of a repository you already maintain.
   LICENSE              Apache-2.0 (or your choice for your own repo)
   NOTICE.md            required for ports — upstream attribution
   .github/workflows/   CI: install oxo-flow, run test/run.sh
-  metadata.json        the registry entry (schema in data/pipelines.json)
+  metadata.json        repository facts (schema in workflow-repo-spec.md)
   ```
 
 ### Registry entry requirements
 
-The `metadata.json` / `data/pipelines.json` entry must carry (besides the
+The `metadata.json` entry carries repository facts; the site registry entry
+(`data/pipelines.json`) carries curation. Together they must carry (besides the
 fields the schema documents):
 
 - **`quickstart`** — a single, literal `oxo-flow run <file>` command (or
@@ -59,7 +60,9 @@ fields the schema documents):
   moves.
 
 See [Curation &amp; ratings](curation.md) for the classification scheme and
-what ★ Verified requires.
+what ★ Verified requires, and [Operating the catalog](operations.md#add-a-workflow)
+for the full listing checklist (registry entry, engine pin, attestation, first
+fleet run).
 
 ## 3. Prove it runs (live testing)
 
@@ -69,5 +72,7 @@ real data — the [live-testing practice](live-testing.md) documents the
 whole loop (minimal fixtures, 2-lane queue harness, checkpoint-based
 diagnosis, gated contracts for user-data steps), with a Claude Code
 skill (`skills/live-test/`) and the accumulated failure catalog as the
-AI-optional reference. Submit your run evidence (the `.oxo-flow`
-report JSON) with the PR.
+AI-optional reference. Commit the evidence pair under
+`evidence/live/` in the workflow repository (surface hash, report SHA-256,
+engine, date); the fleet accepts it only for the current surface. See
+[Operating the catalog](operations.md#add-live-evidence-when-available).

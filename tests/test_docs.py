@@ -99,3 +99,26 @@ def test_status_hint_follows_actual_overflow():
     assert "scrollWidth <= scroll.clientWidth" in js
     css = pathlib.Path("docs/stylesheets/extra.css").read_text()
     assert "position: sticky" in css
+
+
+def test_architecture_and_operations_are_current_docs():
+    architecture = pathlib.Path("docs/about/architecture.md")
+    operations = pathlib.Path("docs/about/operations.md")
+    assert architecture.is_file() and operations.is_file()
+    mk = pathlib.Path("mkdocs.yml").read_text()
+    assert "about/architecture.md" in mk
+    assert "about/operations.md" in mk
+    nav = pathlib.Path("docs/javascripts/site.js").read_text()
+    assert 'label: "Architecture", href: "/about/architecture/"' in nav
+    assert 'label: "Operations", href: "/about/operations/"' in nav
+    historical = pathlib.Path("docs/superpowers/README.md").read_text()
+    assert "current operating documentation" in historical
+
+
+def test_attestation_policy_is_active_and_enrichment_attested():
+    import json
+    data = json.loads(pathlib.Path("data/attestations.json").read_text())
+    assert data["policy"] == "active"
+    enrichment = data["entries"]["oxo-flow-enrichment"]
+    assert enrichment["reviewed_commit"]
+    assert enrichment["surface_hash"].startswith("sha256:")

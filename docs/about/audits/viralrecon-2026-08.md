@@ -1,9 +1,12 @@
 ---
 title: viralrecon completeness audit (2026-08-21)
-description: "viralrecon completeness audit (2026-08-21) — Upstream: nf-core/viralrecon @ 3.0.0 · Port: oxo-flow-viralrecon"
+description: "Historical 2026-08 audit — viralrecon completeness audit (2026-08-21) — Upstream: nf-core/viralrecon @ 3.0.0 · Port: oxo-flow-viralrecon"
 ---
 
 # viralrecon completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: nf-core/viralrecon @ 3.0.0 · Port: `oxo-flow-viralrecon`
 (live-verified).

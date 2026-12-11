@@ -1,9 +1,12 @@
 ---
 title: ampliseq completeness audit (2026-08-21)
-description: "ampliseq completeness audit (2026-08-21) — Upstream: nf-core/ampliseq @ 2.18.0 · Port: oxo-flow-ampliseq"
+description: "Historical 2026-08 audit — ampliseq completeness audit (2026-08-21) — Upstream: nf-core/ampliseq @ 2.18.0 · Port: oxo-flow-ampliseq"
 ---
 
 # ampliseq completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: nf-core/ampliseq @ 2.18.0 · Port: `oxo-flow-ampliseq`
 (live-verified).

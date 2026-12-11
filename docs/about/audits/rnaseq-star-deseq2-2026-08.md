@@ -1,9 +1,12 @@
 ---
 title: rna-seq-star-deseq2 completeness audit (2026-08-21)
-description: "rna-seq-star-deseq2 completeness audit (2026-08-21) — Upstream: snakemake-workflows/rna-seq-star-deseq2 @ v3.1.1 · Port:"
+description: "Historical 2026-08 audit — rna-seq-star-deseq2 completeness audit (2026-08-21) — Upstream: snakemake-workflows/rna-seq-star-deseq2 @ v3.1.1 · Port:"
 ---
 
 # rna-seq-star-deseq2 completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: snakemake-workflows/rna-seq-star-deseq2 @ v3.1.1 · Port:
 `oxo-flow-rnaseq-star-deseq2` (live-verified).

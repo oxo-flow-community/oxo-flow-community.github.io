@@ -1,9 +1,12 @@
 ---
 title: snparcher completeness audit (2026-08-21)
-description: "snparcher completeness audit (2026-08-21) — Upstream: harvardinformatics/snparcher @ v2.2 · Port: oxo-flow-snparcher"
+description: "Historical 2026-08 audit — snparcher completeness audit (2026-08-21) — Upstream: harvardinformatics/snparcher @ v2.2 · Port: oxo-flow-snparcher"
 ---
 
 # snparcher completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: harvardinformatics/snparcher @ v2.2 · Port: `oxo-flow-snparcher`
 (live-verified).

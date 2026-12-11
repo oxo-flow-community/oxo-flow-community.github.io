@@ -1,9 +1,12 @@
 ---
 title: methylseq completeness audit (2026-08-21)
-description: "methylseq completeness audit (2026-08-21) — Upstream: nf-core/methylseq @ 4.2.0 · Port: oxo-flow-methylseq"
+description: "Historical 2026-08 audit — methylseq completeness audit (2026-08-21) — Upstream: nf-core/methylseq @ 4.2.0 · Port: oxo-flow-methylseq"
 ---
 
 # methylseq completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: nf-core/methylseq @ 4.2.0 · Port: `oxo-flow-methylseq`
 (live-verified).

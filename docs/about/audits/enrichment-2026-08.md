@@ -1,9 +1,12 @@
 ---
 title: enrichment_analysis completeness audit (2026-08-21)
-description: "enrichment_analysis completeness audit (2026-08-21) — Upstream: epigen/enrichment_analysis @ v3.0.1 · Port: oxo-flow-enrichment"
+description: "Historical 2026-08 audit — enrichment_analysis completeness audit (2026-08-21) — Upstream: epigen/enrichment_analysis @ v3.0.1 · Port: oxo-flow-enrichment"
 ---
 
 # enrichment_analysis completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: epigen/enrichment_analysis @ v3.0.1 · Port: `oxo-flow-enrichment`
 (live-verified).

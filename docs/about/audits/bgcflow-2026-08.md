@@ -1,9 +1,12 @@
 ---
 title: bgcflow completeness audit (2026-08-21)
-description: "bgcflow completeness audit (2026-08-21) — Upstream: NBChub/bgcflow @ v1.1.2 · Port: oxo-flow-bgcflow (live-verified)."
+description: "Historical 2026-08 audit — bgcflow completeness audit (2026-08-21) — Upstream: NBChub/bgcflow @ v1.1.2 · Port: oxo-flow-bgcflow (live-verified)."
 ---
 
 # bgcflow completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: NBChub/bgcflow @ v1.1.2 · Port: `oxo-flow-bgcflow` (live-verified).
 

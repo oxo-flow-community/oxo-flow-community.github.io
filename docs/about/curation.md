@@ -33,9 +33,9 @@ tags. Domains and tags are searchable on the [catalog page](../pipelines/index.m
 
 The badge is an **evidence ladder**, not a quality judgement: `dry-run` proves
 the graph and commands resolve, a live run proves the tools actually work
-end-to-end. Live-test verdicts are tracked by the community test bench (tx
-cluster); a workflow drops back to **Verified** when a material change
-invalidates its last live evidence, until the next live run re-confirms it.
+end-to-end. Live-test verdicts are tracked by the community test bench; a workflow drops
+back to **Verified** when a material change invalidates its last live
+evidence, until the next live run re-confirms it.
 Verified status is re-checked when a workflow changes materially — CI runs on
 every push, and the fidelity review is repeated for significant updates.
 
@@ -139,6 +139,8 @@ visibly distinct from a fresh pass.
 Ratings are derived from evidence by an executable policy: an attestation is valid
 only for the workflow surface it reviewed, a material workflow change invalidates live
 evidence, and a failed check demotes the derived rating without hiding the last
-committed one. During migration the status page shows the derived rating next to the
-registry rating; badge claims switch to the derived value only when the maintainers
-flip `policy` from `shadow` to `active`.
+committed one. The policy is **active** (`data/attestations.json`): the site and the
+badge JSON use the derived value, while `/status/` keeps the registry value visible
+when the two differ. The executable details are in
+[Architecture](architecture.md); the maintainer checklist is in
+[Operating the catalog](operations.md).

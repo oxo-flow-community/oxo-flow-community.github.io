@@ -1,9 +1,12 @@
 ---
 title: genome-tracks completeness audit (2026-08-21)
-description: "genome-tracks completeness audit (2026-08-21) — Upstream: epigen/genome_tracks @ v2.0.5 · Port: oxo-flow-genome-tracks"
+description: "Historical 2026-08 audit — genome-tracks completeness audit (2026-08-21) — Upstream: epigen/genome_tracks @ v2.0.5 · Port: oxo-flow-genome-tracks"
 ---
 
 # genome-tracks completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: epigen/genome_tracks @ v2.0.5 · Port: `oxo-flow-genome-tracks`
 (live-verified).

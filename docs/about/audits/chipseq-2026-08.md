@@ -1,9 +1,12 @@
 ---
 title: chipseq completeness audit (2026-08-21)
-description: "chipseq completeness audit (2026-08-21) — Upstream: nf-core/chipseq @ 2.1.0 · Port: oxo-flow-chipseq (live-verified)."
+description: "Historical 2026-08 audit — chipseq completeness audit (2026-08-21) — Upstream: nf-core/chipseq @ 2.1.0 · Port: oxo-flow-chipseq (live-verified)."
 ---
 
 # chipseq completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: nf-core/chipseq @ 2.1.0 · Port: `oxo-flow-chipseq` (live-verified).
 

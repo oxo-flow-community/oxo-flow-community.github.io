@@ -4,6 +4,12 @@ description: "Completeness audits of catalog workflows: per-rule verdict matrice
 
 # Completeness audits
 
+> **Historical record.** These pages are dated audit snapshots from the
+> 2026-08 campaign, not current ratings. The live evidence tier, checks and
+> upstream state are on the [catalog](/pipelines/) and the
+> [status page](/status/); a rating mentioned inside an audit may have
+> been superseded by a later re-port or the daily fleet policy.
+
 Per-workflow completeness audits (gap tiers vs upstream, mode matrix,
 verdicts) plus the live-test evidence trail. Every audit ends with a
 `Re-verification` section from the latest live round.

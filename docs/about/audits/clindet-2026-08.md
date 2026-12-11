@@ -1,9 +1,12 @@
 ---
 title: clindet completeness audit (2026-08-21, pilot)
-description: "clindet completeness audit (2026-08-21, pilot) — Upstream: zyllifeworld/clindet @"
+description: "Historical 2026-08 audit — clindet completeness audit (2026-08-21, pilot) — Upstream: zyllifeworld/clindet @"
 ---
 
 # clindet completeness audit (2026-08-21, pilot)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: [zyllifeworld/clindet](https://github.com/zyllifeworld/clindet) @
 `582a9131` · Port: `oxo-flow-clindet` (60 rules, WES default paired path).

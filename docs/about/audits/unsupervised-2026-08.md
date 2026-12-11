@@ -1,9 +1,12 @@
 ---
 title: unsupervised_analysis completeness audit (2026-08-21)
-description: "unsupervised_analysis completeness audit (2026-08-21) — Upstream: epigen/unsupervised_analysis @ v4.0.2 · Port:"
+description: "Historical 2026-08 audit — unsupervised_analysis completeness audit (2026-08-21) — Upstream: epigen/unsupervised_analysis @ v4.0.2 · Port:"
 ---
 
 # unsupervised_analysis completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: epigen/unsupervised_analysis @ v4.0.2 · Port:
 `oxo-flow-unsupervised` (live-verified).

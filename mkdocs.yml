@@ -78,6 +78,8 @@ nav:
       - Live testing: about/live-testing.md
   - Project:
       - Status: status.md
+      - Architecture: about/architecture.md
+      - Operations: about/operations.md
       - Contributing: about/contributing.md
       - Audits:
           - 2026 08 Campaign Summary: about/audits/2026-08-campaign-summary.md

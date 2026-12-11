@@ -1,9 +1,12 @@
 ---
 title: nanoseq completeness audit (2026-08-21)
-description: "nanoseq completeness audit (2026-08-21) — Upstream: nf-core/nanoseq @ 3.1.0 · Port: oxo-flow-nanoseq (live-verified)."
+description: "Historical 2026-08 audit — nanoseq completeness audit (2026-08-21) — Upstream: nf-core/nanoseq @ 3.1.0 · Port: oxo-flow-nanoseq (live-verified)."
 ---
 
 # nanoseq completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: nf-core/nanoseq @ 3.1.0 · Port: `oxo-flow-nanoseq` (live-verified).
 

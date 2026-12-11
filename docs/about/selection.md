@@ -9,7 +9,9 @@ committee agent against pre-registered criteria, then reviewed by the maintainer
 
 > This report documents how the first twenty entries in the catalog were chosen. The
 > catalog has since opened to original workflows and community submissions — see
-> [Curation &amp; ratings](curation.md).
+> [Curation &amp; ratings](curation.md) for the current scheme and
+> [Architecture](architecture.md) for how ratings are now verified. File paths
+> mentioned below refer to the 2026-08 tree and are historical.
 
 ## Method
 

@@ -173,7 +173,7 @@
       "maintainer": "community-team",
       "review": "fidelity",
       "reviewed_at": "2026-12-11",
-      "reviewed_commit": "a596386f672f65c42f4be483aeb6e4076b3c9010",
+      "reviewed_commit": "4d858f917b332625fc1fbcbf67885646c7471ce2",
       "source": {
         "license": "MIT",
         "repo": "epigen/enrichment_analysis",
@@ -181,7 +181,7 @@
         "tag": "v3.0.1",
         "url": "https://github.com/epigen/enrichment_analysis"
       },
-      "surface_hash": "sha256:1a9c6460bd61f56eef5ff276b05a6fbd2c2e99a9955d2de6af4aa75b6bb924d2",
+      "surface_hash": "sha256:6962bfa7e1b55eb508f1c60cceac6234e0544e5ac02018e0ad3002021602bcb1",
       "surface_version": 1
     },
     "oxo-flow-erv": {
@@ -516,6 +516,6 @@
       "surface_version": 1
     }
   },
-  "policy": "shadow",
+  "policy": "active",
   "schema_version": 1
 }

@@ -1,10 +1,16 @@
 ---
 title: Catalog governance and fleet status — design
 date: 2026-12-11
-status: approved for planning (2026-12-11) — independent completion review required
+status: historical design record (implemented 2026-12-11) — current docs: ../../about/architecture.md
 ---
 
 # Catalog governance and fleet status
+
+> **Historical design record.** This document captures the 2026-12-11 design
+> and its pre-launch assumptions. For current behavior see
+> [Architecture](../../about/architecture.md) and
+> [Operating the catalog](../../about/operations.md). The implementation plan
+> has been removed; git history preserves it.
 
 ## 1. Intent
 

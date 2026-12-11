@@ -1,9 +1,12 @@
 ---
 title: varlociraptor completeness audit (2026-08-21)
-description: "varlociraptor completeness audit (2026-08-21) — Upstream: snakemake-workflows/dna-seq-varlociraptor @ v6.10.0"
+description: "Historical 2026-08 audit — varlociraptor completeness audit (2026-08-21) — Upstream: snakemake-workflows/dna-seq-varlociraptor @ v6.10.0"
 ---
 
 # varlociraptor completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: snakemake-workflows/dna-seq-varlociraptor @ v6.10.0
 (b65c3350) · Port: `oxo-flow-varlociraptor` (verified; full Tier A run

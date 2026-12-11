@@ -20,6 +20,8 @@
       label: "Project",
       items: [
         { label: "Fleet status", href: "/status/" },
+        { label: "Architecture", href: "/about/architecture/" },
+        { label: "Operations", href: "/about/operations/" },
         { label: "Contributing", href: "/about/contributing/" },
         { label: "Audits", href: "/about/audits/" },
         {

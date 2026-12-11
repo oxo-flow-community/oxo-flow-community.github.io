@@ -49,7 +49,13 @@ commands in §7.4, and if something does not pass, fix the TOML — do not
 
 A clean import is a structural translation, not a semantic-parity claim: the generated workflow still needs `validate` → `lint` → `dry-run` → a pilot run.
 
-**Version note:** this playbook is pinned to engine **0.12.0** (see §0), while the importer and migration guide track current releases. Verify any syntax against the engine's current [workflow-format reference](https://traitome.github.io/oxo-flow/latest/reference/workflow-format/) before running.
+**Version note (2026-12):** this playbook is a historical execution guide
+pinned to engine **0.12.0** (see §0). The catalog now verifies against newer
+releases (currently 0.35.x, with per-workflow pins in `data/engine-compat.json`).
+Treat the TOML examples as conceptual mapping guidance, not as current syntax:
+verify every snippet against the engine's current
+[workflow-format reference](https://traitome.github.io/oxo-flow/latest/reference/workflow-format/)
+and run `validate` → `lint` → `dry-run` before claiming a port is valid.
 
 ---
 
@@ -895,6 +901,13 @@ under the Apache License…"). Conventions to mirror:
 
 ## 12. metadata.json — exact schema (registry v2)
 
+> **Historical schema note.** This section records the 2026-08 registry v2
+> shape. Since the fleet layer, `metadata.json` owns repository facts only and
+> its `rating` is ignored; the effective rating is derived from checks,
+> attestations and live evidence. See
+> [Operating the catalog](operations.md#add-a-workflow) for the current
+> listing contract.
+
 Every repo ships `metadata.json` — this is the source record for the catalog
 registry (`data/pipelines.json` in the site repo). Catalog v2 fields:
 
@@ -939,9 +952,9 @@ Field rules:
 
 - `origin`: `"port"` (migration of a Nextflow/Snakemake pipeline) · `"original"`
   (built for oxo-flow) · `"curated"` (third-party repo, listed via PR).
-- `rating`: `"live-verified"` (verified + real end-to-end run: exit 0, all
-  rules complete, report snapshot), `"verified"` (fidelity-checked,
-  CI/dry-run green — §14), or `"community"`.
+- `rating`: **legacy/ignored** in the current fleet. Historical values were
+  `"live-verified"`, `"verified"` or `"community"`; the effective rating is
+  now derived by the fleet (see [Architecture](architecture.md)).
 - `engine`: the SOURCE engine for ports (`"nextflow"` | `"snakemake"`); omitted
   for original workflows.
 - `title`/`description` are catalog copy — user-facing, no "port" framing.

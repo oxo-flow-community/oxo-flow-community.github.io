@@ -1,9 +1,12 @@
 ---
 title: circrna live audit (2026-08-23)
-description: "circrna live audit (2026-08-23) — Original workflow (not an upstream port) · Repo: oxo-flow-circrna"
+description: "Historical 2026-08 audit — circrna live audit (2026-08-23) — Original workflow (not an upstream port) · Repo: oxo-flow-circrna"
 ---
 
 # circrna live audit (2026-08-23)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Original workflow (not an upstream port) · Repo: `oxo-flow-circrna`
 (Traitome org, entry file `circrna.oxoflow`) · Rating:

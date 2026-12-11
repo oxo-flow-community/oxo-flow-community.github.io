@@ -1,9 +1,12 @@
 ---
 title: mixscape completeness audit (2026-08-21)
-description: "mixscape completeness audit (2026-08-21) — Upstream: epigen/mixscape_seurat @ v2.0.3 · Port: oxo-flow-mixscape"
+description: "Historical 2026-08 audit — mixscape completeness audit (2026-08-21) — Upstream: epigen/mixscape_seurat @ v2.0.3 · Port: oxo-flow-mixscape"
 ---
 
 # mixscape completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: epigen/mixscape_seurat @ v2.0.3 · Port: `oxo-flow-mixscape`
 (live-verified).

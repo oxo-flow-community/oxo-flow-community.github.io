@@ -221,6 +221,11 @@ free disk. The heartbeat is operational state, not evidence: a stale heartbeat i
 displayed as offline, and live evidence still comes from the committed per-workflow
 evidence pair.
 
+To check the token and publisher without touching the real `bench` branch, run the
+manual `bench-check.yml` workflow. It publishes a throwaway heartbeat, reads it back
+and deletes the probe branch. It proves token/publisher readiness, not that the
+server's five-minute cron is alive — only a fresh `bench` heartbeat proves that.
+
 ## Live evidence
 
 A passing run becomes machine-checkable evidence only when the operator commits the

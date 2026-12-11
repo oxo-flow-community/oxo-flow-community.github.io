@@ -56,14 +56,14 @@ The path is what the site's "Try it" note points at.
 | `title` | ✅ | one-line human title |
 | `description` | ✅ | 2–5 sentences: what it does, for which input |
 | `origin` | ✅ | `port` \| `original` \| `curated` |
-| `rating` | ✅ | `live-verified` \| `verified` \| `community` |
+| `rating` | — | Ignored by the fleet. Do not declare an effective rating here; the fleet derives it from checks, attestations and live evidence. The registry may keep a historical value for audit. |
 | `coverage` | — | `full-line` \| `default-path` (ports) |
 | `engine` | ports only | `nextflow` \| `snakemake` (source engine); originals omit it |
 | `source` | ports only | `{repo, url, tag, sha, license}` |
 | `created` | ✅ | catalog date `YYYY-MM-DD` |
 | `domain` | ✅ | one primary domain (see catalog list) |
 | `tags` | ✅ | free-form searchable tags, kebab-case, lowercase |
-| `tools` | ✅ | pinned tools (first 8 show on the site card) |
+| `tools` | ✅ | pinned tools (the glance card and catalog cards show 2 + “+N”, expandable) |
 | `rule_count` | ✅ | engine `graph` node count of `main.oxoflow` |
 | `scope` / `excluded` | ✅ | ported-in vs genuinely blocked upstream items |
 | `installation` | ✅ | `{engine: "oxo-flow >= X.Y.Z", toolchain, requirements[]}` |
@@ -75,11 +75,13 @@ The path is what the site's "Try it" note points at.
 
 1. `title`/`domain`/`tags` on the site cards come from `metadata.json`.
    Update the file, re-run `scripts/regen-configs.py` + `scripts/generate.py`
-   in the site repo, commit the generated pages in the same PR.
+   in the site repo, commit the generated pages in the same PR. If the change
+   touches the workflow surface, expect the old attestation and live evidence
+   to be invalid until re-reviewed.
 2. `rule_count` must equal `oxo-flow graph`'s node count of the staged
    `main.oxoflow` — the site's regen script re-derives DAGs from the staged
    copy of the repo, so a drift means the staged copy is stale.
-3. Semantic overviews (`site-work/scripts/semantic_maps/oxo-flow-<name>.md`)
+3. Semantic overviews (`scripts/semantic_maps/oxo-flow-<name>.md`)
    name only **real rules of the current workflow** — this is machine-gated
    (any unknown name fails regeneration). When rules change, update both the
    workflow and the overview in the same commit.
@@ -103,11 +105,12 @@ The path is what the site's "Try it" note points at.
    (start from an existing catalog repo — they are the reference layout).
 2. Fill `metadata.json` completely; run the site's consistency checks
    locally (`scripts/regen-configs.py` against your staged copy).
-3. Open the catalog PR: add the repo to
-   `site-work/scripts/regen-configs.py`'s pipeline list (via
-   `site-work/data/pipelines.json`), regenerate, commit.
+3. Open the catalog PR: add the repo to `data/pipelines.json` and the
+   pipeline list used by `scripts/regen-configs.py`, regenerate, commit.
+   The exact registry fields are in the
+   [operations runbook](operations.md#add-a-workflow).
 4. Add the **Semantic overview** text (English, rule-name-verified) —
-   see the paradigm files in `site-work/scripts/semantic_maps/`.
+   see the paradigm files in `scripts/semantic_maps/`.
 5. CI gate: `validate` + `dry-run` must pass; for `live-verified`, attach
    the live-test evidence in the repo (see
    [live-testing.md](live-testing.md)).

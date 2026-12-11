@@ -1,9 +1,12 @@
 ---
 title: fetchngs completeness audit (2026-08-21)
-description: "fetchngs completeness audit (2026-08-21) — Upstream: nf-core/fetchngs @ 1.12.0 · Port: oxo-flow-fetchngs"
+description: "Historical 2026-08 audit — fetchngs completeness audit (2026-08-21) — Upstream: nf-core/fetchngs @ 1.12.0 · Port: oxo-flow-fetchngs"
 ---
 
 # fetchngs completeness audit (2026-08-21)
+
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](/pipelines/) and [status page](/status/).
 
 Upstream: nf-core/fetchngs @ 1.12.0 · Port: `oxo-flow-fetchngs`
 (live-verified).
@@ -76,4 +79,3 @@ verified live: the id.txt concurrency race (0a118df) and the
 md5-first idempotence guard (9a9f09f — ERR rule skipped in 0.3s on a
 staged-file md5 hit, avoiding the broken FTP path entirely). Box-side:
 fastq pre-staged via Mac relay (box FTP is proxy-corrupted).
-
