@@ -22,7 +22,7 @@ description: "SRA-powered RNA-seq: .sra archives to differential expression — 
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">transcriptomics</span></div>
 <div class="ox-kv"><span class="k">Source</span><span class="v"><a href="https://github.com/xuzhougeng/auto_sra_rnaseq_pipeline">xuzhougeng/auto_sra_rnaseq_pipeline</a></span></div>
-<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>v1.0</code></span></div>
+<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@923b9e9</code></span></div>
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2300.1"><code>10.48546/workflowhub.workflow.2300.1</code></a></span></div>
@@ -64,7 +64,7 @@ Downloads public data by accessions (network required); `--resume-failed` retrie
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.15.0 (wildcard-scoped `when` predicates; the failure-email hook [workflow] on_error fires on >= 0.17.0 — older engines ignore the unknown key)
+**Engine.** oxo-flow >= 0.15.0 (failure-email hook [workflow] on_error fires on >= 0.17.0; older engines ignore the unknown key)
 
 **Toolchain.** conda envs — pinned
 
@@ -72,7 +72,7 @@ Downloads public data by accessions (network required); `--resume-failed` retrie
 
 - Reference data: STAR index dir and GTF (config index / GTF, e.g. GRCh38)
 - Pre-downloaded .sra files at <sra_data_path>/<SRR>/<SRR>.sra, one metadata TSV row per sample (GSM) with columns: Dataset GSE GSM gene method celline group group_name type platform SRR paired
-- Sample list in [[sample_groups]] and config db_id must match the metadata file (see repo README Usage)
+- Sample list in [[sample_groups]] (cohort for PAIRED, single for SINGLE) and config db_id must match the metadata file (see README Usage)
 - ENCODE path (main_encode.oxoflow): pre-downloaded FASTQs in 00_raw_data/ and metadata with sample / R1_file_accession / R2_file_accession / runtype columns
 - Compute: up to 20 threads / 10 GB per rule (align_and_count); 8 (data_clean_pair); 10 (bamtobw); 4 (build_bam_index)
 - Disk: FASTQ, BAM and bigWig intermediates — several tens of GB for a typical cohort
@@ -211,25 +211,25 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **In scope**
 
-- DGE_analysis
-- Snakefile_ENCODE — main_encode.oxoflow entry point (8 rules: data_clean_pair/single, align_and_count/single, build_bam_index, bamtobw, combine_count, DGE_analysis; DESeq2_diff_encode.R verbatim)
-- align_and_count
-- align_and_count_single — single-end STAR
-- bamtobw
-- build_bam_index
-- combine_count
-- config.yaml bark/feishu flags — scripts/notify.py (feishu verbatim; bark fixed from upstream no-op)
-- data_clean_pair
-- data_clean_single — single-end fastp
+- get_sra
 - data_conversion_pair
 - data_conversion_single — shared sra_dump rule (fasterq-dump derives output naming from the archive)
-- get_sra
 - merge_R1_data
 - merge_R2_data
 - merge_data — single-end merge (scripts/merge_reads.py --read 0)
+- data_clean_pair
+- data_clean_single — single-end fastp
+- align_and_count
+- align_and_count_single — single-end STAR
+- build_bam_index
+- bamtobw
+- combine_count
+- DGE_analysis
+- Snakefile_ENCODE — main_encode.oxoflow entry point (8 rules: data_clean_pair/single, align_and_count/single, build_bam_index, bamtobw, combine_count, DGE_analysis; DESeq2_diff_encode.R verbatim)
 - run.py — scripts/run_batch.py (metadata validation, SRA checks, --restart-times 3, finished/failed dirs, notifications)
-- scripts/update_json.py — copied byte-identical (external-orchestration tracker)
 - slurm/config.yaml — profiles/slurm.toml (oxo-flow [cluster], opt-in via --profile slurm)
+- config.yaml bark/feishu flags — scripts/notify.py (feishu verbatim; bark fixed from upstream no-op)
+- scripts/update_json.py — copied byte-identical (external-orchestration tracker)
 
 **Excluded**
 
@@ -283,7 +283,7 @@ full-line: paired default path + single-end branch — both live-verified on bio
 ## Links
 
 - Repository: [oxo-flow-auto-sra-rnaseq-pipeline](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline)
-- Upstream: [xuzhougeng/auto_sra_rnaseq_pipeline](https://github.com/xuzhougeng/auto_sra_rnaseq_pipeline) @ `v1.0`
+- Upstream: [xuzhougeng/auto_sra_rnaseq_pipeline](https://github.com/xuzhougeng/auto_sra_rnaseq_pipeline) @ `main`
 - License: Apache-2.0 (this workflow) · none (upstream)
 
 Created on 2026-08-15 — this entry may lag behind upstream releases. See the repository's NOTICE for full attribution.

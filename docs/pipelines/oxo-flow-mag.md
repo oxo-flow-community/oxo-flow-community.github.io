@@ -1,6 +1,6 @@
 ---
 title: Metagenome assembly, binning and taxonomic classification
-description: Metagenome assembly, binning and taxonomic classification — a nextflow workflow in metagenomics, 311 rules, 36 tools; run notes and fleet evidence included.
+description: Metagenome assembly, binning and taxonomic classification — a nextflow workflow in metagenomics, 368 rules, 36 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-mag</span></div>
 <div class="ox-detail-cols">
@@ -8,7 +8,7 @@ description: Metagenome assembly, binning and taxonomic classification — a nex
 <h1>Metagenome assembly, binning and taxonomic classification</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-mag" data-rating-coverage="default-path">✔ Live-tested · default-path</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">metagenomics</span><span class="ox-tag">assembly</span><span class="ox-tag">binning</span><span class="ox-tag">taxonomy</span><span class="ox-tag">nf-core</span><span class="ox-tag">gtdbtk</span><span class="ox-tag ox-more-item">busco</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+1</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-mag" data-fleet-mode="full"></div>
-<p class="ox-desc">Turn paired-end metagenomic reads into quality-checked, taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, GTDB-Tk classification with a combined summary, PROKKA annotation, ALE evaluation and a final MultiQC report. The default short-read path of nf-core/mag, faithfully ported with the same tool versions and commands. Optional upstream branches are ported as when-gated rules, all off by default: host read removal (config.host_fasta), read normalization (config.bbnorm), adapterremoval/trimmomatic clipping (config.clip_tool), DAS Tool bin refinement (config.refine_bins_dastool), CheckM bin QC (config.run_checkm), CheckM2 bin QC (config.run_checkm2), GUNC contamination QC (config.run_gunc), Tiara domain classification (config.bin_domain_classification), CAT/BAT bin classification (config.cat_db) and virus identification with geNomad (config.run_virus_identification).</p>
+<p class="ox-desc">Turn paired-end metagenomic reads into quality-checked, taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, GTDB-Tk classification with a combined summary, PROKKA annotation, ALE evaluation and a final MultiQC report. The default short-read path of nf-core/mag, faithfully ported with the same tool versions and commands. Optional upstream branches are ported as when-gated rules, all off by default: host read removal (config.host_fasta), read normalization (config.bbnorm), adapterremoval/trimmomatic clipping (config.clip_tool), DAS Tool bin refinement (config.refine_bins_dastool), CheckM bin QC (config.run_checkm), CheckM2 bin QC (config.run_checkm2), GUNC contamination QC (config.run_gunc), Tiara domain classification (config.bin_domain_classification), CAT/BAT bin classification (config.cat_db), virus identification with geNomad (config.run_virus_identification) and eukaryotic gene prediction with MetaEuk (config.metaeuk_mmseqs_db and/or config.metaeuk_db).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-mag" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
@@ -16,7 +16,7 @@ description: Metagenome assembly, binning and taxonomic classification — a nex
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-mag" data-rating-style="text" data-rating-coverage="default-path">✔ Live-tested · default-path</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">311</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">368</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 140 GB per rule (defaults 1 thread / 6 GB)">up to 12 CPUs / 140 GB per rule (defaults 1 thread / 6 GB)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -487,10 +487,15 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - adapterremoval_pe
 - ale_megahit
 - ale_spades
+- ancient_consensus_megahit
+- ancient_consensus_spades
 - bbnorm
+- bigmag_summary
 - bin_summary
 - bowtie2_align_megahit
+- bowtie2_align_megahit_sheet
 - bowtie2_align_spades
+- bowtie2_align_spades_sheet
 - bowtie2_build_megahit
 - bowtie2_build_spades
 - busco_megahit_comebin
@@ -543,6 +548,18 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - catpack_summarise_spades_metabat2
 - catpack_summarise_spades_metabinner
 - catpack_summarise_spades_semibin2
+- catpack_unbinned_megahit_comebin
+- catpack_unbinned_megahit_concoct
+- catpack_unbinned_megahit_maxbin2
+- catpack_unbinned_megahit_metabat2
+- catpack_unbinned_megahit_metabinner
+- catpack_unbinned_megahit_semibin2
+- catpack_unbinned_spades_comebin
+- catpack_unbinned_spades_concoct
+- catpack_unbinned_spades_maxbin2
+- catpack_unbinned_spades_metabat2
+- catpack_unbinned_spades_metabinner
+- catpack_unbinned_spades_semibin2
 - checkm2_megahit_comebin
 - checkm2_megahit_concoct
 - checkm2_megahit_maxbin2
@@ -592,6 +609,8 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - concoct_cutup_spades
 - concoct_extract_megahit
 - concoct_extract_spades
+- concoct_lr_flye
+- concoct_lr_metamdbg
 - concoct_megahit
 - concoct_merge_megahit
 - concoct_merge_spades
@@ -629,7 +648,9 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - dastool_rename_pre_spades_metabinner
 - dastool_rename_pre_spades_semibin2
 - depths_megahit
+- depths_megahit_sheet
 - depths_spades
+- depths_spades_sheet
 - fastatocontig2bin_tiara_megahit_comebin_bins
 - fastatocontig2bin_tiara_megahit_concoct_bins
 - fastatocontig2bin_tiara_megahit_maxbin2_bins
@@ -649,8 +670,13 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - fastatocontig2bin_tiara_spades_metabinner_unbins
 - fastatocontig2bin_tiara_spades_semibin2_bins
 - fastp
+- fastp_sheet
+- fastp_single_sheet
 - fastqc_raw
+- fastqc_raw_sheet
 - fastqc_trimmed
+- fastqc_trimmed_sheet
+- flye_lr
 - genomad_db_preparation
 - genomad_megahit
 - genomad_spades
@@ -709,9 +735,15 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - mag_depths_spades_metabinner
 - mag_depths_spades_semibin2
 - mag_depths_summary
+- maxbin2_lr_flye
+- maxbin2_lr_metamdbg
 - maxbin2_megahit
 - maxbin2_spades
 - megahit
+- megahit_interleaved_sheet
+- megahit_single_sheet
+- metabat2_lr_flye
+- metabat2_lr_metamdbg
 - metabat2_megahit
 - metabat2_spades
 - metabinner_bins_megahit
@@ -722,8 +754,15 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - metabinner_run_spades
 - metabinner_tooshort_megahit
 - metabinner_tooshort_spades
+- metaeuk_megahit
+- metaeuk_mmseqs_db_preparation
+- metaeuk_spades
+- metamdbg_lr
+- minimap2_align_lr_flye
+- minimap2_align_lr_metamdbg
 - multiqc
 - phix_align
+- phix_align_sheet
 - phix_build
 - prodigal_megahit
 - prodigal_spades
@@ -739,6 +778,11 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - prokka_spades_metabat2
 - prokka_spades_metabinner
 - prokka_spades_semibin2
+- pydamage_analyze_megahit
+- pydamage_analyze_spades
+- pydamage_bins_summary
+- pydamage_filter_megahit
+- pydamage_filter_spades
 - quast_bins_megahit_comebin
 - quast_bins_megahit_concoct
 - quast_bins_megahit_maxbin2
@@ -768,6 +812,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - seqkit_spades_metabinner
 - seqkit_spades_semibin
 - spades
+- spades_interleaved_sheet
 - split_fasta_maxbin2_megahit
 - split_fasta_maxbin2_spades
 - split_fasta_metabat2_megahit
@@ -795,56 +840,10 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - tiara_tiara_megahit
 - tiara_tiara_spades
 - trimmomatic
-- fastqc_trimmed_sheet
-- fastqc_raw_sheet
-- fastp_sheet
-- fastp_single_sheet
-- phix_align_sheet
-- spades_interleaved_sheet
-- megahit_interleaved_sheet
-- megahit_single_sheet
-- bowtie2_align_spades_sheet
-- bowtie2_align_megahit_sheet
-- depths_spades_sheet
-- depths_megahit_sheet
-- catpack_unbinned_spades_metabat2
-- catpack_unbinned_megahit_metabat2
-- catpack_unbinned_spades_maxbin2
-- catpack_unbinned_megahit_maxbin2
-- catpack_unbinned_spades_concoct
-- catpack_unbinned_megahit_concoct
-- catpack_unbinned_spades_comebin
-- catpack_unbinned_spades_metabinner
-- catpack_unbinned_megahit_metabinner
-- catpack_unbinned_spades_semibin2
-- catpack_unbinned_megahit_semibin2
-- catpack_unbinned_megahit_comebin
-- pydamage_analyze_spades
-- pydamage_analyze_megahit
-- pydamage_filter_spades
-- pydamage_filter_megahit
-- ancient_consensus_spades
-- ancient_consensus_megahit
-- pydamage_bins_summary
-- flye_lr
-- metamdbg_lr
-- minimap2_align_lr_flye
-- minimap2_align_lr_metamdbg
-- metabat2_lr_flye
-- maxbin2_lr_flye
-- concoct_lr_flye
-- metabat2_lr_metamdbg
-- maxbin2_lr_metamdbg
-- concoct_lr_metamdbg
 
 **Excluded**
 
-- Long-read preprocessing QC (chopper / nanoq / nanolyse / porechop(+abi) / filtlong / nanoplot — upstream `preprocessing_longread`, default ON via skip_longread_qc=false) — not ported; the port long-read branch starts from QC-passed FASTQ (see the 12_longreads header note)
-- Long-read host removal (minimap2 + samtools chain, upstream hostremoval_longread — runs when host_fasta is supplied) — not ported; short-read host removal is ported, long-read is not
-- SPAdesHybrid / METASPADESHYBRID hybrid assembly (upstream assembly_hybrid, skip_spadeshybrid=false default) and pypolca short-read polish of long-read assemblies (workflows/mag.nf pypolca on ch_longread_assemblies) — not ported
-- metaeuk / mmseqs (eukaryotic bin gene prediction + metaeuk_mmseqs_db database download, upstream mmseqs/databases + metaeuk/easypredict) — not ported
 - seqtk mergepe multi-library lane merge (upstream preprocessing_shortread Run/Lane merging) — not ported; the port reads_sheet covers one stream per row (see README Multi-library lanes)
-- BigMAG summary (generate_bigmag_file / prepare_bigmag_summary.py, upstream mag.nf PREPARE_BIGMAG_SUMMARY, default off) — not ported
 
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 

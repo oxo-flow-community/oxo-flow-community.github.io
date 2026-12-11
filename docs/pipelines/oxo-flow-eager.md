@@ -1,6 +1,6 @@
 ---
 title: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping"
-description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping — a nextflow workflow in genomics, 57 rules, 21 tools; run notes and fleet evidence included."
+description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping — a nextflow workflow in genomics, 63 rules, 21 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-eager</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping 
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-eager" data-rating-style="text">✔ Live-tested</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">57</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">63</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 4 CPUs / 8 GB per rule (bwa_aln)">up to 4 CPUs / 8 GB per rule (bwa_aln)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -73,9 +73,11 @@ Needs reference genome and reads — see Requirements.
 
 - reference genome FASTA, plain and uncompressed (.gz references are not supported — upstream's unzip_reference step is not ported); the workflow builds the .fai / .dict / BWA indices itself
 - paired-end FASTQ pairs named <sample>_R1.fastq.gz / <sample>_R2.fastq.gz in a directory (directory input mode; sample = text before the _R1/_R2 suffix); single-end is not supported
+- optional — BAM input: set bam_input=true and input_bam=<path to one BAM>. Default is the BAM pass-through: indexinputbam copies the BAM to results/mapping/bwa/<sample>_PE.mapped.bam (+ .bai, samtools index -c when large_ref=true) and the whole downstream BAM chain (flagstat, dedup, preseq, ...) consumes it unchanged. Alternatively run_convertinputbam=true routes through convert_bam, which extracts a paired-end FASTQ pair (results/convert_bam/<sample>_R{1,2}.fastq.gz, via samtools collate | samtools fastq -1/-2) that feeds FastQC (fastqc_baminput), fastp (when the poly-G gate is on) and AdapterRemoval in place of the raw fixture pair. Note {config.input_bam} is ONE path used per sample of the cohort — point it at a per-sample BAM or run one sample at a time. Unmapped-only BAMs (no @SQ lines) work; mapped BAMs are handled the same way
 - optional — multi-lane input: name the pairs <sample>_L<lane>_R1.fastq.gz / _R2.fastq.gz (lane-tagged, as in upstream's TSV mode) and set run_lanemerge=true: the lanemerge rules concatenate the per-lane pairs of each sample into one merged pair (results/lanemerging/) that feeds AdapterRemoval and hostremoval_input_fastq; samples without lane-tagged files keep using the default-named pair. Requires oxo-flow >= 0.16.0 (input_groups, Traitome/oxo-flow#231)
+- multi-library samples: upstream eager runs the whole chain per LIBRARY and merges the per-library BAMs at the end (library_merge / additional_library_merge). The port keys everything by sample (ONE library per sample); to analyse multiple libraries of one sample, declare each library as its own sample (e.g. S1_LIB1, S1_LIB2) or pre-merge the per-library FASTQs/BAMs upstream of the port. A per-sample merge after per-library processing was model-checked against oxo-flow 0.17.2 (2026-09-07) and would require re-keying the whole chain per {sample}_{library} — a sizable model change, see the metadata not_applicable entry for the probe evidence
 - optional — pileupCaller genotyping (run_genotyping=true genotyping_tool='pileupcaller') requires pileupcaller_snpfile and pileupcaller_bedfile; the rule fails fast without them
-- optional — metagenomic screening (run_metagenomic_screening=true, bam_unmapped_type='fastq') requires metagenomic_tool='kraken' with a kraken2_db (kraken2 database directory or .tar.gz bundle, unpacked by the kraken rule) or metagenomic_tool='malt' with a malt_db (MALT database directory); maltextract additionally requires maltextract_taxon_list and maltextract_ncbifiles. The chain is validate/dry-run-tested but not yet live-verified
+- optional — metagenomic screening (run_metagenomic_screening=true, bam_unmapped_type='fastq') requires metagenomic_tool='kraken' with a kraken2_db (kraken2 database directory or .tar.gz bundle, unpacked by the kraken rule) or metagenomic_tool='malt' with a malt_db (MALT database directory); maltextract additionally requires maltextract_taxon_list and maltextract_ncbifiles. The full MALT chain is live-verified (2026-09-08, bioinfo-wsx): DB built with in-container `malt-build -i genome_acc.fa -o malt-db2 -s1 -t 4 -mh 100 -v` + an accession→taxid map pointing AC00001/AC00002 at 9606; `--memoryMode map` is REQUIRED (--memoryMode load OOMs on a 600 Mb index); engine-verbatim full run reaches malt ✓ (run-malt7.out, ✓ malt 17.9s, -mq 100) and the chain v6 evidence run (percent min-support 0.01, autos-off MaltExtract) produced the AMPS overview heatmap (heatmap_overview_Wevid.pdf/tsv/json) with all 3 damage gates passing
 - compute: up to 4 CPUs / 8 GB RAM per rule (bwa_aln: 4 threads / 8G; kraken: 4 threads / 8G — upstream's mc_huge label is 32 cpus / 256 GB, tune via CLI overrides; reference-index and MultiQC rules up to 8 GB; base default 1 CPU / 7 GB / 24 h)
 - Docker or Singularity to run the pinned container nfcore/eager:2.5.3 (not needed for validate / lint / dry-run)
 - disk: results/ holds reference indices, mapped BAMs and reports — size grows with the reference genome and number of samples
@@ -1107,6 +1109,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - fastp
 - fastqc
 - fastqc_after_clipping
+- fastqc_baminput
 - fastqc_lanemerged
 - genotyping_angsd
 - genotyping_freebayes
@@ -1115,6 +1118,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - genotyping_ug
 - hostremoval_input_fastq
 - hostremoval_input_fastq_bwamem
+- indexinputbam
 - kraken
 - kraken_merge
 - kraken_parse
@@ -1154,10 +1158,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- library_merge / additional_library_merge: structural — upstream merges the per-LIBRARY BAMs of a sample (samtools merge of the per-library dedup / bam_trim BAMs, main.nf 1967 / 2320). The port's directory-input model has ONE library per sample (library = sample, lane = 0) and one BAM per sample at every stage, so there are no multi-library BAMs to merge; declaring each library as its own sample (or pre-merging) remains the workaround. lanemerge-style input_groups cannot express this either: it groups FILES of a pattern, and the port has no per-library file dimension
-- seqtype_merge: structural — upstream merges the per-seqtype mapped BAMs of mixed PE/SE libraries into one BAM per library (samtools merge, main.nf 1597); the port is pure-PE (directory input, sample = text before _R1/_R2) with one mapped BAM per sample, so there are no mixed-PE/SE BAMs to merge. Convert SE samples to PE or run SE-only samples separately
-- convertBam (ported as `convert_bam` but a documented dead end: with `bam_input=true` the rule extracts FASTQ while downstream still runs on the fixture FASTQs — upstream wires convertBam into the preprocessing channels; wiring it needs optional-input semantics, Traitome/oxo-flow#200; see the README fidelity row)
-- indexinputbam — upstream indexes the input BAM for BAM pass-through mode (`bam != 'NA' && !run_convertinputbam`, main.nf 657); not ported (the port's BAM-input mode routes through `convert_bam`/bam2fq and nothing downstream consumes the input BAM directly)
+- convertBam (ported as `convert_bam` but a documented dead end: with `bam_input=true && run_convertinputbam=true` the rule extracts FASTQ while downstream still runs on the fixture FASTQs — upstream wires convertBam into the preprocessing channels; wiring it needs optional-input semantics, Traitome/oxo-flow#200; see the README fidelity row)
 
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 

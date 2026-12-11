@@ -1,6 +1,6 @@
 ---
 title: "Region set and gene set enrichment: LOLA, GREAT, pycisTarget and GSEA"
-description: "Region set and gene set enrichment: LOLA, GREAT, pycisTarget and GSEA — a snakemake workflow in genomics, 42 rules, 14 tools; run notes and fleet evidence included."
+description: "Region set and gene set enrichment: LOLA, GREAT, pycisTarget and GSEA — a snakemake workflow in genomics, 48 rules, 14 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-enrichment</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "Region set and gene set enrichment: LOLA, GREAT, pycisTarget and G
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-enrichment" data-rating-style="text" data-rating-coverage="default-path">✔ Live-tested · default-path</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">42</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">48</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 10 CPUs / 32 GB per rule">up to 10 CPUs / 32 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -64,7 +64,7 @@ Needs ATAC peak / BAM inputs — see Requirements.
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.12.0
+**Engine.** oxo-flow > 0.16.0 (needs the #254 empty-product fix for the optional txt_gene_sets fans; the default plan also runs on 0.16.0 with a warning-free test); report annotations need 0.17.0+ (ignored by older engines)
 
 **Toolchain.** conda envs — pinned (conda/mamba at runtime; five environments declared in main.oxoflow, exact pins from upstream)
 
@@ -79,6 +79,7 @@ Needs ATAC peak / BAM inputs — see Requirements.
 - RcisTarget gene-motif rankings (.feather) and motif-to-TF annotation table (optional; both empty by default)
 - compute: up to 10 CPUs and 32 GB RAM per rule (defaults: 1 thread / 32 GB per rule; pycisTarget uses 10 threads as upstream)
 - disk: modest — enrichment tables, per-set plots, and pycisTarget HDF5 outputs (a few GB)
+- RcisTarget .txt gene sets (optional): raw gene lists, one gene per line, plus a shared background gene list — config.txt_gene_sets/txt_gene_set_dir/txt_gene_set_background (feed gene_ORA_GSEApy_*_txt, gene_motif_enrichment_analysis_RcisTarget_txt, and the ORA_GSEApy/RcisTarget group aggregates, as upstream)
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -703,7 +704,6 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- env_export — conda env export requires the conda CLI inside the runtime environment and dumps the runtime env state, not the declared pins; exact pins are already declared in envs/*.yaml
 - report rendering — upstream renders an HTML report via snakemake's report() wrapping outputs with .rst captions, categories and labels; the captions half is ported as `report` annotations on all 23 wrapped rules (needs engine 0.17.0+, rendered by the rule-captions report section), while the artifact-catalog book form (self-contained HTML, figures embedded, categories/labels) has no oxo-flow equivalent and remains unported
 
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
