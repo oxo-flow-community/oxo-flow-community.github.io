@@ -1,0 +1,39 @@
+name: bench-check
+
+# Manual probe for BENCH_TOKEN: publish a throwaway heartbeat to a temporary
+# branch, verify it is readable, then delete the branch. The real bench
+# server keeps publishing to the `bench` branch from its five-minute cron.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Publish a probe heartbeat
+        env:
+          BENCH_TOKEN: ${{ secrets.BENCH_TOKEN }}
+        run: |
+          python scripts/live-test/publish-bench.py \
+            --runs-root "$RUNNER_TEMP/community-runs" \
+            --park-file "$RUNNER_TEMP/parked.txt" \
+            --host bench-token-check --state offline --branch bench-token-check
+      - name: Verify the probe branch is readable
+        env:
+          GH_TOKEN: ${{ secrets.BENCH_TOKEN }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/contents/bench.json?ref=bench-token-check" \
+            --jq '.size > 0'
+      - name: Delete the probe branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.BENCH_TOKEN }}
+        run: |
+          gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/heads/bench-token-check" || true
