@@ -22,7 +22,11 @@
     button.setAttribute("aria-expanded", String(!collapsed));
     button.title = collapsed ? "Show navigation" : "Hide navigation";
   };
-  apply(localStorage.getItem(KEY) === "1");
+  // The top tabs carry the main menu; the contextual sidebar starts collapsed
+  // so the content (especially the status table) gets the width. A stored
+  // preference always wins.
+  const stored = localStorage.getItem(KEY);
+  apply(stored === null ? true : stored === "1");
 
   button.addEventListener("click", () => {
     const collapsed = !document.body.classList.contains("ox-sidebar-collapsed");

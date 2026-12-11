@@ -12,6 +12,7 @@ def test_status_page_mount_and_nav():
     assert "status.md" in mk
     assert "javascripts/status.js" in mk
     assert "javascripts/site.js" in mk
+    assert "navigation.tabs" in mk
     assert "superpowers/" in mk
     assert "Legend" in page
     assert "ox-bench" in page

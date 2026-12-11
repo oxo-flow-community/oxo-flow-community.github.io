@@ -20,6 +20,7 @@ theme:
     - content.code.copy
     - content.code.annotate
     - navigation.top
+    - navigation.tabs
     - navigation.indexes
     - search.highlight
     - search.suggest
