@@ -2,19 +2,20 @@
 title: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping"
 description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping — the live-tested (✔) entry, genomics, nextflow workflow, 57 rules, 21 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-eager</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-eager</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">ancient-dna</span><span class="ox-tag">adna</span><span class="ox-tag">bam</span><span class="ox-tag">mapping</span><span class="ox-tag">deduplication</span><span class="ox-tag">damage</span><span class="ox-tag">genotyping</span><span class="ox-tag">metagenomic</span><span class="ox-tag">nf-core</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-eager">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">ancient-dna</span><span class="ox-tag">adna</span><span class="ox-tag">bam</span><span class="ox-tag">mapping</span><span class="ox-tag">deduplication</span><span class="ox-tag">damage</span><span class="ox-tag ox-tag--more" title="genotyping · metagenomic · nf-core">+3</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-eager" data-fleet-mode="full"></div>
 <p class="ox-desc">Ancient DNA (aDNA) analysis in one run: FastQC raw QC, optional fastp poly-G filtering (2-colour chemistry), AdapterRemoval adapter clipping and paired-end read merging, BWA aln mapping with ancient-DNA parameters, picard MarkDuplicates (or DeDup) deduplication, preseq library-complexity curves, DamageProfiler damage estimation, Qualimap BAM QC, optional pileupCaller genotyping with eigenstrat SNP coverage, optional metagenomic screening of the unmapped reads (bbduk entropy complexity filter, MALT or kraken2 classification with kraken_parse/kraken_merge tables, MaltExtract aDNA evaluation), and a final MultiQC report — every rule pinned to the nf-core/eager 2.5.3 tool versions in the upstream container (MALT 0.61 and HOPs 0.35 ship in the pinned nfcore/eager:2.5.3 image).</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-eager" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live">✔ Live-tested</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-eager" data-rating-style="text">✔ Live-tested</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">57</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 4 CPUs / 8 GB per rule (bwa_aln)">up to 4 CPUs / 8 GB per rule (bwa_aln)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
@@ -25,7 +26,7 @@ description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping 
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2288.1"><code>10.48546/workflowhub.workflow.2288.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">fastqc</span><span class="tchip">adapterremoval</span><span class="tchip">adapterremovalfixprefix</span><span class="tchip">bwa</span><span class="tchip">samtools</span><span class="tchip">picard</span><span class="tchip">dedup</span><span class="tchip">preseq</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastqc">fastqc</span><span class="tchip" title="adapterremoval">adapterremoval</span><span class="tchip tchip--more" title="adapterremovalfixprefix · bwa · samtools · picard · dedup · preseq · damageprofiler · qualimap · sequencetools · eigenstratdatabasetools · fastp · bbduk · kraken2 · malt · hops · pigz · multiqc · rename · python">+19</span></div></div>
 <p class="cmd">$ oxo-flow pull gh:oxo-flow-community/oxo-flow-eager</p>
 </div>
 </div>

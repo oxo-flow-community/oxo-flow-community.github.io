@@ -2,19 +2,20 @@
 title: "Unsupervised analysis of omics matrices: PCA, UMAP, clustering and validation"
 description: "Unsupervised analysis of omics matrices: PCA, UMAP, clustering and validation — the live-tested (✔) entry, other, snakemake workflow, 61 rules, 34 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-unsupervised</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-unsupervised</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Unsupervised analysis of omics matrices: PCA, UMAP, clustering and validation</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live">✔ Live-tested · default-path</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">unsupervised-learning</span><span class="ox-tag">pca</span><span class="ox-tag">umap</span><span class="ox-tag">densmap</span><span class="ox-tag">leiden</span><span class="ox-tag">clustering</span><span class="ox-tag">cluster-validation</span><span class="ox-tag">heatmap</span><span class="ox-tag">snakemake</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-unsupervised" data-rating-coverage="default-path">✔ Live-tested · default-path</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">unsupervised-learning</span><span class="ox-tag">pca</span><span class="ox-tag">umap</span><span class="ox-tag">densmap</span><span class="ox-tag">leiden</span><span class="ox-tag">clustering</span><span class="ox-tag ox-tag--more" title="cluster-validation · heatmap · snakemake">+3</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-unsupervised" data-fleet-mode="full"></div>
 <p class="ox-desc">Unsupervised analysis of omics matrices: PCA, UMAP and densMAP embeddings (2D/3D), distance matrices, hierarchical clustering heatmaps, Leiden clustering across partition types and resolutions, clustree analysis, external and internal cluster validation with TOPSIS ranking, static and interactive visualizations, per-feature dimred scatter plots (when-gated), and resolved-environment snapshots. A verified port of the default-parameter path of epigen/unsupervised_analysis v4.0.2 (Snakemake); all 61 rules and tool versions are pinned to the upstream release.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-unsupervised" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live">✔ Live-tested · default-path</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-unsupervised" data-rating-style="text" data-rating-coverage="default-path">✔ Live-tested · default-path</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">61</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 2 CPUs / 32 GB per rule">up to 2 CPUs / 32 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
@@ -25,7 +26,7 @@ description: "Unsupervised analysis of omics matrices: PCA, UMAP, clustering and
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2297.1"><code>10.48546/workflowhub.workflow.2297.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">igraph</span><span class="tchip">leidenalg</span><span class="tchip">scikit-learn</span><span class="tchip">python</span><span class="tchip">pandas</span><span class="tchip">scipy</span><span class="tchip">numpy</span><span class="tchip">pynndescent</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="igraph">igraph</span><span class="tchip" title="leidenalg">leidenalg</span><span class="tchip tchip--more" title="scikit-learn · python · pandas · scipy · numpy · pynndescent · numba · dask · scikit-image · umap-learn · matplotlib-base · bokeh · datashader · holoviews · colorcet · r-ggplot2 · r-patchwork · r-ggally · r-ggrepel · r-reshape2 · r-stringi · r-data.table · plotly · plotly_express · seaborn-base · bioconductor-complexheatmap · r-rcolorbrewer · r-fastcluster · r-magick · r-clustree · r-clustercrit · pymcdm">+32</span></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-unsupervised</p>
 </div>

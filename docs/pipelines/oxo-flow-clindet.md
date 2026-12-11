@@ -2,19 +2,20 @@
 title: "Cancer genome & transcriptome analysis (WES/WGS/RNA, single entry): somatic+germline+CNV+SV calling, MAF annotation, case report"
 description: "Cancer genome & transcriptome analysis (WES/WGS/RNA, single entry): somatic+germline+CNV+SV calling, MAF annotation, case report — the live-tested (✔) entry, cancer genomics, snakemake workflow, 188 rules, 18 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-clindet</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-clindet</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Cancer genome &amp; transcriptome analysis (WES/WGS/RNA, single entry): somatic+germline+CNV+SV calling, MAF annotation, case report</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">wes</span><span class="ox-tag">wgs</span><span class="ox-tag">rna</span><span class="ox-tag">somatic</span><span class="ox-tag">germline</span><span class="ox-tag">cnv</span><span class="ox-tag">sv</span><span class="ox-tag">unpaired</span><span class="ox-tag">tumor-only</span><span class="ox-tag">maf</span><span class="ox-tag">vep</span><span class="ox-tag">vcf2maf</span><span class="ox-tag">mutect2</span><span class="ox-tag">vardict</span><span class="ox-tag">varscan2</span><span class="ox-tag">muse</span><span class="ox-tag">strelka2</span><span class="ox-tag">caveman</span><span class="ox-tag">delly</span><span class="ox-tag">svaba</span><span class="ox-tag">manta</span><span class="ox-tag">control-freec</span><span class="ox-tag">sequenza</span><span class="ox-tag">exomedepth</span><span class="ox-tag">ascat</span><span class="ox-tag">arriba</span><span class="ox-tag">trust4</span><span class="ox-tag">isofox</span><span class="ox-tag">bqsr</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-clindet">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">wes</span><span class="ox-tag">wgs</span><span class="ox-tag">rna</span><span class="ox-tag">somatic</span><span class="ox-tag">germline</span><span class="ox-tag">cnv</span><span class="ox-tag ox-tag--more" title="sv · unpaired · tumor-only · maf · vep · vcf2maf · mutect2 · vardict · varscan2 · muse · strelka2 · caveman · delly · svaba · manta · control-freec · sequenza · exomedepth · ascat · arriba · trust4 · isofox · bqsr">+23</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-clindet" data-fleet-mode="full"></div>
 <p class="ox-desc">Port of zyllifeworld/clindet in its upstream single-Snakefile form: one entry file, config run_type (wes|wgs|rna) selects the rule tree, and paired vs tumor-only WES is derived PER PAIR from the sample sheet (a pair without a control runs the tumor-only tree — engine wildcard-scoped when predicates). 188 rules: somatic SNV (Mutect2, VarDict, VarScan2, MuSE, HaplotypeCaller) + germline (Strelka2+Manta, CaVEMan); tumor-only callers (Mutect2/HaplotypeCaller/varscan2/Strelka/vardict/lofreq/freebayes); CNV subset (Control-FREEC, Sequenza, ExomeDepth, ASCAT); WGS SV (delly chain incl. germ, svaba, Manta somaticSV); opt-in BQSR; vcf2maf/VEP MAF annotation, region flagging, cancer report, MultiQC; RNA fusion/expression (arriba/TRUST4/isofox). Live-verified per run type on tx-ubuntu.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-clindet" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live">✔ Live-tested</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-clindet" data-rating-style="text">✔ Live-tested</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">188</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 30 threads / 10 GB per rule">up to 30 threads / 10 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
@@ -25,7 +26,7 @@ description: "Cancer genome & transcriptome analysis (WES/WGS/RNA, single entry)
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2299.1"><code>10.48546/workflowhub.workflow.2299.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">fastp</span><span class="tchip">bwa (&gt;=0.7.18)</span><span class="tchip">samtools</span><span class="tchip">gatk4 4.6.2.0 (container)</span><span class="tchip">bcftools &gt;=1.22</span><span class="tchip">bgzip</span><span class="tchip">tabix</span><span class="tchip">varscan 2.4.6</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="bwa (&gt;=0.7.18)">bwa (&gt;=0.7.18)</span><span class="tchip tchip--more" title="samtools · gatk4 4.6.2.0 (container) · bcftools &gt;=1.22 · bgzip · tabix · varscan 2.4.6 · vardict-java 1.8.3 (container) · muse 2.1.2 (container) · strelka2 · manta · caveman 1.15.3 (container) · vcf2maf 1.6.22 · ensembl-vep 114.2 · libboost 1.85.0 · multiqc · R &gt;= 4.4 (knitr, data.table, gpgr via post-deploy)">+16</span></div></div>
 <p class="cmd">$ oxo-flow pull gh:WangLabCSU/oxo-flow-clindet</p>
 </div>
 </div>

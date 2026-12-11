@@ -2,19 +2,20 @@
 title: "ATAC-seq: peak calling and QC"
 description: "ATAC-seq: peak calling and QC — the live-tested (✔) entry, epigenomics, nextflow workflow, 43 rules, 20 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-atacseq</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-atacseq</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>ATAC-seq: peak calling and QC</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">atac-seq</span><span class="ox-tag">peaks</span><span class="ox-tag">epigenomics</span><span class="ox-tag">single-end</span><span class="ox-tag">paired-end</span><span class="ox-tag">qc</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-atacseq">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">atac-seq</span><span class="ox-tag">peaks</span><span class="ox-tag">epigenomics</span><span class="ox-tag">single-end</span><span class="ox-tag">paired-end</span><span class="ox-tag">qc</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-atacseq" data-fleet-mode="full"></div>
 <p class="ox-desc">ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report. Default plan is the upstream single-end aligner=bwa main path (15 rules); when-gated branches port the paired-end path, Bowtie2/Chromap/STAR aligners, reference preparation, mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV and R QC plots (27 further rules), and the merged-replicate analysis over _REP\d+ sample groups (43 total).</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-atacseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live">✔ Live-tested</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-atacseq" data-rating-style="text">✔ Live-tested</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">43</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule">up to 12 CPUs / 72 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
@@ -25,7 +26,7 @@ description: "ATAC-seq: peak calling and QC — the live-tested (✔) entry, epi
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2284.1"><code>10.48546/workflowhub.workflow.2284.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">fastqc</span><span class="tchip">trim-galore</span><span class="tchip">bwa</span><span class="tchip">bowtie2</span><span class="tchip">chromap</span><span class="tchip">star</span><span class="tchip">samtools</span><span class="tchip">picard</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastqc">fastqc</span><span class="tchip" title="trim-galore">trim-galore</span><span class="tchip tchip--more" title="bwa · bowtie2 · chromap · star · samtools · picard · bamtools · bedtools · macs2 · homer · subread · preseq · ataqv · r · deseq2 · ucsc-bedgraphtobigwig · deeptools · multiqc">+18</span></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-atacseq</p>
 </div>

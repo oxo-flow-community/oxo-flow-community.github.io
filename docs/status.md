@@ -13,11 +13,17 @@ Every catalog workflow is re-checked daily against the released engine. This pag
 fetches the latest machine-readable snapshot from the `status` branch; a badge only
 claims what its evidence supports.
 
-Legend: **V/L/D** = validate / lint / dry-run, **CI** = the repository's own CI;
-**✔** pass, **✘** fail, **?** unknown, **…** pending. Hover a cell for the full state;
-the checked date links to the per-entry JSON.
+Legend: **health** is the overall state of the daily checks. **Rating** is the
+fleet-derived evidence tier (the catalog's registry value is shown in parentheses
+when it differs). **Live** is the age of the bench evidence; **upstream** is the
+latest upstream-tag drift.
+
+**V/L/D** = validate / lint / dry-run, **CI** = the repository's own CI;
+**✔** pass, **✘** fail, **?** unknown, **…** pending. Hover a cell for the full
+state; the checked date links to the per-entry JSON.
 
 <div id="ox-status-banner" class="ox-status-banner" role="status" aria-live="polite"></div>
+<p class="ox-status-hint">Swipe the table sideways →</p>
 <div id="ox-fleet" aria-live="polite">
   <p class="ox-empty">Loading fleet status…</p>
 </div>

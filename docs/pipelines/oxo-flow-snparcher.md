@@ -2,19 +2,20 @@
 title: "Variant calling for non-model organisms: trimming, alignment, per-sample gVCFs, joint genotyping, callable sites, postprocessing and QC dashboard"
 description: "Variant calling for non-model organisms: trimming, alignment, per-sample gVCFs, joint genotyping, callable sites, postprocessing and QC dashboard — the verified (★) entry, genomics, snakemake workflow, 108 rules, 19 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-snparcher</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-snparcher</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Variant calling for non-model organisms: trimming, alignment, per-sample gVCFs, joint genotyping, callable sites, postprocessing and QC dashboard</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--star">★ Verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">variant-calling</span><span class="ox-tag">population-genomics</span><span class="ox-tag">gatk</span><span class="ox-tag">bwa</span><span class="ox-tag">non-model-organisms</span><span class="ox-tag">snakemake</span><span class="ox-tag">deepvariant</span><span class="ox-tag">sra</span><span class="ox-tag">callable-sites</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--star" data-rating-badge="oxo-flow-snparcher">★ Verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">variant-calling</span><span class="ox-tag">population-genomics</span><span class="ox-tag">gatk</span><span class="ox-tag">bwa</span><span class="ox-tag">non-model-organisms</span><span class="ox-tag">snakemake</span><span class="ox-tag ox-tag--more" title="deepvariant · sra · callable-sites">+3</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-snparcher" data-fleet-mode="full"></div>
 <p class="ox-desc">Variant calling for non-model organisms: paired FASTQ reads (or SRA accessions, or external BAMs) are trimmed and filtered with fastp, aligned with BWA-MEM, optionally duplicate-marked with sambamba, and called to per-sample gVCFs with GATK HaplotypeCaller or DeepVariant (low-coverage defaults: -ploidy 2, --min-pruning 1). Optional upstream branches are gated by config keys: joint genotyping (GenomicsDBImport + GenotypeGVCFs, or GLnexus for DeepVariant), GATK hard variant filtration, callable-sites BED (mosdepth/clam coverage + genmap mappability), the postprocess module (clean SNP/indel call sets), the qc module (PLINK PCA/relatedness, ADMIXTURE, interactive dashboard), and a cohort QC metrics report. Two runtime-fan-out branches are ported with the engine&#x27;s output_pattern primitive (oxo-flow &gt;= 0.17): interval scatter (per-interval gVCF calling and per-shard joint genotyping) and the per-region bcftools caller; both default off. Long-contig (CSI) VCF indexing is auto-selected when any reference contig exceeds the 512 Mb TBI limit (long_contig_mode config: auto/true/false), mirroring upstream&#x27;s TBI_MAX_CONTIG_LENGTH decision; the postprocess module (basic/strict filtering, clean SNP/indel sets) follows the same CSI twin pattern.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-snparcher" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow reference_source=/path/to/genome.fa.gz</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v">★ Verified</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v"><span data-rating-badge="oxo-flow-snparcher" data-rating-style="text">★ Verified</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">108</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 8 CPUs / 8 GB per rule (bwa_mem)">up to 8 CPUs / 8 GB per rule (bwa_mem)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
@@ -26,7 +27,7 @@ description: "Variant calling for non-model organisms: trimming, alignment, per-
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2292.1"><code>10.48546/workflowhub.workflow.2292.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">fastp</span><span class="tchip">bwa</span><span class="tchip">samtools</span><span class="tchip">gatk4</span><span class="tchip">picard</span><span class="tchip">sambamba</span><span class="tchip">sra-tools</span><span class="tchip">deepvariant</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="bwa">bwa</span><span class="tchip tchip--more" title="samtools · gatk4 · picard · sambamba · sra-tools · deepvariant · mosdepth · clam · genmap · glnexus · bcftools · vcftools · plink2 · admixture · bedtools · r · python">+17</span></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-snparcher</p>
 </div>

@@ -2,19 +2,20 @@
 title: "RNA-seq: STAR alignment, DESeq2 differential expression and QC"
 description: "RNA-seq: STAR alignment, DESeq2 differential expression and QC — the live-tested (✔) entry, transcriptomics, snakemake workflow, 31 rules, 16 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-rnaseq-star-deseq2</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-rnaseq-star-deseq2</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>RNA-seq: STAR alignment, DESeq2 differential expression and QC</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live">✔ Live-tested · default-path</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">rna-seq</span><span class="ox-tag">differential-expression</span><span class="ox-tag">deseq2</span><span class="ox-tag">star</span><span class="ox-tag">fastp</span><span class="ox-tag">rseqc</span><span class="ox-tag">multiqc</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-rnaseq-star-deseq2" data-rating-coverage="default-path">✔ Live-tested · default-path</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">rna-seq</span><span class="ox-tag">differential-expression</span><span class="ox-tag">deseq2</span><span class="ox-tag">star</span><span class="ox-tag">fastp</span><span class="ox-tag">rseqc</span><span class="ox-tag ox-tag--more" title="multiqc">+1</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-rnaseq-star-deseq2" data-fleet-mode="full"></div>
 <p class="ox-desc">End-to-end RNA-seq differential-expression analysis with STAR and DESeq2: Ensembl reference download, fastp trimming, STAR alignment with gene counts, RSeQC QC + MultiQC, count matrix with technical-replicate collapse, Ensembl biomaRt gene-symbol annotation, and DESeq2 (normalized counts, PCA plots, per-contrast results with ashr shrinkage and MA plots). Every tool is pinned to an exact conda version for reproducibility. Per-unit upstream semantics are ported via the engine metadata binding: the units sheet doubles as the metadata table, so per-unit fastp_adapters/fastp_extra overrides and per-unit SRA accessions (the get_sra auto-feed) resolve per unit with the global config as fallback. Non-default upstream branches are config-gated and off by default: SRA download (get_sra), single-end mode (fastp_se + star_align_se), raw-read alignment (trimming_activate = false), bwa index and samtools faidx.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live">✔ Live-tested · default-path</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-rnaseq-star-deseq2" data-rating-style="text" data-rating-coverage="default-path">✔ Live-tested · default-path</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">31</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 24 CPUs per rule (star_align)">up to 24 CPUs per rule (star_align)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
@@ -25,7 +26,7 @@ description: "RNA-seq: STAR alignment, DESeq2 differential expression and QC —
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2290.1"><code>10.48546/workflowhub.workflow.2290.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">star</span><span class="tchip">fastp</span><span class="tchip">rseqc</span><span class="tchip">gffutils</span><span class="tchip">pandas</span><span class="tchip">multiqc</span><span class="tchip">bioconductor-deseq2</span><span class="tchip">r-stringr</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="star">star</span><span class="tchip" title="fastp">fastp</span><span class="tchip tchip--more" title="rseqc · gffutils · pandas · multiqc · bioconductor-deseq2 · r-stringr · r-ashr · bioconductor-biomart · r-tidyverse · r-dbplyr · sra-tools · bwa · samtools · curl">+14</span></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-rnaseq-star-deseq2</p>
 </div>

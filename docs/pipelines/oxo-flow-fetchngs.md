@@ -2,19 +2,20 @@
 title: "Fetching public sequencing data: FastQ download, metadata and samplesheets"
 description: "Fetching public sequencing data: FastQ download, metadata and samplesheets — the verified (★) entry, genomics, nextflow workflow, 17 rules, 8 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-fetchngs</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-fetchngs</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Fetching public sequencing data: FastQ download, metadata and samplesheets</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--star">★ Verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">sra</span><span class="ox-tag">ena</span><span class="ox-tag">ddbj</span><span class="ox-tag">geo</span><span class="ox-tag">fetch</span><span class="ox-tag">fastq-download</span><span class="ox-tag">samplesheet</span><span class="ox-tag">nf-core</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--star" data-rating-badge="oxo-flow-fetchngs">★ Verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">sra</span><span class="ox-tag">ena</span><span class="ox-tag">ddbj</span><span class="ox-tag">geo</span><span class="ox-tag">fetch</span><span class="ox-tag">fastq-download</span><span class="ox-tag ox-tag--more" title="samplesheet · nf-core">+2</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-fetchngs" data-fleet-mode="full"></div>
 <p class="ox-desc">Fetch metadata and raw FastQ files from public sequence databases (SRA/ENA/DDBJ/GEO). Given a list of database identifiers — run accessions (SRR/ERR/DRR), experiments, studies, biosamples or GEO series — the pipeline retrieves the ENA run metadata, downloads the FastQ files over FTP, validates every download against its ENA md5 sum, and auto-creates a samplesheet plus sample id-mappings and a MultiQC mappings config, ready for downstream nf-core pipelines such as rnaseq, atacseq or taxprofiler.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-fetchngs" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v">★ Verified</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v"><span data-rating-badge="oxo-flow-fetchngs" data-rating-style="text">★ Verified</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">17</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 2 CPUs / 12 GB per rule (download)">up to 2 CPUs / 12 GB per rule (download)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
@@ -26,7 +27,7 @@ description: "Fetching public sequencing data: FastQ download, metadata and samp
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2289.1"><code>10.48546/workflowhub.workflow.2289.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">python</span><span class="tchip">wget</span><span class="tchip">coreutils</span><span class="tchip">curl</span><span class="tchip">sra-tools</span><span class="tchip">pigz</span><span class="tchip">fastq-dl</span><span class="tchip">aspera-cli</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="python">python</span><span class="tchip" title="wget">wget</span><span class="tchip tchip--more" title="coreutils · curl · sra-tools · pigz · fastq-dl · aspera-cli">+6</span></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-fetchngs</p>
 </div>

@@ -670,6 +670,15 @@ a.ox-cta:hover {
   font-weight: 600;
 }
 
+.ox-badge--bad {
+  color: #b42318;
+  border-color: color-mix(in srgb, #b42318 35%, var(--edge));
+  background: color-mix(in srgb, #b42318 8%, var(--panel));
+  font-weight: 600;
+}
+
+[data-md-color-scheme="slate"] .ox-badge--bad { color: #ff9a91; }
+
 .ox-badge--origin {
   border-style: dashed;
 }
@@ -1151,7 +1160,7 @@ a.ox-cta:hover {
   display: inline-block;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.68rem;
-  color: var(--brand);
+  color: var(--brand-deep);
   background: color-mix(in srgb, var(--brand) 9%, transparent);
   border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent);
   border-radius: 999px;
@@ -1231,14 +1240,23 @@ a.ox-cta:hover {
 .ox-glance-tools .k { color: var(--faint); }
 .ox-glance-tools .chips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.3rem;
   margin-top: 0.3rem;
+  overflow-x: auto;
+  padding-bottom: 0.1rem;
+  scrollbar-width: none;
 }
+.ox-glance-tools .chips::-webkit-scrollbar { display: none; }
 .ox-glance-tools .tchip {
+  flex: 0 0 auto;
+  max-width: 9.5rem;
+  overflow: hidden;
   font-size: 0.66rem;
   padding: 0.12rem 0.4rem;
   margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ---- Faceted catalog (2026-09) ---- */
@@ -1460,6 +1478,18 @@ table.ox-params tr:hover td { background: var(--brand-soft); }
 #ox-featured { min-height: 14rem; }
 #ox-chips { min-height: 2.5rem; }
 
+@media (max-width: 44.9375em) {
+  #ox-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #ox-chips::-webkit-scrollbar { display: none; }
+  #ox-chips .ox-chip { flex: 0 0 auto; }
+}
+
 /* ---- touch targets: the chip/pill/tab rows render ~26-27px tall, under
    the 44px recommendation for coarse pointers ---- */
 @media (pointer: coarse) {
@@ -1501,7 +1531,17 @@ details.ox-evidence[open] > summary { color: var(--ink-2); }
   border-left-color: #b42318;
   color: #b42318;
 }
-.ox-status-scroll { overflow-x: auto; }
+.ox-status-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ox-status-hint { display: none; }
+@media (max-width: 44.9375em) {
+  .ox-status-hint {
+    display: block;
+    margin: 0.35rem 0 0.15rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+}
 .ox-status-table {
   border-collapse: collapse;
   width: 100%;
@@ -1517,6 +1557,41 @@ details.ox-evidence[open] > summary { color: var(--ink-2); }
 .ox-status-table thead th { font-weight: 600; }
 .ox-status-table tr.ox-status-bad th,
 .ox-status-table tr.ox-status-bad td { color: #b42318; }
+.ox-status-sub {
+  display: block;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--muted);
+  margin-top: 0.1rem;
+  white-space: normal;
+}
+.ox-status-health {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.3rem;
+  padding: 0.04rem 0.35rem;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.ox-status-health--ok {
+  color: var(--ok-ink);
+  border-color: color-mix(in srgb, var(--ok) 40%, var(--edge));
+  background: color-mix(in srgb, var(--ok) 9%, var(--panel));
+}
+.ox-status-health--bad {
+  color: #b42318;
+  border-color: color-mix(in srgb, #b42318 35%, var(--edge));
+  background: color-mix(in srgb, #b42318 6%, var(--panel));
+}
+.ox-status-health--warn {
+  color: var(--faint);
+  border-style: dashed;
+}
+[data-md-color-scheme="slate"] .ox-status-health--bad { color: #ff9a91; }
 
 .ox-bench-panel {
   margin: 1rem 0;
@@ -1541,7 +1616,29 @@ details.ox-evidence[open] > summary { color: var(--ink-2); }
   line-height: 1.55;
   max-width: 66ch;
   margin: 0.5rem 0 0.2rem;
+  overflow-wrap: break-word;
 }
+.ox-detail-cols .ox-desc.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+.ox-desc-toggle {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-deep);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ox-desc-toggle[hidden] { display: none; }
+.ox-desc-toggle:hover { color: var(--brand); }
 .ox-detail-cols .ox-page-badges { gap: 0.35rem; margin: 0.45rem 0 0.65rem; }
 .ox-page-badges .ox-badge { font-size: 0.58rem; padding: 0.08rem 0.42rem; }
 .ox-tag { font-size: 0.56rem; padding: 0.07rem 0.4rem; }
@@ -1551,7 +1648,7 @@ details.ox-evidence[open] > summary { color: var(--ink-2); }
 .ox-crumb { font-size: 0.68rem; margin-bottom: 0.55rem; }
 .ox-glance { padding: 0.52rem 0.65rem; border-radius: 9px; }
 .ox-glance-title { font-size: 0.54rem; letter-spacing: 0.08em; margin-bottom: 0.28rem; }
-.ox-kv { font-size: 0.64rem; padding: 0.2rem 0; gap: 0.45rem; }
+.ox-kv { font-size: 0.64rem; padding: 0.16rem 0; gap: 0.45rem; }
 .ox-glance .cmd, .ox-glance-tools { font-size: 0.64rem; }
 .ox-glance-tools .tchip { font-size: 0.56rem; padding: 0.08rem 0.32rem; }
 .ox-detail-cols > div:last-child { top: 5.1rem; }
@@ -1638,8 +1735,8 @@ details.ox-evidence[open] > summary { color: var(--ink-2); }
   .ox-detail-cols > div:last-child { position: static; }
 }
 @media (max-width: 44.9375em) {
-  .ox-detail-cols .ox-detail-main h1 { font-size: 1.42rem; }
-  .ox-detail-cols .ox-desc { font-size: 0.87rem; }
+  .ox-detail-cols .ox-detail-main h1 { font-size: 1.3rem; }
+  .ox-detail-cols .ox-desc { font-size: 0.82rem; line-height: 1.5; }
   .ox-glance { padding: 0.55rem 0.65rem; }
 }
 

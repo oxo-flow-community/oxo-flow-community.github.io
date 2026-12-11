@@ -2,19 +2,20 @@
 title: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse"
 description: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse — the live-tested (✔) entry, genome-mining, snakemake workflow, 60 rules, 8 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-bgcflow</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-bgcflow</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">bgc</span><span class="ox-tag">secondary-metabolites</span><span class="ox-tag">antismash</span><span class="ox-tag">genome-mining</span><span class="ox-tag">prokka</span><span class="ox-tag">gtdb</span><span class="ox-tag">mibig</span><span class="ox-tag">snakemake</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-bgcflow">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">bgc</span><span class="ox-tag">secondary-metabolites</span><span class="ox-tag">antismash</span><span class="ox-tag">genome-mining</span><span class="ox-tag">prokka</span><span class="ox-tag">gtdb</span><span class="ox-tag ox-tag--more" title="mibig · snakemake">+2</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-bgcflow" data-fleet-mode="full"></div>
 <p class="ox-desc">End-to-end biosynthetic gene cluster (BGC) analysis of user-provided bacterial genomes: prokka annotation, antiSMASH 7 secondary-metabolite mining with automated database setup, per-genome BGC counts and overview tables, GTDB taxonomy lookup, MIBiG reference table download, BigSCAPE-compatible comparison preparation (symlinks, taxonomy, dataset registry, visualization mapping), and conversion of all result tables into a parquet data warehouse — ready for downstream comparison and exploration.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-bgcflow" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live">✔ Live-tested</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-bgcflow" data-rating-style="text">✔ Live-tested</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">60</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 4 CPUs per rule (antiSMASH)">up to 4 CPUs per rule (antiSMASH)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
@@ -25,7 +26,7 @@ description: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMA
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2296.1"><code>10.48546/workflowhub.workflow.2296.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">prokka</span><span class="tchip">antismash</span><span class="tchip">python</span><span class="tchip">pandas</span><span class="tchip">pyarrow</span><span class="tchip">biopython</span><span class="tchip">requests</span><span class="tchip">alive_progress</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="prokka">prokka</span><span class="tchip" title="antismash">antismash</span><span class="tchip tchip--more" title="python · pandas · pyarrow · biopython · requests · alive_progress">+6</span></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-bgcflow</p>
 </div>

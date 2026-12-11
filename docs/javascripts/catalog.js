@@ -64,13 +64,19 @@
     }[c]));
 
   function cardHTML(p) {
-    const star = p.rating === "live-verified"
-      ? '<span class="ox-badge ox-badge--live">✔ Live-tested</span>'
-      : p.rating === "verified"
-        ? '<span class="ox-badge ox-badge--star">★ Verified</span>'
-        : p.rating === "dry-run-verified"
-          ? '<span class="ox-badge ox-badge--dry">◆ Dry-run verified</span>'
-          : '<span class="ox-badge">☆ Community</span>';
+    const star = (() => {
+      const attrs = ` data-rating-badge="${esc(p.name)}"`;
+      if (p.rating === "live-verified") {
+        return `<span class="ox-badge ox-badge--live"${attrs}>✔ Live-tested</span>`;
+      }
+      if (p.rating === "verified") {
+        return `<span class="ox-badge ox-badge--star"${attrs}>★ Verified</span>`;
+      }
+      if (p.rating === "dry-run-verified") {
+        return `<span class="ox-badge ox-badge--dry"${attrs}>◆ Dry-run verified</span>`;
+      }
+      return `<span class="ox-badge"${attrs}>☆ Community</span>`;
+    })();
     const engBadge = p.engine === "nextflow"
       ? '<span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core</span>'
       : p.engine === "snakemake"
@@ -139,7 +145,7 @@
     const live = P.filter((p) => p.rating === "live-verified").length;
     el.innerHTML = `
       <div class="ox-stat"><div class="v">${P.length}</div><div class="k">workflows</div></div>
-      <div class="ox-stat"><div class="v">${live}/${P.length}</div><div class="k">live-tested</div></div>
+      <div class="ox-stat"><div class="v" id="ox-stat-live" data-registry-live="${live}">${live}/${P.length}</div><div class="k" id="ox-stat-live-label">registry live-tested</div></div>
       <div class="ox-stat"><div class="v">${rules}</div><div class="k">rules</div></div>
       <div class="ox-stat"><div class="v">${tools}</div><div class="k">tools pinned</div></div>
       <p class="ox-stats-note">Ratings are an evidence ladder — ✔ live-tested already includes ★ verified. <a href="/about/curation/">What the ratings mean</a></p>`;
@@ -242,7 +248,14 @@
                    ...(p.tags || []), ...(p.tools || [])]
         .join(" ").toLowerCase();
       const q = state.q.trim().toLowerCase();
-      if (q && !hay.includes(q)) return false;
+      if (q) {
+        if (q.length <= 3) {
+          const tokens = hay.split(/[^a-z0-9+]+/).filter(Boolean);
+          if (!tokens.includes(q)) return false;
+        } else if (!hay.includes(q)) {
+          return false;
+        }
+      }
       if (state.domains.size && !state.domains.has(p.domain)) return false;
       if (state.origins.size && !state.origins.has(p.origin || "curated")) return false;
       if (state.engines.size && !state.engines.has(p.engine)) return false;
@@ -252,27 +265,14 @@
     function apply() {
       const shown = P.filter(matches);
       const filtering = state.q.trim() || state.domains.size || state.origins.size || state.engines.size;
-      if (!filtering) {
-        // Faceted browse: one stacked group per domain — #ox-all stops being
-        // a grid itself so each group owns its card grid (never half-width).
-        grid.classList.remove("ox-cards");
-        const groups = new Map();
-        shown.forEach((p) => {
-          if (!groups.has(p.domain)) groups.set(p.domain, []);
-          groups.get(p.domain).push(p);
-        });
-        grid.innerHTML = [...groups.entries()]
-          .sort((a, b) => a[0].localeCompare(b[0]))
-          .map(([dom, items]) =>
-            `<div class="ox-cards-group">` +
-            `<h3 class="ox-group">${esc(dom)}` +
-            `<span class="ox-group-count">${items.length}</span></h3>` +
-            `<div class="ox-cards">${items.map(cardHTML).join("")}</div></div>`)
-          .join("");
-      } else {
-        grid.classList.add("ox-cards");
-        grid.innerHTML = shown.map(cardHTML).join("");
-      }
+      // One grid, sorted by domain then name. The old per-domain groups
+      // halved the columns and doubled page length; the domain badge on each
+      // card already carries the facet.
+      grid.classList.add("ox-cards");
+      const sorted = [...shown].sort(
+        (a, b) => String(a.domain || "").localeCompare(String(b.domain || ""))
+          || a.name.localeCompare(b.name));
+      grid.innerHTML = sorted.map(cardHTML).join("");
       empty.hidden = shown.length !== 0;
       count.textContent = shown.length === P.length
         ? `${P.length} workflows`

@@ -2,19 +2,20 @@
 title: ERV / transposable-element quantification with four tools on one annotation
 description: ERV / transposable-element quantification with four tools on one annotation — the dry-run verified (◆) entry, transcriptomics, snakemake workflow, 22 rules, 10 tools.
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-erv</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-erv</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>ERV / transposable-element quantification with four tools on one annotation</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--dry">◆ Dry-run verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">erv</span><span class="ox-tag">transposable-elements</span><span class="ox-tag">rna-seq</span><span class="ox-tag">ervmap</span><span class="ox-tag">telescope</span><span class="ox-tag">squire</span><span class="ox-tag">tetranscripts</span><span class="ox-tag">star</span><span class="ox-tag">featurecounts</span><span class="ox-tag">snakemake</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--dry" data-rating-badge="oxo-flow-erv">◆ Dry-run verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">erv</span><span class="ox-tag">transposable-elements</span><span class="ox-tag">rna-seq</span><span class="ox-tag">ervmap</span><span class="ox-tag">telescope</span><span class="ox-tag">squire</span><span class="ox-tag ox-tag--more" title="tetranscripts · star · featurecounts · snakemake">+4</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-erv" data-fleet-mode="full"></div>
 <p class="ox-desc">RNA-seq from FASTQ to a comparable ERV expression table. fastp trims and STAR aligns; four published tools quantify endogenous retroviruses on one RepeatMasker-derived annotation (ERVmap at provirus level from the official 3,220-provirus BED, Telescope and TEtranscripts at locus level, SQuIRE at locus and subfamily level); featureCounts gives gene counts from the same BAMs; the aggregation layer writes a unified long table, per-sample QC and per-subfamily cross-tool evidence. Sample groups (cohorts) are a first-class directory level, and ERVmap is computed here instead of imported, with guards for the BED chromosome-name and contig-order pitfalls. ERVmap is quantified here instead of imported, using the official wrapper&#x27;s STAR parameters and bedtools coverage step. Paired- and single-end layouts are both supported.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-erv" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v">◆ Dry-run verified</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v"><span data-rating-badge="oxo-flow-erv" data-rating-style="text">◆ Dry-run verified</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">22</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v">—</span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
@@ -24,7 +25,7 @@ description: ERV / transposable-element quantification with four tools on one an
 <div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@02ae748</code></span></div>
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-11-05</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">fastp</span><span class="tchip">star</span><span class="tchip">samtools</span><span class="tchip">subread</span><span class="tchip">bedtools</span><span class="tchip">ervmap</span><span class="tchip">telescope</span><span class="tchip">tetranscripts</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="star">star</span><span class="tchip tchip--more" title="samtools · subread · bedtools · ervmap · telescope · tetranscripts · squire · python">+8</span></div></div>
 <p class="cmd">$ oxo-flow pull gh:oxo-flow-community/oxo-flow-erv</p>
 </div>
 </div>

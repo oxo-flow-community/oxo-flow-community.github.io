@@ -48,7 +48,7 @@ extra_javascript:
   # the 0.5 MB pipelines-data.js registry is NOT listed here — catalog.js
   # loads it lazily only on pages that host a catalog mount.
   - javascripts/catalog.js
-  # site.js is the remembered desktop sidebar toggle; status.js only acts on /status/.
+  # site.js adds the top navigation and accessible mobile drawer; status.js only acts on /status/.
   - javascripts/site.js
   - javascripts/fleet-status.js
   - javascripts/status.js
@@ -69,8 +69,8 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Get started: about/getting-started.md
-  - Pipelines: pipelines/index.md
-  - Catalog:
+  - Catalog: pipelines/index.md
+  - Guides:
       - Curation & ratings: about/curation.md
       - Selection: about/selection.md
       - Porting guide: about/porting.md

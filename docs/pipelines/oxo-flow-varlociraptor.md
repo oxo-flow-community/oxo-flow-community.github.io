@@ -2,19 +2,20 @@
 title: Small and structural variant calling with Varlociraptor
 description: Small and structural variant calling with Varlociraptor — the verified (★) entry, genomics, snakemake workflow, 189 rules, 46 tools.
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-varlociraptor</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-varlociraptor</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Small and structural variant calling with Varlociraptor</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--star">★ Verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">variant-calling</span><span class="ox-tag">structural-variants</span><span class="ox-tag">varlociraptor</span><span class="ox-tag">vg</span><span class="ox-tag">freebayes</span><span class="ox-tag">delly</span><span class="ox-tag">pangenome</span><span class="ox-tag">snakemake-workflows</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--star" data-rating-badge="oxo-flow-varlociraptor">★ Verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">variant-calling</span><span class="ox-tag">structural-variants</span><span class="ox-tag">varlociraptor</span><span class="ox-tag">vg</span><span class="ox-tag">freebayes</span><span class="ox-tag">delly</span><span class="ox-tag ox-tag--more" title="pangenome · snakemake-workflows">+2</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-varlociraptor" data-fleet-mode="full"></div>
 <p class="ox-desc">Scenario-driven somatic small and structural variant calling with Varlociraptor: paired-end reads are aligned against the 1000 Genomes human pangenome with vg giraffe, QC&#x27;d with FastQC/MultiQC, covered with mosdepth, and used for freebayes and delly candidate calling; Varlociraptor then estimates alignment properties and calls variants under a tumor scenario (events present + somatic_tumor_high + somatic_tumor_medium, FDR 0.05), FDR is controlled per variant type (SNV/INS/DEL/MNV/BND/INV/DUP/REP) with merge and phred decoding, and the calls are annotated with VEP (LoFtool/REVEL plugins) and dbSNFP/dbSNP, filtered, turned into a 34-column variant table (plus the fusions table joined with arriba annotations, when the group calls fusions) with oncoprint label-sorting, and rendered as interactive datavzrd variant, fusion-call and gene-coverage reports. All reference data (GRCh38 FASTA and GTF, VEP cache/plugins, REVEL scores, known-variants VCFs, HPRC pangenome graph) is downloaded automatically into resources/.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-varlociraptor" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v">★ Verified</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v"><span data-rating-badge="oxo-flow-varlociraptor" data-rating-style="text">★ Verified</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">189</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 64 CPUs / 32 GB per rule (freebayes candidates 48 threads; vg giraffe 64 threads)">up to 64 CPUs / 32 GB per rule (freebayes candidates 48 threa…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
@@ -26,7 +27,7 @@ description: Small and structural variant calling with Varlociraptor — the ver
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2291.1"><code>10.48546/workflowhub.workflow.2291.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">altair</span><span class="tchip">arriba</span><span class="tchip">bcftools</span><span class="tchip">bedtools</span><span class="tchip">biopython</span><span class="tchip">bwa</span><span class="tchip">curl</span><span class="tchip">datavzrd</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="altair">altair</span><span class="tchip" title="arriba">arriba</span><span class="tchip tchip--more" title="bcftools · bedtools · biopython · bwa · curl · datavzrd · delly · ensembl-vep · fastp · fastqc · fgbio · freebayes · gatk4 · gawk · htslib · mosdepth · multiqc · networkx · openpyxl · pandas · parallel · picard · polars · pyarrow · pysam · python · rust-bio-tools · samtools · scikit-learn · sed · siglasso · snpsift · somalier · sra-tools · star · statsmodels · umi_tools · unzip · varlociraptor · vcf2maf · vcflib · vega-lite-cli · vembrane · vg">+44</span></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-varlociraptor</p>
 </div>

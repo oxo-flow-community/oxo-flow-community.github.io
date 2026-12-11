@@ -67,3 +67,18 @@ def test_fleet_workflow_shape():
     names = [step.get("name", "") for step in wf["jobs"]["aggregate"]["steps"]]
     assert names.index("Publish status branch") < names.index(
         "Update upstream digest")
+
+
+def test_pipeline_header_compaction_and_fleet_hooks():
+    page = pathlib.Path("docs/pipelines/oxo-flow-rnaseq.md").read_text()
+    assert '<a href="/pipelines/">Catalog</a>' in page
+    assert 'class="ox-desc-toggle"' in page
+    assert 'data-rating-badge="oxo-flow-rnaseq"' in page
+    assert 'data-rating-style="text"' in page
+    css = pathlib.Path("docs/stylesheets/extra.css").read_text()
+    assert "ox-desc.is-clamped" in css
+    assert "ox-status-sub" in css
+    assert "ox-status-health" in css
+    status_js = pathlib.Path("docs/javascripts/status.js").read_text()
+    assert "ox-status-health" in status_js
+    assert "ox-status-sub" in status_js

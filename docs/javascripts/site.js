@@ -49,6 +49,7 @@
 
     const closeItem = (item) => {
       item.classList.remove("is-open");
+      delete item.dataset.pinned;
       const trigger = item.querySelector(".ox-topnav-trigger");
       const menu = item.querySelector(".ox-topnav-menu");
       if (trigger) trigger.setAttribute("aria-expanded", "false");
@@ -74,6 +75,7 @@
         trigger.type = "button";
         trigger.className = "ox-topnav-link ox-topnav-trigger";
         trigger.setAttribute("aria-expanded", "false");
+        trigger.setAttribute("aria-haspopup", "true");
         trigger.setAttribute("aria-controls", `ox-topnav-menu-${index}`);
         trigger.innerHTML = `${entry.label}<span class="ox-caret" aria-hidden="true">▾</span>`;
         if (entry.items.some((child) => isActive(child.href))) {
@@ -105,11 +107,16 @@
           openItem(item);
         });
         item.addEventListener("mouseleave", () => {
+          if (item.dataset.pinned === "1") return;
           closeTimer = window.setTimeout(() => closeItem(item), 140);
         });
         trigger.addEventListener("click", () => {
-          if (item.classList.contains("is-open")) closeItem(item);
-          else openItem(item);
+          if (item.classList.contains("is-open") && item.dataset.pinned === "1") {
+            closeItem(item);
+          } else {
+            openItem(item);
+            item.dataset.pinned = "1";
+          }
         });
         item.addEventListener("keydown", (event) => {
           if (event.key === "Escape") {
@@ -159,5 +166,106 @@
     const source = header.querySelector(".md-header__source a");
     if (source) source.setAttribute("aria-label", "GitHub repository");
   }
+
+  function setupDescription() {
+    const desc = document.querySelector(".ox-detail-cols .ox-desc");
+    const toggle = document.querySelector(".ox-desc-toggle");
+    if (!desc || !toggle) return;
+    let expanded = false;
+
+    const overflows = () => {
+      desc.classList.add("is-clamped");
+      const result = desc.scrollHeight > desc.clientHeight + 4;
+      if (!result) desc.classList.remove("is-clamped");
+      return result;
+    };
+
+    if (!overflows()) {
+      toggle.hidden = true;
+      return;
+    }
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      expanded = !expanded;
+      desc.classList.toggle("is-clamped", !expanded);
+      toggle.textContent = expanded ? "Show less" : "Read full description";
+      toggle.setAttribute("aria-expanded", String(expanded));
+    });
+    window.addEventListener("resize", () => {
+      if (!expanded && !overflows()) {
+        desc.classList.remove("is-clamped");
+        toggle.hidden = true;
+      } else if (!expanded) {
+        toggle.hidden = false;
+      }
+    });
+  }
+
+  function setupDrawer() {
+    const drawer = document.getElementById("__drawer");
+    const label = document.querySelector(
+      '.md-header label[for="__drawer"], label.md-header__button[for="__drawer"]');
+    const sidebar = document.querySelector(".md-sidebar--primary");
+    if (!drawer || !label || !sidebar) return;
+
+    label.setAttribute("role", "button");
+    label.setAttribute("tabindex", "0");
+    label.setAttribute("aria-label", "Open navigation");
+    label.setAttribute("aria-controls", "__drawer");
+
+    const firstVisible = (selector) =>
+      [...sidebar.querySelectorAll(selector)]
+        .find((candidate) => candidate.offsetParent !== null);
+
+    const focusFirstLink = (attempt = 0) => {
+      if (!drawer.checked) return;
+      // The active page's primary anchor is hidden (its label toggles the
+      // section); focus the first visible top-level link, then any link.
+      const link =
+        firstVisible(".md-nav--primary > .md-nav__list > li > a.md-nav__link")
+        || firstVisible("a.md-nav__link");
+      if (link) {
+        link.focus();
+        return;
+      }
+      if (attempt < 6) {
+        window.setTimeout(() => focusFirstLink(attempt + 1), 100);
+      }
+    };
+
+    const sync = (open, focusFirst) => {
+      label.setAttribute("aria-expanded", String(open));
+      if (open) {
+        sidebar.removeAttribute("inert");
+        if (focusFirst) {
+          window.setTimeout(focusFirstLink, 150);
+        }
+      } else {
+        if (sidebar.contains(document.activeElement)) label.focus();
+        sidebar.setAttribute("inert", "");
+      }
+    };
+    sync(drawer.checked, false);
+    drawer.addEventListener("change", () => sync(drawer.checked, drawer.checked));
+    label.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        drawer.checked = !drawer.checked;
+        drawer.dispatchEvent(new Event("change", { bubbles: true }));
+        sync(drawer.checked, drawer.checked);
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && drawer.checked) {
+        drawer.checked = false;
+        drawer.dispatchEvent(new Event("change", { bubbles: true }));
+        sync(false, false);
+        label.focus();
+      }
+    });
+  }
+
+  setupDescription();
+  setupDrawer();
 
 })();

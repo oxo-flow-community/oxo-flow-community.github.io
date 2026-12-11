@@ -2,19 +2,20 @@
 title: "circRNA detection: four callers with ensemble aggregation"
 description: "circRNA detection: four callers with ensemble aggregation — the live-tested (✔) entry, transcriptomics, oxo-flow workflow, 9 rules, 7 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-circrna</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-circrna</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>circRNA detection: four callers with ensemble aggregation</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live">✔ Live-tested · full-line</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">circrna</span><span class="ox-tag">ciriquant</span><span class="ox-tag">circexplorer2</span><span class="ox-tag">find-circ</span><span class="ox-tag">circrna-finder</span><span class="ox-tag">ensemble</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-circrna" data-rating-coverage="full-line">✔ Live-tested · full-line</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">circrna</span><span class="ox-tag">ciriquant</span><span class="ox-tag">circexplorer2</span><span class="ox-tag">find-circ</span><span class="ox-tag">circrna-finder</span><span class="ox-tag">ensemble</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-circrna" data-fleet-mode="full"></div>
 <p class="ox-desc">Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of calls supported by at least two methods. Indexes and conda environments are built automatically on first run from a single reference_dir; samples are auto-discovered from raw/ with no CSV.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-circrna" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run circrna.oxoflow -j 16</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live">✔ Live-tested · full-line</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-circrna" data-rating-style="text" data-rating-coverage="full-line">✔ Live-tested · full-line</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">9</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 8 threads / 32 GB per rule">up to 8 threads / 32 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
@@ -24,7 +25,7 @@ description: "circRNA detection: four callers with ensemble aggregation — the 
 <div class="ox-kv"><span class="k">Added</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2298.1"><code>10.48546/workflowhub.workflow.2298.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">fastp</span><span class="tchip">ciriquant</span><span class="tchip">circexplorer2</span><span class="tchip">find_circ</span><span class="tchip">circrna_finder</span><span class="tchip">r-base</span><span class="tchip">multiqc</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="ciriquant">ciriquant</span><span class="tchip tchip--more" title="circexplorer2 · find_circ · circrna_finder · r-base · multiqc">+5</span></div></div>
 <p class="cmd">$ oxo-flow pull gh:WangLabCSU/oxo-flow-circrna</p>
 </div>
 </div>

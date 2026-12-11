@@ -2,19 +2,20 @@
 title: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting"
 description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting — the community-listed (☆) entry, cancer genomics, oxo-flow workflow, 78 rules, 19 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-venus</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-venus</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting</h1>
-<div class="ox-page-badges"><span class="ox-badge ">☆ Community</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">tumor-multi-omics</span><span class="ox-tag">wgs</span><span class="ox-tag">wes</span><span class="ox-tag">somatic-calling</span><span class="ox-tag">mutect2</span><span class="ox-tag">copy-number-analysis</span><span class="ox-tag">structural-variants</span><span class="ox-tag">msi</span><span class="ox-tag">mutational-signatures</span><span class="ox-tag">bulk-rna-seq</span><span class="ox-tag">single-cell-rna-seq</span><span class="ox-tag">ecdna</span><span class="ox-tag">neoantigen</span><span class="ox-tag">clinical-report</span><span class="ox-tag">hla</span></div>
+<div class="ox-page-badges"><span class="ox-badge " data-rating-badge="oxo-flow-venus">☆ Community</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">tumor-multi-omics</span><span class="ox-tag">wgs</span><span class="ox-tag">wes</span><span class="ox-tag">somatic-calling</span><span class="ox-tag">mutect2</span><span class="ox-tag">copy-number-analysis</span><span class="ox-tag ox-tag--more" title="structural-variants · msi · mutational-signatures · bulk-rna-seq · single-cell-rna-seq · ecdna · neoantigen · clinical-report · hla">+9</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-venus" data-fleet-mode="full"></div>
 <p class="ox-desc">Tumor multi-omics pipeline covering the full path from raw FASTQ to a cohort clinical report with an auto-generated methods section. DNA chain: BWA-MEM2 alignment with MarkDuplicates and BQSR, Mutect2 somatic SNV/indel calling in paired and tumor-only modes with orientation-bias filtering, CNVkit copy-number profiles, ASCAT purity/ploidy fits, AmpliconSuite ecDNA classification, Manta SVs, MSIsensor MSI and in-house SBS96/COSMIC signature fits, annotated with vep-rs and tiered by CIViC-based clinical interpretation. RNA chain: two-pass STAR + featureCounts bulk RNA-seq with fusion screening, dnbc4tools single-cell counting, and SpecHLA -&gt; VEP -&gt; pVACseq/pVACfuse neoantigen prediction. Cohort reports (TMB, clinical evidence tables, MSI/frameshift and ICB pages) aggregate exactly the runs that executed, per the engine rule_runs checkpoint.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#preview-the-plan">▶ Preview the plan</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-venus" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow dry-run venus.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v">☆ Community</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v"><span data-rating-badge="oxo-flow-venus" data-rating-style="text">☆ Community</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">78</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v">—</span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
@@ -23,7 +24,7 @@ description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and sig
 <div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>v0.5.0</code></span></div>
 <div class="ox-kv"><span class="k">Added</span><span class="v">2026-05-19</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">fastp</span><span class="tchip">fastqc</span><span class="tchip">multiqc</span><span class="tchip">bwa-mem2</span><span class="tchip">picard</span><span class="tchip">gatk4</span><span class="tchip">mutect2</span><span class="tchip">vep-rs</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="fastqc">fastqc</span><span class="tchip tchip--more" title="multiqc · bwa-mem2 · picard · gatk4 · mutect2 · vep-rs · cnvkit · ascat · ampliconsuite · manta · msisensor-pro · star · featurecounts · dnbc4tools · spec-hla · pvacseq · pvacfuse">+17</span></div></div>
 <p class="cmd">$ oxo-flow pull gh:WangLabCSU/oxo-flow-venus</p>
 </div>
 </div>

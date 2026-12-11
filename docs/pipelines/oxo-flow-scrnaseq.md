@@ -2,19 +2,20 @@
 title: "Single-cell RNA-seq: alignment, quantification and QC"
 description: "Single-cell RNA-seq: alignment, quantification and QC — the live-tested (✔) entry, single-cell, nextflow workflow, 46 rules, 22 tools."
 ---
-<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>oxo-flow-scrnaseq</span></div>
+<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-scrnaseq</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Single-cell RNA-seq: alignment, quantification and QC</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">single-cell</span><span class="ox-tag">scrna-seq</span><span class="ox-tag">cellranger</span><span class="ox-tag">cellranger-arc</span><span class="ox-tag">simpleaf</span><span class="ox-tag">alevin-fry</span><span class="ox-tag">kallisto</span><span class="ox-tag">starsolo</span><span class="ox-tag">10x-genomics</span><span class="ox-tag">nf-core</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-scrnaseq">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">single-cell</span><span class="ox-tag">scrna-seq</span><span class="ox-tag">cellranger</span><span class="ox-tag">cellranger-arc</span><span class="ox-tag">simpleaf</span><span class="ox-tag">alevin-fry</span><span class="ox-tag ox-tag--more" title="kallisto · starsolo · 10x-genomics · nf-core">+4</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-scrnaseq" data-fleet-mode="full"></div>
 <p class="ox-desc">Single-cell RNA-seq analysis from raw FASTQ reads to a final MultiQC report, on all six upstream aligner branches of nf-core/scrnaseq 4.2.0: cellranger (default, count or multi with per-modality GEX/VDJ/Ab/BEAM/CRISPR/CMO via the metadata table), simpleaf (upstream default; index + quant + optional QCatch), kallisto/bustools (standard/lamanno/nac), STARsolo (incl. legacy iGenomes index upgrade), and cellrangerarc multiome ATAC+GEX. Shared downstream path: FastQC, mtx→h5ad conversion per aligner, CellBender ambient-RNA background removal (skipped for cellrangerarc, like upstream), sample-wise h5ad concatenation, optional Seurat/SingleCellExperiment export, workflow summary + methods description, MultiQC.</p>
+<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-scrnaseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live">✔ Live-tested</span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-scrnaseq" data-rating-style="text">✔ Live-tested</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">46</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule (Cell Ranger)">up to 12 CPUs / 72 GB per rule (Cell Ranger)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
@@ -26,7 +27,7 @@ description: "Single-cell RNA-seq: alignment, quantification and QC — the live
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2280.1"><code>10.48546/workflowhub.workflow.2280.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip">cellranger</span><span class="tchip">cellranger-arc</span><span class="tchip">simpleaf</span><span class="tchip">alevin-fry</span><span class="tchip">piscem</span><span class="tchip">salmon</span><span class="tchip">qcatch</span><span class="tchip">kallisto-bustools</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="cellranger">cellranger</span><span class="tchip" title="cellranger-arc">cellranger-arc</span><span class="tchip tchip--more" title="simpleaf · alevin-fry · piscem · salmon · qcatch · kallisto-bustools · star · samtools · fastqc · multiqc · scanpy · anndata · cellbender · anndataR · SeuratObject · SingleCellExperiment · rhdf5 · gzip · gawk · python">+20</span></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-scrnaseq</p>
 </div>

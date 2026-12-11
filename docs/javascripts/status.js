@@ -83,13 +83,17 @@
     const entries = fleet.entries || [];
     const rows = entries.map((entry) => {
       const rating = entry.rating || {};
-      const health = entry.health === "ok" ? "" : ` (${entry.health})`;
+      const state = entry.health || "unknown";
+      const healthClass = state === "ok" ? "ok"
+        : state === "failing" ? "bad" : "warn";
       const reason = rating.reason || "";
       const checked = (entry.checked_at || "—").slice(0, 10);
       return [
-        `<tr class="${entry.health === "failing" ? "ox-status-bad" : ""}">`,
+        `<tr class="${state === "failing" ? "ox-status-bad" : ""}">`,
         `<th scope="row"><a href="/pipelines/${esc(entry.name)}/">${esc(entry.name)}</a></th>`,
-        `<td title="${esc(reason)}">${esc(ratingText(entry) + health)}` +
+        `<td title="${esc(reason)}">` +
+          `<span class="ox-status-health ox-status-health--${healthClass}">${esc(state)}</span>` +
+          `${esc(ratingText(entry))}` +
           `<span class="ox-status-sub">live: ${esc(liveText(entry))}</span></td>`,
         `<td title="${esc(checksTitle(entry))}">${esc(checksText(entry))}</td>`,
         `<td>${esc(engineText(entry))}` +
@@ -158,10 +162,18 @@
   if (benchMount) {
     fetch(BENCH_URL, { cache: "no-store" })
       .then((response) => {
+        // No bench branch yet is a normal state, not an error: hide the panel.
+        if (response.status === 404) return null;
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       })
-      .then(renderBench)
+      .then((bench) => {
+        if (!bench) {
+          benchMount.hidden = true;
+          return;
+        }
+        renderBench(bench);
+      })
       .catch(() => {
         benchMount.textContent = "Bench status is unavailable.";
         benchMount.classList.add("ox-status-stale");

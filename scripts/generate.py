@@ -233,11 +233,13 @@ def compute_summary(value):
     return f'<span title="{_esc(text)}">{_esc(short)}</span>'
 
 
-def rating_badge(rating: str, coverage: str = "") -> str:
+def rating_badge(rating: str, coverage: str = "", name: str = "") -> str:
     """Issue #3: evidence tiers — live-tested > dry-run verified > community.
 
     `coverage` (§15 completeness audit) is appended inside the badge for
     ports: full-line / default-path. Originals omit it (no upstream line).
+    `data-rating-badge` lets fleet-status.js replace the registry claim with
+    the fleet-derived one once the status snapshot is available.
     """
     if rating == "live-verified":
         label = "✔ Live-tested"
@@ -256,7 +258,12 @@ def rating_badge(rating: str, coverage: str = "") -> str:
         "verified": "ox-badge--star",
         "dry-run-verified": "ox-badge--dry",
     }.get(rating, "")
-    return f'<span class="ox-badge {cls}">{label}</span>'
+    attrs = ""
+    if name:
+        attrs = f' data-rating-badge="{_esc(name)}"'
+        if coverage in ("full-line", "default-path"):
+            attrs += f' data-rating-coverage="{_esc(coverage)}"'
+    return f'<span class="ox-badge {cls}"{attrs}>{label}</span>'
 
 
 # Shared classification labels (single source — DRY across the hero, the
@@ -272,12 +279,17 @@ ENGINE_BADGE = {
 
 def badge_row(p: dict) -> str:
     """Hero badge strip: evidence rating, origin, engine, subject tags."""
-    star = rating_badge(p.get("rating", "community"), p.get("coverage", ""))
+    star = rating_badge(p.get("rating", "community"), p.get("coverage", ""),
+                        p["name"])
     origin = ORIGIN_TEXT.get(p.get("origin"), ORIGIN_TEXT["curated"])
     eng = ENGINE_BADGE.get(p.get("engine"), "")
-    tags = "".join(
-        f'<span class="ox-tag">{_esc(t)}</span>' for t in (p.get("tags") or [])
-    )
+    all_tags = p.get("tags") or []
+    shown = all_tags[:6]
+    tags = "".join(f'<span class="ox-tag">{_esc(t)}</span>' for t in shown)
+    if len(all_tags) > len(shown):
+        rest = " · ".join(all_tags[len(shown):])
+        tags += (f'<span class="ox-tag ox-tag--more" title="{_esc(rest)}">'
+                 f'+{len(all_tags) - len(shown)}</span>')
     return (f'<div class="ox-page-badges">{star} <span class="ox-badge ox-badge--origin">{origin}</span> '
             f'{eng}{("<span class=ox-tag-sep></span>" + tags) if tags else ""}</div>')
 
@@ -313,10 +325,14 @@ def glance_panel(p: dict) -> str:
         rating_text += f" · {coverage}"
     origin = ORIGIN_TEXT.get(p.get("origin"), ORIGIN_TEXT["curated"])
     eng = ENGINE_BADGE.get(p.get("engine"), "")
+    rating_attrs = f' data-rating-badge="{_esc(p["name"])}" data-rating-style="text"'
+    if coverage in ("full-line", "default-path"):
+        rating_attrs += f' data-rating-coverage="{_esc(coverage)}"'
+    rating_span = f"<span{rating_attrs}>{rating_text}</span>"
     rows = [
         # The "live" success-green is reserved for live-tested — rating rows
         # must not paint ★/◆/☆ with it (evidence-ladder honesty).
-        ("Rating", rating_text, "live" if rating == "live-verified" else ""),
+        ("Rating", rating_span, "live" if rating == "live-verified" else ""),
         ("Rules", str(p.get("rule_count", "—")), ""),
         ("Compute", compute_summary(p.get("compute")), ""),
         ("Engine", eng or "—", ""),
@@ -354,9 +370,15 @@ def glance_panel(p: dict) -> str:
         f'<span class="v{(" " + cls) if cls else ""}">{v}</span></div>'
         for k, v, cls in rows
     )
+    all_tools = p.get("tools") or []
     chips = "".join(
-        f'<span class="tchip">{_esc(t)}</span>' for t in (p.get("tools") or [])[:8]
+        f'<span class="tchip" title="{_esc(t)}">{_esc(t)}</span>'
+        for t in all_tools[:2]
     )
+    if len(all_tools) > 2:
+        chips += (f'<span class="tchip tchip--more" '
+                  f'title="{_esc(" · ".join(all_tools[2:]))}">'
+                  f'+{len(all_tools) - 2}</span>')
     return (
         '<div class="ox-glance">\n'
         '<div class="ox-glance-title">At a glance</div>\n'
@@ -686,7 +708,7 @@ def make_page(p: dict, configs: dict) -> str:
         # No front matter here: main() prepends page_meta() (title +
         # description) — emitting a second block here leaked into the body
         # as <hr/><h2>title: "…"</h2> (and a junk TOC entry) on every page.
-        f'<div class="ox-crumb"><a href="/pipelines/">Pipelines</a> / <span>{_esc(p["name"])}</span></div>',
+        f'<div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>{_esc(p["name"])}</span></div>',
         # The header is ONE raw-HTML block: a raw HTML block ends at the
         # first blank line, so there must be no blank lines inside the
         # grid/columns (live-finding 2026-09-05 — markdown="1" nesting
@@ -698,6 +720,7 @@ def make_page(p: dict, configs: dict) -> str:
         f'<div class="ox-fleet-line" data-fleet-name="{_esc(p["name"])}" '
         'data-fleet-mode="full"></div>',
         f"<p class=\"ox-desc\">{_desc_html(p.get('description', ''))}</p>",
+        '<button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>',
         hero_cta(p, "preview-the-plan" if "dry-run" in p["quickstart"] else "run-it"),
         "</div>",
         "<div>",

@@ -50,6 +50,58 @@
 
   const checked = (entry) => String(entry.checked_at || "").slice(0, 10);
 
+  const TIER = {
+    "live-verified": ["✔ Live-tested", "ox-badge--live"],
+    "verified": ["★ Verified", "ox-badge--star"],
+    "dry-run-verified": ["◆ Dry-run verified", "ox-badge--dry"],
+    "community": ["☆ Community", ""],
+  };
+
+  function paintRating(el, entry) {
+    const tier = (entry.rating || {}).derived || "community";
+    const failing = entry.health === "failing";
+    const coverage = el.getAttribute("data-rating-coverage") || "";
+    const [label, cls] = TIER[tier] || TIER.community;
+    el.textContent = failing
+      ? "✘ Failing"
+      : label + (coverage ? ` · ${coverage}` : "");
+    if (el.getAttribute("data-rating-style") === "text") {
+      el.closest(".v")?.classList.toggle(
+        "live", !failing && tier === "live-verified");
+    } else {
+      el.className = "ox-badge " + (failing ? "ox-badge--bad" : cls);
+    }
+    el.title = `fleet: ${entry.health}; derived: ${tier}; ` +
+      `registry: ${(entry.rating || {}).registry || "—"}; ` +
+      `${live(entry)}; ${upstream(entry)}`;
+    const card = el.closest(".ox-card");
+    if (card) {
+      card.classList.toggle(
+        "live-card", !failing && tier === "live-verified");
+    }
+  }
+
+  function paintRatings(root) {
+    (root || document).querySelectorAll("[data-rating-badge]").forEach((el) => {
+      const entry = byName.get(el.getAttribute("data-rating-badge"));
+      if (entry) paintRating(el, entry);
+    });
+  }
+
+  function paintStats() {
+    const stat = document.getElementById("ox-stat-live");
+    if (!stat || !fleetData) return;
+    const entries = [...byName.values()];
+    const live = entries.filter(
+      (entry) => (entry.rating || {}).derived === "live-verified"
+        && entry.health === "ok").length;
+    stat.textContent = `${live}/${entries.length}`;
+    const label = document.getElementById("ox-stat-live-label");
+    if (label) label.textContent = "fleet live-tested";
+    stat.title = `fleet-derived; registry: ` +
+      `${stat.dataset.registryLive || "?"}/${entries.length}`;
+  }
+
   function badge(entry, compact) {
     const state = health(entry);
     const title = [
@@ -59,7 +111,7 @@
       upstream(entry),
       `checked ${checked(entry)}`,
     ].join(" · ");
-    const text = compact ? state.label.split(" ")[0] : state.label;
+    const text = state.label;
     return `<a class="ox-fleet-badge ox-fleet-badge--${state.cls}" ` +
       `href="/status/" title="${esc(title)}" aria-label="${esc(title)}">` +
       `${text}</a>`;
@@ -124,6 +176,8 @@
   function decorateAll() {
     document.querySelectorAll(
       "[data-fleet-name], [data-fleet-mode='summary']").forEach(decorate);
+    paintRatings(document);
+    paintStats();
   }
 
   fetch(FLEET_URL, { cache: "no-store" })
@@ -146,6 +200,8 @@
             }
             node.querySelectorAll?.(
               "[data-fleet-name], [data-fleet-mode='summary']").forEach(decorate);
+            paintRatings(node);
+            paintStats();
           });
         });
       });
