@@ -226,7 +226,7 @@ SEMANTIC_DIR = ROOT / "scripts" / "semantic_maps"
 # the upstream identity (engine/source/upstream_license) — originals that
 # are written for oxo-flow have no source engine to record.
 COMMON_META = (
-    "name", "title", "description", "origin", "rating", "created",
+    "name", "title", "description", "origin", "created",
     "domain", "tags", "tools", "rule_count", "scope", "excluded",
     "installation", "repo_url", "license",
 )

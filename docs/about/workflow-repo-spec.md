@@ -131,3 +131,14 @@ them is refreshed by the fleet job:
 `python -m scripts.badge_row --repo-dir <clone> --name <name> --write` inserts or
 updates the block. Message text carries an evidence date or an explicit state
 (`stale`, `legacy`, `—`); a failing check is red, never green.
+
+## Metadata ownership
+
+`metadata.json` owns repository facts (`title`, `description`, `origin`, `engine`,
+`source`, `scope`, `excluded`, `tools`, `rule_count`, `installation`, `license`,
+`upstream_license`, `repo_url`, optional `entry`). The site registry owns curation
+(`domain`, `tags`, `created`, `coverage`, `quickstart`, `quickstart_note`, review
+notes). A daily sync opens one bot PR when repo facts differ; it never deletes a
+registry field, never copies `rating` from metadata, and preserves a field that is
+missing from `metadata.json` with a warning. `rating` is derived by the fleet, not
+declared by the repository.

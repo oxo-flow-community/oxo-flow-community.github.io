@@ -1,0 +1,37 @@
+name: sync-registry
+
+on:
+  schedule:
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-registry
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-fleet.txt
+      - name: Fetch the latest fleet snapshot
+        run: |
+          git fetch origin status && git show origin/status/fleet.json > /tmp/fleet.json \
+            || echo '{}' > /tmp/fleet.json
+      - name: Sync metadata into the registry
+        env:
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          python -m scripts.sync_registry \
+            --registry data/pipelines.json \
+            --fleet-file /tmp/fleet.json \
+            --open-pr
