@@ -142,3 +142,17 @@ notes). A daily sync opens one bot PR when repo facts differ; it never deletes a
 registry field, never copies `rating` from metadata, and preserves a field that is
 missing from `metadata.json` with a warning. `rating` is derived by the fleet, not
 declared by the repository.
+
+## Live evidence
+
+A workflow that has passed an end-to-end run may ship the evidence pair under
+`evidence/live/` (see [live testing](live-testing.md)):
+
+```
+evidence/live/<surface-version>-<surface-hash>.json
+evidence/live/<surface-version>-<surface-hash>.report.json
+```
+
+The fleet validates the surface hash, `exit`, engine/date fields, and the report
+SHA-256 before the evidence can back the live-tested rung. A material workflow change
+invalidates it; the status page then shows `stale <date>` until the bench re-runs.

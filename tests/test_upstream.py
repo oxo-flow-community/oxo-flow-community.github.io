@@ -90,6 +90,9 @@ def test_upsert_issue_updates_existing_and_comments_on_transition():
         def list_issues(self, repo, label):
             return [{"number": 7, "body": "old"}]
 
+        def ensure_label(self, repo, label):
+            pass
+
         def update_issue(self, repo, number, body):
             self.calls.append((number, body))
             return {"number": number}
@@ -103,6 +106,39 @@ def test_upsert_issue_updates_existing_and_comments_on_transition():
     assert number == 7
     assert gh.calls == [(7, "new body")]
     assert gh.comments == [(7, "a: current -> behind (2)")]
+
+
+def test_upsert_issue_creates_with_label():
+    class FakeGH:
+        def __init__(self):
+            self.created = None
+
+        def list_issues(self, repo, label):
+            return []
+
+        def ensure_label(self, repo, label):
+            pass
+
+        def create_issue(self, repo, title, body, labels=None):
+            self.created = labels
+            return {"number": 9}
+
+        def comment_issue(self, repo, number, body):
+            pass
+
+    gh = FakeGH()
+    assert upsert_issue(gh, "o/r", "upstream-digest", "title", "body", []) == 9
+    assert gh.created == ["upstream-digest"]
+
+
+def test_digest_escapes_metadata_cells():
+    md = digest_markdown({"entries": [{
+        "name": "@org/team `x` [y](z)",
+        "upstream": {"repo": "o/r", "pinned_tag": "1", "latest_tag": "2",
+                     "state": "behind"}}]})
+    assert "@org/team" not in md
+    assert "`x`" not in md
+    assert "[y](z)" not in md
 
 
 def test_transitions_only_current_to_behind():

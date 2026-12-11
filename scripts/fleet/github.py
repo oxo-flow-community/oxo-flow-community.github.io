@@ -85,9 +85,20 @@ class GitHub:
     def list_issues(self, repo: str, label: str) -> list[dict]:
         return self.get(f"/repos/{repo}/issues?labels={label}&state=open")
 
-    def create_issue(self, repo: str, title: str, body: str) -> dict:
-        return self.request("POST", f"/repos/{repo}/issues",
-                            {"title": title, "body": body})
+    def ensure_label(self, repo: str, label: str) -> None:
+        try:
+            self.request("POST", f"/repos/{repo}/labels",
+                         {"name": label, "color": "ededed"})
+        except urllib.error.HTTPError as exc:
+            if exc.code != 422:
+                raise
+
+    def create_issue(self, repo: str, title: str, body: str,
+                     labels: list[str] | None = None) -> dict:
+        payload = {"title": title, "body": body}
+        if labels:
+            payload["labels"] = labels
+        return self.request("POST", f"/repos/{repo}/issues", payload)
 
     def update_issue(self, repo: str, number: int, body: str) -> dict:
         return self.request("PATCH", f"/repos/{repo}/issues/{number}", {"body": body})

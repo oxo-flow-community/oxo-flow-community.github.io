@@ -56,6 +56,7 @@ jobs:
             plan.json
             engine/
           if-no-files-found: error
+          retention-days: 3
 
   verify:
     needs: plan
@@ -81,21 +82,26 @@ jobs:
       - name: Clone workflow repository
         env:
           GIT_ALLOW_PROTOCOL: https
+          REPO_URL: ${{ matrix.repo_url }}
         run: |
           git -c protocol.ext.allow=never clone --depth 1 \
-            "${{ matrix.repo_url }}" "$RUNNER_TEMP/repo"
+            "$REPO_URL" "$RUNNER_TEMP/repo"
       - name: Verify
+        env:
+          NAME: ${{ matrix.name }}
+          ENGINE_BIN: ${{ matrix.engine_bin }}
+          COMPAT_BIN: ${{ matrix.engine_compat_bin }}
         run: |
           set -euo pipefail
           ARGS=(
-            --name "${{ matrix.name }}"
+            --name "$NAME"
             --repo-dir "$RUNNER_TEMP/repo"
-            --engine-bin "${{ matrix.engine_bin }}"
+            --engine-bin "$ENGINE_BIN"
             --head-sha "$(git -C "$RUNNER_TEMP/repo" rev-parse HEAD)"
-            --out "verdicts/${{ matrix.name }}.json"
+            --out "verdicts/$NAME.json"
           )
-          if [ -n "${{ matrix.engine_compat_bin }}" ]; then
-            ARGS+=(--compat-engine-bin "${{ matrix.engine_compat_bin }}")
+          if [ -n "$COMPAT_BIN" ]; then
+            ARGS+=(--compat-engine-bin "$COMPAT_BIN")
           fi
           python -m scripts.fleet_status verify "${ARGS[@]}"
       - uses: actions/upload-artifact@v4
@@ -103,6 +109,7 @@ jobs:
           name: verdict-${{ matrix.name }}
           path: verdicts/
           if-no-files-found: error
+          retention-days: 3
 
   aggregate:
     needs: [plan, verify]
@@ -136,24 +143,18 @@ jobs:
             --verdicts verdicts \
             --out status-out \
             --engine-json plan.json \
+            --attestations data/attestations.json \
             --generated-at "$(date -u +%FT%TZ)"
       - uses: actions/upload-artifact@v4
         with:
           name: status-out
           path: status-out/
-      - name: Update upstream digest
+          retention-days: 3
+      - name: Fetch the previous fleet snapshot
         if: ${{ github.event.inputs.dry_run != 'true' }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
           git fetch origin status && git show origin/status/fleet.json \
             > /tmp/previous-fleet.json || true
-          ARGS=(--fleet status-out/fleet.json --repo "$GITHUB_REPOSITORY")
-          if [ -s /tmp/previous-fleet.json ]; then
-            ARGS+=(--previous /tmp/previous-fleet.json)
-          fi
-          python -m scripts.fleet_status digest "${ARGS[@]}"
       - name: Publish status branch
         if: ${{ github.event.inputs.dry_run != 'true' }}
         env:
@@ -163,3 +164,15 @@ jobs:
             --status-dir status-out \
             --branch status \
             --message "chore(status): fleet $(date -u +%F)"
+      - name: Update upstream digest
+        if: ${{ always() && github.event.inputs.dry_run != 'true' }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ARGS=(--fleet status-out/fleet.json --repo "$GITHUB_REPOSITORY")
+          if [ -s /tmp/previous-fleet.json ]; then
+            ARGS+=(--previous /tmp/previous-fleet.json)
+          fi
+          python -m scripts.fleet_status digest "${ARGS[@]}"

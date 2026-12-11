@@ -68,7 +68,8 @@ def main(argv: list[str] | None = None) -> int:
     (temp / "bench.json").write_text(json.dumps(heartbeat, indent=2) + "\n")
     token = args.token or os.environ.get("BENCH_TOKEN")
     publish_status_tree(temp, args.branch, "chore(bench): heartbeat",
-                        token=token, force=True)
+                        token=token, force=True,
+                        cwd=pathlib.Path(__file__).resolve().parents[2])
     return 0
 
 

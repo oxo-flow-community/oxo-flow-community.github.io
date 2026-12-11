@@ -47,7 +47,14 @@ def make_mini_repo(tmp_path: pathlib.Path) -> pathlib.Path:
         "name: mini\nchannels: [bioconda]\ndependencies: [samtools=1.20]\n"
     )
     (repo / "README.md").write_text("# mini\n")
-    write_json(repo / "metadata.json", {"name": "mini"})
+    write_json(repo / "metadata.json", {
+        "name": "oxo-flow-mini",
+        "title": "Mini workflow",
+        "description": "A tiny workflow used by the test suite.",
+        "origin": "original",
+        "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mini",
+        "tags": [],
+    })
     (repo / "test" / "fixtures" / "reads.fq").write_text("@r1\nACGT\n+\nIIII\n")
     (repo / "assets" / "ref.fa").write_text(">chr1\nACGT\n")
     return repo

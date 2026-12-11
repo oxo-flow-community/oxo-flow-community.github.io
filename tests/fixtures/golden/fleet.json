@@ -7,46 +7,26 @@
     {
       "checks": {
         "dry_run": {
-          "data": {
-            "checkpoint_preview": {
-              "plan": [
-                {
-                  "name": "a"
-                },
-                {
-                  "name": "b"
-                }
-              ]
-            },
-            "command": "dry-run",
-            "plan_lines": 2
-          },
           "detail": "",
           "state": "pass"
         },
         "lint": {
-          "data": {
-            "command": "lint",
-            "diagnostics": [],
-            "policy": "warnings-accepted"
-          },
           "detail": "",
-          "state": "pass"
+          "errors": 0,
+          "state": "pass",
+          "warnings": 0
         },
         "repo_ci": {
           "state": "unknown"
         },
         "validate": {
-          "data": {
-            "command": "validate",
-            "ok": true
-          },
           "detail": "",
           "state": "pass"
         }
       },
       "engine": {
-        "version": null
+        "asset_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "version": "0.31.0"
       },
       "engine_compat": null,
       "entry": "main.oxoflow",
@@ -81,46 +61,26 @@
     {
       "checks": {
         "dry_run": {
-          "data": {
-            "checkpoint_preview": {
-              "plan": [
-                {
-                  "name": "a"
-                },
-                {
-                  "name": "b"
-                }
-              ]
-            },
-            "command": "dry-run",
-            "plan_lines": 2
-          },
           "detail": "",
           "state": "pass"
         },
         "lint": {
-          "data": {
-            "command": "lint",
-            "diagnostics": [],
-            "policy": "warnings-accepted"
-          },
           "detail": "",
-          "state": "pass"
+          "errors": 0,
+          "state": "pass",
+          "warnings": 0
         },
         "repo_ci": {
           "state": "unknown"
         },
         "validate": {
-          "data": {
-            "command": "validate",
-            "ok": true
-          },
           "detail": "",
           "state": "pass"
         }
       },
       "engine": {
-        "version": null
+        "asset_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "version": "0.31.0"
       },
       "engine_compat": null,
       "entry": "main.oxoflow",

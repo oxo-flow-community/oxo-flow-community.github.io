@@ -18,6 +18,7 @@ from datetime import date
 from scripts.fleet.github import USER_AGENT, GitHub
 from scripts.fleet.registry import load_registry, repo_slug
 from scripts.fleet.security import validate_name, validate_repo_url
+from scripts.fleet.upstream import escape_text
 
 DERIVED_FIELDS = (
     "name", "title", "description", "origin", "engine", "source", "scope",
@@ -117,18 +118,29 @@ def sync_registry(registry: list[dict], metadata_root: pathlib.Path | None = Non
             metadata, head, ref = _metadata_online(gh, repo_url)
         else:
             metadata, head, ref = None, None, None
-        merged, warnings = merge_metadata(entry, metadata or {})
+        identity_ok = bool(metadata) and metadata.get("name") == name and all(
+            str(metadata.get(field) or "").strip() for field in IDENTITY_FIELDS)
+        if identity_ok:
+            identity_ok = validate_repo_url(metadata.get("repo_url"))
+        if not identity_ok:
+            changes.append(f"{name}: metadata identity invalid; not synced")
+            output.append(entry)
+            continue
+        merged, warnings = merge_metadata(entry, metadata)
         for warning in warnings:
             changes.append(f"{name}: {warning}")
-        if metadata and all(str(metadata.get(f) or "").strip() for f in IDENTITY_FIELDS):
+        head_changed = (entry.get("repo_head") or {}).get("sha") != head
+        if head_changed or merged != entry:
             merged["repo_head"] = {"sha": head, "ref": ref}
             merged["synced_at"] = date.today().isoformat()
-            if name in fleet_entries:
-                merged["rating"] = apply_fleet_rating(
-                    entry.get("rating", "community"),
-                    (fleet_entries[name].get("rating") or {}).get("derived", ""),
-                    approved.get(name), policy,
-                )
+        else:
+            merged = dict(entry)
+        if name in fleet_entries:
+            merged["rating"] = apply_fleet_rating(
+                entry.get("rating", "community"),
+                (fleet_entries[name].get("rating") or {}).get("derived", ""),
+                approved.get(name), policy,
+            )
         if merged != entry:
             changes.append(f"{name}: registry fields updated")
         output.append(merged)
@@ -139,10 +151,20 @@ def _git(*args: str) -> None:
     subprocess.run(["git", *args], check=True)
 
 
+def _close_stale_pr() -> None:
+    subprocess.run(["gh", "pr", "close", "bot/registry-sync", "--delete-branch"],
+                   check=False, capture_output=True)
+
+
 def open_pr(changes: list[str]) -> int:
     _git("checkout", "-B", "bot/registry-sync")
     _git("add", "data/pipelines.json", "docs/pipelines",
          "docs/javascripts/pipelines-data.js")
+    diff = subprocess.run(["git", "status", "--porcelain"],
+                          capture_output=True, text=True).stdout.strip()
+    if not diff:
+        _close_stale_pr()
+        return 0
     _git("-c", "user.name=oxo-flow-bot",
          "-c", "user.email=bot@oxo-flow-community.invalid",
          "commit", "-m", "chore(registry): sync workflow metadata")
@@ -150,7 +172,7 @@ def open_pr(changes: list[str]) -> int:
     env = dict(os.environ)
     title = "chore(registry): sync workflow metadata"
     body = "Automated metadata sync from the workflow repositories.\n\n" + "\n".join(
-        f"- {line}" for line in changes)
+        f"- {escape_text(line)}" for line in changes)
     listed = subprocess.run(
         ["gh", "pr", "list", "--head", "bot/registry-sync", "--json", "number",
          "--jq", ".[0].number"],
@@ -200,14 +222,11 @@ def main(argv: list[str] | None = None) -> int:
     if not changes:
         print("no drift")
         if args.open_pr:
-            subprocess.run(
-                ["gh", "pr", "close", "bot/registry-sync", "--delete-branch"],
-                check=False, capture_output=True,
-            )
+            _close_stale_pr()
         return 0
     if args.write:
         pathlib.Path(args.registry).write_text(
-            json.dumps(synced, indent=2) + "\n")
+            json.dumps(synced, indent=1, ensure_ascii=False) + "\n")
         subprocess.run([sys.executable, "scripts/generate.py"], check=True)
     if args.open_pr:
         return open_pr(changes)

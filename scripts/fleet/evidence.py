@@ -46,14 +46,17 @@ def _verified(data: dict, repo_dir: pathlib.Path, surface: Surface) -> bool:
 
 def _summary(data: dict) -> dict:
     return {key: data.get(key) for key in
-            ("date", "engine", "commit", "report_path", "report_sha256")}
+            ("date", "engine", "commit", "surface_hash", "operator",
+             "report_path", "report_sha256")}
 
 
 def load_live(repo_dir: pathlib.Path, surface: Surface,
               attestation: dict | None) -> dict:
     repo_dir = pathlib.Path(repo_dir)
     live_dir = repo_dir / "evidence" / "live"
-    files = sorted(live_dir.glob("*.json")) if live_dir.is_dir() else []
+    files = sorted(path for path in live_dir.glob("*.json")
+                   if not path.name.endswith(".report.json")) \
+        if live_dir.is_dir() else []
     stale = []
     for file in files:
         data = _read(file)

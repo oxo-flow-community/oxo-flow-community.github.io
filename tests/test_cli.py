@@ -83,11 +83,41 @@ def test_run_verify_resolves_metadata_entry(tmp_path, fake_engine):
     assert verdict["entry_source"] == "metadata"
 
 
+def test_run_verify_budget_exhausted_is_unknown(tmp_path, fake_engine, monkeypatch):
+    monkeypatch.setenv("FAKE_MODE", "timeout")
+    repo = make_mini_repo(tmp_path)
+    verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                         head_sha="a" * 40, budget_s=1)
+    assert verdict["checks"]["health"] == "unknown"
+
+
 def test_run_verify_reads_valid_live_evidence(tmp_path, fake_engine):
     repo = make_repo_with_evidence(tmp_path)
     verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
                          head_sha="a" * 40)
     assert verdict["live"]["state"] == "valid"
+
+
+def test_convention_finds_root_non_main_entry(tmp_path, fake_engine):
+    repo = make_mini_repo(tmp_path)
+    (repo / "main.oxoflow").unlink()
+    (repo / "circrna.oxoflow").write_text('[workflow]\nname = "circrna"\n')
+    verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                         head_sha="a" * 40)
+    assert verdict["entry"] == "circrna.oxoflow"
+    assert verdict["entry_source"] == "convention"
+    assert verdict["checks"]["health"] == "ok"
+
+
+def test_run_verify_declared_entry_missing_is_unknown(tmp_path, fake_engine):
+    repo = make_mini_repo(tmp_path)
+    meta = json.loads((repo / "metadata.json").read_text())
+    meta["entry"] = "missing.oxoflow"
+    write_json(repo / "metadata.json", meta)
+    verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                         head_sha="a" * 40)
+    assert verdict["head"]["metadata_valid"] is False
+    assert verdict["checks"]["health"] == "unknown"
 
 
 def test_run_verify_missing_metadata_is_unknown(tmp_path, fake_engine):
@@ -221,6 +251,46 @@ def test_legacy_live_evidence_and_derived_rating(tmp_path):
     assert "verified" in badge["message"]
 
 
+def test_valid_evidence_and_attestation_reach_live_verified(tmp_path):
+    registry = _registry(tmp_path, ["oxo-flow-a"])
+    verdict = _verdict("oxo-flow-a")
+    verdict["live"] = {"state": "valid",
+                       "evidence": {"date": "2026-12-10", "engine": "0.31.0",
+                                    "surface_hash": "sha256:" + "c" * 64,
+                                    "operator": "tester"}}
+    verdicts = _write_verdicts(tmp_path, [verdict])
+    attestations = tmp_path / "attestations.json"
+    write_json(attestations, {
+        "schema_version": 1,
+        "policy": "shadow",
+        "entries": {"oxo-flow-a": {
+            "maintainer": "community-team", "review": "fidelity",
+            "surface_version": 1, "surface_hash": "sha256:" + "c" * 64,
+            "approved_rating": "live-verified"}},
+    })
+    fleet = run_aggregate(registry, verdicts, tmp_path / "out",
+                          attestations_path=attestations,
+                          generated_at="2026-12-11T05:00:00Z",
+                          engine_json={"version": "0.31.0"},
+                          upstream_fixtures={"oxo-flow-a": {"state": "current"}})
+    assert fleet["entries"][0]["rating"]["derived"] == "live-verified"
+
+
+def test_fleet_json_stays_compact(tmp_path):
+    registry = _registry(tmp_path, ["oxo-flow-a"])
+    verdict = _verdict("oxo-flow-a")
+    verdict["checks"]["dry_run"]["data"] = {"plan": ["x" * 1000] * 200}
+    verdicts = _write_verdicts(tmp_path, [verdict])
+    out = tmp_path / "out"
+    run_aggregate(registry, verdicts, out,
+                  generated_at="2026-12-11T05:00:00Z",
+                  engine_json={"version": "0.31.0"},
+                  upstream_fixtures={"oxo-flow-a": {"state": "current"}})
+    payload = (out / "fleet.json").read_text()
+    assert len(payload) < 100_000
+    assert "plan" not in payload
+
+
 def test_unknown_verdict_keeps_registry_rating(tmp_path):
     registry = _registry(tmp_path, ["oxo-flow-a"])
     verdicts = _write_verdicts(tmp_path, [_verdict("oxo-flow-a", health="unknown")])
@@ -282,9 +352,25 @@ def test_auth_header_shape():
     assert auth_header("abc").startswith("AUTHORIZATION: basic ")
 
 
+def test_build_plan_rejects_unsafe_values():
+    with pytest.raises(ValueError):
+        build_plan([{"name": "../evil",
+                     "repo_url": "https://github.com/o/r"}],
+                   engine_bin="engine/oxo-flow", latest="0.31.0")
+    with pytest.raises(ValueError):
+        build_plan([{"name": "oxo-flow-x",
+                     "repo_url": "javascript:alert(1)//github.com/o/r"}],
+                   engine_bin="engine/oxo-flow", latest="0.31.0")
+    with pytest.raises(ValueError):
+        build_plan([{"name": "oxo-flow-x",
+                     "repo_url": "https://github.com/o/r",
+                     "entry": "../x.oxoflow"}],
+                   engine_bin="engine/oxo-flow", latest="0.31.0")
+
+
 def test_plan_includes_pin_and_latest():
-    registry = [{"name": "x", "repo_url": "https://github.com/o/x"}]
-    compat = {"x": {"engine": "0.21.1", "reason": "r", "issue": "i"}}
+    registry = [{"name": "oxo-flow-x", "repo_url": "https://github.com/o/oxo-flow-x"}]
+    compat = {"oxo-flow-x": {"engine": "0.21.1", "reason": "r", "issue": "i"}}
     plan = build_plan(registry, names=[], compat=compat, latest="0.31.0",
                       engine_bin="engine/oxo-flow",
                       pinned_bins={"0.21.1": "engine/0.21.1/oxo-flow"})
@@ -295,11 +381,11 @@ def test_plan_includes_pin_and_latest():
 
 
 def test_plan_filters_names():
-    registry = [{"name": "a", "repo_url": "https://github.com/o/a"},
-                {"name": "b", "repo_url": "https://github.com/o/b"}]
-    plan = build_plan(registry, names=["b"], compat={}, latest="0.31.0",
+    registry = [{"name": "oxo-flow-a", "repo_url": "https://github.com/o/oxo-flow-a"},
+                {"name": "oxo-flow-b", "repo_url": "https://github.com/o/oxo-flow-b"}]
+    plan = build_plan(registry, names=["oxo-flow-b"], compat={}, latest="0.31.0",
                       engine_bin="engine/oxo-flow", pinned_bins={})
-    assert [entry["name"] for entry in plan["matrix"]["include"]] == ["b"]
+    assert [entry["name"] for entry in plan["matrix"]["include"]] == ["oxo-flow-b"]
 
 
 def test_pinned_engine_controls_health(tmp_path, fake_engine_pass, fake_engine_fail):

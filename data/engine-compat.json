@@ -8,5 +8,25 @@
     "engine": "0.31.0",
     "reason": "ci.yml pins v0.31.0 for the 3.12.0 re-port; latest is a compatibility signal only.",
     "issue": "https://github.com/Traitome/oxo-flow/issues"
+  },
+  "oxo-flow-circrna": {
+    "engine": "0.30.1",
+    "reason": "Repo CI pins 0.30.1; latest returns an empty sample domain.",
+    "issue": "https://github.com/Traitome/oxo-flow/issues"
+  },
+  "oxo-flow-ampliseq": {
+    "engine": "0.21.1",
+    "reason": "Repo CI pins 0.21.1; latest fails validate/lint/dry-run with an empty region domain.",
+    "issue": "https://github.com/Traitome/oxo-flow/issues"
+  },
+  "oxo-flow-fetchngs": {
+    "engine": "0.31.0",
+    "reason": "Repo CI pins 0.31.0 for the current re-port.",
+    "issue": "https://github.com/Traitome/oxo-flow/issues"
+  },
+  "oxo-flow-varlociraptor": {
+    "engine": "0.31.0",
+    "reason": "Repo CI pins 0.31.0 for the v6.11.4 re-port.",
+    "issue": "https://github.com/Traitome/oxo-flow/issues"
   }
 }

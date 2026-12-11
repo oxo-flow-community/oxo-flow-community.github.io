@@ -87,8 +87,17 @@ def check_upstream(gh, source: dict, checked_at: str, repo_url: str | None = Non
         return result
 
 
+def escape_text(value) -> str:
+    text = str(value if value is not None else "—")
+    text = text.replace("\r", " ").replace("\n", " ")
+    text = text.replace("|", "\\|").replace("`", "ˋ")
+    text = text.replace("@", "@​")
+    text = text.replace("[", "\\[").replace("]", "\\]")
+    return text
+
+
 def _cell(value) -> str:
-    return str(value if value is not None else "—").replace("|", "\\|")
+    return escape_text(value)
 
 
 def digest_markdown(fleet: dict) -> str:
@@ -121,7 +130,8 @@ def upsert_issue(gh, repo: str, label: str, title: str, body: str,
         number = issues[0]["number"]
         gh.update_issue(repo, number, body)
     else:
-        number = gh.create_issue(repo, title, body)["number"]
+        gh.ensure_label(repo, label)
+        number = gh.create_issue(repo, title, body, labels=[label])["number"]
     for line in transition_lines:
         gh.comment_issue(repo, number, line)
     return number

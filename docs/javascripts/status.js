@@ -25,7 +25,22 @@
       const state = (checks[key] || {}).state || "unknown";
       return `${key.replace("_", "-")} ${state}`;
     });
+    parts.push(`ci ${(checks.repo_ci || {}).state || "unknown"}`);
     return parts.join(" · ");
+  }
+
+  function ratingText(entry) {
+    const rating = entry.rating || {};
+    const derived = rating.derived || rating.registry || "community";
+    if (rating.registry && rating.registry !== derived) {
+      return `${derived} (registry ${rating.registry})`;
+    }
+    return derived;
+  }
+
+  function statusUrl(name) {
+    return "https://raw.githubusercontent.com/oxo-flow-community/" +
+      `oxo-flow-community.github.io/status/status/${encodeURIComponent(name)}.json`;
   }
 
   function upstreamText(entry) {
@@ -40,7 +55,9 @@
     const version = (entry.engine || {}).version || "—";
     const latestState = (entry.engine_compat || {}).latest_state;
     if (!latestState) return version;
-    return `${version} (latest ${latestState === "pass" ? "✔" : "✘"})`;
+    const glyph = latestState === "pass" ? "✔"
+      : latestState === "fail" ? "✘" : "?";
+    return `${version} (latest ${glyph})`;
   }
 
   function liveText(entry) {
@@ -57,15 +74,16 @@
     const rows = entries.map((entry) => {
       const rating = entry.rating || {};
       const health = entry.health === "ok" ? "" : ` (${entry.health})`;
+      const reason = rating.reason || "";
       return [
         `<tr class="${entry.health === "failing" ? "ox-status-bad" : ""}">`,
         `<th scope="row"><a href="/pipelines/${esc(entry.name)}/">${esc(entry.name)}</a></th>`,
-        cell(`${rating.derived || rating.registry || "community"}${health}`),
+        `<td title="${esc(reason)}">${esc(ratingText(entry) + health)}</td>`,
         cell(checksText(entry)),
         cell(engineText(entry)),
         cell(upstreamText(entry)),
         cell(liveText(entry)),
-        cell(entry.checked_at || "—"),
+        `<td><a href="${statusUrl(entry.name)}">${esc(entry.checked_at || "—")}</a></td>`,
         "</tr>",
       ].join("");
     });

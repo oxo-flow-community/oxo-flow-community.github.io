@@ -60,6 +60,7 @@ each map (rule-level vs overview).
   branch. See `docs/about/curation.md` and `docs/status.md`.
 - `python -m scripts.badge_row --repo-dir <clone> --name <name> --write` — insert or
   update the fixed README badge row.
-- The surface hash is derived from `.oxoflow` sources and `envs/` pins only
-  (comments, indentation, README, and metadata edits do not change it); live evidence
-  is bound to that hash.
+- The surface hash is derived from `.oxoflow` sources and `envs/` pins. TOML-parseable
+  sources normalize comments/indentation; non-TOML fragments use a conservative text
+  fallback (formatting edits there can invalidate evidence). README/metadata are
+  excluded, and live evidence is bound to the hash.

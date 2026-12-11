@@ -74,7 +74,10 @@ def test_surface_ignores_envs_documentation(tmp_path):
 
 
 def test_real_staging_repos_hash_without_error():
-    repos = [p for p in pathlib.Path("../staging").iterdir() if p.is_dir()]
+    root = pathlib.Path("../staging")
+    if not root.is_dir():
+        pytest.skip("staging clones not present (CI)")
+    repos = [p for p in root.iterdir() if p.is_dir()]
     if not repos:
         pytest.skip("staging clones not present (CI)")
     for repo in repos:

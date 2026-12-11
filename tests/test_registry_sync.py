@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from scripts.fleet.security import validate_name, validate_repo_url
-from scripts.sync_registry import apply_fleet_rating, merge_metadata
+from scripts.sync_registry import apply_fleet_rating, merge_metadata, sync_registry
+from tests.helpers import write_json
 
 
 def test_merge_updates_derived_and_preserves_editorial():
@@ -47,6 +48,39 @@ def test_security_validators_reject_injection():
     assert validate_repo_url("https://github.com/o/r")
     assert not validate_repo_url("javascript:alert(1)//github.com/o/r")
     assert not validate_repo_url("ext::sh -c 'id' github.com/o/r")
+
+
+def test_sync_is_idempotent_and_skips_invalid_identity(tmp_path):
+    entry = {
+        "name": "oxo-flow-mini",
+        "title": "old",
+        "description": "d",
+        "origin": "original",
+        "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mini",
+        "rating": "verified",
+        "domain": "d",
+    }
+    meta_dir = tmp_path / "meta" / "oxo-flow-mini"
+    write_json(meta_dir / "metadata.json", {
+        "name": "oxo-flow-mini",
+        "title": "new",
+        "description": "d",
+        "origin": "original",
+        "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mini",
+    })
+    once, changes = sync_registry([entry], metadata_root=tmp_path / "meta")
+    assert once[0]["title"] == "new"
+    assert changes
+
+    twice, changes2 = sync_registry(once, metadata_root=tmp_path / "meta")
+    assert twice == once
+    assert changes2 == []
+
+    write_json(meta_dir / "metadata.json", {"name": "oxo-flow-mini",
+                                           "title": "new"})
+    skipped, changes3 = sync_registry([entry], metadata_root=tmp_path / "meta")
+    assert skipped[0] == entry
+    assert "not synced" in " ".join(changes3)
 
 
 def test_fleet_rating_only_on_approved_match():

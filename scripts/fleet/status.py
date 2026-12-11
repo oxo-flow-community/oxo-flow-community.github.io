@@ -1,9 +1,7 @@
 """Assemble the machine-readable status entries and fleet aggregate."""
 from __future__ import annotations
 
-from dataclasses import asdict
-
-from scripts.fleet.checks import Checks
+from scripts.fleet.checks import Checks, check_payload
 from scripts.fleet.rating import Rating
 from scripts.fleet.surface import Surface
 
@@ -47,9 +45,10 @@ def build_entry_status(
         "engine": engine,
         "engine_compat": engine_compat,
         "checks": {
-            "validate": asdict(checks.validate),
-            "lint": asdict(checks.lint),
-            "dry_run": asdict(checks.dry_run),
+            "validate": check_payload(checks.validate),
+            "lint": check_payload(checks.lint, errors=checks.errors,
+                                  warnings=checks.warnings),
+            "dry_run": check_payload(checks.dry_run),
             "repo_ci": repo_ci,
         },
         "surface": surface_payload,

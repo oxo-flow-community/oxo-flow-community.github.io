@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import subprocess
 from dataclasses import dataclass, field
@@ -14,6 +15,20 @@ class CheckResult:
     detail: str = ""
     data: dict = field(default_factory=dict)
     at: str = ""
+
+
+def check_payload(result: CheckResult, *, errors: int | None = None,
+                  warnings: int | None = None) -> dict:
+    """Compact status payload: counts, never the raw lint/plan dump."""
+    payload = {"state": result.state, "detail": result.detail, "at": result.at}
+    for key in ("plan_lines", "policy"):
+        if key in result.data:
+            payload[key] = result.data[key]
+    if errors is not None:
+        payload["errors"] = errors
+    if warnings is not None:
+        payload["warnings"] = warnings
+    return payload
 
 
 @dataclass(frozen=True)
@@ -70,6 +85,12 @@ def _result(proc, error: str, *, parse: bool = True) -> tuple[CheckResult, dict 
     return CheckResult(state, detail, data or {}, at), data
 
 
+def _ensure_executable(engine: pathlib.Path) -> None:
+    """Artifact upload/download strips the execute bit; restore it before running."""
+    if engine.is_file() and not os.access(engine, os.X_OK):
+        engine.chmod(engine.stat().st_mode | 0o111)
+
+
 def run_checks(
     repo_dir: pathlib.Path,
     entry: str,
@@ -77,6 +98,8 @@ def run_checks(
     timeout_s: int = 300,
 ) -> Checks:
     repo_dir = pathlib.Path(repo_dir)
+    engine = pathlib.Path(engine)
+    _ensure_executable(engine)
     engine = str(engine)
 
     info_proc, info_error = _run([engine, "info", entry, "--json"], repo_dir, timeout_s)

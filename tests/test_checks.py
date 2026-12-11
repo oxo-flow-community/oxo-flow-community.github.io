@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from scripts.fleet.checks import run_checks
+from scripts.fleet.checks import CheckResult, check_payload, run_checks
 from tests.helpers import make_mini_repo
 
 
@@ -36,6 +36,12 @@ def test_missing_engine_is_unknown(tmp_path):
     assert checks.health == "unknown"
 
 
+def test_non_executable_engine_is_chmodded(tmp_path, fake_engine):
+    fake_engine.chmod(0o644)
+    checks = run_checks(make_mini_repo(tmp_path), "main.oxoflow", fake_engine)
+    assert checks.health == "ok"
+
+
 def test_no_samples_flag_when_workflow_has_no_sample_groups(tmp_path, fake_engine, monkeypatch):
     monkeypatch.setenv("FAKE_SAMPLE_GROUPS", "[]")
     monkeypatch.setenv("FAKE_ARGV_LOG", str(tmp_path / "argv.log"))
@@ -44,6 +50,17 @@ def test_no_samples_flag_when_workflow_has_no_sample_groups(tmp_path, fake_engin
     dry = [line for line in (tmp_path / "argv.log").read_text().splitlines()
            if "dry-run" in line]
     assert dry and "--samples" not in dry[0]
+
+
+def test_check_payload_omits_raw_output():
+    result = CheckResult("pass", "", {"diagnostics": [{"message": "x" * 10000}],
+                                      "plan_lines": 3,
+                                      "policy": "warnings-accepted"}, "now")
+    payload = check_payload(result, errors=0, warnings=1)
+    assert "diagnostics" not in payload
+    assert payload["plan_lines"] == 3
+    assert payload["errors"] == 0
+    assert payload["warnings"] == 1
 
 
 def test_samples_flag_uses_first_group(tmp_path, fake_engine, monkeypatch):

@@ -34,4 +34,5 @@ jobs:
           python -m scripts.sync_registry \
             --registry data/pipelines.json \
             --fleet-file /tmp/fleet.json \
+            --write \
             --open-pr

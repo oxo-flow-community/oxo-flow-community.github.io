@@ -13,12 +13,12 @@ import os
 import pathlib
 import subprocess
 import sys
-from dataclasses import asdict
+import time
 from datetime import date, datetime, timezone
 
 from scripts.fleet.attestations import load_attestations, valid_attestation
 from scripts.fleet.badges import live_badge, rating_badge, upstream_badge
-from scripts.fleet.checks import CheckResult, Checks, run_checks
+from scripts.fleet.checks import CheckResult, Checks, check_payload, run_checks
 import scripts.fleet.engine as engine_mod
 from scripts.fleet.engine import EngineError, parse_engine_version
 from scripts.fleet.evidence import load_live
@@ -26,7 +26,12 @@ from scripts.fleet.github import GitHub
 from scripts.fleet.publish import publish_status_tree
 from scripts.fleet.rating import RatingInputs, derive_rating
 from scripts.fleet.registry import load_registry, repo_slug
-from scripts.fleet.security import validate_name, validate_repo_url
+from scripts.fleet.security import (
+    validate_engine_version,
+    validate_entry_path,
+    validate_name,
+    validate_repo_url,
+)
 from scripts.fleet.status import build_entry_status, build_fleet
 from scripts.fleet.surface import Surface, compute_surface
 from scripts.fleet.upstream import (check_upstream, digest_markdown, transitions,
@@ -61,18 +66,26 @@ def _read_metadata(repo_dir: pathlib.Path) -> dict | None:
 
 def _resolve_entry(repo_dir: pathlib.Path, entry: str | None,
                    metadata: dict | None) -> tuple[str | None, str]:
-    if entry and (repo_dir / entry).is_file():
-        return entry, "cli"
+    if entry:
+        if not validate_entry_path(entry):
+            raise ValueError(f"unsafe entry path: {entry!r}")
+        if (repo_dir / entry).is_file():
+            return entry, "cli"
     meta_entry = (metadata or {}).get("entry")
-    if meta_entry and (repo_dir / meta_entry).is_file():
-        return meta_entry, "metadata"
+    if meta_entry:
+        if not validate_entry_path(meta_entry):
+            return None, "metadata"
+        if (repo_dir / meta_entry).is_file():
+            return meta_entry, "metadata"
+        # A declared entry that has moved is authoritative: unknown, not a
+        # silent validation of some other workflow file.
+        return None, "metadata"
     if (repo_dir / "main.oxoflow").is_file():
         return "main.oxoflow", "convention"
     root = sorted(p for p in repo_dir.glob("*.oxoflow") if p.name != "main.oxoflow")
     if root:
         return root[0].name, "convention"
-    workflow = sorted(repo_dir.glob("workflow/*.oxoflow")) + sorted(
-        repo_dir.glob("workflow/*.toml"))
+    workflow = sorted(repo_dir.glob("workflow/*.oxoflow"))
     if workflow:
         return workflow[0].relative_to(repo_dir).as_posix(), "convention"
     return None, "convention"
@@ -115,7 +128,16 @@ def build_plan(registry: list[dict], *, names: list[str] | None = None,
     for entry in registry:
         if selected and entry["name"] not in selected:
             continue
+        if not validate_name(entry.get("name")):
+            raise ValueError(f"unsafe workflow name: {entry.get('name')!r}")
+        if not validate_repo_url(entry.get("repo_url")):
+            raise ValueError(f"unsafe repository URL: {entry.get('repo_url')!r}")
+        declared = entry.get("entry") or ""
+        if declared and not validate_entry_path(declared):
+            raise ValueError(f"unsafe entry path: {declared!r}")
         pin = (compat.get(entry["name"]) or {}).get("engine")
+        if pin and not validate_engine_version(pin):
+            raise ValueError(f"unsafe engine pin: {pin!r}")
         version = pin or latest
         item = {
             "name": entry["name"],
@@ -205,7 +227,8 @@ def seed_attestations(registry: list[dict], download_root: pathlib.Path,
 def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
                head_sha: str, entry: str | None = None,
                head_ref: str = "main", repo_url: str | None = None,
-               compat_engine_bin: pathlib.Path | None = None) -> dict:
+               compat_engine_bin: pathlib.Path | None = None,
+               budget_s: int = 1200) -> dict:
     if not validate_name(name):
         raise ValueError(f"unsafe workflow name: {name!r}")
     repo_dir = pathlib.Path(repo_dir)
@@ -217,10 +240,23 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
     if repo_url is not None and not validate_repo_url(repo_url):
         raise ValueError(f"unsafe repository URL: {repo_url!r}")
 
-    if metadata_valid:
-        checks = run_checks(repo_dir, resolved, engine_bin)
+    deadline = time.monotonic() + budget_s
+
+    def command_timeout() -> int:
+        left = deadline - time.monotonic()
+        if left <= 1:
+            return 0
+        return max(1, min(300, int(left // 4)))
+
+    if metadata_valid and command_timeout() > 0:
+        checks = run_checks(repo_dir, resolved, engine_bin,
+                            timeout_s=command_timeout())
         surface = compute_surface(repo_dir)
         live = load_live(repo_dir, surface, None)
+    elif metadata_valid:
+        checks = _unknown_checks()
+        surface = compute_surface(repo_dir)
+        live = {"state": "missing", "evidence": None}
     else:
         checks = _unknown_checks()
         surface = None
@@ -228,8 +264,11 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
 
     engine_version = _engine_version(engine_bin)
     engine_compat = None
-    if compat_engine_bin is not None and resolved:
-        latest = run_checks(repo_dir, resolved, compat_engine_bin)
+    if (compat_engine_bin is not None and resolved
+            and deadline - time.monotonic() > 60):
+        latest = run_checks(repo_dir, resolved, compat_engine_bin,
+                            timeout_s=max(1, min(300, int(
+                                (deadline - time.monotonic()) // 4))))
         engine_compat = {
             "pinned": engine_version,
             "latest_state": {"ok": "pass", "failing": "fail",
@@ -249,9 +288,10 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
         "engine_compat": engine_compat,
         "checks": {
             "health": checks.health,
-            "validate": asdict(checks.validate),
-            "lint": asdict(checks.lint),
-            "dry_run": asdict(checks.dry_run),
+            "validate": check_payload(checks.validate),
+            "lint": check_payload(checks.lint, errors=checks.errors,
+                                  warnings=checks.warnings),
+            "dry_run": check_payload(checks.dry_run),
         },
         "surface": None if surface is None else {
             "version": surface.version, "hash": surface.hash},
@@ -315,14 +355,17 @@ def _repo_ci(gh, entry: dict, verdict: dict) -> dict:
         return {"state": "unknown"}
     runs = data.get("check_runs") or []
     if not runs:
-        return {"state": "unknown"}
+        return {"state": "unknown", "sha": sha}
+    url = next((run.get("html_url") for run in runs if run.get("html_url")),
+               None)
     if any(run.get("status") in ("queued", "in_progress") for run in runs):
-        return {"state": "pending"}
-    if any(run.get("conclusion") == "failure" for run in runs):
-        return {"state": "fail"}
+        return {"state": "pending", "url": url, "sha": sha}
+    if any(run.get("conclusion") in ("failure", "timed_out", "cancelled")
+           for run in runs):
+        return {"state": "fail", "url": url, "sha": sha}
     if all(run.get("conclusion") == "success" for run in runs):
-        return {"state": "pass"}
-    return {"state": "unknown"}
+        return {"state": "pass", "url": url, "sha": sha}
+    return {"state": "unknown", "url": url, "sha": sha}
 
 
 def _dump(path: pathlib.Path, data) -> None:
@@ -334,8 +377,10 @@ def run_aggregate(registry_path, verdicts_dir, out_dir,
                   attestations_path=None, generated_at: str | None = None,
                   engine_json: dict | None = None,
                   upstream_fixtures: dict | None = None,
-                  policy: str | None = None, gh=None) -> dict:
+                  policy: str | None = None, gh=None,
+                  deadline_s: int = 1200) -> dict:
     generated_at = generated_at or _now()
+    started = time.monotonic()
     registry = load_registry(registry_path)
     attestations = load_attestations(attestations_path)
     policy = policy or attestations.get("policy", "shadow")
@@ -351,19 +396,29 @@ def run_aggregate(registry_path, verdicts_dir, out_dir,
     entries = []
     for registry_entry in registry:
         name = registry_entry["name"]
+        if not validate_name(name):
+            raise ValueError(f"unsafe workflow name: {name!r}")
+        if not validate_repo_url(registry_entry.get("repo_url", "")):
+            raise ValueError(
+                f"unsafe repository URL for {name}: "
+                f"{registry_entry.get('repo_url')!r}")
         verdict = verdicts.get(name) or _synthetic_verdict(registry_entry)
         checks = _checks_from_payload(verdict.get("checks"))
         surface = _surface_from(verdict.get("surface"))
         info = verdict.get("info")
+        over_budget = (time.monotonic() - started) > deadline_s
         upstream = (upstream_fixtures or {}).get(name)
         if upstream is None:
             source = registry_entry.get("source")
-            if gh is not None and source:
+            if gh is not None and source and not over_budget:
                 upstream = check_upstream(
                     gh, source, generated_at,
                     repo_url=registry_entry.get("repo_url"),
                     expected_license=registry_entry.get("upstream_license"),
                 )
+            elif over_budget:
+                upstream = {"state": "error", "detail": "aggregate deadline",
+                            "checked_at": generated_at}
             else:
                 upstream = {"state": "untracked", "checked_at": generated_at}
         live = verdict.get("live") or {"state": "missing", "evidence": None}
@@ -385,13 +440,16 @@ def run_aggregate(registry_path, verdicts_dir, out_dir,
             attested_surface_ok=attestation is not None,
             live_valid=live.get("state") == "valid",
         ))
+        merged_engine = {**engine, **{
+            key: value for key, value in (verdict.get("engine") or {}).items()
+            if value is not None}}
         entry_status = build_entry_status(
             name=name,
             repo_url=registry_entry.get("repo_url", ""),
             entry=verdict.get("entry", ""),
             entry_source=verdict.get("entry_source", "registry"),
             head=verdict.get("head") or {},
-            engine=verdict.get("engine") or engine,
+            engine=merged_engine,
             checks=checks,
             surface=surface,
             info=info,
@@ -399,7 +457,8 @@ def run_aggregate(registry_path, verdicts_dir, out_dir,
             live=live,
             rating=rating,
             registry_rating=registry_entry.get("rating", "community"),
-            repo_ci=_repo_ci(gh, registry_entry, verdict),
+            repo_ci=_repo_ci(None if over_budget else gh, registry_entry,
+                             verdict),
             engine_compat=verdict.get("engine_compat"),
             checked_at=generated_at,
         )
@@ -554,7 +613,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"aggregated {len(fleet['entries'])} entries into {args.out}")
         return 0
     publish_status_tree(pathlib.Path(args.status_dir), args.branch,
-                        args.message, token=args.token or os.environ.get("BENCH_TOKEN"))
+                        args.message,
+                        token=args.token or os.environ.get("GITHUB_TOKEN"))
     print(f"published {args.status_dir} -> {args.branch}")
     return 0
 
