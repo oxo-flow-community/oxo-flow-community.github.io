@@ -18,15 +18,25 @@
     }[c]));
 
   const cell = (value) => `<td>${esc(value)}</td>`;
+  const CHECK_SYMBOL = { pass: "✔", fail: "✘", pending: "…", unknown: "?" };
+  const sym = (state) => CHECK_SYMBOL[state] || "?";
 
   function checksText(entry) {
     const checks = entry.checks || {};
-    const parts = ["validate", "lint", "dry_run"].map((key) => {
+    return [
+      `V${sym((checks.validate || {}).state)}`,
+      `L${sym((checks.lint || {}).state)}`,
+      `D${sym((checks.dry_run || {}).state)}`,
+      `CI${sym((checks.repo_ci || {}).state)}`,
+    ].join(" ");
+  }
+
+  function checksTitle(entry) {
+    const checks = entry.checks || {};
+    return ["validate", "lint", "dry_run"].map((key) => {
       const state = (checks[key] || {}).state || "unknown";
       return `${key.replace("_", "-")} ${state}`;
-    });
-    parts.push(`ci ${(checks.repo_ci || {}).state || "unknown"}`);
-    return parts.join(" · ");
+    }).concat(`ci ${(checks.repo_ci || {}).state || "unknown"}`).join(" · ");
   }
 
   function ratingText(entry) {
@@ -75,24 +85,25 @@
       const rating = entry.rating || {};
       const health = entry.health === "ok" ? "" : ` (${entry.health})`;
       const reason = rating.reason || "";
+      const checked = (entry.checked_at || "—").slice(0, 10);
       return [
         `<tr class="${entry.health === "failing" ? "ox-status-bad" : ""}">`,
         `<th scope="row"><a href="/pipelines/${esc(entry.name)}/">${esc(entry.name)}</a></th>`,
-        `<td title="${esc(reason)}">${esc(ratingText(entry) + health)}</td>`,
-        cell(checksText(entry)),
-        cell(engineText(entry)),
-        cell(upstreamText(entry)),
-        cell(liveText(entry)),
-        `<td><a href="${statusUrl(entry.name)}">${esc(entry.checked_at || "—")}</a></td>`,
+        `<td title="${esc(reason)}">${esc(ratingText(entry) + health)}` +
+          `<span class="ox-status-sub">live: ${esc(liveText(entry))}</span></td>`,
+        `<td title="${esc(checksTitle(entry))}">${esc(checksText(entry))}</td>`,
+        `<td>${esc(engineText(entry))}` +
+          `<span class="ox-status-sub">upstream: ${esc(upstreamText(entry))}</span></td>`,
+        `<td><a href="${statusUrl(entry.name)}">${esc(checked)}</a></td>`,
         "</tr>",
       ].join("");
     });
     mount.innerHTML =
       '<div class="ox-status-scroll"><table class="ox-status-table">' +
-      "<thead><tr><th scope=\"col\">Workflow</th><th scope=\"col\">Rating</th>" +
-      "<th scope=\"col\">Checks</th><th scope=\"col\">Engine</th>" +
-      "<th scope=\"col\">Upstream</th><th scope=\"col\">Live evidence</th>" +
-      "<th scope=\"col\">Checked</th></tr></thead><tbody>" +
+      "<thead><tr><th scope=\"col\">Workflow</th>" +
+      "<th scope=\"col\">Rating / live</th><th scope=\"col\">Checks</th>" +
+      "<th scope=\"col\">Engine / upstream</th><th scope=\"col\">Checked</th>" +
+      "</tr></thead><tbody>" +
       rows.join("") +
       "</tbody></table></div>";
     if (banner) {

@@ -11,7 +11,9 @@ def test_status_page_mount_and_nav():
     mk = pathlib.Path("mkdocs.yml").read_text()
     assert "status.md" in mk
     assert "javascripts/status.js" in mk
+    assert "javascripts/site.js" in mk
     assert "superpowers/" in mk
+    assert "Legend" in page
     assert "ox-bench" in page
     js = pathlib.Path("docs/javascripts/status.js").read_text()
     assert "BENCH_URL" in js

@@ -13,6 +13,10 @@ Every catalog workflow is re-checked daily against the released engine. This pag
 fetches the latest machine-readable snapshot from the `status` branch; a badge only
 claims what its evidence supports.
 
+Legend: **V/L/D** = validate / lint / dry-run, **CI** = the repository's own CI;
+**✔** pass, **✘** fail, **?** unknown, **…** pending. Hover a cell for the full state;
+the checked date links to the per-entry JSON.
+
 <div id="ox-status-banner" class="ox-status-banner" role="status" aria-live="polite"></div>
 <div id="ox-fleet" aria-live="polite">
   <p class="ox-empty">Loading fleet status…</p>

@@ -48,7 +48,8 @@ extra_javascript:
   # the 0.5 MB pipelines-data.js registry is NOT listed here — catalog.js
   # loads it lazily only on pages that host a catalog mount.
   - javascripts/catalog.js
-  # status.js only acts on the /status/ page (it exits without #ox-fleet).
+  # site.js is the remembered desktop sidebar toggle; status.js only acts on /status/.
+  - javascripts/site.js
   - javascripts/status.js
 
 markdown_extensions:

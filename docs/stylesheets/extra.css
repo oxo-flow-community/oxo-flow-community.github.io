@@ -1548,3 +1548,18 @@ details.ox-evidence[open] > summary { color: var(--ink-2); }
   font-size: .85rem;
 }
 .ox-bench-panel.ox-status-stale { color: #b42318; border-left-color: #b42318; }
+
+/* Desktop sidebar collapse (remembered by site.js) */
+.ox-sidebar-toggle { display: none; }
+@media screen and (min-width: 76.25em) {
+  .ox-sidebar-toggle { display: inline-flex; }
+  body.ox-sidebar-collapsed .md-sidebar--primary { display: none; }
+  body.ox-sidebar-collapsed .md-content { max-width: none; }
+  body.ox-sidebar-collapsed .md-main__inner { max-width: none; }
+}
+.ox-status-sub {
+  display: block;
+  font-size: .72rem;
+  opacity: .72;
+  margin-top: .1rem;
+}
