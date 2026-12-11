@@ -51,7 +51,10 @@ To list a workflow that lives **in your own repository**:
    for the schema — name, title, origin, domain, tags, tools, rule count,
    installation notes, repository URL, license).
 3. Open a pull request to this repository. Entries are checked with
-   `validate` + `dry-run` before they are merged.
+   `validate` + `dry-run` before they are merged; after merge the fleet adds
+   the workflow to its matrix and publishes checks, status and badges. The
+   full checklist (attestation, engine pin, first fleet run) is in
+   [Operating the catalog](operations.md#add-a-workflow).
 
 Workflows the community team maintains directly live in the
 [oxo-flow-community organization](https://github.com/oxo-flow-community)

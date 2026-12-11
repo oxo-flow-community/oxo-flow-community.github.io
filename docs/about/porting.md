@@ -916,7 +916,6 @@ registry (`data/pipelines.json` in the site repo). Catalog v2 fields:
   "name": "oxo-flow-rnaseq",
   "title": "RNA-seq: alignment, quantification and QC",
   "origin": "port",
-  "rating": "verified",
   "coverage": "default-path",
   "engine": "nextflow",
   "source": {
