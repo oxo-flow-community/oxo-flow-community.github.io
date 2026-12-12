@@ -52,7 +52,7 @@
         "license": "none",
         "repo": "xuzhougeng/auto_sra_rnaseq_pipeline",
         "sha": "923b9e98669a02d7b63ac8743e7ed960f3d0a86e",
-        "tag": "v1.0",
+        "tag": "main",
         "url": "https://github.com/xuzhougeng/auto_sra_rnaseq_pipeline"
       },
       "surface_hash": "sha256:f8dbe6b089b3365e3e2b05bcbeb6066a4e00fc772775054fbf93160bee953839",
