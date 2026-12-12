@@ -31,9 +31,13 @@ tags. Domains and tags are searchable on the [catalog page](../pipelines/index.m
 | **Dry-run verified** | ◆ | Maintained like Verified, `validate` and `dry-run` green in the daily fleet, but no full end-to-end run yet on reference data; the middle rung between ★ and ☆. |
 | **Community** | ☆ | Public repository; the workflow validates with the fleet engine; installation and usage documented; maintained by its author. |
 
-The badge is an **evidence ladder**, not a quality judgement: `dry-run` proves
-the graph and commands resolve, a live run proves the tools actually work
-end-to-end. Live-test verdicts are tracked by the community test bench. A
+The badge is an **evidence ladder**, not a check-status indicator: `dry-run`
+proves the graph and commands resolve, a live run proves the tools actually
+work end-to-end. A passing dry-run does **not** by itself award ◆: the tier also
+encodes who maintains/reviewed the repo. Author-maintained entries stay
+**Community** even when their checks pass; ◆/★ require community-team
+maintenance and a surface-bound attestation. Check health and per-check results
+are shown on `/status/` and the fleet line. Live-test verdicts are tracked by the community test bench. A
 material change invalidates the surface-bound attestation **and** live evidence;
 the derived rating falls back to **Community** until the new surface is
 reviewed/re-attested (or live-tested again).

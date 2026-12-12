@@ -15,14 +15,17 @@ STATIC_RATING = re.compile(
     r"(?m)^(\s*)> (?:✔ Live-tested|★ Verified|◆ Dry-run verified|☆ Community)(?: · )?")
 
 
-def render_block(name: str) -> str:
-    return "\n".join([
+def render_block(name: str, upstream: bool = True) -> str:
+    lines = [
         START,
         f"[![oxo-flow]({BASE}{name}-rating.json&cacheSeconds=300)]({SITE})",
         f"[![live]({BASE}{name}-live.json&cacheSeconds=300)]({SITE})",
-        f"[![upstream]({BASE}{name}-upstream.json&cacheSeconds=300)]({SITE})",
-        END,
-    ])
+    ]
+    if upstream:
+        lines.append(
+            f"[![upstream]({BASE}{name}-upstream.json&cacheSeconds=300)]({SITE})")
+    lines.append(END)
+    return "\n".join(lines)
 
 
 def strip_static_rating(text: str) -> str:
@@ -72,10 +75,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--name", required=True)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--strip-static-rating", action="store_true")
+    parser.add_argument("--no-upstream", action="store_true",
+                        help="omit the upstream badge (originals with no upstream)")
     args = parser.parse_args(argv)
 
     readme = pathlib.Path(args.repo_dir) / "README.md"
-    block = render_block(args.name)
+    block = render_block(args.name, upstream=not args.no_upstream)
     text = readme.read_text()
     if args.strip_static_rating:
         text = strip_static_rating(text)

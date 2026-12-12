@@ -76,3 +76,9 @@ def test_malformed_markers_raise():
 def test_strip_static_rating_keeps_indent():
     from scripts.badge_row import strip_static_rating
     assert strip_static_rating("  > ★ Verified · port\n") == "  > port\n"
+
+
+def test_render_block_without_upstream():
+    block = render_block("oxo-flow-x", upstream=False)
+    assert "-rating.json" in block and "-live.json" in block
+    assert "-upstream.json" not in block
