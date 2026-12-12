@@ -12,7 +12,7 @@ BASE = ("https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/"
         "oxo-flow-community/oxo-flow-community.github.io/status/badges/")
 SITE = "https://oxo-flow-community.github.io/status/"
 STATIC_RATING = re.compile(
-    r"(?m)^> (?:✔ Live-tested|★ Verified|◆ Dry-run verified|☆ Community)(?: · )?")
+    r"(?m)^(\s*)> (?:✔ Live-tested|★ Verified|◆ Dry-run verified|☆ Community)(?: · )?")
 
 
 def render_block(name: str) -> str:
@@ -31,22 +31,38 @@ def strip_static_rating(text: str) -> str:
     The badge block is the dynamic claim. Leaving the old static prefix next
     to it creates two authorities for the same fact.
     """
-    text = STATIC_RATING.sub("> ", text, count=1)
+    text = STATIC_RATING.sub(r"\1> ", text, count=1)
     return text.replace("✦ Original — live-tested end-to-end",
                         "✦ Original — current evidence is in the badges above")
 
 
+def _h1_index(lines: list[str]) -> int | None:
+    fence = False
+    for index, line in enumerate(lines):
+        stripped = line.lstrip()
+        if stripped.startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if not fence and line.startswith("# "):
+            return index
+    return None
+
+
 def update_readme(text: str, block: str) -> str:
-    if START in text and END in text:
-        before = text.split(START, 1)[0]
-        after = text.split(END, 1)[1]
+    start = text.find(START)
+    end = text.find(END)
+    if start != -1 or end != -1:
+        if start == -1 or end == -1 or end < start:
+            raise ValueError("malformed oxo-flow badge markers")
+        before = text[:start]
+        after = text[end + len(END):]
         return before + block + after
     lines = text.splitlines()
-    for index, line in enumerate(lines):
-        if line.startswith("# "):
-            rest = "\n".join(lines[index + 1:]).lstrip("\n")
-            head = "\n".join(lines[: index + 1])
-            return f"{head}\n\n{block}\n\n{rest}\n"
+    index = _h1_index(lines)
+    if index is not None:
+        rest = "\n".join(lines[index + 1:]).lstrip("\n")
+        head = "\n".join(lines[: index + 1])
+        return f"{head}\n\n{block}\n\n{rest}\n"
     return f"{block}\n\n{text}"
 
 
