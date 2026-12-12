@@ -1079,7 +1079,7 @@
   "excluded": [
    "seqtk mergepe multi-library lane merge (upstream preprocessing_shortread Run/Lane merging) — not ported; the port reads_sheet covers one stream per row (see README Multi-library lanes)"
   ],
-  "rule_count": 368,
+  "rule_count": 370,
   "tools": [
    "adapterremoval",
    "ale",
@@ -4312,7 +4312,7 @@
    "wgs_mosdepth"
   ],
   "excluded": [],
-  "rule_count": 82,
+  "rule_count": 81,
   "tools": [
    "fastp",
    "fastqc",

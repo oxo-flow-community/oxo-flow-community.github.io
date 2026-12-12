@@ -1,6 +1,6 @@
 ---
 title: Metagenome assembly, binning and taxonomic classification
-description: Metagenome assembly, binning and taxonomic classification — a nextflow workflow in metagenomics, 368 rules, 36 tools; run notes and fleet evidence included.
+description: Metagenome assembly, binning and taxonomic classification — a nextflow workflow in metagenomics, 370 rules, 36 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-mag</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: Metagenome assembly, binning and taxonomic classification — a nex
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-mag" data-rating-style="text" data-rating-coverage="default-path">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">368</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">370</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 140 GB per rule (defaults 1 thread / 6 GB)">up to 12 CPUs / 140 GB per rule (defaults 1 thread / 6 GB)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
