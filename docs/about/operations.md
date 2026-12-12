@@ -156,51 +156,60 @@ header.
 
 ## Bench heartbeat
 
-On the bench server, the cron entry calls a small host-side wrapper:
+The bench lives under one root on the host, `$BENCH_HOME` (default
+`~/oxo-bench`) — checkout, engine, runs, configuration, token, locks and logs
+all inside it, so the rest of the home directory stays untouched:
 
-```cron
-*/5 * * * * /bin/bash "$HOME/oxo-bench/publish-bench.sh"
+```text
+$BENCH_HOME/
+  site/            this repository (kept fast-forwarded to origin/main)
+  engine/oxo-flow  the oxo-flow engine binary
+  runs/repos/      bench repositories        (legacy: ~/community-runs/repos)
+  runs/logs/       per-repo and cron logs   (legacy: ~/community-runs/logs)
+  etc/host.env     cluster configuration — the ONLY file to edit when moving hosts
+  etc/bench-token  publisher token, 0600, never committed
+  etc/parked.txt   parked-repo list         (legacy: /tmp/parked.txt)
+  var/log/         publisher, supervisor, watchdog logs (legacy: /tmp/*.log, locks)
 ```
 
-The wrapper — which lives on the bench host, not in this repository, because
-the token is in the host's secret store — owns the two things the bare
-publisher call cannot express on its own: a non-blocking `flock` and an exit
-code the cron log can show:
+Bring-up is one idempotent command, run from the checkout (`--dry-run` prints
+the plan and writes nothing):
 
 ```bash
-#!/bin/bash
-# publish-bench.sh — one heartbeat tick, never two at once.
-set -u
-TOKEN_FILE="$HOME/.config/oxo/bench-token"
-SITE="$HOME/oxo-bench/site"
-PY=/hpc/software/tools/conda26.3.2_mini/bin/python   # system python3 is too old
-ENGINE=0.35.0                                        # engine version this host runs
-HOSTNAME_LABEL=csu-bioinfo-login01
-LOG="$HOME/community-runs/logs/publish-bench.log"
-LOCK="$HOME/community-runs/.publish-bench.lock"
-
-mkdir -p "$(dirname "$LOG")"
-if [ ! -s "$TOKEN_FILE" ]; then
-  echo "$(date -Is) $(hostname) no token file at $TOKEN_FILE; skipping" >>"$LOG"
-  exit 0
-fi
-
-exec 9>>"$LOCK"
-if ! flock -n 9; then
-  echo "$(date -Is) $(hostname) another publisher holds the lock; skipping" >>"$LOG"
-  exit 0
-fi
-
-BENCH_TOKEN="$(tr -d '[:space:]' <"$TOKEN_FILE")" \
-  timeout 1200 "$PY" "$SITE/scripts/live-test/publish-bench.py" \
-  --runs-root "$HOME/community-runs" \
-  --branch bench \
-  --host "$HOSTNAME_LABEL" \
-  --engine "$ENGINE" >>"$LOG" 2>&1
-rc=$?
-echo "$(date -Is) $(hostname) publish-bench exit=$rc" >>"$LOG"
-exit "$rc"
+BENCH_HOME=~/oxo-bench bash scripts/bench-host/bootstrap.sh --dry-run  # inspect
+BENCH_HOME=~/oxo-bench bash scripts/bench-host/bootstrap.sh            # install
 ```
+
+The bootstrap creates the tree, clones (or fast-forwards) `site/`, copies
+`host.env.example` to `etc/host.env` if absent, moves `~/community-runs` into
+`runs/` if found, and rewrites **only its own** crontab lines — everything
+between the `# BEGIN oxo-bench` / `# END oxo-bench` markers plus any line
+naming our scripts; unrelated crontab entries are preserved byte-for-byte.
+The installed block calls the scripts from the checkout, so fast-forwarding
+`site/` updates deployed behaviour with no re-bootstrap:
+
+```cron
+# BEGIN oxo-bench — managed by scripts/bench-host/bootstrap.sh
+*/5 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/publish-bench.sh
+*/5 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/live-test/lane-supervisor.sh
+*/10 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/live-test/disk-watchdog.sh
+# END oxo-bench
+```
+
+`host.env` carries everything cluster-specific — label and engine version
+published in the heartbeat, the Python used by the publisher, and how to
+start one engine step on the compute node (`BENCH_NODE_EXEC`, e.g.
+`srun -p cu -w cu02 -n1 -c 8 --mem=32G -t 180`; empty = run on the login
+node). `scripts/bench-host/publish-bench.sh` is the publisher wrapper — it
+owns the two things the bare publisher call cannot express on its own: a
+non-blocking `flock` and an exit code the cron log can show — and
+`scripts/bench-host/oxo-node` is the compute-node launcher `wf-run.sh`
+reaches via `OXO_BIN`. The token is read from `etc/bench-token`; it never
+appears in a chat, commit, or workflow file.
+
+Moving to another cluster: clone this repo on the new host, fill in
+`etc/host.env`, install the engine and token, run the bootstrap, and run one
+publish by hand before trusting cron.
 
 It publishes `bench.json` (host, lanes, queue, disk, load, heartbeat) to the
 `bench` branch. The site shows online/offline with a 15-minute threshold and

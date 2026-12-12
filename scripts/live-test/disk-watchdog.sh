@@ -7,7 +7,9 @@
 # image a lane needs mid-run). Conda envs are never reclaimed here —
 # a deleted env costs a full re-solve (OOM risk on small boxes).
 set -u
-LOG="${LOG_FILE:-/tmp/disk-watchdog.log}"
+BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
+LOG="${LOG_FILE:-$BENCH_HOME/var/log/disk-watchdog.log}"
+mkdir -p "$(dirname "$LOG")"
 log() { echo "$(date -Is) $*" >> "$LOG"; }
 
 docker image prune -f > /dev/null 2>&1

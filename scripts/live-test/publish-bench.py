@@ -45,10 +45,26 @@ def _parked(path: pathlib.Path) -> set[str]:
             if line.strip()}
 
 
+def _bench_home() -> pathlib.Path:
+    """Unified bench root: $BENCH_HOME or ~/oxo-bench (see scripts/bench-host/)."""
+    env = os.environ.get("BENCH_HOME")
+    if env:
+        return pathlib.Path(env)
+    return pathlib.Path.home() / "oxo-bench"
+
+
+def default_runs_root() -> str:
+    return str(_bench_home() / "runs")
+
+
+def default_park_file() -> str:
+    return str(_bench_home() / "etc" / "parked.txt")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="publish-bench")
-    parser.add_argument("--runs-root", default=str(pathlib.Path.home() / "community-runs"))
-    parser.add_argument("--park-file", default="/tmp/parked.txt")
+    parser.add_argument("--runs-root", default=default_runs_root())
+    parser.add_argument("--park-file", default=default_park_file())
     parser.add_argument("--host", default="bench")
     parser.add_argument("--engine", default=os.environ.get("OXO_ENGINE_VERSION"))
     parser.add_argument("--state", default="online")

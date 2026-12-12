@@ -10,8 +10,9 @@
 set -u
 REPO="$1"; shift
 WF="${1:-main.oxoflow}"; shift || true
-REPOS_ROOT="${REPOS_ROOT:-$HOME/community-runs/repos}"
-RUNS_ROOT="${RUNS_ROOT:-$HOME/community-runs}"
+BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
+REPOS_ROOT="${REPOS_ROOT:-$BENCH_HOME/runs/repos}"
+RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
 cd "$REPOS_ROOT/$REPO" || exit 1
 
 for p in $(pgrep -f "^bash .*wf-run.sh"); do

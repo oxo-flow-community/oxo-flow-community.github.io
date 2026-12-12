@@ -61,8 +61,12 @@ def collect_state(runs_root: pathlib.Path, running: list[dict],
     running_names = {lane["repo"] for lane in lanes}
     queue = [name for name in names
              if name not in running_names and name not in parked]
-    disk_root = pathlib.Path("/data") if pathlib.Path("/data").exists() \
-        else pathlib.Path("/")
+    env_mount = os.environ.get("BENCH_DISK_MOUNT")
+    if env_mount:
+        disk_root = pathlib.Path(env_mount)
+    else:
+        disk_root = pathlib.Path("/data") if pathlib.Path("/data").exists() \
+            else pathlib.Path("/")
     disk_free = int(shutil.disk_usage(disk_root).free // (1024 ** 3))
     return {
         "lanes": lanes,

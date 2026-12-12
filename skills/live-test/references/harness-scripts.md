@@ -2,10 +2,13 @@
 
 `scripts/live-test/` — the queue-and-triage machinery for running a
 batch of workflows on a shared server. All paths derive from env vars:
-`RUNS_ROOT` (default `~/community-runs`, holds `logs/` and the lock
-files), `REPOS_ROOT` (default `$RUNS_ROOT/repos`), and `OXO_PATH_PREPEND`
-(the dirs `wf-run.sh` prepends to PATH for the CLI and conda; default
-`~/.cargo/bin:~/.miniforge3/bin` — override for other server layouts).
+`BENCH_HOME` (default `~/oxo-bench`, the unified bench root installed by
+`scripts/bench-host/bootstrap.sh`), `RUNS_ROOT` (default
+`$BENCH_HOME/runs`, holds `logs/` and the lock files), `REPOS_ROOT`
+(default `$RUNS_ROOT/repos`), `PARK_FILE` (default
+`$BENCH_HOME/etc/parked.txt`), and `OXO_PATH_PREPEND` (the dirs
+`wf-run.sh` prepends to PATH for the CLI and conda; default
+`~/.cargo/bin:~/miniforge3/bin` — override for other server layouts).
 No mirror or proxy configuration lives here.
 
 | Script | Role | Invocation |
@@ -32,7 +35,8 @@ No mirror or proxy configuration lives here.
   invalidate exactly the affected rules. If an included module changed
   but the main file did not, `rm -rf .oxo-flow results` first — the
   hash covers the main file only.
-- **Parking**: parked repos (in `$PARK_FILE`, default `/tmp/parked.txt`)
+- **Parking**: parked repos (in `$PARK_FILE`, default
+  `$BENCH_HOME/etc/parked.txt`)
   are skipped by the supervisor; a fix followed by `requeue-one.sh`
   clears the entry.
 - **Reboot amnesia**: crontabs do not survive reboots. Bring-up
