@@ -13,11 +13,15 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
-from scripts.fleet.bench import build_heartbeat, collect_state  # noqa: E402
+from scripts.fleet.bench import (  # noqa: E402
+    build_heartbeat,
+    collect_state,
+    lane_repo,
+)
 from scripts.fleet.publish import publish_status_tree  # noqa: E402
 
 
-def _running_lanes() -> list[dict]:
+def _running_lanes(runs_root: pathlib.Path) -> list[dict]:
     proc = subprocess.run(["pgrep", "-af", "wf-run.sh"],
                           capture_output=True, text=True)
     lanes = []
@@ -27,7 +31,10 @@ def _running_lanes() -> list[dict]:
             cwd = os.readlink(f"/proc/{pid}/cwd")
         except OSError:
             continue
-        lanes.append({"repo": pathlib.Path(cwd).name, "pid": pid})
+        repo = lane_repo(cwd, runs_root)
+        if repo is None:
+            continue
+        lanes.append({"repo": repo, "pid": pid})
     return lanes
 
 
@@ -51,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     runs_root = pathlib.Path(args.runs_root)
-    state = collect_state(runs_root, _running_lanes(),
+    state = collect_state(runs_root, _running_lanes(runs_root),
                           _parked(pathlib.Path(args.park_file)))
     heartbeat = build_heartbeat(
         now=datetime.now(timezone.utc).isoformat(),
