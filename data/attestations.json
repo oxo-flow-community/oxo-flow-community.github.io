@@ -130,16 +130,16 @@
       },
       "maintainer": "community-team",
       "review": "fidelity",
-      "reviewed_at": "2026-12-11",
-      "reviewed_commit": "70e70a644e53d98971345abdaa16980be2f06619",
+      "reviewed_at": "2026-12-12",
+      "reviewed_commit": "0db7c90b0d87439dbbbacea4d42926da09490716",
       "source": {
-        "license": "MIT",
         "repo": "zyllifeworld/clindet",
-        "sha": "582a9131bc806ee36c8176573d029a260d90e6a9",
-        "tag": "582a9131",
-        "url": "https://github.com/zyllifeworld/clindet"
+        "url": "https://github.com/zyllifeworld/clindet",
+        "tag": "360c81d6",
+        "sha": "360c81d6b3aff7fdb20b060d1195374ff3f8d2a5",
+        "license": "MIT"
       },
-      "surface_hash": "sha256:da45e3bfaa278608d254ce72673cc0d2b63d83f7c1bffa40fce2d27637d6d6eb",
+      "surface_hash": "sha256:9cbccb4f182dc053d1a4a0317750dd6ad5487b8be4c7e0fcc13ca2cf40ce41e1",
       "surface_version": 1
     },
     "oxo-flow-eager": {
@@ -255,16 +255,16 @@
       },
       "maintainer": "community-team",
       "review": "fidelity",
-      "reviewed_at": "2026-12-11",
-      "reviewed_commit": "0c901165af4a23d86a1bae38698ea68df2d830ff",
+      "reviewed_at": "2026-12-12",
+      "reviewed_commit": "0c0b560a184a35b57633bfbf91bdf8f48da4bab5",
       "source": {
-        "license": "MIT",
         "repo": "nf-core/mag",
-        "sha": "56abab5b023ce953c9c43fe21090d156ad0e18af",
+        "url": "https://github.com/nf-core/mag",
         "tag": "5.5.0",
-        "url": "https://github.com/nf-core/mag"
+        "sha": "56abab5b023ce953c9c43fe21090d156ad0e18af",
+        "license": "MIT"
       },
-      "surface_hash": "sha256:6f417004c1749c5bc7d2a182bed7536e22adb5cb026ef14bc8d61cf23faef1b4",
+      "surface_hash": "sha256:ada6d581e8c14cbcaba8bf2437dc52e1a32adbe65146df87b44ca789a63a1027",
       "surface_version": 1
     },
     "oxo-flow-methylseq": {
@@ -466,16 +466,16 @@
       "approved_rating": "verified",
       "maintainer": "community-team",
       "review": "fidelity",
-      "reviewed_at": "2026-12-11",
-      "reviewed_commit": "7963c6bf7d3550778a89ae48c9c61e86bbca5338",
+      "reviewed_at": "2026-12-12",
+      "reviewed_commit": "54c91ae1126e5eba045e2e3261f105aa19c4b587",
       "source": {
-        "license": "MIT",
         "repo": "snakemake-workflows/dna-seq-varlociraptor",
-        "sha": "ed905978c61079b7abc024311ad63d884fa1ca36",
-        "tag": "v6.11.4",
-        "url": "https://github.com/snakemake-workflows/dna-seq-varlociraptor"
+        "url": "https://github.com/snakemake-workflows/dna-seq-varlociraptor",
+        "tag": "v6.13.1",
+        "sha": "42164f27228d23c8abfbce0d64c784666e82e385",
+        "license": "MIT"
       },
-      "surface_hash": "sha256:f6943a4555243963bb0ad64bc37836ab496f46cfe335525d55be2b9c838f7357",
+      "surface_hash": "sha256:3ca9dab750f9ec7feec913a07d376444da7114448c6c7a873d67e2c43dde5145",
       "surface_version": 1
     },
     "oxo-flow-venus": {
