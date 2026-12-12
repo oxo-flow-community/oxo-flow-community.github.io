@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:31.677446+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:31.662431+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 15
+    },
+    "repo_ci": {
+      "sha": "6469c08b5f54f327c4802809a36ed71e81f523c0",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/actions/runs/48956064972/job/150574232577"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:31.642986+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "6469c08b5f54f327c4802809a36ed71e81f523c0"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-auto-sra-rnaseq-pipeline",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:f8dbe6b089b3365e3e2b05bcbeb6066a4e00fc772775054fbf93160bee953839",
+    "rule_count": 13,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "1.0",
+    "latest_tag_raw": "v1.0",
+    "license": null,
+    "license_drift": false,
+    "pinned_sha": "923b9e98669a02d7b63ac8743e7ed960f3d0a86e",
+    "pinned_tag": "main",
+    "pushed_at": "2025-10-01T11:28:12Z",
+    "repo": "xuzhougeng/auto_sra_rnaseq_pipeline",
+    "state": "current"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:54.479719+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:54.470875+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 4
+    },
+    "repo_ci": {
+      "sha": "e570ae5d6e94ec8657319839ea28e124937775fd",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-immune-repertoire/actions/runs/48956093804/job/150574329867"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:54.459422+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "e570ae5d6e94ec8657319839ea28e124937775fd"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-immune-repertoire",
+  "rating": {
+    "derived": "community",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "author-maintained or unattested",
+    "registry": "community"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-immune-repertoire",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:715ecae5fd6d57c152d16e194fcb14d72dddcd7bb02a0c6d50a755ef1b82a8da",
+    "rule_count": 4,
+    "version": 1
+  },
+  "upstream": {
+    "checked_at": "2026-12-12T10:23:10Z",
+    "state": "untracked"
+  }
+}

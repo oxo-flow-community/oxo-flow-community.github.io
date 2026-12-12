@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:29.645402+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:29.460734+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 63
+    },
+    "repo_ci": {
+      "sha": "cd2917740f2286973f233cadf1a91d5828df3da4",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-chipseq/actions/runs/48955878954/job/150573626662"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:29.347700+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "cd2917740f2286973f233cadf1a91d5828df3da4"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-chipseq",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-chipseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:04aea58cd3b4ef03ea66b0c3992b1692e2a592b77d8b9bbe033b85ccadf3b486",
+    "rule_count": 84,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "2.1.0",
+    "latest_tag_raw": "2.1.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "76e2382b6d443db4dc2396e6831d1243256d80b0",
+    "pinned_tag": "2.1.0",
+    "pushed_at": "2026-12-11T09:45:02Z",
+    "repo": "nf-core/chipseq",
+    "state": "current"
+  }
+}

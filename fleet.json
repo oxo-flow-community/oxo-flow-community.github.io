@@ -1,0 +1,1994 @@
+{
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "entries": [
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:18.157876+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:18.013418+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 253
+        },
+        "repo_ci": {
+          "sha": "82c278c597ebba0bc0e230d82c9407746c55f503",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq/actions/runs/48954944720/job/150570656826"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:17.673796+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.21.1"
+      },
+      "engine_compat": {
+        "checked_at": "2026-12-12T10:21:19.367198+00:00",
+        "latest_state": "pass",
+        "pinned": "0.21.1"
+      },
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "82c278c597ebba0bc0e230d82c9407746c55f503"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-rnaseq",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:925f6e0f91c8b468e3b7e18e7b4b34e151e8ab2a15d9ed69071dcd173a194140",
+        "rule_count": 161,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "3.28.0",
+        "latest_tag_raw": "3.28.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "f24c6c0e9469d04975d87c3a8bf9020800978782",
+        "pinned_tag": "3.28.0",
+        "pushed_at": "2026-12-11T20:09:50Z",
+        "repo": "nf-core/rnaseq",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:16.393638+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:16.073224+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 83
+        },
+        "repo_ci": {
+          "sha": "dc8df4fa71bea06ecaa3dcd6c0f4aaab333e9460",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-sarek/actions/runs/48955860859/job/150573566055"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:15.963147+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.31.0"
+      },
+      "engine_compat": {
+        "checked_at": "2026-12-12T10:21:17.349922+00:00",
+        "latest_state": "pass",
+        "pinned": "0.31.0"
+      },
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "dc8df4fa71bea06ecaa3dcd6c0f4aaab333e9460"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-sarek",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-sarek",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:43e5815cbdbab77dd0ce8236ccc5a1bd9c5a88776536706083887bb6cb13aaed",
+        "rule_count": 165,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "3.12.0",
+        "latest_tag_raw": "3.12.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "786a11bb4f989751d1c4bb87908ffc6096635ff3",
+        "pinned_tag": "3.12.0",
+        "pushed_at": "2026-12-11T16:20:40Z",
+        "repo": "nf-core/sarek",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:22.285119+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:22.245677+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 22
+        },
+        "repo_ci": {
+          "sha": "53f91a2f47992953551583e6da20f39fb4f45dd2",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-scrnaseq/actions/runs/48954954529/job/150570687609"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:22.210490+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "53f91a2f47992953551583e6da20f39fb4f45dd2"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-scrnaseq",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-scrnaseq",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:f6e0009f2da26cac06f6d14e9e56249aff4e22db312b184502b66701df4e6889",
+        "rule_count": 46,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "4.2.0",
+        "latest_tag_raw": "4.2.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "3fc17b4f971a89e47c88337de71d0e777ffad8cc",
+        "pinned_tag": "4.2.0",
+        "pushed_at": "2026-12-11T15:00:53Z",
+        "repo": "nf-core/scrnaseq",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:15.033454+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:14.775810+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 503
+        },
+        "repo_ci": {
+          "sha": "f64b7c12aa6ee2870447f7deea29b63310c723a3",
+          "state": "fail",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-mag/actions/runs/48911953462/job/150429313827"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:14.325022+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "f64b7c12aa6ee2870447f7deea29b63310c723a3"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-mag",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mag",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:6f417004c1749c5bc7d2a182bed7536e22adb5cb026ef14bc8d61cf23faef1b4",
+        "rule_count": 370,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "5.5.0",
+        "latest_tag_raw": "5.5.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "56abab5b023ce953c9c43fe21090d156ad0e18af",
+        "pinned_tag": "5.5.0",
+        "pushed_at": "2026-12-10T16:51:08Z",
+        "repo": "nf-core/mag",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:26.171471+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:26.090496+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 57
+        },
+        "repo_ci": {
+          "sha": "fd8b5f7aee6f3677ae8b05342462d154381e6afb",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-ampliseq/actions/runs/48955870833/job/150573600062"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:25.983142+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.21.1"
+      },
+      "engine_compat": {
+        "checked_at": "2026-12-12T10:21:26.480451+00:00",
+        "latest_state": "fail",
+        "pinned": "0.21.1"
+      },
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "fd8b5f7aee6f3677ae8b05342462d154381e6afb"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-ampliseq",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-ampliseq",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:a4448b75f944def112748e459e3e1d583870cd01bc457ead8c09e005589f84d1",
+        "rule_count": 100,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "3.1.0",
+        "latest_tag_raw": "3.1.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "b9bd579c0480ee23ecf24655f51c0c67777cd6b3",
+        "pinned_tag": "3.1.0",
+        "pushed_at": "2026-12-11T16:01:55Z",
+        "repo": "nf-core/ampliseq",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:29.645402+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:29.460734+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 63
+        },
+        "repo_ci": {
+          "sha": "cd2917740f2286973f233cadf1a91d5828df3da4",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-chipseq/actions/runs/48955878954/job/150573626662"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:29.347700+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "cd2917740f2286973f233cadf1a91d5828df3da4"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-chipseq",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-chipseq",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:04aea58cd3b4ef03ea66b0c3992b1692e2a592b77d8b9bbe033b85ccadf3b486",
+        "rule_count": 84,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "2.1.0",
+        "latest_tag_raw": "2.1.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "76e2382b6d443db4dc2396e6831d1243256d80b0",
+        "pinned_tag": "2.1.0",
+        "pushed_at": "2026-12-11T09:45:02Z",
+        "repo": "nf-core/chipseq",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:34.474239+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:34.420470+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 47
+        },
+        "repo_ci": {
+          "sha": "82776cfb834a1c3526edcab15ee58fda10ff1124",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-atacseq/actions/runs/48955887704/job/150573656149"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:34.355801+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "82776cfb834a1c3526edcab15ee58fda10ff1124"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-atacseq",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-atacseq",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:302fb47432c908655fa57ebc41f8c1fa3cf48bfd0b0f188b3da0d847ea25c23e",
+        "rule_count": 49,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "2.1.2",
+        "latest_tag_raw": "2.1.2",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "1a1dbe52ffbd82256c941a032b0e22abbd925b8a",
+        "pinned_tag": "2.1.2",
+        "pushed_at": "2026-12-11T10:42:02Z",
+        "repo": "nf-core/atacseq",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:39.426924+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:39.364778+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 63
+        },
+        "repo_ci": {
+          "sha": "1ad4fe1127a7d7d66f2cd1516eaad20bacce7348",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-methylseq/actions/runs/48955897322/job/150573689935"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:39.281815+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "1ad4fe1127a7d7d66f2cd1516eaad20bacce7348"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-methylseq",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-methylseq",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:8c18db7d172c1ec946936104f4029d8f8a933e7f5c9676d5717c306892927362",
+        "rule_count": 61,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "5.0.0",
+        "latest_tag_raw": "5.0.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "5aa56467a85a5e2d6795ea72dfa5a5f0c9babc23",
+        "pinned_tag": "4.2.0",
+        "pushed_at": "2026-12-10T09:42:45Z",
+        "repo": "nf-core/methylseq",
+        "state": "behind"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:37.723455+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:37.688148+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 12
+        },
+        "repo_ci": {
+          "sha": "ce4cd2d6fe7ca4ba3835a80752f14005c4ba9348",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-nanoseq/actions/runs/48955907124/job/150573719621"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:37.649410+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "ce4cd2d6fe7ca4ba3835a80752f14005c4ba9348"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-nanoseq",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-nanoseq",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:85e5657bf118a60cc613780d34d3036493c16a6be6587f79b9d4a4f27558a37a",
+        "rule_count": 54,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "3.1.0",
+        "latest_tag_raw": "3.1.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "6e563e54362cddb8e48d15c156251708c22d0e8d",
+        "pinned_tag": "3.1.0",
+        "pushed_at": "2026-11-11T13:42:16Z",
+        "repo": "nf-core/nanoseq",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:40.941607+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:40.825574+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 92
+        },
+        "repo_ci": {
+          "sha": "814ff3e65bdbe2b038c3a49005790d12575494c6",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-viralrecon/actions/runs/48955919858/job/150573759842"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:40.719865+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "814ff3e65bdbe2b038c3a49005790d12575494c6"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-viralrecon",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-viralrecon",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:622cc37a8e6b2acc7785dae638160a8a82e73f970b103ecf101e12055d63651b",
+        "rule_count": 96,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "3.0.0",
+        "latest_tag_raw": "3.0.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "395079f1d24dce731ac22e03d7a5e71f110103fc",
+        "pinned_tag": "3.0.0",
+        "pushed_at": "2026-12-11T20:03:17Z",
+        "repo": "nf-core/viralrecon",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:50.490280+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:50.390437+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 42
+        },
+        "repo_ci": {
+          "sha": "390875dbe799260c2ce33fd1d3f159f9415bc888",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-eager/actions/runs/48955928800/job/150573788951"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:50.279909+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "390875dbe799260c2ce33fd1d3f159f9415bc888"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-eager",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-eager",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:0e2a354623c389aa91465fe7699e39d355ce076d4aac4f6b3821fecfba1b72d1",
+        "rule_count": 63,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "2.5.3",
+        "latest_tag_raw": "2.5.3",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "3f9d64ced5e287391bcd5517a0c40153a01268e5",
+        "pinned_tag": "2.5.3",
+        "pushed_at": "2026-12-12T09:46:55Z",
+        "repo": "nf-core/eager",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:53.717659+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:53.706003+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 11
+        },
+        "repo_ci": {
+          "sha": "bb2bb5abb37965c27e1e53b32a39d1fb8fb056c1",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-fetchngs/actions/runs/48955937710/job/150573819174"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:53.693016+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.31.0"
+      },
+      "engine_compat": {
+        "checked_at": "2026-12-12T10:21:53.787162+00:00",
+        "latest_state": "pass",
+        "pinned": "0.31.0"
+      },
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "bb2bb5abb37965c27e1e53b32a39d1fb8fb056c1"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-fetchngs",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-fetchngs",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:ccbd2191ebcf3f96dbe87c2f23565032223e38c8efaafc4be6ece16fa57b1d9e",
+        "rule_count": 17,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "2.0.0",
+        "latest_tag_raw": "2.0.0",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "955c892d80927cee633765e6e390f9cc6b7235c9",
+        "pinned_tag": "1.13.0",
+        "pushed_at": "2026-12-11T12:09:19Z",
+        "repo": "nf-core/fetchngs",
+        "state": "behind"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:21:52.180612+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:21:52.157458+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 63
+        },
+        "repo_ci": {
+          "sha": "441b27b6cef81feb8341b783b30bfe8b491609b7",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2/actions/runs/48955946806/job/150573848255"
+        },
+        "validate": {
+          "at": "2026-12-12T10:21:52.122367+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "441b27b6cef81feb8341b783b30bfe8b491609b7"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-rnaseq-star-deseq2",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:f26ec597950b285df6dbfa227c889fa2eb72ee3c9ba63fd8f9f902009dba29a4",
+        "rule_count": 31,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "3.1.2",
+        "latest_tag_raw": "v3.1.2",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "b9617cfe8945b5747a0e93ef3b94833807c844c7",
+        "pinned_tag": "v3.1.2",
+        "pushed_at": "2026-11-03T13:27:34Z",
+        "repo": "snakemake-workflows/rna-seq-star-deseq2",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:01.711376+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:01.657819+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 116
+        },
+        "repo_ci": {
+          "sha": "0ab47c5cb0d1c00580c1b567d7522b85fcc69534",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-varlociraptor/actions/runs/48955955719/job/150573877571"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:01.477812+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.31.0"
+      },
+      "engine_compat": {
+        "checked_at": "2026-12-12T10:22:01.992595+00:00",
+        "latest_state": "pass",
+        "pinned": "0.31.0"
+      },
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "0ab47c5cb0d1c00580c1b567d7522b85fcc69534"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-varlociraptor",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-varlociraptor",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:f6943a4555243963bb0ad64bc37836ab496f46cfe335525d55be2b9c838f7357",
+        "rule_count": 189,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "6.13.1",
+        "latest_tag_raw": "v6.13.1",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "ed905978c61079b7abc024311ad63d884fa1ca36",
+        "pinned_tag": "v6.11.4",
+        "pushed_at": "2026-12-09T16:32:24Z",
+        "repo": "snakemake-workflows/dna-seq-varlociraptor",
+        "state": "behind"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:05.693708+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:05.634551+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 214
+        },
+        "repo_ci": {
+          "sha": "3d545f3ce407686266f723a25d845f967fc4abf5",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-snparcher/actions/runs/48955964578/job/150573906110"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:05.551065+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "3d545f3ce407686266f723a25d845f967fc4abf5"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-snparcher",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-snparcher",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:49ee4498d0b63fde1b2cef0d05c3acbb646a305a2a6ef1e4af3ebb96745e3bf5",
+        "rule_count": 108,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "2.3.1",
+        "latest_tag_raw": "v2.3.1",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "445797b54273f1feb28556e134bea3e616bc321d",
+        "pinned_tag": "v2.3.0",
+        "pushed_at": "2026-12-11T19:57:06Z",
+        "repo": "harvardinformatics/snparcher",
+        "state": "behind"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:04.991971+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:04.931139+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 1
+        },
+        "repo_ci": {
+          "sha": "dc1a7f8aec6d8fa14e768c3a99a3af00cb2bfefa",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-enrichment/actions/runs/48955973254/job/150573936470"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:04.899628+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "dc1a7f8aec6d8fa14e768c3a99a3af00cb2bfefa"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-enrichment",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-enrichment",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:6962bfa7e1b55eb508f1c60cceac6234e0544e5ac02018e0ad3002021602bcb1",
+        "rule_count": 42,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "3.0.1",
+        "latest_tag_raw": "v3.0.1",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "cd347fe1614985f30c8fa295aab94373890199dd",
+        "pinned_tag": "v3.0.1",
+        "pushed_at": "2026-08-03T17:46:19Z",
+        "repo": "epigen/enrichment_analysis",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:06.917625+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:06.901065+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 8
+        },
+        "repo_ci": {
+          "sha": "3e751d8d6f0b660d1e5c18e66a2124c65d163d69",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-genome-tracks/actions/runs/48955983018/job/150573968563"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:06.884511+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "3e751d8d6f0b660d1e5c18e66a2124c65d163d69"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-genome-tracks",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-genome-tracks",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:7440e7adae64b6d469988cd954973f911924257b518f34b697f686c11c02c549",
+        "rule_count": 16,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "2.0.5",
+        "latest_tag_raw": "v2.0.5",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "e7016b746d98be1e824ed6a3b767574458ce7cf7",
+        "pinned_tag": "v2.0.5",
+        "pushed_at": "2025-08-05T11:13:48Z",
+        "repo": "epigen/genome_tracks",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:16.019303+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:16.005685+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 0
+        },
+        "repo_ci": {
+          "sha": "f907c775ba23b59d55de2f2978961294066ed3b6",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-mixscape/actions/runs/48955992384/job/150573998442"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:15.989647+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "f907c775ba23b59d55de2f2978961294066ed3b6"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-mixscape",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mixscape",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:69a98b48603ca5836060fa0acefc29313801682486a1ad8e681d38215e3b787b",
+        "rule_count": 7,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "2.0.3",
+        "latest_tag_raw": "v2.0.3",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "bcf72d5769e2fc7246ba9813892fb438288b6160",
+        "pinned_tag": "v2.0.3",
+        "pushed_at": "2025-12-07T12:58:32Z",
+        "repo": "epigen/mixscape_seurat",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:18.948866+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:18.887104+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 27
+        },
+        "repo_ci": {
+          "sha": "59e21f32dec7b7456bab8d0a71bfc2a94e9190bd",
+          "state": "fail",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-bgcflow/actions/runs/48911948090/job/150429294164"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:18.844005+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "59e21f32dec7b7456bab8d0a71bfc2a94e9190bd"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-bgcflow",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-bgcflow",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:f9bb0a4a0c3444c607ef2d349a78042a519d53970301253980097d4b7f7f90ec",
+        "rule_count": 125,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "1.1.2",
+        "latest_tag_raw": "v1.1.2",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "f668687aca98a7651eb0cb5a29e55286270c318d",
+        "pinned_tag": "v1.1.2",
+        "pushed_at": "2026-05-16T12:11:18Z",
+        "repo": "NBChub/bgcflow",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:21.394268+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:21.369976+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 0
+        },
+        "repo_ci": {
+          "sha": "9cd6e8a9768b4a91ff6a554c0a61ce5ff29099a7",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-unsupervised/actions/runs/48956004768/job/150574037031"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:21.342660+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "9cd6e8a9768b4a91ff6a554c0a61ce5ff29099a7"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-unsupervised",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-unsupervised",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:63d0a0fd81bc8c2318a2b833437015dfef3330d9a90c76405d841ac62ccb4b82",
+        "rule_count": 61,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "4.0.2",
+        "latest_tag_raw": "v4.0.2",
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "4da72e9e8792ecdfa474a67c17b3f9b564eb462e",
+        "pinned_tag": "v4.0.2",
+        "pushed_at": "2026-08-03T17:57:51Z",
+        "repo": "epigen/unsupervised_analysis",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:24.498707+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:24.485842+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 7
+        },
+        "repo_ci": {
+          "sha": "30181a7b2debae5258dfdd1c5700c5a4aee961bf",
+          "state": "pass",
+          "url": "https://github.com/WangLabCSU/oxo-flow-circrna/actions/runs/48956821343/job/150576652628"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:24.471291+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.30.1"
+      },
+      "engine_compat": {
+        "checked_at": "2026-12-12T10:22:24.569231+00:00",
+        "latest_state": "fail",
+        "pinned": "0.30.1"
+      },
+      "entry": "circrna.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "30181a7b2debae5258dfdd1c5700c5a4aee961bf"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-circrna",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/WangLabCSU/oxo-flow-circrna",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:cc4c3d9b98793766b3fcf56592d5617602252197ef02de1c17e69ed94370dcb4",
+        "rule_count": 9,
+        "version": 1
+      },
+      "upstream": {
+        "archived": null,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": null,
+        "license": null,
+        "license_drift": false,
+        "pinned_sha": "13660b0548f4df448ea838a3ced52bd82116973a",
+        "pinned_tag": "main",
+        "pushed_at": null,
+        "repo": "WangLabCSU/oxo-flow-circrna",
+        "state": "untracked"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:28.533128+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:28.334675+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 116
+        },
+        "repo_ci": {
+          "sha": "350ae5eb1ae2c6267cf0303783a74cefed2749da",
+          "state": "pass",
+          "url": "https://github.com/WangLabCSU/oxo-flow-clindet/actions/runs/48956214452/job/150574717230"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:28.151328+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "350ae5eb1ae2c6267cf0303783a74cefed2749da"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-clindet",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/WangLabCSU/oxo-flow-clindet",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:da45e3bfaa278608d254ce72673cc0d2b63d83f7c1bffa40fce2d27637d6d6eb",
+        "rule_count": 188,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": null,
+        "latest_tag_raw": null,
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "582a9131bc806ee36c8176573d029a260d90e6a9",
+        "pinned_tag": "582a9131",
+        "pushed_at": "2026-11-21T04:18:26Z",
+        "repo": "zyllifeworld/clindet",
+        "state": "behind"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:31.677446+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:31.662431+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 15
+        },
+        "repo_ci": {
+          "sha": "6469c08b5f54f327c4802809a36ed71e81f523c0",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/actions/runs/48956064972/job/150574232577"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:31.642986+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "6469c08b5f54f327c4802809a36ed71e81f523c0"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-auto-sra-rnaseq-pipeline",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:f8dbe6b089b3365e3e2b05bcbeb6066a4e00fc772775054fbf93160bee953839",
+        "rule_count": 13,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": "1.0",
+        "latest_tag_raw": "v1.0",
+        "license": null,
+        "license_drift": false,
+        "pinned_sha": "923b9e98669a02d7b63ac8743e7ed960f3d0a86e",
+        "pinned_tag": "main",
+        "pushed_at": "2025-10-01T11:28:12Z",
+        "repo": "xuzhougeng/auto_sra_rnaseq_pipeline",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:34.182883+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:34.167007+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 14
+        },
+        "repo_ci": {
+          "sha": "7ee5d6cf1096e0bf67456d2e5fa1d6136de6bb53",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-tcasia/actions/runs/48956074020/job/150574262812"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:34.151056+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "7ee5d6cf1096e0bf67456d2e5fa1d6136de6bb53"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": {
+          "date": null,
+          "engine": null
+        },
+        "state": "legacy"
+      },
+      "name": "oxo-flow-tcasia",
+      "rating": {
+        "derived": "verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "attested review matches the current surface",
+        "registry": "live-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-tcasia",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:1ab161b23b8a43c1b6aa8ffaf5ebd72b250d6af34a1b8fe58755bb753005ec69",
+        "rule_count": 17,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": null,
+        "latest_tag_raw": null,
+        "license": "NOASSERTION",
+        "license_drift": true,
+        "pinned_sha": "06564ff19e7f5d952f5d98175ee6b5d86c08ec49",
+        "pinned_tag": "main@06564ff1",
+        "pushed_at": "2026-08-02T10:19:10Z",
+        "repo": "OncoHarmony-Network/TCASIA_pipeline",
+        "state": "current"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:36.549755+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:36.527245+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 15
+        },
+        "repo_ci": {
+          "sha": "749ca35faa7cf27dd2a9f43811280176e61b472d",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-erv/actions/runs/48956083810/job/150574296035"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:36.505173+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "749ca35faa7cf27dd2a9f43811280176e61b472d"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-erv",
+      "rating": {
+        "derived": "dry-run-verified",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "community-team maintained; checks pass",
+        "registry": "dry-run-verified"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-erv",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:42d888f478d95fee4fc36d31eb09efeedfb8d6f4994e610a41c00900a2053129",
+        "rule_count": 22,
+        "version": 1
+      },
+      "upstream": {
+        "archived": false,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": null,
+        "latest_tag_raw": null,
+        "license": "MIT",
+        "license_drift": false,
+        "pinned_sha": "02ae7481ff8e967ee6532830d0060547b967e57d",
+        "pinned_tag": "main@02ae748",
+        "pushed_at": "2026-12-09T05:26:50Z",
+        "repo": "SunPast/ERV-pipeline",
+        "state": "behind"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:54.479719+00:00",
+          "detail": "",
+          "state": "pass"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:54.470875+00:00",
+          "detail": "",
+          "errors": 0,
+          "state": "pass",
+          "warnings": 4
+        },
+        "repo_ci": {
+          "sha": "e570ae5d6e94ec8657319839ea28e124937775fd",
+          "state": "pass",
+          "url": "https://github.com/oxo-flow-community/oxo-flow-immune-repertoire/actions/runs/48956093804/job/150574329867"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:54.459422+00:00",
+          "detail": "",
+          "state": "pass"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "main.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "e570ae5d6e94ec8657319839ea28e124937775fd"
+      },
+      "health": "ok",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-immune-repertoire",
+      "rating": {
+        "derived": "community",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "author-maintained or unattested",
+        "registry": "community"
+      },
+      "repo_url": "https://github.com/oxo-flow-community/oxo-flow-immune-repertoire",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:715ecae5fd6d57c152d16e194fcb14d72dddcd7bb02a0c6d50a755ef1b82a8da",
+        "rule_count": 4,
+        "version": 1
+      },
+      "upstream": {
+        "checked_at": "2026-12-12T10:23:10Z",
+        "state": "untracked"
+      }
+    },
+    {
+      "checked_at": "2026-12-12T10:23:10Z",
+      "checks": {
+        "dry_run": {
+          "at": "2026-12-12T10:22:58.839852+00:00",
+          "detail": "    validation error: rule 'wgs_alignqc_summary' declares expand_inputs but has zero concrete inputs \u2014 every expanded entry was dropped or never expanded because no live producer instance declares the paths",
+          "state": "fail"
+        },
+        "lint": {
+          "at": "2026-12-12T10:22:58.631814+00:00",
+          "detail": "Error: lint failed: 19 errors, 69 warnings",
+          "errors": 19,
+          "state": "fail",
+          "warnings": 69
+        },
+        "repo_ci": {
+          "sha": "c4c8c51933bf4850496e0ff72097ea6207452553",
+          "state": "fail",
+          "url": "https://github.com/WangLabCSU/oxo-flow-venus/actions/runs/48911996656/job/150429462777"
+        },
+        "validate": {
+          "at": "2026-12-12T10:22:55.107693+00:00",
+          "detail": "Error: validation failed: 19 errors in venus.oxoflow",
+          "state": "fail"
+        }
+      },
+      "engine": {
+        "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+        "version": "0.35.0"
+      },
+      "engine_compat": null,
+      "entry": "venus.oxoflow",
+      "entry_source": "convention",
+      "head": {
+        "metadata_valid": true,
+        "ref": "main",
+        "sha": "c4c8c51933bf4850496e0ff72097ea6207452553"
+      },
+      "health": "failing",
+      "live": {
+        "evidence": null,
+        "state": "missing"
+      },
+      "name": "oxo-flow-venus",
+      "rating": {
+        "derived": "community",
+        "derived_at": "2026-12-12T10:23:10Z",
+        "reason": "a fleet check failed",
+        "registry": "community"
+      },
+      "repo_url": "https://github.com/WangLabCSU/oxo-flow-venus",
+      "schema_version": 1,
+      "surface": {
+        "hash": "sha256:04a8adfe1964cc04d8e472a277accf1f64bacd325ac1a61f8f8c4441a7494768",
+        "rule_count": 82,
+        "version": 1
+      },
+      "upstream": {
+        "archived": null,
+        "checked_at": "2026-12-12T10:23:10Z",
+        "latest_tag": null,
+        "license": null,
+        "license_drift": false,
+        "pinned_sha": "5f8d16853cb5cbb6613049cb2df898d2eaca4813",
+        "pinned_tag": "v0.5.0",
+        "pushed_at": null,
+        "repo": "WangLabCSU/oxo-flow-venus",
+        "state": "untracked"
+      }
+    }
+  ],
+  "generated_at": "2026-12-12T10:23:10Z",
+  "schema_version": 1
+}

@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:50.490280+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:50.390437+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 42
+    },
+    "repo_ci": {
+      "sha": "390875dbe799260c2ce33fd1d3f159f9415bc888",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-eager/actions/runs/48955928800/job/150573788951"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:50.279909+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "390875dbe799260c2ce33fd1d3f159f9415bc888"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-eager",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-eager",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:0e2a354623c389aa91465fe7699e39d355ce076d4aac4f6b3821fecfba1b72d1",
+    "rule_count": 63,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "2.5.3",
+    "latest_tag_raw": "2.5.3",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "3f9d64ced5e287391bcd5517a0c40153a01268e5",
+    "pinned_tag": "2.5.3",
+    "pushed_at": "2026-12-12T09:46:55Z",
+    "repo": "nf-core/eager",
+    "state": "current"
+  }
+}

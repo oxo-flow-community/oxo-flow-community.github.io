@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:18.948866+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:18.887104+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 27
+    },
+    "repo_ci": {
+      "sha": "59e21f32dec7b7456bab8d0a71bfc2a94e9190bd",
+      "state": "fail",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-bgcflow/actions/runs/48911948090/job/150429294164"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:18.844005+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "59e21f32dec7b7456bab8d0a71bfc2a94e9190bd"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-bgcflow",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-bgcflow",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:f9bb0a4a0c3444c607ef2d349a78042a519d53970301253980097d4b7f7f90ec",
+    "rule_count": 125,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "1.1.2",
+    "latest_tag_raw": "v1.1.2",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "f668687aca98a7651eb0cb5a29e55286270c318d",
+    "pinned_tag": "v1.1.2",
+    "pushed_at": "2026-05-16T12:11:18Z",
+    "repo": "NBChub/bgcflow",
+    "state": "current"
+  }
+}

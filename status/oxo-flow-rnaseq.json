@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:18.157876+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:18.013418+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 253
+    },
+    "repo_ci": {
+      "sha": "82c278c597ebba0bc0e230d82c9407746c55f503",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq/actions/runs/48954944720/job/150570656826"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:17.673796+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.21.1"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-12T10:21:19.367198+00:00",
+    "latest_state": "pass",
+    "pinned": "0.21.1"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "82c278c597ebba0bc0e230d82c9407746c55f503"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-rnaseq",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:925f6e0f91c8b468e3b7e18e7b4b34e151e8ab2a15d9ed69071dcd173a194140",
+    "rule_count": 161,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "3.28.0",
+    "latest_tag_raw": "3.28.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "f24c6c0e9469d04975d87c3a8bf9020800978782",
+    "pinned_tag": "3.28.0",
+    "pushed_at": "2026-12-11T20:09:50Z",
+    "repo": "nf-core/rnaseq",
+    "state": "current"
+  }
+}

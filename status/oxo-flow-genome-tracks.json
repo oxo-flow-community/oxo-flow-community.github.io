@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:06.917625+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:06.901065+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 8
+    },
+    "repo_ci": {
+      "sha": "3e751d8d6f0b660d1e5c18e66a2124c65d163d69",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-genome-tracks/actions/runs/48955983018/job/150573968563"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:06.884511+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "3e751d8d6f0b660d1e5c18e66a2124c65d163d69"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-genome-tracks",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-genome-tracks",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:7440e7adae64b6d469988cd954973f911924257b518f34b697f686c11c02c549",
+    "rule_count": 16,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "2.0.5",
+    "latest_tag_raw": "v2.0.5",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "e7016b746d98be1e824ed6a3b767574458ce7cf7",
+    "pinned_tag": "v2.0.5",
+    "pushed_at": "2025-08-05T11:13:48Z",
+    "repo": "epigen/genome_tracks",
+    "state": "current"
+  }
+}

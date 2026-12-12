@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:28.533128+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:28.334675+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 116
+    },
+    "repo_ci": {
+      "sha": "350ae5eb1ae2c6267cf0303783a74cefed2749da",
+      "state": "pass",
+      "url": "https://github.com/WangLabCSU/oxo-flow-clindet/actions/runs/48956214452/job/150574717230"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:28.151328+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "350ae5eb1ae2c6267cf0303783a74cefed2749da"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-clindet",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/WangLabCSU/oxo-flow-clindet",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:da45e3bfaa278608d254ce72673cc0d2b63d83f7c1bffa40fce2d27637d6d6eb",
+    "rule_count": 188,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": null,
+    "latest_tag_raw": null,
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "582a9131bc806ee36c8176573d029a260d90e6a9",
+    "pinned_tag": "582a9131",
+    "pushed_at": "2026-11-21T04:18:26Z",
+    "repo": "zyllifeworld/clindet",
+    "state": "behind"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:34.474239+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:34.420470+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 47
+    },
+    "repo_ci": {
+      "sha": "82776cfb834a1c3526edcab15ee58fda10ff1124",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-atacseq/actions/runs/48955887704/job/150573656149"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:34.355801+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "82776cfb834a1c3526edcab15ee58fda10ff1124"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-atacseq",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-atacseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:302fb47432c908655fa57ebc41f8c1fa3cf48bfd0b0f188b3da0d847ea25c23e",
+    "rule_count": 49,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "2.1.2",
+    "latest_tag_raw": "2.1.2",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "1a1dbe52ffbd82256c941a032b0e22abbd925b8a",
+    "pinned_tag": "2.1.2",
+    "pushed_at": "2026-12-11T10:42:02Z",
+    "repo": "nf-core/atacseq",
+    "state": "current"
+  }
+}

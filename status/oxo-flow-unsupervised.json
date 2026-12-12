@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:21.394268+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:21.369976+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 0
+    },
+    "repo_ci": {
+      "sha": "9cd6e8a9768b4a91ff6a554c0a61ce5ff29099a7",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-unsupervised/actions/runs/48956004768/job/150574037031"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:21.342660+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "9cd6e8a9768b4a91ff6a554c0a61ce5ff29099a7"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-unsupervised",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-unsupervised",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:63d0a0fd81bc8c2318a2b833437015dfef3330d9a90c76405d841ac62ccb4b82",
+    "rule_count": 61,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "4.0.2",
+    "latest_tag_raw": "v4.0.2",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "4da72e9e8792ecdfa474a67c17b3f9b564eb462e",
+    "pinned_tag": "v4.0.2",
+    "pushed_at": "2026-08-03T17:57:51Z",
+    "repo": "epigen/unsupervised_analysis",
+    "state": "current"
+  }
+}

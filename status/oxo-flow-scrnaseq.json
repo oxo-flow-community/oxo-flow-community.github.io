@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:22.285119+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:22.245677+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 22
+    },
+    "repo_ci": {
+      "sha": "53f91a2f47992953551583e6da20f39fb4f45dd2",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-scrnaseq/actions/runs/48954954529/job/150570687609"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:22.210490+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "53f91a2f47992953551583e6da20f39fb4f45dd2"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-scrnaseq",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-scrnaseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:f6e0009f2da26cac06f6d14e9e56249aff4e22db312b184502b66701df4e6889",
+    "rule_count": 46,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "4.2.0",
+    "latest_tag_raw": "4.2.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "3fc17b4f971a89e47c88337de71d0e777ffad8cc",
+    "pinned_tag": "4.2.0",
+    "pushed_at": "2026-12-11T15:00:53Z",
+    "repo": "nf-core/scrnaseq",
+    "state": "current"
+  }
+}

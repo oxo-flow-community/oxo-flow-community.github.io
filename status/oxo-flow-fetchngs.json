@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:53.717659+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:53.706003+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 11
+    },
+    "repo_ci": {
+      "sha": "bb2bb5abb37965c27e1e53b32a39d1fb8fb056c1",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-fetchngs/actions/runs/48955937710/job/150573819174"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:53.693016+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.31.0"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-12T10:21:53.787162+00:00",
+    "latest_state": "pass",
+    "pinned": "0.31.0"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "bb2bb5abb37965c27e1e53b32a39d1fb8fb056c1"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-fetchngs",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-fetchngs",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:ccbd2191ebcf3f96dbe87c2f23565032223e38c8efaafc4be6ece16fa57b1d9e",
+    "rule_count": 17,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "2.0.0",
+    "latest_tag_raw": "2.0.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "955c892d80927cee633765e6e390f9cc6b7235c9",
+    "pinned_tag": "1.13.0",
+    "pushed_at": "2026-12-11T12:09:19Z",
+    "repo": "nf-core/fetchngs",
+    "state": "behind"
+  }
+}

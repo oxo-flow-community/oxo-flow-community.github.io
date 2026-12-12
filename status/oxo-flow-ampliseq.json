@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:26.171471+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:26.090496+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 57
+    },
+    "repo_ci": {
+      "sha": "fd8b5f7aee6f3677ae8b05342462d154381e6afb",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-ampliseq/actions/runs/48955870833/job/150573600062"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:25.983142+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.21.1"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-12T10:21:26.480451+00:00",
+    "latest_state": "fail",
+    "pinned": "0.21.1"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "fd8b5f7aee6f3677ae8b05342462d154381e6afb"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-ampliseq",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-ampliseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:a4448b75f944def112748e459e3e1d583870cd01bc457ead8c09e005589f84d1",
+    "rule_count": 100,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "3.1.0",
+    "latest_tag_raw": "3.1.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "b9bd579c0480ee23ecf24655f51c0c67777cd6b3",
+    "pinned_tag": "3.1.0",
+    "pushed_at": "2026-12-11T16:01:55Z",
+    "repo": "nf-core/ampliseq",
+    "state": "current"
+  }
+}

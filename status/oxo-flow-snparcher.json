@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:05.693708+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:05.634551+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 214
+    },
+    "repo_ci": {
+      "sha": "3d545f3ce407686266f723a25d845f967fc4abf5",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-snparcher/actions/runs/48955964578/job/150573906110"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:05.551065+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "3d545f3ce407686266f723a25d845f967fc4abf5"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-snparcher",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-snparcher",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:49ee4498d0b63fde1b2cef0d05c3acbb646a305a2a6ef1e4af3ebb96745e3bf5",
+    "rule_count": 108,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "2.3.1",
+    "latest_tag_raw": "v2.3.1",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "445797b54273f1feb28556e134bea3e616bc321d",
+    "pinned_tag": "v2.3.0",
+    "pushed_at": "2026-12-11T19:57:06Z",
+    "repo": "harvardinformatics/snparcher",
+    "state": "behind"
+  }
+}

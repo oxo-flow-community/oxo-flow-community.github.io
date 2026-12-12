@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:34.182883+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:34.167007+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 14
+    },
+    "repo_ci": {
+      "sha": "7ee5d6cf1096e0bf67456d2e5fa1d6136de6bb53",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-tcasia/actions/runs/48956074020/job/150574262812"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:34.151056+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "7ee5d6cf1096e0bf67456d2e5fa1d6136de6bb53"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-tcasia",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-tcasia",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:1ab161b23b8a43c1b6aa8ffaf5ebd72b250d6af34a1b8fe58755bb753005ec69",
+    "rule_count": 17,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": null,
+    "latest_tag_raw": null,
+    "license": "NOASSERTION",
+    "license_drift": true,
+    "pinned_sha": "06564ff19e7f5d952f5d98175ee6b5d86c08ec49",
+    "pinned_tag": "main@06564ff1",
+    "pushed_at": "2026-08-02T10:19:10Z",
+    "repo": "OncoHarmony-Network/TCASIA_pipeline",
+    "state": "current"
+  }
+}

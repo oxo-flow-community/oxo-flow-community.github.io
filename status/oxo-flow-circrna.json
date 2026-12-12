@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:24.498707+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:24.485842+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 7
+    },
+    "repo_ci": {
+      "sha": "30181a7b2debae5258dfdd1c5700c5a4aee961bf",
+      "state": "pass",
+      "url": "https://github.com/WangLabCSU/oxo-flow-circrna/actions/runs/48956821343/job/150576652628"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:24.471291+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.30.1"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-12T10:22:24.569231+00:00",
+    "latest_state": "fail",
+    "pinned": "0.30.1"
+  },
+  "entry": "circrna.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "30181a7b2debae5258dfdd1c5700c5a4aee961bf"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-circrna",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/WangLabCSU/oxo-flow-circrna",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:cc4c3d9b98793766b3fcf56592d5617602252197ef02de1c17e69ed94370dcb4",
+    "rule_count": 9,
+    "version": 1
+  },
+  "upstream": {
+    "archived": null,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": null,
+    "license": null,
+    "license_drift": false,
+    "pinned_sha": "13660b0548f4df448ea838a3ced52bd82116973a",
+    "pinned_tag": "main",
+    "pushed_at": null,
+    "repo": "WangLabCSU/oxo-flow-circrna",
+    "state": "untracked"
+  }
+}

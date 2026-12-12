@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:04.991971+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:04.931139+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 1
+    },
+    "repo_ci": {
+      "sha": "dc1a7f8aec6d8fa14e768c3a99a3af00cb2bfefa",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-enrichment/actions/runs/48955973254/job/150573936470"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:04.899628+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "dc1a7f8aec6d8fa14e768c3a99a3af00cb2bfefa"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-enrichment",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-enrichment",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:6962bfa7e1b55eb508f1c60cceac6234e0544e5ac02018e0ad3002021602bcb1",
+    "rule_count": 42,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "3.0.1",
+    "latest_tag_raw": "v3.0.1",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "cd347fe1614985f30c8fa295aab94373890199dd",
+    "pinned_tag": "v3.0.1",
+    "pushed_at": "2026-08-03T17:46:19Z",
+    "repo": "epigen/enrichment_analysis",
+    "state": "current"
+  }
+}

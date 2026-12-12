@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:36.549755+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:36.527245+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 15
+    },
+    "repo_ci": {
+      "sha": "749ca35faa7cf27dd2a9f43811280176e61b472d",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-erv/actions/runs/48956083810/job/150574296035"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:36.505173+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "749ca35faa7cf27dd2a9f43811280176e61b472d"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-erv",
+  "rating": {
+    "derived": "dry-run-verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "community-team maintained; checks pass",
+    "registry": "dry-run-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-erv",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:42d888f478d95fee4fc36d31eb09efeedfb8d6f4994e610a41c00900a2053129",
+    "rule_count": 22,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": null,
+    "latest_tag_raw": null,
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "02ae7481ff8e967ee6532830d0060547b967e57d",
+    "pinned_tag": "main@02ae748",
+    "pushed_at": "2026-12-09T05:26:50Z",
+    "repo": "SunPast/ERV-pipeline",
+    "state": "behind"
+  }
+}

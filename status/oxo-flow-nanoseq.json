@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:37.723455+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:37.688148+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 12
+    },
+    "repo_ci": {
+      "sha": "ce4cd2d6fe7ca4ba3835a80752f14005c4ba9348",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-nanoseq/actions/runs/48955907124/job/150573719621"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:37.649410+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "ce4cd2d6fe7ca4ba3835a80752f14005c4ba9348"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-nanoseq",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-nanoseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:85e5657bf118a60cc613780d34d3036493c16a6be6587f79b9d4a4f27558a37a",
+    "rule_count": 54,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "3.1.0",
+    "latest_tag_raw": "3.1.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "6e563e54362cddb8e48d15c156251708c22d0e8d",
+    "pinned_tag": "3.1.0",
+    "pushed_at": "2026-11-11T13:42:16Z",
+    "repo": "nf-core/nanoseq",
+    "state": "current"
+  }
+}

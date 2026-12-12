@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:40.941607+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:40.825574+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 92
+    },
+    "repo_ci": {
+      "sha": "814ff3e65bdbe2b038c3a49005790d12575494c6",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-viralrecon/actions/runs/48955919858/job/150573759842"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:40.719865+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "814ff3e65bdbe2b038c3a49005790d12575494c6"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-viralrecon",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-viralrecon",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:622cc37a8e6b2acc7785dae638160a8a82e73f970b103ecf101e12055d63651b",
+    "rule_count": 96,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "3.0.0",
+    "latest_tag_raw": "3.0.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "395079f1d24dce731ac22e03d7a5e71f110103fc",
+    "pinned_tag": "3.0.0",
+    "pushed_at": "2026-12-11T20:03:17Z",
+    "repo": "nf-core/viralrecon",
+    "state": "current"
+  }
+}

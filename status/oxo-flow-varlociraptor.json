@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:22:01.711376+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:22:01.657819+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 116
+    },
+    "repo_ci": {
+      "sha": "0ab47c5cb0d1c00580c1b567d7522b85fcc69534",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-varlociraptor/actions/runs/48955955719/job/150573877571"
+    },
+    "validate": {
+      "at": "2026-12-12T10:22:01.477812+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.31.0"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-12T10:22:01.992595+00:00",
+    "latest_state": "pass",
+    "pinned": "0.31.0"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "0ab47c5cb0d1c00580c1b567d7522b85fcc69534"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-varlociraptor",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-varlociraptor",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:f6943a4555243963bb0ad64bc37836ab496f46cfe335525d55be2b9c838f7357",
+    "rule_count": 189,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "6.13.1",
+    "latest_tag_raw": "v6.13.1",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "ed905978c61079b7abc024311ad63d884fa1ca36",
+    "pinned_tag": "v6.11.4",
+    "pushed_at": "2026-12-09T16:32:24Z",
+    "repo": "snakemake-workflows/dna-seq-varlociraptor",
+    "state": "behind"
+  }
+}

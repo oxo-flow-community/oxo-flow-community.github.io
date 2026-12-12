@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:39.426924+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:39.364778+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 63
+    },
+    "repo_ci": {
+      "sha": "1ad4fe1127a7d7d66f2cd1516eaad20bacce7348",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-methylseq/actions/runs/48955897322/job/150573689935"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:39.281815+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.35.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "1ad4fe1127a7d7d66f2cd1516eaad20bacce7348"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "date": null,
+      "engine": null
+    },
+    "state": "legacy"
+  },
+  "name": "oxo-flow-methylseq",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-methylseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:8c18db7d172c1ec946936104f4029d8f8a933e7f5c9676d5717c306892927362",
+    "rule_count": 61,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "5.0.0",
+    "latest_tag_raw": "5.0.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "5aa56467a85a5e2d6795ea72dfa5a5f0c9babc23",
+    "pinned_tag": "4.2.0",
+    "pushed_at": "2026-12-10T09:42:45Z",
+    "repo": "nf-core/methylseq",
+    "state": "behind"
+  }
+}

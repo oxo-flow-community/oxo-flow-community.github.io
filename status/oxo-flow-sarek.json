@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-12T10:23:10Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-12T10:21:16.393638+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-12T10:21:16.073224+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 83
+    },
+    "repo_ci": {
+      "sha": "dc8df4fa71bea06ecaa3dcd6c0f4aaab333e9460",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-sarek/actions/runs/48955860859/job/150573566055"
+    },
+    "validate": {
+      "at": "2026-12-12T10:21:15.963147+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "cc636428c3c2c973610f8537ab19ed216460121856671fcd5a079c950c75e5f2",
+    "version": "0.31.0"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-12T10:21:17.349922+00:00",
+    "latest_state": "pass",
+    "pinned": "0.31.0"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "dc8df4fa71bea06ecaa3dcd6c0f4aaab333e9460"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-sarek",
+  "rating": {
+    "derived": "verified",
+    "derived_at": "2026-12-12T10:23:10Z",
+    "reason": "attested review matches the current surface",
+    "registry": "verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-sarek",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:43e5815cbdbab77dd0ce8236ccc5a1bd9c5a88776536706083887bb6cb13aaed",
+    "rule_count": 165,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-12T10:23:10Z",
+    "latest_tag": "3.12.0",
+    "latest_tag_raw": "3.12.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "786a11bb4f989751d1c4bb87908ffc6096635ff3",
+    "pinned_tag": "3.12.0",
+    "pushed_at": "2026-12-11T16:20:40Z",
+    "repo": "nf-core/sarek",
+    "state": "current"
+  }
+}
