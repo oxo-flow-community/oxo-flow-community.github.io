@@ -111,7 +111,75 @@ def test_bootstrap_references_legacy_root_only_to_migrate_it():
         assert (ln.lstrip().startswith("#")
                 or "note " in ln
                 or '[ -d "$HOME/community-runs/repos" ]' in ln
+                or '[ -d "$HOME/community-runs/logs" ]' in ln
                 or "mv " in ln), ln
+
+
+def test_bootstrap_real_run_migrates_legacy_community_runs(tmp_path):
+    """Regression: the legacy migration must actually fire on a fresh host.
+
+    The tree creation must not pre-create runs/repos before the migration
+    guard (that made the branch dead code — reviewer-found bug).
+    """
+    home = tmp_path / "home"
+    bench = tmp_path / "bench"
+    legacy_repo = home / "community-runs" / "repos" / "oxo-flow-circrna"
+    legacy_repo.mkdir(parents=True)
+    (legacy_repo / "main.oxoflow").write_text("# placeholder\n")
+    (home / "community-runs" / "logs").mkdir()
+    token_src = home / ".config" / "oxo" / "bench-token"
+    token_src.parent.mkdir(parents=True)
+    token_src.write_text("tok-secret\n")
+
+    # Local origin so the site clone needs no network.
+    seed = tmp_path / "seed"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(seed)], check=True)
+    (seed / "README.md").write_text("seed\n")
+    subprocess.run(["git", "-C", str(seed), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(seed), "-c", "user.email=t@t",
+                    "-c", "user.name=t", "commit", "-qm", "seed"], check=True)
+
+    # crontab shim: records the installed crontab instead of touching the host.
+    record = tmp_path / "crontab-record"
+    record.write_text("# my own research job\n0 3 * * * /bin/backup.sh\n")
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "crontab").write_text(
+        '#!/bin/bash\n'
+        'if [ "$1" = "-l" ]; then cat "$CRONTAB_RECORD" 2>/dev/null; '
+        'else cat > "$CRONTAB_RECORD"; fi\n'
+    )
+    (shim / "crontab").chmod(0o755)
+
+    env = dict(os.environ,
+               HOME=str(home), BENCH_HOME=str(bench),
+               BENCH_SITE_REPO=str(seed), BENCH_SITE_BRANCH="main",
+               CRONTAB_RECORD=str(record),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    subprocess.run(["bash", str(BENCH_HOST / "bootstrap.sh")],
+                   cwd=REPO, env=env, capture_output=True, text=True, check=True)
+
+    # Migration really happened (the reviewer-found bug made this dead code).
+    assert (bench / "runs" / "repos" / "oxo-flow-circrna").is_dir()
+    assert (bench / "runs" / "logs").is_dir()
+    assert not (home / "community-runs" / "repos").exists()
+    assert not (home / "community-runs" / "logs").exists()
+
+    # Config + token landed with correct permissions.
+    assert (bench / "etc" / "host.env").is_file()
+    token = bench / "etc" / "bench-token"
+    assert token.read_text() == "tok-secret\n"
+    assert (token.stat().st_mode & 0o777) == 0o600
+
+    # Site cloned from the local origin.
+    assert (bench / "site" / ".git").is_dir()
+
+    # Installed crontab: our block present, unrelated user lines preserved.
+    installed = record.read_text()
+    assert "# BEGIN oxo-bench" in installed and "# END oxo-bench" in installed
+    assert str(bench) in installed and "publish-bench.sh" in installed
+    assert "0 3 * * * /bin/backup.sh" in installed
+    assert "community-runs" not in installed
 
 
 def test_cron_block_targets_repo_scripts(tmp_path):

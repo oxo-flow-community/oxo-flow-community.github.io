@@ -28,12 +28,27 @@ run() {
 }
 note() { echo "[bootstrap] $*"; }
 
-# 1. Directory tree -----------------------------------------------------------
+# 1. Root parent dir ----------------------------------------------------------
+# Only `runs` itself: the legacy migration below moves repos/logs INTO it, and
+# its guard tests for runs/repos — creating that here would make the guard
+# always false (the migration would silently never run).
+run mkdir -p "$BENCH_HOME/runs"
+
+# 2. Legacy data migration (~/community-runs -> $BENCH_HOME/runs) -------------
+if [ -d "$HOME/community-runs/repos" ] && [ ! -d "$BENCH_HOME/runs/repos" ]; then
+  run mv "$HOME/community-runs/repos" "$BENCH_HOME/runs/repos"
+  if [ -d "$HOME/community-runs/logs" ]; then
+    run mv "$HOME/community-runs/logs" "$BENCH_HOME/runs/logs"
+  fi
+  note "migrated ~/community-runs into $BENCH_HOME/runs"
+fi
+
+# 3. Remaining tree -----------------------------------------------------------
 for d in runs/repos runs/logs etc var/log; do
   [ -d "$BENCH_HOME/$d" ] || run mkdir -p "$BENCH_HOME/$d"
 done
 
-# 2. Site checkout ------------------------------------------------------------
+# 4. Site checkout (cloned or fast-forwarded) ---------------------------------
 SITE="$BENCH_HOME/site"
 if [ ! -d "$SITE" ]; then
   run git clone --branch "${BENCH_SITE_BRANCH:-main}" \
@@ -46,7 +61,7 @@ else
   note "site checkout is this checkout; skipping clone/fast-forward"
 fi
 
-# 3. Configuration ------------------------------------------------------------
+# 5. Configuration ------------------------------------------------------------
 if [ ! -f "$BENCH_HOME/etc/host.env" ]; then
   run cp "$REPO_ROOT/scripts/bench-host/host.env.example" "$BENCH_HOME/etc/host.env"
   note "wrote $BENCH_HOME/etc/host.env from template — EDIT IT before first publish"
@@ -58,13 +73,6 @@ if [ ! -f "$BENCH_HOME/etc/bench-token" ] && [ -f "$HOME/.config/oxo/bench-token
   run cp "$HOME/.config/oxo/bench-token" "$BENCH_HOME/etc/bench-token"
   run chmod 600 "$BENCH_HOME/etc/bench-token"
   note "copied token from ~/.config/oxo/bench-token (remove the old file at cutover)"
-fi
-
-# 4. Legacy data migration (~/community-runs -> $BENCH_HOME/runs) -------------
-if [ -d "$HOME/community-runs/repos" ] && [ ! -d "$BENCH_HOME/runs/repos" ]; then
-  run mv "$HOME/community-runs/repos" "$BENCH_HOME/runs/repos"
-  run mv "$HOME/community-runs/logs" "$BENCH_HOME/runs/logs"
-  note "migrated ~/community-runs into $BENCH_HOME/runs"
 fi
 
 # 5. Engine -------------------------------------------------------------------
