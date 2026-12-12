@@ -3864,7 +3864,8 @@
    "sha": "549b977cce6ac20520694f00c1bddbbbb8da7854",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-12",
+  "updated": "2026-12-12"
  },
  {
   "name": "oxo-flow-auto-sra-rnaseq-pipeline",
