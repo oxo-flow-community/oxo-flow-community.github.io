@@ -24,6 +24,7 @@ listing of a repository you already maintain.
   README.md            what it does, Installation, usage, scope
   LICENSE              Apache-2.0 (or your choice for your own repo)
   NOTICE.md            required for ports — upstream attribution
+  .gitattributes        GitHub Linguist override (workflow-repo-spec.md#github-language-recognition)
   .github/workflows/   CI: install oxo-flow, run test/run.sh
   metadata.json        repository facts (schema in workflow-repo-spec.md)
   ```

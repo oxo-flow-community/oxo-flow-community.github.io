@@ -23,6 +23,7 @@ oxo-flow-<name>/
 ├── README.md             # required sections — see below
 ├── LICENSE               # Apache-2.0 unless upstream dictates otherwise
 ├── NOTICE.md             # upstream attribution (every port)
+├── .gitattributes        # GitHub Linguist override — see below
 └── .github/              # optional CI: validate + dry-run on PRs
 ```
 
@@ -59,6 +60,31 @@ Tiny synthetic inputs (a few KB — never real datasets except small
 probing stubs): `test/fixtures/samples.tsv`-style sample sheets, a
 miniature reference, and the exact files the unit fixtures reference.
 The path is what the site's "Try it" note points at.
+
+## GitHub language recognition
+
+GitHub's Linguist does not yet recognise `.oxoflow` natively: the upstream
+proposals were closed while the format is below Linguist's usage thresholds.
+Every catalog repository therefore carries a repository-root `.gitattributes`
+so the files are rendered and counted as TOML:
+
+```gitattributes
+# Interim GitHub Linguist override: `.oxoflow` files are TOML-based.
+# Highlight them as TOML and include them in language statistics until
+# github-linguist/linguist supports the extension natively.
+*.oxoflow linguist-language=TOML linguist-detectable
+```
+
+- `linguist-language=TOML` makes GitHub classify and highlight every
+  `.oxoflow` file as TOML.
+- `linguist-detectable` is required because TOML is a `data` language;
+  without it Linguist leaves the files out of the repository language
+  statistics even though they are displayed as TOML.
+- Remove `.gitattributes` once Linguist ships native `.oxoflow` support;
+  otherwise the override keeps masking the native language.
+
+The mechanism is GitHub's documented per-repository override; see
+[Linguist overrides](https://github.com/github-linguist/linguist/blob/main/docs/overrides.md).
 
 ## `metadata.json` schema
 
