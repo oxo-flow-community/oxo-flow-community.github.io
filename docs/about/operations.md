@@ -165,13 +165,17 @@ On the bench server, the cron entry is:
 
 It publishes `bench.json` (host, lanes, queue, disk, load, heartbeat) to the
 `bench` branch. The site shows online/offline with a 15-minute threshold and
-hides the panel when the branch/file does not exist. Egress from a bench host is
-intermittent, so a `git push` blocked on a half-open connection would otherwise
-hold the host's publish lock and starve every later tick; the publisher bounds
-each of its own git calls (`GIT_TIMEOUT`), which is the intended backstop. Do not
-wrap the call in a shorter external `timeout` — SIGTERM skips the publisher's
-cleanup and leaves a worktree pinned to the branch (the next tick reclaims it,
-but the leftover is avoidable).
+hides the panel when the branch/file does not exist. Two publishers must never
+run against one branch (§5): each reclaims worktrees it judges stale and would
+force-remove the other's live one, so `publish_status_tree` takes a blocking
+`flock` beside the git dir to serialize them. The host's cron wrapper adds a
+non-blocking `flock` so queued ticks skip rather than pile up. Egress from a bench
+host is intermittent, so a `git push` blocked on a half-open connection would
+otherwise hang a tick forever, and with it the lock; the publisher bounds each of
+its own git calls (`GIT_TIMEOUT`), which is the intended backstop. Do not wrap the
+call in a shorter external `timeout` — SIGTERM skips the publisher's cleanup and
+leaves a worktree pinned to the branch (the next tick reclaims it, but the
+leftover is avoidable).
 
 `bench-check.yml` is the safe manual probe:
 

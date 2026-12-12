@@ -354,15 +354,40 @@ dir, then `worktree prune`). Live on csu-bioinfo-login01, 2026-12-12: after
 `rm -rf /tmp/oxo-status-4l7wazay && git worktree prune` the same wrapper run
 returned exit 0.
 
-**Symptom**: the bench publisher's cron ticks log `another publisher holds the
-lock; skipping` for many minutes and the heartbeat goes stale, while the pid
-that holds the lock shows `git push` in state `S` on a half-open connection.
+**Symptom**: the bench heartbeat goes stale while the publisher's own log shows a
+tick that never finishes — the pid sits in `git push`, state `S`, on a half-open
+connection.
 **Root cause**: GitHub egress from the bench host is intermittent; a bare
-`git push` inherits no timeout, so one stalled connection holds the publish lock
-indefinitely and starves every later tick.
-**Fix**: bound every git call (`GIT_TIMEOUT` in `scripts/fleet/publish.py`) and
-wrap the host-side publisher in `timeout`; keep the lock so two publishers never
-interleave.
+`git push` inherits no timeout, so one stalled connection hangs the tick forever,
+and with it the host wrapper's `flock` — so every later tick skips and the
+heartbeat dies.
+**Fix**: bound every git call (`GIT_TIMEOUT` in `scripts/fleet/publish.py`); the
+host wrapper keeps a non-blocking `flock` so queued ticks skip instead of piling
+up, and `publish_status_tree` itself holds a blocking one (below).
+
+**Symptom**: the publisher's log shows `subprocess.TimeoutExpired: Command
+['git', 'fetch', 'origin', 'bench'] timed out after 120 seconds` and the tick
+exits 1, so the heartbeat goes stale even though `GIT_TIMEOUT` is set.
+**Root cause**: `subprocess.run(check=False, timeout=N)` still raises
+`TimeoutExpired` — `check` does not govern the timeout path — so a bounded
+*best-effort* call (`fetch`, `rev-parse`, worktree cleanup) aborts the whole
+publish at the first slow response, before the stale-worktree self-heal can run.
+Live on csu-bioinfo-login01, 2026-12-12T17:14:51+08:00: the manual tick died at
+the line-76 `git fetch` and `bench.json` stayed at its previous heartbeat.
+**Fix**: `_git` catches `TimeoutExpired` and returns a synthetic failed result
+(exit 124) when `check=False`, re-raising only when `check=True`; regression
+tests `test_git_timeout_obeys_check_flag` and
+`test_publish_survives_a_timed_out_fetch`.
+
+**Symptom**: every slow tick mints a stale `/tmp/oxo-status-*/worktree` pinned to
+`bench`, so the next tick fails `checkout --orphan` exit 128 (see above) even
+though nothing was killed.
+**Root cause**: the host-side cron line wrapped the publisher in `timeout 300`;
+SIGTERM skips the publisher's `finally:` cleanup by construction, so a tick that
+legitimately needs longer than the limit leaves the leftover every time.
+**Fix**: do not wrap the publisher in an external `timeout` — the publisher's own
+per-git-call bound is the guard. If a backstop is still wanted, make it generous
+enough never to fire mid-tick.
 
 **Symptom**: pkill/pgrep commands kill the SSH session itself
 (exit 255).

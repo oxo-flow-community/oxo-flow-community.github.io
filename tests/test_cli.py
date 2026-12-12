@@ -4,10 +4,13 @@ import json
 import pathlib
 import subprocess
 import tempfile
+import threading
+import time
 
 import pytest
 
 from scripts.fleet.publish import auth_header, publish_status_tree
+from scripts.fleet.publish import _git as publish_git
 from scripts.fleet_status import build_plan, run_aggregate, run_verify
 from tests.helpers import make_mini_repo, make_repo_with_evidence, write_json
 
@@ -378,6 +381,73 @@ def test_publish_recovers_from_stale_worktree(tmp_path):
                      cwd=work)
     assert json.loads(published) == {"schema_version": 2}
     assert str(stale) not in _git("worktree", "list", cwd=work)
+
+
+def test_git_timeout_obeys_check_flag(monkeypatch):
+    # An intermittent network can make a bounded git call exceed GIT_TIMEOUT.
+    # `check=False` means "best effort": the timeout must surface as a failed
+    # result (exit 124), not an exception that aborts the whole publish.
+    def boom(*args, **kwargs):
+        raise subprocess.TimeoutExpired(cmd="git fetch", timeout=1)
+
+    monkeypatch.setattr("scripts.fleet.publish.subprocess.run", boom)
+    failed = publish_git(["fetch", "origin", "bench"], pathlib.Path("."),
+                         check=False)
+    assert failed.returncode == 124
+    with pytest.raises(subprocess.TimeoutExpired):
+        publish_git(["fetch", "origin", "bench"], pathlib.Path("."), check=True)
+
+
+def test_publish_survives_a_timed_out_fetch(tmp_path, monkeypatch):
+    # Live defect: `git fetch origin bench` timed out at 120s, the
+    # TimeoutExpired escaped `_git(check=False)`, and the tick died before it
+    # could self-heal — so the heartbeat went stale. A best-effort fetch that
+    # times out must leave the publish able to continue.
+    origin, work = _make_remote(tmp_path)
+    tree = tmp_path / "tree"
+    write_json(tree / "fleet.json", {"schema_version": 1})
+    real_run = subprocess.run
+
+    def slow_fetch(cmd, *args, **kwargs):
+        if "fetch" in cmd:
+            raise subprocess.TimeoutExpired(cmd=cmd, timeout=1)
+        return real_run(cmd, *args, **kwargs)
+
+    monkeypatch.setattr("scripts.fleet.publish.subprocess.run", slow_fetch)
+    publish_status_tree(tree, "status", "first", cwd=work)
+    published = real_run(
+        ["git", "--git-dir", str(origin), "show", "status:fleet.json"],
+        cwd=work, capture_output=True, text=True, check=True)
+    assert json.loads(published.stdout) == {"schema_version": 1}
+
+
+def test_publish_lock_serializes_concurrent_publishers(tmp_path):
+    # Two publishers rewriting the same orphan branch must not interleave: each
+    # reclaims what looks like a stale worktree and would force-remove the
+    # other's live one, which still has the branch checked out.
+    from scripts.fleet.publish import _locked, _publish_lock
+
+    (tmp_path / ".git").mkdir()
+    lock = _publish_lock(tmp_path, "bench")
+    assert lock.parent == tmp_path / ".git"
+    events = []
+    started = threading.Barrier(2)
+
+    def worker(tag):
+        started.wait()
+        with _locked(lock):
+            events.append(f"in-{tag}")
+            time.sleep(0.2)
+            events.append(f"out-{tag}")
+
+    threads = [threading.Thread(target=worker, args=(tag,))
+               for tag in ("a", "b")]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert events in (["in-a", "out-a", "in-b", "out-b"],
+                      ["in-b", "out-b", "in-a", "out-a"])
 
 
 def test_auth_header_shape():

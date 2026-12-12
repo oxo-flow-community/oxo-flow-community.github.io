@@ -2,10 +2,16 @@
 from __future__ import annotations
 
 import base64
+import contextlib
 import pathlib
 import shutil
 import subprocess
 import tempfile
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - non-POSIX host: no lock, no race
+    fcntl = None
 
 
 def auth_header(token: str) -> str:
@@ -15,15 +21,27 @@ def auth_header(token: str) -> str:
 
 # GitHub egress from a bench host is intermittent and a `git push` can block on
 # a half-open TCP connection indefinitely. `publish-bench.py` runs from cron, so
-# one stalled push would hold the host's publish lock and starve every later
-# tick; every git call therefore carries a wall-clock bound.
+# one stalled push would hold the publish lock and starve every later tick; every
+# git call therefore carries a wall-clock bound.
 GIT_TIMEOUT = 120
 
 
 def _git(args: list[str], cwd: pathlib.Path, check: bool = True,
          timeout: int = GIT_TIMEOUT):
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True,
-                          text=True, check=check, timeout=timeout)
+    # A timeout is a *failure of the git call*, so it must obey `check` like any
+    # other nonzero exit. `subprocess.run` raises instead, which would let a
+    # best-effort call (check=False: `fetch`, `rev-parse`, cleanup) abort the
+    # whole publish — e.g. an intermittent `git fetch` taking the tick down
+    # before it could self-heal. Report it as exit 124 (timeout's own code).
+    cmd = ["git", *args]
+    try:
+        return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
+                              check=check, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        if check:
+            raise
+        return subprocess.CompletedProcess(cmd, 124, exc.stdout or "",
+                                           "git timed out")
 
 
 def _release_stale_worktrees(repo_root: pathlib.Path, branch: str,
@@ -66,10 +84,42 @@ def _remote_sha(repo_root: pathlib.Path, branch: str) -> str | None:
     return proc.stdout.strip() or None
 
 
+@contextlib.contextmanager
+def _locked(path: pathlib.Path):
+    # POSIX advisory lock so concurrent publishers serialize rather than race.
+    if fcntl is None:  # pragma: no cover - non-POSIX host
+        yield
+        return
+    with open(path, "a+") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def _publish_lock(repo_root: pathlib.Path, branch: str) -> pathlib.Path:
+    # Two publishers rewriting the same orphan branch must not interleave: each
+    # reclaims "stale" worktrees and would `worktree remove --force` the other's
+    # live one, which still has the branch checked out. The lock sits beside the
+    # git dir, so it also serializes publishers on different login nodes when
+    # the checkout lives on shared storage.
+    git_dir = repo_root / ".git"
+    where = git_dir if git_dir.is_dir() else pathlib.Path(tempfile.gettempdir())
+    return where / f"oxo-publish-{branch.replace('/', '-')}.lock"
+
+
 def publish_status_tree(status_dir: pathlib.Path, branch: str, message: str,
                         token: str | None = None, force: bool = True,
                         cwd: pathlib.Path | None = None) -> None:
     repo_root = pathlib.Path(cwd or pathlib.Path.cwd())
+    with _locked(_publish_lock(repo_root, branch)):
+        _publish_locked(status_dir, branch, message, token=token, force=force,
+                        repo_root=repo_root)
+
+
+def _publish_locked(status_dir: pathlib.Path, branch: str, message: str, *,
+                    token: str | None, force: bool, repo_root: pathlib.Path) -> None:
     status_dir = pathlib.Path(status_dir)
     temp = pathlib.Path(tempfile.mkdtemp(prefix="oxo-status-"))
     worktree = temp / "worktree"
