@@ -221,6 +221,27 @@ free disk. The heartbeat is operational state, not evidence: a stale heartbeat i
 displayed as offline, and live evidence still comes from the committed per-workflow
 evidence pair.
 
+Exactly one publisher per host (§5) — but the guarantee has two layers, because a
+second publisher corrupts the first: each reclaims worktrees it judges stale and
+would force-remove the other's live one, which still has the branch checked out.
+`publish_status_tree` therefore takes a blocking `flock` on a lock file beside the
+repo's git dir, so concurrent calls serialize instead of racing (and, on shared
+storage, so do publishers on different login nodes). Because that lock *blocks*,
+the host's cron wrapper adds a non-blocking `flock` of its own and exits 0 when
+another tick is mid-flight, so queued ticks can never pile up. That wrapper lives
+on the bench host, not in this repository, because `BENCH_TOKEN` is in the host's
+secret store.
+
+The publisher bounds each of its own git calls (`GIT_TIMEOUT` in
+`scripts/fleet/publish.py`), so one stalled connection cannot hold either lock
+forever: the call fails, the tick ends, and the lock is released. Do not wrap the
+call in a shorter external `timeout`: SIGTERM skips the publisher's cleanup,
+leaving a worktree pinned to the branch, and it manufactures that leftover on every
+slow tick. If a belt-and-braces backstop is wanted, make it generous enough never to
+fire mid-tick. The publisher reclaims such leftovers on the next tick, but a
+repeating `git checkout --orphan` failure means the cleanup is being cut short (see
+the failure catalog).
+
 To check the token and publisher without touching the real `bench` branch, run the
 manual `bench-check.yml` workflow. It publishes a throwaway heartbeat, reads it back
 and deletes the probe branch. It proves token/publisher readiness, not that the
