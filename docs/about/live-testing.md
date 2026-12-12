@@ -209,13 +209,17 @@ documented as gated.**
 ## Bench heartbeat
 
 The bench server publishes an operational heartbeat to the site's orphan `bench`
-branch every five minutes:
+branch every five minutes. The cron block is installed by
+`scripts/bench-host/bootstrap.sh` (see `docs/about/operations.md` "Bench heartbeat"
+for the unified `$BENCH_HOME` layout); one of its lines is equivalent to:
 
 ```cron
-*/5 * * * * BENCH_TOKEN=... python3 /path/to/site/scripts/live-test/publish-bench.py --runs-root "$HOME/community-runs" --branch bench
+*/5 * * * * BENCH_HOME=$HOME/oxo-bench /bin/bash $HOME/oxo-bench/site/scripts/bench-host/publish-bench.sh
 ```
 
-`BENCH_TOKEN` is a fine-grained token with `contents:write` on the site repository only.
+The token (`BENCH_TOKEN`) is a fine-grained token with `contents:write` on the site
+repository only, and lives in `$BENCH_HOME/etc/bench-token` on the host — never in a
+chat, commit, or workflow file.
 The `/status/` page shows `bench online/offline`, the running lanes, queue length, and
 free disk. The heartbeat is operational state, not evidence: a stale heartbeat is
 displayed as offline, and live evidence still comes from the committed per-workflow
@@ -227,10 +231,9 @@ would force-remove the other's live one, which still has the branch checked out.
 `publish_status_tree` therefore takes a blocking `flock` on a lock file beside the
 repo's git dir, so concurrent calls serialize instead of racing (and, on shared
 storage, so do publishers on different login nodes). Because that lock *blocks*,
-the host's cron wrapper adds a non-blocking `flock` of its own and exits 0 when
-another tick is mid-flight, so queued ticks can never pile up. That wrapper lives
-on the bench host, not in this repository, because `BENCH_TOKEN` is in the host's
-secret store.
+the repo-shipped wrapper (`scripts/bench-host/publish-bench.sh`) adds a non-blocking
+`flock` of its own and exits 0 when another tick is mid-flight, so queued ticks can
+never pile up.
 
 The publisher bounds each of its own git calls (`GIT_TIMEOUT` in
 `scripts/fleet/publish.py`), so one stalled connection cannot hold either lock

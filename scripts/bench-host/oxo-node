@@ -1,0 +1,24 @@
+#!/bin/bash
+# Start one engine step on the bench compute node, configured by
+# $BENCH_HOME/etc/host.env (BENCH_NODE_EXEC / BENCH_NODE_PATH_PREPEND).
+# This replaces the per-host `oxo-flow-cu02` wrapper; point wf-run.sh at it
+# via OXO_BIN=$BENCH_HOME/site/scripts/bench-host/oxo-node.
+#
+# Self-locating: with the script living at
+# $BENCH_HOME/site/scripts/bench-host/oxo-node, three levels up is BENCH_HOME.
+set -euo pipefail
+
+BENCH_HOME="${BENCH_HOME:-$(cd "$(dirname "$0")/../../.." && pwd)}"
+# shellcheck disable=SC1091
+. "$BENCH_HOME/etc/host.env"
+
+ENGINE="$BENCH_HOME/engine/oxo-flow"
+INNER="export PATH='${BENCH_NODE_PATH_PREPEND:-}:\$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin; exec \"$ENGINE\" \"\$@\""
+
+if [ -z "${BENCH_NODE_EXEC:-}" ]; then
+  # Single-node host: run the engine directly, no scheduler step.
+  export PATH="${BENCH_NODE_PATH_PREPEND:-}:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
+  exec "$ENGINE" "$@"
+fi
+# shellcheck disable=SC2086 — BENCH_NODE_EXEC is an intentional arg template.
+exec $BENCH_NODE_EXEC /bin/bash -c "$INNER" bash "$@"

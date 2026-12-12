@@ -1,0 +1,195 @@
+"""Bench-host portability: unified BENCH_HOME root, repo-shipped bootstrap.
+
+Covers scripts/bench-host/* and the BENCH_HOME-derived defaults in the
+live-test scripts. See docs/about/operations.md "Bench heartbeat".
+"""
+from __future__ import annotations
+
+import importlib.util
+import os
+import pathlib
+import subprocess
+import sys
+
+REPO = pathlib.Path(__file__).resolve().parents[1]
+BENCH_HOST = REPO / "scripts" / "bench-host"
+
+SHELL_SCRIPTS = [
+    BENCH_HOST / "bootstrap.sh",
+    BENCH_HOST / "publish-bench.sh",
+    BENCH_HOST / "oxo-node",
+    REPO / "scripts" / "live-test" / "wf-run.sh",
+    REPO / "scripts" / "live-test" / "lane-supervisor.sh",
+    REPO / "scripts" / "live-test" / "queue-report.sh",
+    REPO / "scripts" / "live-test" / "requeue-one.sh",
+    REPO / "scripts" / "live-test" / "disk-watchdog.sh",
+]
+
+
+def test_shell_scripts_parse():
+    for script in SHELL_SCRIPTS:
+        subprocess.run(["bash", "-n", str(script)], check=True)
+
+
+def _publisher_module():
+    spec = importlib.util.spec_from_file_location(
+        "publish_bench_under_test",
+        REPO / "scripts" / "live-test" / "publish-bench.py",
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_publisher_defaults_derive_from_bench_home(monkeypatch, tmp_path):
+    monkeypatch.setenv("BENCH_HOME", str(tmp_path))
+    mod = _publisher_module()
+    assert mod.default_runs_root() == str(tmp_path / "runs")
+    assert mod.default_park_file() == str(tmp_path / "etc" / "parked.txt")
+
+
+def test_publisher_defaults_without_bench_home(monkeypatch):
+    monkeypatch.delenv("BENCH_HOME", raising=False)
+    mod = _publisher_module()
+    assert mod.default_runs_root().endswith(os.sep + "oxo-bench" + os.sep + "runs")
+
+
+def test_bootstrap_dry_run_writes_nothing(tmp_path):
+    bench_home = tmp_path / "bench"
+    env = dict(os.environ, BENCH_HOME=str(bench_home))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "bootstrap.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    out = proc.stdout
+    # The plan names the unified tree and the tagged cron block.
+    assert str(bench_home) in out
+    assert "# BEGIN oxo-bench" in out and "# END oxo-bench" in out
+    assert "bench-host/publish-bench.sh" in out
+    assert "live-test/lane-supervisor.sh" in out
+    assert "live-test/disk-watchdog.sh" in out
+    assert "EDIT IT" in out  # host.env template copied in the real run
+    # Dry run must not create the tree.
+    assert not bench_home.exists()
+
+
+def test_bootstrap_dry_run_is_idempotent_shape(tmp_path):
+    """A second dry run on a converged tree must not plan destructive moves."""
+    bench_home = tmp_path / "bench"
+    (bench_home / "runs" / "repos").mkdir(parents=True)
+    env = dict(os.environ, BENCH_HOME=str(bench_home))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "bootstrap.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    assert "community-runs" not in proc.stdout  # nothing left to migrate
+
+
+def test_legacy_paths_are_gone_from_scripts():
+    """Defaults must derive from BENCH_HOME; the old roots only survive in
+    the bootstrap's migration path (which moves, never writes, them)."""
+    legacy = ("$HOME/community-runs", "/tmp/parked.txt", "/tmp/disk-watchdog.log")
+    offenders = []
+    for script in SHELL_SCRIPTS + [REPO / "scripts" / "live-test" / "publish-bench.py"]:
+        if script.name == "bootstrap.sh":
+            continue  # the migration path is asserted separately below
+        text = script.read_text()
+        for token in legacy:
+            if token in text:
+                offenders.append(f"{script.name}: {token}")
+    assert offenders == []
+
+
+def test_bootstrap_references_legacy_root_only_to_migrate_it():
+    lines = (BENCH_HOST / "bootstrap.sh").read_text().splitlines()
+    hits = [ln for ln in lines if "community-runs" in ln]
+    assert hits, "migration path went missing"
+    for ln in hits:
+        # Comments, the existence guard, and the `mv` lines may name it; no
+        # executable default may point at it.
+        assert (ln.lstrip().startswith("#")
+                or "note " in ln
+                or '[ -d "$HOME/community-runs/repos" ]' in ln
+                or '[ -d "$HOME/community-runs/logs" ]' in ln
+                or "mv " in ln), ln
+
+
+def test_bootstrap_real_run_migrates_legacy_community_runs(tmp_path):
+    """Regression: the legacy migration must actually fire on a fresh host.
+
+    The tree creation must not pre-create runs/repos before the migration
+    guard (that made the branch dead code — reviewer-found bug).
+    """
+    home = tmp_path / "home"
+    bench = tmp_path / "bench"
+    legacy_repo = home / "community-runs" / "repos" / "oxo-flow-circrna"
+    legacy_repo.mkdir(parents=True)
+    (legacy_repo / "main.oxoflow").write_text("# placeholder\n")
+    (home / "community-runs" / "logs").mkdir()
+    token_src = home / ".config" / "oxo" / "bench-token"
+    token_src.parent.mkdir(parents=True)
+    token_src.write_text("tok-secret\n")
+
+    # Local origin so the site clone needs no network.
+    seed = tmp_path / "seed"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(seed)], check=True)
+    (seed / "README.md").write_text("seed\n")
+    subprocess.run(["git", "-C", str(seed), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(seed), "-c", "user.email=t@t",
+                    "-c", "user.name=t", "commit", "-qm", "seed"], check=True)
+
+    # crontab shim: records the installed crontab instead of touching the host.
+    record = tmp_path / "crontab-record"
+    record.write_text("# my own research job\n0 3 * * * /bin/backup.sh\n")
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "crontab").write_text(
+        '#!/bin/bash\n'
+        'if [ "$1" = "-l" ]; then cat "$CRONTAB_RECORD" 2>/dev/null; '
+        'else cat > "$CRONTAB_RECORD"; fi\n'
+    )
+    (shim / "crontab").chmod(0o755)
+
+    env = dict(os.environ,
+               HOME=str(home), BENCH_HOME=str(bench),
+               BENCH_SITE_REPO=str(seed), BENCH_SITE_BRANCH="main",
+               CRONTAB_RECORD=str(record),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    subprocess.run(["bash", str(BENCH_HOST / "bootstrap.sh")],
+                   cwd=REPO, env=env, capture_output=True, text=True, check=True)
+
+    # Migration really happened (the reviewer-found bug made this dead code).
+    assert (bench / "runs" / "repos" / "oxo-flow-circrna").is_dir()
+    assert (bench / "runs" / "logs").is_dir()
+    assert not (home / "community-runs" / "repos").exists()
+    assert not (home / "community-runs" / "logs").exists()
+
+    # Config + token landed with correct permissions.
+    assert (bench / "etc" / "host.env").is_file()
+    token = bench / "etc" / "bench-token"
+    assert token.read_text() == "tok-secret\n"
+    assert (token.stat().st_mode & 0o777) == 0o600
+
+    # Site cloned from the local origin.
+    assert (bench / "site" / ".git").is_dir()
+
+    # Installed crontab: our block present, unrelated user lines preserved.
+    installed = record.read_text()
+    assert "# BEGIN oxo-bench" in installed and "# END oxo-bench" in installed
+    assert str(bench) in installed and "publish-bench.sh" in installed
+    assert "0 3 * * * /bin/backup.sh" in installed
+    assert "community-runs" not in installed
+
+
+def test_cron_block_targets_repo_scripts(tmp_path):
+    """The installed cron block must call scripts from the checkout, so a
+    fast-forwarded site updates the deployed behaviour with no re-bootstrap."""
+    text = (BENCH_HOST / "bootstrap.sh").read_text()
+    for rel in (
+        "site/scripts/bench-host/publish-bench.sh",
+        "site/scripts/live-test/lane-supervisor.sh",
+        "site/scripts/live-test/disk-watchdog.sh",
+    ):
+        assert rel in text
+    assert "BENCH_HOME=$BENCH_HOME" in text  # cron exports the resolved root

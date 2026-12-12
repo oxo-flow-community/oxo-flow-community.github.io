@@ -12,8 +12,9 @@
 #
 # IMPORTANT: cron entries do not survive server reboots — re-check
 # `crontab -l` as part of bring-up.
-PARK="${PARK_FILE:-/tmp/parked.txt}"
-RUNS_ROOT="${RUNS_ROOT:-$HOME/community-runs}"
+BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
+PARK="${PARK_FILE:-$BENCH_HOME/etc/parked.txt}"
+RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
 touch "$PARK"
 
 log() { echo "$(date -Is) $*" >> "$RUNS_ROOT/supervisor.log"; }

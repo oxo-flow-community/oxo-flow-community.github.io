@@ -8,14 +8,16 @@
 # once. Memory (not CPU) is the constraint on 4 GB boxes — do not raise
 # the lane count casually.
 #
-# Env: OXO_BIN (default: oxo-flow on PATH), RUNS_ROOT (default:
-# ~/community-runs), OXO_PATH_PREPEND (default: rustup + miniforge
-# bin dirs — override for other server layouts) — logs land in
-# $RUNS_ROOT/logs/<repo>.log.
+# Env: BENCH_HOME (default: ~/oxo-bench — the unified bench root), OXO_BIN
+# (default: oxo-flow on PATH; bench hosts point it at
+# scripts/bench-host/oxo-node), RUNS_ROOT (default: $BENCH_HOME/runs),
+# OXO_PATH_PREPEND (default: rustup + miniforge bin dirs — override for
+# other server layouts) — logs land in $RUNS_ROOT/logs/<repo>.log.
 set -u
 WF_BASE="${1:-main.oxoflow}"; shift || true
 REPO_NAME=$(basename "$PWD")
-RUNS_ROOT="${RUNS_ROOT:-$HOME/community-runs}"
+BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
+RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
 OXO="${OXO_BIN:-oxo-flow}"
 PATH_PREPEND="${OXO_PATH_PREPEND:-$HOME/.cargo/bin:$HOME/miniforge3/bin}"
 LOGDIR="$RUNS_ROOT/logs"
