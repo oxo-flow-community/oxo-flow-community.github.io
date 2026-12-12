@@ -23,6 +23,7 @@ SHELL_SCRIPTS = [
     BENCH_HOST / "oxo-node",
     BENCH_HOST / "autolaunch.sh",
     BENCH_HOST / "sync-repos.sh",
+    BENCH_HOST / "env-prebuild.sh",
     REPO / "scripts" / "live-test" / "wf-run.sh",
     REPO / "scripts" / "live-test" / "lane-supervisor.sh",
     REPO / "scripts" / "live-test" / "queue-report.sh",
@@ -364,13 +365,14 @@ def test_autolaunch_green_tiebreak_prefers_older(tmp_path):
     assert "oxo-flow-newer" in planned[1]
 
 
-def test_bootstrap_cron_block_has_all_five_lines():
+def test_bootstrap_cron_block_has_all_lines():
     text = (BENCH_HOST / "bootstrap.sh").read_text()
     for marker in ("bench-host/publish-bench.sh",
                    "live-test/lane-supervisor.sh",
                    "live-test/disk-watchdog.sh",
                    "bench-host/autolaunch.sh",
-                   "bench-host/sync-repos.sh"):
+                   "bench-host/sync-repos.sh",
+                   "bench-host/env-prebuild.sh"):
         assert f"/bin/bash $BENCH_HOME/site/scripts/{marker}" in text
 
 
@@ -484,6 +486,39 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     oxo = line.split("OXO_BIN=")[1].split(" ")[0]
     assert oxo == str(bench / "site" / "scripts" / "bench-host" / "oxo-node")
     assert f"BENCH_HOME={bench}" in line
+
+
+def test_autolaunch_env_gate(tmp_path):
+    """--skip-env-setup is appended only when the engine reports every
+    environment ready; a not-ready repo is skipped this tick (the hourly
+    env-prebuild pass builds it)."""
+    for engine_rc in (0, 1):
+        bench = tmp_path / f"bench{engine_rc}"
+        repos = bench / "runs" / "repos"
+        d = repos / "oxo-flow-thing"
+        d.mkdir(parents=True)
+        (d / "thing.oxoflow").write_text("# wf\n")
+        (bench / "etc").mkdir(parents=True)
+        (bench / "etc" / "parked.txt").write_text("")
+        engine = bench / "engine" / "oxo-flow"
+        engine.parent.mkdir(parents=True)
+        engine.write_text(f"#!/bin/bash\nexit {engine_rc}\n")
+        engine.chmod(0o755)
+        shim = tmp_path / f"shim{engine_rc}"
+        shim.mkdir()
+        (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+        (shim / "setsid").chmod(0o755)
+        env = dict(os.environ, BENCH_HOME=str(bench),
+                   PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+        proc = subprocess.run(
+            ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+            cwd=REPO, env=env, capture_output=True, text=True, check=True,
+        )
+        if engine_rc == 0:
+            assert "--skip-env-setup" in proc.stdout
+        else:
+            assert "envs not ready" in proc.stdout
+            assert "+ launch" not in proc.stdout
 
 
 def test_cron_block_targets_repo_scripts(tmp_path):

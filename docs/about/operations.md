@@ -198,16 +198,22 @@ The installed block calls the scripts from the checkout, so fast-forwarding
 # END oxo-bench
 ```
 
-With the last two lines the bench is fully automatic: `sync-repos.sh` reads
+With the last three lines the bench is fully automatic: `sync-repos.sh` reads
 the catalog (`data/pipelines.json`) hourly and clones/fast-forwards every
 workflow's repo into `runs/repos/` (pre-existing directories are never
 deleted — a failed clone removes only its own partial copy, and a directory
-without `.git` is left untouched for manual inspection), and `autolaunch.sh`
+without `.git` is left untouched for manual inspection); `env-prebuild.sh`
+(hourly) pre-builds each workflow's conda environments on the login node,
+because bench compute nodes usually have no outbound network — the engine's
+shared environment store makes them visible to every node; and `autolaunch.sh`
 drains the queue every five minutes:
 never-run repos first, then last-failed, then longest-since-green, at most
 two concurrent runs (the two-lane `flock` is the hard bound), never touching
 parked or already-running repos, never launching a repo whose root has no
-`<short-name>.oxoflow` / `main.oxoflow` to run. The supervisor keeps parking
+`<short-name>.oxoflow` / `main.oxoflow` to run, and passing
+`--skip-env-setup` only when the engine reports every environment ready (a
+not-ready repo waits for the prebuild pass instead of dying on the compute
+node). The supervisor keeps parking
 stalled or repeatedly-failing repos out of the rotation automatically, so a
 workflow that cannot pass its live test stops consuming compute until fixed
 and `requeue-one.sh` brings it back.
