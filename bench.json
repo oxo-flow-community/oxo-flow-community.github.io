@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "heartbeat_at": "2026-12-12T11:20:02.030323+00:00",
+  "host": "csu-bioinfo-login01",
+  "engine": "0.35.0",
+  "state": "online",
+  "lanes": [],
+  "queue": [
+    "oxo-flow-circrna"
+  ],
+  "disk_free_gb": 2302,
+  "load1": 0.01
+}
