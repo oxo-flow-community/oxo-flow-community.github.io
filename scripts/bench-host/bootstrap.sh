@@ -95,6 +95,7 @@ NEW_BLOCK="$CRON_BEGIN
 */10 * * * * BENCH_HOME=$BENCH_HOME /bin/bash $BENCH_HOME/site/scripts/live-test/disk-watchdog.sh
 */5 * * * * BENCH_HOME=$BENCH_HOME /bin/bash $BENCH_HOME/site/scripts/bench-host/autolaunch.sh
 50 * * * * BENCH_HOME=$BENCH_HOME /bin/bash $BENCH_HOME/site/scripts/bench-host/sync-repos.sh
+10 * * * * BENCH_HOME=$BENCH_HOME /bin/bash $BENCH_HOME/site/scripts/bench-host/env-prebuild.sh
 $CRON_END"
 
 CURRENT_CRON="$(crontab -l 2>/dev/null || true)"
@@ -104,7 +105,7 @@ if [ "$DRY" = 0 ]; then
         'index($0, b) { skip = 1; next } index($0, e) { skip = 0; next } skip { next } { print }' \
     | grep -v -e 'publish-bench\.sh' -e 'live-test/lane-supervisor\.sh' \
              -e 'live-test/disk-watchdog\.sh' -e 'bench-host/autolaunch\.sh' \
-             -e 'bench-host/sync-repos\.sh' || true)"
+             -e 'bench-host/sync-repos\.sh' -e 'bench-host/env-prebuild\.sh' || true)"
   printf '%s\n%s\n' "$CLEANED" "$NEW_BLOCK" | crontab -
   note "crontab updated (tagged block installed; unrelated lines preserved)"
 else
