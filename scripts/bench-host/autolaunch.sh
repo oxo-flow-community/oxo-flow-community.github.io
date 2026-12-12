@@ -29,6 +29,12 @@ SITE="$BENCH_HOME/site"
 OXO_BIN="${BENCH_OXO_BIN:-$SITE/scripts/bench-host/oxo-node}"
 ENGINE_BIN="${BENCH_ENGINE_BIN:-$BENCH_HOME/engine/oxo-flow}"
 RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
+# Budget flag headroom: production-scale rule declarations (e.g. 12 threads)
+# exceed a bench node's physical budget, and the engine correctly refuses to
+# schedule them. Fixtures are tiny, so actual usage is minimal — hosts raise
+# the *budget* (not the hardware) via host.env, e.g.
+# BENCH_LAUNCH_ARGS='--max-threads 16'.
+LAUNCH_BUDGET="${BENCH_LAUNCH_ARGS:-}"
 # The engine must see conda for `env check` (compute nodes often cannot
 # build environments themselves — see scripts/bench-host/env-prebuild.sh).
 export PATH="${BENCH_NODE_PATH_PREPEND:-}:$PATH"
@@ -102,7 +108,7 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   elif [ "$RC" != "0" ]; then PRIO=1
   else PRIO=2
   fi
-  ARGS="$PROFILE"
+  ARGS="$PROFILE${LAUNCH_BUDGET:+ $LAUNCH_BUDGET}"
   # Compute nodes often cannot build conda environments (no network): when
   # the engine reports every environment ready, skip env setup entirely;
   # when not ready, defer to the hourly env-prebuild pass.
