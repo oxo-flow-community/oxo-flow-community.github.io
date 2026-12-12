@@ -156,11 +156,50 @@ header.
 
 ## Bench heartbeat
 
-On the bench server, the cron entry is:
+On the bench server, the cron entry calls a small host-side wrapper:
 
 ```cron
-*/5 * * * * BENCH_TOKEN=... python3 /path/to/site/scripts/live-test/publish-bench.py \
-  --runs-root "$HOME/community-runs" --branch bench
+*/5 * * * * /bin/bash "$HOME/oxo-bench/publish-bench.sh"
+```
+
+The wrapper — which lives on the bench host, not in this repository, because
+the token is in the host's secret store — owns the two things the bare
+publisher call cannot express on its own: a non-blocking `flock` and an exit
+code the cron log can show:
+
+```bash
+#!/bin/bash
+# publish-bench.sh — one heartbeat tick, never two at once.
+set -u
+TOKEN_FILE="$HOME/.config/oxo/bench-token"
+SITE="$HOME/oxo-bench/site"
+PY=/hpc/software/tools/conda26.3.2_mini/bin/python   # system python3 is too old
+ENGINE=0.35.0                                        # engine version this host runs
+HOSTNAME_LABEL=csu-bioinfo-login01
+LOG="$HOME/community-runs/logs/publish-bench.log"
+LOCK="$HOME/community-runs/.publish-bench.lock"
+
+mkdir -p "$(dirname "$LOG")"
+if [ ! -s "$TOKEN_FILE" ]; then
+  echo "$(date -Is) $(hostname) no token file at $TOKEN_FILE; skipping" >>"$LOG"
+  exit 0
+fi
+
+exec 9>>"$LOCK"
+if ! flock -n 9; then
+  echo "$(date -Is) $(hostname) another publisher holds the lock; skipping" >>"$LOG"
+  exit 0
+fi
+
+BENCH_TOKEN="$(tr -d '[:space:]' <"$TOKEN_FILE")" \
+  timeout 1200 "$PY" "$SITE/scripts/live-test/publish-bench.py" \
+  --runs-root "$HOME/community-runs" \
+  --branch bench \
+  --host "$HOSTNAME_LABEL" \
+  --engine "$ENGINE" >>"$LOG" 2>&1
+rc=$?
+echo "$(date -Is) $(hostname) publish-bench exit=$rc" >>"$LOG"
+exit "$rc"
 ```
 
 It publishes `bench.json` (host, lanes, queue, disk, load, heartbeat) to the
