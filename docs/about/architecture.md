@@ -21,38 +21,30 @@ of a rating in the site.
 ## One-screen data flow
 
 ```
-upstream source repos                         oxo-flow engine releases
-        │                                              │
-        │ FLEET_TOKEN (public read)                    │
-        ▼                                              ▼
-┌──────────────────────────────────────────────────────────────┐
-│ .github/workflows/fleet.yml                                  │
-│                                                              │
-│ plan ──► verify × N ──► aggregate ──► publish ──► digest    │
-│           │                    │          │          │       │
-│           │ clone HEAD       │          │          │       │
-│           │ validate/lint/    │          │          │       │
-│           │ dry-run           │          │          │       │
-│           └─ surface hash     └─ rating  └─ status  └─ issue │
-└──────────────────────────────────────────────────────────────┘
-                                      │
-                                      ▼
-                              status branch
-                     fleet.json · status/<name>.json
-                     badges/<name>-{rating,live,upstream}.json
-                                      │ raw.githubusercontent.com
-                                      ▼
-┌──────────────────────────────────────────────────────────────┐
-│ MkDocs site                                                  │
-│ generate.py → static pipeline pages + data hooks             │
-│ fleet-status.js → paints derived ratings, health, live,      │
-│                   upstream; replaces static registry claims  │
-│ status.js      → /status/ table and freshness banner         │
-└──────────────────────────────────────────────────────────────┘
-        ▲                                      ▲
-        │ daily 06:30 UTC                      │ five-minute heartbeat
-   sync-registry.yml                      bench server ──► bench branch
-   (FLEET_TOKEN + SYNC_TOKEN)             (BENCH_TOKEN)
+upstream source repos                     oxo-flow engine releases
+          │                                          │
+          │ FLEET_TOKEN (public read)                │
+          ▼                                          ▼
+┌────────────────────────────────────────────────────────────┐
+│ fleet.yml                                                  │
+│ plan → verify × N → aggregate → publish → digest           │
+└────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+                     status branch
+            fleet.json · status/<name>.json
+            badges/<name>-{rating,live,upstream}.json
+                            │ raw.githubusercontent.com
+                            ▼
+┌────────────────────────────────────────────────────────────┐
+│ MkDocs site                                                │
+│ generate.py → static pipeline pages + data hooks           │
+│ fleet-status.js → paints derived evidence                  │
+│ status.js → /status/ table and freshness banner            │
+└────────────────────────────────────────────────────────────┘
+          ▲                                    ▲
+          │ daily 06:30 UTC                    │ five-minute heartbeat
+   sync-registry.yml                    bench server → bench branch
 ```
 
 ## Truth layers

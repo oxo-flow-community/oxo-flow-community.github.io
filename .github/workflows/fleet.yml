@@ -153,7 +153,7 @@ jobs:
       - name: Fetch the previous fleet snapshot
         if: ${{ github.event.inputs.dry_run != 'true' }}
         run: |
-          git fetch origin status && git show origin/status/fleet.json \
+          git fetch origin status && git show origin/status:fleet.json \
             > /tmp/previous-fleet.json || true
       - name: Publish status branch
         if: ${{ github.event.inputs.dry_run != 'true' }}

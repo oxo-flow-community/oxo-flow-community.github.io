@@ -68,6 +68,8 @@ def test_fleet_workflow_shape():
     names = [step.get("name", "") for step in wf["jobs"]["aggregate"]["steps"]]
     assert names.index("Publish status branch") < names.index(
         "Update upstream digest")
+    assert "origin/status:fleet.json" in " ".join(
+        step.get("run", "") for step in wf["jobs"]["aggregate"]["steps"])
 
 
 def test_pipeline_header_compaction_and_fleet_hooks():

@@ -160,8 +160,36 @@ The mechanism is GitHub's documented per-repository override; see
 
 ## Status badges
 
-Catalog workflows carry a fixed badge row whose URLs never change; the JSON behind
-them is refreshed by the fleet job:
+Catalog workflows carry a fixed badge row whose URLs never change; the JSON
+behind them is refreshed daily by the fleet. The preview below uses
+`oxo-flow-rnaseq`; replace the name when you add the row to a repository.
+
+<div class="ox-badge-preview">
+  <div class="ox-badge-preview-row">
+    <div class="ox-badge-preview-render"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/oxo-flow-rnaseq-rating.json&amp;cacheSeconds=300" alt="oxo-flow rating badge for oxo-flow-rnaseq"></div>
+    <div class="ox-badge-preview-code">
+      <code>[![oxo-flow](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/oxo-flow-rnaseq-rating.json&amp;cacheSeconds=300)](https://oxo-flow-community.github.io/status/)</code>
+      <button type="button" class="ox-badge-copy" data-copy="[![oxo-flow](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/oxo-flow-rnaseq-rating.json&cacheSeconds=300)](https://oxo-flow-community.github.io/status/)">Copy</button>
+    </div>
+  </div>
+  <div class="ox-badge-preview-row">
+    <div class="ox-badge-preview-render"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/oxo-flow-rnaseq-live.json&amp;cacheSeconds=300" alt="live evidence badge for oxo-flow-rnaseq"></div>
+    <div class="ox-badge-preview-code">
+      <code>[![live](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/oxo-flow-rnaseq-live.json&amp;cacheSeconds=300)](https://oxo-flow-community.github.io/status/)</code>
+      <button type="button" class="ox-badge-copy" data-copy="[![live](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/oxo-flow-rnaseq-live.json&cacheSeconds=300)](https://oxo-flow-community.github.io/status/)">Copy</button>
+    </div>
+  </div>
+  <div class="ox-badge-preview-row">
+    <div class="ox-badge-preview-render"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/oxo-flow-rnaseq-upstream.json&amp;cacheSeconds=300" alt="upstream drift badge for oxo-flow-rnaseq"></div>
+    <div class="ox-badge-preview-code">
+      <code>[![upstream](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/oxo-flow-rnaseq-upstream.json&amp;cacheSeconds=300)](https://oxo-flow-community.github.io/status/)</code>
+      <button type="button" class="ox-badge-copy" data-copy="[![upstream](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/badges/oxo-flow-rnaseq-upstream.json&cacheSeconds=300)](https://oxo-flow-community.github.io/status/)">Copy</button>
+    </div>
+  </div>
+</div>
+
+The full README block (ports; originals without an upstream omit the
+`upstream` line and pass `--no-upstream` to the tool):
 
 ```markdown
 <!-- oxo-flow-badges:start -->
@@ -174,6 +202,8 @@ them is refreshed by the fleet job:
 `python -m scripts.badge_row --repo-dir <clone> --name <name> --write` inserts or
 updates the block; add `--strip-static-rating` to remove a hand-maintained
 rating prefix from the README lead (the badge JSON is the dynamic authority).
+Ports include the upstream badge; originals with no upstream pass
+`--no-upstream` and carry only the rating and live badges.
 Message text carries an evidence date or an explicit state (`stale`, `legacy`,
 `—`); a failing check is red, never green.
 
