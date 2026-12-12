@@ -24,7 +24,7 @@ jobs:
       - run: pip install -r requirements-fleet.txt
       - name: Fetch the latest fleet snapshot
         run: |
-          git fetch origin status && git show origin/status/fleet.json > /tmp/fleet.json \
+          git fetch origin status && git show origin/status:fleet.json > /tmp/fleet.json \
             || echo '{}' > /tmp/fleet.json
       - name: Sync metadata into the registry
         env:

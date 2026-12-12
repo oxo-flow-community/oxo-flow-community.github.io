@@ -50,6 +50,7 @@ def test_sync_workflow_writes_before_open_pr():
     scripts = " ".join(step.get("run", "") for step in wf["jobs"]["sync"]["steps"])
     assert "--write" in scripts
     assert "--open-pr" in scripts
+    assert "origin/status:fleet.json" in scripts
 
 
 def test_fleet_workflow_shape():
