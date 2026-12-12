@@ -21,3 +21,11 @@ def test_replaces_existing_block():
     out = update_readme(old, render_block("oxo-flow-x"))
     assert "old" not in out
     assert "Body" in out
+
+
+def test_strip_static_rating_prefix():
+    from scripts.badge_row import strip_static_rating
+    assert strip_static_rating("> ★ Verified · ⇄ Official port\n") == "> ⇄ Official port\n"
+    assert strip_static_rating("> ☆ Community · Listed\n") == "> Listed\n"
+    assert strip_static_rating("> No rating here\n") == "> No rating here\n"
+    assert "badges below" in strip_static_rating("> ★ Verified · ✦ Original — live-tested end-to-end\n")

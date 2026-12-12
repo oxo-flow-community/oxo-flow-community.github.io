@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import argparse
 import pathlib
+import re
 
 START = "<!-- oxo-flow-badges:start -->"
 END = "<!-- oxo-flow-badges:end -->"
 BASE = ("https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/"
         "oxo-flow-community/oxo-flow-community.github.io/status/badges/")
 SITE = "https://oxo-flow-community.github.io/status/"
+STATIC_RATING = re.compile(
+    r"(?m)^> (?:✔ Live-tested|★ Verified|◆ Dry-run verified|☆ Community)(?: · )?")
 
 
 def render_block(name: str) -> str:
@@ -20,6 +23,17 @@ def render_block(name: str) -> str:
         f"[![upstream]({BASE}{name}-upstream.json&cacheSeconds=300)]({SITE})",
         END,
     ])
+
+
+def strip_static_rating(text: str) -> str:
+    """Remove a hand-maintained rating prefix from the README lead.
+
+    The badge block is the dynamic claim. Leaving the old static prefix next
+    to it creates two authorities for the same fact.
+    """
+    text = STATIC_RATING.sub("> ", text, count=1)
+    return text.replace("✦ Original — live-tested end-to-end",
+                        "✦ Original — current evidence is in the badges below")
 
 
 def update_readme(text: str, block: str) -> str:
@@ -41,11 +55,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo-dir", required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--strip-static-rating", action="store_true")
     args = parser.parse_args(argv)
 
     readme = pathlib.Path(args.repo_dir) / "README.md"
     block = render_block(args.name)
-    updated = update_readme(readme.read_text(), block)
+    text = readme.read_text()
+    if args.strip_static_rating:
+        text = strip_static_rating(text)
+    updated = update_readme(text, block)
     if args.write:
         readme.write_text(updated)
         print(f"updated {readme}")

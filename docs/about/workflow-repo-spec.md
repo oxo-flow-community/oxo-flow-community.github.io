@@ -172,8 +172,10 @@ them is refreshed by the fleet job:
 ```
 
 `python -m scripts.badge_row --repo-dir <clone> --name <name> --write` inserts or
-updates the block. Message text carries an evidence date or an explicit state
-(`stale`, `legacy`, `—`); a failing check is red, never green.
+updates the block; add `--strip-static-rating` to remove a hand-maintained
+rating prefix from the README lead (the badge JSON is the dynamic authority).
+Message text carries an evidence date or an explicit state (`stale`, `legacy`,
+`—`); a failing check is red, never green.
 
 ## Metadata ownership
 
