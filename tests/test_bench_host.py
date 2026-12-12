@@ -9,6 +9,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -275,7 +276,13 @@ def test_sync_repos_dry_run_reads_registry(tmp_path):
         {"name": "oxo-flow-beta", "repo_url": ""},
         {"name": "oxo-flow-gamma", "repo_url": "https://example.com/g.git"},
     ]))
-    (bench / "runs" / "repos" / "oxo-flow-gamma" / ".git").mkdir(parents=True)
+    # gamma is a real repo with a commit (ff branch), not empty debris.
+    gamma = bench / "runs" / "repos" / "oxo-flow-gamma"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(gamma)], check=True)
+    (gamma / "keep.txt").write_text("x\n")
+    subprocess.run(["git", "-C", str(gamma), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(gamma), "-c", "user.email=t@t",
+                    "-c", "user.name=t", "commit", "-qm", "seed"], check=True)
 
     env = dict(os.environ, BENCH_HOME=str(bench))
     proc = subprocess.run(
@@ -364,6 +371,74 @@ def test_bootstrap_cron_block_has_all_five_lines():
                    "bench-host/autolaunch.sh",
                    "bench-host/sync-repos.sh"):
         assert f"/bin/bash $BENCH_HOME/site/scripts/{marker}" in text
+
+
+def test_sync_repos_recovers_hijacked_empty_clone(tmp_path):
+    """Regression (fleet rollout finding): flaky egress can make a clone
+    'succeed' with zero commits. The debris must be re-cloned, and the
+    next tick must not wedge on an unborn-HEAD ff failure."""
+    bench = tmp_path / "bench"
+    site = bench / "site"
+    (site / "data").mkdir(parents=True)
+    (site / "data" / "pipelines.json").write_text(json.dumps([
+        {"name": "oxo-flow-mag", "repo_url": "https://example.com/mag.git"},
+    ]))
+    dest = bench / "runs" / "repos" / "oxo-flow-mag"
+    # Pre-stage the debris exactly as the hijacked tick left it: .git with
+    # an unborn HEAD and nothing checked out.
+    (dest / ".git").mkdir(parents=True)
+
+    # git shim: pure passthrough (the hijack already happened last tick —
+    # it is pre-staged as the empty .git debris above).
+    seed = tmp_path / "seed"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(seed)], check=True)
+    (seed / "main.oxoflow").write_text("# wf\n")
+    subprocess.run(["git", "-C", str(seed), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(seed), "-c", "user.email=t@t",
+                    "-c", "user.name=t", "commit", "-qm", "seed"], check=True)
+    calls = tmp_path / "git-calls"
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    # Bake the real git's absolute path in: PATH inside the sandbox is
+    # shimmed, and `command -v -p git` is not trustworthy on every bash.
+    real_git = shutil.which("git")
+    assert real_git, "git must exist to build the shim"
+    (shim / "git").write_text(
+        "#!/bin/bash\n"
+        f'RGIT="{real_git}"   # resolved outside the shimmed PATH\n'
+        'echo "$1" >> "$GIT_CALLS"\n'
+        'exec "$RGIT" "$@"\n'
+    )
+    (shim / "git").chmod(0o755)
+    (shim / "pgrep").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "pgrep").chmod(0o755)
+
+    # The registry URL points at the local seed so every real clone is local.
+    (site / "data" / "pipelines.json").write_text(json.dumps([
+        {"name": "oxo-flow-mag", "repo_url": str(seed)},
+    ]))
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
+               GIT_CALLS=str(calls))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "sync-repos.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    # Real (non-dry) runs log to the file, not stdout.
+    log_text = (bench / "var" / "log" / "sync-repos.log").read_text()
+    assert "empty clone (no commits) — re-cloning" in log_text
+    assert "re-cloned oxo-flow-mag" in log_text
+    # The recovered repo has a real commit and the workflow file.
+    head = subprocess.run(["git", "-C", str(dest), "rev-parse", "HEAD"],
+                          capture_output=True, text=True, check=True)
+    assert len(head.stdout.strip()) == 40
+    assert (dest / "main.oxoflow").exists()
+    # A second sync tick must ff cleanly, not wedge on unborn HEAD.
+    proc2 = subprocess.run(
+        ["bash", str(BENCH_HOST / "sync-repos.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    assert "ff failed" not in proc2.stdout
 
 
 def test_cron_block_targets_repo_scripts(tmp_path):
