@@ -32,6 +32,17 @@ running_repo_dir() {  # echoes repo dirs with a live wf-run, one per line
   done
 }
 
+has_commits() {  # true when the repo has at least one commit (unborn HEAD = empty clone)
+  git -C "$1" rev-parse -q --verify HEAD >/dev/null 2>&1
+}
+
+# A hijacked/flaky egress clone can "succeed" with zero commits. That is
+# OUR debris (nothing was ever checked out) and is re-cloned: safe to rm
+# only while the worktree holds no files beside .git.
+empty_clone_debris() {
+  ! has_commits "$1" && [ -z "$(ls -A "$1" 2>/dev/null | grep -vxF '.git')" ]
+}
+
 # The catalog inventory: name + repo_url for every workflow on the site.
 INVENTORY="$("$PY" - "$SITE/data/pipelines.json" <<'PYEOF'
 import json, sys
@@ -46,7 +57,19 @@ while read -r name url; do
   [ -n "$name" ] || continue
   [ -n "$url" ] || { log "skip $name: no repo_url in registry"; continue; }
   dest="$REPOS/$name"
-  if [ -d "$dest/.git" ]; then
+  if [ -d "$dest/.git" ] && empty_clone_debris "$dest"; then
+    # Hijacked/flaky clone: "succeeded" with zero commits. Nothing was ever
+    # checked out, so this is our own debris — re-clone it now.
+    if [ "$DRY" = 1 ]; then log "+ re-clone empty debris $dest"; continue; fi
+    log "WARN $name: empty clone (no commits) — re-cloning"
+    rm -rf "$dest"
+    if git clone --quiet "$url" "$dest" 2>/dev/null && has_commits "$dest"; then
+      CLONED=$((CLONED + 1)); log "re-cloned $name"
+    else
+      rm -rf "$dest"
+      FAILED=$((FAILED + 1)); log "WARN re-clone failed: $name"
+    fi
+  elif [ -d "$dest/.git" ]; then
     if printf '%s\n' "$RUNNING_DIRS" | grep -qx "$dest"; then
       log "WARN ff deferred: $name has a live wf-run"
       continue
@@ -70,8 +93,11 @@ while read -r name url; do
   else
     ok=0
     for i in 1 2 3; do
-      if git clone --quiet "$url" "$dest" 2>/dev/null; then ok=1; break; fi
+      if git clone --quiet "$url" "$dest" 2>/dev/null && has_commits "$dest"; then
+        ok=1; break
+      fi
       # dest did not exist before this tick: any content now is our debris.
+      # An empty (hijacked) clone fails the has_commits check and is retried.
       rm -rf "$dest"
       sleep 20
     done
