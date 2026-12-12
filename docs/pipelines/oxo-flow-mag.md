@@ -71,7 +71,7 @@ Download the GTDB-Tk database (~100 GB), set `config.gtdb_db`, then run — the 
 
 **Requirements.**
 
-- input: paired-end reads as {sample}_R1.fastq.gz / {sample}_R2.fastq.gz in config.input_dir (default test/fixtures/raw); uniform single-end libraries runnable via config.sample_pattern override; interleaved and mixed-library samplesheets not ported
+- input: paired-end reads as {sample}_R1.fastq.gz / {sample}_R2.fastq.gz in config.input_dir (default test/fixtures/raw); mixed-layout cohorts (single-end, interleaved) and multi-lane samples via config.reads_sheet — a samplesheet TSV with sample, reads_1, reads_2, reads_layout
 - compute: up to 12 CPUs / 140 GB RAM per rule (SPAdes 10 CPUs/72 GB/24 h; GTDB-Tk classifywf 2 CPUs/140 GB/12 h; defaults 1 thread/6 GB)
 - reference: GTDB-Tk database — download gtdbtk_data.tar.gz (~100 GB) or unpacked directory and set config.gtdb_db (oxo-flow cannot download it mid-run)
 - reference: phiX genome FASTA bundled in the repo (assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz) — no download needed
@@ -131,6 +131,12 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
 <td class="ox-p-desc">ALE (upstream --ale_per_base_output default false -&gt; --metagenome --nout)<br><span class="ox-param-unused">not referenced by any rule (ported for upstream compatibility — overriding has no effect here)</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ancient_dna = value" aria-label="Copy ancient_dna = false to clipboard" data-copy="ancient_dna = false">ancient_dna</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">Ancient DNA branch (upstream params.ancient_dna, default false): pydamage<br>damage assessment on the binning-prep alignments, freebayes/bcftools<br>consensus recall of the contigs, and a per-bin pydamage summary column<br>in bin_summary.tsv. Off by default — every ancient_dna rule prunes at<br>plan time and the default plan is byte-identical.<br><span class="ox-param-usedby">used by <code>7</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy bbnorm = value" aria-label="Copy bbnorm = false to clipboard" data-copy="bbnorm = false">bbnorm</button></td>
@@ -199,10 +205,16 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-desc">CAT/BAT bin classification (upstream --cat_db; the CAT_prepare database<br>is user-provided — CAT_pack download + prepare, or the archive/directory<br>itself; db/ and tax/ directories are discovered inside it)<br><span class="ox-param-usedby">used by <code>24</code> rules</span></td>
 </tr>
 <tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy cat_classify_unbinned = value" aria-label="Copy cat_classify_unbinned = false to clipboard" data-copy="cat_classify_unbinned = false">cat_classify_unbinned</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">Unbinned-contigs classification (upstream --cat_classify_unbinned, default<br>false): a second CAT_pack bins pass over the SPLIT_FASTA unbinned chunks of<br>every binner. Off by default — the binned-contigs column is the analysis<br>surface, matching upstream.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
+</tr>
+<tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy cat_db = value" aria-label="Copy cat_db =  to clipboard" data-copy="cat_db = ">cat_db</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">CAT/BAT bin classification (upstream --cat_db; the CAT_prepare database<br>is user-provided — CAT_pack download + prepare, or the archive/directory<br>itself; db/ and tax/ directories are discovered inside it)<br><span class="ox-param-usedby">used by <code>38</code> rules</span></td>
+<td class="ox-p-desc">CAT/BAT bin classification (upstream --cat_db; the CAT_prepare database<br>is user-provided — CAT_pack download + prepare, or the archive/directory<br>itself; db/ and tax/ directories are discovered inside it)<br><span class="ox-param-usedby">used by <code>50</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy checkm2_db = value" aria-label="Copy checkm2_db =  to clipboard" data-copy="checkm2_db = ">checkm2_db</button></td>
@@ -220,31 +232,37 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy clip_tool = value" aria-label="Copy clip_tool = fastp to clipboard" data-copy="clip_tool = fastp">clip_tool</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>fastp</code></td>
-<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy cohort_samples = value" aria-label="Copy cohort_samples = S1 S2 to clipboard" data-copy="cohort_samples = S1 S2">cohort_samples</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>S1 S2</code></td>
-<td class="ox-p-desc">Space-separated list of sample ids used by the binning-preparation<br>bowtie2 alignment rules (binning_map_mode=&#x27;group&#x27;: every assembly is<br>aligned against every sample&#x27;s reads). Keep in sync with the sample<br>group below.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Space-separated list of sample ids used by the binning-preparation<br>bowtie2 alignment rules (binning_map_mode=&#x27;group&#x27;: every assembly is<br>aligned against every sample&#x27;s reads). Keep in sync with the sample<br>group below.<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy fastp_cut_mean_quality = value" aria-label="Copy fastp_cut_mean_quality = 15 to clipboard" data-copy="fastp_cut_mean_quality = 15">fastp_cut_mean_quality</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>15</code></td>
-<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy fastp_qualified_quality = value" aria-label="Copy fastp_qualified_quality = 15 to clipboard" data-copy="fastp_qualified_quality = 15">fastp_qualified_quality</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>15</code></td>
-<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy fastp_trim_polyg = value" aria-label="Copy fastp_trim_polyg = false to clipboard" data-copy="fastp_trim_polyg = false">fastp_trim_polyg</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy generate_bigmag_file = value" aria-label="Copy generate_bigmag_file = false to clipboard" data-copy="generate_bigmag_file = false">generate_bigmag_file</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">BIgMAG summary (upstream --generate_bigmag_file, PREPARE_BIGMAG_SUMMARY):<br>one TSV joining the bin summary with the GUNC report. Upstream errors<br>unless --run_checkm2 and --run_gunc are set and BINQC/GTDB-Tk/QUAST/BUSCO<br>are not skipped; the port keeps BUSCO/QUAST/BINQC always on and gates<br>GTDB-Tk on run_gtdbtk, so the rule fails fast in-shell unless run_checkm2<br>and run_gunc are enabled too.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy genomad_db = value" aria-label="Copy genomad_db =  to clipboard" data-copy="genomad_db = ">genomad_db</button></td>
@@ -310,7 +328,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy host_fasta = value" aria-label="Copy host_fasta =  to clipboard" data-copy="host_fasta = ">host_fasta</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">Host read removal (upstream --host_fasta / --host_fasta_bowtie2index; the<br>reference fasta is required, the prebuilt bowtie2 index is optional and<br>skips the build rule)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">Host read removal (upstream --host_fasta / --host_fasta_bowtie2index; the<br>reference fasta is required, the prebuilt bowtie2 index is optional and<br>skips the build rule)<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy host_fasta_bowtie2index = value" aria-label="Copy host_fasta_bowtie2index =  to clipboard" data-copy="host_fasta_bowtie2index = ">host_fasta_bowtie2index</button></td>
@@ -328,7 +346,61 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy input_dir = value" aria-label="Copy input_dir = test/fixtures/raw to clipboard" data-copy="input_dir = test/fixtures/raw">input_dir</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>test/fixtures/raw</code></td>
-<td class="ox-p-desc">Input directory containing {sample}_R1.fastq.gz / {sample}_R2.fastq.gz<br>paired-end read files (upstream --input samplesheet; single-end and<br>multi-library lanes are not ported). The repo default ships tiny test<br>fixtures; point this at your data.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Input directory containing {sample}_R1.fastq.gz / {sample}_R2.fastq.gz<br>paired-end read files (upstream --input samplesheet). For single-end,<br>interleaved or mixed-layout cohorts set reads_sheet below; the repo<br>default ships tiny test fixtures — point this at your data.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy long_reads = value" aria-label="Copy long_reads =  to clipboard" data-copy="long_reads = ">long_reads</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Long-read branch (upstream longreads subworkflows, off by default):<br>config.long_reads points at ONE long-read FASTQ[.gz] (the common<br>single-LR-library run shape); the platform follows<br>config.long_reads_platform (--nano-raw|--nano-hq|--pacbio-raw|<br>--pacbio-hifi, default --nano-raw) which also derives MetaMDBG&#x27;s<br>ont/hifi mode. Empty (default) prunes the whole longreads family at<br>plan time.<br><span class="ox-param-usedby">used by <code>21</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy long_reads_platform = value" aria-label="Copy long_reads_platform = --nano-raw to clipboard" data-copy="long_reads_platform = --nano-raw">long_reads_platform</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>--nano-raw</code></td>
+<td class="ox-p-desc">Long-read branch (upstream longreads subworkflows, off by default):<br>config.long_reads points at ONE long-read FASTQ[.gz] (the common<br>single-LR-library run shape); the platform follows<br>config.long_reads_platform (--nano-raw|--nano-hq|--pacbio-raw|<br>--pacbio-hifi, default --nano-raw) which also derives MetaMDBG&#x27;s<br>ont/hifi mode. Empty (default) prunes the whole longreads family at<br>plan time.<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy long_reads_qc = value" aria-label="Copy long_reads_qc = false to clipboard" data-copy="long_reads_qc = false">long_reads_qc</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">Long-read preprocessing QC chain (upstream preprocessing_longread, off by<br>default — the port long-read branch currently takes QC-passed FASTQ; set<br>long_reads_qc = true to prep/QC raw long reads before assembly with the<br>upstream defaults below, mirrored from nextflow.config:<br>skip_longread_qc / skip_adapter_trimming / skip_longread_filtering /<br>keep_lambda = false; longread_adaptertrimming_tool = &quot;porechop_abi&quot;;<br>longread_filtering_tool = &quot;chopper&quot;; longreads_min_length = 1000;<br>longreads_min_quality = unset; longreads_keep_percent = 90;<br>longreads_length_weight = 10).<br><span class="ox-param-usedby">used by <code>10</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy longread_adaptertrimming_tool = value" aria-label="Copy longread_adaptertrimming_tool = porechop_abi to clipboard" data-copy="longread_adaptertrimming_tool = porechop_abi">longread_adaptertrimming_tool</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>porechop_abi</code></td>
+<td class="ox-p-desc">Long-read preprocessing QC chain (upstream preprocessing_longread, off by<br>default — the port long-read branch currently takes QC-passed FASTQ; set<br>long_reads_qc = true to prep/QC raw long reads before assembly with the<br>upstream defaults below, mirrored from nextflow.config:<br>skip_longread_qc / skip_adapter_trimming / skip_longread_filtering /<br>keep_lambda = false; longread_adaptertrimming_tool = &quot;porechop_abi&quot;;<br>longread_filtering_tool = &quot;chopper&quot;; longreads_min_length = 1000;<br>longreads_min_quality = unset; longreads_keep_percent = 90;<br>longreads_length_weight = 10).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy longread_filtering_tool = value" aria-label="Copy longread_filtering_tool = chopper to clipboard" data-copy="longread_filtering_tool = chopper">longread_filtering_tool</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>chopper</code></td>
+<td class="ox-p-desc">Long-read preprocessing QC chain (upstream preprocessing_longread, off by<br>default — the port long-read branch currently takes QC-passed FASTQ; set<br>long_reads_qc = true to prep/QC raw long reads before assembly with the<br>upstream defaults below, mirrored from nextflow.config:<br>skip_longread_qc / skip_adapter_trimming / skip_longread_filtering /<br>keep_lambda = false; longread_adaptertrimming_tool = &quot;porechop_abi&quot;;<br>longread_filtering_tool = &quot;chopper&quot;; longreads_min_length = 1000;<br>longreads_min_quality = unset; longreads_keep_percent = 90;<br>longreads_length_weight = 10).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy longreads_keep_percent = value" aria-label="Copy longreads_keep_percent = 90 to clipboard" data-copy="longreads_keep_percent = 90">longreads_keep_percent</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>90</code></td>
+<td class="ox-p-desc">Long-read preprocessing QC chain (upstream preprocessing_longread, off by<br>default — the port long-read branch currently takes QC-passed FASTQ; set<br>long_reads_qc = true to prep/QC raw long reads before assembly with the<br>upstream defaults below, mirrored from nextflow.config:<br>skip_longread_qc / skip_adapter_trimming / skip_longread_filtering /<br>keep_lambda = false; longread_adaptertrimming_tool = &quot;porechop_abi&quot;;<br>longread_filtering_tool = &quot;chopper&quot;; longreads_min_length = 1000;<br>longreads_min_quality = unset; longreads_keep_percent = 90;<br>longreads_length_weight = 10).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy longreads_length_weight = value" aria-label="Copy longreads_length_weight = 10 to clipboard" data-copy="longreads_length_weight = 10">longreads_length_weight</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>10</code></td>
+<td class="ox-p-desc">Long-read preprocessing QC chain (upstream preprocessing_longread, off by<br>default — the port long-read branch currently takes QC-passed FASTQ; set<br>long_reads_qc = true to prep/QC raw long reads before assembly with the<br>upstream defaults below, mirrored from nextflow.config:<br>skip_longread_qc / skip_adapter_trimming / skip_longread_filtering /<br>keep_lambda = false; longread_adaptertrimming_tool = &quot;porechop_abi&quot;;<br>longread_filtering_tool = &quot;chopper&quot;; longreads_min_length = 1000;<br>longreads_min_quality = unset; longreads_keep_percent = 90;<br>longreads_length_weight = 10).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy longreads_min_length = value" aria-label="Copy longreads_min_length = 1000 to clipboard" data-copy="longreads_min_length = 1000">longreads_min_length</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>1000</code></td>
+<td class="ox-p-desc">Long-read preprocessing QC chain (upstream preprocessing_longread, off by<br>default — the port long-read branch currently takes QC-passed FASTQ; set<br>long_reads_qc = true to prep/QC raw long reads before assembly with the<br>upstream defaults below, mirrored from nextflow.config:<br>skip_longread_qc / skip_adapter_trimming / skip_longread_filtering /<br>keep_lambda = false; longread_adaptertrimming_tool = &quot;porechop_abi&quot;;<br>longread_filtering_tool = &quot;chopper&quot;; longreads_min_length = 1000;<br>longreads_min_quality = unset; longreads_keep_percent = 90;<br>longreads_length_weight = 10).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy longreads_min_quality = value" aria-label="Copy longreads_min_quality =  to clipboard" data-copy="longreads_min_quality = ">longreads_min_quality</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Long-read preprocessing QC chain (upstream preprocessing_longread, off by<br>default — the port long-read branch currently takes QC-passed FASTQ; set<br>long_reads_qc = true to prep/QC raw long reads before assembly with the<br>upstream defaults below, mirrored from nextflow.config:<br>skip_longread_qc / skip_adapter_trimming / skip_longread_filtering /<br>keep_lambda = false; longread_adaptertrimming_tool = &quot;porechop_abi&quot;;<br>longread_filtering_tool = &quot;chopper&quot;; longreads_min_length = 1000;<br>longreads_min_quality = unset; longreads_keep_percent = 90;<br>longreads_length_weight = 10).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy max_unbinned_contigs = value" aria-label="Copy max_unbinned_contigs = 100 to clipboard" data-copy="max_unbinned_contigs = 100">max_unbinned_contigs</button></td>
@@ -341,6 +413,18 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>1</code></td>
 <td class="ox-p-desc">Binning options (upstream params with the same defaults)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy metaeuk_db = value" aria-label="Copy metaeuk_db =  to clipboard" data-copy="metaeuk_db = ">metaeuk_db</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Eukaryotic gene prediction with MetaEuk (upstream --metaeuk_db /<br>--metaeuk_mmseqs_db): metaeuk_db is a FASTA or HH-suite database path;<br>metaeuk_mmseqs_db is an MMseqs database (archive or unpacked directory;<br>upstream downloads it via mmseqs databases — user-provided here). The<br>path is the gate (cat_db precedent); the database must exist locally<br>(fails fast when missing).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy metaeuk_mmseqs_db = value" aria-label="Copy metaeuk_mmseqs_db =  to clipboard" data-copy="metaeuk_mmseqs_db = ">metaeuk_mmseqs_db</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Eukaryotic gene prediction with MetaEuk (upstream --metaeuk_db /<br>--metaeuk_mmseqs_db): metaeuk_db is a FASTA or HH-suite database path;<br>metaeuk_mmseqs_db is an MMseqs database (archive or unpacked directory;<br>upstream downloads it via mmseqs databases — user-provided here). The<br>path is the gate (cat_db precedent); the database must exist locally<br>(fails fast when missing).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy min_contig_size = value" aria-label="Copy min_contig_size = 1500 to clipboard" data-copy="min_contig_size = 1500">min_contig_size</button></td>
@@ -358,13 +442,13 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy out_dir = value" aria-label="Copy out_dir = results to clipboard" data-copy="out_dir = results">out_dir</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>results</code></td>
-<td class="ox-p-desc">Input directory containing {sample}_R1.fastq.gz / {sample}_R2.fastq.gz<br>paired-end read files (upstream --input samplesheet; single-end and<br>multi-library lanes are not ported). The repo default ships tiny test<br>fixtures; point this at your data.<br><span class="ox-param-usedby">used by <code>276</code> rules</span></td>
+<td class="ox-p-desc">Output directory for published results (upstream --outdir).<br><span class="ox-param-usedby">used by <code>314</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy phix_reference = value" aria-label="Copy phix_reference = assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz to clipboard" data-copy="phix_reference = assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz">phix_reference</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz</code></td>
-<td class="ox-p-desc">phiX reference (upstream --phix_reference default =<br>projectDir/assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Multi-lane merging (upstream --merge_lanes, CAT_FASTQ): lanes of one sample<br>are DISTINCT sheet rows with distinct sample ids (e.g. S1_lane1, S1_lane2 —<br>the engine collapses duplicate sheet ids last-row-wins) whose layout is pe.<br>After phiX removal, concat_lane_mate{1,2} (modules/01_preprocessing.oxoflow)<br>concatenates the {base}_lane* phix-removed pairs into the canonical<br>{base}_run1_phix_removed_{1,2} paths, so assembly/binning consume the merged<br>sample. Instantiation is discovery-driven: the concat rules&#x27; input_groups<br>pattern matches <code>{base}_lane*_run1_phix_removed_{1,2}</code> producer outputs, so<br>instances appear exactly for the lane ids present in the sheet (a lane id is<br>anything whose phix-removed outputs exist and whose name carries <code>_lane</code>).<br>Single-lane samples (ids without <code>_lane</code>) never match and are consumed<br>per-lane as before (upstream: single-lane samples skip the merge).<br>The merged base id (e.g. S1) is NOT a sheet sample id and needs no metadata<br>row ({meta.*} gates render &#x27;&#x27; for it), and is NOT added to cohort_samples:<br>upstream merges lanes before binning prep, and the align loop reads the<br>merged paths via the canonical names.<br>phiX reference (upstream --phix_reference default =<br>projectDir/assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy prokka_fast_mode = value" aria-label="Copy prokka_fast_mode = false to clipboard" data-copy="prokka_fast_mode = false">prokka_fast_mode</button></td>
@@ -382,7 +466,13 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy reads_minlength = value" aria-label="Copy reads_minlength = 15 to clipboard" data-copy="reads_minlength = 15">reads_minlength</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>15</code></td>
-<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">Clipping (upstream params with the same defaults; --clip_tool selects the<br>adapter trimmer, fastp is the upstream default)<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy reads_sheet = value" aria-label="Copy reads_sheet =  to clipboard" data-copy="reads_sheet = ">reads_sheet</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Sheet-mode input (off by default): when reads_sheet is set to a TSV path,<br>it is loaded as [workflow].metadata_file (per-sample read paths + layout)<br>and the paired-end {sample}_R1/_R2 rules are replaced by per-layout sheet<br>rules (see modules/01_preprocessing.oxoflow / 02_assembly.oxoflow). Sheet<br>columns: sample, reads_1, reads_2 (empty for single-end / interleaved),<br>reads_layout (pe | single | interleaved).<br>The sample set still comes from [[sample_groups]] below (the engine treats<br>metadata_file as a lookup only) — point both at your sheet&#x27;s samples, or<br>pass --samples S1,S2,.... Empty (default) keeps the paired-end<br>{sample}_R1/_R2 pattern untouched (byte-identical plan).<br>Example sheet (test/fixtures/reads_sheet.tsv ships one):<br>sample  short_reads_fastq1              short_reads_fastq2              short_reads_layout<br>S1      test/fixtures/raw/S1_R1.fastq.gz test/fixtures/raw/S1_R2.fastq.gz pe<br>SE1     test/fixtures/raw/S1_R1.fastq.gz                                 single<br>IL1     test/fixtures/interleaved_IL1.fastq.gz                           interleaved<br><span class="ox-param-usedby">used by <code>86</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy refine_bins_dastool = value" aria-label="Copy refine_bins_dastool = false to clipboard" data-copy="refine_bins_dastool = false">refine_bins_dastool</button></td>
@@ -406,19 +496,25 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_checkm2 = value" aria-label="Copy run_checkm2 = false to clipboard" data-copy="run_checkm2 = false">run_checkm2</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">CheckM2 bin QC (upstream --run_checkm2; the ~10GB .dmnd database is<br>user-provided — checkm2 database --download; fails fast when empty)<br><span class="ox-param-usedby">used by <code>13</code> rules</span></td>
+<td class="ox-p-desc">CheckM2 bin QC (upstream --run_checkm2; the ~10GB .dmnd database is<br>user-provided — checkm2 database --download; fails fast when empty)<br><span class="ox-param-usedby">used by <code>14</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_gtdbtk = value" aria-label="Copy run_gtdbtk = true to clipboard" data-copy="run_gtdbtk = true">run_gtdbtk</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>true</code></td>
-<td class="ox-p-desc">GTDB-Tk gate: the ~100GB reference database is user-provided (see the<br>README requirements); run_gtdbtk=false runs the full pipeline minus the<br>GTDB-Tk classification (the documented live-test contract).<br><span class="ox-param-usedby">used by <code>14</code> rules</span></td>
+<td class="ox-p-desc">GTDB-Tk gate: the ~100GB reference database is user-provided (see the<br>README requirements); run_gtdbtk=false runs the full pipeline minus the<br>GTDB-Tk classification (the documented live-test contract).<br><span class="ox-param-usedby">used by <code>15</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_gunc = value" aria-label="Copy run_gunc = false to clipboard" data-copy="run_gunc = false">run_gunc</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">GUNC contamination QC (upstream --run_gunc; the reference database is<br>user-provided — gunc download_db; fails fast when empty)<br><span class="ox-param-usedby">used by <code>26</code> rules</span></td>
+<td class="ox-p-desc">GUNC contamination QC (upstream --run_gunc; the reference database is<br>user-provided — gunc download_db; fails fast when empty)<br><span class="ox-param-usedby">used by <code>27</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_pypolca = value" aria-label="Copy run_pypolca = false to clipboard" data-copy="run_pypolca = false">run_pypolca</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">Hybrid assembly + long-read polish (upstream skip_spadeshybrid=false default<br>and run_pypolca=false): skip_spadeshybrid controls the metaSPAdes hybrid<br>short+long assembly — the port ships it OFF by default like the rest of the<br>gated branches (upstream runs it when long reads exist and the short reads<br>of the same sample are present); run_pypolca = upstream --run_pypolca.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_virus_identification = value" aria-label="Copy run_virus_identification = false to clipboard" data-copy="run_virus_identification = false">run_virus_identification</button></td>
@@ -443,6 +539,12 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-mag
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
 <td class="ox-p-desc">Binning options (upstream params with the same defaults)<br><span class="ox-param-unused">not referenced by any rule (ported for upstream compatibility — overriding has no effect here)</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy skip_spadeshybrid = value" aria-label="Copy skip_spadeshybrid = true to clipboard" data-copy="skip_spadeshybrid = true">skip_spadeshybrid</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>true</code></td>
+<td class="ox-p-desc">Hybrid assembly + long-read polish (upstream skip_spadeshybrid=false default<br>and run_pypolca=false): skip_spadeshybrid controls the metaSPAdes hybrid<br>short+long assembly — the port ships it OFF by default like the rest of the<br>gated branches (upstream runs it when long reads exist and the short reads<br>of the same sample are present); run_pypolca = upstream --run_pypolca.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy tiara_min_length = value" aria-label="Copy tiara_min_length = 3000 to clipboard" data-copy="tiara_min_length = 3000">tiara_min_length</button></td>
@@ -843,7 +945,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- seqtk mergepe multi-library lane merge (upstream preprocessing_shortread Run/Lane merging) — not ported; the port reads_sheet covers one stream per row (see README Multi-library lanes)
+- seqtk mergepe --mergemergedreads pair merge (upstream SEQTK_MERGEPE) — not ported; the separate multi-lane merge is ported via concat_lane_mate (CAT_FASTQ semantics), per the README
 
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 
@@ -855,7 +957,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 | Upstream | Port | Notes |
 |----------|------|-------|
-| Process-per-(assembler, binner) with `meta` tuples | One rule per (assembler, binner, ...) combination, names hard-coded | oxo-flow has no assembler/binner wildcard; `04_binning` has 48 rules, `05_binqc` 66, `06_taxonomy` 28, `07_refinement` 28, `08_domain` 39 (231 rules total) |
+| Process-per-(assembler, binner) with `meta` tuples | One rule per (assembler, binner, ...) combination, names hard-coded | oxo-flow has no assembler/binner wildcard; `04_binning` has 50 rules, `05_binqc` 105, `06_taxonomy` 29, `07_refinement` 28, `08_domain` 39 (251 rules total) |
 | Nextflow task workdir per process | Shared workflow dir + per-rule `.tmp/` scratch dirs | Tools that write generic-named files (spades, megahit, busco, quast, prokka, gtdbtk) run inside a scratch subdir and move outputs out |
 | bash task scripts | `sh -c` executor | Process substitution (`2> >(tee ...)` in fastp) replaced with a plain redirect; brace expansion (`short_summary.*.{txt,json}`) split into two `mv` commands |
 | Two BUSCO/GTDB-Tk/QUAST_BINS/MAG_DEPTHS runs per group (bins + chunks) | One rule per group that runs the tool twice in separate scratch subdirs | The two upstream runs share output names (`S1-auto-busco.*`); they are kept apart by the publish dirs `...-unclassified-unrefined-{sample}/` and `...-unclassified-unrefined_unbinned-{sample}/` |
@@ -863,7 +965,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 | `gtdbtk_single_job` option | Not ported | Off by default upstream |
 | `gtdbtk_use_full_tree` / `gtdbtk_place_species` | Config keys not exposed | Off by default upstream |
 | Empty bin groups crash upstream (BUSCO on no input) | Empty groups produce empty/touched outputs and skip downstream classification | The pipeline never fails on empty groups |
-| nf-core boilerplate (`versions.yml`) | engine-native export: `oxo-flow report --versions-yml <file> main.oxoflow` | oxo-flow ≥ 0.17.0 exports an nf-core-style `versions.yml` derived statically from the workflow declarations: one entry per rule (352 rules) with the pinned conda environment, or a `system` entry with an explicit "no software versions declared" note where no env is declared. Deviation: it is a standalone CI-diff artifact, not a per-process runtime capture — per-rule `versions.yml` emission inside every command is deliberately not replicated (it would change every rule's command while the default plan stays byte-identical). |
+| nf-core boilerplate (`versions.yml`) | engine-native export: `oxo-flow report --versions-yml <file> main.oxoflow` | oxo-flow ≥ 0.17.0 exports an nf-core-style `versions.yml` derived statically from the workflow declarations: one entry per rule (370 rules) with the pinned conda environment, or a `system` entry with an explicit "no software versions declared" note where no env is declared. Deviation: it is a standalone CI-diff artifact, not a per-process runtime capture — per-rule `versions.yml` emission inside every command is deliberately not replicated (it would change every rule's command while the default plan stays byte-identical). |
 | nf-core boilerplate (pipeline_summary, methods_description) | Not ported | Not analysis output |
 | `*-busco.batch_summary.failed.txt` | Produced on failure | The port reproduces the upstream failure-only artifact: when BUSCO yields no `batch_summary.txt` the rule copies the empty summary to `*-busco.batch_summary.failed.txt` (upstream exits non-zero at process level; the port keeps the marker and lets consumers skip) |
 | `results/GenomeBinning/QC/BUSCO/` flat short_summaries | Published into the same per-group dir as upstream | Same publish pattern `*{.txt,.json,.log}` |
@@ -905,21 +1007,25 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 | Tiara domain classification | `bin_domain_classification = true` | 39 | `TIARA` subworkflow (tiara 1.0.3, `tiara_min_length`) |
 | CAT/BAT bin classification | `cat_db = "path/to/db.tar.gz"` | 38 | `CAT/BAT` subworkflow bins column (cat 6.0.1; `cat_allow_unofficial_lineages` toggles `--only_official`) |
 | Virus identification | `run_virus_identification = true` | 3 | `GENOMAD_ENDTOEND` (genomad 1.11.2, `genomad_db`) |
-| Long-read assembly and binning | `long_reads = "reads.fastq.gz"` (+ `long_reads_platform`) | 10 | `FLYE` + `MetaMDBG` + minimap2 binning prep + MetaBAT2/MaxBin2/CONCOCT (see `modules/12_longreads.oxoflow`; the QC/polish/host-removal wrappers upstream runs around this are not ported — see Not ported) |
+| Eukaryotic gene prediction | `metaeuk_mmseqs_db = "path/to/db"` and/or `metaeuk_db = "path/to/db"` | 3 | `METAEUK_EASYPREDICT` + `MMSEQS_DATABASES` (metaeuk 6.a5d39d9, mmseqs2 18.8cc5c; the MMseqs db archive/directory is unpacked by `metaeuk_mmseqs_db_preparation`, the path is the gate) |
+| Long-read assembly and binning | `long_reads = "reads.fastq.gz"` (+ `long_reads_platform`) | 10 | `FLYE` + `MetaMDBG` + minimap2 binning prep + MetaBAT2/MaxBin2/CONCOCT (see `modules/12_longreads.oxoflow`) |
+| Long-read QC chain + host removal | `long_reads_qc = true` (+ `longread_adaptertrimming_tool` / `longread_filtering_tool`) | 10 | `NANOPLOT_RAW` → `PORECHOP_ABI`/`PORECHOP` (ONT) → `NANOLYSE` (unless chopper) → `CHOPPER`/`NANOQ`/`FILTLONG` → `MINIMAP2_HOST_INDEX`/`MINIMAP2_HOST_ALIGN`+`SAMTOOLS_HOSTREMOVED_UNMAPPED` (host_fasta) → `NANOPLOT_FILTERED` (see `modules/13_longread_qc.oxoflow`; upstream defaults mirrored: `porechop_abi`, `chopper`) |
 | Ancient DNA | `ancient_dna = true` | 7 | pydamage analyze/filter (megahit + spades), freebayes/bcftools ancient consensus (`modules/11_ancient_dna.oxoflow`) |
 | CAT/BAT unbinned-contigs classification | `cat_db` + `cat_classify_unbinned = true` | 16 | second `CAT_pack` pass over the chunked contigs (`modules/09_catpack.oxoflow`) |
+| BIgMAG summary | `generate_bigmag_file = true` | 1 | `PREPARE_BIGMAG_SUMMARY` (`scripts/prepare_bigmag_summary.py`, pandas 1.4.3): joins `bin_summary.tsv` with the GUNC report into `GenomeBinning/BIgMAG/bigmag_summary.tsv`; upstream requires `--run_checkm2` + `--run_gunc` and no skipped BINQC/GTDB-Tk/QUAST/BUSCO — the port keeps BUSCO/QUAST/BINQC always on and the rule fails fast in-shell unless `run_checkm2`/`run_gunc`/`run_gtdbtk` are enabled |
 
-Each gate activates exactly its own branch: with the default config the executed plan (134 rules of 352 total) is identical to the pre-branch port, and toggling one key adds only that branch's rules (verified by `dry-run` per key).
+Each gate activates exactly its own branch: with the default config the executed plan (134 rules of 370 total) is identical to the pre-branch port, and toggling one key adds only that branch's rules (verified by `dry-run` per key).
 
-### Not ported (with reasons)
+### Branch notes (ported and non-goals)
 
-- **Long-read preprocessing QC** (chopper / nanoq / nanolyse / porechop(+abi) / filtlong / nanoplot; upstream `preprocessing_longread`, QC on by default — `skip_longread_qc=false`): upstream long-read path trims/filters/QC-reports raw reads before assembly; the port long-read branch (`config.long_reads`) takes QC-passed FASTQ instead.
-- **Long-read host removal** (upstream `hostremoval_longread`, minimap2 + samtools chain): runs upstream when `host_fasta` is supplied; the port removes hosts on the short-read path only.
-- **SPAdesHybrid / pypolca** (upstream hybrid assembly `assembly_hybrid` + short-read polish `PYPOLCA_RUN` of long-read assemblies): not ported.
-- **metaeuk / mmseqs** (upstream `metaeuk/easypredict` gene prediction + `mmseqs/databases` download): not ported.
-- **BigMAG summary** (`generate_bigmag_file`, upstream `PREPARE_BIGMAG_SUMMARY`): not ported.
+- **Long-read preprocessing QC** (chopper / nanoq / nanolyse / porechop(+abi) / filtlong / nanoplot; upstream `preprocessing_longread`, QC on by default — `skip_longread_qc=false`): ported as `modules/13_longread_qc.oxoflow`, gated by `long_reads_qc = true` — the port keeps the pre-existing default (QC-passed FASTQ) and opts into the chain; the upstream defaults for the trimming/filtering tools are mirrored (`porechop_abi`, `chopper`) and the lambda reference is bundled (`assets/data/GCA_000840245.1_...fna.gz`, upstream projectDir asset).
+- **Long-read host removal** (upstream `hostremoval_longread`, minimap2 + samtools chain): ported in the same module — activates with `long_reads_qc = true` when `host_fasta` is supplied (`MINIMAP2_HOST_INDEX` → `MINIMAP2_HOST_ALIGN` → `SAMTOOLS_HOSTREMOVED_UNMAPPED`; minimap2 presets from the platform like upstream MINIMAP2_HOST_ALIGN).
+- **Filtlong filtered-by-shortreads mode** (upstream `filtlong_filtering_by_shortreads`): the port's long-read chain filters by long-read Phred scores only (upstream default); the short-reads-aided mode requires joining long/short streams per sample, which the port's single-FASTQ long-read shape does not model.
+- **SPAdesHybrid hybrid assembly** (upstream `assembly_hybrid` / METASPADESHYBRID, `skip_spadeshybrid=false` default): ported as `spades_hybrid` — gated on `config.long_reads` + `config.skip_spadeshybrid = false` (the port ships the branch off like the other gated branches); `--meta --nanopore` (ONT) / `--meta --pacbio` (PacBio) by platform, exactly the upstream branch on `lr_platform`.
+- **pypolca polish** (upstream `PYPOLCA_RUN` of long-read assemblies, `--run_pypolca`): ported as `pypolca` — gated on `config.long_reads` + `config.run_pypolca`; polishes the Flye and MetaMDBG assemblies with the sample's phiX-removed short reads (`--careful`, upstream default); outputs land in `intermediates/assembly/pypolca/` (upstream publishes under `Assembly/<assembler>-pypolca/`).
+- **MetaEuk eukaryotic gene prediction** (upstream `metaeuk/easypredict` + `mmseqs/databases`): ported as `modules/14_metaeuk.oxoflow` — gated on a non-empty `config.metaeuk_mmseqs_db` (MMseqs database archive or unpacked directory, unpacked/copied by `metaeuk_mmseqs_db_preparation`) or `config.metaeuk_db` (FASTA/HH-suite database path); the path is the gate (cat_db precedent). `metaeuk easy-predict` runs per bin + unbinned chunk on all binners (SPAdes + MEGAHIT variants), proteins to `Annotation/MetaEuk/<assembler>/` like the upstream publishDir. Deviation: upstream filters bins to Tiara `eukarya`/`unclassified` domains when `--bin_domain_classification` is on — the port runs MetaEuk on ALL bins like the shipped PROKKA rules (documented above); the zero-bin guard touches the declared outputs.
 - **Kaiju**: absent from upstream 5.5.0 entirely (removed upstream) — there is no module script to translate. **Diamond**: no standalone diamond profiling process exists upstream (only an optional `diamond_table` input the CAT/BAT modules accept but the workflow never supplies) — nothing user-facing to port.
-- **Multi-library lanes** (upstream `--input` samplesheet rows listing several FASTQ pairs per sample; upstream merges lanes with `seqtk mergepe`): the port's reads_sheet covers one stream per row (`pe` / `single` / `interleaved`); a sample assembled from multiple paired libraries would need lane-concatenation rules that the port does not ship.
+- **Multi-lane merging** (upstream MERGE_LANES / CAT_FASTQ, `subworkflows/local/preprocessing_shortread`): now ported — sheet rows per lane + the `concat_lane_mate{1,2}` rules concatenate phiX-removed lanes into the canonical merged paths (see [Multi-lane merging](#multi-lane-merging)). Note: upstream `SEQTK_MERGEPE` is a different, `--mergemergedreads`-pair merge; the lane merge itself is CAT_FASTQ concat, which is what the port implements.
 - **Pydamage report page**: not part of the 7-rule ancient DNA branch above; the CheckM2 and GUNC report pages are ported with their tools.
 - **nf-core boilerplate files** (pipeline_summary, methods_description): not analysis output. The `versions.yml` half is covered by the engine-native export (`oxo-flow report --versions-yml <file> main.oxoflow`, see table).
 

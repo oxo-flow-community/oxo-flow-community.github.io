@@ -1206,7 +1206,7 @@
       },
       {
         "default": "/data/references/GRCh38/Sequence/BWAmem2Index/",
-        "description": "Optional branches (all default-off; upstream equivalents in parentheses)\nReference preparation \u2014 upstream PREPARE_GENOME builds the BWA/BWAmem2\nindexes + .dict + .fai when the reference lacks them; the port gates this on\nprepare_reference and writes into results/reference/. Point bwa_index_dir /\nbwa_mem2_index_dir / fasta_fai / dict at the built files to use them.",
+        "description": "Optional branches (all default-off; upstream equivalents in parentheses)\nReference preparation — upstream PREPARE_GENOME builds the BWA/BWAmem2\nindexes + .dict + .fai when the reference lacks them; the port gates this on\nprepare_reference and writes into results/reference/. Point bwa_index_dir /\nbwa_mem2_index_dir / fasta_fai / dict at the built files to use them.",
         "key": "bwa_mem2_index_dir",
         "used_by": [
           "bwa_mem2",
@@ -1370,7 +1370,7 @@
           "chrY",
           "chrM"
         ],
-        "description": "Optional per-chromosome scatter/gather branch (default off). When\nscatter_gatk = true, BQSR / ApplyBQSR / HaplotypeCaller (and the joint\nGenotypeGVCFs) run one job per chromosome and the per-chromosome outputs\nare gathered (GatherBQSRReports / samtools merge+index / MergeVcfs) \u2014\nresults identical to the single whole-genome job (gathers are exact), with\nper-chromosome parallelism. Upstream scatters over dynamic duration-binned\ninterval files; the engine's scatter takes a static value list, so the port\nuses one interval per chromosome. Keep `chromosomes` in sync with the\ncontigs of your fasta .fai (each entry must exist in the .fai).",
+        "description": "Optional per-chromosome scatter/gather branch (default off). When\nscatter_gatk = true, BQSR / ApplyBQSR / HaplotypeCaller (and the joint\nGenotypeGVCFs) run one job per chromosome and the per-chromosome outputs\nare gathered (GatherBQSRReports / samtools merge+index / MergeVcfs) —\nresults identical to the single whole-genome job (gathers are exact), with\nper-chromosome parallelism. Upstream scatters over dynamic duration-binned\ninterval files; the engine's scatter takes a static value list, so the port\nuses one interval per chromosome. Keep `chromosomes` in sync with the\ncontigs of your fasta .fai (each entry must exist in the .fai).",
         "key": "chromosomes",
         "used_by": [],
         "value_type": "array"
@@ -1656,7 +1656,7 @@
       },
       {
         "default": "L1",
-        "description": "Sample metadata \u2014 mirrors tests/csv/3.0/fastq_single.csv (single-lane model:\nnf-core/sarek meta.id = \"{sample}-{lane}\", read-group ID = \"{sample}.{lane}\")",
+        "description": "Sample metadata — mirrors tests/csv/3.0/fastq_single.csv (single-lane model:\nnf-core/sarek meta.id = \"{sample}-{lane}\", read-group ID = \"{sample}.{lane}\")",
         "key": "lane",
         "used_by": [
           "bcftools_mpileup_ngscheckmate",
@@ -1824,7 +1824,7 @@
       },
       {
         "default": "test",
-        "description": "Sample metadata \u2014 mirrors tests/csv/3.0/fastq_single.csv (single-lane model:\nnf-core/sarek meta.id = \"{sample}-{lane}\", read-group ID = \"{sample}.{lane}\")",
+        "description": "Sample metadata — mirrors tests/csv/3.0/fastq_single.csv (single-lane model:\nnf-core/sarek meta.id = \"{sample}-{lane}\", read-group ID = \"{sample}.{lane}\")",
         "key": "patient",
         "used_by": [
           "bwa_mem",
@@ -1837,7 +1837,7 @@
       },
       {
         "default": false,
-        "description": "Optional branches (all default-off; upstream equivalents in parentheses)\nReference preparation \u2014 upstream PREPARE_GENOME builds the BWA/BWAmem2\nindexes + .dict + .fai when the reference lacks them; the port gates this on\nprepare_reference and writes into results/reference/. Point bwa_index_dir /\nbwa_mem2_index_dir / fasta_fai / dict at the built files to use them.",
+        "description": "Optional branches (all default-off; upstream equivalents in parentheses)\nReference preparation — upstream PREPARE_GENOME builds the BWA/BWAmem2\nindexes + .dict + .fai when the reference lacks them; the port gates this on\nprepare_reference and writes into results/reference/. Point bwa_index_dir /\nbwa_mem2_index_dir / fasta_fai / dict at the built files to use them.",
         "key": "prepare_reference",
         "used_by": [
           "bwa_index",
@@ -1870,7 +1870,7 @@
       },
       {
         "default": false,
-        "description": "Optional per-chromosome scatter/gather branch (default off). When\nscatter_gatk = true, BQSR / ApplyBQSR / HaplotypeCaller (and the joint\nGenotypeGVCFs) run one job per chromosome and the per-chromosome outputs\nare gathered (GatherBQSRReports / samtools merge+index / MergeVcfs) \u2014\nresults identical to the single whole-genome job (gathers are exact), with\nper-chromosome parallelism. Upstream scatters over dynamic duration-binned\ninterval files; the engine's scatter takes a static value list, so the port\nuses one interval per chromosome. Keep `chromosomes` in sync with the\ncontigs of your fasta .fai (each entry must exist in the .fai).",
+        "description": "Optional per-chromosome scatter/gather branch (default off). When\nscatter_gatk = true, BQSR / ApplyBQSR / HaplotypeCaller (and the joint\nGenotypeGVCFs) run one job per chromosome and the per-chromosome outputs\nare gathered (GatherBQSRReports / samtools merge+index / MergeVcfs) —\nresults identical to the single whole-genome job (gathers are exact), with\nper-chromosome parallelism. Upstream scatters over dynamic duration-binned\ninterval files; the engine's scatter takes a static value list, so the port\nuses one interval per chromosome. Keep `chromosomes` in sync with the\ncontigs of your fasta .fai (each entry must exist in the .fai).",
         "key": "scatter_gatk",
         "used_by": [
           "bcftools_sort_joint",
@@ -1912,7 +1912,7 @@
       },
       {
         "default": "XX",
-        "description": "Sample metadata \u2014 mirrors tests/csv/3.0/fastq_single.csv (single-lane model:\nnf-core/sarek meta.id = \"{sample}-{lane}\", read-group ID = \"{sample}.{lane}\")",
+        "description": "Sample metadata — mirrors tests/csv/3.0/fastq_single.csv (single-lane model:\nnf-core/sarek meta.id = \"{sample}-{lane}\", read-group ID = \"{sample}.{lane}\")",
         "key": "sex",
         "used_by": [],
         "value_type": "string"
@@ -2016,7 +2016,7 @@
       },
       {
         "default": false,
-        "description": "Runtime-discovered split parts: when true, fastp's --split_by_lines parts\nare discovered by filesystem scan (engine output_pattern primitive) and the\nBWA_MEM + BAM_MERGE_INDEX_SAMTOOLS stages fan out per part \u2014 no 0001-only\ncap. Requires mapped_bam = \"sorted\" (the merge output name). Not supported\nwith umi_read_structure. Off by default (upstream single-part behavior).",
+        "description": "Runtime-discovered split parts: when true, fastp's --split_by_lines parts\nare discovered by filesystem scan (engine output_pattern primitive) and the\nBWA_MEM + BAM_MERGE_INDEX_SAMTOOLS stages fan out per part — no 0001-only\ncap. Requires mapped_bam = \"sorted\" (the merge output name). Not supported\nwith umi_read_structure. Off by default (upstream single-part behavior).",
         "key": "split_parts",
         "used_by": [
           "bam_merge_index_samtools",
@@ -2032,7 +2032,7 @@
       },
       {
         "default": 0,
-        "description": "Sample metadata \u2014 mirrors tests/csv/3.0/fastq_single.csv (single-lane model:\nnf-core/sarek meta.id = \"{sample}-{lane}\", read-group ID = \"{sample}.{lane}\")",
+        "description": "Sample metadata — mirrors tests/csv/3.0/fastq_single.csv (single-lane model:\nnf-core/sarek meta.id = \"{sample}-{lane}\", read-group ID = \"{sample}.{lane}\")",
         "key": "status",
         "used_by": [],
         "value_type": "int"
@@ -2075,7 +2075,7 @@
       },
       {
         "default": false,
-        "description": "The VEP cache version must match the VEP binary in envs/vep.yaml\n(upstream's image pins 116; this env ships ensembl-vep 112, whose\ncache format is version-locked \u2014 a 116 cache is unreadable).\nThe cache itself is user data (upstream bundles it in the container\nat /.vep; ~30GB for whole-genome GRCh38, or a gtf2vep subset) \u2014\nthe VEP rule gates on vep_cache_ready. Upstream fails hard without\nthe cache; set the flag after placing it at vep_dir_cache (see\nREADME fidelity table).",
+        "description": "The VEP cache version must match the VEP binary in envs/vep.yaml\n(upstream's image pins 116; this env ships ensembl-vep 112, whose\ncache format is version-locked — a 116 cache is unreadable).\nThe cache itself is user data (upstream bundles it in the container\nat /.vep; ~30GB for whole-genome GRCh38, or a gtf2vep subset) —\nthe VEP rule gates on vep_cache_ready. Upstream fails hard without\nthe cache; set the flag after placing it at vep_dir_cache (see\nREADME fidelity table).",
         "key": "vep_cache_ready",
         "used_by": [
           "ensemblvep_vep",
@@ -2091,7 +2091,7 @@
       },
       {
         "default": 112,
-        "description": "The VEP cache version must match the VEP binary in envs/vep.yaml\n(upstream's image pins 116; this env ships ensembl-vep 112, whose\ncache format is version-locked \u2014 a 116 cache is unreadable).\nThe cache itself is user data (upstream bundles it in the container\nat /.vep; ~30GB for whole-genome GRCh38, or a gtf2vep subset) \u2014\nthe VEP rule gates on vep_cache_ready. Upstream fails hard without\nthe cache; set the flag after placing it at vep_dir_cache (see\nREADME fidelity table).",
+        "description": "The VEP cache version must match the VEP binary in envs/vep.yaml\n(upstream's image pins 116; this env ships ensembl-vep 112, whose\ncache format is version-locked — a 116 cache is unreadable).\nThe cache itself is user data (upstream bundles it in the container\nat /.vep; ~30GB for whole-genome GRCh38, or a gtf2vep subset) —\nthe VEP rule gates on vep_cache_ready. Upstream fails hard without\nthe cache; set the flag after placing it at vep_dir_cache (see\nREADME fidelity table).",
         "key": "vep_cache_version",
         "used_by": [
           "ensemblvep_vep",
@@ -2107,7 +2107,7 @@
       },
       {
         "default": "/.vep",
-        "description": "The VEP cache version must match the VEP binary in envs/vep.yaml\n(upstream's image pins 116; this env ships ensembl-vep 112, whose\ncache format is version-locked \u2014 a 116 cache is unreadable).\nThe cache itself is user data (upstream bundles it in the container\nat /.vep; ~30GB for whole-genome GRCh38, or a gtf2vep subset) \u2014\nthe VEP rule gates on vep_cache_ready. Upstream fails hard without\nthe cache; set the flag after placing it at vep_dir_cache (see\nREADME fidelity table).",
+        "description": "The VEP cache version must match the VEP binary in envs/vep.yaml\n(upstream's image pins 116; this env ships ensembl-vep 112, whose\ncache format is version-locked — a 116 cache is unreadable).\nThe cache itself is user data (upstream bundles it in the container\nat /.vep; ~30GB for whole-genome GRCh38, or a gtf2vep subset) —\nthe VEP rule gates on vep_cache_ready. Upstream fails hard without\nthe cache; set the flag after placing it at vep_dir_cache (see\nREADME fidelity table).",
         "key": "vep_dir_cache",
         "used_by": [
           "ensemblvep_vep",
@@ -2234,7 +2234,7 @@
       },
       {
         "default": 0,
-        "description": "GB passed to cellranger's --localmem (mkref/count). 0 = auto: 2/3 of\nthe actually-free physical memory (/proc/meminfo MemAvailable, 1 GB\nfloor) \u2014 never the engine's effective memory, which counts swap:\ncellranger's jobmngr waits forever when --localmem exceeds the free\nRAM (live: 'Need 6 GB ... (2.6 GB available)' looped for hours on a\n3.7GB box). Set a positive number to force a value.",
+        "description": "GB passed to cellranger's --localmem (mkref/count). 0 = auto: 2/3 of\nthe actually-free physical memory (/proc/meminfo MemAvailable, 1 GB\nfloor) — never the engine's effective memory, which counts swap:\ncellranger's jobmngr waits forever when --localmem exceeds the free\nRAM (live: 'Need 6 GB ... (2.6 GB available)' looped for hours on a\n3.7GB box). Set a positive number to force a value.",
         "key": "cellranger_localmem",
         "used_by": [
           "cellranger_count",
@@ -2247,7 +2247,7 @@
       },
       {
         "default": false,
-        "description": "cellranger multi (upstream aligner = cellrangermulti): the multiome\nVDJ / Ab-seq / CRO branch. OFF by default. Enabling it supersedes\ncellranger_count (upstream's aligner branches are exclusive). Per-sample\nper-modality FASTQs come from the [workflow] metadata_file table\n(refs/cellranger_multi_metadata.tsv): one pair per modality per sample in\ncolumns <modality>_fastq_1/<modality>_fastq_2 for vdj/ab/beam/crispr/cmo;\nan empty cell = modality absent for that sample \u2014 the engine renders\n{meta.<col>} as '', the port's equivalent of upstream's EMPTY-file\ninjection (the exclusion is closed without an engine follow-up).",
+        "description": "cellranger multi (upstream aligner = cellrangermulti): the multiome\nVDJ / Ab-seq / CRO branch. OFF by default. Enabling it supersedes\ncellranger_count (upstream's aligner branches are exclusive). Per-sample\nper-modality FASTQs come from the [workflow] metadata_file table\n(refs/cellranger_multi_metadata.tsv): one pair per modality per sample in\ncolumns <modality>_fastq_1/<modality>_fastq_2 for vdj/ab/beam/crispr/cmo;\nan empty cell = modality absent for that sample — the engine renders\n{meta.<col>} as '', the port's equivalent of upstream's EMPTY-file\ninjection (the exclusion is closed without an engine follow-up).",
         "key": "cellranger_multi",
         "used_by": [
           "cellranger_count",
@@ -2830,6 +2830,21 @@
       },
       {
         "default": false,
+        "description": "Ancient DNA branch (upstream params.ancient_dna, default false): pydamage\ndamage assessment on the binning-prep alignments, freebayes/bcftools\nconsensus recall of the contigs, and a per-bin pydamage summary column\nin bin_summary.tsv. Off by default — every ancient_dna rule prunes at\nplan time and the default plan is byte-identical.",
+        "key": "ancient_dna",
+        "used_by": [
+          "ancient_consensus_megahit",
+          "ancient_consensus_spades",
+          "pydamage_analyze_megahit",
+          "pydamage_analyze_spades",
+          "pydamage_bins_summary",
+          "pydamage_filter_megahit",
+          "pydamage_filter_spades"
+        ],
+        "value_type": "bool"
+      },
+      {
+        "default": false,
         "description": "Read normalization (upstream --bbnorm; runs between phiX removal and assembly)",
         "key": "bbnorm",
         "used_by": [
@@ -2955,7 +2970,7 @@
       },
       {
         "default": false,
-        "description": "CAT/BAT bin classification (upstream --cat_db; the CAT_prepare database\nis user-provided \u2014 CAT_pack download + prepare, or the archive/directory\nitself; db/ and tax/ directories are discovered inside it)",
+        "description": "CAT/BAT bin classification (upstream --cat_db; the CAT_prepare database\nis user-provided — CAT_pack download + prepare, or the archive/directory\nitself; db/ and tax/ directories are discovered inside it)",
         "key": "cat_allow_unofficial_lineages",
         "used_by": [
           "catpack_addnames_megahit_comebin",
@@ -2986,8 +3001,28 @@
         "value_type": "bool"
       },
       {
+        "default": false,
+        "description": "Unbinned-contigs classification (upstream --cat_classify_unbinned, default\nfalse): a second CAT_pack bins pass over the SPLIT_FASTA unbinned chunks of\nevery binner. Off by default — the binned-contigs column is the analysis\nsurface, matching upstream.",
+        "key": "cat_classify_unbinned",
+        "used_by": [
+          "catpack_unbinned_megahit_comebin",
+          "catpack_unbinned_megahit_concoct",
+          "catpack_unbinned_megahit_maxbin2",
+          "catpack_unbinned_megahit_metabat2",
+          "catpack_unbinned_megahit_metabinner",
+          "catpack_unbinned_megahit_semibin2",
+          "catpack_unbinned_spades_comebin",
+          "catpack_unbinned_spades_concoct",
+          "catpack_unbinned_spades_maxbin2",
+          "catpack_unbinned_spades_metabat2",
+          "catpack_unbinned_spades_metabinner",
+          "catpack_unbinned_spades_semibin2"
+        ],
+        "value_type": "bool"
+      },
+      {
         "default": "",
-        "description": "CAT/BAT bin classification (upstream --cat_db; the CAT_prepare database\nis user-provided \u2014 CAT_pack download + prepare, or the archive/directory\nitself; db/ and tax/ directories are discovered inside it)",
+        "description": "CAT/BAT bin classification (upstream --cat_db; the CAT_prepare database\nis user-provided — CAT_pack download + prepare, or the archive/directory\nitself; db/ and tax/ directories are discovered inside it)",
         "key": "cat_db",
         "used_by": [
           "cat_db_preparation",
@@ -3027,13 +3062,25 @@
           "catpack_summarise_spades_maxbin2",
           "catpack_summarise_spades_metabat2",
           "catpack_summarise_spades_metabinner",
-          "catpack_summarise_spades_semibin2"
+          "catpack_summarise_spades_semibin2",
+          "catpack_unbinned_megahit_comebin",
+          "catpack_unbinned_megahit_concoct",
+          "catpack_unbinned_megahit_maxbin2",
+          "catpack_unbinned_megahit_metabat2",
+          "catpack_unbinned_megahit_metabinner",
+          "catpack_unbinned_megahit_semibin2",
+          "catpack_unbinned_spades_comebin",
+          "catpack_unbinned_spades_concoct",
+          "catpack_unbinned_spades_maxbin2",
+          "catpack_unbinned_spades_metabat2",
+          "catpack_unbinned_spades_metabinner",
+          "catpack_unbinned_spades_semibin2"
         ],
         "value_type": "string"
       },
       {
         "default": "",
-        "description": "CheckM2 bin QC (upstream --run_checkm2; the ~10GB .dmnd database is\nuser-provided \u2014 checkm2 database --download; fails fast when empty)",
+        "description": "CheckM2 bin QC (upstream --run_checkm2; the ~10GB .dmnd database is\nuser-provided — checkm2 database --download; fails fast when empty)",
         "key": "checkm2_db",
         "used_by": [
           "checkm2_megahit_comebin",
@@ -3053,7 +3100,7 @@
       },
       {
         "default": "",
-        "description": "CheckM bin QC (upstream --run_checkm; the 1.1GB lineage database is\ndownloaded at env creation and unpacked at run time \u2014 see README)",
+        "description": "CheckM bin QC (upstream --run_checkm; the 1.1GB lineage database is\ndownloaded at env creation and unpacked at run time — see README)",
         "key": "checkm_db",
         "used_by": [
           "checkm_lineagewf_megahit_comebin",
@@ -3090,6 +3137,8 @@
         "used_by": [
           "adapterremoval_pe",
           "fastp",
+          "fastp_sheet",
+          "fastp_single_sheet",
           "trimmomatic"
         ],
         "value_type": "string"
@@ -3100,7 +3149,9 @@
         "key": "cohort_samples",
         "used_by": [
           "bowtie2_align_megahit",
+          "bowtie2_align_megahit_sheet",
           "bowtie2_align_spades",
+          "bowtie2_align_spades_sheet",
           "semibin_megahit",
           "semibin_spades"
         ],
@@ -3111,7 +3162,9 @@
         "description": "Clipping (upstream params with the same defaults; --clip_tool selects the\nadapter trimmer, fastp is the upstream default)",
         "key": "fastp_cut_mean_quality",
         "used_by": [
-          "fastp"
+          "fastp",
+          "fastp_sheet",
+          "fastp_single_sheet"
         ],
         "value_type": "int"
       },
@@ -3120,7 +3173,9 @@
         "description": "Clipping (upstream params with the same defaults; --clip_tool selects the\nadapter trimmer, fastp is the upstream default)",
         "key": "fastp_qualified_quality",
         "used_by": [
-          "fastp"
+          "fastp",
+          "fastp_sheet",
+          "fastp_single_sheet"
         ],
         "value_type": "int"
       },
@@ -3129,13 +3184,24 @@
         "description": "Clipping (upstream params with the same defaults; --clip_tool selects the\nadapter trimmer, fastp is the upstream default)",
         "key": "fastp_trim_polyg",
         "used_by": [
-          "fastp"
+          "fastp",
+          "fastp_sheet",
+          "fastp_single_sheet"
+        ],
+        "value_type": "bool"
+      },
+      {
+        "default": false,
+        "description": "BIgMAG summary (upstream --generate_bigmag_file, PREPARE_BIGMAG_SUMMARY):\none TSV joining the bin summary with the GUNC report. Upstream errors\nunless --run_checkm2 and --run_gunc are set and BINQC/GTDB-Tk/QUAST/BUSCO\nare not skipped; the port keeps BUSCO/QUAST/BINQC always on and gates\nGTDB-Tk on run_gtdbtk, so the rule fails fast in-shell unless run_checkm2\nand run_gunc are enabled too.",
+        "key": "generate_bigmag_file",
+        "used_by": [
+          "bigmag_summary"
         ],
         "value_type": "bool"
       },
       {
         "default": "",
-        "description": "Virus identification (upstream --run_virus_identification; the geNomad\ndatabase is user-provided \u2014 genomad download-database; fails fast when empty)",
+        "description": "Virus identification (upstream --run_virus_identification; the geNomad\ndatabase is user-provided — genomad download-database; fails fast when empty)",
         "key": "genomad_db",
         "used_by": [
           "genomad_db_preparation",
@@ -3269,7 +3335,7 @@
       },
       {
         "default": "",
-        "description": "GUNC contamination QC (upstream --run_gunc; the reference database is\nuser-provided \u2014 gunc download_db; fails fast when empty)",
+        "description": "GUNC contamination QC (upstream --run_gunc; the reference database is\nuser-provided — gunc download_db; fails fast when empty)",
         "key": "gunc_db",
         "used_by": [
           "gunc_megahit_comebin",
@@ -3293,7 +3359,9 @@
         "key": "host_fasta",
         "used_by": [
           "host_removal_align",
-          "host_removal_build"
+          "host_removal_build",
+          "host_removal_lr",
+          "host_removal_lr_index"
         ],
         "value_type": "string"
       },
@@ -3318,13 +3386,134 @@
       },
       {
         "default": "test/fixtures/raw",
-        "description": "Input directory containing {sample}_R1.fastq.gz / {sample}_R2.fastq.gz\npaired-end read files (upstream --input samplesheet; single-end and\nmulti-library lanes are not ported). The repo default ships tiny test\nfixtures; point this at your data.",
+        "description": "Input directory containing {sample}_R1.fastq.gz / {sample}_R2.fastq.gz\npaired-end read files (upstream --input samplesheet). For single-end,\ninterleaved or mixed-layout cohorts set reads_sheet below; the repo\ndefault ships tiny test fixtures — point this at your data.",
         "key": "input_dir",
         "used_by": [
           "adapterremoval_pe",
           "fastp",
           "fastqc_raw",
           "trimmomatic"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "Long-read branch (upstream longreads subworkflows, off by default):\nconfig.long_reads points at ONE long-read FASTQ[.gz] (the common\nsingle-LR-library run shape); the platform follows\nconfig.long_reads_platform (--nano-raw|--nano-hq|--pacbio-raw|\n--pacbio-hifi, default --nano-raw) which also derives MetaMDBG's\nont/hifi mode. Empty (default) prunes the whole longreads family at\nplan time.",
+        "key": "long_reads",
+        "used_by": [
+          "chopper_lr",
+          "concoct_lr_flye",
+          "concoct_lr_metamdbg",
+          "filtlong_lr",
+          "flye_lr",
+          "host_removal_lr",
+          "maxbin2_lr_flye",
+          "maxbin2_lr_metamdbg",
+          "metabat2_lr_flye",
+          "metabat2_lr_metamdbg",
+          "metamdbg_lr",
+          "minimap2_align_lr_flye",
+          "minimap2_align_lr_metamdbg",
+          "nanolyse_lr",
+          "nanoplot_filtered_lr",
+          "nanoplot_raw_lr",
+          "nanoq_lr",
+          "porechop_abi_lr",
+          "porechop_lr",
+          "pypolca",
+          "spades_hybrid"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "--nano-raw",
+        "description": "Long-read branch (upstream longreads subworkflows, off by default):\nconfig.long_reads points at ONE long-read FASTQ[.gz] (the common\nsingle-LR-library run shape); the platform follows\nconfig.long_reads_platform (--nano-raw|--nano-hq|--pacbio-raw|\n--pacbio-hifi, default --nano-raw) which also derives MetaMDBG's\nont/hifi mode. Empty (default) prunes the whole longreads family at\nplan time.",
+        "key": "long_reads_platform",
+        "used_by": [
+          "flye_lr",
+          "host_removal_lr",
+          "metamdbg_lr",
+          "porechop_abi_lr",
+          "porechop_lr",
+          "spades_hybrid"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": false,
+        "description": "Long-read preprocessing QC chain (upstream preprocessing_longread, off by\ndefault — the port long-read branch currently takes QC-passed FASTQ; set\nlong_reads_qc = true to prep/QC raw long reads before assembly with the\nupstream defaults below, mirrored from nextflow.config:\nskip_longread_qc / skip_adapter_trimming / skip_longread_filtering /\nkeep_lambda = false; longread_adaptertrimming_tool = \"porechop_abi\";\nlongread_filtering_tool = \"chopper\"; longreads_min_length = 1000;\nlongreads_min_quality = unset; longreads_keep_percent = 90;\nlongreads_length_weight = 10).",
+        "key": "long_reads_qc",
+        "used_by": [
+          "chopper_lr",
+          "filtlong_lr",
+          "host_removal_lr",
+          "host_removal_lr_index",
+          "nanolyse_lr",
+          "nanoplot_filtered_lr",
+          "nanoplot_raw_lr",
+          "nanoq_lr",
+          "porechop_abi_lr",
+          "porechop_lr"
+        ],
+        "value_type": "bool"
+      },
+      {
+        "default": "porechop_abi",
+        "description": "Long-read preprocessing QC chain (upstream preprocessing_longread, off by\ndefault — the port long-read branch currently takes QC-passed FASTQ; set\nlong_reads_qc = true to prep/QC raw long reads before assembly with the\nupstream defaults below, mirrored from nextflow.config:\nskip_longread_qc / skip_adapter_trimming / skip_longread_filtering /\nkeep_lambda = false; longread_adaptertrimming_tool = \"porechop_abi\";\nlongread_filtering_tool = \"chopper\"; longreads_min_length = 1000;\nlongreads_min_quality = unset; longreads_keep_percent = 90;\nlongreads_length_weight = 10).",
+        "key": "longread_adaptertrimming_tool",
+        "used_by": [
+          "porechop_abi_lr",
+          "porechop_lr"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "chopper",
+        "description": "Long-read preprocessing QC chain (upstream preprocessing_longread, off by\ndefault — the port long-read branch currently takes QC-passed FASTQ; set\nlong_reads_qc = true to prep/QC raw long reads before assembly with the\nupstream defaults below, mirrored from nextflow.config:\nskip_longread_qc / skip_adapter_trimming / skip_longread_filtering /\nkeep_lambda = false; longread_adaptertrimming_tool = \"porechop_abi\";\nlongread_filtering_tool = \"chopper\"; longreads_min_length = 1000;\nlongreads_min_quality = unset; longreads_keep_percent = 90;\nlongreads_length_weight = 10).",
+        "key": "longread_filtering_tool",
+        "used_by": [
+          "chopper_lr",
+          "filtlong_lr",
+          "nanolyse_lr",
+          "nanoq_lr"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 90,
+        "description": "Long-read preprocessing QC chain (upstream preprocessing_longread, off by\ndefault — the port long-read branch currently takes QC-passed FASTQ; set\nlong_reads_qc = true to prep/QC raw long reads before assembly with the\nupstream defaults below, mirrored from nextflow.config:\nskip_longread_qc / skip_adapter_trimming / skip_longread_filtering /\nkeep_lambda = false; longread_adaptertrimming_tool = \"porechop_abi\";\nlongread_filtering_tool = \"chopper\"; longreads_min_length = 1000;\nlongreads_min_quality = unset; longreads_keep_percent = 90;\nlongreads_length_weight = 10).",
+        "key": "longreads_keep_percent",
+        "used_by": [
+          "filtlong_lr"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 10,
+        "description": "Long-read preprocessing QC chain (upstream preprocessing_longread, off by\ndefault — the port long-read branch currently takes QC-passed FASTQ; set\nlong_reads_qc = true to prep/QC raw long reads before assembly with the\nupstream defaults below, mirrored from nextflow.config:\nskip_longread_qc / skip_adapter_trimming / skip_longread_filtering /\nkeep_lambda = false; longread_adaptertrimming_tool = \"porechop_abi\";\nlongread_filtering_tool = \"chopper\"; longreads_min_length = 1000;\nlongreads_min_quality = unset; longreads_keep_percent = 90;\nlongreads_length_weight = 10).",
+        "key": "longreads_length_weight",
+        "used_by": [
+          "filtlong_lr"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 1000,
+        "description": "Long-read preprocessing QC chain (upstream preprocessing_longread, off by\ndefault — the port long-read branch currently takes QC-passed FASTQ; set\nlong_reads_qc = true to prep/QC raw long reads before assembly with the\nupstream defaults below, mirrored from nextflow.config:\nskip_longread_qc / skip_adapter_trimming / skip_longread_filtering /\nkeep_lambda = false; longread_adaptertrimming_tool = \"porechop_abi\";\nlongread_filtering_tool = \"chopper\"; longreads_min_length = 1000;\nlongreads_min_quality = unset; longreads_keep_percent = 90;\nlongreads_length_weight = 10).",
+        "key": "longreads_min_length",
+        "used_by": [
+          "chopper_lr",
+          "filtlong_lr",
+          "nanoq_lr"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "",
+        "description": "Long-read preprocessing QC chain (upstream preprocessing_longread, off by\ndefault — the port long-read branch currently takes QC-passed FASTQ; set\nlong_reads_qc = true to prep/QC raw long reads before assembly with the\nupstream defaults below, mirrored from nextflow.config:\nskip_longread_qc / skip_adapter_trimming / skip_longread_filtering /\nkeep_lambda = false; longread_adaptertrimming_tool = \"porechop_abi\";\nlongread_filtering_tool = \"chopper\"; longreads_min_length = 1000;\nlongreads_min_quality = unset; longreads_keep_percent = 90;\nlongreads_length_weight = 10).",
+        "key": "longreads_min_quality",
+        "used_by": [
+          "filtlong_lr"
         ],
         "value_type": "string"
       },
@@ -3351,6 +3540,27 @@
           "metabat2_spades"
         ],
         "value_type": "int"
+      },
+      {
+        "default": "",
+        "description": "Eukaryotic gene prediction with MetaEuk (upstream --metaeuk_db /\n--metaeuk_mmseqs_db): metaeuk_db is a FASTA or HH-suite database path;\nmetaeuk_mmseqs_db is an MMseqs database (archive or unpacked directory;\nupstream downloads it via mmseqs databases — user-provided here). The\npath is the gate (cat_db precedent); the database must exist locally\n(fails fast when missing).",
+        "key": "metaeuk_db",
+        "used_by": [
+          "metaeuk_megahit",
+          "metaeuk_spades"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "Eukaryotic gene prediction with MetaEuk (upstream --metaeuk_db /\n--metaeuk_mmseqs_db): metaeuk_db is a FASTA or HH-suite database path;\nmetaeuk_mmseqs_db is an MMseqs database (archive or unpacked directory;\nupstream downloads it via mmseqs databases — user-provided here). The\npath is the gate (cat_db precedent); the database must exist locally\n(fails fast when missing).",
+        "key": "metaeuk_mmseqs_db",
+        "used_by": [
+          "metaeuk_megahit",
+          "metaeuk_mmseqs_db_preparation",
+          "metaeuk_spades"
+        ],
+        "value_type": "string"
       },
       {
         "default": 1500,
@@ -3394,16 +3604,19 @@
       },
       {
         "default": "results",
-        "description": "Input directory containing {sample}_R1.fastq.gz / {sample}_R2.fastq.gz\npaired-end read files (upstream --input samplesheet; single-end and\nmulti-library lanes are not ported). The repo default ships tiny test\nfixtures; point this at your data.",
+        "description": "Output directory for published results (upstream --outdir).",
         "key": "out_dir",
         "used_by": [
           "adapterremoval_pe",
           "ale_megahit",
           "ale_spades",
           "bbnorm",
+          "bigmag_summary",
           "bin_summary",
           "bowtie2_align_megahit",
+          "bowtie2_align_megahit_sheet",
           "bowtie2_align_spades",
+          "bowtie2_align_spades_sheet",
           "busco_megahit_comebin",
           "busco_megahit_concoct",
           "busco_megahit_maxbin2",
@@ -3453,6 +3666,18 @@
           "catpack_summarise_spades_metabat2",
           "catpack_summarise_spades_metabinner",
           "catpack_summarise_spades_semibin2",
+          "catpack_unbinned_megahit_comebin",
+          "catpack_unbinned_megahit_concoct",
+          "catpack_unbinned_megahit_maxbin2",
+          "catpack_unbinned_megahit_metabat2",
+          "catpack_unbinned_megahit_metabinner",
+          "catpack_unbinned_megahit_semibin2",
+          "catpack_unbinned_spades_comebin",
+          "catpack_unbinned_spades_concoct",
+          "catpack_unbinned_spades_maxbin2",
+          "catpack_unbinned_spades_metabat2",
+          "catpack_unbinned_spades_metabinner",
+          "catpack_unbinned_spades_semibin2",
           "checkm2_megahit_comebin",
           "checkm2_megahit_concoct",
           "checkm2_megahit_maxbin2",
@@ -3500,6 +3725,8 @@
           "concat_tiara_tsv",
           "concoct_extract_megahit",
           "concoct_extract_spades",
+          "concoct_lr_flye",
+          "concoct_lr_metamdbg",
           "concoct_merge_megahit",
           "concoct_merge_spades",
           "dastool_dastool_megahit",
@@ -3519,7 +3746,9 @@
           "dastool_rename_pre_spades_metabinner",
           "dastool_rename_pre_spades_semibin2",
           "depths_megahit",
+          "depths_megahit_sheet",
           "depths_spades",
+          "depths_spades_sheet",
           "fastatocontig2bin_tiara_megahit_comebin_bins",
           "fastatocontig2bin_tiara_megahit_concoct_bins",
           "fastatocontig2bin_tiara_megahit_maxbin2_bins",
@@ -3539,8 +3768,13 @@
           "fastatocontig2bin_tiara_spades_metabinner_unbins",
           "fastatocontig2bin_tiara_spades_semibin2_bins",
           "fastp",
+          "fastp_sheet",
+          "fastp_single_sheet",
           "fastqc_raw",
+          "fastqc_raw_sheet",
           "fastqc_trimmed",
+          "fastqc_trimmed_sheet",
+          "flye_lr",
           "genomad_megahit",
           "genomad_spades",
           "gtdbtk_megahit_comebin",
@@ -3594,15 +3828,25 @@
           "mag_depths_spades_metabinner",
           "mag_depths_spades_semibin2",
           "mag_depths_summary",
+          "maxbin2_lr_flye",
+          "maxbin2_lr_metamdbg",
           "maxbin2_megahit",
           "maxbin2_spades",
           "megahit",
+          "megahit_interleaved_sheet",
+          "megahit_single_sheet",
+          "metabat2_lr_flye",
+          "metabat2_lr_metamdbg",
           "metabat2_megahit",
           "metabat2_spades",
           "metabinner_bins_megahit",
           "metabinner_bins_spades",
+          "metaeuk_megahit",
+          "metaeuk_spades",
+          "metamdbg_lr",
           "multiqc",
           "phix_align",
+          "phix_align_sheet",
           "prodigal_megahit",
           "prodigal_spades",
           "prokka_megahit_comebin",
@@ -3617,6 +3861,8 @@
           "prokka_spades_metabat2",
           "prokka_spades_metabinner",
           "prokka_spades_semibin2",
+          "pydamage_bins_summary",
+          "pypolca",
           "quast_bins_megahit_comebin",
           "quast_bins_megahit_concoct",
           "quast_bins_megahit_maxbin2",
@@ -3646,6 +3892,8 @@
           "seqkit_spades_metabinner",
           "seqkit_spades_semibin",
           "spades",
+          "spades_hybrid",
+          "spades_interleaved_sheet",
           "split_fasta_maxbin2_megahit",
           "split_fasta_maxbin2_spades",
           "split_fasta_metabat2_megahit",
@@ -3678,7 +3926,7 @@
       },
       {
         "default": "assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz",
-        "description": "phiX reference (upstream --phix_reference default =\nprojectDir/assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz)",
+        "description": "Multi-lane merging (upstream --merge_lanes, CAT_FASTQ): lanes of one sample\nare DISTINCT sheet rows with distinct sample ids (e.g. S1_lane1, S1_lane2 —\nthe engine collapses duplicate sheet ids last-row-wins) whose layout is pe.\nAfter phiX removal, concat_lane_mate{1,2} (modules/01_preprocessing.oxoflow)\nconcatenates the {base}_lane* phix-removed pairs into the canonical\n{base}_run1_phix_removed_{1,2} paths, so assembly/binning consume the merged\nsample. Instantiation is discovery-driven: the concat rules' input_groups\npattern matches `{base}_lane*_run1_phix_removed_{1,2}` producer outputs, so\ninstances appear exactly for the lane ids present in the sheet (a lane id is\nanything whose phix-removed outputs exist and whose name carries `_lane`).\nSingle-lane samples (ids without `_lane`) never match and are consumed\nper-lane as before (upstream: single-lane samples skip the merge).\nThe merged base id (e.g. S1) is NOT a sheet sample id and needs no metadata\nrow ({meta.*} gates render '' for it), and is NOT added to cohort_samples:\nupstream merges lanes before binning prep, and the align loop reads the\nmerged paths via the canonical names.\nphiX reference (upstream --phix_reference default =\nprojectDir/assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz)",
         "key": "phix_reference",
         "used_by": [
           "phix_build"
@@ -3705,9 +3953,105 @@
         "key": "reads_minlength",
         "used_by": [
           "adapterremoval_pe",
-          "fastp"
+          "fastp",
+          "fastp_sheet",
+          "fastp_single_sheet"
         ],
         "value_type": "int"
+      },
+      {
+        "default": "",
+        "description": "Sheet-mode input (off by default): when reads_sheet is set to a TSV path,\nit is loaded as [workflow].metadata_file (per-sample read paths + layout)\nand the paired-end {sample}_R1/_R2 rules are replaced by per-layout sheet\nrules (see modules/01_preprocessing.oxoflow / 02_assembly.oxoflow). Sheet\ncolumns: sample, reads_1, reads_2 (empty for single-end / interleaved),\nreads_layout (pe | single | interleaved).\nThe sample set still comes from [[sample_groups]] below (the engine treats\nmetadata_file as a lookup only) — point both at your sheet's samples, or\npass --samples S1,S2,.... Empty (default) keeps the paired-end\n{sample}_R1/_R2 pattern untouched (byte-identical plan).\nExample sheet (test/fixtures/reads_sheet.tsv ships one):\nsample  short_reads_fastq1              short_reads_fastq2              short_reads_layout\nS1      test/fixtures/raw/S1_R1.fastq.gz test/fixtures/raw/S1_R2.fastq.gz pe\nSE1     test/fixtures/raw/S1_R1.fastq.gz                                 single\nIL1     test/fixtures/interleaved_IL1.fastq.gz                           interleaved",
+        "key": "reads_sheet",
+        "used_by": [
+          "ale_spades",
+          "bowtie2_align_megahit",
+          "bowtie2_align_megahit_sheet",
+          "bowtie2_align_spades",
+          "bowtie2_align_spades_sheet",
+          "bowtie2_build_megahit",
+          "bowtie2_build_spades",
+          "busco_spades_comebin",
+          "busco_spades_concoct",
+          "busco_spades_maxbin2",
+          "busco_spades_metabat2",
+          "busco_spades_metabinner",
+          "busco_spades_semibin2",
+          "comebin_spades",
+          "concat_lane_mate1",
+          "concat_lane_mate2",
+          "concoct_cutup_spades",
+          "concoct_extract_spades",
+          "concoct_merge_spades",
+          "concoct_spades",
+          "concoct_table_spades",
+          "convert_depths_spades",
+          "depths_megahit",
+          "depths_megahit_sheet",
+          "depths_spades",
+          "depths_spades_sheet",
+          "fastp",
+          "fastp_sheet",
+          "fastp_single_sheet",
+          "fastqc_raw",
+          "fastqc_raw_sheet",
+          "fastqc_trimmed",
+          "fastqc_trimmed_sheet",
+          "gtdbtk_spades_comebin",
+          "gtdbtk_spades_concoct",
+          "gtdbtk_spades_maxbin2",
+          "gtdbtk_spades_metabat2",
+          "gtdbtk_spades_metabinner",
+          "gtdbtk_spades_semibin2",
+          "gunzip_spades",
+          "mag_depths_spades_comebin",
+          "mag_depths_spades_concoct",
+          "mag_depths_spades_maxbin2",
+          "mag_depths_spades_metabat2",
+          "mag_depths_spades_metabinner",
+          "mag_depths_spades_semibin2",
+          "maxbin2_spades",
+          "megahit",
+          "megahit_interleaved_sheet",
+          "megahit_single_sheet",
+          "metabat2_spades",
+          "metabinner_bins_spades",
+          "metabinner_kmer_spades",
+          "metabinner_run_spades",
+          "metabinner_tooshort_spades",
+          "metaeuk_megahit",
+          "metaeuk_spades",
+          "phix_align",
+          "phix_align_sheet",
+          "prodigal_spades",
+          "prokka_spades_comebin",
+          "prokka_spades_concoct",
+          "prokka_spades_maxbin2",
+          "prokka_spades_metabat2",
+          "prokka_spades_metabinner",
+          "prokka_spades_semibin2",
+          "quast_bins_spades_comebin",
+          "quast_bins_spades_concoct",
+          "quast_bins_spades_maxbin2",
+          "quast_bins_spades_metabat2",
+          "quast_bins_spades_metabinner",
+          "quast_bins_spades_semibin2",
+          "quast_spades",
+          "semibin_spades",
+          "seqkit_spades_comebin",
+          "seqkit_spades_concoct",
+          "seqkit_spades_maxbin2",
+          "seqkit_spades_metabat2",
+          "seqkit_spades_metabinner",
+          "seqkit_spades_semibin",
+          "spades",
+          "spades_hybrid",
+          "spades_interleaved_sheet",
+          "split_fasta_maxbin2_spades",
+          "split_fasta_metabat2_spades",
+          "split_fasta_metabinner_spades"
+        ],
+        "value_type": "string"
       },
       {
         "default": false,
@@ -3757,7 +4101,7 @@
       },
       {
         "default": false,
-        "description": "CheckM bin QC (upstream --run_checkm; the 1.1GB lineage database is\ndownloaded at env creation and unpacked at run time \u2014 see README)",
+        "description": "CheckM bin QC (upstream --run_checkm; the 1.1GB lineage database is\ndownloaded at env creation and unpacked at run time — see README)",
         "key": "run_checkm",
         "used_by": [
           "checkm_lineagewf_megahit_comebin",
@@ -3803,9 +4147,10 @@
       },
       {
         "default": false,
-        "description": "CheckM2 bin QC (upstream --run_checkm2; the ~10GB .dmnd database is\nuser-provided \u2014 checkm2 database --download; fails fast when empty)",
+        "description": "CheckM2 bin QC (upstream --run_checkm2; the ~10GB .dmnd database is\nuser-provided — checkm2 database --download; fails fast when empty)",
         "key": "run_checkm2",
         "used_by": [
+          "bigmag_summary",
           "checkm2_megahit_comebin",
           "checkm2_megahit_concoct",
           "checkm2_megahit_maxbin2",
@@ -3827,6 +4172,7 @@
         "description": "GTDB-Tk gate: the ~100GB reference database is user-provided (see the\nREADME requirements); run_gtdbtk=false runs the full pipeline minus the\nGTDB-Tk classification (the documented live-test contract).",
         "key": "run_gtdbtk",
         "used_by": [
+          "bigmag_summary",
           "gtdbtk_db_preparation",
           "gtdbtk_megahit_comebin",
           "gtdbtk_megahit_concoct",
@@ -3846,9 +4192,10 @@
       },
       {
         "default": false,
-        "description": "GUNC contamination QC (upstream --run_gunc; the reference database is\nuser-provided \u2014 gunc download_db; fails fast when empty)",
+        "description": "GUNC contamination QC (upstream --run_gunc; the reference database is\nuser-provided — gunc download_db; fails fast when empty)",
         "key": "run_gunc",
         "used_by": [
+          "bigmag_summary",
           "concat_gunc_checkm_tsv",
           "concat_gunc_tsv",
           "gunc_megahit_comebin",
@@ -3880,7 +4227,16 @@
       },
       {
         "default": false,
-        "description": "Virus identification (upstream --run_virus_identification; the geNomad\ndatabase is user-provided \u2014 genomad download-database; fails fast when empty)",
+        "description": "Hybrid assembly + long-read polish (upstream skip_spadeshybrid=false default\nand run_pypolca=false): skip_spadeshybrid controls the metaSPAdes hybrid\nshort+long assembly — the port ships it OFF by default like the rest of the\ngated branches (upstream runs it when long reads exist and the short reads\nof the same sample are present); run_pypolca = upstream --run_pypolca.",
+        "key": "run_pypolca",
+        "used_by": [
+          "pypolca"
+        ],
+        "value_type": "bool"
+      },
+      {
+        "default": false,
+        "description": "Virus identification (upstream --run_virus_identification; the geNomad\ndatabase is user-provided — genomad download-database; fails fast when empty)",
         "key": "run_virus_identification",
         "used_by": [
           "genomad_db_preparation",
@@ -3917,6 +4273,15 @@
         "value_type": "string"
       },
       {
+        "default": true,
+        "description": "Hybrid assembly + long-read polish (upstream skip_spadeshybrid=false default\nand run_pypolca=false): skip_spadeshybrid controls the metaSPAdes hybrid\nshort+long assembly — the port ships it OFF by default like the rest of the\ngated branches (upstream runs it when long reads exist and the short reads\nof the same sample are present); run_pypolca = upstream --run_pypolca.",
+        "key": "skip_spadeshybrid",
+        "used_by": [
+          "spades_hybrid"
+        ],
+        "value_type": "bool"
+      },
+      {
         "default": 3000,
         "description": "Domain classification with Tiara (upstream --bin_domain_classification / --tiara_min_length)",
         "key": "tiara_min_length",
@@ -3939,7 +4304,7 @@
     "config": [
       {
         "default": "",
-        "description": "--- primers (upstream default null renders literal \"null\" adapters;\nport uses empty strings \u2014 see README fidelity table) ---",
+        "description": "--- primers (upstream default null renders literal \"null\" adapters;\nport uses empty strings — see README fidelity table) ---",
         "key": "FW_primer",
         "used_by": [
           "cutadapt",
@@ -3949,7 +4314,7 @@
       },
       {
         "default": "",
-        "description": "--- primers (upstream default null renders literal \"null\" adapters;\nport uses empty strings \u2014 see README fidelity table) ---",
+        "description": "--- primers (upstream default null renders literal \"null\" adapters;\nport uses empty strings — see README fidelity table) ---",
         "key": "RV_primer",
         "used_by": [
           "cutadapt",
@@ -4019,7 +4384,7 @@
       },
       {
         "default": "",
-        "description": "--- QIIME2 taxonomy classifier (upstream params.qiime_ref_taxonomy /\nparams.classifier \u2014 off by default; DADA2 taxonomy is the\ndefault path). qiime_ref_taxonomy trains a Naive-Bayes\nclassifier on the primer-extracted reference below; classifier\nis a path to a pre-trained .qza (skips training). ---",
+        "description": "--- QIIME2 taxonomy classifier (upstream params.qiime_ref_taxonomy /\nparams.classifier — off by default; DADA2 taxonomy is the\ndefault path). qiime_ref_taxonomy trains a Naive-Bayes\nclassifier on the primer-extracted reference below; classifier\nis a path to a pre-trained .qza (skips training). ---",
         "key": "classifier",
         "used_by": [
           "qiime2_classify",
@@ -4160,7 +4525,7 @@
       },
       {
         "default": false,
-        "description": "--- ITS branch (upstream params.illumina_pe_its / cut_its /\nits_partial / its_extractor \u2014 all default off -> 16S path) ---",
+        "description": "--- ITS branch (upstream params.illumina_pe_its / cut_its /\nits_partial / its_extractor — all default off -> 16S path) ---",
         "key": "illumina_pe_its",
         "used_by": [
           "cutadapt",
@@ -4274,7 +4639,7 @@
       },
       {
         "default": "",
-        "description": "--- QIIME2 taxonomy classifier (upstream params.qiime_ref_taxonomy /\nparams.classifier \u2014 off by default; DADA2 taxonomy is the\ndefault path). qiime_ref_taxonomy trains a Naive-Bayes\nclassifier on the primer-extracted reference below; classifier\nis a path to a pre-trained .qza (skips training). ---",
+        "description": "--- QIIME2 taxonomy classifier (upstream params.qiime_ref_taxonomy /\nparams.classifier — off by default; DADA2 taxonomy is the\ndefault path). qiime_ref_taxonomy trains a Naive-Bayes\nclassifier on the primer-extracted reference below; classifier\nis a path to a pre-trained .qza (skips training). ---",
         "key": "qiime_ref_taxonomy",
         "used_by": [
           "qiime2_classify",
@@ -4285,7 +4650,7 @@
       },
       {
         "default": "https://data.qiime2.org/2023.7/common/silva-138-99-seqs.qza,https://data.qiime2.org/2023.7/common/silva-138-99-tax.qza",
-        "description": "--- QIIME2 taxonomy classifier (upstream params.qiime_ref_taxonomy /\nparams.classifier \u2014 off by default; DADA2 taxonomy is the\ndefault path). qiime_ref_taxonomy trains a Naive-Bayes\nclassifier on the primer-extracted reference below; classifier\nis a path to a pre-trained .qza (skips training). ---",
+        "description": "--- QIIME2 taxonomy classifier (upstream params.qiime_ref_taxonomy /\nparams.classifier — off by default; DADA2 taxonomy is the\ndefault path). qiime_ref_taxonomy trains a Naive-Bayes\nclassifier on the primer-extracted reference below; classifier\nis a path to a pre-trained .qza (skips training). ---",
         "key": "qiime_ref_taxonomy_urls",
         "used_by": [
           "qiime2_preptax"
@@ -4318,7 +4683,7 @@
       },
       {
         "default": false,
-        "description": "the four qiime2 rules run in the quay.io/qiime2/amplicon container\n(~20GB unpacked \u2014 needs ~25GB free disk for the pull; there is no\nconda qiime2 on common mirrors). Upstream runs qiime2 always; the\nport gates it (default false) so a fresh clone completes the DADA2\nanalysis without the container. Set true (with the disk) to enable.",
+        "description": "the four qiime2 rules run in the quay.io/qiime2/amplicon container\n(~20GB unpacked — needs ~25GB free disk for the pull; there is no\nconda qiime2 on common mirrors). Upstream runs qiime2 always; the\nport gates it (default false) so a fresh clone completes the DADA2\nanalysis without the container. Set true (with the disk) to enable.",
         "key": "run_qiime2",
         "used_by": [
           "qiime2_alphararefaction",
@@ -4566,7 +4931,7 @@
     "config": [
       {
         "default": "bwa",
-        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) \u2014 or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
+        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) — or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
         "key": "aligner",
         "used_by": [
           "align::bowtie2_align",
@@ -4582,7 +4947,7 @@
       },
       {
         "default": "H3K4me3",
-        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling \u2014 upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
+        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling — upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
         "key": "antibody",
         "used_by": [
           "consensus::annotate_boolean_peaks",
@@ -4613,7 +4978,7 @@
       },
       {
         "default": "",
-        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) \u2014 or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
+        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) — or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
         "key": "bowtie2_index",
         "used_by": [
           "align::bowtie2_align"
@@ -4622,7 +4987,7 @@
       },
       {
         "default": 0.1,
-        "description": "Peaks \u2014 broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
+        "description": "Peaks — broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
         "key": "broad_cutoff",
         "used_by": [
           "peaks::macs3_callpeak"
@@ -4639,7 +5004,7 @@
       },
       {
         "default": 0,
-        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) \u2014 or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
+        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) — or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
         "key": "bwa_min_score",
         "used_by": [
           "align::bwa_mem"
@@ -4657,7 +5022,7 @@
       },
       {
         "default": "",
-        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) \u2014 or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
+        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) — or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
         "key": "chromap_index",
         "used_by": [
           "align::chromap_align"
@@ -4732,7 +5097,7 @@
       },
       {
         "default": 500000,
-        "description": "Peaks \u2014 broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
+        "description": "Peaks — broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
         "key": "fingerprint_bins",
         "used_by": [
           "tracks::deeptools_plotfingerprint"
@@ -4741,7 +5106,7 @@
       },
       {
         "default": 0,
-        "description": "Peaks \u2014 broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
+        "description": "Peaks — broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
         "key": "fragment_size",
         "used_by": [],
         "value_type": "int"
@@ -4774,14 +5139,14 @@
           "S1_REP1",
           "S1_REP2"
         ],
-        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling \u2014 upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
+        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling — upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
         "key": "ip_ids",
         "used_by": [],
         "value_type": "array"
       },
       {
         "default": false,
-        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) \u2014 or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
+        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) — or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
         "key": "keep_dups",
         "used_by": [
           "filter::bamtools_filter"
@@ -4790,7 +5155,7 @@
       },
       {
         "default": false,
-        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) \u2014 or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
+        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) — or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
         "key": "keep_multi_map",
         "used_by": [
           "filter::bamtools_filter"
@@ -4799,7 +5164,7 @@
       },
       {
         "default": 0,
-        "description": "Peaks \u2014 broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
+        "description": "Peaks — broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
         "key": "macs_fdr",
         "used_by": [
           "peaks::macs3_callpeak",
@@ -4820,7 +5185,7 @@
       },
       {
         "default": 0,
-        "description": "Peaks \u2014 broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
+        "description": "Peaks — broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
         "key": "macs_pvalue",
         "used_by": [
           "peaks::macs3_callpeak",
@@ -4830,7 +5195,7 @@
       },
       {
         "default": false,
-        "description": "Reference preparation \u2014 ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
+        "description": "Reference preparation — ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
         "key": "make_blacklist_regions",
         "used_by": [
           "reference::blacklist_regions"
@@ -4839,7 +5204,7 @@
       },
       {
         "default": false,
-        "description": "Reference preparation \u2014 ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
+        "description": "Reference preparation — ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
         "key": "make_bowtie2_index",
         "used_by": [
           "reference::bowtie2_index_build"
@@ -4848,7 +5213,7 @@
       },
       {
         "default": false,
-        "description": "Reference preparation \u2014 ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
+        "description": "Reference preparation — ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
         "key": "make_bwa_index",
         "used_by": [
           "reference::bwa_index_build"
@@ -4857,7 +5222,7 @@
       },
       {
         "default": false,
-        "description": "Reference preparation \u2014 ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
+        "description": "Reference preparation — ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
         "key": "make_chrom_sizes",
         "used_by": [
           "reference::getchromsizes"
@@ -4866,7 +5231,7 @@
       },
       {
         "default": false,
-        "description": "Reference preparation \u2014 ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
+        "description": "Reference preparation — ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
         "key": "make_chromap_index",
         "used_by": [
           "reference::chromap_index_build"
@@ -4875,7 +5240,7 @@
       },
       {
         "default": false,
-        "description": "Reference preparation \u2014 ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
+        "description": "Reference preparation — ports of the upstream PREPARE_GENOME steps that can\nrun on the port's plain reference files (all off by default). When enabled,\npoint the corresponding input above at the generated file, e.g.\ngene_bed = \"results/genome/gene.bed\" with make_gene_bed = true;\nchrom_sizes = \"results/genome/chrom.sizes\" and\nfai = \"results/genome/genome.fa.fai\" with make_chrom_sizes = true;\nbwa_index = \"results/bwa/index\" with make_bwa_index = true;\nbowtie2_index = \"results/bowtie2/index\" with make_bowtie2_index = true;\nchromap_index = \"results/chromap/index/genome.index\" with\nmake_chromap_index = true.",
         "key": "make_gene_bed",
         "used_by": [
           "reference::gtf2bed"
@@ -4884,7 +5249,7 @@
       },
       {
         "default": false,
-        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) \u2014 or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
+        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) — or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
         "key": "make_star_index",
         "used_by": [
           "reference::star_genomegenerate"
@@ -4893,7 +5258,7 @@
       },
       {
         "default": 1,
-        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling \u2014 upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
+        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling — upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
         "key": "min_reps_consensus",
         "used_by": [
           "consensus::macs3_consensus",
@@ -4905,7 +5270,7 @@
       },
       {
         "default": false,
-        "description": "Multi-antibody consensus: when true, the consensus chain (MACS3\nconsensus, HOMER annotation, boolean annotation, featureCounts,\nDESeq2 QC) runs ONCE PER DISTINCT ANTIBODY over that antibody's IP\nsamples, mirroring the upstream groupTuple(by: antibody) grouping \u2014\nthe antibody values come from the metadata_file's `antibody` column\n(empty cells = control/input samples, excluded from consensus).\nRequires metadata_file to be set; pair_ids/ip_ids must list ALL\nsamples (all antibodies' replicates + their controls). The\nmulti_antibody = true profile (profiles/multi_antibody.toml) switches\nthe shipped test data to the two-antibody fixture set.",
+        "description": "Multi-antibody consensus: when true, the consensus chain (MACS3\nconsensus, HOMER annotation, boolean annotation, featureCounts,\nDESeq2 QC) runs ONCE PER DISTINCT ANTIBODY over that antibody's IP\nsamples, mirroring the upstream groupTuple(by: antibody) grouping —\nthe antibody values come from the metadata_file's `antibody` column\n(empty cells = control/input samples, excluded from consensus).\nRequires metadata_file to be set; pair_ids/ip_ids must list ALL\nsamples (all antibodies' replicates + their controls). The\nmulti_antibody = true profile (profiles/multi_antibody.toml) switches\nthe shipped test data to the two-antibody fixture set.",
         "key": "multi_antibody",
         "used_by": [
           "consensus::annotate_boolean_peaks",
@@ -4941,7 +5306,7 @@
       },
       {
         "default": false,
-        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling \u2014 upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
+        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling — upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
         "key": "multiple_groups",
         "used_by": [
           "consensus::annotate_boolean_peaks",
@@ -4969,7 +5334,7 @@
       },
       {
         "default": "",
-        "description": "Peaks \u2014 broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
+        "description": "Peaks — broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
         "key": "multiqc_title",
         "used_by": [
           "report::multiqc",
@@ -4981,7 +5346,7 @@
       },
       {
         "default": false,
-        "description": "Peaks \u2014 broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
+        "description": "Peaks — broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
         "key": "narrow_peak",
         "used_by": [
           "consensus::annotate_boolean_peaks",
@@ -5034,7 +5399,7 @@
           "C1_REP1",
           "C1_REP2"
         ],
-        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling \u2014 upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
+        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling — upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
         "key": "pair_ids",
         "used_by": [],
         "value_type": "array"
@@ -5059,7 +5424,7 @@
       },
       {
         "default": true,
-        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling \u2014 upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
+        "description": "Sample metadata. pair_ids MUST be kept in sync with [[pairs]] (the oxo-flow\nanalogue of the nf-core samplesheet meta.id column). ip_ids lists the samples\nthat get peak calling — upstream only runs MACS3 for samples that have a\ncontrol; the port mirrors this with per-pair rules whose {control} input is\nempty for control-only samples and skipped via `optional = true`.",
         "key": "replicates_exist",
         "used_by": [
           "consensus::annotate_boolean_peaks",
@@ -5087,7 +5452,7 @@
       },
       {
         "default": false,
-        "description": "Peaks \u2014 broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
+        "description": "Peaks — broad mode is the nf-core default (narrow_peak = false); setting\nnarrow_peak = true switches the whole peak chain (MACS3 narrowPeak calling,\nFRiP/annotation/QC, consensus, IGV and MultiQC) to the upstream narrow_peak\nlayout.",
         "key": "save_macs_pileup",
         "used_by": [
           "peaks::macs3_callpeak",
@@ -5282,7 +5647,7 @@
       },
       {
         "default": "",
-        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) \u2014 or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
+        "description": "Alignment / filtering. aligner selects the read aligner: 'bwa' (the nf-core\ndefault), 'bowtie2', 'chromap' or 'star'. Each mode takes a pre-built index\n(bwa_index directory / bowtie2_index directory / chromap_index file /\nstar_index directory, e.g. from the upstream iGenomes bundle) — or derives\nit from the reference FASTA with the gated builders below, mirroring the\nupstream PREPARE_GENOME index branches (make_bwa_index / make_bowtie2_index\n/ make_chromap_index / make_star_index; point the corresponding index\nconfig at the generated results/... path in that case).",
         "key": "star_index",
         "used_by": [
           "align::star_align"
@@ -5343,7 +5708,7 @@
       },
       {
         "default": "",
-        "description": "params.blacklist \u2014 include-regions BED (complement of ENCODE",
+        "description": "params.blacklist — include-regions BED (complement of ENCODE",
         "key": "blacklist",
         "used_by": [
           "bamtools_filter",
@@ -5353,7 +5718,7 @@
       },
       {
         "default": "",
-        "description": "params.bowtie2 \u2014 index prefix (.rev.1.bt2 etc. beside it) for aligner=\"bowtie2\"",
+        "description": "params.bowtie2 — index prefix (.rev.1.bt2 etc. beside it) for aligner=\"bowtie2\"",
         "key": "bowtie2_index",
         "used_by": [
           "alt::bowtie2_align"
@@ -5371,7 +5736,7 @@
       },
       {
         "default": "test/fixtures/genome/genome.fa",
-        "description": "params.bwa \u2014 index prefix (.amb/.ann/.bwt/.pac/.sa beside it)",
+        "description": "params.bwa — index prefix (.amb/.ann/.bwt/.pac/.sa beside it)",
         "key": "bwa_index",
         "used_by": [
           "bwa_mem",
@@ -5393,7 +5758,7 @@
       },
       {
         "default": "",
-        "description": "params.chromap \u2014 index file for aligner=\"chromap\"",
+        "description": "params.chromap — index file for aligner=\"chromap\"",
         "key": "chromap_index",
         "used_by": [
           "alt::chromap_align"
@@ -5457,7 +5822,7 @@
       },
       {
         "default": false,
-        "description": "params.keep_mito \u2014 keep mitochondrial reads when mito_name set",
+        "description": "params.keep_mito — keep mitochondrial reads when mito_name set",
         "key": "keep_mito",
         "used_by": [
           "mito::genome_blacklist_regions"
@@ -5482,7 +5847,7 @@
       },
       {
         "default": "",
-        "description": "base names of replicate groups (e.g. \"S1,S2\" for samples S1_REP1/S1_REP2/S2_REP1/S2_REP2) \u2014 feeds merged-replicate files into the MultiQC / IGV aggregation rules; empty = no-op",
+        "description": "base names of replicate groups (e.g. \"S1,S2\" for samples S1_REP1/S1_REP2/S2_REP1/S2_REP2) — feeds merged-replicate files into the MultiQC / IGV aggregation rules; empty = no-op",
         "key": "merged_samples",
         "used_by": [
           "merge_replicates"
@@ -5507,7 +5872,7 @@
       },
       {
         "default": "",
-        "description": "params.mito_name, e.g. \"chrM\" \u2014 enables mitochondrial filtering (needs config.chrom_sizes)",
+        "description": "params.mito_name, e.g. \"chrM\" — enables mitochondrial filtering (needs config.chrom_sizes)",
         "key": "mito_name",
         "used_by": [
           "bamtools_filter",
@@ -5616,7 +5981,7 @@
       },
       {
         "default": 8,
-        "description": "GB passed to picard -Xmx. Previously derived from the rule's 36G\nresource budget (Xmx\u224830G), which thrash-killed the JVM on a 3.7 GB\nmachine (live run); the resource budget still drives scheduling.",
+        "description": "GB passed to picard -Xmx. Previously derived from the rule's 36G\nresource budget (Xmx≈30G), which thrash-killed the JVM on a 3.7 GB\nmachine (live run); the resource budget still drives scheduling.",
         "key": "picard_xmx_gb",
         "used_by": [
           "merge_replicates",
@@ -5637,7 +6002,7 @@
       },
       {
         "default": "",
-        "description": "params.blacklist \u2014 raw ENCODE blacklist BED (complemented into include-regions)",
+        "description": "params.blacklist — raw ENCODE blacklist BED (complemented into include-regions)",
         "key": "raw_blacklist",
         "used_by": [
           "bamtools_filter",
@@ -5758,7 +6123,7 @@
       },
       {
         "default": false,
-        "description": "params.skip_peak_annotation (default false \u2014 HOMER annotation on by default, as upstream)",
+        "description": "params.skip_peak_annotation (default false — HOMER annotation on by default, as upstream)",
         "key": "skip_peak_annotation",
         "used_by": [
           "cons::homer_annotatepeaks_consensus",
@@ -5808,7 +6173,7 @@
       },
       {
         "default": true,
-        "description": "params.skip_preseq (upstream default true \u2014 preseq off by default)",
+        "description": "params.skip_preseq (upstream default true — preseq off by default)",
         "key": "skip_preseq",
         "used_by": [
           "qce::preseq_lcextrap"
@@ -5837,7 +6202,7 @@
       },
       {
         "default": "",
-        "description": "params.star \u2014 STAR genome dir (built by STAR_GENOMEGENERATE upstream) for aligner=\"star\"",
+        "description": "params.star — STAR genome dir (built by STAR_GENOMEGENERATE upstream) for aligner=\"star\"",
         "key": "star_index",
         "used_by": [
           "alt::star_align"
@@ -5971,7 +6336,7 @@
       },
       {
         "default": true,
-        "description": "Concatenate multi-pair fastqs (upstream: CAT_FASTQ \u2014 always active for\nsamples with >1 fastq pair; upstream has no param for it). Set to false\nonly when every sample has a single pair: multi-pair samples would then\nlack the merged reads the downstream rules consume.",
+        "description": "Concatenate multi-pair fastqs (upstream: CAT_FASTQ — always active for\nsamples with >1 fastq pair; upstream has no param for it). Set to false\nonly when every sample has a single pair: multi-pair samples would then\nlack the merged reads the downstream rules consume.",
         "key": "cat_fastq",
         "used_by": [
           "cat_fastq_r1",
@@ -6428,7 +6793,7 @@
       },
       {
         "default": false,
-        "description": "Single-end reads (upstream: the samplesheet `single_end` column, absent\nfastq_2 -> single_end). Off by default (all samples paired-end, the\nbyte-identical default). Set to true AND uncomment [workflow]\nmetadata_file to route samples per-row: metadata/samples.tsv lists each\nsample's `endedness` (SE or PE); a sample without a row \u2014 or with no\nmetadata_file at all \u2014 stays paired-end. The SE branches are separate\ngated rules mirroring the upstream per-sample routing (bismark chain:\nfastqc_se -> trimgalore_se -> bismark_align_se -> bismark_deduplicate_se\n-> bismark_methylationextractor_se -> bismark_report_se; the bwameth/\nbwamem aligners take the trimmed single read directly). Requires\noxo-flow >= 0.17.0: on older engines `{meta.*}` is inert, so the SE rules\nstay closed while this key is false.",
+        "description": "Single-end reads (upstream: the samplesheet `single_end` column, absent\nfastq_2 -> single_end). Off by default (all samples paired-end, the\nbyte-identical default). Set to true AND uncomment [workflow]\nmetadata_file to route samples per-row: metadata/samples.tsv lists each\nsample's `endedness` (SE or PE); a sample without a row — or with no\nmetadata_file at all — stays paired-end. The SE branches are separate\ngated rules mirroring the upstream per-sample routing (bismark chain:\nfastqc_se -> trimgalore_se -> bismark_align_se -> bismark_deduplicate_se\n-> bismark_methylationextractor_se -> bismark_report_se; the bwameth/\nbwamem aligners take the trimmed single read directly). Requires\noxo-flow >= 0.17.0: on older engines `{meta.*}` is inert, so the SE rules\nstay closed while this key is false.",
         "key": "single_end_mode",
         "used_by": [
           "bismark_align_se",
@@ -6509,7 +6874,7 @@
       },
       {
         "default": false,
-        "description": "TAPS protocol (upstream: --taps, default false). Runs rastair conversion\non the alignments. Only meaningful with the bwameth or bwamem aligners\n(upstream builds no fasta index for TAPS on the bismark aligners, so\nrastair silently produces nothing there \u2014 replicated).",
+        "description": "TAPS protocol (upstream: --taps, default false). Runs rastair conversion\non the alignments. Only meaningful with the bwameth or bwamem aligners\n(upstream builds no fasta index for TAPS on the bismark aligners, so\nrastair silently produces nothing there — replicated).",
         "key": "taps",
         "used_by": [
           "bedtools_intersect",
@@ -6743,7 +7108,7 @@
       },
       {
         "default": "",
-        "description": "-- RNA modification analysis (upstream default: on, gated to protocol\ndirectRNA; the fast5 dir comes from the upstream samplesheet\nnanopolish_fast5 column \u2014 the port takes one dir for all samples)",
+        "description": "-- RNA modification analysis (upstream default: on, gated to protocol\ndirectRNA; the fast5 dir comes from the upstream samplesheet\nnanopolish_fast5 column — the port takes one dir for all samples)",
         "key": "nanopolish_fast5",
         "used_by": [
           "m6anet_dataprep",
@@ -6883,7 +7248,7 @@
       },
       {
         "default": "bambu",
-        "description": "-- Quantification and differential analysis (upstream defaults: on, but\ngated upstream to protocol cDNA/directRNA \u2014 never on the DNA path)",
+        "description": "-- Quantification and differential analysis (upstream defaults: on, but\ngated upstream to protocol cDNA/directRNA — never on the DNA path)",
         "key": "quantification_method",
         "used_by": [
           "bambu",
@@ -7012,7 +7377,7 @@
       },
       {
         "default": false,
-        "description": "-- Quantification and differential analysis (upstream defaults: on, but\ngated upstream to protocol cDNA/directRNA \u2014 never on the DNA path)",
+        "description": "-- Quantification and differential analysis (upstream defaults: on, but\ngated upstream to protocol cDNA/directRNA — never on the DNA path)",
         "key": "skip_differential_analysis",
         "used_by": [
           "deseq2",
@@ -7033,7 +7398,7 @@
       },
       {
         "default": false,
-        "description": "-- RNA modification analysis (upstream default: on, gated to protocol\ndirectRNA; the fast5 dir comes from the upstream samplesheet\nnanopolish_fast5 column \u2014 the port takes one dir for all samples)",
+        "description": "-- RNA modification analysis (upstream default: on, gated to protocol\ndirectRNA; the fast5 dir comes from the upstream samplesheet\nnanopolish_fast5 column — the port takes one dir for all samples)",
         "key": "skip_m6anet",
         "used_by": [
           "m6anet_dataprep",
@@ -7043,7 +7408,7 @@
       },
       {
         "default": false,
-        "description": "-- RNA modification analysis (upstream default: on, gated to protocol\ndirectRNA; the fast5 dir comes from the upstream samplesheet\nnanopolish_fast5 column \u2014 the port takes one dir for all samples)",
+        "description": "-- RNA modification analysis (upstream default: on, gated to protocol\ndirectRNA; the fast5 dir comes from the upstream samplesheet\nnanopolish_fast5 column — the port takes one dir for all samples)",
         "key": "skip_modification_analysis",
         "used_by": [
           "m6anet_dataprep",
@@ -7084,7 +7449,7 @@
       },
       {
         "default": false,
-        "description": "-- Quantification and differential analysis (upstream defaults: on, but\ngated upstream to protocol cDNA/directRNA \u2014 never on the DNA path)",
+        "description": "-- Quantification and differential analysis (upstream defaults: on, but\ngated upstream to protocol cDNA/directRNA — never on the DNA path)",
         "key": "skip_quantification",
         "used_by": [
           "bambu",
@@ -7129,7 +7494,7 @@
       },
       {
         "default": false,
-        "description": "-- RNA modification analysis (upstream default: on, gated to protocol\ndirectRNA; the fast5 dir comes from the upstream samplesheet\nnanopolish_fast5 column \u2014 the port takes one dir for all samples)",
+        "description": "-- RNA modification analysis (upstream default: on, gated to protocol\ndirectRNA; the fast5 dir comes from the upstream samplesheet\nnanopolish_fast5 column — the port takes one dir for all samples)",
         "key": "skip_xpore",
         "used_by": [
           "xpore_dataprep",
@@ -7265,7 +7630,7 @@
       },
       {
         "default": false,
-        "description": "upstream params.filter_duplicates (default false) \u2014 passed to\nPICARD_MARKDUPLICATES as REMOVE_DUPLICATES=true when set",
+        "description": "upstream params.filter_duplicates (default false) — passed to\nPICARD_MARKDUPLICATES as REMOVE_DUPLICATES=true when set",
         "key": "filter_duplicates",
         "used_by": [
           "markduplicates",
@@ -7288,7 +7653,7 @@
       },
       {
         "default": "reference/freyja_db",
-        "description": "upstream params.freyja_db_name \u2014 where FREYJA_UPDATE writes its download\n(upstream default 'freyja_db'; the port points into reference/)",
+        "description": "upstream params.freyja_db_name — where FREYJA_UPDATE writes its download\n(upstream default 'freyja_db'; the port points into reference/)",
         "key": "freyja_db_name",
         "used_by": [
           "freyja_boot_updated",
@@ -7299,7 +7664,7 @@
       },
       {
         "default": 0,
-        "description": "freyja's meta format is the curated_lineages JSON (buildLineageMap\njson.loads it \u2014 live: the CSV default died in freyja boot with\nJSONDecodeError); the CSV sibling is kept as the barcodes-side table",
+        "description": "freyja's meta format is the curated_lineages JSON (buildLineageMap\njson.loads it — live: the CSV default died in freyja boot with\nJSONDecodeError); the CSV sibling is kept as the barcodes-side table",
         "key": "freyja_depthcutoff",
         "used_by": [
           "freyja_boot",
@@ -7311,7 +7676,7 @@
       },
       {
         "default": "test/fixtures/refs/freyja_lineages.json",
-        "description": "freyja's meta format is the curated_lineages JSON (buildLineageMap\njson.loads it \u2014 live: the CSV default died in freyja boot with\nJSONDecodeError); the CSV sibling is kept as the barcodes-side table",
+        "description": "freyja's meta format is the curated_lineages JSON (buildLineageMap\njson.loads it — live: the CSV default died in freyja boot with\nJSONDecodeError); the CSV sibling is kept as the barcodes-side table",
         "key": "freyja_lineages",
         "used_by": [
           "freyja_boot",
@@ -7324,7 +7689,7 @@
       },
       {
         "default": 100,
-        "description": "freyja's meta format is the curated_lineages JSON (buildLineageMap\njson.loads it \u2014 live: the CSV default died in freyja boot with\nJSONDecodeError); the CSV sibling is kept as the barcodes-side table",
+        "description": "freyja's meta format is the curated_lineages JSON (buildLineageMap\njson.loads it — live: the CSV default died in freyja boot with\nJSONDecodeError); the CSV sibling is kept as the barcodes-side table",
         "key": "freyja_repeats",
         "used_by": [
           "freyja_boot",
@@ -7352,7 +7717,7 @@
       },
       {
         "default": false,
-        "description": "upstream params.min_mapped_reads \u2014 the per-sample channel DROP is a\ndocumented runtime-filter deviation (no dynamic DAG); the reporting half\n(fail_mapped_samples_mqc.tsv in the MultiQC data) is ported inside the\nmultiqc rule",
+        "description": "upstream params.min_mapped_reads — the per-sample channel DROP is a\ndocumented runtime-filter deviation (no dynamic DAG); the reporting half\n(fail_mapped_samples_mqc.tsv in the MultiQC data) is ported inside the\nmultiqc rule",
         "key": "ivar_trim_noprimer",
         "used_by": [
           "ivar_trim"
@@ -7361,7 +7726,7 @@
       },
       {
         "default": "",
-        "description": "upstream params.min_mapped_reads \u2014 the per-sample channel DROP is a\ndocumented runtime-filter deviation (no dynamic DAG); the reporting half\n(fail_mapped_samples_mqc.tsv in the MultiQC data) is ported inside the\nmultiqc rule",
+        "description": "upstream params.min_mapped_reads — the per-sample channel DROP is a\ndocumented runtime-filter deviation (no dynamic DAG); the reporting half\n(fail_mapped_samples_mqc.tsv in the MultiQC data) is ported inside the\nmultiqc rule",
         "key": "ivar_trim_offset",
         "used_by": [
           "ivar_trim"
@@ -7370,7 +7735,7 @@
       },
       {
         "default": true,
-        "description": "upstream params.kraken2_db_name \u2014 the library KRAKEN2_BUILD downloads when\nkraken2_db is left empty (gated rule kraken2_build)",
+        "description": "upstream params.kraken2_db_name — the library KRAKEN2_BUILD downloads when\nkraken2_db is left empty (gated rule kraken2_build)",
         "key": "kraken2_assembly_host_filter",
         "used_by": [
           "assembly_fastq"
@@ -7389,7 +7754,7 @@
       },
       {
         "default": "human",
-        "description": "upstream params.kraken2_db_name \u2014 the library KRAKEN2_BUILD downloads when\nkraken2_db is left empty (gated rule kraken2_build)",
+        "description": "upstream params.kraken2_db_name — the library KRAKEN2_BUILD downloads when\nkraken2_db is left empty (gated rule kraken2_build)",
         "key": "kraken2_db_name",
         "used_by": [
           "kraken2_build"
@@ -7398,7 +7763,7 @@
       },
       {
         "default": false,
-        "description": "upstream params.kraken2_db_name \u2014 the library KRAKEN2_BUILD downloads when\nkraken2_db is left empty (gated rule kraken2_build)",
+        "description": "upstream params.kraken2_db_name — the library KRAKEN2_BUILD downloads when\nkraken2_db is left empty (gated rule kraken2_build)",
         "key": "kraken2_variants_host_filter",
         "used_by": [],
         "value_type": "bool"
@@ -7416,7 +7781,7 @@
       },
       {
         "default": 1000,
-        "description": "upstream params.min_mapped_reads \u2014 the per-sample channel DROP is a\ndocumented runtime-filter deviation (no dynamic DAG); the reporting half\n(fail_mapped_samples_mqc.tsv in the MultiQC data) is ported inside the\nmultiqc rule",
+        "description": "upstream params.min_mapped_reads — the per-sample channel DROP is a\ndocumented runtime-filter deviation (no dynamic DAG); the reporting half\n(fail_mapped_samples_mqc.tsv in the MultiQC data) is ported inside the\nmultiqc rule",
         "key": "min_mapped_reads",
         "used_by": [
           "multiqc"
@@ -7589,7 +7954,7 @@
       },
       {
         "default": false,
-        "description": "upstream params.save_mpileup \u2014 when true, call_variants_ivar tees the\nsamtools mpileup stream to variants/ivar/{sample}.mpileup (off by\ndefault, exactly like upstream; the port emits an empty placeholder when\nfalse so the declared output stays present)",
+        "description": "upstream params.save_mpileup — when true, call_variants_ivar tees the\nsamtools mpileup stream to variants/ivar/{sample}.mpileup (off by\ndefault, exactly like upstream; the port emits an empty placeholder when\nfalse so the declared output stays present)",
         "key": "save_mpileup",
         "used_by": [
           "call_variants_ivar"
@@ -7598,7 +7963,7 @@
       },
       {
         "default": false,
-        "description": "upstream params.save_trimmed_fail \u2014 when true, fastp keeps the\nreads that failed filtering (--failed_out + --unpaired1/2); off by\ndefault, exactly like upstream (empty placeholders when false)",
+        "description": "upstream params.save_trimmed_fail — when true, fastp keeps the\nreads that failed filtering (--failed_out + --unpaired1/2); off by\ndefault, exactly like upstream (empty placeholders when false)",
         "key": "save_trimmed_fail",
         "used_by": [
           "fastp"
@@ -7607,7 +7972,7 @@
       },
       {
         "default": false,
-        "description": "upstream params.save_unaligned \u2014 NOT ported as a gate: the Kraken2\nunclassified reads feed the assembly branch (upstream channel wiring),\nso they always land in results/kraken2/ \u2014 the flag is effectively always\non in the port (benign over-emission vs upstream's default publish)",
+        "description": "upstream params.save_unaligned — NOT ported as a gate: the Kraken2\nunclassified reads feed the assembly branch (upstream channel wiring),\nso they always land in results/kraken2/ — the flag is effectively always\non in the port (benign over-emission vs upstream's default publish)",
         "key": "save_unaligned",
         "used_by": [],
         "value_type": "bool"
@@ -7964,7 +8329,7 @@
       },
       {
         "default": "ivar",
-        "description": "--- Variant calling (upstream params.variant_caller defaults to 'ivar' for\nthe amplicon protocol and 'bcftools' otherwise; both branches are\nported as when-gated rules). The metagenomic branch auto-runs the\nbcftools caller regardless of this key \u2014 upstream derives\nvariant_caller in nextflow.config (params.variant_caller = protocol ==\n'metagenomic' ? 'bcftools' : 'ivar'), and the port mirrors that\nderivation in the wgs rules' when conditions, so a metagenomic run\nneeds no extra --arg ---",
+        "description": "--- Variant calling (upstream params.variant_caller defaults to 'ivar' for\nthe amplicon protocol and 'bcftools' otherwise; both branches are\nported as when-gated rules). The metagenomic branch auto-runs the\nbcftools caller regardless of this key — upstream derives\nvariant_caller in nextflow.config (params.variant_caller = protocol ==\n'metagenomic' ? 'bcftools' : 'ivar'), and the port mirrors that\nderivation in the wgs rules' when conditions, so a metagenomic run\nneeds no extra --arg ---",
         "key": "variant_caller",
         "used_by": [
           "additional_annotation",
@@ -9482,7 +9847,7 @@
     "config": [
       {
         "default": "",
-        "description": "dbGaP authorized-access certificate for the sratools branch (upstream\n--dbgap_key): path to a .ngc or .jwt file. Empty = public data only \u2014 the\npublic sratools branch works without it; when set, the certificate is\npassed through verbatim (prefetch/fasterq-dump --ngc or --perm).",
+        "description": "dbGaP authorized-access certificate for the sratools branch (upstream\n--dbgap_key): path to a .ngc or .jwt file. Empty = public data only — the\npublic sratools branch works without it; when set, the certificate is\npassed through verbatim (prefetch/fasterq-dump --ngc or --perm).",
         "key": "dbgap_key",
         "used_by": [
           "sra_fastq_sratools",
@@ -9754,7 +10119,7 @@
       },
       {
         "default": "--detect_adapter_for_pe",
-        "description": "fastp adapter args and extra args (upstream: per-unit columns\nfastp_adapters / fastp_extra in config/units.tsv, looked up per unit via\nthe metadata binding \u2014 {meta.fastp_adapters} / {meta.fastp_extra} render\nper unit and these global keys are the per-unit defaults when a unit's\ncolumn is empty; equal the upstream defaults). fastp_adapters_se matches\nthe upstream single-end default (\"\").",
+        "description": "fastp adapter args and extra args (upstream: per-unit columns\nfastp_adapters / fastp_extra in config/units.tsv, looked up per unit via\nthe metadata binding — {meta.fastp_adapters} / {meta.fastp_extra} render\nper unit and these global keys are the per-unit defaults when a unit's\ncolumn is empty; equal the upstream defaults). fastp_adapters_se matches\nthe upstream single-end default (\"\").",
         "key": "fastp_adapters",
         "used_by": [
           "fastp_pe"
@@ -9763,7 +10128,7 @@
       },
       {
         "default": "",
-        "description": "fastp adapter args and extra args (upstream: per-unit columns\nfastp_adapters / fastp_extra in config/units.tsv, looked up per unit via\nthe metadata binding \u2014 {meta.fastp_adapters} / {meta.fastp_extra} render\nper unit and these global keys are the per-unit defaults when a unit's\ncolumn is empty; equal the upstream defaults). fastp_adapters_se matches\nthe upstream single-end default (\"\").",
+        "description": "fastp adapter args and extra args (upstream: per-unit columns\nfastp_adapters / fastp_extra in config/units.tsv, looked up per unit via\nthe metadata binding — {meta.fastp_adapters} / {meta.fastp_extra} render\nper unit and these global keys are the per-unit defaults when a unit's\ncolumn is empty; equal the upstream defaults). fastp_adapters_se matches\nthe upstream single-end default (\"\").",
         "key": "fastp_adapters_se",
         "used_by": [
           "fastp_se"
@@ -9772,7 +10137,7 @@
       },
       {
         "default": "--trim_poly_x --poly_x_min_len 7 --trim_poly_g --poly_g_min_len 7",
-        "description": "fastp adapter args and extra args (upstream: per-unit columns\nfastp_adapters / fastp_extra in config/units.tsv, looked up per unit via\nthe metadata binding \u2014 {meta.fastp_adapters} / {meta.fastp_extra} render\nper unit and these global keys are the per-unit defaults when a unit's\ncolumn is empty; equal the upstream defaults). fastp_adapters_se matches\nthe upstream single-end default (\"\").",
+        "description": "fastp adapter args and extra args (upstream: per-unit columns\nfastp_adapters / fastp_extra in config/units.tsv, looked up per unit via\nthe metadata binding — {meta.fastp_adapters} / {meta.fastp_extra} render\nper unit and these global keys are the per-unit defaults when a unit's\ncolumn is empty; equal the upstream defaults). fastp_adapters_se matches\nthe upstream single-end default (\"\").",
         "key": "fastp_extra",
         "used_by": [
           "fastp_pe",
@@ -9818,7 +10183,7 @@
       },
       {
         "default": true,
-        "description": "PCA (upstream: pca.activate / pca.labels). pca_variables is the derived\nupstream list (variables_of_interest + batch_effects + labels), kept\nexplicit here \u2014 keep it in sync with the diffexp keys below.",
+        "description": "PCA (upstream: pca.activate / pca.labels). pca_variables is the derived\nupstream list (variables_of_interest + batch_effects + labels), kept\nexplicit here — keep it in sync with the diffexp keys below.",
         "key": "pca_activate",
         "used_by": [
           "pca_jointly_handled",
@@ -9829,14 +10194,14 @@
       },
       {
         "default": "",
-        "description": "PCA (upstream: pca.activate / pca.labels). pca_variables is the derived\nupstream list (variables_of_interest + batch_effects + labels), kept\nexplicit here \u2014 keep it in sync with the diffexp keys below.",
+        "description": "PCA (upstream: pca.activate / pca.labels). pca_variables is the derived\nupstream list (variables_of_interest + batch_effects + labels), kept\nexplicit here — keep it in sync with the diffexp keys below.",
         "key": "pca_labels",
         "used_by": [],
         "value_type": "string"
       },
       {
         "default": "treatment_1,treatment_2,jointly_handled",
-        "description": "PCA (upstream: pca.activate / pca.labels). pca_variables is the derived\nupstream list (variables_of_interest + batch_effects + labels), kept\nexplicit here \u2014 keep it in sync with the diffexp keys below.",
+        "description": "PCA (upstream: pca.activate / pca.labels). pca_variables is the derived\nupstream list (variables_of_interest + batch_effects + labels), kept\nexplicit here — keep it in sync with the diffexp keys below.",
         "key": "pca_variables",
         "used_by": [],
         "value_type": "string"
@@ -9877,7 +10242,7 @@
       },
       {
         "default": false,
-        "description": "Single-end mode (upstream decides per sample from the units.tsv fq2/sra\ncolumns; the port applies it globally \u2014 engine rules have fixed input\narities). Single-end units provide only <unit-key>_R1.fastq.gz. Default\nfalse = the paired-end path.",
+        "description": "Single-end mode (upstream decides per sample from the units.tsv fq2/sra\ncolumns; the port applies it globally — engine rules have fixed input\narities). Single-end units provide only <unit-key>_R1.fastq.gz. Default\nfalse = the paired-end path.",
         "key": "single_end",
         "used_by": [
           "fastp_pe",
@@ -9891,7 +10256,7 @@
       },
       {
         "default": "",
-        "description": "SRA auto-feed master switch (upstream get_sra branch: units whose fq1/fq2\nare empty carry an sra accession in config/units.tsv). Any non-empty value\nenables the per-unit download; each unit's accession comes from its units\nsheet sra column (the {meta.sra} lookup), and reads land at\n<raw_dir>/<unit-key>_R{1,2}.fastq.gz (the raw_dir convention) so the\ntrimming/alignment rules consume them automatically (upstream\nget_units_fastqs). Default empty = no SRA download. Requires oxo-flow >=\n0.17.0 \u2014 on older engines keep this empty (the per-unit sra column is not\nread, and the gate then stays closed).",
+        "description": "SRA auto-feed master switch (upstream get_sra branch: units whose fq1/fq2\nare empty carry an sra accession in config/units.tsv). Any non-empty value\nenables the per-unit download; each unit's accession comes from its units\nsheet sra column (the {meta.sra} lookup), and reads land at\n<raw_dir>/<unit-key>_R{1,2}.fastq.gz (the raw_dir convention) so the\ntrimming/alignment rules consume them automatically (upstream\nget_units_fastqs). Default empty = no SRA download. Requires oxo-flow >=\n0.17.0 — on older engines keep this empty (the per-unit sra column is not\nread, and the gate then stays closed).",
         "key": "sra_accessions",
         "used_by": [
           "get_sra"
@@ -10046,7 +10411,7 @@
       },
       {
         "default": 2,
-        "description": "upstream config: params/freebayes \u2014 the min-alternate-count for candidate\ncalling (2, or 1 when calc_consensus_reads is active).",
+        "description": "upstream config: params/freebayes — the min-alternate-count for candidate\ncalling (2, or 1 when calc_consensus_reads is active).",
         "key": "freebayes_min_alternate_count",
         "used_by": [
           "candidate_calling::freebayes"
@@ -10083,7 +10448,7 @@
       },
       {
         "default": "",
-        "description": "upstream config: params/picard/MarkDuplicates + get_markduplicates_extra \u2014\nextra MarkDuplicates arguments (upstream adds\n\"--TAG_DUPLICATE_SET_MEMBERS true\" when calc_consensus_reads is active;\nempty by default).",
+        "description": "upstream config: params/picard/MarkDuplicates + get_markduplicates_extra —\nextra MarkDuplicates arguments (upstream adds\n\"--TAG_DUPLICATE_SET_MEMBERS true\" when calc_consensus_reads is active;\nempty by default).",
         "key": "markduplicates_extra",
         "used_by": [
           "mapping::mark_duplicates"
@@ -10240,7 +10605,7 @@
       },
       {
         "default": false,
-        "description": "Skip the ref:: download rules (genome, annotation, VEP cache/plugins,\npangenome, REVEL, known variants \u2014 ~5 GB of public databases). Set to\ntrue when you have pre-placed the files at the resource paths the rules\ndeclare (see README \"Reference databases\"); the downloads are hardcoded\nupstream URLs and need unimpeded network access.",
+        "description": "Skip the ref:: download rules (genome, annotation, VEP cache/plugins,\npangenome, REVEL, known variants — ~5 GB of public databases). Set to\ntrue when you have pre-placed the files at the resource paths the rules\ndeclare (see README \"Reference databases\"); the downloads are hardcoded\nupstream URLs and need unimpeded network access.",
         "key": "skip_ref_downloads",
         "used_by": [
           "ref::download_revel",
@@ -10255,7 +10620,7 @@
       },
       {
         "default": false,
-        "description": "upstream config: trimming (get_sra / fastp rules). The default path has no\ntrimming configured \u2014 reads pass through mapping::merge_trimmed_fastqs.",
+        "description": "upstream config: trimming (get_sra / fastp rules). The default path has no\ntrimming configured — reads pass through mapping::merge_trimmed_fastqs.",
         "key": "trimming_activate",
         "used_by": [
           "trimming::fastp_pe",
@@ -11726,7 +12091,7 @@
       },
       {
         "default": false,
-        "description": "export the built conda environments as results/genome_tracks/envs/*.yaml\n(upstream 'env_export' runs in rule all; the port keeps it opt-in so the\ndefault graph is unchanged \u2014 the checked-in envs/*.yaml already document\nthe pinned versions; see README \"Fidelity\")",
+        "description": "export the built conda environments as results/genome_tracks/envs/*.yaml\n(upstream 'env_export' runs in rule all; the port keeps it opt-in so the\ndefault graph is unchanged — the checked-in envs/*.yaml already document\nthe pinned versions; see README \"Fidelity\")",
         "key": "env_export_enabled",
         "used_by": [
           "env_export_igv_reports",
@@ -11777,7 +12142,7 @@
       },
       {
         "default": false,
-        "description": "IGV report (igv-reports), deactivated upstream (commented out of rule all)\n\u2014 opt-in: set igv_report_enabled = true, then `-t igv_report`.",
+        "description": "IGV report (igv-reports), deactivated upstream (commented out of rule all)\n— opt-in: set igv_report_enabled = true, then `-t igv_report`.",
         "key": "igv_report_enabled",
         "used_by": [
           "igv_report",
@@ -11787,7 +12152,7 @@
       },
       {
         "default": "8000M",
-        "description": "upstream's dynamic `max(2 * input.size_mb, 8000)` memory is not expressible\nstatically in oxo-flow \u2014 fixed at the upstream 8000 MB minimum",
+        "description": "upstream's dynamic `max(2 * input.size_mb, 8000)` memory is not expressible\nstatically in oxo-flow — fixed at the upstream 8000 MB minimum",
         "key": "igv_report_memory",
         "used_by": [],
         "value_type": "string"
@@ -11874,7 +12239,7 @@
       },
       {
         "default": "test/fixtures/sc_metadata",
-        "description": "one 2-column barcode TSV (barcode<TAB>group, no header) per sc sample:\n{sc_metadata}/{sc_id}.tsv \u2014 the group values of col 2 become the sc groups",
+        "description": "one 2-column barcode TSV (barcode<TAB>group, no header) per sc sample:\n{sc_metadata}/{sc_id}.tsv — the group values of col 2 become the sc groups",
         "key": "sc_metadata",
         "used_by": [
           "split_sc_bam"
@@ -11942,7 +12307,7 @@
       },
       {
         "default": "SCT",
-        "description": "assay to analyse (\"SCT\" or \"RNA\") \u2014 upstream default \"SCT\"",
+        "description": "assay to analyse (\"SCT\" or \"RNA\") — upstream default \"SCT\"",
         "key": "assay",
         "used_by": [
           "config_export",
@@ -13143,7 +13508,7 @@
     "config": [
       {
         "default": "",
-        "description": "BED tracks used by mutation_flag \u2014 name/path TSV mirroring upstream\nsoftwares_params[genome].annotate_beds dict (empty = header-only, no flags)",
+        "description": "BED tracks used by mutation_flag — name/path TSV mirroring upstream\nsoftwares_params[genome].annotate_beds dict (empty = header-only, no flags)",
         "key": "annotate_beds_file",
         "used_by": [
           "make_region_bed_list"
@@ -13189,7 +13554,7 @@
       },
       {
         "default": "test/fixtures/cnv/ascat_alleles/",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "ascat_alleles_prefix",
         "used_by": [
           "CNA_ASCAT"
@@ -13198,7 +13563,7 @@
       },
       {
         "default": "21",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "ascat_chroms",
         "used_by": [
           "CNA_ASCAT"
@@ -13207,7 +13572,7 @@
       },
       {
         "default": "test/fixtures/cnv/ascat_gc.txt",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "ascat_gc_file",
         "used_by": [
           "CNA_ASCAT"
@@ -13216,7 +13581,7 @@
       },
       {
         "default": "test/fixtures/cnv/ascat_loci/",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "ascat_loci_prefix",
         "used_by": [
           "CNA_ASCAT"
@@ -13225,7 +13590,7 @@
       },
       {
         "default": "",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "ascat_rt_file",
         "used_by": [
           "CNA_ASCAT"
@@ -13234,7 +13599,7 @@
       },
       {
         "default": false,
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "cnv_enabled",
         "used_by": [
           "ASCAT_EXTRACT_PURITYPLOIDY",
@@ -13278,7 +13643,7 @@
       },
       {
         "default": "test/fixtures/cnv/exomedepth_regions.bed",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "exomedepth_bed",
         "used_by": [
           "CNA_exomedepth"
@@ -13287,7 +13652,7 @@
       },
       {
         "default": true,
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "exomedepth_use_target_bed",
         "used_by": [
           "CNA_exomedepth"
@@ -13305,7 +13670,7 @@
       },
       {
         "default": "test/fixtures/cnv/freec_chr_fasta",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "freec_chr_files",
         "used_by": [
           "freec_config"
@@ -13314,7 +13679,7 @@
       },
       {
         "default": "test/fixtures/cnv/freec_chrlen.txt",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "freec_chr_len_file",
         "used_by": [
           "freec_config"
@@ -13323,7 +13688,7 @@
       },
       {
         "default": "scripts/config_exome.mini.ini",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "freec_ini_template",
         "used_by": [
           "freec_config"
@@ -13332,7 +13697,7 @@
       },
       {
         "default": "sambamba",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "freec_sambamba",
         "used_by": [
           "freec_config"
@@ -13547,7 +13912,7 @@
       },
       {
         "default": "",
-        "description": "HMF tools (isofox; excluded for hg38_chr21 upstream \u2014 needs the multi-GB\nhmf_pipeline_resources tree, not shipped in the mini-test)",
+        "description": "HMF tools (isofox; excluded for hg38_chr21 upstream — needs the multi-GB\nhmf_pipeline_resources tree, not shipped in the mini-test)",
         "key": "hmftools_ensembl_data_dir",
         "used_by": [
           "isofox_call"
@@ -13556,7 +13921,7 @@
       },
       {
         "default": 30000,
-        "description": "HMF tools (isofox; excluded for hg38_chr21 upstream \u2014 needs the multi-GB\nhmf_pipeline_resources tree, not shipped in the mini-test)",
+        "description": "HMF tools (isofox; excluded for hg38_chr21 upstream — needs the multi-GB\nhmf_pipeline_resources tree, not shipped in the mini-test)",
         "key": "isofox_mem_mb",
         "used_by": [
           "isofox_call"
@@ -13609,7 +13974,7 @@
       },
       {
         "default": "",
-        "description": "Quant indexes are empty in the upstream hg38_chr21 test config \u2014 the\nRSEM/kallisto/salmon rules only run when explicitly targeted",
+        "description": "Quant indexes are empty in the upstream hg38_chr21 test config — the\nRSEM/kallisto/salmon rules only run when explicitly targeted",
         "key": "kallisto_index",
         "used_by": [
           "kallisto"
@@ -14103,7 +14468,7 @@
       },
       {
         "default": "",
-        "description": "Quant indexes are empty in the upstream hg38_chr21 test config \u2014 the\nRSEM/kallisto/salmon rules only run when explicitly targeted",
+        "description": "Quant indexes are empty in the upstream hg38_chr21 test config — the\nRSEM/kallisto/salmon rules only run when explicitly targeted",
         "key": "rsem_index",
         "used_by": [
           "cal_exp_RSEM"
@@ -14322,7 +14687,7 @@
       },
       {
         "default": "38",
-        "description": "HMF tools (isofox; excluded for hg38_chr21 upstream \u2014 needs the multi-GB\nhmf_pipeline_resources tree, not shipped in the mini-test)",
+        "description": "HMF tools (isofox; excluded for hg38_chr21 upstream — needs the multi-GB\nhmf_pipeline_resources tree, not shipped in the mini-test)",
         "key": "sage_ref_genome_version",
         "used_by": [
           "isofox_call"
@@ -14331,7 +14696,7 @@
       },
       {
         "default": "",
-        "description": "Quant indexes are empty in the upstream hg38_chr21 test config \u2014 the\nRSEM/kallisto/salmon rules only run when explicitly targeted",
+        "description": "Quant indexes are empty in the upstream hg38_chr21 test config — the\nRSEM/kallisto/salmon rules only run when explicitly targeted",
         "key": "salmon_index",
         "used_by": [
           "salmon"
@@ -14340,7 +14705,7 @@
       },
       {
         "default": "sansa",
-        "description": "SV annotation branch (issue #7; upstream WGS SV rules gate on the sansa\nsoftware config being present \u2014 absent upstream by default, so these are\noff by default and the port mirrors that with empty keys = zero instances).\nsansa_db/sansa_g: the sansa annotate -a database and -g gene-model inputs\n(upstream softwares.sansa[<genome_version>].{db,g}); sansa_call: the\nbinary/invocation (upstream config[softwares][sansa][call]).",
+        "description": "SV annotation branch (issue #7; upstream WGS SV rules gate on the sansa\nsoftware config being present — absent upstream by default, so these are\noff by default and the port mirrors that with empty keys = zero instances).\nsansa_db/sansa_g: the sansa annotate -a database and -g gene-model inputs\n(upstream softwares.sansa[<genome_version>].{db,g}); sansa_call: the\nbinary/invocation (upstream config[softwares][sansa][call]).",
         "key": "sansa_call",
         "used_by": [
           "SV_sansa_anno_svaba",
@@ -14350,7 +14715,7 @@
       },
       {
         "default": "",
-        "description": "SV annotation branch (issue #7; upstream WGS SV rules gate on the sansa\nsoftware config being present \u2014 absent upstream by default, so these are\noff by default and the port mirrors that with empty keys = zero instances).\nsansa_db/sansa_g: the sansa annotate -a database and -g gene-model inputs\n(upstream softwares.sansa[<genome_version>].{db,g}); sansa_call: the\nbinary/invocation (upstream config[softwares][sansa][call]).",
+        "description": "SV annotation branch (issue #7; upstream WGS SV rules gate on the sansa\nsoftware config being present — absent upstream by default, so these are\noff by default and the port mirrors that with empty keys = zero instances).\nsansa_db/sansa_g: the sansa annotate -a database and -g gene-model inputs\n(upstream softwares.sansa[<genome_version>].{db,g}); sansa_call: the\nbinary/invocation (upstream config[softwares][sansa][call]).",
         "key": "sansa_db",
         "used_by": [
           "SV_sansa_anno_svaba",
@@ -14360,7 +14725,7 @@
       },
       {
         "default": "",
-        "description": "SV annotation branch (issue #7; upstream WGS SV rules gate on the sansa\nsoftware config being present \u2014 absent upstream by default, so these are\noff by default and the port mirrors that with empty keys = zero instances).\nsansa_db/sansa_g: the sansa annotate -a database and -g gene-model inputs\n(upstream softwares.sansa[<genome_version>].{db,g}); sansa_call: the\nbinary/invocation (upstream config[softwares][sansa][call]).",
+        "description": "SV annotation branch (issue #7; upstream WGS SV rules gate on the sansa\nsoftware config being present — absent upstream by default, so these are\noff by default and the port mirrors that with empty keys = zero instances).\nsansa_db/sansa_g: the sansa annotate -a database and -g gene-model inputs\n(upstream softwares.sansa[<genome_version>].{db,g}); sansa_call: the\nbinary/invocation (upstream config[softwares][sansa][call]).",
         "key": "sansa_g",
         "used_by": [
           "SV_sansa_anno_svaba",
@@ -14370,7 +14735,7 @@
       },
       {
         "default": "test/fixtures/cnv/sequenza_gc.wig",
-        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT \u2014 purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
+        "description": "CNV branch (upstream somatic_cnv_list; mini-test default = [notrun]\nsentinel -> off). Set true to run the ported subset\n(freec/sequenza/exomedepth/ASCAT — purple/amber/cobalt/facets need the\nupstream's custom containers, see rules/80_cnv.oxoflow).",
         "key": "sequenza_gc_wiggle",
         "used_by": [
           "sequenza_bam2seqz"
@@ -14454,7 +14819,7 @@
       },
       {
         "default": "resources/softwares/TRUST4",
-        "description": "TRUST4 (upstream softwares_params[genome].trust4; git-cloned at rule\nruntime into trust4_dir when trust4_f is missing \u2014 not in default stages)",
+        "description": "TRUST4 (upstream softwares_params[genome].trust4; git-cloned at rule\nruntime into trust4_dir when trust4_f is missing — not in default stages)",
         "key": "trust4_dir",
         "used_by": [
           "TRUST4_TBCR"
@@ -14463,7 +14828,7 @@
       },
       {
         "default": "resources/softwares/TRUST4/hg38_bcrtcr.fa",
-        "description": "TRUST4 (upstream softwares_params[genome].trust4; git-cloned at rule\nruntime into trust4_dir when trust4_f is missing \u2014 not in default stages)",
+        "description": "TRUST4 (upstream softwares_params[genome].trust4; git-cloned at rule\nruntime into trust4_dir when trust4_f is missing — not in default stages)",
         "key": "trust4_f",
         "used_by": [
           "TRUST4_TBCR"
@@ -14472,7 +14837,7 @@
       },
       {
         "default": "resources/softwares/TRUST4/human_IMGT+C.fa",
-        "description": "TRUST4 (upstream softwares_params[genome].trust4; git-cloned at rule\nruntime into trust4_dir when trust4_f is missing \u2014 not in default stages)",
+        "description": "TRUST4 (upstream softwares_params[genome].trust4; git-cloned at rule\nruntime into trust4_dir when trust4_f is missing — not in default stages)",
         "key": "trust4_ref",
         "used_by": [
           "TRUST4_TBCR"
@@ -14509,14 +14874,14 @@
           "lofreq",
           "freebayes"
         ],
-        "description": "Tumor-only callers (upstream run_params.tumor_only_caller; upstream default\nis [sage] \u2014 needs the custom hmftools container, so the port defaults to\nthe seven portable callers, see rules/70_unpaired.oxoflow)",
+        "description": "Tumor-only callers (upstream run_params.tumor_only_caller; upstream default\nis [sage] — needs the custom hmftools container, so the port defaults to\nthe seven portable callers, see rules/70_unpaired.oxoflow)",
         "key": "unpaired_caller_list",
         "used_by": [],
         "value_type": "array"
       },
       {
         "default": false,
-        "description": "VEP needs a local cache at {vep_data}/{vep_species} (~10GB download; the\nfixture kit does not ship it). The vcf2maf rules and the downstream MAF\nmerge/flag/cancer-report tail gate on this flag \u2014 set true once the cache\nis in place (upstream fails hard without it).",
+        "description": "VEP needs a local cache at {vep_data}/{vep_species} (~10GB download; the\nfixture kit does not ship it). The vcf2maf rules and the downstream MAF\nmerge/flag/cancer-report tail gate on this flag — set true once the cache\nis in place (upstream fails hard without it).",
         "key": "vep_cache_ready",
         "used_by": [
           "all",
@@ -14636,7 +15001,7 @@
       },
       {
         "default": "",
-        "description": "Upstream hg38_chr21 has no panel of normals (WES_PON: null) \u2014 leave empty",
+        "description": "Upstream hg38_chr21 has no panel of normals (WES_PON: null) — leave empty",
         "key": "wes_pon",
         "used_by": [
           "mutect2",
@@ -14647,7 +15012,7 @@
       },
       {
         "default": "",
-        "description": "Upstream hg38_chr21 has no panel of normals (WES_PON: null) \u2014 leave empty",
+        "description": "Upstream hg38_chr21 has no panel of normals (WES_PON: null) — leave empty",
         "key": "wgs_pon",
         "used_by": [
           "mutect2_wgs"
@@ -14663,12 +15028,12 @@
     },
     "flow_views": {
       "dna": {
-        "label": "DNA \u2014 WES/WGS paired, germline, CNV, tumor-only unpaired",
+        "label": "DNA — WES/WGS paired, germline, CNV, tumor-only unpaired",
         "stations": 10,
         "aspect": 1.43
       },
       "rna": {
-        "label": "RNA \u2014 fusion calling, unpaired SNV callers, isofox/quantifiers (run with -t)",
+        "label": "RNA — fusion calling, unpaired SNV callers, isofox/quantifiers (run with -t)",
         "stations": 7,
         "aspect": 1.39
       }
@@ -14703,7 +15068,7 @@
       },
       {
         "default": "D21122",
-        "description": "DB_ID \u2014 upstream: basename(metadata).replace(\".txt\", \"\").",
+        "description": "DB_ID — upstream: basename(metadata).replace(\".txt\", \"\").",
         "key": "db_id",
         "used_by": [
           "DGE_analysis",
@@ -14737,14 +15102,14 @@
       },
       {
         "default": false,
-        "description": "Email notification (upstream onsuccess + onerror). Keep off unless SMTP\nis configured \u2014 the [workflow] on_error hook reuses these same keys.",
+        "description": "Email notification (upstream onsuccess + onerror). Keep off unless SMTP\nis configured — the [workflow] on_error hook reuses these same keys.",
         "key": "mail",
         "used_by": [],
         "value_type": "bool"
       },
       {
         "default": "",
-        "description": "Email notification (upstream onsuccess + onerror). Keep off unless SMTP\nis configured \u2014 the [workflow] on_error hook reuses these same keys.",
+        "description": "Email notification (upstream onsuccess + onerror). Keep off unless SMTP\nis configured — the [workflow] on_error hook reuses these same keys.",
         "key": "mail_to",
         "used_by": [],
         "value_type": "string"
@@ -14766,14 +15131,14 @@
       },
       {
         "default": "",
-        "description": "Email notification (upstream onsuccess + onerror). Keep off unless SMTP\nis configured \u2014 the [workflow] on_error hook reuses these same keys.",
+        "description": "Email notification (upstream onsuccess + onerror). Keep off unless SMTP\nis configured — the [workflow] on_error hook reuses these same keys.",
         "key": "sender",
         "used_by": [],
         "value_type": "string"
       },
       {
         "default": "",
-        "description": "Email notification (upstream onsuccess + onerror). Keep off unless SMTP\nis configured \u2014 the [workflow] on_error hook reuses these same keys.",
+        "description": "Email notification (upstream onsuccess + onerror). Keep off unless SMTP\nis configured — the [workflow] on_error hook reuses these same keys.",
         "key": "sender_password",
         "used_by": [],
         "value_type": "string"
@@ -14914,7 +15279,7 @@
       },
       {
         "default": "test/fixtures/reference/majiq_license.lic",
-        "description": "MAJIQ requires the upstream academic license file \u2014 place it at\ntest/fixtures/reference/majiq_license.lic (obtain from MAJIQ) and set\nrun_majiq = true. Upstream fails hard without the license; the port\ngates the whole MAJIQ chain on this flag instead (documented in the\nREADME fidelity table).",
+        "description": "MAJIQ requires the upstream academic license file — place it at\ntest/fixtures/reference/majiq_license.lic (obtain from MAJIQ) and set\nrun_majiq = true. Upstream fails hard without the license; the port\ngates the whole MAJIQ chain on this flag instead (documented in the\nREADME fidelity table).",
         "key": "majiq_license",
         "used_by": [
           "as_calling::majiq_build",
@@ -14990,7 +15355,7 @@
       },
       {
         "default": false,
-        "description": "MAJIQ requires the upstream academic license file \u2014 place it at\ntest/fixtures/reference/majiq_license.lic (obtain from MAJIQ) and set\nrun_majiq = true. Upstream fails hard without the license; the port\ngates the whole MAJIQ chain on this flag instead (documented in the\nREADME fidelity table).",
+        "description": "MAJIQ requires the upstream academic license file — place it at\ntest/fixtures/reference/majiq_license.lic (obtain from MAJIQ) and set\nrun_majiq = true. Upstream fails hard without the license; the port\ngates the whole MAJIQ chain on this flag instead (documented in the\nREADME fidelity table).",
         "key": "run_majiq",
         "used_by": [
           "as_calling::majiq_build",
@@ -15045,7 +15410,7 @@
       },
       {
         "default": "test/fixtures/reference/STAR_index",
-        "description": "star_index_dir is auto-built below from test/fixtures/reference (tiny\nsynthetic genome) \u2014 point it at a real GRCh38 STAR index for real runs.",
+        "description": "star_index_dir is auto-built below from test/fixtures/reference (tiny\nsynthetic genome) — point it at a real GRCh38 STAR index for real runs.",
         "key": "star_index_dir",
         "used_by": [
           "alignment::star_align"

@@ -538,7 +538,7 @@ deliberate deviations:
 
 <details class="ox-evidence" markdown="1"><summary>Verification evidence</summary>
 
-189 rules (default path: pangenome mapping, freebayes + delly candidates, Varlociraptor calling, VEP annotation, oncoprint report; somalier sample-swap detection is ported but opt-in via config.sample_swaps_activate; gated modules/twins behind config toggles, incl. atomize/preprocess/scatter call modes). The 2026-12-12 re-port to upstream v6.13.1 is validate/lint/dry-run green in CI with the compiled engine 0.31.0 (0 errors; 112 warnings accepted by the repo gate policy). The historical live-verified bench runs (on the v6.10.0-era port) predate the v6.11.4 and v6.13.1 re-ports, so the badge rests at Verified per the ratings policy until the community test bench re-confirms end-to-end.
+189 rules (default path: pangenome mapping, freebayes + delly candidates, Varlociraptor calling, VEP annotation, oncoprint report; somalier sample-swap detection is ported but opt-in via config.sample_swaps_activate; gated modules/twins behind config toggles, incl. atomize/preprocess/scatter call modes). The 2026-12-12 re-port to upstream v6.13.1 is validate/lint/dry-run green: repo CI (oxo-flow 0.35.0) reports 0 errors and 111 warnings, and the fleet check (pinned engine 0.31.0) reports 0 errors and 112 warnings. The historical live-verified bench runs (on the v6.10.0-era port) predate the v6.11.4 and v6.13.1 re-ports, so the badge rests at Verified per the ratings policy until the community test bench re-confirms end-to-end.
 
 </details>
 
