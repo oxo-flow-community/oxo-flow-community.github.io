@@ -193,8 +193,22 @@ The installed block calls the scripts from the checkout, so fast-forwarding
 */5 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/publish-bench.sh
 */5 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/live-test/lane-supervisor.sh
 */10 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/live-test/disk-watchdog.sh
+*/5 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/autolaunch.sh
+50 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/sync-repos.sh
 # END oxo-bench
 ```
+
+With the last two lines the bench is fully automatic: `sync-repos.sh` reads
+the catalog (`data/pipelines.json`) hourly and clones/fast-forwards every
+workflow's repo into `runs/repos/` (never deleting anything — run state and
+results are kept), and `autolaunch.sh` drains the queue every five minutes:
+never-run repos first, then last-failed, then longest-since-green, at most
+two concurrent runs (the two-lane `flock` is the hard bound), never touching
+parked or already-running repos, never launching a repo whose root has no
+`<short-name>.oxoflow` / `main.oxoflow` to run. The supervisor keeps parking
+stalled or repeatedly-failing repos out of the rotation automatically, so a
+workflow that cannot pass its live test stops consuming compute until fixed
+and `requeue-one.sh` brings it back.
 
 `host.env` carries everything cluster-specific — label and engine version
 published in the heartbeat, the Python used by the publisher, and how to

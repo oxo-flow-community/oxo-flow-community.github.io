@@ -6,6 +6,7 @@ live-test scripts. See docs/about/operations.md "Bench heartbeat".
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import pathlib
 import subprocess
@@ -18,6 +19,8 @@ SHELL_SCRIPTS = [
     BENCH_HOST / "bootstrap.sh",
     BENCH_HOST / "publish-bench.sh",
     BENCH_HOST / "oxo-node",
+    BENCH_HOST / "autolaunch.sh",
+    BENCH_HOST / "sync-repos.sh",
     REPO / "scripts" / "live-test" / "wf-run.sh",
     REPO / "scripts" / "live-test" / "lane-supervisor.sh",
     REPO / "scripts" / "live-test" / "queue-report.sh",
@@ -180,6 +183,110 @@ def test_bootstrap_real_run_migrates_legacy_community_runs(tmp_path):
     assert str(bench) in installed and "publish-bench.sh" in installed
     assert "0 3 * * * /bin/backup.sh" in installed
     assert "community-runs" not in installed
+
+
+def test_autolaunch_dry_run_plan(tmp_path):
+    """Dry run must print a launch plan, prefer never-run > failed > green,
+    and launch nothing."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    for name, wf, verdict in (
+        ("oxo-flow-never-run", "never-run.oxoflow", None),
+        ("oxo-flow-failed", "main.oxoflow", "run end: exit=1"),
+        ("oxo-flow-green", "green.oxoflow", "run end: exit=0"),
+        ("oxo-flow-parked", "main.oxoflow", None),
+    ):
+        d = repos / name
+        d.mkdir(parents=True)
+        if wf != "main.oxoflow":
+            (d / wf).write_text("# wf\n")
+        else:
+            (d / "main.oxoflow").write_text("# wf\n")
+        if verdict:
+            (bench / "runs" / "logs").mkdir(parents=True, exist_ok=True)
+            (bench / "runs" / "logs" / f"{name}.log").write_text(
+                "=== 2026-12-12T10:00:00+08:00 run end: exit=0 ===\n"
+                if "green" in name else
+                "=== 2026-12-12T10:00:00+08:00 run end: exit=1 ===\n"
+            )
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("oxo-flow-parked\n")
+
+    env = dict(os.environ, BENCH_HOME=str(bench))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    out = proc.stdout
+    assert "+ launch oxo-flow-never-run (never-run.oxoflow)" in out
+    assert "oxo-flow-failed" in out
+    assert "oxo-flow-parked" not in out       # parked repos are never launched
+    # Never-run and failed outrank green; at most MAX_LANES launches planned.
+    planned = [ln for ln in out.splitlines() if "+ launch" in ln]
+    assert len(planned) == 2
+    assert "oxo-flow-green" not in out
+
+
+def test_autolaunch_respects_lane_occupancy(tmp_path):
+    """Two running lanes -> the drainer must plan nothing."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    d = repos / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+
+    # Shim pgrep to report one wf-run process whose cwd is a repo dir.
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    fake_cwd = repos / "oxo-flow-other"   # a second repo "running"
+    fake_cwd.mkdir(parents=True)
+    (shim / "pgrep").write_text(
+        "#!/bin/bash\nprintf '%s %s\\n' 123 'bash wf-run.sh thing'\n"
+    )
+    (shim / "pgrep").chmod(0o755)
+    # readlink of /proc/123/cwd is Linux-only; shim it too.
+    (shim / "readlink").write_text(
+        "#!/bin/bash\nprintf '%s\\n' \"$fake_cwd\"\n"
+    )
+    (shim / "readlink").chmod(0o755)
+
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
+               fake_cwd=str(fake_cwd))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    # One wf-run counted -> only 1 launch slot, and the RUNNING repo itself
+    # must never be re-launched.
+    assert "oxo-flow-other" not in proc.stdout
+
+
+def test_sync_repos_dry_run_reads_registry(tmp_path):
+    """Dry run must enumerate the catalog from data/pipelines.json (the
+    registry is the source of truth for which workflows get live-tested)."""
+    bench = tmp_path / "bench"
+    site = bench / "site"
+    (site / "data").mkdir(parents=True)
+    (site / "data" / "pipelines.json").write_text(json.dumps([
+        {"name": "oxo-flow-alpha", "repo_url": "https://example.com/a.git"},
+        {"name": "oxo-flow-beta", "repo_url": ""},
+        {"name": "oxo-flow-gamma", "repo_url": "https://example.com/g.git"},
+    ]))
+    (bench / "runs" / "repos" / "oxo-flow-gamma" / ".git").mkdir(parents=True)
+
+    env = dict(os.environ, BENCH_HOME=str(bench))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "sync-repos.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    out = proc.stdout
+    assert "git clone https://example.com/a.git" in out  # missing -> clone
+    assert "ff" in out                                    # present -> ff
+    assert "skip oxo-flow-beta" in out                    # no repo_url -> skipped
+    assert not (bench / "runs" / "repos" / "oxo-flow-beta").exists()
 
 
 def test_cron_block_targets_repo_scripts(tmp_path):

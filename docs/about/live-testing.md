@@ -209,9 +209,15 @@ documented as gated.**
 ## Bench heartbeat
 
 The bench server publishes an operational heartbeat to the site's orphan `bench`
-branch every five minutes. The cron block is installed by
-`scripts/bench-host/bootstrap.sh` (see `docs/about/operations.md` "Bench heartbeat"
-for the unified `$BENCH_HOME` layout); one of its lines is equivalent to:
+branch every five minutes, and — with the automation lines in the same cron
+block — also keeps the whole catalog under live test by itself: hourly
+`sync-repos.sh` clones/fast-forwards every workflow in `data/pipelines.json`
+into `runs/repos/`, and the five-minute `autolaunch.sh` drainer launches
+never-run, then failed, then stale-green repos (≤2 concurrent lanes, parked
+repos excluded, the supervisor keeps park/unpark decisions). The cron block is
+installed by `scripts/bench-host/bootstrap.sh` (see `docs/about/operations.md`
+"Bench heartbeat" for the unified `$BENCH_HOME` layout); one of its lines is
+equivalent to:
 
 ```cron
 */5 * * * * BENCH_HOME=$HOME/oxo-bench /bin/bash $HOME/oxo-bench/site/scripts/bench-host/publish-bench.sh

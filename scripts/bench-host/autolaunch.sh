@@ -1,0 +1,110 @@
+#!/bin/bash
+# The queue drainer: turn the bench from "manually ignited" into fully
+# automatic live testing of every cataloged workflow (cron every 5 min, via
+# bootstrap.sh's tagged block).
+#
+# Policy per tick:
+#   1. Candidates = repos under $BENCH_HOME/runs/repos that are NOT parked
+#      and NOT currently running (pgrep wf-run + /proc/<pid>/cwd, the same
+#      technique lane-supervisor.sh and publish-bench.py use).
+#   2. Priority: never-run first, then last-verdict-failed, then
+#      longest-since-green (verdict ISO timestamps sort lexicographically).
+#   3. Launch at most (2 - running) repos so at most 2 wf-run processes ever
+#      exist — the two-lane flock stays the hard concurrency bound. Each run
+#      is profiled -j 4 --max-threads 8 (the cu02 step is 8 threads / 32 GB).
+#   4. Workflow file discovery: <short-name>.oxoflow, else main.oxoflow,
+#      else skip with a log line (no guessing).
+# `--dry-run` prints the launch plan and starts nothing.
+# Docs: docs/about/operations.md "Bench heartbeat".
+set -u
+
+BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
+SITE="$BENCH_HOME/site"
+RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
+PARK="${PARK_FILE:-$BENCH_HOME/etc/parked.txt}"
+LOG_DIR="$BENCH_HOME/var/log"
+LOG="$LOG_DIR/autolaunch.log"
+DRY=0
+[ "${1:-}" = "--dry-run" ] && DRY=1
+MAX_LANES=2
+PROFILE="-j 4 --max-threads 8"
+mkdir -p "$LOG_DIR"
+
+log() { echo "$(date -Is) $(hostname) $*" >>"$LOG"; [ "$DRY" = 1 ] && echo "[autolaunch] $*"; return 0; }
+
+running_repos() {
+  pgrep -af "bash .*wf-run.sh" 2>/dev/null | while IFS= read -r line; do
+    pid=${line%% *}
+    cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null) || continue
+    basename "$cwd"
+  done | sort -u
+}
+
+is_parked() {
+  grep -qx "$1" "$PARK" 2>/dev/null
+}
+
+last_verdict_rc() {  # empty when the repo has never run
+  grep "run end: exit=" "$RUNS_ROOT/logs/$1.log" 2>/dev/null | tail -1 \
+    | sed -n 's/.*run end: exit=\([0-9]*\).*/\1/p'
+}
+
+last_verdict_ts() {  # the "run end" line's ISO timestamp (sorts lexically)
+  grep "run end: exit=" "$RUNS_ROOT/logs/$1.log" 2>/dev/null | tail -1 | awk '{print $1}'
+}
+
+wf_for() {  # echoes the workflow file, or empty when neither convention exists
+  dest="$RUNS_ROOT/repos/$1"
+  short=${1#oxo-flow-}
+  if [ -f "$dest/$short.oxoflow" ]; then printf '%s' "$short.oxoflow"
+  elif [ -f "$dest/main.oxoflow" ]; then printf '%s' "main.oxoflow"
+  fi
+}
+
+PLAN="$(mktemp 2>/dev/null || echo "${TMPDIR:-/tmp}/autolaunch-plan.$$")"
+trap 'rm -f "$PLAN"' EXIT
+: >"$PLAN"
+
+RUNNING="$(running_repos)"
+if [ -n "$RUNNING" ]; then
+  N_RUNNING=$(printf '%s\n' "$RUNNING" | wc -l)
+else
+  N_RUNNING=0
+fi
+if [ "$N_RUNNING" -ge "$MAX_LANES" ]; then
+  log "lanes full ($N_RUNNING running); nothing to do"
+  exit 0
+fi
+
+for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
+  [ -d "$RUNS_ROOT/repos/$repo" ] || continue
+  grep -qx "$repo" <<<"$RUNNING" && continue
+  is_parked "$repo" && continue
+  WF="$(wf_for "$repo")"
+  [ -n "$WF" ] || { log "skip $repo: no workflow file at repo root"; continue; }
+  RC="$(last_verdict_rc "$repo")"; TS="$(last_verdict_ts "$repo")"
+  if [ -z "$RC" ]; then PRIO=0; TS="${TS:-0000-00-00}"
+  elif [ "$RC" != "0" ]; then PRIO=1
+  else PRIO=2
+  fi
+  printf '%s\t%s\t%s\t%s\n' "$PRIO" "$TS" "$repo" "$WF" >>"$PLAN"
+done
+
+[ -s "$PLAN" ] || { log "queue empty; nothing to launch"; exit 0; }
+
+N_RUN=$((MAX_LANES - N_RUNNING))
+TAB=$(printf '\t')
+sort -t "$TAB" -k1,1n -k2,2 "$PLAN" | head -n "$N_RUN" | \
+while IFS="$TAB" read -r _prio _ts repo wf; do
+  [ -n "$repo" ] || continue
+  if [ "$DRY" = 1 ]; then
+    log "+ launch $repo ($wf) $PROFILE"
+    continue
+  fi
+  cd "$RUNS_ROOT/repos/$repo" || { log "WARN cd failed: $repo"; continue; }
+  log "launch $repo ($wf) $PROFILE"
+  # wf-run.sh tees the full run into runs/logs/<repo>.log; its stdout is noise.
+  setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $PROFILE \
+    >/dev/null 2>&1 &
+done
+exit 0
