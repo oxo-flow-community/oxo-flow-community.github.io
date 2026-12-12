@@ -63,7 +63,7 @@ The path is what the site's "Try it" note points at.
 | `created` | ✅ | catalog date `YYYY-MM-DD` |
 | `domain` | ✅ | one primary domain (see catalog list) |
 | `tags` | ✅ | free-form searchable tags, kebab-case, lowercase |
-| `tools` | ✅ | pinned tools (the glance card and catalog cards show 2 + “+N”, expandable) |
+| `tools` | ✅ | pinned tools (the glance card shows 2 + an expandable “+N”; catalog cards show 2 + “+N” with the rest in the tooltip) |
 | `rule_count` | ✅ | engine `graph` node count of `main.oxoflow` |
 | `scope` / `excluded` | ✅ | ported-in vs genuinely blocked upstream items |
 | `installation` | ✅ | `{engine: "oxo-flow >= X.Y.Z", toolchain, requirements[]}` |

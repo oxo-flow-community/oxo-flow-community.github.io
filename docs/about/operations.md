@@ -81,8 +81,9 @@ current `surface_hash` and `surface_version`; copy the current pair into the
 attestation. An attestation for an older surface no longer counts.
 
 Without an attestation the fleet still reports checks and upstream state, but
-the derived rating falls back to the registry claim/community. A material
-workflow change requires a fresh review and a new attestation.
+the derived rating is `community` (or the last registry value while checks are
+unknown). A material workflow change requires a fresh review and a new
+attestation.
 
 ### 5. Add live evidence when available
 
