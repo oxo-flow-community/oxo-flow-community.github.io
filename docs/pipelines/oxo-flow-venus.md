@@ -1,6 +1,6 @@
 ---
 title: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting"
-description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting — a oxo-flow workflow in cancer genomics, 78 rules, 19 tools; run notes and fleet evidence included."
+description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting — a oxo-flow workflow in cancer genomics, 82 rules, 19 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-venus</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and sig
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-venus" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">78</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">82</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v">—</span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Original</span></div>
@@ -111,6 +111,8 @@ Native oxo-flow design — no upstream port: steps implemented by this workflow 
 - gene_symbol_map
 - hla_dna_rna_qc
 - hla_loh
+- hla_loh_cohort
+- hla_loh_cohort_none
 - hla_type_dna
 - hla_type_rna
 - icb_linkage_page
@@ -130,12 +132,13 @@ Native oxo-flow design — no upstream port: steps implemented by this workflow 
 - mutect2_paired
 - mutect2_tumoronly
 - neoantigen_cohort
-- neoantigen_cohort_paired
 - neoantigen_report
+- neoantigen_report_paired
 - neoantigen_report_scrna
 - pvacfuse_run_paired
 - pvacfuse_run_tumoronly
 - pvacseq_run
+- pvacseq_run_paired
 - rna_fusion_cohort
 - rna_fusion_screen
 - rna_qc_summary
@@ -156,6 +159,7 @@ Native oxo-flow design — no upstream port: steps implemented by this workflow 
 - vep_annotate
 - vep_reannotate_plugins
 - wgs_alignqc_summary
+- wgs_alignqc_summary_nodna
 - wgs_bamstats
 - wgs_flagstat
 - wgs_mosdepth
