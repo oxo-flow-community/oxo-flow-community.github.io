@@ -44,7 +44,10 @@ LOG="$LOG_DIR/autolaunch.log"
 DRY=0
 [ "${1:-}" = "--dry-run" ] && DRY=1
 MAX_LANES=2
-PROFILE="-j 4 --max-threads 8"
+# -j 4 only: the threads/memory cap belongs to BENCH_LAUNCH_ARGS (host.env).
+# The engine rejects duplicate --max-threads flags with exit=2, so the cap
+# must come from exactly one place.
+PROFILE="-j 4"
 if [ "$DRY" = 0 ]; then mkdir -p "$LOG_DIR"; fi
 
 log() {
