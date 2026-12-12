@@ -87,3 +87,38 @@ def test_fleet_rating_only_on_approved_match():
     assert apply_fleet_rating("verified", "community", "verified", "active") == "verified"
     assert apply_fleet_rating("verified", "community", "community", "active") == "community"
     assert apply_fleet_rating("verified", "community", "community", "shadow") == "verified"
+
+
+def test_fleet_surface_rule_count_overrides_stale_metadata(tmp_path):
+    entry = {
+        "name": "oxo-flow-mini",
+        "title": "Mini",
+        "description": "d",
+        "origin": "original",
+        "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mini",
+        "rating": "verified",
+        "domain": "d",
+        "rule_count": 10,
+    }
+    meta_dir = tmp_path / "meta" / "oxo-flow-mini"
+    write_json(meta_dir / "metadata.json", {
+        "name": "oxo-flow-mini",
+        "title": "Mini",
+        "description": "d",
+        "origin": "original",
+        "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mini",
+        "rule_count": 10,
+    })
+    fleet = {"entries": [{
+        "name": "oxo-flow-mini",
+        "surface": {"rule_count": 12},
+        "rating": {"derived": "verified"},
+    }]}
+    attestations = {
+        "policy": "active",
+        "entries": {"oxo-flow-mini": {"approved_rating": "verified"}},
+    }
+    synced, _ = sync_registry(
+        [entry], metadata_root=tmp_path / "meta", fleet=fleet,
+        attestations=attestations, policy="active")
+    assert synced[0]["rule_count"] == 12

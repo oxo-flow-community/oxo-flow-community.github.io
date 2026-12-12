@@ -92,8 +92,8 @@ The path is what the site's "Try it" note points at.
    pages in the same PR. If the change touches the workflow surface, expect the
    old attestation and live evidence to be invalid until re-reviewed.
 2. `rule_count` must equal `oxo-flow graph`'s node count of the resolved entry
-   file. The fleet records the verified count under `surface.rule_count`; use it
-   (or a local `oxo-flow graph`) to refresh the registry. This is not a CI gate.
+   file. The fleet records the verified count under `surface.rule_count`, and
+   the daily sync applies it to the registry; this is not a PR CI gate.
 3. Semantic overviews (`scripts/semantic_maps/oxo-flow-<name>.md`)
    name only **real rules of the current workflow** — this is machine-gated
    (any unknown name fails regeneration). When rules change, update both the

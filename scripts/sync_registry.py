@@ -136,9 +136,13 @@ def sync_registry(registry: list[dict], metadata_root: pathlib.Path | None = Non
         else:
             merged = dict(entry)
         if name in fleet_entries:
+            fleet_entry = fleet_entries[name]
+            surface_count = (fleet_entry.get("surface") or {}).get("rule_count")
+            if isinstance(surface_count, int) and surface_count > 0:
+                merged["rule_count"] = surface_count
             merged["rating"] = apply_fleet_rating(
                 entry.get("rating", "community"),
-                (fleet_entries[name].get("rating") or {}).get("derived", ""),
+                (fleet_entry.get("rating") or {}).get("derived", ""),
                 approved.get(name), policy,
             )
         if merged != entry:
