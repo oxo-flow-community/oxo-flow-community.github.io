@@ -1,6 +1,6 @@
 ---
 title: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUST4)
-description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUST4) — a oxo-flow workflow in immunology, 2 tools; run notes and fleet evidence included.
+description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUST4) — a oxo-flow workflow in immunology, 4 rules, 3 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-immune-repertoire</span></div>
 <div class="ox-detail-cols">
@@ -16,14 +16,14 @@ description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUS
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-immune-repertoire" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">—</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">4</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="4 CPUs / 48 GB per mixcr rule, 4 CPUs / 24 GB per trust4 rule; production runs 5 rules per node (20 CPUs, &lt;=48 GB each)">4 CPUs / 48 GB per mixcr rule, 4 CPUs / 24 GB per trust4 rule…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Original</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">immunology</span></div>
 <div class="ox-kv"><span class="k">Added</span><span class="v">2026-11-16</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="MiXCR">MiXCR</span><span class="tchip" title="TRUST4">TRUST4</span></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="mixcr">mixcr</span><span class="tchip" title="trust4">trust4</span><span class="tchip ox-more-item" title="samtools">samtools</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+1</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-immune-repertoire</p>
 </div>
@@ -48,9 +48,15 @@ Data-gated: MiXCR/TRUST4 need BAM inputs and the TRUST4 reference FASTAs (hg38_b
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.30
+**Engine.** oxo-flow >= 0.31.0
 
-**Toolchain.** pixi (pixi.toml) — pinned MiXCR/TRUST4 and dependencies; TRUST4 reference FASTAs (hg38_bcrtcr.fa, human_IMGT+C.fa) are provisioned outside the repo (not committed)
+**Toolchain.** pixi — mixcr 4.7.0, trust4 1.1.5, samtools
+
+**Requirements.**
+
+- Slurm (sbatch/squeue/scancel) for the production shard layout
+- TRUST4 references: reference/trust4/hg38_bcrtcr.fa and human_IMGT+C.fa (not committed)
+- MiXCR academic licence via MI_LICENSE in ~/.config/tcga-mixcr/env
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)

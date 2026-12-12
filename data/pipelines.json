@@ -265,10 +265,10 @@
   },
   "updated": "2026-11-20",
   "repo_head": {
-   "sha": "056e3af12e3d4b10bbc3af67731bc516d99435a4",
+   "sha": "e1c3ecd85ed229b3b69de206062c7048cec50321",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-sarek",
@@ -549,10 +549,10 @@
   },
   "updated": "2026-11-20",
   "repo_head": {
-   "sha": "62b687e2430a0385548f76b84ab22e9b8bc002a4",
+   "sha": "dbf067adba48df56109da4eccd1c2f28b698b11a",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-scrnaseq",
@@ -689,10 +689,10 @@
    "nf-core/gffread + gffread_transcriptome module is present in the upstream tree but unreachable: no include anywhere in workflows/ or subworkflows/ at 4.2.0 (only the modules.json dependency listing)"
   ],
   "repo_head": {
-   "sha": "ed8d3c33bf426558b86f90f29f57e5e6bd87e196",
+   "sha": "51cf6ec8346363c5e4f60a1c8670f58f7da93059",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-mag",
@@ -1154,10 +1154,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2281.1"
   },
   "repo_head": {
-   "sha": "0c901165af4a23d86a1bae38698ea68df2d830ff",
+   "sha": "f64b7c12aa6ee2870447f7deea29b63310c723a3",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-ampliseq",
@@ -1350,10 +1350,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2282.1"
   },
   "repo_head": {
-   "sha": "97ffcd03bb318174d09e673583b91bafd423cac4",
+   "sha": "c25a6b31df3b2d5230c71db680a0d2cc5f96cf0f",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-chipseq",
@@ -1528,10 +1528,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2283.1"
   },
   "repo_head": {
-   "sha": "b85634b87a35ab6e248fef23c6bb1c99a9922bca",
+   "sha": "8f30a11610d1fd30add29622239bc634666be36a",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-atacseq",
@@ -1658,10 +1658,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2284.1"
   },
   "repo_head": {
-   "sha": "3fcb3d6bbbef4a3a52e50f23c23a3a098044104b",
+   "sha": "0cf07316e2c240f8b323b631da67f1ffd0e3ac35",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-methylseq",
@@ -1802,10 +1802,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2285.1"
   },
   "repo_head": {
-   "sha": "996caa954e79a62ddeea9e71066dd4985f6573ea",
+   "sha": "f9cf750f5fd193bf8a14229d764f8c674d3100db",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-nanoseq",
@@ -1953,10 +1953,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2286.1"
   },
   "repo_head": {
-   "sha": "2464c1e3382b5ea247e37a2fb3206beda5976cbd",
+   "sha": "b525c9b6a86f241f0bc1d8c4a2408379c7b1ced3",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-viralrecon",
@@ -2154,10 +2154,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2287.1"
   },
   "repo_head": {
-   "sha": "baec5504639009a13838fb5fe49bdfcd55a729d7",
+   "sha": "26706b4a9f7db58c4578cfd22e6c3172580b6a56",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-eager",
@@ -2313,10 +2313,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2288.1"
   },
   "repo_head": {
-   "sha": "7d4e154212c0f58b38da6dcfa0f83ff1a491e4aa",
+   "sha": "23128e98a80367673db640dc73188926bcc7d364",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-fetchngs",
@@ -2406,10 +2406,10 @@
    "adaptivecard/slackreport webhook assets + hook_url/imNotification: removed by upstream in 1.13.0, so there is nothing to port (see the README fidelity table)"
   ],
   "repo_head": {
-   "sha": "44a0797795bf008afbabb392c0e1ba1adaa042a8",
+   "sha": "8a7fdae2bf114dfdcdce1678d25750e2fa0417b5",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-rnaseq-star-deseq2",
@@ -2517,10 +2517,10 @@
    "Snakemake report artifacts — the per-rule caption half IS ported: fastp_pe/fastp_se/pca_*/deseq2 carry `report = \"…\"` annotations (engine 0.17.0+, rendered by the engine's rule-captions report section), translating the StaticText content of upstream workflow/report/fastp.rst, pca.rst, diffexp.rst. The remaining machinery (workflow-level `report:` directive, snakemake --report sphinx HTML book with figures embedded) is Snakemake-specific reporting infrastructure, not analysis logic — covered by the engine-native report (`oxo-flow report`, html/md/pdf) which renders execution state and rule captions natively."
   ],
   "repo_head": {
-   "sha": "7a82d314c5a72b06be649a1b6b857d3cff962318",
+   "sha": "a70883c23427084ad7c433e0a508c1924ef7c57f",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-varlociraptor",
@@ -2819,10 +2819,10 @@
   },
   "updated": "2026-11-20",
   "repo_head": {
-   "sha": "7963c6bf7d3550778a89ae48c9c61e86bbca5338",
+   "sha": "5e6e46e11838ef55fb62e69c7bebc08ec9962a88",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-snparcher",
@@ -3016,10 +3016,10 @@
   },
   "updated": "2026-11-19",
   "repo_head": {
-   "sha": "4ae3984af70e4711e83b072e6b34cb3182351e6e",
+   "sha": "8141c0f7f51341d5c8b3ed2e2a27b7b670f82893",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-enrichment",
@@ -3147,10 +3147,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2293.1"
   },
   "repo_head": {
-   "sha": "4d858f917b332625fc1fbcbf67885646c7471ce2",
+   "sha": "bed32d2f11407a543d1ff6d195906ef0c88ead17",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-genome-tracks",
@@ -3239,10 +3239,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2294.1"
   },
   "repo_head": {
-   "sha": "525b582edac0f06db47e6102fcfbc04495157678",
+   "sha": "e8f1ad0e001db6c055d6796683c4d24f128c4aa2",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-mixscape",
@@ -3323,10 +3323,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2295.1"
   },
   "repo_head": {
-   "sha": "21a236c3bdb32cb8d60c61a0e9ece5c9b3e9e078",
+   "sha": "a4bda4b59263f302fb46f1e47b0a08fd253de8f0",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-bgcflow",
@@ -3473,10 +3473,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2296.1"
   },
   "repo_head": {
-   "sha": "7987121c51280ada94f4c44b7d29b91c52ef46a7",
+   "sha": "59e21f32dec7b7456bab8d0a71bfc2a94e9190bd",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-unsupervised",
@@ -3630,10 +3630,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2297.1"
   },
   "repo_head": {
-   "sha": "1afb469ab7a4ed0f49fed41b3cb365c09a8769e7",
+   "sha": "8a80b94850716069587b8824f0076d5c1d380ec0",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-circrna",
@@ -3704,10 +3704,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2298.1"
   },
   "repo_head": {
-   "sha": "89c1b8fec0c978a0fc4676a3eae29b86c058bb79",
+   "sha": "61f38988aa105029b6a4b622203916bee1d3e204",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-clindet",
@@ -3859,10 +3859,10 @@
    }
   ],
   "repo_head": {
-   "sha": "70e70a644e53d98971345abdaa16980be2f06619",
+   "sha": "88825e65ecaff55194ade2013c271e79da3a2bc7",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-auto-sra-rnaseq-pipeline",
@@ -3952,10 +3952,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2300.1"
   },
   "repo_head": {
-   "sha": "08e5d66e29ff882321dc11596e9ce21c867e804e",
+   "sha": "8b7548bae3a7aeaac77802a299e69e6343c79f1a",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-tcasia",
@@ -4042,10 +4042,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2301.1"
   },
   "repo_head": {
-   "sha": "3ccc0c634d5a26e522c276244a5c8418ddf7d251",
+   "sha": "9734c117527d187ef73b1f74b8bc9696a0406bed",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-erv",
@@ -4135,10 +4135,10 @@
   "quickstart": "oxo-flow run main.oxoflow",
   "quickstart_note": "Rated ◆ — CI proves `validate` + `dry-run` green with the released engine, but this workflow has **not** run end-to-end on reference data yet. Check the plan before spending compute: `oxo-flow dry-run main.oxoflow` after fetching the repo (see Installation). Expect rough edges — report them via the issue link in the footer.",
   "repo_head": {
-   "sha": "197e20895c22fce6e08983b0b93a01e7b52c32fc",
+   "sha": "1436933238c276b1084261882d5a784b43a97ad8",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-immune-repertoire",
@@ -4171,20 +4171,28 @@
   "compute": "4 CPUs / 48 GB per mixcr rule, 4 CPUs / 24 GB per trust4 rule; production runs 5 rules per node (20 CPUs, <=48 GB each)",
   "description": "Reproducible extraction of TCR/BCR clonotypes from TCGA bulk RNA-seq BAMs with MiXCR and TRUST4, normalized into per-sample AIRR/unified tables plus repertoire metrics. Designed for Slurm clusters with a reference genome.",
   "tools": [
-   "MiXCR",
-   "TRUST4"
+   "mixcr",
+   "trust4",
+   "samtools"
   ],
   "installation": {
-   "engine": "oxo-flow >= 0.30",
-   "toolchain": "pixi (pixi.toml) — pinned MiXCR/TRUST4 and dependencies; TRUST4 reference FASTAs (hg38_bcrtcr.fa, human_IMGT+C.fa) are provisioned outside the repo (not committed)"
+   "engine": "oxo-flow >= 0.31.0",
+   "toolchain": "pixi — mixcr 4.7.0, trust4 1.1.5, samtools",
+   "requirements": [
+    "Slurm (sbatch/squeue/scancel) for the production shard layout",
+    "TRUST4 references: reference/trust4/hg38_bcrtcr.fa and human_IMGT+C.fa (not committed)",
+    "MiXCR academic licence via MI_LICENSE in ~/.config/tcga-mixcr/env"
+   ]
   },
   "repo_url": "https://github.com/oxo-flow-community/oxo-flow-immune-repertoire",
   "license": "Apache-2.0",
   "repo_head": {
-   "sha": "5d24883a9a320a44c2e0032c528501ee24da3ab2",
+   "sha": "c6e3e1b027d00545ea27e09cd68e174d398003c1",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12",
+  "excluded": [],
+  "rule_count": 4
  },
  {
   "name": "oxo-flow-venus",
@@ -4250,6 +4258,8 @@
    "gene_symbol_map",
    "hla_dna_rna_qc",
    "hla_loh",
+   "hla_loh_cohort",
+   "hla_loh_cohort_none",
    "hla_type_dna",
    "hla_type_rna",
    "icb_linkage_page",
@@ -4269,12 +4279,13 @@
    "mutect2_paired",
    "mutect2_tumoronly",
    "neoantigen_cohort",
-   "neoantigen_cohort_paired",
    "neoantigen_report",
+   "neoantigen_report_paired",
    "neoantigen_report_scrna",
    "pvacfuse_run_paired",
    "pvacfuse_run_tumoronly",
    "pvacseq_run",
+   "pvacseq_run_paired",
    "rna_fusion_cohort",
    "rna_fusion_screen",
    "rna_qc_summary",
@@ -4295,12 +4306,13 @@
    "vep_annotate",
    "vep_reannotate_plugins",
    "wgs_alignqc_summary",
+   "wgs_alignqc_summary_nodna",
    "wgs_bamstats",
    "wgs_flagstat",
    "wgs_mosdepth"
   ],
   "excluded": [],
-  "rule_count": 78,
+  "rule_count": 82,
   "tools": [
    "fastp",
    "fastqc",
@@ -4337,9 +4349,9 @@
   "quickstart": "oxo-flow dry-run venus.oxoflow",
   "quickstart_note": "Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheets). Dry-run validates the DAG without compute; committed `tests/` parse and cross-check the shipped workflow fragments and pixi environments.",
   "repo_head": {
-   "sha": "b75af70744046d8ec56b6a910e317845b5104805",
+   "sha": "c4c8c51933bf4850496e0ff72097ea6207452553",
    "ref": "main"
   },
-  "synced_at": "2026-12-11"
+  "synced_at": "2026-12-12"
  }
 ]
