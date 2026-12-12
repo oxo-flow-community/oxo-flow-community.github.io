@@ -289,6 +289,83 @@ def test_sync_repos_dry_run_reads_registry(tmp_path):
     assert not (bench / "runs" / "repos" / "oxo-flow-beta").exists()
 
 
+def test_sync_repos_never_deletes_pregit_dir(tmp_path):
+    """Regression (reviewer-found): a pre-existing directory WITHOUT .git
+    (e.g. a .git-corrupted repo carrying .oxo-flow run state) must be left
+    untouched, never rm -rf'ed by a failed clone."""
+    bench = tmp_path / "bench"
+    site = bench / "site"
+    (site / "data").mkdir(parents=True)
+    (site / "data" / "pipelines.json").write_text(json.dumps([
+        {"name": "oxo-flow-hurt", "repo_url": "https://example.com/h.git"},
+    ]))
+    dest = bench / "runs" / "repos" / "oxo-flow-hurt"
+    (dest / ".oxo-flow").mkdir(parents=True)
+    (dest / "notes.txt").write_text("precious\n")
+    (dest / ".oxo-flow" / "checkpoint.json").write_text("{}\n")
+
+    # git shim: clone refuses (dir not empty) — the exact legacy trigger.
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "git").write_text(
+        "#!/bin/bash\n"
+        'if [ "$1" = "clone" ]; then echo "fatal: destination path already exists" >&2; exit 128; fi\n'
+        "exit 0\n"
+    )
+    (shim / "git").chmod(0o755)
+    # pgrep shim: no wf-run running.
+    (shim / "pgrep").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "pgrep").chmod(0o755)
+
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    subprocess.run(["bash", str(BENCH_HOST / "sync-repos.sh")],
+                   cwd=REPO, env=env, capture_output=True, text=True, check=True)
+
+    assert (dest / "notes.txt").read_text() == "precious\n"
+    assert (dest / ".oxo-flow" / "checkpoint.json").exists()
+
+
+def test_autolaunch_green_tiebreak_prefers_older(tmp_path):
+    """Regression (reviewer-found): within the green tier the OLDER green
+    verdict launches first — the timestamp key must be the ISO field, not
+    the leading '===' decoration."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    logs = bench / "runs" / "logs"
+    logs.mkdir(parents=True)
+    for name, ts in (("oxo-flow-newer", "2026-12-12T11:00:00+08:00"),
+                     ("oxo-flow-older", "2026-12-12T09:00:00+08:00")):
+        d = repos / name
+        d.mkdir(parents=True)
+        (d / "main.oxoflow").write_text("# wf\n")
+        (logs / f"{name}.log").write_text(
+            f"=== {ts} run end: exit=0 ===\n"
+        )
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+
+    env = dict(os.environ, BENCH_HOME=str(bench))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    planned = [ln for ln in proc.stdout.splitlines() if "+ launch" in ln]
+    assert len(planned) == 2                      # two free lanes
+    assert "oxo-flow-older" in planned[0]         # older green outranks newer
+    assert "oxo-flow-newer" in planned[1]
+
+
+def test_bootstrap_cron_block_has_all_five_lines():
+    text = (BENCH_HOST / "bootstrap.sh").read_text()
+    for marker in ("bench-host/publish-bench.sh",
+                   "live-test/lane-supervisor.sh",
+                   "live-test/disk-watchdog.sh",
+                   "bench-host/autolaunch.sh",
+                   "bench-host/sync-repos.sh"):
+        assert f"/bin/bash $BENCH_HOME/site/scripts/{marker}" in text
+
+
 def test_cron_block_targets_repo_scripts(tmp_path):
     """The installed cron block must call scripts from the checkout, so a
     fast-forwarded site updates the deployed behaviour with no re-bootstrap."""

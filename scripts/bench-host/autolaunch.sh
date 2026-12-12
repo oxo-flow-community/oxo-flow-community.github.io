@@ -28,9 +28,12 @@ DRY=0
 [ "${1:-}" = "--dry-run" ] && DRY=1
 MAX_LANES=2
 PROFILE="-j 4 --max-threads 8"
-mkdir -p "$LOG_DIR"
+if [ "$DRY" = 0 ]; then mkdir -p "$LOG_DIR"; fi
 
-log() { echo "$(date -Is) $(hostname) $*" >>"$LOG"; [ "$DRY" = 1 ] && echo "[autolaunch] $*"; return 0; }
+log() {
+  if [ "$DRY" = 1 ]; then echo "[autolaunch] $*"
+  else echo "$(date -Is) $(hostname) $*" >>"$LOG"; fi
+}
 
 running_repos() {
   pgrep -af "bash .*wf-run.sh" 2>/dev/null | while IFS= read -r line; do
@@ -50,7 +53,8 @@ last_verdict_rc() {  # empty when the repo has never run
 }
 
 last_verdict_ts() {  # the "run end" line's ISO timestamp (sorts lexically)
-  grep "run end: exit=" "$RUNS_ROOT/logs/$1.log" 2>/dev/null | tail -1 | awk '{print $1}'
+  # Line shape: "=== <ISO-ts> run end: exit=N ===" — field 2 is the timestamp.
+  grep "run end: exit=" "$RUNS_ROOT/logs/$1.log" 2>/dev/null | tail -1 | awk '{print $2}'
 }
 
 wf_for() {  # echoes the workflow file, or empty when neither convention exists

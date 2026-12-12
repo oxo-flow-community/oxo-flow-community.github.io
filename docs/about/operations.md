@@ -200,8 +200,10 @@ The installed block calls the scripts from the checkout, so fast-forwarding
 
 With the last two lines the bench is fully automatic: `sync-repos.sh` reads
 the catalog (`data/pipelines.json`) hourly and clones/fast-forwards every
-workflow's repo into `runs/repos/` (never deleting anything — run state and
-results are kept), and `autolaunch.sh` drains the queue every five minutes:
+workflow's repo into `runs/repos/` (pre-existing directories are never
+deleted — a failed clone removes only its own partial copy, and a directory
+without `.git` is left untouched for manual inspection), and `autolaunch.sh`
+drains the queue every five minutes:
 never-run repos first, then last-failed, then longest-since-green, at most
 two concurrent runs (the two-lane `flock` is the hard bound), never touching
 parked or already-running repos, never launching a repo whose root has no
