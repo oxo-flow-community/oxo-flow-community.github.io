@@ -373,11 +373,15 @@ exits 1, so the heartbeat goes stale even though `GIT_TIMEOUT` is set.
 *best-effort* call (`fetch`, `rev-parse`, worktree cleanup) aborts the whole
 publish at the first slow response, before the stale-worktree self-heal can run.
 Live on csu-bioinfo-login01, 2026-12-12T17:14:51+08:00: the manual tick died at
-the line-76 `git fetch` and `bench.json` stayed at its previous heartbeat.
+the `git fetch origin bench` call (line 76 at the time of the failure; in the
+current `publish.py` that call sits inside `_publish_locked`) and `bench.json`
+stayed at its previous heartbeat.
 **Fix**: `_git` catches `TimeoutExpired` and returns a synthetic failed result
-(exit 124) when `check=False`, re-raising only when `check=True`; regression
-tests `test_git_timeout_obeys_check_flag` and
-`test_publish_survives_a_timed_out_fetch`.
+(exit 124) when `check=False`, re-raising only when `check=True`; it also decodes
+`TimeoutExpired.stdout`, which CPython leaves as bytes under `text=True`, so a
+partially-answered best-effort call still hands str to its callers. Regression
+tests `test_git_timeout_obeys_check_flag`, `test_timed_out_git_output_is_text`
+and `test_publish_survives_a_timed_out_fetch`.
 
 **Symptom**: every slow tick mints a stale `/tmp/oxo-status-*/worktree` pinned to
 `bench`, so the next tick fails `checkout --orphan` exit 128 (see above) even

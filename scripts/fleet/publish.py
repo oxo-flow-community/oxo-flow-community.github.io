@@ -26,6 +26,17 @@ def auth_header(token: str) -> str:
 GIT_TIMEOUT = 120
 
 
+def _decode(raw):
+    # `TimeoutExpired.stdout`/`.stderr` stay *bytes* even when the call ran with
+    # text=True: CPython builds them in Popen._check_timeout before the decode
+    # that only happens on the normal return path. Handing bytes to callers that
+    # expect str would crash _release_stale_worktrees (split/partition) and
+    # corrupt _remote_sha's --force-with-lease argument.
+    if isinstance(raw, bytes):
+        return raw.decode("utf-8", "replace")
+    return raw
+
+
 def _git(args: list[str], cwd: pathlib.Path, check: bool = True,
          timeout: int = GIT_TIMEOUT):
     # A timeout is a *failure of the git call*, so it must obey `check` like any
@@ -40,7 +51,7 @@ def _git(args: list[str], cwd: pathlib.Path, check: bool = True,
     except subprocess.TimeoutExpired as exc:
         if check:
             raise
-        return subprocess.CompletedProcess(cmd, 124, exc.stdout or "",
+        return subprocess.CompletedProcess(cmd, 124, _decode(exc.stdout) or "",
                                            "git timed out")
 
 

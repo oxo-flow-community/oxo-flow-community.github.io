@@ -398,6 +398,23 @@ def test_git_timeout_obeys_check_flag(monkeypatch):
         publish_git(["fetch", "origin", "bench"], pathlib.Path("."), check=True)
 
 
+def test_timed_out_git_output_is_text(monkeypatch):
+    # CPython leaves TimeoutExpired.stdout as *bytes* even under text=True,
+    # because it is captured before the normal-path decode. A best-effort call
+    # that times out after partial output must still hand str to callers:
+    # bytes here crash _release_stale_worktrees (splitlines/partition) and
+    # corrupt _remote_sha's --force-with-lease argument.
+    def boom(*args, **kwargs):
+        raise subprocess.TimeoutExpired(cmd="git worktree list", timeout=1,
+                                        output=b"worktree /tmp/x\n")
+
+    monkeypatch.setattr("scripts.fleet.publish.subprocess.run", boom)
+    failed = publish_git(["worktree", "list", "--porcelain"], pathlib.Path("."),
+                         check=False)
+    assert failed.returncode == 124
+    assert failed.stdout == "worktree /tmp/x\n"
+
+
 def test_publish_survives_a_timed_out_fetch(tmp_path, monkeypatch):
     # Live defect: `git fetch origin bench` timed out at 120s, the
     # TimeoutExpired escaped `_git(check=False)`, and the tick died before it
