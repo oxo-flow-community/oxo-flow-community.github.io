@@ -509,13 +509,15 @@ def test_autolaunch_env_gate(tmp_path):
         (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
         (shim / "setsid").chmod(0o755)
         env = dict(os.environ, BENCH_HOME=str(bench),
-                   PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+                   PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
+                   BENCH_LAUNCH_ARGS="--max-threads 16")
         proc = subprocess.run(
             ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
             cwd=REPO, env=env, capture_output=True, text=True, check=True,
         )
         if engine_rc == 0:
             assert "--skip-env-setup" in proc.stdout
+            assert "--max-threads 16" in proc.stdout  # budget headroom travels
         else:
             assert "envs not ready" in proc.stdout
             assert "+ launch" not in proc.stdout
