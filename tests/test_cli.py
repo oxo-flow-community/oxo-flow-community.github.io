@@ -375,6 +375,15 @@ def test_publish_recovers_from_stale_worktree(tmp_path):
     # run's worktree and every later publish aborts. Reclaim it instead.
     stale = pathlib.Path(tempfile.mkdtemp(prefix="oxo-status-")) / "worktree"
     _git("worktree", "add", str(stale), "status", cwd=work)
+    # The leftover must genuinely hold the branch: created with `--detach` it
+    # would not, `branch -D` would then succeed on its own, and the final
+    # assertion would pass even with the self-heal removed.
+    assert "branch refs/heads/status" in _git(
+        "worktree", "list", "--porcelain", cwd=work)
+    blocked = subprocess.run(["git", "branch", "-D", "status"], cwd=work,
+                             capture_output=True, text=True)
+    assert blocked.returncode != 0
+    assert "used by worktree" in blocked.stderr
     write_json(tree / "fleet.json", {"schema_version": 2})
     publish_status_tree(tree, "status", "second", cwd=work)
     published = _git("--git-dir", str(origin), "show", "status:fleet.json",
