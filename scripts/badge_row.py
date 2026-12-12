@@ -33,7 +33,7 @@ def strip_static_rating(text: str) -> str:
     """
     text = STATIC_RATING.sub("> ", text, count=1)
     return text.replace("✦ Original — live-tested end-to-end",
-                        "✦ Original — current evidence is in the badges below")
+                        "✦ Original — current evidence is in the badges above")
 
 
 def update_readme(text: str, block: str) -> str:
