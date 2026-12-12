@@ -36,8 +36,10 @@ the graph and commands resolve, a live run proves the tools actually work
 end-to-end. Live-test verdicts are tracked by the community test bench; a workflow drops
 back to **Verified** when a material change invalidates its last live
 evidence, until the next live run re-confirms it.
-Verified status is re-checked when a workflow changes materially — CI runs on
-every push, and the fidelity review is repeated for significant updates.
+Verified status is re-checked by the daily fleet after a material change: the
+surface hash invalidates the old attestation/live evidence immediately, and
+the next fleet run reports the current checks. A repository's own CI is useful
+but is not the fleet's engine check.
 
 ## Getting a workflow listed
 
