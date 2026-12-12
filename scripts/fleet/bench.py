@@ -6,6 +6,17 @@ import pathlib
 import shutil
 
 
+def lane_repo(cwd: str, runs_root: pathlib.Path) -> str | None:
+    # A lane is a wf-run.sh launcher whose cwd is the repo it runs, so the
+    # directory must sit directly under <runs_root>/repos. Matching on the
+    # command line alone also catches shells that merely mention wf-run.sh
+    # (an ssh or cron `bash -c` payload that greps for it); those run in the
+    # home directory and would publish a phantom lane named after it.
+    repos_root = (pathlib.Path(runs_root) / "repos").resolve()
+    path = pathlib.Path(cwd).resolve()
+    return path.name if path.parent == repos_root else None
+
+
 def build_heartbeat(*, now: str, host: str, engine: str | None, state: str,
                     lanes: list[dict], queue: list[str], disk_free_gb: int,
                     load1: float) -> dict:

@@ -4,7 +4,7 @@ import json
 import subprocess
 import sys
 
-from scripts.fleet.bench import build_heartbeat, collect_state
+from scripts.fleet.bench import build_heartbeat, collect_state, lane_repo
 
 
 def test_build_heartbeat_shape():
@@ -33,6 +33,17 @@ def test_collect_state_reads_logs_and_parked(tmp_path):
     assert state["lanes"][0]["rule"] == "quantification::salmon_quant"
     assert state["queue"] == ["r3"]
     assert state["disk_free_gb"] >= 0
+
+
+def test_lane_repo_selects_only_repo_dirs(tmp_path):
+    runs = tmp_path / "runs"
+    (runs / "repos" / "r1").mkdir(parents=True)
+    assert lane_repo(str(runs / "repos" / "r1"), runs) == "r1"
+    # A shell that merely mentions wf-run.sh keeps the home directory as its
+    # cwd; it must not be published as a lane.
+    assert lane_repo(str(tmp_path), runs) is None
+    assert lane_repo(str(runs), runs) is None
+    assert lane_repo(str(runs / "repos" / "r1" / "sub"), runs) is None
 
 
 def test_publish_bench_script_runs_directly():
