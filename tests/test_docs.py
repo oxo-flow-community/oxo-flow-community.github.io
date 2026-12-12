@@ -134,3 +134,19 @@ def test_pipeline_static_rating_is_neutral_until_fleet():
     assert "ox-rating-pending" in page
     js = pathlib.Path("docs/javascripts/fleet-status.js").read_text()
     assert 'classList.remove("ox-rating-pending")' in js
+
+
+def test_attestation_sources_match_registry_sources():
+    import json
+    registry = {p["name"]: p for p in json.loads(
+        pathlib.Path("data/pipelines.json").read_text())}
+    entries = json.loads(
+        pathlib.Path("data/attestations.json").read_text())["entries"]
+    mismatches = []
+    for name, entry in entries.items():
+        source = entry.get("source") or {}
+        registry_source = registry.get(name, {}).get("source") or {}
+        for field in ("repo", "url", "tag", "sha"):
+            if source.get(field) != registry_source.get(field):
+                mismatches.append(f"{name}.{field}")
+    assert mismatches == []
