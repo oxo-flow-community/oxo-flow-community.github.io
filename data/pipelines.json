@@ -1145,7 +1145,7 @@
   "not_applicable": [
    "kaiju — taxonomic profiling with kaiju; not portable: the process is absent from upstream nf-core/mag 5.5.0 entirely (removed upstream), so there is no module script to translate",
    "diamond — taxonomic profiling with diamond; upstream 5.5.0 has no standalone diamond profiling process — the only diamond reference is an optional `diamond_table` input the CAT/BAT modules accept but the upstream workflow never supplies, so there is no user-facing diamond feature to port",
-   "nf-core boilerplate files (pipeline_summary/methods_description) — not part of the analysis. Not"
+   "nf-core boilerplate files (pipeline_summary/methods_description) — not part of the analysis; the versions.yml half is covered by the engine-native `oxo-flow report --versions-yml` export"
   ],
   "workflowhub": {
    "id": 2281,
@@ -1154,10 +1154,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2281.1"
   },
   "repo_head": {
-   "sha": "bdb38193d3935c245519c46d8276d9468e41a84f",
+   "sha": "a6a0e06b883b908d9d85cdfb81ca620f30929411",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-ampliseq",

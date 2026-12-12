@@ -150,3 +150,12 @@ def test_attestation_sources_match_registry_sources():
             if source.get(field) != registry_source.get(field):
                 mismatches.append(f"{name}.{field}")
     assert mismatches == []
+
+
+def test_fidelity_relative_anchors_point_at_source_repo():
+    from scripts.generate import fidelity_links
+    text = "see [Multi-lane merging](#multi-lane-merging) and [x](#known-divergences)"
+    assert fidelity_links(text, "https://github.com/o/r") == (
+        "see [Multi-lane merging](https://github.com/o/r#multi-lane-merging) "
+        "and [x](https://github.com/o/r#known-divergences)")
+    assert fidelity_links("no links", "https://github.com/o/r") == "no links"

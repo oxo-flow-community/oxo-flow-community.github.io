@@ -20,7 +20,10 @@ import pathlib
 import re
 import sys
 
-from param_fallbacks import fallback_description
+try:
+    from param_fallbacks import fallback_description
+except ModuleNotFoundError:  # imported as scripts.generate (tests)
+    from scripts.param_fallbacks import fallback_description
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "pipelines.json"
@@ -700,6 +703,18 @@ def dag_section(p: dict, configs: dict) -> list[str]:
     ]
 
 
+def fidelity_links(markdown: str | None, repo_url: str | None) -> str:
+    """Point README-relative anchors in the copied fidelity block at the
+    source repository — the site page does not reproduce those README
+    sections, so ``(#anchor)`` links would dead-end here."""
+    if not markdown:
+        return ""
+    if not repo_url:
+        return markdown
+    return re.sub(r"\]\(#([^)]+)\)",
+                  lambda m: f"]({repo_url}#{m.group(1)})", markdown)
+
+
 def make_page(p: dict, configs: dict) -> str:
     src = p.get("source") or {}
     scope = "\n".join(f"- {s}" for s in p.get("scope", []))
@@ -708,7 +723,7 @@ def make_page(p: dict, configs: dict) -> str:
     # deliberate non-goals (Traitome/oxo-flow#267 bucket D) — shown under a
     # separate heading so excluded reads as "genuinely blocked/missing".
     not_applicable = "\n".join(f"- {s}" for s in p.get("not_applicable", []))
-    fidelity = p.get("fidelity_md")
+    fidelity = fidelity_links(p.get("fidelity_md"), p.get("repo_url"))
     # Section-presence flags for the section tabs — must mirror exactly the
     # gates used below for the Parameters table, the Workflow graph and the
     # semantic card, so no tab ever links to an unrendered heading.
