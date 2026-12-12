@@ -22,7 +22,7 @@ description: ERV / transposable-element quantification with four tools on one an
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">transcriptomics</span></div>
 <div class="ox-kv"><span class="k">Source</span><span class="v"><a href="https://github.com/SunPast/ERV-pipeline">SunPast/ERV-pipeline</a></span></div>
-<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@02ae748</code></span></div>
+<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@77cf1ec</code></span></div>
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-11-05</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="star">star</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="subread">subread</span><span class="tchip ox-more-item" title="bedtools">bedtools</span><span class="tchip ox-more-item" title="ervmap">ervmap</span><span class="tchip ox-more-item" title="telescope">telescope</span><span class="tchip ox-more-item" title="tetranscripts">tetranscripts</span><span class="tchip ox-more-item" title="squire">squire</span><span class="tchip ox-more-item" title="python">python</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+8</button></div></div>
@@ -112,11 +112,12 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - import_external_gene_counts
 - export_standard
 - squire_map
+- annotation_check
 
 ## Links
 
 - Repository: [oxo-flow-erv](https://github.com/oxo-flow-community/oxo-flow-erv)
-- Upstream: [SunPast/ERV-pipeline](https://github.com/SunPast/ERV-pipeline) @ `main@02ae748`
+- Upstream: [SunPast/ERV-pipeline](https://github.com/SunPast/ERV-pipeline) @ `main@77cf1ec`
 - License: Apache-2.0 (this workflow) · MIT (upstream)
 
 Created on 2026-11-05 — this entry may lag behind upstream releases. See the repository's NOTICE for full attribution.
