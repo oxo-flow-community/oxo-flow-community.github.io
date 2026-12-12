@@ -340,6 +340,30 @@ its siblings; the ✗ of the *visible* repo is a decoy.
 **Fix**: re-check crontab after every reboot; treat it as part of
 server bring-up.
 
+**Symptom**: the bench heartbeat stops updating and the publisher log shows
+`git checkout --orphan bench` exit 128 on every tick
+(`cannot force update the branch ... used by worktree ...`).
+**Root cause**: a publisher killed between `worktree add` and its `finally:`
+cleanup leaves its `/tmp/oxo-status-*/worktree` holding the target branch; the
+next run's `git branch -D` then refuses, and `--orphan` cannot recover. `/tmp`
+is node-local, so it is a per-login-node trap and only an operator clearing the
+directory heals it.
+**Fix**: `publish_status_tree` reclaims stale worktrees before rewriting the
+branch (`worktree remove --force` for any that is gone or lives under the temp
+dir, then `worktree prune`). Live on csu-bioinfo-login01, 2026-12-12: after
+`rm -rf /tmp/oxo-status-4l7wazay && git worktree prune` the same wrapper run
+returned exit 0.
+
+**Symptom**: the bench publisher's cron ticks log `another publisher holds the
+lock; skipping` for many minutes and the heartbeat goes stale, while the pid
+that holds the lock shows `git push` in state `S` on a half-open connection.
+**Root cause**: GitHub egress from the bench host is intermittent; a bare
+`git push` inherits no timeout, so one stalled connection holds the publish lock
+indefinitely and starves every later tick.
+**Fix**: bound every git call (`GIT_TIMEOUT` in `scripts/fleet/publish.py`) and
+wrap the host-side publisher in `timeout`; keep the lock so two publishers never
+interleave.
+
 **Symptom**: pkill/pgrep commands kill the SSH session itself
 (exit 255).
 **Root cause**: `-f` patterns match the invoking shell's own command

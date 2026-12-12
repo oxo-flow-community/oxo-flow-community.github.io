@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import pathlib
 import subprocess
+import tempfile
 
 import pytest
 
@@ -359,6 +360,24 @@ def test_publish_force_single_commit_and_removal(tmp_path):
     publish_status_tree(tree, "status", "third", cwd=work)
     after = _git("--git-dir", str(origin), "rev-parse", "status", cwd=work)
     assert before == after
+
+
+def test_publish_recovers_from_stale_worktree(tmp_path):
+    origin, work = _make_remote(tmp_path)
+    tree = tmp_path / "tree"
+    write_json(tree / "fleet.json", {"schema_version": 1})
+    publish_status_tree(tree, "status", "first", cwd=work)
+    # A publisher killed between `worktree add` and its cleanup leaves a temp
+    # worktree holding the target branch, so `branch -D` fails from the next
+    # run's worktree and every later publish aborts. Reclaim it instead.
+    stale = pathlib.Path(tempfile.mkdtemp(prefix="oxo-status-")) / "worktree"
+    _git("worktree", "add", str(stale), "status", cwd=work)
+    write_json(tree / "fleet.json", {"schema_version": 2})
+    publish_status_tree(tree, "status", "second", cwd=work)
+    published = _git("--git-dir", str(origin), "show", "status:fleet.json",
+                     cwd=work)
+    assert json.loads(published) == {"schema_version": 2}
+    assert str(stale) not in _git("worktree", "list", cwd=work)
 
 
 def test_auth_header_shape():

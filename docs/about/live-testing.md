@@ -221,6 +221,15 @@ free disk. The heartbeat is operational state, not evidence: a stale heartbeat i
 displayed as offline, and live evidence still comes from the committed per-workflow
 evidence pair.
 
+Exactly one publisher per host: a shared lock (`flock` on a file under the runs
+root) serializes ticks so two cron invocations cannot interleave their pushes,
+and a host-side `timeout` plus the publisher's own `GIT_TIMEOUT` keep one stalled
+`git push` from holding that lock forever — egress from a bench host is
+intermittent, so an unbounded push would silence the heartbeat for hours. For the
+same reason the publisher reclaims its own stale worktrees before rewriting the
+branch; a `git checkout --orphan` failure repeating on every tick means a killed
+publisher left a worktree behind (see the failure catalog).
+
 To check the token and publisher without touching the real `bench` branch, run the
 manual `bench-check.yml` workflow. It publishes a throwaway heartbeat, reads it back
 and deletes the probe branch. It proves token/publisher readiness, not that the

@@ -13,9 +13,51 @@ def auth_header(token: str) -> str:
     return f"AUTHORIZATION: basic {encoded}"
 
 
-def _git(args: list[str], cwd: pathlib.Path, check: bool = True):
+# GitHub egress from a bench host is intermittent and a `git push` can block on
+# a half-open TCP connection indefinitely. `publish-bench.py` runs from cron, so
+# one stalled push would hold the host's publish lock and starve every later
+# tick; every git call therefore carries a wall-clock bound.
+GIT_TIMEOUT = 120
+
+
+def _git(args: list[str], cwd: pathlib.Path, check: bool = True,
+         timeout: int = GIT_TIMEOUT):
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True,
-                          text=True, check=check)
+                          text=True, check=check, timeout=timeout)
+
+
+def _release_stale_worktrees(repo_root: pathlib.Path, branch: str,
+                             keep: pathlib.Path) -> None:
+    # A publisher killed between `worktree add` and its cleanup leaves a temp
+    # worktree with the target branch checked out. The next run's
+    # `branch -D <branch>` then fails ("cannot force update the branch used by
+    # worktree ...") and `checkout --orphan` exits 128 on every tick until an
+    # operator clears it by hand. Reclaim those leftovers first: a worktree is
+    # stale when it is not the one we just made and either its directory is gone
+    # or it sits in the system temp dir, where our own worktrees are created.
+    proc = _git(["worktree", "list", "--porcelain"], repo_root, check=False)
+    temp_root = pathlib.Path(tempfile.gettempdir()).resolve()
+    block: dict[str, str] = {}
+
+    def stale(item: dict[str, str]) -> bool:
+        target = item.get("worktree")
+        if not target or target == str(keep):
+            return False
+        if not pathlib.Path(target).exists():
+            return True
+        in_temp = temp_root in pathlib.Path(target).resolve().parents
+        return in_temp and item.get("branch") == f"refs/heads/{branch}"
+
+    for line in [*proc.stdout.splitlines(), ""]:
+        if not line.strip():
+            if block and stale(block):
+                _git(["worktree", "remove", "--force", block["worktree"]],
+                     repo_root, check=False, timeout=30)
+            block = {}
+            continue
+        key, _, value = line.partition(" ")
+        block[key.strip()] = value.strip()
+    _git(["worktree", "prune"], repo_root, check=False, timeout=30)
 
 
 def _remote_sha(repo_root: pathlib.Path, branch: str) -> str | None:
@@ -39,6 +81,7 @@ def publish_status_tree(status_dir: pathlib.Path, branch: str, message: str,
             _git(["checkout", "-B", branch, f"origin/{branch}"], worktree)
         else:
             # One root commit per publish when force=True: no history growth.
+            _release_stale_worktrees(repo_root, branch, worktree)
             _git(["branch", "-D", branch], worktree, check=False)
             _git(["checkout", "--orphan", branch], worktree)
         for child in worktree.iterdir():
