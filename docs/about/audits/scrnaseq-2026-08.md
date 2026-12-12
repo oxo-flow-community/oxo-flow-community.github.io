@@ -6,7 +6,7 @@ description: "Historical 2026-08 audit — scrnaseq completeness audit (2026-08-
 # scrnaseq completeness audit (2026-08-21)
 
 > **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
-> [catalog](/pipelines/) and [status page](/status/).
+> [catalog](../../pipelines/index.md) and [status page](../../status.md).
 
 Upstream: nf-core/scrnaseq @ 4.2.0 · Port: `oxo-flow-scrnaseq` (23 rules,
 cellranger-based path, live-verified).

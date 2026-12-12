@@ -6,7 +6,7 @@ description: Pooled CRISPR perturbation analysis with Seurat Mixscape — a snak
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Pooled CRISPR perturbation analysis with Seurat Mixscape</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-mixscape" data-rating-coverage="full-line">✔ Live-tested · full-line</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">crispr</span><span class="ox-tag">scrna-seq</span><span class="ox-tag">mixscape</span><span class="ox-tag">perturbation</span><span class="ox-tag">seurat</span><span class="ox-tag">snakemake</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-mixscape" data-rating-coverage="full-line">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">crispr</span><span class="ox-tag">scrna-seq</span><span class="ox-tag">mixscape</span><span class="ox-tag">perturbation</span><span class="ox-tag">seurat</span><span class="ox-tag">snakemake</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-mixscape" data-fleet-mode="full"></div>
 <p class="ox-desc">Pooled CRISPR perturbation analysis (scCRISPR-seq / CROP-seq / Perturb-seq) with Seurat Mixscape: per-cell perturbation signatures (CalcPerturbSig), perturbed vs. non-perturbed classification (RunMixscape), LDA + UMAP projection of the perturbed subset, the full visualization suite (classification statistics, perturbation-score density, posterior-probability and optional antibody-expression violin plots), and reproducibility exports (exact conda envs, runtime config, annotation file). Input is one processed Seurat object per sample.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -15,7 +15,7 @@ description: Pooled CRISPR perturbation analysis with Seurat Mixscape — a snak
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-mixscape" data-rating-style="text" data-rating-coverage="full-line">✔ Live-tested · full-line</span></span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-mixscape" data-rating-style="text" data-rating-coverage="full-line">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">7</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="mixscape 8 CPUs / 32 GB; lda, visualize 1 CPU / 32 GB each; export rules 1 CPU / 1 GB">mixscape 8 CPUs / 32 GB; lda, visualize 1 CPU / 32 GB each; e…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>

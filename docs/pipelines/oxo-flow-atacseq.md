@@ -6,7 +6,7 @@ description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomi
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>ATAC-seq: peak calling and QC</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-atacseq">✔ Live-tested</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">atac-seq</span><span class="ox-tag">peaks</span><span class="ox-tag">epigenomics</span><span class="ox-tag">single-end</span><span class="ox-tag">paired-end</span><span class="ox-tag">qc</span></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-atacseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">atac-seq</span><span class="ox-tag">peaks</span><span class="ox-tag">epigenomics</span><span class="ox-tag">single-end</span><span class="ox-tag">paired-end</span><span class="ox-tag">qc</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-atacseq" data-fleet-mode="full"></div>
 <p class="ox-desc">ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report. Default plan is the upstream single-end aligner=bwa main path (15 rules); when-gated branches port the paired-end path, Bowtie2/Chromap/STAR aligners, reference preparation, khmer genome-size auto-estimation (config.macs_gsize = &quot;&quot;), mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV and R QC plots (28 further rules), and the merged-replicate analysis over _REP\d+ sample groups (49 total).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -15,7 +15,7 @@ description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomi
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-atacseq" data-rating-style="text">✔ Live-tested</span></span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-atacseq" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">49</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule">up to 12 CPUs / 72 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>

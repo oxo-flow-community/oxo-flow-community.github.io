@@ -6,7 +6,7 @@ description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUS
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUST4)</h1>
-<div class="ox-page-badges"><span class="ox-badge " data-rating-badge="oxo-flow-immune-repertoire">☆ Community</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">immune-repertoire</span><span class="ox-tag">TCR</span><span class="ox-tag">BCR</span><span class="ox-tag">CDR3</span><span class="ox-tag">MiXCR</span><span class="ox-tag">TRUST4</span><span class="ox-tag ox-more-item">TCGA</span><span class="ox-tag ox-more-item">RNA-seq</span><span class="ox-tag ox-more-item">AIRR</span><span class="ox-tag ox-more-item">clonotypes</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-immune-repertoire">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">immune-repertoire</span><span class="ox-tag">TCR</span><span class="ox-tag">BCR</span><span class="ox-tag">CDR3</span><span class="ox-tag">MiXCR</span><span class="ox-tag">TRUST4</span><span class="ox-tag ox-more-item">TCGA</span><span class="ox-tag ox-more-item">RNA-seq</span><span class="ox-tag ox-more-item">AIRR</span><span class="ox-tag ox-more-item">clonotypes</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-immune-repertoire" data-fleet-mode="full"></div>
 <p class="ox-desc">Reproducible extraction of TCR/BCR clonotypes from TCGA bulk RNA-seq BAMs with MiXCR and TRUST4, normalized into per-sample AIRR/unified tables plus repertoire metrics. Designed for Slurm clusters with a reference genome.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -15,7 +15,7 @@ description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUS
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v"><span data-rating-badge="oxo-flow-immune-repertoire" data-rating-style="text">☆ Community</span></span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-immune-repertoire" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">—</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="4 CPUs / 48 GB per mixcr rule, 4 CPUs / 24 GB per trust4 rule; production runs 5 rules per node (20 CPUs, &lt;=48 GB each)">4 CPUs / 48 GB per mixcr rule, 4 CPUs / 24 GB per trust4 rule…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>

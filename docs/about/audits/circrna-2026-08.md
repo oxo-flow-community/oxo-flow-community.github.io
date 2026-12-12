@@ -6,7 +6,7 @@ description: "Historical 2026-08 audit — circrna live audit (2026-08-23) — O
 # circrna live audit (2026-08-23)
 
 > **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
-> [catalog](/pipelines/) and [status page](/status/).
+> [catalog](../../pipelines/index.md) and [status page](../../status.md).
 
 Original workflow (not an upstream port) · Repo: `oxo-flow-circrna`
 (Traitome org, entry file `circrna.oxoflow`) · Rating:

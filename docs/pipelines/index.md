@@ -22,7 +22,7 @@ engine; search by name, tool, tag, or description.
 <div class="ox-filter" id="ox-chips" role="group" aria-label="Workflow filters"></div>
 <p class="ox-mono" id="ox-count" role="status"></p>
 <div class="ox-fleet-summary" data-fleet-mode="summary"></div>
-<div id="ox-all" class="ox-cards"><noscript><p class="ox-empty">The interactive catalog needs JavaScript — the workflows and their run notes are linked from the navigation.</p></noscript></div>
+<div id="ox-all" class="ox-cards"><noscript><p class="ox-empty">The interactive catalog needs JavaScript. The machine-readable snapshot is at <a href="https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/fleet.json">status/fleet.json</a>; each entry links to its per-workflow JSON.</p></noscript></div>
 <div id="ox-empty" class="ox-empty" hidden>
   no workflows match — clear a filter to widen the search
 </div>

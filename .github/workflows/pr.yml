@@ -31,7 +31,7 @@ jobs:
           # which breaks the build on every push. Keep the build noisy but
           # publish: the real gates are the drift check above (missing
           # content fails) and the page-presence / live-200 checks below.
-          mkdocs build
+          mkdocs build --strict
 
   tests:
     runs-on: ubuntu-latest

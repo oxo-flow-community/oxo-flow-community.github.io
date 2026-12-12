@@ -26,16 +26,17 @@ tags. Domains and tags are searchable on the [catalog page](../pipelines/index.m
 
 | Rating | Badge | Requirements |
 |---|---|---|
-| **Live-tested** | ✔ | Everything **Verified** requires, PLUS a real end-to-end execution on reference data with the released engine: exit 0, every rule completed, report snapshot written. Live evidence is the strongest proof a workflow actually runs. |
-| **Verified** | ★ | Official or community-team maintained; every rule pinned to a tool version; `validate` and `dry-run` green in CI; ports additionally carry a complete fidelity table and have passed rule-by-rule review against the source. |
-| **Dry-run verified** | ◆ | Maintained like Verified, `validate` and `dry-run` green in CI with the released engine, but no full end-to-end run yet on reference data; the middle rung between ★ and ☆. |
-| **Community** | ☆ | Public repository; the workflow validates with the released oxo-flow engine; installation and usage documented; maintained by its author. |
+| **Live-tested** | ✔ | Everything **Verified** requires, PLUS a real end-to-end execution on reference data with the released or pinned engine: exit 0, every rule completed, report snapshot written. Live evidence is the strongest proof a workflow actually runs. |
+| **Verified** | ★ | Official or community-team maintained; every rule pinned to a tool version; `validate` and `dry-run` green in the daily fleet (released or pinned engine); ports additionally carry a complete fidelity table and have passed rule-by-rule review against the source. |
+| **Dry-run verified** | ◆ | Maintained like Verified, `validate` and `dry-run` green in the daily fleet, but no full end-to-end run yet on reference data; the middle rung between ★ and ☆. |
+| **Community** | ☆ | Public repository; the workflow validates with the fleet engine; installation and usage documented; maintained by its author. |
 
 The badge is an **evidence ladder**, not a quality judgement: `dry-run` proves
 the graph and commands resolve, a live run proves the tools actually work
-end-to-end. Live-test verdicts are tracked by the community test bench; a workflow drops
-back to **Verified** when a material change invalidates its last live
-evidence, until the next live run re-confirms it.
+end-to-end. Live-test verdicts are tracked by the community test bench. A
+material change invalidates the surface-bound attestation **and** live evidence;
+the derived rating falls back to **Community** until the new surface is
+reviewed/re-attested (or live-tested again).
 Verified status is re-checked by the daily fleet after a material change: the
 surface hash invalidates the old attestation/live evidence immediately, and
 the next fleet run reports the current checks. A repository's own CI is useful
@@ -49,14 +50,14 @@ To list a workflow that lives **in your own repository**:
 
 1. Make sure it validates and dry-runs with the released oxo-flow engine and
    documents installation and usage in its README.
-2. Add one registry entry with the workflow's metadata (see an existing entry
+2. Add one registry entry with the catalog metadata (see an existing entry
    for the schema — name, title, origin, domain, tags, tools, rule count,
    installation notes, repository URL, license).
-3. Open a pull request to this repository. Entries are checked with
-   `validate` + `dry-run` before they are merged; after merge the fleet adds
-   the workflow to its matrix and publishes checks, status and badges. The
-   full checklist (attestation, engine pin, first fleet run) is in
-   [Operating the catalog](operations.md#add-a-workflow).
+3. Open a pull request to this repository. PR CI checks the registry schema
+   and quickstart; run `test/run.sh` (and ideally the fleet's `validate` +
+   `dry-run`) locally before merging. After merge the fleet adds the workflow
+   to its matrix and publishes checks, status and badges. The full checklist
+   is in [Operating the catalog](operations.md#add-a-workflow).
 
 Workflows the community team maintains directly live in the
 [oxo-flow-community organization](https://github.com/oxo-flow-community)
@@ -144,8 +145,9 @@ visibly distinct from a fresh pass.
 Ratings are derived from evidence by an executable policy: an attestation is valid
 only for the workflow surface it reviewed, a material workflow change invalidates live
 evidence, and a failed check demotes the derived rating without hiding the last
-committed one. The policy is **active** (`data/attestations.json`): the site and the
-badge JSON use the derived value, while `/status/` keeps the registry value visible
-when the two differ. The executable details are in
+committed one. The policy is **active** (`data/attestations.json`): the badge JSON is also
+derived, and sync may align the registry value; the site always uses the derived
+value regardless of policy, while `/status/` keeps the registry value visible when
+the two differ. The executable details are in
 [Architecture](architecture.md); the maintainer checklist is in
 [Operating the catalog](operations.md).

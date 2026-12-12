@@ -5,6 +5,9 @@ description: 24h full-campaign summary (2026-08-23) — One-round live re-verifi
 
 # 24h full-campaign summary (2026-08-23)
 
+> **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
+> [catalog](../../pipelines/index.md) and [status page](../../status.md).
+
 One-round live re-verification of **all 24 workflow repos** against the
 latest engine main (post-v0.14.1) on tx-ubuntu + bioinfo-wsx. Every
 verdict below is a REAL CLI run, not a dry-run — checkpoints were

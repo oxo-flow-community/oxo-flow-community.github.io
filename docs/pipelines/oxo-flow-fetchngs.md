@@ -6,7 +6,7 @@ description: "Fetching public sequencing data: FastQ download, metadata and samp
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Fetching public sequencing data: FastQ download, metadata and samplesheets</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--star" data-rating-badge="oxo-flow-fetchngs">★ Verified</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">sra</span><span class="ox-tag">ena</span><span class="ox-tag">ddbj</span><span class="ox-tag">geo</span><span class="ox-tag">fetch</span><span class="ox-tag">fastq-download</span><span class="ox-tag ox-more-item">samplesheet</span><span class="ox-tag ox-more-item">nf-core</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-fetchngs">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">sra</span><span class="ox-tag">ena</span><span class="ox-tag">ddbj</span><span class="ox-tag">geo</span><span class="ox-tag">fetch</span><span class="ox-tag">fastq-download</span><span class="ox-tag ox-more-item">samplesheet</span><span class="ox-tag ox-more-item">nf-core</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-fetchngs" data-fleet-mode="full"></div>
 <p class="ox-desc">Fetch metadata and raw FastQ files from public sequence databases (SRA/ENA/DDBJ/GEO). Given a list of database identifiers — run accessions (SRR/ERR/DRR), experiments, studies, biosamples or GEO series — the pipeline retrieves the ENA run metadata, downloads the FastQ files over FTP, validates every download against its ENA md5 sum, and auto-creates a samplesheet plus sample id-mappings and a MultiQC mappings config, ready for downstream nf-core pipelines such as rnaseq, atacseq or taxprofiler.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -15,7 +15,7 @@ description: "Fetching public sequencing data: FastQ download, metadata and samp
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v"><span data-rating-badge="oxo-flow-fetchngs" data-rating-style="text">★ Verified</span></span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-fetchngs" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">17</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 2 CPUs / 12 GB per rule (download)">up to 2 CPUs / 12 GB per rule (download)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>

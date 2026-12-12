@@ -6,8 +6,8 @@ description: "The community porting playbook: toolchain facts, the porting workf
 
 **Porting Nextflow (nf-core DSL2) and Snakemake workflows to oxo-flow v0.12.0 TOML repositories.**
 
-Version: 1.3 (2026-08-15)
-Engine target: oxo-flow **0.12.0** (pin this; format features below are the 0.11.0+ surface)
+Version: 1.3 (2026-08-15; historical)
+Engine target: oxo-flow **0.12.0** (do not pin new work to this; the current fleet uses 0.35.x with explicit compatibility pins)
 Audience: ~20 parallel porting agents, each owning one workflow port.
 
 v1.1 (TCASIA port, #24): `{log}` is metadata-only (never a shell

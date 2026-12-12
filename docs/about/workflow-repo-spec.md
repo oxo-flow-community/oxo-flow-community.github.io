@@ -41,6 +41,18 @@ oxo-flow-<name>/
   site's "Try it" panel relies on). Test files mirroring it live in
   `test/fixtures/`.
 
+### Entry resolution
+
+The fleet resolves a workflow's entry in this order:
+
+1. the registry/metadata `entry` field, if present and safe;
+2. `main.oxoflow` at the repository root;
+3. the first root-level `*.oxoflow` other than `main.oxoflow`, sorted;
+4. the first `workflow/*.oxoflow`, sorted.
+
+A declared entry that is missing is an error, not a fallback. Document the chosen
+entry in `metadata.json` when it is not `main.oxoflow`.
+
 ### `test/fixtures`
 
 Tiny synthetic inputs (a few KB — never real datasets except small
@@ -58,29 +70,30 @@ The path is what the site's "Try it" note points at.
 | `origin` | ✅ | `port` \| `original` \| `curated` |
 | `rating` | — | Ignored by the fleet. Do not declare an effective rating here; the fleet derives it from checks, attestations and live evidence. The registry may keep a historical value for audit. |
 | `coverage` | — | `full-line` \| `default-path` (ports) |
-| `engine` | ports only | `nextflow` \| `snakemake` (source engine); originals omit it |
+| `engine` | optional | `nextflow` \| `snakemake` for ports; originals may use `oxo-flow` or omit it |
 | `source` | ports only | `{repo, url, tag, sha, license}` |
 | `created` | ✅ | catalog date `YYYY-MM-DD` |
 | `domain` | ✅ | one primary domain (see catalog list) |
 | `tags` | ✅ | free-form searchable tags, kebab-case, lowercase |
 | `tools` | ✅ | pinned tools (the glance card shows 2 + an expandable “+N”; catalog cards show 2 + “+N” with the rest in the tooltip) |
-| `rule_count` | ✅ | engine `graph` node count of `main.oxoflow` |
+| `rule_count` | ✅ | engine `graph` node count of the resolved entry file; verify after rule changes (CI does not recompute it) |
 | `scope` / `excluded` | ✅ | ported-in vs genuinely blocked upstream items |
 | `installation` | ✅ | `{engine: "oxo-flow >= X.Y.Z", toolchain, requirements[]}` |
-| `repo_url` | ✅ | `https://github.com/oxo-flow-community/<name>` |
+| `repo_url` | ✅ | public GitHub URL; the repo may live outside the oxo-flow-community organization |
 | `license` | ✅ | workflow license |
 | `upstream_license` | — | source license (ports) |
 
 **Consistency rules**
 
-1. `title`/`domain`/`tags` on the site cards come from `metadata.json`.
-   Update the file, re-run `scripts/regen-configs.py` + `scripts/generate.py`
-   in the site repo, commit the generated pages in the same PR. If the change
-   touches the workflow surface, expect the old attestation and live evidence
-   to be invalid until re-reviewed.
-2. `rule_count` must equal `oxo-flow graph`'s node count of the staged
-   `main.oxoflow` — the site's regen script re-derives DAGs from the staged
-   copy of the repo, so a drift means the staged copy is stale.
+1. `title`/`description` are repository facts; `domain`, `tags`, `created`,
+   `coverage`, `quickstart` and review notes are registry editorial fields and
+   are **not** copied from `metadata.json`. Update the appropriate side, re-run
+   `scripts/regen-configs.py` + `scripts/generate.py`, and commit the generated
+   pages in the same PR. If the change touches the workflow surface, expect the
+   old attestation and live evidence to be invalid until re-reviewed.
+2. `rule_count` must equal `oxo-flow graph`'s node count of the resolved entry
+   file. The fleet records the verified count under `surface.rule_count`; use it
+   (or a local `oxo-flow graph`) to refresh the registry. This is not a CI gate.
 3. Semantic overviews (`scripts/semantic_maps/oxo-flow-<name>.md`)
    name only **real rules of the current workflow** — this is machine-gated
    (any unknown name fails regeneration). When rules change, update both the
@@ -111,8 +124,9 @@ The path is what the site's "Try it" note points at.
    [operations runbook](operations.md#add-a-workflow).
 4. Add the **Semantic overview** text (English, rule-name-verified) —
    see the paradigm files in `scripts/semantic_maps/`.
-5. CI gate: `validate` + `dry-run` must pass; for `live-verified`, attach
-   the live-test evidence in the repo (see
+5. Pre-merge gate: run `test/run.sh` (`validate` + `lint` + `dry-run`) locally;
+   PR CI checks the catalog schema, and the post-merge fleet runs the engine
+   checks. For the live-tested rung, commit the evidence pair in the repo (see
    [live-testing.md](live-testing.md)).
 6. **Updates**: bump `metadata.json` (tag/sha, created, scope) and the
    README fidelity notes together; the semantic overview must be updated

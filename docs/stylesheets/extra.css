@@ -670,6 +670,13 @@ a.ox-cta:hover {
   font-weight: 600;
 }
 
+.ox-badge--pending,
+.ox-rating-pending {
+  color: var(--muted);
+  border-style: dashed;
+  font-weight: 400;
+}
+.ox-rating-pending { font-style: italic; }
 .ox-badge--bad {
   color: #b42318;
   border-color: color-mix(in srgb, #b42318 35%, var(--edge));
@@ -677,7 +684,14 @@ a.ox-cta:hover {
   font-weight: 600;
 }
 
-[data-md-color-scheme="slate"] .ox-badge--bad { color: #ff9a91; }
+[data-md-color-scheme="slate"] .ox-badge--pending,
+.ox-rating-pending {
+  color: var(--muted);
+  border-style: dashed;
+  font-weight: 400;
+}
+.ox-rating-pending { font-style: italic; }
+.ox-badge--bad { color: #ff9a91; }
 
 .ox-badge--origin {
   border-style: dashed;

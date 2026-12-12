@@ -6,7 +6,7 @@ description: Paired-end RNA-seq alignment and four-caller alternative-splicing a
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Paired-end RNA-seq alignment and four-caller alternative-splicing analysis</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--live" data-rating-badge="oxo-flow-tcasia" data-rating-coverage="full-line">✔ Live-tested · full-line</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">alternative-splicing</span><span class="ox-tag">rna-seq</span><span class="ox-tag">rmats</span><span class="ox-tag">majiq</span><span class="ox-tag">suppa2</span><span class="ox-tag">spladder</span><span class="ox-tag ox-more-item">star</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-tcasia" data-rating-coverage="full-line">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">alternative-splicing</span><span class="ox-tag">rna-seq</span><span class="ox-tag">rmats</span><span class="ox-tag">majiq</span><span class="ox-tag">suppa2</span><span class="ox-tag">spladder</span><span class="ox-tag ox-more-item">star</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-tcasia" data-fleet-mode="full"></div>
 <p class="ox-desc">Paired-end RNA-seq from FASTQ to per-sample alternative-splicing calls: reads are trimmed with fastp, aligned with two-pass STAR and counted per gene with featureCounts; each sample&#x27;s splicing is then quantified independently with four callers — rMATS, MAJIQ (with Voila export), SUPPA2 (via Salmon transcript quantification) and SplAdder. The alignment and AS-calling stages are one chained DAG (run one stage with -t alignment / -t as_calling).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -15,7 +15,7 @@ description: Paired-end RNA-seq alignment and four-caller alternative-splicing a
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span data-rating-badge="oxo-flow-tcasia" data-rating-style="text" data-rating-coverage="full-line">✔ Live-tested · full-line</span></span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-tcasia" data-rating-style="text" data-rating-coverage="full-line">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">17</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 10 threads per rule (STAR / rMATS)">up to 10 threads per rule (STAR / rMATS)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>

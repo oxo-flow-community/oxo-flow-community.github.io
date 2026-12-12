@@ -122,3 +122,12 @@ def test_attestation_policy_is_active_and_enrichment_attested():
     enrichment = data["entries"]["oxo-flow-enrichment"]
     assert enrichment["reviewed_commit"]
     assert enrichment["surface_hash"].startswith("sha256:")
+
+
+def test_pipeline_static_rating_is_neutral_until_fleet():
+    page = pathlib.Path("docs/pipelines/oxo-flow-rnaseq.md").read_text()
+    assert "ox-badge--pending" in page
+    assert "Fleet evidence …" in page
+    assert "ox-rating-pending" in page
+    js = pathlib.Path("docs/javascripts/fleet-status.js").read_text()
+    assert 'classList.remove("ox-rating-pending")' in js

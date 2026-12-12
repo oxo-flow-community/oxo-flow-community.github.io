@@ -62,6 +62,7 @@
     const tier = rating.derived || rating.registry || "community";
     const failing = entry.health === "failing";
     const coverage = el.getAttribute("data-rating-coverage") || "";
+    el.classList.remove("ox-rating-pending");
     const [label, cls] = TIER[tier] || TIER.community;
     el.textContent = failing
       ? "✘ Failing"

@@ -185,7 +185,8 @@ def _ensure_engine(gh, version: str, engine_dir: str | pathlib.Path):
 
 def seed_attestations(registry: list[dict], download_root: pathlib.Path,
                       out: pathlib.Path, verify_head: bool = False,
-                      reviewed_at: str | None = None) -> dict:
+                      reviewed_at: str | None = None,
+                      policy: str = "shadow") -> dict:
     from scripts.fleet.attestations import seed_attestation
 
     root = pathlib.Path(download_root)
@@ -219,7 +220,7 @@ def seed_attestations(registry: list[dict], download_root: pathlib.Path,
             name, entry.get("origin", ""), entry.get("rating", "community"),
             surface, reviewed_at, head, entry.get("source"),
         )
-    data = {"schema_version": 1, "policy": "shadow", "entries": entries}
+    data = {"schema_version": 1, "policy": policy, "entries": entries}
     _dump(pathlib.Path(out), data)
     return data
 
@@ -308,11 +309,14 @@ def _check_from_payload(payload: dict | None, default: str = "unknown") -> Check
 
 def _checks_from_payload(payload: dict | None) -> Checks:
     payload = payload or {}
+    lint_payload = payload.get("lint") or {}
     checks = Checks(
         _check_from_payload(payload.get("validate")),
-        _check_from_payload(payload.get("lint")),
+        _check_from_payload(lint_payload),
         _check_from_payload(payload.get("dry_run")),
-        None, 0, 0,
+        None,
+        int(lint_payload.get("warnings") or 0),
+        int(lint_payload.get("errors") or 0),
     )
     return checks
 
@@ -520,6 +524,11 @@ def main(argv: list[str] | None = None) -> int:
     seed.add_argument("--out", required=True)
     seed.add_argument("--verify-head", action="store_true")
     seed.add_argument("--reviewed-at")
+    seed.add_argument("--policy", choices=("shadow", "active"))
+
+    surface = sub.add_parser("surface")
+    surface.add_argument("--repo-dir", required=True)
+    surface.add_argument("--out")
 
     plan = sub.add_parser("plan")
     plan.add_argument("--registry", required=True)
@@ -547,13 +556,34 @@ def main(argv: list[str] | None = None) -> int:
                               "Upstream drift digest", body, moved)
         print(f"updated upstream digest issue #{number}")
         return 0
+    if args.command == "surface":
+        surface = compute_surface(pathlib.Path(args.repo_dir))
+        data = {"version": surface.version, "hash": surface.hash,
+                "files": list(surface.files)}
+        if args.out:
+            _dump(pathlib.Path(args.out), data)
+            print(f"wrote surface to {args.out}")
+        else:
+            print(json.dumps(data, indent=2))
+        return 0
     if args.command == "seed-attestations":
+        out_path = pathlib.Path(args.out)
+        policy = args.policy
+        if policy is None:
+            policy = "shadow"
+            if out_path.is_file():
+                try:
+                    policy = json.loads(out_path.read_text()).get(
+                        "policy", "shadow")
+                except json.JSONDecodeError:
+                    pass
         data = seed_attestations(
             load_registry(args.registry), pathlib.Path(args.download_root),
-            pathlib.Path(args.out), verify_head=args.verify_head,
-            reviewed_at=args.reviewed_at,
+            out_path, verify_head=args.verify_head,
+            reviewed_at=args.reviewed_at, policy=policy,
         )
-        print(f"seeded {len(data['entries'])} attestations into {args.out}")
+        print(f"seeded {len(data['entries'])} attestations into {args.out} "
+              f"(policy {policy})")
         return 0
     if args.command == "plan":
         registry = load_registry(args.registry)

@@ -6,7 +6,7 @@ description: "Historical 2026-08 audit — atacseq completeness audit (2026-08-2
 # atacseq completeness audit (2026-08-21)
 
 > **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
-> [catalog](/pipelines/) and [status page](/status/).
+> [catalog](../../pipelines/index.md) and [status page](../../status.md).
 
 Upstream: nf-core/atacseq @ 2.1.2 · Port: `oxo-flow-atacseq` (live-verified).
 

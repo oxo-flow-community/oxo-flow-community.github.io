@@ -64,19 +64,11 @@
     }[c]));
 
   function cardHTML(p) {
-    const star = (() => {
-      const attrs = ` data-rating-badge="${esc(p.name)}"`;
-      if (p.rating === "live-verified") {
-        return `<span class="ox-badge ox-badge--live"${attrs}>✔ Live-tested</span>`;
-      }
-      if (p.rating === "verified") {
-        return `<span class="ox-badge ox-badge--star"${attrs}>★ Verified</span>`;
-      }
-      if (p.rating === "dry-run-verified") {
-        return `<span class="ox-badge ox-badge--dry"${attrs}>◆ Dry-run verified</span>`;
-      }
-      return `<span class="ox-badge"${attrs}>☆ Community</span>`;
-    })();
+    // Until fleet-status.js paints it, show no registry tier: the fleet
+    // snapshot is the authority and the JS may be unavailable.
+    const star =
+      `<span class="ox-badge ox-badge--pending" data-rating-badge="${esc(p.name)}">` +
+      "Fleet evidence …</span>";
     const engBadge = p.engine === "nextflow"
       ? '<span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core</span>'
       : p.engine === "snakemake"
@@ -107,7 +99,7 @@
       .map((t) => `<span class="tchip">${esc(t)}</span>`).join("");
     const more = tools.length > 2
       ? `<span class="tchip tchip--more" title="${esc(tools.slice(2).join(" · "))}">+${tools.length - 2}</span>` : "";
-    const cls = p.rating === "live-verified" ? "ox-card live-card" : "ox-card";
+    const cls = "ox-card";
     return `<article class="${cls}">
       <div class="row">
         <a class="name" href="/pipelines/${esc(p.name)}/">${esc(p.name)}</a>

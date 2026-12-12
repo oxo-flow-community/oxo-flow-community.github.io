@@ -30,7 +30,7 @@ upstream source repos                         oxo-flow engine releases
 │                                                              │
 │ plan ──► verify × N ──► aggregate ──► publish ──► digest    │
 │           │                    │          │          │       │
-│           │ clone @ pinned SHA│          │          │       │
+│           │ clone HEAD       │          │          │       │
 │           │ validate/lint/    │          │          │       │
 │           │ dry-run           │          │          │       │
 │           └─ surface hash     └─ rating  └─ status  └─ issue │
@@ -68,9 +68,10 @@ upstream source repos                         oxo-flow engine releases
 | Bench heartbeat | `bench` branch | host, lanes, queue, disk, load, timestamp | Operational state only, not evidence |
 
 The registry's `rating` is retained for audit and for the pre-fleet fallback.
-The **effective** rating is `rating.derived`; with `data/attestations.json`
-policy set to `active`, the badge JSON and the site both use the derived value.
-When the two differ, `/status/` shows both, and nothing pretends they agree.
+The **effective** rating is `rating.derived`; the site always prefers it once
+the snapshot loads. The attestation policy (`data/attestations.json`) controls
+the badge JSON and whether sync may align the registry value; with `active`,
+all three surfaces agree. When they differ, `/status/` shows both.
 
 ## What the fleet checks
 
@@ -79,8 +80,9 @@ engine pins, reads the registry, and emits one matrix entry per workflow. Matrix
 values are validated and passed to shells through `env`, never interpolated
 directly into a command.
 
-**verify** (one job per workflow) clones the workflow repository at its pinned
-commit, then runs:
+**verify** (one job per workflow) clones the workflow repository at its
+current default-branch HEAD, records the resolved SHA in the status entry, then
+runs:
 
 - `oxo-flow validate` — structural and semantic validation;
 - `oxo-flow lint` — warnings are acceptable, errors are not;
@@ -164,8 +166,9 @@ Daily jobs:
    the same status branch.
 5. **No credentials in the site.** Cross-repo reads and branch writes happen
    only inside GitHub Actions or on the bench host.
-6. **Generated content is committed.** Pages, parameters and DAGs are checked
-   for drift in CI; the site does not regenerate itself in production.
+6. **Generated content is committed.** Pages and catalog data are checked for
+   drift in CI. Parameters (`data/configs.json`) and DAG SVGs are committed
+   artifacts regenerated locally; CI does not re-run that engine/nf-metro step.
 
 For the maintainer runbook — adding a workflow, rotating tokens, running the
 bench probe and troubleshooting failures — see [Operating the catalog](operations.md).

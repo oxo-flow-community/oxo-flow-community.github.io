@@ -233,7 +233,8 @@ def compute_summary(value):
     return f'<span title="{_esc(text)}">{_esc(short)}</span>'
 
 
-def rating_badge(rating: str, coverage: str = "", name: str = "") -> str:
+def rating_badge(rating: str, coverage: str = "", name: str = "",
+                 pending: bool = False) -> str:
     """Issue #3: evidence tiers — live-tested > dry-run verified > community.
 
     `coverage` (§15 completeness audit) is appended inside the badge for
@@ -263,6 +264,9 @@ def rating_badge(rating: str, coverage: str = "", name: str = "") -> str:
         attrs = f' data-rating-badge="{_esc(name)}"'
         if coverage in ("full-line", "default-path"):
             attrs += f' data-rating-coverage="{_esc(coverage)}"'
+    if pending:
+        return (f'<span class="ox-badge ox-badge--pending"{attrs}>'
+                f'Fleet evidence …</span>')
     return f'<span class="ox-badge {cls}"{attrs}>{label}</span>'
 
 
@@ -280,7 +284,7 @@ ENGINE_BADGE = {
 def badge_row(p: dict) -> str:
     """Hero badge strip: evidence rating, origin, engine, subject tags."""
     star = rating_badge(p.get("rating", "community"), p.get("coverage", ""),
-                        p["name"])
+                        p["name"], pending=True)
     origin = ORIGIN_TEXT.get(p.get("origin"), ORIGIN_TEXT["curated"])
     eng = ENGINE_BADGE.get(p.get("engine"), "")
     all_tags = p.get("tags") or []
@@ -331,7 +335,8 @@ def glance_panel(p: dict) -> str:
     rating_attrs = f' data-rating-badge="{_esc(p["name"])}" data-rating-style="text"'
     if coverage in ("full-line", "default-path"):
         rating_attrs += f' data-rating-coverage="{_esc(coverage)}"'
-    rating_span = f"<span{rating_attrs}>{rating_text}</span>"
+    rating_span = (f'<span class="ox-rating-pending"{rating_attrs}>'
+                   f'Fleet evidence</span>')
     rows = [
         # The "live" success-green is reserved for live-tested — rating rows
         # must not paint ★/◆/☆ with it (evidence-ladder honesty).

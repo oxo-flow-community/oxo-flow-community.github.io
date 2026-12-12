@@ -6,7 +6,7 @@ description: "Historical 2026-08 audit — auto-sra-rnaseq completeness audit (2
 # auto-sra-rnaseq completeness audit (2026-08-21)
 
 > **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
-> [catalog](/pipelines/) and [status page](/status/).
+> [catalog](../../pipelines/index.md) and [status page](../../status.md).
 
 Upstream: xuzhougeng/auto_sra_rnaseq_pipeline @ main — **pin weakness**:
 the port pinned `main` without a SHA; audited at commit `923b9e986`

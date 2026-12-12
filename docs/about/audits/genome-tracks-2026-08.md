@@ -6,7 +6,7 @@ description: "Historical 2026-08 audit — genome-tracks completeness audit (202
 # genome-tracks completeness audit (2026-08-21)
 
 > **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
-> [catalog](/pipelines/) and [status page](/status/).
+> [catalog](../../pipelines/index.md) and [status page](../../status.md).
 
 Upstream: epigen/genome_tracks @ v2.0.5 · Port: `oxo-flow-genome-tracks`
 (live-verified).

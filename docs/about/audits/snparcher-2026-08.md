@@ -6,7 +6,7 @@ description: "Historical 2026-08 audit — snparcher completeness audit (2026-08
 # snparcher completeness audit (2026-08-21)
 
 > **Historical snapshot (2026-08).** For current checks, ratings and upstream state see the
-> [catalog](/pipelines/) and [status page](/status/).
+> [catalog](../../pipelines/index.md) and [status page](../../status.md).
 
 Upstream: harvardinformatics/snparcher @ v2.2 · Port: `oxo-flow-snparcher`
 (live-verified).

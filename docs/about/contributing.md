@@ -16,7 +16,8 @@ listing of a repository you already maintain.
   decisions. The layout is:
 
   ```
-  workflow/            the .oxoflow file(s)
+  main.oxoflow         entry point (or workflow/*.oxoflow; see the
+                       resolution order in workflow-repo-spec.md)
   config/              optional configuration profiles
   test/fixtures/       minimal inputs that make dry-run meaningful
   test/run.sh          validate + lint + dry-run, exit 0 on success
@@ -75,4 +76,4 @@ skill (`skills/live-test/`) and the accumulated failure catalog as the
 AI-optional reference. Commit the evidence pair under
 `evidence/live/` in the workflow repository (surface hash, report SHA-256,
 engine, date); the fleet accepts it only for the current surface. See
-[Operating the catalog](operations.md#add-live-evidence-when-available).
+[Operating the catalog](operations.md#5-add-live-evidence-when-available).

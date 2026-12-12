@@ -57,7 +57,7 @@ jobs:
           # which breaks the build on every push. Keep the build noisy but
           # publish: the real gates are the drift check above (missing
           # content fails) and the page-presence / live-200 checks below.
-          mkdocs build
+          mkdocs build --strict
       - name: Verify every registry entry has a built page
         run: |
           python3 - <<'EOF'

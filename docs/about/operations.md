@@ -29,9 +29,9 @@ expected.
 ### 1. Build the repository
 
 Follow the [workflow repository specification](workflow-repo-spec.md). At
-minimum the repository has `main.oxoflow`, `test/run.sh`, `metadata.json`, a
-README and LICENSE. `test/run.sh` must pass `validate`, `lint` and `dry-run`
-with a released engine.
+minimum the repository has an entry `.oxoflow` (usually `main.oxoflow`; see the
+resolution order), `test/run.sh`, `metadata.json`, a README and LICENSE.
+`test/run.sh` must pass `validate`, `lint` and `dry-run` with a released engine.
 
 `metadata.json` owns repository facts. Do **not** treat its `rating` as
 authoritative; the fleet derives the effective rating. See the registry
@@ -42,16 +42,18 @@ contract for the exact allowlist.
 Add one entry to `data/pipelines.json` in this repository. The essential
 fields are `name`, `title`, `origin`, `engine`, `source` (ports), `created`,
 `domain`, `tags`, `scope`/`excluded`, `installation`, `repo_url`, `license`,
-`quickstart`, `rule_count`, `tools` and optional `compute`. Follow
-`scripts/generate.py`'s validation:
+`quickstart`, `rule_count`, `tools` and optional `compute`. Stage a clone of
+the workflow, run the parameter/DAG generator, then the page generator:
 
 ```bash
-python scripts/generate.py
+scripts/regen-configs.py       # staged clone -> data/configs.json + DAG SVGs
+python scripts/generate.py     # pages + docs/javascripts/pipelines-data.js
 ```
 
 The catalog lands in one of three origins: official port, original, or
-community listing. The registry is curated by hand; the daily sync only
-updates the allowlisted repository facts.
+community listing. The registry is curated by hand; the daily sync updates the
+allowlisted repository facts and, with the active policy, may align the
+registry `rating` when the approved attestation matches the derived value.
 
 ### 3. Pin the engine if needed
 
@@ -76,9 +78,18 @@ workflow.
 
 `data/attestations.json` records human review (maintainer/author, review type,
 approved rating, reviewed commit and source) and is bound to a **surface
-hash**. The fleet's verify artifact and the per-workflow status JSON carry the
-current `surface_hash` and `surface_version`; copy the current pair into the
-attestation. An attestation for an older surface no longer counts.
+hash**. Compute the current pair directly, before the first fleet run:
+
+```bash
+python -m scripts.fleet_status surface --repo-dir <clone>
+```
+
+Copy `hash` and `version` into the attestation. The fleet's verify artifact and
+the per-workflow status JSON carry the same pair after a run. An attestation for
+an older surface no longer counts. For a bulk reseed,
+`python -m scripts.fleet_status seed-attestations --registry data/pipelines.json
+--download-root <dir> --out data/attestations.json --policy active` rewrites
+the file; review the diff before committing.
 
 Without an attestation the fleet still reports checks and upstream state, but
 the derived rating is `community` (or the last registry value while checks are
@@ -125,14 +136,15 @@ matrix is generated from the registry.
 
 | Secret | Scope | Used by |
 |---|---|---|
-| `FLEET_TOKEN` | fine-grained, public-repository read | fleet plan/verify/aggregate, sync metadata fetch |
+| `FLEET_TOKEN` | fine-grained, public-repository read | fleet plan/aggregate, sync metadata fetch |
 | `SYNC_TOKEN` | this site repo: contents read/write, pull requests read/write | `sync-registry.yml` (`GH_TOKEN` for the bot PR) |
 | `BENCH_TOKEN` | this site repo: contents read/write | bench server heartbeat; `bench-check.yml` |
 | `GITHUB_TOKEN` | workflow-scoped, granted per job | fleet status-branch publish |
 | `WORKFLOWHUB_TOKEN` | WorkflowHub registration only | DOI registration, not fleet |
 
-`FLEET_TOKEN` must have access to the engine repository and to every source
-workflow repository. The Traitome organization rejects fine-grained tokens
+`FLEET_TOKEN` must have access to the engine repository, every catalog workflow
+repository (for metadata and repo CI) and every upstream source repository
+(for drift). The Traitome organization rejects fine-grained tokens
 whose lifetime is greater than 366 days, so keep the expiration within that
 limit. Never paste a token into chat, a commit, or a workflow file; set it with
 `gh secret set <NAME>` in the repository settings.
@@ -174,9 +186,10 @@ python -m mkdocs build --strict
 git status --short          # generated pages must be committed, not dirty
 ```
 
-CI runs the same tests and a strict build; the deploy workflow additionally
-checks that every registry entry has a built page and spot-checks
-representative repositories against the engine.
+CI runs the same tests and a strict build. PR CI does **not** run the engine on
+a new workflow; run `test/run.sh` locally before merge. The deploy workflow
+checks that every registry entry has a built page and spot-checks representative
+repositories against the engine; the daily fleet is the full engine gate.
 
 ## Troubleshooting
 
