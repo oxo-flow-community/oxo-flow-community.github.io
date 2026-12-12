@@ -20,6 +20,13 @@ set -u
 
 BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
 SITE="$BENCH_HOME/site"
+# Cluster configuration: the engine launcher. Default = the repo's oxo-node
+# (login-node execution when BENCH_NODE_EXEC is empty, the scheduler step
+# otherwise). A launch without it would fail exit=127 on hosts where the
+# engine is not on PATH.
+# shellcheck disable=SC1091
+[ -r "$BENCH_HOME/etc/host.env" ] && . "$BENCH_HOME/etc/host.env"
+OXO_BIN="${BENCH_OXO_BIN:-$SITE/scripts/bench-host/oxo-node}"
 RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
 PARK="${PARK_FILE:-$BENCH_HOME/etc/parked.txt}"
 LOG_DIR="$BENCH_HOME/var/log"
@@ -107,8 +114,10 @@ while IFS="$TAB" read -r _prio _ts repo wf; do
   fi
   cd "$RUNS_ROOT/repos/$repo" || { log "WARN cd failed: $repo"; continue; }
   log "launch $repo ($wf) $PROFILE"
-  # wf-run.sh tees the full run into runs/logs/<repo>.log; its stdout is noise.
-  setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $PROFILE \
+  # wf-run.sh tees the full run into runs/logs/<repo>.log; its stdout is
+  # noise. OXO_BIN/BENCH_HOME travel explicitly so the child cannot miss them.
+  BENCH_HOME="$BENCH_HOME" OXO_BIN="$OXO_BIN" \
+    setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $PROFILE \
     >/dev/null 2>&1 &
 done
 exit 0

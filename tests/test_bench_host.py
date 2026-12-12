@@ -12,6 +12,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import time
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 BENCH_HOST = REPO / "scripts" / "bench-host"
@@ -440,6 +441,49 @@ def test_sync_repos_recovers_hijacked_empty_clone(tmp_path):
     )
     log_text2 = (bench / "var" / "log" / "sync-repos.log").read_text()
     assert "ff failed" not in log_text2
+
+
+def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
+    """Regression (fleet rollout): launches failed exit=127 because the
+    engine was not on PATH — autolaunch must hand wf-run an explicit
+    OXO_BIN (default: the repo's bench-host/oxo-node) and BENCH_HOME."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    d = repos / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    # A fake site checkout whose wf-run records its environment instead of
+    # running an engine.
+    fake_wf_run = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+    fake_wf_run.parent.mkdir(parents=True)
+    record = bench / "var" / "wf-run-env.txt"
+    (bench / "var").mkdir(parents=True)
+    # macOS has no setsid; shim it as a passthrough for the detached launch.
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    fake_wf_run.write_text(
+        "#!/bin/bash\n"
+        f'printf \'OXO_BIN=%s BENCH_HOME=%s\\n\' "$OXO_BIN" "$BENCH_HOME" '
+        f'>> "{record}"\n'
+        "exit 0\n"
+    )
+
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    time.sleep(2)  # the detached launch needs a moment
+    assert record.exists(), "fake wf-run never ran"
+    line = record.read_text().strip()
+    oxo = line.split("OXO_BIN=")[1].split(" ")[0]
+    assert oxo == str(bench / "site" / "scripts" / "bench-host" / "oxo-node")
+    assert f"BENCH_HOME={bench}" in line
 
 
 def test_cron_block_targets_repo_scripts(tmp_path):
