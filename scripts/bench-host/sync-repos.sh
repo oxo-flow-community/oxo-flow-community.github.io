@@ -40,7 +40,7 @@ has_commits() {  # true when the repo has at least one commit (unborn HEAD = emp
 # OUR debris (nothing was ever checked out) and is re-cloned: safe to rm
 # only while the worktree holds no files beside .git.
 empty_clone_debris() {
-  ! has_commits "$1" && [ -z "$(ls -A "$1" 2>/dev/null | grep -vx '.git')" ]
+  ! has_commits "$1" && [ -z "$(ls -A "$1" 2>/dev/null | grep -vxF '.git')" ]
 }
 
 # The catalog inventory: name + repo_url for every workflow on the site.

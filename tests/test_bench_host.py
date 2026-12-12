@@ -434,11 +434,12 @@ def test_sync_repos_recovers_hijacked_empty_clone(tmp_path):
     assert len(head.stdout.strip()) == 40
     assert (dest / "main.oxoflow").exists()
     # A second sync tick must ff cleanly, not wedge on unborn HEAD.
-    proc2 = subprocess.run(
+    subprocess.run(
         ["bash", str(BENCH_HOST / "sync-repos.sh")],
         cwd=REPO, env=env, capture_output=True, text=True, check=True,
     )
-    assert "ff failed" not in proc2.stdout
+    log_text2 = (bench / "var" / "log" / "sync-repos.log").read_text()
+    assert "ff failed" not in log_text2
 
 
 def test_cron_block_targets_repo_scripts(tmp_path):
