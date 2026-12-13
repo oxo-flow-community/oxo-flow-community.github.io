@@ -16,6 +16,8 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
+import pytest
+
 REPO = pathlib.Path(__file__).resolve().parents[1]
 BENCH_HOST = REPO / "scripts" / "bench-host"
 
@@ -582,6 +584,74 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     oxo = line.split("OXO_BIN=")[1].split(" ")[0]
     assert oxo == str(bench / "site" / "scripts" / "bench-host" / "oxo-node")
     assert f"BENCH_HOME={bench}" in line
+
+
+def test_autolaunch_single_instance_lock(tmp_path):
+    """A tick that cannot take the lock skips instead of double-planning.
+
+    The env probe can outlive the five-minute period; two overlapping
+    ticks would each plan from the same snapshot and launch the same repo,
+    queueing duplicate engines behind one lane lock.
+    """
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    # The lock is held by another tick: flock -n fails.
+    (shim / "flock").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "flock").chmod(0o755)
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    log_text = (bench / "var" / "log" / "autolaunch.log").read_text()
+    assert "skip: previous autolaunch still running" in log_text
+    assert "launch oxo-flow-thing" not in log_text
+
+
+@pytest.mark.skipif(shutil.which("flock") is None, reason="needs flock(1)")
+def test_autolaunch_does_not_leak_its_lock_into_launch(tmp_path):
+    """The drained wf-run child must not inherit the tick's lock fd.
+
+    flock follows the open file description, so an inherited fd 9 keeps
+    the lock held for the whole run (hours in slurm mode) while every later
+    tick skips and freed lanes idle.
+    """
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    wf = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+    wf.parent.mkdir(parents=True)
+    wf.write_text("#!/bin/bash\nsleep 3\n")
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    # The launched child is still sleeping; the tick's lock must be free.
+    probe = subprocess.run(
+        ["flock", "-n", str(bench / "var" / "autolaunch.lock"), "true"],
+        capture_output=True, text=True,
+    )
+    assert probe.returncode == 0, "lock still held by the launched child"
 
 
 def test_autolaunch_slurm_mode_wiring(tmp_path):
