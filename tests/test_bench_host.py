@@ -24,6 +24,7 @@ SHELL_SCRIPTS = [
     BENCH_HOST / "publish-bench.sh",
     BENCH_HOST / "oxo-node",
     BENCH_HOST / "autolaunch.sh",
+    BENCH_HOST / "ff-site.sh",
     BENCH_HOST / "sync-repos.sh",
     BENCH_HOST / "env-prebuild.sh",
     REPO / "scripts" / "live-test" / "wf-run.sh",
@@ -314,6 +315,51 @@ def test_autolaunch_counts_orphaned_flock_lane(tmp_path):
     assert "oxo-flow-orphan" not in proc.stdout
     # One lane occupied -> one free slot for the other repo.
     assert "+ launch oxo-flow-other" in proc.stdout
+
+
+def test_ff_site_fast_forwards_clean_tree_only(tmp_path):
+    """ff-site.sh advances a clean checkout and never touches a dirty one.
+
+    The host's cron block installs once; this script is what makes merged
+    site changes reach the host without re-running bootstrap. A dirty tree
+    means an operator hot-patch — leave it for a human, do not discard.
+    """
+    def git(*args, cwd):
+        return subprocess.run(["git", *args], cwd=cwd, check=True,
+                              capture_output=True, text=True)
+
+    def commit(cwd, name, text):
+        (cwd / name).write_text(text)
+        git("add", name, cwd=cwd)
+        git("-c", "user.email=t@t", "-c", "user.name=t",
+            "commit", "-qm", name, cwd=cwd)
+
+    origin = tmp_path / "origin"
+    origin.mkdir()
+    git("init", "-q", "-b", "main", cwd=origin)
+    commit(origin, "a.txt", "one\n")
+    bench = tmp_path / "bench"
+    bench.mkdir()
+    git("clone", "-q", str(origin), str(bench / "site"), cwd=tmp_path)
+
+    commit(origin, "b.txt", "two\n")
+    env = dict(os.environ, BENCH_HOME=str(bench))
+    run = lambda: subprocess.run(  # noqa: E731
+        ["bash", str(BENCH_HOST / "ff-site.sh")],
+        env=env, capture_output=True, text=True, check=True,
+    )
+    run()
+    head = lambda: git("rev-parse", "HEAD", cwd=bench / "site").stdout.strip()
+    assert head() == git("rev-parse", "HEAD", cwd=origin).stdout.strip()
+    synced = head()
+
+    # Dirty clone: a further upstream commit must not be applied, and the
+    # local edit must survive byte-for-byte.
+    commit(origin, "c.txt", "three\n")
+    (bench / "site" / "a.txt").write_text("local edit\n")
+    run()
+    assert head() == synced
+    assert (bench / "site" / "a.txt").read_text() == "local edit\n"
 
 
 def test_sync_repos_dry_run_reads_registry(tmp_path):
