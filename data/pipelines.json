@@ -2439,7 +2439,7 @@
    "deprecated --skip_fastq_download alias: upstream 2.0.0 keeps the old name only as a hidden deprecated parameter that accepts false. The port does not declare it; use --skip_download."
   ],
   "repo_head": {
-   "sha": "91bfdfe967effa4ce61f45b2038a0288c0e088ad",
+   "sha": "e47e310c9c1ad290e81fb83d1be4de723e0afc65",
    "ref": "main"
   },
   "synced_at": "2026-12-13"

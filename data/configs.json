@@ -9970,7 +9970,7 @@
       },
       {
         "default": "ftp",
-        "description": "Download method, one of 'ftp' (upstream default), 'sratools', 'aspera' or\n'fastq-dl'. Upstream 2.0.0 also accepts 'aws' (SRA mirror on AWS); that\nbranch is not ported — see the README exclusion note.\nEach method gates its own branch of download rules; the default 'ftp'\nplan is unchanged when the other branches are off.",
+        "description": "Download method, one of 'ftp' (upstream default), 'sratools', 'aspera' or\n'fastq-dl'. Upstream 2.0.0 also accepts 'aws' (SRA mirror on AWS); that\nbranch is not ported — see the README exclusion note.\nEach method gates its own branch of download rules. The ftp/aspera\ndefaults also enable the upstream per-run sra-tools fallback\n(sra_tools_fallback = true); set it false to opt out.",
         "key": "download_method",
         "used_by": [
           "sra_fastq_aspera",

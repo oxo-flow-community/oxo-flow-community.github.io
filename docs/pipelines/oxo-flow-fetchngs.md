@@ -111,7 +111,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-fetchngs
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy download_method = value" aria-label="Copy download_method = ftp to clipboard" data-copy="download_method = ftp">download_method</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>ftp</code></td>
-<td class="ox-p-desc">Download method, one of &#x27;ftp&#x27; (upstream default), &#x27;sratools&#x27;, &#x27;aspera&#x27; or<br>&#x27;fastq-dl&#x27;. Upstream 2.0.0 also accepts &#x27;aws&#x27; (SRA mirror on AWS); that<br>branch is not ported — see the README exclusion note.<br>Each method gates its own branch of download rules; the default &#x27;ftp&#x27;<br>plan is unchanged when the other branches are off.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
+<td class="ox-p-desc">Download method, one of &#x27;ftp&#x27; (upstream default), &#x27;sratools&#x27;, &#x27;aspera&#x27; or<br>&#x27;fastq-dl&#x27;. Upstream 2.0.0 also accepts &#x27;aws&#x27; (SRA mirror on AWS); that<br>branch is not ported — see the README exclusion note.<br>Each method gates its own branch of download rules. The ftp/aspera<br>defaults also enable the upstream per-run sra-tools fallback<br>(sra_tools_fallback = true); set it false to opt out.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy email = value" aria-label="Copy email =  to clipboard" data-copy="email = ">email</button></td>
