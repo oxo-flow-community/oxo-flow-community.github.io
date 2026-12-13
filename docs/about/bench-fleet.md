@@ -21,9 +21,13 @@ charter: what it must do, the rules it operates under, and how to run it.
    not count as verification; full re-runs use `--rerun`.
 3. **Cadence**: a repo or engine change triggers a run immediately; with no
    changes, a full re-verification at most once per month (configurable).
-   *Status: the drainer currently re-verifies continuously; the
-   change-triggered scheduler and monthly cap are specified but not yet
-   implemented (tracked as the fleet's next automation PR).*
+   The drainer (`scripts/bench-host/autolaunch.sh`) enforces this: a repo is
+   (re)launched when it has never run, its last verdict failed, its checkout
+   HEAD or the engine version (`BENCH_ENGINE_VERSION`) changed, or its last
+   launch is older than `BENCH_FULL_PASS_DAYS` (default 30 days). Unchanged
+   repos are skipped with `verified <age>d ago; unchanged`. Launch state is
+   kept in `$BENCH_HOME/var/test-state.tsv`, written at launch time; set
+   `BENCH_VERIFY_ALL=1` for an operator-forced full pass.
 4. **Visibility**: verdicts, failing rules, and the engine's own root causes
    are published on the [status page](/status/) with every heartbeat. Fixes
    and their effects are publicly traceable.

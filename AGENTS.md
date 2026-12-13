@@ -24,9 +24,14 @@ reviewed fixes.
    computation on real (simulated, tiny, deterministic) data. Cached
    "up-to-date" greens do not count; force re-runs with `--rerun`.
 3. **Cadence**: a repo or engine change triggers a run immediately; with no
-   changes, re-verify at most once per month (configurable). *The
-   change-triggered scheduler is specified but not yet implemented — do not
-   claim it works.*
+   changes, re-verify at most once per month (configurable). Implemented in
+   `scripts/bench-host/autolaunch.sh`: a repo is (re)launched when it has
+   never run, its last verdict failed, its checkout HEAD or the engine version
+   (`BENCH_ENGINE_VERSION` from `etc/host.env`) changed, or its last launch is
+   older than `BENCH_FULL_PASS_DAYS` (default 30). Unchanged repos are skipped
+   with `verified <age>d ago; unchanged`. Launch state lives in
+   `$BENCH_HOME/var/test-state.tsv` and is written at launch time; operators
+   force a full pass with `BENCH_VERIFY_ALL=1`.
 4. **Visibility**: verdicts, failing rules, and the engine's own root
    causes are public on `/status/` (heartbeat v2, every 5 minutes).
 5. **Review protocol**: every PR is audited by a fresh **non-author**
