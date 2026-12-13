@@ -96,3 +96,13 @@ def test_verify_rejects_wrong_version(tmp_path):
         "  - samtools =1.17\n"
     )
     assert check_env_pins.verify(env, sp) is False
+
+
+def test_build_string_pins_audit_by_version_only():
+    # conda's name=version=build form: the audit must compare the VERSION
+    # only (ignoring the build string), else 5 catalog specs fail forever.
+    spec = ("dependencies:\n"
+            "  - bowtie2=2.5.1=h5f8b6f\n"
+            "  - rastair=1.0=py39h123\n")
+    pins = check_env_pins.parse_pins(spec)
+    assert pins == {"bowtie2": "2.5.1", "rastair": "1.0"}

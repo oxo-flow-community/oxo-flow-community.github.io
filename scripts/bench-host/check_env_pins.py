@@ -40,8 +40,10 @@ def parse_pins(spec_text: str) -> dict[str, str]:
         elif indent != dep_indent:
             continue  # nested pip entry
         m = re.match(
+            # Optional build string after a second '=' (conda's
+            # name=version=build form) is stripped before the audit.
             r"-\s*(?:[A-Za-z0-9_.-]+::)?([A-Za-z0-9_.-]+)\s*"
-            r"(?:=\s*([0-9][^ \t#]*))?",
+            r"(?:=\s*([0-9][^= \t#]*))?",
             item,
         )
         if m and m.group(1) and m.group(1).lower() != "pip":
