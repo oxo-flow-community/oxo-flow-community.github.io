@@ -269,3 +269,26 @@ def test_pipeline_pages_have_no_removed_sample_flag():
             continue
         text = page.read_text()
         assert not re.search(r"oxo-flow[^\n]*--sample(?!s|_)", text), page
+
+
+def test_embedded_gh_slugs_match_each_page_registry_repo():
+    import json
+    import re
+    registry = {entry["name"]: entry for entry in json.loads(
+        pathlib.Path("data/pipelines.json").read_text())}
+    for page in sorted(pathlib.Path("docs/pipelines").glob("oxo-flow-*.md")):
+        text = page.read_text()
+        expected = registry[page.stem]["repo_url"].rstrip("/").split(
+            "github.com/")[-1]
+        for slug in set(re.findall(
+                r"gh:([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", text)):
+            assert slug == expected, (page.name, slug, expected)
+
+
+def test_bench_accessibility_and_noscript_copy():
+    status = pathlib.Path("docs/status.md").read_text()
+    js = pathlib.Path("docs/javascripts/status.js").read_text()
+    assert 'aria-label="Bench test results table"' in js
+    assert "Live test results table" not in js
+    assert "fleet status table needs JavaScript" in status
+    assert "bench/bench.json" in status

@@ -48,8 +48,10 @@ consumes. Raw snapshot:
 
 <noscript>
   <p class="ox-empty">
-    The live table needs JavaScript. The raw snapshot is at
-    <a href="https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/fleet.json">status/fleet.json</a>.
+    The fleet status table needs JavaScript. The raw snapshot is at
+    <a href="https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/fleet.json">status/fleet.json</a>;
+    bench test runs are at
+    <a href="https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/bench/bench.json">bench/bench.json</a>.
   </p>
 </noscript>
 

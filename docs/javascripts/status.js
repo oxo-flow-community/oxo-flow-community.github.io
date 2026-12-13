@@ -200,7 +200,7 @@
       (r) => (tests[r] || {}).verdict === v).length;
     testsMount.innerHTML =
       '<div class="ox-status-scroll" tabindex="0" role="region" ' +
-      'aria-label="Live test results table"><table class="ox-status-table">' +
+      'aria-label="Bench test results table"><table class="ox-status-table">' +
       "<thead><tr><th scope=\"col\">Workflow</th>" +
       '<th scope="col">Verdict</th><th scope="col">Exit</th>' +
       '<th scope="col">Last run</th><th scope="col">Failing rule</th>' +
