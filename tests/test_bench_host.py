@@ -508,6 +508,9 @@ def test_autolaunch_env_gate(tmp_path):
         shim.mkdir()
         (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
         (shim / "setsid").chmod(0o755)
+        # macOS lacks timeout(1); the gate probes under it on the bench.
+        (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+        (shim / "timeout").chmod(0o755)
         env = dict(os.environ, BENCH_HOME=str(bench),
                    PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
                    BENCH_LAUNCH_ARGS="--max-threads 16")

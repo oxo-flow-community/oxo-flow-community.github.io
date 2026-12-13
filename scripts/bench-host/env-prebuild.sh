@@ -1,25 +1,26 @@
 #!/bin/bash
 # Pre-build workflow conda environments on the LOGIN node (cron hourly, via
-# bootstrap.sh's tagged block), then alias any content-hash env names that
-# runs observed missing (engine create-vs-run naming gap) to their plain
-# envs — the self-healing form of the engine's documented symlink workaround.
+# bootstrap.sh's tagged block) at the HASHED names runs resolve.
 #
-# Why: bench compute nodes often have no outbound network, so any rule that
-# needs a fresh conda environment dies there (real fleet finding: every
-# catalog workflow without pre-built envs failed exit=1 on cu02). Environments
-# live in the engine's shared store on the shared filesystem — built once
-# here, reused everywhere. Launches then pass --skip-env-setup (autolaunch.sh
-# gates on `env check`).
+# Naming (fleet finding, wave-3A): the engine's `env create` materializes
+# plain spec names, but `run --skip-env-setup` resolves content-hash names
+# (<stem>-<sha256(spec)[:8]>) — and sharing one plain env across repos is
+# UNSOUND (whichever repo stages that name last stomps the contents). So
+# this builds at the HASHED names directly with the system conda, from the
+# owning repo's spec: per-repo content-correct, idempotent (the hash
+# directory existing + pin-complete = done), race-free across repos.
 #
-# For every repo with a workflow: `env check <wf>`; when not ready, create
-# every declared spec (envs/*.yaml) — the store dedupes by content hash, so
-# re-creating an existing environment is cheap. Flaky egress is tolerated:
-# failures defer to the next hourly tick. Docs: docs/about/operations.md
-# "Bench heartbeat".
+# Every build is verified pin-complete (spec `dependencies:` pins vs the
+# env's conda-meta — sections parsed properly, channels/pip subsections
+# excluded) before being counted; failures retry next tick. pixi.toml
+# specs are materialized with `pixi install` in the repo (the engine's
+# pixi backend reads the manifest there). Single-instance flock keeps
+# overlapping solves off the shared login node. Docs:
+# docs/about/bench-fleet.md and docs/about/operations.md.
+
 set -u
 
 BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
-SITE="$BENCH_HOME/site"
 RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
 ENGINE="${BENCH_ENGINE_BIN:-$BENCH_HOME/engine/oxo-flow}"
 LOG_DIR="$BENCH_HOME/var/log"
@@ -29,9 +30,10 @@ DRY=0
 
 # shellcheck disable=SC1091
 [ -r "$BENCH_HOME/etc/host.env" ] && . "$BENCH_HOME/etc/host.env"
-# The engine must see conda to check/build environments.
+# conda (env builds) + pixi (pixi-spec repos) must be visible here.
 export PATH="${BENCH_NODE_PATH_PREPEND:-}:$PATH"
-if [ "$DRY" = 0 ]; then mkdir -p "$LOG_DIR"; fi
+CONDA_ENVS="${CONDA_ENVS:-$HOME/.conda/envs}"
+if [ "$DRY" = 0 ]; then mkdir -p "$LOG_DIR" "$CONDA_ENVS"; fi
 
 log() {
   if [ "$DRY" = 1 ]; then echo "[env-prebuild] $*"
@@ -49,35 +51,18 @@ if [ "$DRY" = 0 ]; then
   fi
 fi
 
-BUILT=0; READY=0; FAILED=0
-
-# Engine naming bridge (engine issue #159 class): `env create` materializes
-# the plain spec name, while `run --skip-env-setup` resolves a content-hash
-# suffixed name. The engine's own WARN documents the symlink workaround —
-# automate it: every hashed env name observed missing in the fleet's run
-# logs gets aliased to its plain-named env when that exists. This turns the
-# per-incident manual symlink into a self-healing mechanism.
-fix_env_aliases() {
-  local store="${OXO_ENV_STORE:-$HOME/.conda/envs}"
-  local hashed seen
-  seen=$(grep -rhoE "\.conda/envs/[a-zA-Z0-9_]+-[0-9a-f]{8}\b" \
-    "$RUNS_ROOT"/logs/*.log 2>/dev/null | sed "s|.*envs/||" | sort -u)
-  for hashed in $seen; do
-    [ -e "$store/$hashed" ] && continue
-    base=${hashed%-*}
-    [ -d "$store/$base" ] || continue
-    ln -sfn "$store/$base" "$store/$hashed"
-    log "aliased env $hashed -> $base (engine naming gap)"
-  done
+# Pin audit: dependencies-section pins must resolve in the env's
+# conda-meta. Section-aware (channels:/pip: subsections are not packages),
+# top-level list items only.
+verify_env_pins() {  # <env_dir> <spec_file>
+  # Section-aware pin audit (channels/pip subsections excluded) —
+  # scripts/bench-host/check_env_pins.py (tested in test_env_pins.py).
+  python3 "$BENCH_HOME/site/scripts/bench-host/check_env_pins.py" "$1" "$2"
 }
-fix_env_aliases
-# `env check` validates SPECS, not store presence (fleet finding: repos with
-# all-valid specs and zero staged envs were skipped forever while launches
-# kept dying on missing hashed envs). So: create EVERY declared spec — the
-# store dedupes by content hash, and the staged-file marker keeps the hourly
-# pass cheap (a spec is created exactly once unless its line is removed).
+
 STAGED_FILE="$BENCH_HOME/var/env-staged.txt"
 if [ "$DRY" = 0 ]; then touch "$STAGED_FILE"; fi
+READY=0; BUILT=0; FAILED=0
 for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   dest="$RUNS_ROOT/repos/$repo"
   [ -d "$dest" ] || continue
@@ -87,26 +72,50 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   else continue; fi
 
   if [ "$DRY" = 1 ]; then log "+ stage envs for $repo ($WF)"; continue; fi
-  built_here=1
   for spec in "$dest"/envs/*.yaml "$dest"/envs/*.yml "$dest"/pixi.toml; do
     [ -f "$spec" ] || continue
     rel="${spec#"$dest"/}"
-    grep -qxF "$repo/$rel" "$STAGED_FILE" && continue
-    if (cd "$dest" && "$ENGINE" env create "$rel" >/dev/null 2>&1); then
-      echo "$repo/$rel" >>"$STAGED_FILE"
-      log "staged $repo/$rel"
+    stem=$(basename "$spec"); stem=${stem%.*}
+    hash8=$(sha256sum "$spec" | cut -c1-8)
+    marker="$repo/$rel $hash8"
+    grep -qxF "$marker" "$STAGED_FILE" && continue
+    case "$spec" in
+      *.toml)
+        # pixi manifest: materialize in the repo via pixi (the engine's
+        # pixi backend reads the manifest there); conda cannot read TOML.
+        if (cd "$dest" && pixi install >/dev/null 2>&1); then
+          echo "$marker" >>"$STAGED_FILE"
+          log "staged pixi env $repo/$rel"
+        else
+          log "WARN pixi install failed: $repo $rel"
+        fi
+        continue
+        ;;
+    esac
+    target="$CONDA_ENVS/$stem-$hash8"
+    if [ -d "$target" ] && verify_env_pins "$target" "$spec"; then
+      echo "$marker" >>"$STAGED_FILE"
+      log "ok $repo/$rel ($target already pin-complete)"
+      continue
+    fi
+    # Content-correct build at the hashed name (conda directly — the
+    # engine's env create materializes plain names, the naming-gap defect).
+    if conda env create -n "$stem-$hash8" -f "$spec" >/dev/null 2>&1 \
+       && verify_env_pins "$CONDA_ENVS/$stem-$hash8" "$spec" \
+       && [ -d "$CONDA_ENVS/$stem-$hash8" ]; then
+      echo "$marker" >>"$STAGED_FILE"
+      log "built $repo/$rel ($stem-$hash8)"
+      BUILT=$((BUILT + 1))
     else
-      built_here=0
-      log "WARN env create failed: $repo $rel"
+      conda env remove -n "$stem-$hash8" >/dev/null 2>&1 || true
+      log "WARN env build failed: $repo $rel"
     fi
   done
-  if (cd "$dest" && "$ENGINE" env check "$WF" >/dev/null 2>&1); then
+  if timeout 120 bash -c "cd '$dest' && '$ENGINE' env check '$WF' >/dev/null 2>&1"; then
     READY=$((READY + 1))
-    [ "$built_here" = 1 ] && BUILT=$((BUILT + 1))
   else
     FAILED=$((FAILED + 1)); log "WARN envs still not ready: $repo ($WF)"
   fi
 done
-
 log "env-prebuild done: ready=$READY built=$BUILT failed=$FAILED"
 exit 0
