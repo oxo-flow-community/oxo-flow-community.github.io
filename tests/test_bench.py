@@ -4,7 +4,12 @@ import json
 import subprocess
 import sys
 
-from scripts.fleet.bench import build_heartbeat, collect_state, lane_repo
+from scripts.fleet.bench import (
+    build_heartbeat,
+    collect_state,
+    collect_tests,
+    lane_repo,
+)
 
 
 def test_build_heartbeat_shape():
@@ -14,9 +19,49 @@ def test_build_heartbeat_shape():
         lanes=[{"repo": "oxo-flow-rnaseq", "rule": "salmon_quant"}],
         queue=["oxo-flow-sarek"], disk_free_gb=42, load1=1.4,
     )
-    assert heartbeat["schema_version"] == 1
+    assert heartbeat["schema_version"] == 2
     assert heartbeat["heartbeat_at"] == "2026-12-11T06:04:00Z"
     assert heartbeat["lanes"][0]["repo"] == "oxo-flow-rnaseq"
+
+
+FAIL_LOG = (
+    "=== 2026-12-11T05:40:00Z run start: main.oxoflow -j 4 ===\n"
+    "2026-12-11T05:41:00Z INFO {\"event\":\"rule_failed\",\"rule\":\"quant\","
+    "\"exit_code\":1}\n"
+    "  \U0001f52d Root Cause: Process exited with code 1. Check logs. (Tool)\n"
+    "=== 2026-12-11T05:42:00Z run end: exit=1 ===\n"
+)
+PASS_LOG = (
+    "=== 2026-12-11T05:40:00Z run start: main.oxoflow -j 4 ===\n"
+    "=== 2026-12-11T05:42:00Z run end: exit=0 ===\n"
+)
+
+
+def test_collect_tests_reports_verdicts_and_causes(tmp_path):
+    runs = tmp_path / "runs"
+    (runs / "repos" / "passing").mkdir(parents=True)
+    (runs / "repos" / "broken").mkdir(parents=True)
+    (runs / "repos" / "parked_repo").mkdir(parents=True)
+    (runs / "repos" / "fresh").mkdir(parents=True)
+    (runs / "logs").mkdir()
+    (runs / "logs" / "passing.log").write_text(PASS_LOG)
+    (runs / "logs" / "broken.log").write_text(FAIL_LOG)
+    tests = collect_tests(runs, parked={"parked_repo"})
+    assert tests["passing"]["verdict"] == "pass"
+    assert tests["passing"]["at"].startswith("2026-12-11T05:42:00Z")
+    broken = tests["broken"]
+    assert broken["verdict"] == "fail"
+    assert broken["exit"] == 1
+    assert broken["failed_rule"] == "quant"
+    assert "Process exited with code 1" in broken["root_cause"]
+    assert tests["parked_repo"]["verdict"] == "parked"
+    assert tests["fresh"]["verdict"] == "never_run"
+    heartbeat = build_heartbeat(
+        now="2026-12-11T06:04:00Z", host="h", engine="0.35.0", state="online",
+        lanes=[], queue=[], disk_free_gb=1, load1=0.0, tests=tests,
+    )
+    assert heartbeat["schema_version"] == 2
+    assert heartbeat["tests"]["broken"]["verdict"] == "fail"
 
 
 def test_collect_state_reads_logs_and_parked(tmp_path):
