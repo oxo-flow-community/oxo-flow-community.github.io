@@ -268,24 +268,19 @@
       "surface_version": 1
     },
     "oxo-flow-methylseq": {
-      "approved_rating": "live-verified",
-      "legacy_live": {
-        "date": null,
-        "engine": null,
-        "note": "pre-evidence-schema campaign; re-test pending"
-      },
+      "approved_rating": "verified",
       "maintainer": "community-team",
       "review": "fidelity",
-      "reviewed_at": "2026-12-11",
-      "reviewed_commit": "996caa954e79a62ddeea9e71066dd4985f6573ea",
+      "reviewed_at": "2026-12-13",
+      "reviewed_commit": "e5e7e934d4b8676a60829f80276abd811002611d",
       "source": {
-        "license": "MIT",
         "repo": "nf-core/methylseq",
-        "sha": "5aa56467a85a5e2d6795ea72dfa5a5f0c9babc23",
-        "tag": "4.2.0",
-        "url": "https://github.com/nf-core/methylseq"
+        "url": "https://github.com/nf-core/methylseq",
+        "tag": "5.0.0",
+        "sha": "46c8b0a474ec379d4bd6b20d7f496c7d32455cc5",
+        "license": "MIT"
       },
-      "surface_hash": "sha256:8c18db7d172c1ec946936104f4029d8f8a933e7f5c9676d5717c306892927362",
+      "surface_hash": "sha256:8502c6b26b2c9a30d5a62eedf835d8ecf1b1e08e29b462c362956261835a91ac",
       "surface_version": 1
     },
     "oxo-flow-mixscape": {

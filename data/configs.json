@@ -6232,11 +6232,15 @@
     "config": [
       {
         "default": false,
-        "description": "Library presets (upstream params with the same defaults).",
+        "description": "Library presets (upstream params with the same defaults). --slamseq was\nremoved in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port\nkeeps a false tombstone key (validated by config_guard) so setting it\nfails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,\nso remove old keys rather than relying on a rejection.",
         "key": "accel",
         "used_by": [
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
@@ -6252,11 +6256,14 @@
           "bismark_align",
           "bismark_align_se",
           "bismark_coverage2cytosine",
+          "bismark_coverage2cytosine_nomeseq",
           "bismark_deduplicate",
           "bismark_deduplicate_se",
           "bismark_genomepreparation",
           "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
           "bismark_methylationextractor_se",
+          "bismark_methylationextractor_se_comprehensive",
           "bismark_report",
           "bismark_report_se",
           "bismark_summary",
@@ -6265,6 +6272,7 @@
           "bwa_mem",
           "bwameth_align",
           "bwameth_index",
+          "config_guard",
           "methyldackel_extract",
           "methyldackel_extract_allcontexts",
           "methyldackel_extract_methylkit",
@@ -6350,7 +6358,9 @@
         "key": "clip_r1",
         "used_by": [
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "int"
       },
@@ -6359,7 +6369,10 @@
         "description": "Trimming options (upstream params with the same defaults)",
         "key": "clip_r2",
         "used_by": [
-          "trimgalore"
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
+          "trimgalore",
+          "trimgalore_nofastqc"
         ],
         "value_type": "int"
       },
@@ -6379,12 +6392,26 @@
         "value_type": "bool"
       },
       {
-        "default": true,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "default": "auto",
+        "description": "Bismark combined CT+GA index (upstream 5.0.0 --combined_index, default\n\"auto\"): \"auto\" builds the index with --combined_genome and aligns with\n--combined_index when the index has the combined set; \"true\" requires the\ncombined set; \"false\" builds/aligns per strand (the 4.2.0 behavior).\nlocal_alignment disables the combined index, exactly like upstream.",
+        "key": "combined_index",
+        "used_by": [
+          "bismark_align",
+          "bismark_align_se",
+          "bismark_genomepreparation",
+          "config_guard"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": false,
+        "description": "Merged (--comprehensive) methylation-call files instead of the per-strand\nsplit files (upstream default false; both variants are ported as separate\ngated rules because oxo-flow validates every declared output).",
         "key": "comprehensive",
         "used_by": [
           "bismark_methylationextractor",
-          "bismark_methylationextractor_se"
+          "bismark_methylationextractor_comprehensive",
+          "bismark_methylationextractor_se",
+          "bismark_methylationextractor_se_comprehensive"
         ],
         "value_type": "bool"
       },
@@ -6399,12 +6426,16 @@
       },
       {
         "default": false,
-        "description": "Library presets (upstream params with the same defaults).",
+        "description": "Library presets (upstream params with the same defaults). --slamseq was\nremoved in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port\nkeeps a false tombstone key (validated by config_guard) so setting it\nfails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,\nso remove old keys rather than relying on a rejection.",
         "key": "em_seq",
         "used_by": [
           "bismark_align",
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
@@ -6423,22 +6454,25 @@
       },
       {
         "default": 0,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
         "key": "ignore_3prime_r1",
         "used_by": [
           "bismark_methylationextractor",
-          "bismark_methylationextractor_se"
+          "bismark_methylationextractor_comprehensive",
+          "bismark_methylationextractor_se",
+          "bismark_methylationextractor_se_comprehensive"
         ],
         "value_type": "int"
       },
       {
-        "default": 2,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "default": "",
+        "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
         "key": "ignore_3prime_r2",
         "used_by": [
-          "bismark_methylationextractor"
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive"
         ],
-        "value_type": "int"
+        "value_type": "string"
       },
       {
         "default": false,
@@ -6454,22 +6488,25 @@
       },
       {
         "default": 0,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "Merged (--comprehensive) methylation-call files instead of the per-strand\nsplit files (upstream default false; both variants are ported as separate\ngated rules because oxo-flow validates every declared output).",
         "key": "ignore_r1",
         "used_by": [
           "bismark_methylationextractor",
-          "bismark_methylationextractor_se"
+          "bismark_methylationextractor_comprehensive",
+          "bismark_methylationextractor_se",
+          "bismark_methylationextractor_se_comprehensive"
         ],
         "value_type": "int"
       },
       {
-        "default": 2,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "default": "",
+        "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
         "key": "ignore_r2",
         "used_by": [
-          "bismark_methylationextractor"
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive"
         ],
-        "value_type": "int"
+        "value_type": "string"
       },
       {
         "default": "",
@@ -6487,23 +6524,27 @@
         "key": "length_trim",
         "used_by": [
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "int"
       },
       {
         "default": false,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
         "key": "local_alignment",
         "used_by": [
           "bismark_align",
-          "bismark_align_se"
+          "bismark_align_se",
+          "bismark_genomepreparation",
+          "config_guard"
         ],
         "value_type": "bool"
       },
       {
         "default": "",
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
         "key": "maxins",
         "used_by": [
           "bismark_align"
@@ -6523,11 +6564,13 @@
       },
       {
         "default": "",
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "Merged (--comprehensive) methylation-call files instead of the per-strand\nsplit files (upstream default false; both variants are ported as separate\ngated rules because oxo-flow validates every declared output).",
         "key": "meth_cutoff",
         "used_by": [
           "bismark_methylationextractor",
-          "bismark_methylationextractor_se"
+          "bismark_methylationextractor_comprehensive",
+          "bismark_methylationextractor_se",
+          "bismark_methylationextractor_se_comprehensive"
         ],
         "value_type": "string"
       },
@@ -6553,7 +6596,7 @@
       },
       {
         "default": "",
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
         "key": "minins",
         "used_by": [
           "bismark_align"
@@ -6577,16 +6620,19 @@
         "key": "nextseq_trim",
         "used_by": [
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "int"
       },
       {
         "default": true,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "Merged (--comprehensive) methylation-call files instead of the per-strand\nsplit files (upstream default false; both variants are ported as separate\ngated rules because oxo-flow validates every declared output).",
         "key": "no_overlap",
         "used_by": [
-          "bismark_methylationextractor"
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive"
         ],
         "value_type": "bool"
       },
@@ -6596,24 +6642,31 @@
         "key": "nomeseq",
         "used_by": [
           "bismark_coverage2cytosine",
+          "bismark_coverage2cytosine_nomeseq",
           "bismark_methylationextractor",
-          "bismark_methylationextractor_se"
+          "bismark_methylationextractor_comprehensive",
+          "bismark_methylationextractor_se",
+          "bismark_methylationextractor_se_comprehensive"
         ],
         "value_type": "bool"
       },
       {
         "default": false,
-        "description": "Library presets (upstream params with the same defaults).",
+        "description": "Tombstone for the upstream-removed SLAM-seq preset. Declared only so\nconfig_guard can fail fast when it is set true; engine 0.35 otherwise\nignores undeclared keys with a warning. Must stay false.",
         "key": "non_directional",
         "used_by": [
           "bismark_align",
-          "bismark_align_se"
+          "bismark_align_se",
+          "trimgalore",
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
       {
         "default": 0.6,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
         "key": "num_mismatches",
         "used_by": [
           "bismark_align",
@@ -6633,10 +6686,13 @@
           "bismark_align",
           "bismark_align_se",
           "bismark_coverage2cytosine",
+          "bismark_coverage2cytosine_nomeseq",
           "bismark_deduplicate",
           "bismark_deduplicate_se",
           "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
           "bismark_methylationextractor_se",
+          "bismark_methylationextractor_se_comprehensive",
           "bismark_report",
           "bismark_report_se",
           "bismark_summary",
@@ -6680,19 +6736,25 @@
           "samtools_sort_alignment",
           "samtools_stats",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "string"
       },
       {
         "default": false,
-        "description": "Library presets (upstream params with the same defaults).",
+        "description": "Library presets (upstream params with the same defaults). --slamseq was\nremoved in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port\nkeeps a false tombstone key (validated by config_guard) so setting it\nfails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,\nso remove old keys rather than relying on a rejection.",
         "key": "pbat",
         "used_by": [
           "bismark_align",
           "bismark_align_se",
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
@@ -6701,37 +6763,48 @@
         "description": "Input reads directory: raw/<sample>_R1.fastq.gz + _R2.fastq.gz (paired-end).\nThe repo default ships the tiny test fixtures; point this at your data.",
         "key": "raw_dir",
         "used_by": [
+          "bismark_align",
+          "bismark_align_se",
+          "bwa_mem",
+          "bwameth_align",
           "cat_fastq_r1",
           "cat_fastq_r2",
           "fastqc",
           "fastqc_se",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "string"
       },
       {
         "default": false,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
         "key": "relax_mismatches",
         "used_by": [
           "bismark_align",
-          "bismark_align_se"
+          "bismark_align_se",
+          "config_guard"
         ],
         "value_type": "bool"
       },
       {
         "default": false,
-        "description": "Library presets (upstream params with the same defaults).",
+        "description": "Library presets (upstream params with the same defaults). --slamseq was\nremoved in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port\nkeeps a false tombstone key (validated by config_guard) so setting it\nfails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,\nso remove old keys rather than relying on a rejection.",
         "key": "rrbs",
         "used_by": [
           "bismark_deduplicate",
           "bismark_deduplicate_se",
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
           "multiqc_bwameth",
           "picard_markduplicates",
           "samtools_index_deduplicated",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
@@ -6781,13 +6854,17 @@
       },
       {
         "default": false,
-        "description": "Library presets (upstream params with the same defaults).",
+        "description": "Library presets (upstream params with the same defaults). --slamseq was\nremoved in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port\nkeeps a false tombstone key (validated by config_guard) so setting it\nfails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,\nso remove old keys rather than relying on a rejection.",
         "key": "single_cell",
         "used_by": [
           "bismark_align",
           "bismark_align_se",
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
@@ -6799,9 +6876,11 @@
           "bismark_align_se",
           "bismark_deduplicate_se",
           "bismark_methylationextractor_se",
+          "bismark_methylationextractor_se_comprehensive",
           "bismark_report_se",
           "fastqc_se",
-          "trimgalore_se"
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
@@ -6828,7 +6907,14 @@
         "key": "skip_fastqc",
         "used_by": [
           "fastqc",
-          "fastqc_se"
+          "fastqc_se",
+          "multiqc",
+          "multiqc_bwamem",
+          "multiqc_bwameth",
+          "trimgalore",
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
@@ -6848,8 +6934,17 @@
         "description": "Skip options (upstream: --skip_fastqc / --skip_trimming / --skip_deduplication /\n--skip_multiqc). Same defaults as upstream.",
         "key": "skip_trimming",
         "used_by": [
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
+          "fastqc",
+          "fastqc_se",
+          "multiqc",
+          "multiqc_bwamem",
+          "multiqc_bwameth",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
@@ -6858,29 +6953,34 @@
         "description": "Trimming options (upstream params with the same defaults)",
         "key": "skip_trimming_presets",
         "used_by": [
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       },
       {
         "default": false,
-        "description": "Library presets (upstream params with the same defaults).",
+        "description": "Tombstone for the upstream-removed SLAM-seq preset. Declared only so\nconfig_guard can fail fast when it is set true; engine 0.35 otherwise\nignores undeclared keys with a warning. Must stay false.",
         "key": "slamseq",
         "used_by": [
-          "bismark_genomepreparation"
+          "config_guard"
         ],
         "value_type": "bool"
       },
       {
         "default": false,
-        "description": "TAPS protocol (upstream: --taps, default false). Runs rastair conversion\non the alignments. Only meaningful with the bwameth or bwamem aligners\n(upstream builds no fasta index for TAPS on the bismark aligners, so\nrastair silently produces nothing there — replicated).",
+        "description": "TAPS protocol (upstream: --taps, default false). Runs rastair 0.8 conversion\non the alignments. Only meaningful with the bwameth or bwamem aligners\n(upstream 4.2.0 built no fasta index for TAPS on the bismark aligners, so\nrastair silently produced nothing there — replicated). Upstream 5.0.0\ndefaults --taps to the bwa-mem3 aligner; bwa-mem3 and rastair2 are not\nported in this phase (see README), so taps still requires an explicit\nbwameth/bwamem aligner here.",
         "key": "taps",
         "used_by": [
           "bedtools_intersect",
           "bedtools_intersect_bwameth",
           "bedtools_intersect_bwameth_chg",
           "bedtools_intersect_bwameth_chh",
+          "config_guard",
           "methyldackel_extract",
           "methyldackel_extract_allcontexts",
           "methyldackel_extract_methylkit",
@@ -6913,7 +7013,9 @@
         "key": "three_prime_clip_r1",
         "used_by": [
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "int"
       },
@@ -6922,13 +7024,16 @@
         "description": "Trimming options (upstream params with the same defaults)",
         "key": "three_prime_clip_r2",
         "used_by": [
-          "trimgalore"
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
+          "trimgalore",
+          "trimgalore_nofastqc"
         ],
         "value_type": "int"
       },
       {
         "default": false,
-        "description": "The port's DAG consumes the merged (--comprehensive) methylation-call\noutputs, so the default differs from upstream (false): the per-strand\nsplit files would leave the declared outputs unmoved.",
+        "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
         "key": "unmapped",
         "used_by": [
           "bismark_align",
@@ -6947,22 +7052,26 @@
       },
       {
         "default": false,
-        "description": "Library presets (upstream params with the same defaults).",
+        "description": "Library presets (upstream params with the same defaults). --slamseq was\nremoved in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port\nkeeps a false tombstone key (validated by config_guard) so setting it\nfails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,\nso remove old keys rather than relying on a rejection.",
         "key": "zymo",
         "used_by": [
           "bismark_align",
           "bismark_align_se",
+          "bismark_methylationextractor",
+          "bismark_methylationextractor_comprehensive",
           "trimgalore",
-          "trimgalore_se"
+          "trimgalore_nofastqc",
+          "trimgalore_se",
+          "trimgalore_se_nofastqc"
         ],
         "value_type": "bool"
       }
     ],
     "graph": {
       "tier": "rule-flat",
-      "stations": 61,
+      "stations": 67,
       "is_rule_level": true,
-      "aspect": 1.37
+      "aspect": 1.24
     }
   },
   "oxo-flow-nanoseq": {
