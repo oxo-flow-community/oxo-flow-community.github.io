@@ -269,6 +269,53 @@ def test_autolaunch_respects_lane_occupancy(tmp_path):
     assert "oxo-flow-other" not in proc.stdout
 
 
+def test_autolaunch_counts_orphaned_flock_lane(tmp_path):
+    """A flock whose wf-run.sh parent died still occupies the lane.
+
+    Operators do kill a stuck wf-run.sh; the engine child keeps the lane
+    lock, and the flock's cwd is still the repo. Counting only wf-run.sh
+    made the drainer see zero lanes and relaunch that repo on every tick
+    (observed: five engines queued behind one repo's lane lock).
+    """
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    orphan = repos / "oxo-flow-orphan"
+    orphan.mkdir(parents=True)
+    (orphan / "orphan.oxoflow").write_text("# wf\n")
+    other = repos / "oxo-flow-other"
+    other.mkdir(parents=True)
+    (other / "other.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    # No wf-run.sh process; one orphaned flock whose cwd is `orphan`.
+    (shim / "pgrep").write_text(
+        "#!/bin/bash\n"
+        "case \"$*\" in\n"
+        "  *oxo-run*) printf '%s %s\\n' 321 'flock --close /x/oxo-run.lock bash -c x' ;;\n"
+        "  *) exit 1 ;;\n"
+        "esac\n"
+    )
+    (shim / "pgrep").chmod(0o755)
+    (shim / "readlink").write_text(
+        "#!/bin/bash\nprintf '%s\\n' \"$fake_cwd\"\n"
+    )
+    (shim / "readlink").chmod(0o755)
+
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
+               fake_cwd=str(orphan))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    assert "oxo-flow-orphan" not in proc.stdout
+    # One lane occupied -> one free slot for the other repo.
+    assert "+ launch oxo-flow-other" in proc.stdout
+
+
 def test_sync_repos_dry_run_reads_registry(tmp_path):
     """Dry run must enumerate the catalog from data/pipelines.json (the
     registry is the source of truth for which workflows get live-tested)."""

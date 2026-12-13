@@ -5,7 +5,8 @@
 #
 # Policy per tick:
 #   1. Candidates = repos under $BENCH_HOME/runs/repos that are NOT parked
-#      and NOT currently running (pgrep wf-run + /proc/<pid>/cwd, the same
+#      and NOT currently running (pgrep wf-run or the flock lane holder +
+#      /proc/<pid>/cwd, the same
 #      technique lane-supervisor.sh and publish-bench.py use).
 #   2. Cadence gate (charter directive 3): a repo is eligible for a
 #      (re)launch when ANY of:
@@ -124,7 +125,14 @@ log() {
 }
 
 running_repos() {
-  pgrep -af "bash .*wf-run.sh" 2>/dev/null | while IFS= read -r line; do
+  # Count both the lane launcher and the lock holder. A wf-run.sh killed by
+  # an operator (or OOM) leaves its flock child running the engine with
+  # PPID 1; the flock still owns the lane and its cwd is still the repo, so
+  # matching only wf-run.sh would see zero lanes and over-launch the repo
+  # that is in fact being tested.
+  { pgrep -af "bash .*wf-run.sh"
+    pgrep -af "flock --close .*oxo-run"
+  } 2>/dev/null | while IFS= read -r line; do
     pid=${line%% *}
     cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null) || continue
     basename "$cwd"
