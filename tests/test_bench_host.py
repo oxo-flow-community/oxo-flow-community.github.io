@@ -466,6 +466,7 @@ def test_bootstrap_cron_block_has_all_lines():
                    "live-test/lane-supervisor.sh",
                    "live-test/disk-watchdog.sh",
                    "bench-host/autolaunch.sh",
+                   "bench-host/ff-site.sh",
                    "bench-host/sync-repos.sh",
                    "bench-host/env-prebuild.sh"):
         assert f"/bin/bash $BENCH_HOME/site/scripts/{marker}" in text

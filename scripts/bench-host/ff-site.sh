@@ -30,8 +30,15 @@ if [ -n "$(git -C "$SITE" status --porcelain 2>/dev/null)" ]; then
   exit 0
 fi
 
-if ! git -C "$SITE" fetch --quiet origin "$BRANCH" 2>/dev/null; then
-  log "skip: fetch failed (egress)"
+# Bound the fetch: a half-open connection can otherwise stall forever and
+# starve every later tick on the lock. `timeout` when available; git's own
+# low-speed abort covers hosts without it (macOS dev boxes).
+FETCH_TIMEOUT=""
+if command -v timeout >/dev/null 2>&1; then FETCH_TIMEOUT="timeout 300"; fi
+if ! $FETCH_TIMEOUT git -C "$SITE" \
+      -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 \
+      fetch --quiet origin "$BRANCH" 2>/dev/null; then
+  log "skip: fetch failed or stalled (egress)"
   exit 0
 fi
 
