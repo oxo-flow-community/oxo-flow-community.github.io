@@ -26,15 +26,52 @@ SITE="$BENCH_HOME/site"
 # engine is not on PATH.
 # shellcheck disable=SC1091
 [ -r "$BENCH_HOME/etc/host.env" ] && . "$BENCH_HOME/etc/host.env"
-OXO_BIN="${BENCH_OXO_BIN:-$SITE/scripts/bench-host/oxo-node}"
+# Launch mode (host.env):
+#   node  — wrap the whole engine in one scheduler step (oxo-node):
+#           srun … <engine>, rules run inside that single allocation.
+#   slurm — run the engine as the driver on the login node and let its
+#           native [cluster] backend submit ONE JOB PER RULE to Slurm
+#           (per-rule [resources] drive scheduler limits; --max-threads/
+#           --max-memory/--skip-env-setup are inert on this path). Needs a
+#           profiles/<BENCH_SLURM_PROFILE>.toml in each repo's checkout —
+#           materialized below when missing.
+LAUNCH_MODE="${BENCH_LAUNCH_MODE:-node}"
+if [ "$LAUNCH_MODE" = "slurm" ]; then
+  OXO_BIN="${BENCH_OXO_BIN:-$BENCH_HOME/engine/oxo-flow}"
+else
+  OXO_BIN="${BENCH_OXO_BIN:-$SITE/scripts/bench-host/oxo-node}"
+fi
 ENGINE_BIN="${BENCH_ENGINE_BIN:-$BENCH_HOME/engine/oxo-flow}"
 RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
-# Budget flag headroom: production-scale rule declarations (e.g. 12 threads)
-# exceed a bench node's physical budget, and the engine correctly refuses to
-# schedule them. Fixtures are tiny, so actual usage is minimal — hosts raise
-# the *budget* (not the hardware) via host.env, e.g.
-# BENCH_LAUNCH_ARGS='--max-threads 16'.
-LAUNCH_BUDGET="${BENCH_LAUNCH_ARGS:-}"
+# Budget flag headroom (node mode only): production-scale rule declarations
+# exceed a single bench step's physical budget, so hosts raise the *budget*
+# via host.env, e.g. BENCH_LAUNCH_ARGS='--max-threads 24'. Ignored in slurm
+# mode (the scheduler enforces per-rule resources instead).
+SLURM_PROFILE="${BENCH_SLURM_PROFILE:-bench-slurm}"
+if [ "$LAUNCH_MODE" = "slurm" ]; then
+  LAUNCH_BUDGET=""
+  MODE_ARGS="--profile $SLURM_PROFILE"
+else
+  LAUNCH_BUDGET="${BENCH_LAUNCH_ARGS:-}"
+  MODE_ARGS=""
+fi
+
+# slurm mode needs the [cluster] profile inside the repo checkout (the engine
+# loads profiles/<name>.toml next to the workflow). Materialize it when
+# absent — operator-side file, never committed upstream.
+ensure_slurm_profile() {  # <repo_dir>
+  local prof="$1/profiles/$SLURM_PROFILE.toml"
+  [ -f "$prof" ] && return 0
+  mkdir -p "$1/profiles"
+  cat >"$prof" <<EOF
+[cluster]
+backend = "slurm"
+partition = "${BENCH_SLURM_PARTITION:-cu}"
+walltime = "${BENCH_SLURM_WALLTIME:-12h}"
+max_submitted = ${BENCH_SLURM_MAX_SUBMITTED:-4}
+extra_args = ["--nodelist=${BENCH_SLURM_NODELIST:-cu02}"]
+EOF
+}
 # The engine must see conda for `env check` (compute nodes often cannot
 # build environments themselves — see scripts/bench-host/env-prebuild.sh).
 export PATH="${BENCH_NODE_PATH_PREPEND:-}:$PATH"
@@ -120,11 +157,12 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   prof_args=""
   prof="$BENCH_HOME/etc/profiles/$repo.args"
   if [ -f "$prof" ]; then prof_args=$(head -n1 "$prof" | tr -d '\r'); fi
-  ARGS="$ARGS${LAUNCH_BUDGET:+ $LAUNCH_BUDGET}${prof_args:+ $prof_args}"
+  ARGS="$ARGS${MODE_ARGS:+ $MODE_ARGS}${LAUNCH_BUDGET:+ $LAUNCH_BUDGET}${prof_args:+ $prof_args}"
   if [ -x "$ENGINE_BIN" ]; then
     if (cd "$RUNS_ROOT/repos/$repo" \
         && timeout 120 "$ENGINE_BIN" env check "$WF" >/dev/null 2>&1); then
-      ARGS="$ARGS --skip-env-setup"
+      # In slurm mode env setup never runs on the cluster path anyway.
+      [ "$LAUNCH_MODE" = "slurm" ] || ARGS="$ARGS --skip-env-setup"
     else
       log "skip $repo: envs not ready (env-prebuild will build them)"
       continue
@@ -145,6 +183,7 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
     continue
   fi
   cd "$RUNS_ROOT/repos/$repo" || { log "WARN cd failed: $repo"; continue; }
+  [ "$LAUNCH_MODE" = "slurm" ] && ensure_slurm_profile "$RUNS_ROOT/repos/$repo"
   log "launch $repo ($wf) $args"
   # wf-run.sh tees the full run into runs/logs/<repo>.log; its stdout is
   # noise. OXO_BIN/BENCH_HOME travel explicitly so the child cannot miss them.
