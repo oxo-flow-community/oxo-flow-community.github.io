@@ -1,0 +1,82 @@
+# The bench fleet — charter, protocol, and runbook
+
+The automated live-test fleet runs every catalog workflow end-to-end on the
+bench server, publishes each verdict publicly (every 5 minutes), and turns
+every failure into a triaged, reviewed fix. This page is the program's
+charter: what it must do, the rules it operates under, and how to run it.
+
+## Charter (program directives)
+
+1. **Coverage**: every workflow in the catalog (`data/pipelines.json` is the
+   source of truth) is live-tested automatically — no repo is tested only
+   when someone remembers.
+2. **Honest verdicts**: a live test is a complete run of the workflow's full
+   computation on real (simulated, tiny) data. Cached "up-to-date" greens do
+   not count as verification; full re-runs use `--rerun`.
+3. **Cadence**: a repo or engine change triggers a run immediately; with no
+   changes, a full re-verification at most once per month (configurable).
+   *Status: the drainer currently re-verifies continuously; the
+   change-triggered scheduler and monthly cap are specified but not yet
+   implemented (tracked as the fleet's next automation PR).*
+4. **Visibility**: verdicts, failing rules, and the engine's own root causes
+   are published on the [status page](/status/) with every heartbeat. Fixes
+   and their effects are publicly traceable.
+5. **Accuracy**: every fix is validated with the real engine on the bench
+   host before its PR, and every PR is independently reviewed by a fresh
+   non-author agent against the GitHub remote before merge.
+6. **Merge policy**: PRs to catalog workflow repos are auto-merged after an
+   independent review passes — except `WangLabCSU/oxo-flow-venus`, which is
+   PR-only and merged by a human.
+7. **Portability**: the whole deployment lives under one `BENCH_HOME` root,
+   configured by one `etc/host.env`, installed by one idempotent bootstrap —
+   moving hosts is a re-run, not a migration project.
+8. **Good citizenship**: everything lives under `BENCH_HOME`; the fleet
+   touches only its own crontab block; environment solves are
+   single-instanced so they never contend with research workloads; parked
+   repos stop consuming compute until their fix lands.
+
+## The loop
+
+```
+sync-repos (hourly)      catalog → runs/repos (clone/ff; never deletes)
+env-prebuild (hourly)    stage every declared env spec login-side
+                         (content-hash store; hashed-name aliases self-heal)
+autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
+                         --skip-env-setup gated on env readiness
+compute                  wf-run → oxo-node → scheduler step (cu02)
+lane-supervisor (5 min)  parks stalled / 3×same-signature failures
+publish-bench (5 min)    heartbeat: lanes, queue, and the tests table
+on pass                  evidence pair published to a PR (operator-run
+                         today; fleet automation queued) → badge
+```
+
+Container-dependent repos (rules declaring docker/singularity where those
+backends are unavailable) are parked until the backend lands, rather than
+burning lanes on doomed launches.
+
+## Triage workflow
+
+Every failure is diagnosed from the last-run window (accumulated log history
+lies) with the engine's own `diagnose-checkpoint.py`, classified, and fixed
+at the layer it belongs to:
+
+| Class | Example fix | Precedent |
+|---|---|---|
+| Fixture/config defaults | align the default cohort with shipped fixtures | oxo-flow-mag #46 |
+| Declared-output contract | declare + publish the directory the consumers require | oxo-flow-mag #47/#48 |
+| Byte-exact linking artifacts | drop unducable directory inputs (depends_on covers ordering) | oxo-flow-mag #49/#50 |
+| Backend unavailable | port docker directives to conda env specs | oxo-flow-atacseq #12, oxo-flow-chipseq #17 |
+| Threads over budget | clamp to the node (deviation-commented) | oxo-flow-clindet #22 |
+| Env staging gap | stage the declared specs (store dedupes) | env-prebuild v2 |
+
+Fix PRs carry the bench error they fix, the root cause, and before/after
+engine validation. After merge, the hourly sync carries the fix into the
+bench clone and the drainer retries — a green verdict then publishes its
+evidence pair, closing the loop from failure to publicly verifiable pass.
+
+## Operating the fleet
+
+See [operations.md](operations.md) for the unified `BENCH_HOME` layout, the
+bootstrap, `host.env`, and the tagged cron block. Fleet state lives in
+`bench/bench.json` (every 5 min) and `status/fleet.json` (fleet runs);
+the raw snapshots are linked from the [status page](/status/).
