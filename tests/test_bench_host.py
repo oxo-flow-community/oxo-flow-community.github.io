@@ -365,6 +365,41 @@ def test_ff_site_fast_forwards_clean_tree_only(tmp_path):
     assert (bench / "site" / "a.txt").read_text() == "local edit\n"
 
 
+def test_autolaunch_ignores_matching_process_outside_repos(tmp_path):
+    """A matching argv outside a catalog checkout is not a lane.
+
+    An operator's diagnostic pgrep (its own argv names wf-run.sh) was once
+    counted as a running repo, cutting the tick to one launch slot.
+    """
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    for name, wf in (("oxo-flow-a", "a.oxoflow"),
+                     ("oxo-flow-b", "main.oxoflow")):
+        d = repos / name
+        d.mkdir(parents=True)
+        (d / wf).write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "pgrep").write_text(
+        "#!/bin/bash\nprintf '%s %s\\n' 123 'bash wf-run.sh x'\n")
+    (shim / "pgrep").chmod(0o755)
+    # cwd outside $RUNS_ROOT/repos: must be ignored.
+    (shim / "readlink").write_text(
+        f"#!/bin/bash\nprintf '%s\\n' '{tmp_path}'\n")
+    (shim / "readlink").chmod(0o755)
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO,
+        env=dict(os.environ, BENCH_HOME=str(bench),
+                 PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
+        capture_output=True, text=True, check=True,
+    )
+    planned = [ln for ln in proc.stdout.splitlines() if "+ launch" in ln]
+    assert len(planned) == 2, proc.stdout  # two free lanes, not one
+
+
 def test_sync_repos_dry_run_reads_registry(tmp_path):
     """Dry run must enumerate the catalog from data/pipelines.json (the
     registry is the source of truth for which workflows get live-tested)."""
