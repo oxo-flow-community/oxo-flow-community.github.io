@@ -204,16 +204,16 @@
       "approved_rating": "verified",
       "maintainer": "community-team",
       "review": "fidelity",
-      "reviewed_at": "2026-12-11",
-      "reviewed_commit": "44a0797795bf008afbabb392c0e1ba1adaa042a8",
+      "reviewed_at": "2026-12-13",
+      "reviewed_commit": "91bfdfe967effa4ce61f45b2038a0288c0e088ad",
       "source": {
-        "license": "MIT",
         "repo": "nf-core/fetchngs",
-        "sha": "955c892d80927cee633765e6e390f9cc6b7235c9",
-        "tag": "1.13.0",
-        "url": "https://github.com/nf-core/fetchngs"
+        "url": "https://github.com/nf-core/fetchngs",
+        "tag": "2.0.0",
+        "sha": "a41a9e370a3731188c713ac1a374ea10084f2491",
+        "license": "MIT"
       },
-      "surface_hash": "sha256:ccbd2191ebcf3f96dbe87c2f23565032223e38c8efaafc4be6ece16fa57b1d9e",
+      "surface_hash": "sha256:ccffffe941a5391a6331b8b3d2e19e044dd84df82bb3de25df4d7d8a8a61a38d",
       "surface_version": 1
     },
     "oxo-flow-genome-tracks": {
