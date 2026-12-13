@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Pin audit for env-prebuild: spec `dependencies:` pins must resolve in
+the env's conda-meta. Section-aware — `channels:` and `pip:` subsections
+are not conda packages. Exits 0 when every pin resolves; 1 otherwise.
+
+Usage: check_env_pins.py <env_dir> <spec_file>
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import sys
+
+
+def parse_pins(spec_text: str) -> dict[str, str]:
+    """Extract top-level dependencies pins; channels and pip subsections
+    are excluded (pip-installed packages have no conda-meta entry)."""
+    pins: dict[str, str] = {}
+    section = None
+    dep_indent = None
+    for raw in spec_text.splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        if not raw[0].isspace():
+            section = raw.split(":", 1)[0].strip()
+            dep_indent = None
+            continue
+        if section != "dependencies":
+            continue
+        indent = len(raw) - len(raw.lstrip())
+        item = raw.strip()
+        if item == "pip:":
+            dep_indent = None
+            continue
+        if not item.startswith("- "):
+            continue
+        if dep_indent is None:
+            dep_indent = indent
+        elif indent != dep_indent:
+            continue  # nested pip entry
+        m = re.match(r"-\s*([A-Za-z0-9_.]+)\s*(?:=\s*([0-9][^ \t#]*))?", item)
+        if m and m.group(1) and m.group(1).lower() != "pip":
+            pins[m.group(1).lower()] = (m.group(2) or "").lower()
+    return pins
+
+
+def verify(env_dir: pathlib.Path, spec: pathlib.Path) -> bool:
+    meta = env_dir / "conda-meta"
+    if not meta.is_dir():
+        return False
+    pins = parse_pins(spec.read_text())
+    have: dict[str, str] = {}
+    for f in meta.glob("*.json"):
+        try:
+            d = json.loads(f.read_text())
+        except Exception:
+            continue
+        have[str(d.get("name", "")).lower()] = str(d.get("version") or "").lower()
+    for name, ver in pins.items():
+        if name not in have:
+            return False
+        if ver and ver not in have[name]:
+            return False
+    return True
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 3:
+        print(__doc__, file=sys.stderr)
+        return 2
+    ok = verify(pathlib.Path(argv[1]), pathlib.Path(argv[2]))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

@@ -111,12 +111,19 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   elif [ "$RC" != "0" ]; then PRIO=1
   else PRIO=2
   fi
-  ARGS="$PROFILE${LAUNCH_BUDGET:+ $LAUNCH_BUDGET}"
+  ARGS="$PROFILE"
   # Compute nodes often cannot build conda environments (no network): when
   # the engine reports every environment ready, skip env setup entirely;
   # when not ready, defer to the hourly env-prebuild pass.
+  # Per-repo budget/config overrides: etc/profiles/<repo>.args (single
+  # line, e.g. `--arg nextclade_dataset=~/oxo-bench/refdata/<repo>/ds`).
+  prof_args=""
+  prof="$BENCH_HOME/etc/profiles/$repo.args"
+  if [ -f "$prof" ]; then prof_args=$(head -n1 "$prof" | tr -d '\r'); fi
+  ARGS="$ARGS${LAUNCH_BUDGET:+ $LAUNCH_BUDGET}${prof_args:+ $prof_args}"
   if [ -x "$ENGINE_BIN" ]; then
-    if (cd "$RUNS_ROOT/repos/$repo" && "$ENGINE_BIN" env check "$WF" >/dev/null 2>&1); then
+    if (cd "$RUNS_ROOT/repos/$repo" \
+        && timeout 120 "$ENGINE_BIN" env check "$WF" >/dev/null 2>&1); then
       ARGS="$ARGS --skip-env-setup"
     else
       log "skip $repo: envs not ready (env-prebuild will build them)"

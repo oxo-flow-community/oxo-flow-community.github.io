@@ -46,7 +46,8 @@ charter: what it must do, the rules it operates under, and how to run it.
 ```
 sync-repos (hourly)      catalog → runs/repos (clone/ff; never deletes)
 env-prebuild (hourly)    stage every declared env spec login-side
-                         (content-hash store; hashed-name aliases self-heal)
+                         (built at the content-hash names runs resolve;
+                         pin-audited via check_env_pins.py)
 autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
                          --skip-env-setup gated on env readiness
 compute                  wf-run → oxo-node → scheduler step (cu02)

@@ -1,0 +1,77 @@
+"""env-prebuild pin audit: section-aware parsing (channels/pip excluded).
+
+Regression for the reviewer-found critical defect: the audit regex treated
+`channels:` entries as required packages, so standard channels-bearing
+specs were built and then deleted every hourly tick. The audit lives in
+scripts/bench-host/check_env_pins.py (imported here as the single source).
+"""
+from __future__ import annotations
+
+import importlib.util
+import pathlib
+
+_spec_path = pathlib.Path(__file__).resolve().parents[1] / (
+    "scripts/bench-host/check_env_pins.py"
+)
+_spec = importlib.util.spec_from_file_location("check_env_pins", _spec_path)
+check_env_pins = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(check_env_pins)
+
+
+def test_channels_entries_are_not_packages():
+    spec = (
+        "name: samtools\n"
+        "channels:\n"
+        "  - conda-forge\n"
+        "  - bioconda\n"
+        "dependencies:\n"
+        "  - samtools =1.17\n"
+    )
+    assert check_env_pins.parse_pins(spec) == {"samtools": "1.17"}
+
+
+def test_pip_subsection_entries_are_excluded():
+    spec = (
+        "name: multiqc\n"
+        "dependencies:\n"
+        "  - python =3.9\n"
+        "  - multiqc =1.13\n"
+        "  - pip:\n"
+        "      - somepkg ==2.0\n"
+        "      - other ==1.0\n"
+    )
+    pins = check_env_pins.parse_pins(spec)
+    assert pins == {"python": "3.9", "multiqc": "1.13"}
+
+
+def test_verify_accepts_matching_env(tmp_path):
+    env = tmp_path / "samtools-abc12345"
+    (env / "conda-meta").mkdir(parents=True)
+    (env / "conda-meta" / "samtools-1.17-0.json").write_text(
+        '{"name": "samtools", "version": "1.17"}'
+    )
+    spec = (
+        "name: samtools\n"
+        "channels:\n"
+        "  - conda-forge\n"
+        "dependencies:\n"
+        "  - samtools =1.17\n"
+    )
+    sp = tmp_path / "spec.yaml"
+    sp.write_text(spec)
+    assert check_env_pins.verify(env, sp) is True
+
+
+def test_verify_rejects_wrong_version(tmp_path):
+    env = tmp_path / "samtools-abc12345"
+    (env / "conda-meta").mkdir(parents=True)
+    (env / "conda-meta" / "samtools-1.16-0.json").write_text(
+        '{"name": "samtools", "version": "1.16"}'
+    )
+    sp = tmp_path / "spec.yaml"
+    sp.write_text(
+        "name: samtools\n"
+        "dependencies:\n"
+        "  - samtools =1.17\n"
+    )
+    assert check_env_pins.verify(env, sp) is False
