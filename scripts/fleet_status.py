@@ -276,8 +276,11 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
         # live on the site repo's evidence branch, not in the workflows).
         live = {"state": "missing", "evidence": None}
         if evidence_store is not None:
-            live = load_live_store(evidence_store, name, surface)
-        if live["state"] == "missing":
+            # The publisher lays the store out as
+            # <branch>/evidence/<repo>/evidence/live/...; verify under that
+            # subtree (the archive root holds the branch tree).
+            live = load_live_store(evidence_store / "evidence", name, surface)
+        if live["state"] != "valid":
             # Transition: fall back to legacy in-repo evidence pairs and
             # attestations until repos migrate to the store.
             live = load_live(repo_dir, surface, None)

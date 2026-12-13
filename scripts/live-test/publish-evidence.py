@@ -7,6 +7,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import date
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
@@ -49,35 +50,48 @@ def main(argv: list[str] | None = None) -> int:
     )
     if args.store:
         # Fleet-store mode: publish the pair to the site repo's evidence
-        # branch. Upstream workflow repos stay pristine — the fleet's
-        # verification reads the store, not the repos.
+        # branch from a THROWAWAY clone, so the caller's checkout is never
+        # touched (idempotent, safe on first publish when the branch does
+        # not exist yet). Upstream workflow repos stay pristine — the
+        # fleet's verification reads the store, not the repos.
         if not args.site_checkout:
             print("--store requires --site-checkout", file=sys.stderr)
             return 2
         site = pathlib.Path(args.site_checkout)
-        dest = site / "evidence" / repo_dir.name / "evidence" / "live"
+        origin_url = subprocess.run(
+            ["git", "-C", str(site), "remote", "get-url", "origin"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="evidence-pub-"))
+
+        def _git(*argv: str, check: bool = True) -> subprocess.CompletedProcess:
+            return subprocess.run(["git", "-C", str(tmp), *argv],
+                                  check=check, capture_output=True)
+
+        _git("init", "--quiet")
+        _git("remote", "add", "origin", origin_url)
+        fetched = _git("fetch", "--quiet", "origin", "evidence",
+                       check=False)
+        if fetched.returncode == 0:
+            _git("checkout", "--quiet", "-B", "evidence", "origin/evidence")
+        else:
+            _git("checkout", "--quiet", "--orphan", "evidence")
+        dest = tmp / "evidence" / repo_dir.name / "evidence" / "live"
         dest.mkdir(parents=True, exist_ok=True)
         for src in (repo_dir / "evidence" / "live").glob("*"):
             if src.is_file():
                 shutil.copyfile(src, dest / src.name)
-        def _git(*argv: str) -> None:
-            subprocess.run(["git", "-C", str(site), *argv],
-                           check=True, capture_output=True)
-        _git("fetch", "--quiet", "origin", "evidence")
-        head = subprocess.run(
-            ["git", "-C", str(site), "rev-parse", "--verify", "--quiet",
-             "origin/evidence"], capture_output=True)
-        if head.returncode == 0:
-            _git("checkout", "-B", "evidence", "origin/evidence")
-        else:
-            _git("checkout", "-B", "evidence")
         _git("add", "evidence")
+        if _git("diff", "--cached", "--quiet", check=False).returncode == 0:
+            print(f"evidence already current in the store: "
+                  f"evidence/{repo_dir.name}")
+            return 0
         _git("-c", "user.name=oxo-flow-bench",
              "-c", "user.email=bench@oxo-flow-community.invalid",
-             "commit", "-m",
+             "commit", "--quiet", "-m",
              f"evidence: {repo_dir.name} for "
              f"{data['surface_hash'].split(':', 1)[-1][:19]}")
-        _git("push", "-q", "origin", "evidence")
+        _git("push", "--quiet", "origin", "evidence")
         print(f"evidence published to the fleet store: "
               f"evidence/{repo_dir.name}")
         return 0
