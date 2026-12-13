@@ -1,0 +1,193 @@
+# AGENTS.md — working agreement for this repository
+
+This file is the operating manual for AI agents (and humans) contributing to
+the oxo-flow community catalog site and its automated live-test bench.
+It consolidates the standing directives, the architecture, the fleet
+protocol, and the hard-won lessons from the first 48 hours of the bench
+program. Read it before touching anything; when in doubt, prefer the
+conservative, evidence-first option.
+
+## 1. What this repository is
+
+`oxo-flow-community.github.io` is the catalog site for oxo-flow workflows:
+a registry (`data/pipelines.json`) is the single source of truth, pages are
+generated from it (`scripts/generate.py`), and a fleet pipeline publishes
+status and live-test evidence. The bench program (issue #128 §5) runs every
+catalog workflow end-to-end on a real HPC cluster and turns failures into
+reviewed fixes.
+
+## 2. Standing directives (from the maintainer)
+
+1. **Coverage**: every workflow in the catalog is live-tested automatically;
+   the registry is the inventory.
+2. **Honest verdicts**: a live test is a complete run of the workflow's full
+   computation on real (simulated, tiny, deterministic) data. Cached
+   "up-to-date" greens do not count; force re-runs with `--rerun`.
+3. **Cadence**: a repo or engine change triggers a run immediately; with no
+   changes, re-verify at most once per month (configurable). *The
+   change-triggered scheduler is specified but not yet implemented — do not
+   claim it works.*
+4. **Visibility**: verdicts, failing rules, and the engine's own root
+   causes are public on `/status/` (heartbeat v2, every 5 minutes).
+5. **Review protocol**: every PR is audited by a fresh **non-author**
+   subagent against the GitHub remote before merge. A review that returns
+   `No` blocks the merge until fixed and re-reviewed.
+6. **Merge policy**: catalog workflow repos may be auto-merged after a
+   passing independent review — **except `WangLabCSU/oxo-flow-venus`,
+   which is PR-only and merged by a human**.
+7. **Portability**: the bench deployment lives under one `BENCH_HOME` root,
+   configured by one `etc/host.env`, installed by one idempotent
+   `scripts/bench-host/bootstrap.sh`. Moving hosts is a re-run, not a
+   migration project.
+8. **Good citizenship**: everything under `BENCH_HOME`; the fleet touches
+   only its own tagged crontab block; conda solves are single-instanced so
+   they never contend with research workloads; parked repos stop consuming
+   compute until fixed.
+9. **Downloads/installs**: necessary data and tools are allowed; stage them
+   under `BENCH_HOME` (`refdata/<repo>/`, tools in `BENCH_HOME/pixi` etc.).
+   Never commit staged references into workflow repos.
+10. **Working hours**: the *cluster* runs 24/7; the *agent's own* heavy work
+    (subagent dispatches, probing) happens only in off-peak model pricing
+    windows (Beijing time: weekdays 09–12 and 14–18 are peak; evenings,
+    nights, weekends, holidays are off-peak).
+11. **Concurrency**: at most **2** subagents concurrently.
+12. **No secrets**: never put tokens, licenses, or credentials in chat,
+    commits, workflow files, or repo files. Host-side secret files stay
+    host-side with `0600`.
+
+## 3. Architecture map
+
+```
+data/pipelines.json ──generate.py──▶ docs/pipelines/*.md + pages
+        │
+        ├─ sync_registry.py / scripts/fleet/*  ──▶ status/fleet.json (static checks)
+        └─ bench program (issue #128 §5)       ──▶ bench/bench.json (live heartbeat v2)
+
+bench host (BENCH_HOME):
+  site/            this repository (fast-forwarded by hand)
+  engine/oxo-flow  pinned engine binary
+  runs/repos/      catalog clones (sync-repos: clone/fast-forward, never deletes)
+  runs/logs/       per-repo run logs + cron logs
+  etc/host.env     the ONLY per-host config (labels, python, node exec, launch mode)
+  etc/bench-token  publisher token (0600)
+  etc/parked.txt   parked repos (supervisor-managed)
+  etc/profiles/    per-repo launch args (e.g. staged reference paths)
+  var/log/         publisher, sync, env-prebuild, autolaunch logs
+  var/env-staged.txt  content-keyed env build marker
+  pixi/            userspace pixi (for pixi-spec workflows)
+  refdata/<repo>/  staged references (operator-side; never committed)
+```
+
+**Cron block** (installed/updated by `bootstrap.sh`; one tagged block):
+`publish-bench` and `lane-supervisor` and `autolaunch` every 5 min,
+`sync-repos` hourly at :50, `env-prebuild` hourly at :10, `disk-watchdog`
+every 10 min.
+
+## 4. The fully automated live-test loop
+
+```
+sync-repos (hourly)      registry → runs/repos (clone/ff; never deletes;
+                         empty-clone debris is detected and re-cloned)
+env-prebuild (hourly)    build every declared spec at the HASHED name runs
+                         resolve (<stem>-<sha256(spec)[:8]>) with a
+                         section-aware pin audit (channels/pip skipped);
+                         pixi.toml via pixi install; single-instance flock;
+                         content-keyed marker keeps re-runs cheap
+autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
+                         env-check gate (bounded, timeout 120); per-repo
+                         args from etc/profiles/<repo>.args
+compute                  LAUNCH MODES (host.env BENCH_LAUNCH_MODE):
+                         - node: whole engine inside one srun step (oxo-node)
+                         - slurm: engine driver on login node; native
+                           [cluster] backend submits ONE JOB PER RULE to
+                           Slurm (per-rule resources drive limits)
+supervisor (5 min)       parks 30-min-stalled / 3×same-signature-failing
+publisher (5 min)        heartbeat v2: lanes, queue, disk, per-repo tests
+                         (verdict/exit/failing rule/root cause) → /status/
+on pass                  surface-bound evidence pair → evidence store →
+                         badge flips legacy/stale → valid
+```
+
+**Launch-matrix reality (verified)**: the compute node has no outbound
+egress; environments and references must be staged login-side. The node is
+much larger than any single step we used to impose — prefer letting the
+scheduler enforce per-rule resources (slurm mode) over clamping threads.
+
+## 5. Triage playbook (failure classes → fixes)
+
+Diagnose from the **last-run window only** (logs accumulate history and lie):
+`awk '/run start:/{buf=""} {buf=buf $0 "\n"} END{printf "%s", buf}' log`.
+
+| Class | Signature | Fix pattern (precedent) |
+|---|---|---|
+| Fixture/config default | "does not exist and no rule produces it" with shipped-fixture mismatch | align defaults with shipped fixtures (mag #46) |
+| Declared-output contract | consumers require a dir the producer never declares | declare + publish the dir (mag #47/#48) |
+| Byte-exact linking artifact | directory input with file-producing rules; no producer | drop the input; `depends_on` carries ordering (mag #49/#50) |
+| Backend unavailable | docker/singularity required, unusable on host | port to conda env specs with era-consistent pins (atacseq #12, chipseq #17, nanoseq #14) |
+| Threads over node budget | "resource budget too small" pre-flight refusal | clamp to the node with deviation comments (clindet #22), or run in slurm mode |
+| Env naming gap | `EnvironmentLocationNotFound: <name>-<hash8>` | build at the hashed name from the owning spec (env-prebuild v3); never plain-name alias |
+| Reference data | large downloads / air-gapped node | stage under `refdata/<repo>/`, wire via etc/profiles/<repo>.args |
+| Engine lazy setup | env setup attempted despite `--skip-env-setup` on reference paths | stage that env too; report engine behavior |
+
+Every fix PR: quote the bench error, state the root cause, show
+before/after engine validation (validate + dry-run in a UNIQUE staging dir
+on the host), and end with the Generated-with line. Never merge without an
+independent review.
+
+## 6. Lessons learned (hard-won — do not relearn these)
+
+1. **The campus egress lies in several ways**: clones that "succeed" with
+   zero commits; fetches that return stale refs (a "successful" update with
+   nothing new); single connection attempts that time out then work on
+   retry. Verify with out-of-band ground truth (`ls-remote`, GitHub API)
+   before declaring anything updated; retry, don't "fix".
+2. **Git hygiene**: never `git add -A` on a branch you did not inspect — it
+   shipped an undisclosed second commit into a PR once. Stash or commit
+   before switching branches.
+3. **Review independence pays**: rounds returned `No` repeatedly and caught
+   real defects every time (dead migration code, destructive `rm -rf`,
+   `===`-parsing bugs, a 100644 exec bit, duplicate flags, section-blind
+   pin audits, root-path mismatches). Treat `No` as the system working.
+4. **Directory-as-input is unresolvable** under byte-exact linking; sweep
+   for the whole class, not one instance, and don't over-claim "complete"
+   until an independent sweep confirms it.
+5. **Plain-name env sharing is unsound**: whichever repo staged a shared
+   name last "stomps" it; aliasing hashed→plain inherits the stomp.
+   Content-addressed (hashed) builds are the only sound sharing unit.
+6. **Pin audits must parse specs properly**: `channels:` entries are not
+   packages; `pip:` subsections have no conda-meta; channel-prefixed
+   (`conda-forge::r-base=4.2.3`) and hyphenated names need explicit
+   handling. Test the audit against real catalog specs, not fixtures only.
+7. **Locks can starve the system**: a hung conda solve held the prebuild
+   flock for ~2 hours while every tick skipped. Bound long operations and
+   alert on repeated "holds the lock; skipping".
+8. **Diagnostics live in several places**: engine report JSON, checkpoint
+   failed_rules, per-rule stderr under `.oxo-flow/logs/`, and the last-run
+   window of the driver log. The driver log alone often shows only the
+   abort, not the cause.
+9. **Status must be computed, not narrated**: publish the same data the
+   triage loop consumes (verdict/rule/root-cause) rather than a parallel
+   summary; never publish synthetic greens.
+10. **Evidence in workflow repos is noise**: machine-generated evidence
+    belongs in fleet infrastructure (the site's `evidence` branch), not in
+    upstream repos.
+
+## 7. Local checks before pushing (site changes)
+
+```bash
+python -m pytest -q                 # full suite, must stay green
+python scripts/generate.py          # regenerate pages; commit any drift
+python -m mkdocs build --strict     # docs must build clean
+git status --short                  # generated pages committed, not dirty
+```
+
+## 8. Where things are documented
+
+- `docs/about/bench-fleet.md` — the fleet charter (directives, loop,
+  triage workflow).
+- `docs/about/operations.md` — `BENCH_HOME`, bootstrap, `host.env`, the
+  tagged cron block, the publisher rules (two-publisher flock, timeout
+  discipline).
+- `docs/about/live-testing.md` — the live-testing practice and heartbeat.
+- `docs/about/porting.md` — the porting playbook (historical notes).
+- `skills/live-test/` — harness scripts and failure catalog.
