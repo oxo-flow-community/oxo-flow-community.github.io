@@ -70,14 +70,14 @@ Needs reference genome and peak-calling inputs — see Requirements.
 
 **Engine.** oxo-flow >= 0.12.0 (the merged-replicate mode — _REP\d+ sample groups plus config.merged_samples — additionally requires oxo-flow with input_groups support, Traitome/oxo-flow#231; on released engines the gate is inert and the default path is unchanged)
 
-**Toolchain.** containers (Docker/Singularity) — pinned images for 46 of 49 rules, plus one pinned conda env (envs/picard-samtools.yaml) shared by the three picard rules (picard_mergesamfiles, picard_markduplicates, merge_replicates)
+**Toolchain.** pinned conda envs (envs/*.yaml) for all 49 rules — tool versions mirror the upstream biocontainers tags (multi-tool mulled images decomposed into the tools each rule invokes); envs are created by the engine on first use and pre-built login-side by the bench
 
 **Requirements.**
 
 - reference data: genome FASTA with .fai, BWA index prefix (.amb/.ann/.bwt/.pac/.sa), chrom sizes file, GTF annotation, gene BED, TSS BED (optional blacklist BED); alt-aligner indexes for aligner=bowtie2/chromap/star
 - input: single-end <sample>.fastq.gz reads (default) or <sample>_1/2.fastq.gz (paired=true), declared in [[sample_groups]]; replicate groups use the upstream _REP\d+ suffix and feed config.merged_samples (see README)
 - compute: up to 12 CPUs / 72 GB per rule
-- runtime: Docker or Singularity for the 41 container rules; conda/mamba for the three picard rules (picard_mergesamfiles, picard_markduplicates, merge_replicates)
+- runtime: conda/mamba (the workflow declares envs/*.yaml specs; no Docker/Singularity needed)
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)

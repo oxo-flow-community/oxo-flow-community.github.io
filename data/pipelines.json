@@ -1154,10 +1154,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2281.1"
   },
   "repo_head": {
-   "sha": "25b2d8ec2501163bd98faef38634d0ba45fa50b7",
+   "sha": "0f18290de47504e1f140f9980ee78f77df534000",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-ampliseq",
@@ -1350,10 +1350,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2282.1"
   },
   "repo_head": {
-   "sha": "fd8b5f7aee6f3677ae8b05342462d154381e6afb",
+   "sha": "8aa0f44f5023a425fb1228ec2ca88dc655cd532c",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-chipseq",
@@ -1528,10 +1528,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2283.1"
   },
   "repo_head": {
-   "sha": "cd2917740f2286973f233cadf1a91d5828df3da4",
+   "sha": "e8636e68464891124cfdc5354790c10cc66f274b",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-atacseq",
@@ -1629,12 +1629,12 @@
   "description": "ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report. Default plan is the upstream single-end aligner=bwa main path (15 rules); when-gated branches port the paired-end path, Bowtie2/Chromap/STAR aligners, reference preparation, khmer genome-size auto-estimation (config.macs_gsize = \"\"), mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV and R QC plots (28 further rules), and the merged-replicate analysis over _REP\\d+ sample groups (49 total).",
   "installation": {
    "engine": "oxo-flow >= 0.12.0 (the merged-replicate mode — _REP\\d+ sample groups plus config.merged_samples — additionally requires oxo-flow with input_groups support, Traitome/oxo-flow#231; on released engines the gate is inert and the default path is unchanged)",
-   "toolchain": "containers (Docker/Singularity) — pinned images for 46 of 49 rules, plus one pinned conda env (envs/picard-samtools.yaml) shared by the three picard rules (picard_mergesamfiles, picard_markduplicates, merge_replicates)",
+   "toolchain": "pinned conda envs (envs/*.yaml) for all 49 rules — tool versions mirror the upstream biocontainers tags (multi-tool mulled images decomposed into the tools each rule invokes); envs are created by the engine on first use and pre-built login-side by the bench",
    "requirements": [
     "reference data: genome FASTA with .fai, BWA index prefix (.amb/.ann/.bwt/.pac/.sa), chrom sizes file, GTF annotation, gene BED, TSS BED (optional blacklist BED); alt-aligner indexes for aligner=bowtie2/chromap/star",
     "input: single-end <sample>.fastq.gz reads (default) or <sample>_1/2.fastq.gz (paired=true), declared in [[sample_groups]]; replicate groups use the upstream _REP\\d+ suffix and feed config.merged_samples (see README)",
     "compute: up to 12 CPUs / 72 GB per rule",
-    "runtime: Docker or Singularity for the 41 container rules; conda/mamba for the three picard rules (picard_mergesamfiles, picard_markduplicates, merge_replicates)"
+    "runtime: conda/mamba (the workflow declares envs/*.yaml specs; no Docker/Singularity needed)"
    ]
   },
   "repo_url": "https://github.com/oxo-flow-community/oxo-flow-atacseq",
@@ -1658,10 +1658,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2284.1"
   },
   "repo_head": {
-   "sha": "82776cfb834a1c3526edcab15ee58fda10ff1124",
+   "sha": "5e00293423cd4d2ae0a1367d225e9cbed0ef1dd8",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-methylseq",
@@ -1976,10 +1976,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2286.1"
   },
   "repo_head": {
-   "sha": "ce4cd2d6fe7ca4ba3835a80752f14005c4ba9348",
+   "sha": "68f3b2c3c40bd75df84a56c881ff2cf7a1e4c948",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-viralrecon",
@@ -2177,10 +2177,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2287.1"
   },
   "repo_head": {
-   "sha": "814ff3e65bdbe2b038c3a49005790d12575494c6",
+   "sha": "9e707e8721353f83798a66a0f7a2f6d034351d8f",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-eager",
@@ -2550,10 +2550,10 @@
    "Snakemake report artifacts — the per-rule caption half IS ported: fastp_pe/fastp_se/pca_*/deseq2 carry `report = \"…\"` annotations (engine 0.17.0+, rendered by the engine's rule-captions report section), translating the StaticText content of upstream workflow/report/fastp.rst, pca.rst, diffexp.rst. The remaining machinery (workflow-level `report:` directive, snakemake --report sphinx HTML book with figures embedded) is Snakemake-specific reporting infrastructure, not analysis logic — covered by the engine-native report (`oxo-flow report`, html/md/pdf) which renders execution state and rule captions natively."
   ],
   "repo_head": {
-   "sha": "441b27b6cef81feb8341b783b30bfe8b491609b7",
+   "sha": "df42025363b81fcdd06aa50e2111117b24a5fa7c",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-varlociraptor",
@@ -2853,10 +2853,10 @@
   },
   "updated": "2026-12-12",
   "repo_head": {
-   "sha": "54c91ae1126e5eba045e2e3261f105aa19c4b587",
+   "sha": "c63db87982ab120a9cd64c772f92ab04385fbbb6",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-snparcher",
@@ -3273,10 +3273,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2294.1"
   },
   "repo_head": {
-   "sha": "3e751d8d6f0b660d1e5c18e66a2124c65d163d69",
+   "sha": "70224845fefaf329a04cb3a846b924be6180b9a0",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-mixscape",
@@ -3507,10 +3507,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2296.1"
   },
   "repo_head": {
-   "sha": "59aa0d2764a6cebabfaa213f8d9c3d8407524bc2",
+   "sha": "83d5b662ae761a20ecebd69b1b0e2ef880a19baa",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-unsupervised",
@@ -3738,10 +3738,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2298.1"
   },
   "repo_head": {
-   "sha": "abfe36edc46d095ec575c5ca50e801f8d5bfe6d4",
+   "sha": "6fc41519b7771452d90d6af7d8cf9bb0e6845e3f",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  },
  {
   "name": "oxo-flow-clindet",
@@ -3894,10 +3894,10 @@
    }
   ],
   "repo_head": {
-   "sha": "fd64f277406aab1e1a2dd3094c78598bb649aa4e",
+   "sha": "1bf8bcbe4aaba023c7bc45856d2add57a53d0327",
    "ref": "main"
   },
-  "synced_at": "2026-12-12",
+  "synced_at": "2026-12-13",
   "updated": "2026-12-12"
  },
  {
