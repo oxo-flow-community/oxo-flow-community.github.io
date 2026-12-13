@@ -156,8 +156,13 @@ running_repos() {
   done | sort -u
 }
 
-envs_staged() {  # <repo>: every declared spec carries a content-keyed marker
-  local repo="$1" dest="$RUNS_ROOT/repos/$1" spec rel h n=0
+envs_state() {  # <repo>: ready | building | unknown
+  # ready    every declared spec carries its content-keyed marker
+  # building at least one marker is missing — env-prebuild owns the build;
+  #          a probe cannot make it ready this tick, so skip it cheaply
+  # unknown  no shallow spec (nested manifests, docker-only rules) — only
+  #          the engine probe can judge those
+  local repo="$1" dest="$RUNS_ROOT/repos/$1" spec rel h n=0 miss=0
   for spec in "$dest"/envs/*.yaml "$dest"/envs/*.yml "$dest"/pixi.toml; do
     [ -f "$spec" ] || continue
     n=$((n + 1))
@@ -167,12 +172,11 @@ envs_staged() {  # <repo>: every declared spec carries a content-keyed marker
     else
       h=$(shasum -a 256 "$spec" | cut -c1-8)
     fi
-    grep -qxF "$repo/$rel $h" "$STAGED" 2>/dev/null || return 1
+    grep -qxF "$repo/$rel $h" "$STAGED" 2>/dev/null || miss=1
   done
-  # Zero shallow matches is NOT proof of readiness: some repos keep specs
-  # nested (venus: envs/<module>/pixi.toml) or define docker-only rules
-  # (fetchngs) that the engine probe validates. Fall back to the probe.
-  [ "$n" -gt 0 ]
+  if [ "$n" -eq 0 ]; then printf 'unknown'
+  elif [ "$miss" -eq 0 ]; then printf 'ready'
+  else printf 'building'; fi
 }
 
 is_parked() {
@@ -310,20 +314,26 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   if [ -f "$prof" ]; then prof_args=$(head -n1 "$prof" | tr -d '\r'); fi
   ARGS="$ARGS${MODE_ARGS:+ $MODE_ARGS}${LAUNCH_BUDGET:+ $LAUNCH_BUDGET}${prof_args:+ $prof_args}"
   if [ -x "$ENGINE_BIN" ]; then
-    # Fast path: the markers env-prebuild writes prove every declared spec
-    # was built at the resolved name; probing the engine for every repo
-    # made a tick take 10+ minutes (and the lock then skips later ticks).
-    # Fall back to the engine probe only when a marker is missing (e.g. a
-    # nested spec the envs/*.yaml glob does not cover).
-    if envs_staged "$repo" \
-       || (cd "$RUNS_ROOT/repos/$repo" \
-           && timeout 120 "$ENGINE_BIN" env check "$WF" >/dev/null 2>&1) 9>&-; then
-      # In slurm mode env setup never runs on the cluster path anyway.
-      [ "$LAUNCH_MODE" = "slurm" ] || ARGS="$ARGS --skip-env-setup"
+    # Readiness fast path: probing the engine for every repo made a tick
+    # take 10+ minutes (and the lock then skipped later ticks). Content
+    # markers decide "ready"; a missing marker means prebuild has not
+    # finished that spec, so skip cheaply. Only a repo with no shallow
+    # spec at all (nested manifests, docker-only rules) needs the probe.
+    est="$(envs_state "$repo")"
+    if [ "$est" = "ready" ]; then
+      :
+    elif [ "$est" = "building" ]; then
+      log "skip $repo: envs not staged (env-prebuild will build them)"
+      continue
+    elif (cd "$RUNS_ROOT/repos/$repo" \
+          && timeout 120 "$ENGINE_BIN" env check "$WF" >/dev/null 2>&1) 9>&-; then
+      :
     else
       log "skip $repo: envs not ready (env-prebuild will build them)"
       continue
     fi
+    # In slurm mode env setup never runs on the cluster path anyway.
+    [ "$LAUNCH_MODE" = "slurm" ] || ARGS="$ARGS --skip-env-setup"
   fi
   printf '%s\t%s\t%s\t%s\t%s\n' "$PRIO" "$TS" "$repo" "$WF" "$ARGS" >>"$PLAN"
 done
