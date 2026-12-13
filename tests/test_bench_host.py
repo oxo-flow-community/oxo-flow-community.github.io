@@ -636,7 +636,17 @@ def test_autolaunch_does_not_leak_its_lock_into_launch(tmp_path):
     (bench / "var").mkdir(parents=True)
     wf = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
     wf.parent.mkdir(parents=True)
-    wf.write_text("#!/bin/bash\nsleep 3\n")
+    # The fake run blocks until the test writes the sentinel, so it can be
+    # reaped deterministically — a leftover wf-run (cwd basename
+    # oxo-flow-thing) would make running_repos() suppress every later
+    # test's launch on Linux, where /proc exists (CI red since #159).
+    stop = tmp_path / "stop"
+    # Bounded wait (30 s) so even a broken test cannot leave an immortal
+    # run behind; the test releases it early via the sentinel.
+    wf.write_text(
+        "#!/bin/bash\n"
+        f"for _ in $(seq 1 300); do [ -e '{stop}' ] && break; sleep 0.1; done\n"
+    )
     shim = tmp_path / "shim"
     shim.mkdir()
     (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
@@ -647,19 +657,37 @@ def test_autolaunch_does_not_leak_its_lock_into_launch(tmp_path):
         ["bash", str(BENCH_HOST / "autolaunch.sh")],
         cwd=REPO, env=env, capture_output=True, text=True, check=True,
     )
-    # The launched child is still sleeping; the tick's lock must be free.
-    probe = subprocess.run(
-        ["flock", "-n", str(bench / "var" / "autolaunch.lock"), "true"],
-        capture_output=True, text=True,
-    )
-    assert probe.returncode == 0, "lock still held by the launched child"
+    def alive() -> bool:
+        # Scope to this fake's unique manifest path: a bare "wf-run.sh"
+        # pattern would match unrelated processes mentioning the name.
+        return subprocess.run(
+            ["pgrep", "-f", str(wf)], capture_output=True, text=True,
+        ).returncode == 0
+
+    try:
+        assert alive(), "fake wf-run did not launch"
+        # The launched child is alive; the tick's lock must be free.
+        probe = subprocess.run(
+            ["flock", "-n", str(bench / "var" / "autolaunch.lock"), "true"],
+            capture_output=True, text=True,
+        )
+        assert probe.returncode == 0, "lock still held by the launched child"
+    finally:
+        # Even when the probe assertion fails (the regression this test
+        # guards), release and reap the fake so later tests never see a
+        # phantom lane.
+        stop.write_text("")
+        for _ in range(100):
+            if not alive():
+                break
+            time.sleep(0.05)
 
 
 def _staged_bench(tmp_path, staged):
     """A bench with one eligible repo, one spec, and a call-recording engine.
 
-    staged=True writes the content-keyed marker env-prebuild would write;
-    staged=False leaves it absent so the engine probe must run.
+    staged=True writes the content-keyed marker env-prebuild would write
+    (ready, no probe); staged=False leaves it absent (building, cheap skip).
     """
     bench = tmp_path / "bench"
     d = bench / "runs" / "repos" / "oxo-flow-thing"
