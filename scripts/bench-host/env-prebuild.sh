@@ -71,6 +71,13 @@ fix_env_aliases() {
   done
 }
 fix_env_aliases
+# `env check` validates SPECS, not store presence (fleet finding: repos with
+# all-valid specs and zero staged envs were skipped forever while launches
+# kept dying on missing hashed envs). So: create EVERY declared spec — the
+# store dedupes by content hash, and the staged-file marker keeps the hourly
+# pass cheap (a spec is created exactly once unless its line is removed).
+STAGED_FILE="$BENCH_HOME/var/env-staged.txt"
+if [ "$DRY" = 0 ]; then touch "$STAGED_FILE"; fi
 for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   dest="$RUNS_ROOT/repos/$repo"
   [ -d "$dest" ] || continue
@@ -79,19 +86,23 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   elif [ -f "$dest/main.oxoflow" ]; then WF="main.oxoflow"
   else continue; fi
 
-  if (cd "$dest" && "$ENGINE" env check "$WF" >/dev/null 2>&1); then
-    READY=$((READY + 1))
-    continue
-  fi
-  if [ "$DRY" = 1 ]; then log "+ build envs for $repo ($WF)"; continue; fi
+  if [ "$DRY" = 1 ]; then log "+ stage envs for $repo ($WF)"; continue; fi
+  built_here=1
   for spec in "$dest"/envs/*.yaml "$dest"/envs/*.yml; do
     [ -f "$spec" ] || continue
-    if ! (cd "$dest" && "$ENGINE" env create "${spec#"$dest"/}" >/dev/null 2>&1); then
-      log "WARN env create failed: $repo ${spec#"$dest"/}"
+    rel="${spec#"$dest"/}"
+    grep -qxF "$repo/$rel" "$STAGED_FILE" && continue
+    if (cd "$dest" && "$ENGINE" env create "$rel" >/dev/null 2>&1); then
+      echo "$repo/$rel" >>"$STAGED_FILE"
+      log "staged $repo/$rel"
+    else
+      built_here=0
+      log "WARN env create failed: $repo $rel"
     fi
   done
   if (cd "$dest" && "$ENGINE" env check "$WF" >/dev/null 2>&1); then
-    BUILT=$((BUILT + 1)); log "built envs for $repo"
+    READY=$((READY + 1))
+    [ "$built_here" = 1 ] && BUILT=$((BUILT + 1))
   else
     FAILED=$((FAILED + 1)); log "WARN envs still not ready: $repo ($WF)"
   fi
