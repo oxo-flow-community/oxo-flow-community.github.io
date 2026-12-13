@@ -77,7 +77,7 @@ nav:
       - Workflow repo spec: about/workflow-repo-spec.md
       - Live testing: about/live-testing.md
   - Project:
-      - Fleet status: status.md
+      - Status: status.md
       - Architecture: about/architecture.md
       - Operations: about/operations.md
       - Bench fleet: about/bench-fleet.md

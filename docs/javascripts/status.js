@@ -105,7 +105,7 @@
     });
     mount.innerHTML =
       '<div class="ox-status-scroll" tabindex="0" role="region" ' +
-      'aria-label="Fleet status table"><table class="ox-status-table">' +
+      'aria-label="Catalog status table"><table class="ox-status-table">' +
       "<thead><tr><th scope=\"col\">Workflow</th>" +
       "<th scope=\"col\">Rating / live evidence</th><th scope=\"col\">Checks</th>" +
       "<th scope=\"col\">Engine / upstream</th><th scope=\"col\">Checked</th>" +
@@ -129,7 +129,7 @@
       const age = Date.now() - generated;
       if (!Number.isFinite(generated) || age > STALE_MS) {
         banner.textContent =
-          `Fleet status is stale — last checked ${fleet.generated_at || "unknown"} ` +
+          `Catalog status is stale — last checked ${fleet.generated_at || "unknown"} ` +
           `(${summary}).`;
         banner.classList.add("ox-status-stale");
       } else {
@@ -223,7 +223,7 @@
       mount.innerHTML =
         '<p class="ox-empty">Status is unavailable right now — see the raw status branch.</p>';
       if (banner) {
-        banner.textContent = "Fleet status is unavailable.";
+        banner.textContent = "Catalog status is unavailable.";
         banner.classList.add("ox-status-stale");
       }
     });

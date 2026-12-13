@@ -19,7 +19,7 @@
     {
       label: "Project",
       items: [
-        { label: "Fleet status", href: "/status/" },
+        { label: "Status", href: "/status/" },
         { label: "Architecture", href: "/about/architecture/" },
         { label: "Operations", href: "/about/operations/" },
         { label: "Bench fleet", href: "/about/bench-fleet/" },

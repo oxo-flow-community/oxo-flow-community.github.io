@@ -1,5 +1,5 @@
 ---
-title: Fleet status
+title: Catalog status
 description: >-
   Live fleet status for the oxo-flow catalog: engine validation, upstream drift,
   live-test evidence age, and bench heartbeat.
@@ -7,7 +7,7 @@ hide:
   - toc
 ---
 
-# Fleet status
+# Catalog status
 
 Every catalog workflow is re-checked daily against the released engine. This page
 fetches the latest machine-readable snapshot from the `status` branch; a badge only
@@ -26,7 +26,7 @@ state; the checked date links to the per-entry JSON.
 <div id="ox-status-banner" class="ox-status-banner" role="status" aria-live="polite"></div>
 <p class="ox-status-hint" hidden>Swipe the table sideways →</p>
 <div id="ox-fleet" aria-live="polite">
-  <p class="ox-empty">Loading fleet status…</p>
+  <p class="ox-empty">Loading catalog status…</p>
 </div>
 <div id="ox-bench" class="ox-bench-panel" aria-live="polite"></div>
 
@@ -48,7 +48,7 @@ consumes. Raw snapshot:
 
 <noscript>
   <p class="ox-empty">
-    The fleet status table needs JavaScript. The raw snapshot is at
+    The catalog status table needs JavaScript. The raw snapshot is at
     <a href="https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/fleet.json">status/fleet.json</a>;
     bench test runs are at
     <a href="https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/bench/bench.json">bench/bench.json</a>.

@@ -20,7 +20,7 @@
 
   const health = (entry) => {
     const state = entry.health || "unknown";
-    if (state === "ok") return { cls: "ok", label: "✔ ok" };
+    if (state === "ok") return { cls: "ok", label: "✔ passing" };
     if (state === "failing") return { cls: "bad", label: "✘ failing" };
     return { cls: "warn", label: "? unknown" };
   };
@@ -75,7 +75,7 @@
     } else {
       el.className = "ox-badge " + (failing ? "ox-badge--bad" : cls);
     }
-    el.title = `fleet: ${entry.health}; derived: ${tier}; ` +
+    el.title = `checks: ${health(entry).label}; rating: ${tier}; ` +
       `registry: ${rating.registry || "—"}; ` +
       `${live(entry)}; ${upstream(entry)}`;
     const card = el.closest(".ox-card");
@@ -149,7 +149,7 @@
 
   function full(entry) {
     return [
-      '<span class="ox-fleet-label">Fleet</span>',
+      '<span class="ox-fleet-label">Checks</span>',
       badge(entry),
       '<span class="ox-fleet-sep">·</span>',
       `<span>${esc(rating(entry))}</span>`,
@@ -169,9 +169,10 @@
     const bad = count("failing");
     const unknown = count("unknown");
     const date = String(fleet.generated_at || "").slice(0, 10);
+    const total = entries.length;
     const parts = [
-      '<span class="ox-fleet-label">Fleet now</span>',
-      `<span class="ox-fleet-badge ox-fleet-badge--ok">✔ ${ok} ok</span>`,
+      '<span class="ox-fleet-label">Catalog checks</span>',
+      `<span class="ox-fleet-badge ox-fleet-badge--ok">✔ ${ok}/${total} passing</span>`,
     ];
     if (bad) {
       parts.push(`<span class="ox-fleet-badge ox-fleet-badge--bad">✘ ${bad} failing</span>`);
@@ -179,7 +180,7 @@
     if (unknown) {
       parts.push(`<span class="ox-fleet-badge ox-fleet-badge--warn">? ${unknown} unknown</span>`);
     }
-    parts.push(`<a href="/status/">checked ${esc(date)}</a>`);
+    parts.push(`<a href="/status/">last checked ${esc(date)}</a>`);
     return parts.join(" ");
   }
 

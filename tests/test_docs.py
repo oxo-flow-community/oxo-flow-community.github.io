@@ -243,7 +243,7 @@ def test_nav_exposes_bench_fleet_and_fleet_status():
     js = pathlib.Path("docs/javascripts/site.js").read_text()
     mk = pathlib.Path("mkdocs.yml").read_text()
     assert 'label: "Bench fleet", href: "/about/bench-fleet/"' in js
-    assert "- Fleet status: status.md" in mk
+    assert "- Status: status.md" in mk
     assert "Porting guide (historical)" in js
     assert "- Porting guide (historical): about/porting.md" in mk
 
@@ -260,6 +260,9 @@ def test_live_rating_and_bench_verdicts_are_distinguished():
     assert "not the live-tested rating" in js
     assert 'id="ox-stat-bench"' in catalog
     assert "live evidence" in js
+    assert "Catalog checks" in js
+    assert "Fleet now" not in js
+    assert "passing" in js
 
 
 def test_pipeline_pages_have_no_removed_sample_flag():
@@ -290,5 +293,5 @@ def test_bench_accessibility_and_noscript_copy():
     js = pathlib.Path("docs/javascripts/status.js").read_text()
     assert 'aria-label="Bench test results table"' in js
     assert "Live test results table" not in js
-    assert "fleet status table needs JavaScript" in status
+    assert "catalog status table needs JavaScript" in status
     assert "bench/bench.json" in status
