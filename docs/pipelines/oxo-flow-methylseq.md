@@ -1,14 +1,14 @@
 ---
 title: "Bisulfite methylation analysis: alignment, methylation calls and QC"
-description: "Bisulfite methylation analysis: alignment, methylation calls and QC — a nextflow workflow in genomics, 67 rules, 16 tools; run notes and fleet evidence included."
+description: "Bisulfite methylation analysis: alignment, methylation calls and QC — a nextflow workflow in genomics, 101 rules, 22 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-methylseq</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Bisulfite methylation analysis: alignment, methylation calls and QC</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-methylseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">bisulfite-seq</span><span class="ox-tag">wgbs</span><span class="ox-tag">dna-methylation</span><span class="ox-tag">bismark</span><span class="ox-tag">bwameth</span><span class="ox-tag">bwamem</span><span class="ox-tag ox-more-item">taps</span><span class="ox-tag ox-more-item">nf-core</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-methylseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">bisulfite-seq</span><span class="ox-tag">wgbs</span><span class="ox-tag">dna-methylation</span><span class="ox-tag">bismark</span><span class="ox-tag">bwameth</span><span class="ox-tag">bwamem</span><span class="ox-tag ox-more-item">taps</span><span class="ox-tag ox-more-item">nf-core</span><span class="ox-tag ox-more-item">bwa-mem3</span><span class="ox-tag ox-more-item">rastair2</span><span class="ox-tag ox-more-item">illumina-5base</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+5</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-methylseq" data-fleet-mode="full"></div>
-<p class="ox-desc">Run end-to-end bisulfite methylation analysis (WGBS, and RRBS-compatible) of paired-end reads (default) and single-end reads (upstream single_end samplesheet column, via the engine metadata binding). Phase 1 of the nf-core/methylseq 5.0.0 refresh mirrors the default Bismark path: Trim Galore 2.7.0 with raw + trimmed FastQC and JSON reports, Bismark 3.6.0 with a combined CT+GA index (--combined_genome/--combined_index, config combined_index auto/true/false), 5.0.0 R2 ignore defaults, deduplicate_bismark --parallel, split methylation calls (with a --comprehensive variant), samtools/htslib 1.25, Picard 3.5.0 for MarkDuplicates/AddOrReplaceReadGroups (3.4.0 for the targeted rules), MultiQC 1.35, the 5.0.0 Picard metrics naming, the corrected Bismark 3.6.0 coverage2cytosine output names (CpG report + summary, with a NOMe CpG/GpC variant), and a config_guard rule that fails fast on the removed slamseq key and invalid 5.0.0 option combinations. The four 4.2.0-era aligners (bismark bowtie2, bismark hisat2, bwameth 0.2.10, bwa-mem) and the rastair 0.8, MethylDackel, QualiMap, preseq and single-panel targeted branches remain. The 5.0.0-only bwa-mem3, rastair2, methylsieve, riker, methurator, UMI/fgumi, 5-Base, spike-in-control and multi-panel targeted features are explicitly excluded (see excluded), not silently implied.</p>
+<p class="ox-desc">Run end-to-end bisulfite/TAPS methylation analysis (WGBS, RRBS-compatible, EM-seq, Illumina 5-Base and TAPS) of paired-end reads (default) and single-end reads (upstream single_end samplesheet column, via the engine metadata binding). Phase 2 of the nf-core/methylseq 5.0.0 refresh adds the bwa-mem3 0.18.0 aligner (--meth index, mem --meth/--meth=taps, dupblaster 0.3.1 + mako 0.1.8 or Picard dedup, --dedup_tool), Bismark 5-Base/TAPS mode (--taps/--illumina_5base with --aligner bismark, bwa-mem3 --five_base_index alignment and normal Bismark extraction/reports), rastair 2.2.0 behind its non-commercial license gate (rastair 0.8 remains the default), explicit --trim_OT/--trim_OB trims, and the 5.0.0 targeted CpG-boundary filters (widen_targets_cpg, filter_bedgraph_targets, filter_cov_targets, *.targeted.cov, targeted rastair/rastair2 *.targeted.bed, CollectHsMetrics on every aligner&#x27;s final BAM). Phase 1 remains: the default Bismark path with combined CT+GA index, Trim Galore 2.7.0 raw+trimmed FastQC, 5.0.0 R2 ignore defaults, split methylation calls, samtools/htslib 1.25, Picard 3.5.0/3.4.0, MultiQC 1.35 and the 5.0.0 output naming. Methylsieve, riker, methurator, UMI/fgumi, the methylation summary/spike-in controls and multi-panel targeted sequencing remain explicitly excluded (see excluded), not silently implied.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-methylseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-methylseq</code></div>
 </div>
@@ -16,7 +16,7 @@ description: "Bisulfite methylation analysis: alignment, methylation calls and Q
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-methylseq" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">67</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">101</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule (genome preparation, index builds, trimgalore, aligners, deduplicate, extractor)">up to 12 CPUs / 72 GB per rule (genome preparation, index bui…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -27,7 +27,7 @@ description: "Bisulfite methylation analysis: alignment, methylation calls and Q
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2285.1"><code>10.48546/workflowhub.workflow.2285.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="bedtools">bedtools</span><span class="tchip" title="bismark">bismark</span><span class="tchip ox-more-item" title="bismark_genomeprep">bismark_genomeprep</span><span class="tchip ox-more-item" title="bwa">bwa</span><span class="tchip ox-more-item" title="bwameth">bwameth</span><span class="tchip ox-more-item" title="coreutils">coreutils</span><span class="tchip ox-more-item" title="fastqc">fastqc</span><span class="tchip ox-more-item" title="methyldackel">methyldackel</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="picard">picard</span><span class="tchip ox-more-item" title="preseq">preseq</span><span class="tchip ox-more-item" title="qualimap">qualimap</span><span class="tchip ox-more-item" title="rastair">rastair</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="samtools_faidx">samtools_faidx</span><span class="tchip ox-more-item" title="trimgalore">trimgalore</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+14</button></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="bcftools">bcftools</span><span class="tchip" title="bedtools">bedtools</span><span class="tchip ox-more-item" title="bismark">bismark</span><span class="tchip ox-more-item" title="bismark_genomeprep">bismark_genomeprep</span><span class="tchip ox-more-item" title="bwa">bwa</span><span class="tchip ox-more-item" title="bwa-mem3">bwa-mem3</span><span class="tchip ox-more-item" title="bwameth">bwameth</span><span class="tchip ox-more-item" title="coreutils">coreutils</span><span class="tchip ox-more-item" title="dupblaster">dupblaster</span><span class="tchip ox-more-item" title="fastqc">fastqc</span><span class="tchip ox-more-item" title="fg-mako">fg-mako</span><span class="tchip ox-more-item" title="gawk">gawk</span><span class="tchip ox-more-item" title="methyldackel">methyldackel</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="picard">picard</span><span class="tchip ox-more-item" title="preseq">preseq</span><span class="tchip ox-more-item" title="qualimap">qualimap</span><span class="tchip ox-more-item" title="rastair">rastair</span><span class="tchip ox-more-item" title="rastair2">rastair2</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="samtools_faidx">samtools_faidx</span><span class="tchip ox-more-item" title="trimgalore">trimgalore</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+20</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-methylseq</p>
 </div>
@@ -69,7 +69,7 @@ Needs reference genome and reads — see Requirements.
 
 **Engine.** oxo-flow >= 0.35.0 (the engine version this release is tested against; 0.17.0-era engines resolve the metadata binding but are not verified for this release)
 
-**Toolchain.** conda envs — pinned versions (conda-forge/bioconda): bismark 3.6.0, trim-galore 2.7.0, samtools/htslib 1.25 (BWA-MEM env keeps the upstream module's 1.22.1), picard 3.5.0 (MarkDuplicates/AddOrReplaceReadGroups) and picard 3.4.0 (targeted-sequencing rules), multiqc 1.35, bwameth 0.2.10
+**Toolchain.** conda envs — pinned versions (conda-forge/bioconda): bismark 3.6.0 (with bwa-mem3 0.18.0 for 5-Base/TAPS), trim-galore 2.7.0, samtools/htslib 1.25 (BWA-MEM env keeps the upstream module's 1.22.1), picard 3.5.0 (MarkDuplicates/AddOrReplaceReadGroups) and picard 3.4.0 (targeted-sequencing rules), multiqc 1.35, bwameth 0.2.10, bwa 0.7.19, bwa-mem3 0.18.0, dupblaster 0.3.1, fg-mako 0.1.8, rastair 0.8.2, rastair 2.2.0 (htslib 1.24, r-base 4.4.3), bcftools 1.25, gawk 5.3.1, bedtools 2.31.1
 
 **Requirements.**
 
@@ -78,6 +78,8 @@ Needs reference genome and reads — see Requirements.
 - compute: up to 12 CPUs / 72 GB RAM per rule (bismark_genomepreparation, trimgalore, bismark_align, bismark_deduplicate, bismark_methylationextractor, bwameth_index, bwameth_align, bwa_mem)
 - conda or mamba to create the pinned per-rule environments
 - disk: space in config.out_dir (default results/) for aligned BAMs, methylation calls and reports
+- bwa-mem3 `--meth` indexing is memory-hungry (upstream requests ~560 MB per 10 Mb of FASTA); the port uses a fixed 72G task budget and supports a prebuilt --bwamem3_index archive/directory/prefix
+- rastair 2 is free for non-commercial research use only; commercial use requires a license from Oxford University Innovation and the workflow fails fast unless accept_rastair2_license = true
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -456,7 +458,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-methylseq.svg?v=34a200e206" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-methylseq.svg?v=34a200e206" alt="oxo-flow-methylseq pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-methylseq — Run end-to-end bisulfite methylation analysis (WGBS, and RRBS-compatible) of paired-end reads (default) and single-end reads (upstream single_end samplesheet column, via the engine metadata binding).</p>
+<p class="ox-dag-caption">figure · oxo-flow-methylseq — Run end-to-end bisulfite/TAPS methylation analysis (WGBS, RRBS-compatible, EM-seq, Illumina 5-Base and TAPS) of paired-end reads (default) and single-end reads (upstream single_end samplesheet column, via the engine metadata binding).</p>
 
 </div>
 </details>
@@ -476,19 +478,25 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - bismark_untar
 - bwameth_index
 - bwa_index
+- bwamem3_index
+- bwamem3_untar
 - samtools_faidx
 - cat_fastq_r1
 - cat_fastq_r2
 - fastqc
 - fastqc_se
 - trimgalore
-- trimgalore_se
 - trimgalore_nofastqc
+- trimgalore_se
 - trimgalore_se_nofastqc
 - bismark_align
 - bismark_align_se
+- bismark_align_5base
+- bismark_5base_se_error
 - bwameth_align
 - bwa_mem
+- bwamem3_align_unsorted
+- bwamem3_align_sorted
 - samtools_sort
 - samtools_sort_alignment
 - samtools_index
@@ -496,6 +504,9 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - samtools_flagstat
 - samtools_stats
 - samtools_idxstats
+- samtools_flagstat_bwamem3
+- samtools_stats_bwamem3
+- samtools_idxstats_bwamem3
 - bismark_deduplicate
 - bismark_deduplicate_se
 - picard_markduplicates
@@ -503,22 +514,39 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - picard_addorreplacereadgroups
 - picard_markduplicates_bwamem
 - samtools_index_deduplicated_bwamem
+- dupblaster
+- mako
+- picard_markduplicates_bwamem3
+- samtools_index_deduplicated_bwamem3
 - bismark_methylationextractor
-- bismark_methylationextractor_se
 - bismark_methylationextractor_comprehensive
+- bismark_methylationextractor_se
 - bismark_methylationextractor_se_comprehensive
 - methyldackel_extract
 - methyldackel_extract_allcontexts
 - methyldackel_extract_methylkit
 - methyldackel_mbias
+- methyldackel_extract_bwamem3
+- methyldackel_extract_allcontexts_bwamem3
+- methyldackel_extract_methylkit_bwamem3
+- methyldackel_mbias_bwamem3
 - rastair_mbias_bwameth
 - rastair_mbias_bwamem
+- rastair_mbias_bwamem3
 - rastair_mbiasparser
 - rastair_call_bwameth
 - rastair_call_bwamem
+- rastair_call_bwamem3
 - rastair_methylkit
+- rastair2_mbias_bwameth
+- rastair2_mbias_bwamem
+- rastair2_mbias_bwamem3
+- rastair2_call
+- bcftools_stats
+- rastair2_summary
 - bismark_coverage2cytosine
 - bismark_coverage2cytosine_nomeseq
+- bismark_coverage2cytosine_5base
 - bismark_report
 - bismark_report_se
 - bismark_summary
@@ -526,37 +554,41 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - qualimap_bamqc_alt
 - preseq_lcextrap
 - preseq_lcextrap_alt
+- qualimap_bamqc_bwamem3
+- preseq_lcextrap_bwamem3
 - picard_createsequencedictionary
 - picard_bedtointervallist
+- widen_targets_cpg
 - bedtools_intersect
 - bedtools_intersect_bwameth
 - bedtools_intersect_bwameth_chg
 - bedtools_intersect_bwameth_chh
+- filter_cov_targets
+- bedtools_intersect_rastair
+- bedtools_intersect_rastair2
 - picard_collecthsmetrics
 - picard_collecthsmetrics_alt
+- picard_collecthsmetrics_bwamem3
 - multiqc_versions
 - multiqc
 - multiqc_bwameth
 - multiqc_bwamem
+- multiqc_bwamem3
 
 **Excluded**
 
-- SLAM-seq (removed upstream in 5.0.0: Bismark 3.6.0 has no --slam mode): kept only as a false tombstone config key that config_guard rejects when set true; engine 0.35 otherwise ignores undeclared keys with a warning
-- bwa-mem3 aligner and Bismark 5-Base/TAPS mode (--aligner bwamem3, --illumina_5base, Bismark --taps/--bwamem3): new aligner/index (bwa-mem3 0.18.0, --meth index), dupblaster/mako dedup and a new alignment subworkflow; not ported in Phase 1, no verified live evidence
-- rastair2 caller (--taps_caller rastair2, --accept_rastair2_license, --rastair2_no_ml, --rastair2_ml_threshold, --rastair2_all_sites): rastair version 2 is free for non-commercial use only and requires an explicit license acceptance; the rastair2 call/mbias modules and MultiQC summary are not ported
-- methylsieve (--run_methylsieve): new optional conversion/M-bias metrics branch, including per-panel and per-control-contig region runs; not ported
-- riker (--run_riker): new optional alignment/insert-size/coverage/GC-bias metrics branch; not ported
-- methurator (--run_methurator): new optional QC branch; not ported
-- UMI/fgumi (--with_umi, --umi_read_structure, --umi_dedup_strategy): fgumi extract/fastq/runall/zipper/dedup/sort and the UMI subworkflows, including deduplicate_bismark --barcode; not ported
-- methylation summary and spike-in controls (--run_methylation_summary, --control_contigs, --control_fasta, --control_reads): new local summary modules, control alignment subworkflow and MultiQC sections; not ported
-- multi-panel targeted sequencing (comma-separated --target_regions_file), per-panel Picard HsMetrics/MultiQC sections, targeted TAPS (rastair/rastair2) and target-filtered Bismark coverage (*.targeted.cov): the port keeps one BED and its existing bismark/bwameth-only targeted branch
-- targeted-sequencing CrispRVariants-style boundary fixes (keeping both strands of a CpG cut by a target edge, dropping CpGs just outside a target): the port still uses a plain bedtools intersect
-- Trim Galore TAPS read-end trim overrides (--trim_OT/--trim_OB): the port's rastair 0.8 path derives trims from the M-bias parser and does not accept explicit overrides
-- MultiQC 5.0.0 custom content for unported features (rastair2, methylsieve, fgumi, dupblaster, bismark alignment mode, methylation summary): not generated because the underlying features are not ported
-- skip_deduplication/rrbs on the bismark and bwa branches: the port's downstream rules consume the deduplicated BAM, while upstream passes the alignment BAM downstream when deduplication is skipped; documented in README deviations #9 (pre-existing limitation, not a 5.0.0 feature)
-- The upstream 5.0.0 -profile test_taps dataset (mouse TAPS reads + methylated/unmodified spike-ins): not ported; the port's bundled fixtures are synthetic WGBS reads, so no TAPS live comparison with upstream is claimed in this phase
+- methylsieve (--run_methylsieve): optional conversion/M-bias metrics branch, including per-panel and per-control-contig region runs; Phase 3
+- riker (--run_riker): optional alignment/insert-size/coverage/GC-bias metrics branch; Phase 3
+- methurator (--run_methurator): optional QC branch; Phase 3
+- UMI/fgumi (--with_umi, --umi_read_structure, --umi_dedup_strategy): fgumi extract/fastq/runall/zipper/dedup/sort and the UMI subworkflows, including deduplicate_bismark --barcode; Phase 3
+- methylation summary and spike-in controls (--run_methylation_summary, --control_contigs, --control_fasta, --control_reads): new local summary modules, control alignment subworkflow and MultiQC sections; Phase 3 (only the rastair2 mode of the vendored methylation_summary.sh is wired, for the rastair2 MultiQC section)
+- multi-panel targeted sequencing (comma-separated --target_regions_file), per-panel Picard HsMetrics/MultiQC sections and per-panel methylation summary: oxo-flow static rule outputs cannot express a variable number of panels without a panels-manifest design; config_guard rejects a comma list instead of mis-reading it as one path; Phase 3
+- MultiQC custom content for unported features (fgumi, methylsieve, bismark alignment mode, general methylation summary): not generated because the source features are not ported; rastair2 and dupblaster custom content are generated in Phase 2
+- The upstream 5.0.0 -profile test_taps dataset (mouse TAPS reads + methylated/unmodified spike-ins): not ported; the bundled fixtures are synthetic WGBS reads, so no upstream TAPS live comparison is claimed
 - --unmapped FASTQ publication: the flag is passed to Bismark, but the unmapped read files are not declared/published by the port (pre-existing limitation)
 - rastair 0.8 single-end warning: upstream 5.0.0 warns that rastair 0.8 cannot call single-end TAPS samples; the port does not emit that warning
+- dupblaster sequencing-units/spectrum/PDF outputs: only duplicate-metrics and duplication-sampled tables are declared/published
+- rastair2 M-bias cutoffs: only the selected longest-contig cutoffs file is published (upstream publishes every per-contig file); rastair2 summary tables are staged per sample for MultiQC, not published upstream-style
 
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 
@@ -572,6 +604,9 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 | GUNZIP | (merged into the index-preparation shells) | gzip 1.13 | a gzipped reference FASTA is decompressed before index building, as in the upstream fasta_index_methylseq subworkflow |
 | UNTAR | `bismark_untar` | tar 1.34 | active only when a prebuilt `--bismark_index` archive is supplied; strips a single top-level directory, like upstream |
 | BISMARK_ALIGN | `bismark_align` / `bismark_align_se` | bismark 3.6.0 | identical 5.0.0 flag order; one Bowtie 2 instance per strand with `-p cpus/2` (4 non-directional instances → `-p 3`; combined index → one instance `-p cpus`), `--combined_index` (+ `--combined_index_sequential` for non-directional; Bismark marks this experimental and not byte-identical to per-strand), `--hisat2 -p 12/3/6`, hisat2 splice sites via `known_splices`. Without trimming, raw/concatenated reads are staged as the canonical trimmed names. The `_se` variant drops `--minins`/`--maxins` (upstream `!meta.single_end` gate) |
+| BISMARK_ALIGN (5-Base/TAPS) | `bismark_align_5base` | bismark 3.6.0, bwa-mem3 0.18.0 | `--taps --bwamem3` or `--illumina_5base --bwamem3`, `--five_base_index <prefix>` from `refs/Bwamem3Index`, `--genome refs/FastaRef`, `--five_base_baseq` when set, `-p max(2, cpus)`; writes the normal downstream names (the upstream `_bismark_bwamem3_` infix is renamed, see deviations) |
+| BISMARK_COVERAGE2CYTOSINE (5-Base/TAPS) | `bismark_coverage2cytosine_5base` | bismark 3.6.0 | `coverage2cytosine --genome refs/FastaRef` (no Bismark index in this mode); same CpG report + context summary outputs |
+| BWAMEM3 downstream | `methyldackel_*_bwamem3`, `rastair_*_bwamem3`, `rastair2_*_bwamem3`, `samtools_*_bwamem3`, `qualimap_bamqc_bwamem3`, `preseq_lcextrap_bwamem3` | as their upstream tools | final BAM is the deduplicated `*.markdup.sorted.bam` or, with `skip_deduplication`/`rrbs`, `*.sorted.bam`; MethylDackel files use canonical `*.markdup.sorted_*` names in both modes (deviation) |
 | BISMARK_DEDUPLICATE | `bismark_deduplicate` / `bismark_deduplicate_se` | bismark 3.6.0 | identical command plus `--parallel min(cpus, 8)` (5.0.0 BGZF decode/encode threads); `-s`/`-p`; skipped with `skip_deduplication`/`rrbs` like upstream (see Excluded limitations) |
 | SAMTOOLS_SORT | `samtools_sort` | samtools 1.25, htslib 1.25 | upstream prefix `${sample}.deduplicated.sorted`; takes the SE deduplicated BAM when the sample is single-end |
 | SAMTOOLS_INDEX | `samtools_index` | samtools 1.25 | identical command |
@@ -583,6 +618,10 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 | BWAMETH_ALIGN | `bwameth_align` | bwameth 0.2.10, samtools 1.25 | identical command with a task-local `bwameth_ref/` directory of symlinks (5.0.0 fix: never writes into the shared index); one or two reads per sample (SE/PE from its metadata row); raw/concatenated fallbacks with `skip_trimming`; the upstream GPU path (`PARABRICKS_FQ2BAMMETH`) is not ported |
 | BWA_INDEX | `bwa_index` | bwa 0.7.19 | `bwa index -p`; fixed 4 threads/24G/24h budget (upstream sizes memory dynamically) |
 | BWA_MEM | `bwa_mem` | bwa 0.7.19, samtools 1.22.1 | upstream module env; upstream `sort_bam = true`: `bwa mem \| samtools sort`; index prefix found by globbing `*.amb`; raw/concatenated fallbacks with `skip_trimming` |
+| BWAMEM3_INDEX | `bwamem3_index` / `bwamem3_untar` | bwa-mem3 0.18.0 | `index --meth --meth-only --tmp-dir . --max-memory <task budget> -t cpus -p bwamem3/<fasta>`; a prebuilt `bwamem3_index` may be a `.tar.gz`, a directory or an index prefix. Upstream sizes memory per FASTA; the port uses a fixed 72G budget (documented) |
+| BWAMEM3_MEM | `bwamem3_align_unsorted` / `bwamem3_align_sorted` | bwa-mem3 0.18.0, samtools 1.25 | `mem --meth` (bisulfite/EM-seq) or `mem --meth=taps` (TAPS/5-Base), `-K 150000000`, Illumina read group; unsorted + level-1 BAM for dupblaster, or `samtools sort --write-index` with Picard/no dedup |
+| DUPBLASTER | `dupblaster` | dupblaster 0.3.1 | default bwa-mem3 dedup: `--single-end-strategy strand-aware/picard-exact`, sequencing-duplicate detection off unless `dupblaster_sequencing_duplicates`, level-1 compression |
+| MAKO | `mako` | fg-mako 0.1.8 | coordinate sort + BAI of the dupblaster-marked BAM (`--write-index --max-memory 256M --tmp-dir .`) |
 | SAMTOOLS_INDEX_ALIGNMENTS | `samtools_index_alignment` | samtools 1.25 | index of the sorted alignment BAM (bwameth/bwamem) |
 | SAMTOOLS_FLAGSTAT | `samtools_flagstat` | samtools 1.25 | identical command; 4 CPUs (5.0.0 resource change) |
 | SAMTOOLS_STATS | `samtools_stats` | samtools 1.25 | identical command |
@@ -592,18 +631,24 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 | SAMTOOLS_INDEX_DEDUPLICATED | `samtools_index_deduplicated` / `samtools_index_deduplicated_bwamem` | samtools 1.25 | index of the deduplicated BAM |
 | METHYLDACKEL_EXTRACT | `methyldackel_extract` (+ `_allcontexts`, `_methylkit`) | methyldackel 0.6.1 | same flags (CHG/CHH, mergeContext, ignoreFlags, minDepth, methylKit); the methylKit table and the all-contexts bedGraphs are separate gated rules |
 | METHYLDACKEL_MBIAS | `methyldackel_mbias` | methyldackel 0.6.1 | identical command |
-| RASTAIR_MBIAS | `rastair_mbias_bwameth` / `rastair_mbias_bwamem` | rastair 0.8.2 | active with `taps` on bwameth and always on bwamem, exactly like the upstream 4.2.0 `if (params.taps \|\| aligner == 'bwamem')`; rastair2 is excluded |
+| RASTAIR_MBIAS | `rastair_mbias_bwameth` / `rastair_mbias_bwamem` / `rastair_mbias_bwamem3` | rastair 0.8.2 | active with taps/illumina_5base on bwameth/bwamem3 and always on bwamem; skipped when `trim_OT`/`trim_OB` are given |
 | RASTAIR_MBIASPARSER | `rastair_mbiasparser` | rastair 0.8.2, r-base 4.4.0 | plot_mbias.R + parse_mbias.R |
-| RASTAIR_CALL | `rastair_call_bwameth` / `rastair_call_bwamem` | rastair 0.8.2 | trim values flow from the mbiasparser CSV; explicit `--trim_OT`/`--trim_OB` overrides are not ported |
+| RASTAIR_CALL | `rastair_call_bwameth` / `rastair_call_bwamem` / `rastair_call_bwamem3` | rastair 0.8.2 | trims flow from the mbiasparser CSV, or from `trim_OT`/`trim_OB` (an unset one = `0,0,0,0`), exactly like upstream |
+| RASTAIR2_MBIAS | `rastair2_mbias_bwameth` / `_bwamem` / `_bwamem3` | rastair 2.2.0 | `rastair per-read --count-clipped --region ... --guess-read-orientation`, then `rastair mbias --no-vbias --no-gc`; paired-end only; default region is the first 10 Mb of the longest contig; one chosen cutoffs file is published |
+| RASTAIR2_CALL | `rastair2_call` | rastair 2.2.0 | `rastair call` with `--cpgs-only` unless `rastair2_all_sites`, `--no-ml` or `--ml <threshold>`, `--unpaired` for single-end, explicit/M-bias trims; VCF + CpG BED + tabix |
+| BCFTOOLS_STATS | `bcftools_stats` | bcftools 1.25, htslib 1.25 | `bcftools stats` on the rastair 2 VCF |
+| RASTAIR2_SUMMARY | `rastair2_summary` | gawk 5.3.1, gzip 1.15 | upstream `methylation_summary.sh -f rastair2 -n rastair2`; General Statistics, CpG distribution and per-contig MultiQC custom content |
 | RASTAIR_METHYLKIT | `rastair_methylkit` | rastair 0.8.2 | `rastair_call_to_methylkit.sh \| gzip` |
 | QUALIMAP_BAMQC | `qualimap_bamqc` / `qualimap_bamqc_alt` | qualimap 2.3 | `-p non-strand-specific`, `--gff` with `bamqc_regions_file`, `_JAVA_OPTIONS` tmpdir; `--collect-overlap-pairs` only for paired-end samples |
 | PRESEQ_LCEXTRAP | `preseq_lcextrap` / `preseq_lcextrap_alt` | preseq 3.2.0 | `-verbose -bam`, `-pe` only for paired-end samples; the `*.command.log` is preseq's own stderr. Upstream 5.0.0 now runs preseq on the pre-deduplication Bismark BAM; the port still uses the final (deduplicated) BAM (documented deviation below) |
 | PICARD_CREATESEQUENCEDICTIONARY | `picard_createsequencedictionary` | picard 3.4.0 | runs only when `collecthsmetrics` is requested, like upstream; targeted env |
 | PICARD_BEDTOINTERVALLIST | `picard_bedtointervallist` | picard 3.4.0 | output named `target_regions.intervallist` (fixed name; see deviations); targeted env |
-| BEDTOOLS_INTERSECT | `bedtools_intersect` (+ `_bwameth`, `_chg`, `_chh`) | bedtools 2.31.1 | prefix = the bedGraph basename, suffix `targeted.bedGraph`, as upstream 4.x; 5.0.0's multi-panel list, targeted TAPS and `*.targeted.cov` are excluded |
-| PICARD_COLLECTHSMETRICS | `picard_collecthsmetrics` / `picard_collecthsmetrics_alt` | picard 3.4.0 | same intervals for bait and target; excluded on the taps/bwamem branches, like the upstream 4.2.0 rastair error; targeted env |
+| WIDEN_TARGETS_CPG | `widen_targets_cpg` | bedtools 2.31.1, gawk 5.3.1 | vendored upstream `widen_targets_cpg.sh`: widens target edges that cut a CpG, reports skipped/clipped targets |
+| FILTER_BEDGRAPH_TARGETS | `bedtools_intersect` (+ `_bwameth`, `_chg`, `_chh`, `_rastair`, `_rastair2`) | bedtools 2.31.1 | 5.0.0 header-preserving `bedtools intersect -wa -u`; rastair/rastair2 calls are padded to their CpG per strand and restored; outputs `*.targeted.bedGraph` / `*.targeted.bed` |
+| FILTER_COV_TARGETS | `filter_cov_targets` | bedtools 2.31.1 | 5.0.0 Bismark coverage filter, output `*.targeted.cov` |
+| PICARD_COLLECTHSMETRICS | `picard_collecthsmetrics` / `_alt` / `_bwamem3` | picard 3.4.0 | same intervals for bait and target; now runs on the final BAM of every aligner, including TAPS/5-Base, like upstream 5.0.0 |
 | SAMTOOLS_FAIDX | `samtools_faidx` | samtools 1.25, htslib 1.25, gzip 1.13 | stages the reference at `refs/FastaRef/reference.fa`; upstream gate (bwameth/bwamem/collecthsmetrics) reproduced |
-| MULTIQC | `multiqc` / `multiqc_bwameth` / `multiqc_bwamem` | multiqc 1.35 | one rule per aligner branch; feeds the 5.0.0 inputs: Trim Galore JSON reports, raw + trimmed FastQC zips (plus standalone zips with `skip_trimming`), bismark/samtools/picard/qualimap/preseq files; the `multiqc_config_trimgalore_fastqc.yml` split gives separate "FastQC (raw)" and "FastQC (trimmed)" sections; the 5.0.0 custom-content sections for unported features are not generated |
+| MULTIQC | `multiqc` / `multiqc_bwameth` / `multiqc_bwamem` / `multiqc_bwamem3` | multiqc 1.35 | one rule per aligner branch; feeds the 5.0.0 inputs: Trim Galore JSON reports, raw + trimmed FastQC zips (plus standalone zips with `skip_trimming`), bismark/samtools/picard/qualimap/preseq files, rastair 2 bcftools stats + summaries, and the dupblaster custom-content table; the `multiqc_config_trimgalore_fastqc.yml` split gives separate "FastQC (raw)" and "FastQC (trimmed)" sections; the fgumi/methylsieve/general-summary sections remain out |
 | softwareVersionsToYAML + collectFile | `multiqc_versions` | — | upstream extracts versions at runtime; port pins the module versions statically (updated to the 5.0.0 pins) |
 | CAT_FASTQ | `cat_fastq_r1` / `cat_fastq_r2` | coreutils 9.5 | ported via the engine's `input_groups` primitive: one instance per sample with >1 fastq pair, R1s and R2s concatenated into `results/fastq/<sample>_R{1,2}.fastq.gz`; single-pair samples pass through unchanged |
 
@@ -637,13 +682,17 @@ limitation — never a silent claim of parity:
    uses the BED file's basename).
 6. **Envs consolidated** — the upstream GUNZIP/UNTAR coreutils env is merged
    into the tool envs (gzip added to `bismark_genomeprep`/`samtools_faidx`),
-   and the four upstream rastair envs are consolidated into one
-   (`rastair=0.8.2=*_2` + `r-base=4.4.0`).
-7. **TAPS on the bismark aligners** — upstream 4.2.0 built no fasta index for
-   `taps && aligner =~ /bismark/`, so BAM_TAPS_CONVERSION silently produced
-   nothing there; the port replicates that (use bwameth or bwamem for
-   rastair 0.8 TAPS). Upstream 5.0.0 instead gives `--aligner bismark` a
-   bwa-mem3 5-Base/TAPS mode, which is excluded here.
+   and the four upstream rastair 0.8 envs are consolidated into one
+   (`rastair=0.8.2=*_2` + `r-base=4.4.0`). The rastair 2 env keeps
+   upstream's `htslib=1.24`/`rastair=2.2.0` pins and adds
+   `r-base=4.4.3`, the version its conda-forge `r-markdown`/`r-digest`
+   builds require (without the pin the macOS arm64 solve picked R 4.4.1
+   and `digest.so` failed to load).
+7. **TAPS on the bismark aligner** — upstream 5.0.0 gives `--aligner
+   bismark` a bwa-mem3 5-Base/TAPS mode, ported in Phase 2; rastair does not
+   run on that branch (Bismark makes the calls), exactly like upstream. The
+   pre-5.0.0 behavior (no fasta index, rastair produced nothing) no longer
+   applies.
 8. **`bwa_index` resources** — upstream requests `5.37 x fasta.size()`
    memory dynamically; the port uses a fixed 4 threads / 24G / 24h budget.
 9. **`skip_deduplication`/`rrbs`** — upstream passes the *alignment* BAM
@@ -690,10 +739,46 @@ limitation — never a silent claim of parity:
 19. **rastair 0.8 single-end warning** — upstream 5.0.0 warns that rastair
     0.8 cannot call single-end TAPS samples; the port does not emit that
     warning (single-end TAPS is not live-verified).
+20. **`taps` does not change `aligner`** — upstream's config default
+    `aligner = params.taps ? 'bwamem3' : 'bismark'` is dynamic; oxo-flow
+    config values are literal, so `taps = true` alone keeps `bismark`
+    (Bismark's 5-Base/TAPS mode) and the rastair route needs
+    `aligner = "bwamem3"` explicitly. Both are valid upstream invocations
+    (`--aligner bismark --taps` vs `--taps`), but the bare `--taps` default
+    is not reproduced.
+21. **5-Base/TAPS output names** — Bismark names 5-Base/TAPS alignments
+    `*_bismark_bwamem3_*`; the port renames them to the canonical
+    `*_bismark_bt2_*` names so the shared dedup/extraction/report chain runs
+    unchanged (the same cosmetic normalization as the hisat2 deviation #1).
+22. **bwamem3 downstream names with `skip_deduplication`/`rrbs`** — upstream
+    names MethylDackel files after `<sample>.sorted.bam` in that mode. The
+    port stages a canonical `<sample>.markdup.sorted.bam` symlink for the
+    MethylDackel rules, so call-file names stay identical to the deduplicated
+    run; the final BAM itself keeps the upstream `*.sorted.bam` name.
+23. **rastair 2 M-bias files** — upstream publishes every per-contig
+    `*.cutoffs.txt`; the port publishes only the cutoffs for the longest
+    contig (the one its call uses). The rastair 2 summary tables are staged
+    per sample under `results/rastair2/summary/<sample>/` and fed to MultiQC;
+    upstream does not publish them at all.
+24. **dupblaster intermediate BAM** — upstream publishes only the dupblaster
+    metrics and mako's sorted BAM; the port additionally declares
+    `results/bwamem3/deduplicated/dupblaster/<sample>.markdup.bam` so the
+    oxo-flow DAG has a concrete intermediate. The dupblaster
+    `sequencing-units`/`spectrum`/PDF outputs are not declared.
+25. **Targeted multi-panel and coverage naming** — multi-panel
+    `--target_regions_file` remains Phase 3 (rejected by config_guard rather
+    than mis-read as one path); single-panel `*.targeted.cov` and
+    `*.targeted.bedGraph` keep the port's canonical sample names, while
+    upstream prefixes them with the input file's basename and (for several
+    panels) the panel label.
+26. **rastair 2 M-bias report on macOS** — rastair's `QC_report.Rmd` calls
+    `zcat`; macOS `/usr/bin/zcat` is BSD and refuses `.gz` files. The rule
+    prepends a GNU-compatible `zcat` shim (`gzip -cd`) to PATH for that call,
+    matching the Linux containers upstream uses. No change on Linux.
 
 <details class="ox-evidence" markdown="1"><summary>Verification evidence</summary>
 
-Phase 1 of the nf-core/methylseq 5.0.0 refresh: the default Bismark path was migrated to Bismark 3.6.0 (combined CT+GA index), Trim Galore 2.7.0, split methylation calls by default, samtools/htslib 1.25, Picard 3.5.0/3.4.0, MultiQC 1.35 and bwameth 0.2.10. validate/lint/dry-run are green and the default, skip_trimming, skip_fastqc, comprehensive, single-end, bwameth, cytosine_report, nomeseq and absolute-path runs were exercised live on the bundled fixtures. No new surface-bound evidence pair was committed, so the rating is Verified, not Live-tested. The 5.0.0-only bwa-mem3, 5-Base/TAPS, rastair2, methylsieve/riker/methurator, UMI/fgumi and multi-panel targeted branches are explicitly excluded in the README/metadata.
+Phase 2 of the nf-core/methylseq 5.0.0 refresh: bwa-mem3 with dupblaster/mako dedup, Bismark 5-Base/TAPS mode, rastair 2.2.0 behind its non-commercial license gate, explicit trim_OT/trim_OB overrides and the 5.0.0 targeted CpG filters. validate/lint/dry-run are green, the default Bismark path and the new bwa-mem3/TAPS/rastair2/targeted branches were exercised live on the bundled fixtures, and PR #16 passed two independent reviews. No surface-bound evidence pair exists for this surface, so the rating is Verified, not Live-tested. methylsieve, riker, methurator, UMI/fgumi, general methylation summary, spike-in controls and multi-panel targeted sequencing remain Phase 3 and are explicitly excluded in README/metadata.
 
 </details>
 
