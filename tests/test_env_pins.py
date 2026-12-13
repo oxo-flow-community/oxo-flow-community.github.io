@@ -30,6 +30,27 @@ def test_channels_entries_are_not_packages():
     assert check_env_pins.parse_pins(spec) == {"samtools": "1.17"}
 
 
+def test_channel_prefixed_and_hyphenated_names():
+    # Specs may carry a channel prefix (conda-forge::r-base=4.2.3) and
+    # hyphenated package names (r-base, bioconductor-x). The prefix must be
+    # stripped and the full name kept — the round-2 fleet sweep found this
+    # dialect collapsing every entry into a bogus "conda" pin.
+    spec = (
+        "channels:\n"
+        "  - conda-forge\n"
+        "dependencies:\n"
+        "  - conda-forge::r-base=4.2.3\n"
+        "  - bioconda::bioconductor-x=1.0\n"
+        "  - nodefaults\n"  # channel-name-looking entry inside deps is a pin
+        "  - samtools =1.17\n"
+    )
+    pins = check_env_pins.parse_pins(spec)
+    assert pins["r-base"] == "4.2.3"
+    assert pins["bioconductor-x"] == "1.0"
+    assert pins["samtools"] == "1.17"
+    assert "conda" not in pins
+
+
 def test_pip_subsection_entries_are_excluded():
     spec = (
         "name: multiqc\n"
