@@ -1154,10 +1154,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2281.1"
   },
   "repo_head": {
-   "sha": "a6a0e06b883b908d9d85cdfb81ca620f30929411",
+   "sha": "25b2d8ec2501163bd98faef38634d0ba45fa50b7",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-12"
  },
  {
   "name": "oxo-flow-ampliseq",
@@ -4353,7 +4353,7 @@
   "quickstart": "oxo-flow dry-run venus.oxoflow",
   "quickstart_note": "Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheets). Dry-run validates the DAG without compute; committed `tests/` parse and cross-check the shipped workflow fragments and pixi environments.",
   "repo_head": {
-   "sha": "1418a0b5a4cb717b40cb8178f9cbac4456f6d532",
+   "sha": "488b8d7d49840bbce7ae07bd638f672dadcd009c",
    "ref": "main"
   },
   "synced_at": "2026-12-12"
