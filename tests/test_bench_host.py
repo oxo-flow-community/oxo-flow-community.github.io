@@ -5,6 +5,7 @@ live-test scripts. See docs/about/operations.md "Bench heartbeat".
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -654,6 +655,103 @@ def test_autolaunch_does_not_leak_its_lock_into_launch(tmp_path):
     assert probe.returncode == 0, "lock still held by the launched child"
 
 
+def _staged_bench(tmp_path, staged):
+    """A bench with one eligible repo, one spec, and a call-recording engine.
+
+    staged=True writes the content-keyed marker env-prebuild would write;
+    staged=False leaves it absent so the engine probe must run.
+    """
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    (d / "envs").mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    spec = d / "envs" / "a.yaml"
+    spec.write_text("name: a\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    if staged:
+        h = hashlib.sha256(spec.read_bytes()).hexdigest()[:8]
+        (bench / "var" / "env-staged.txt").write_text(
+            f"oxo-flow-thing/envs/a.yaml {h}\n")
+    called = tmp_path / "engine-called"
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text(f"#!/bin/bash\ntouch '{called}'\nexit 1\n")
+    engine.chmod(0o755)
+    # macOS lacks timeout(1); the probe runs under it on the bench host.
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+    (shim / "timeout").chmod(0o755)
+    return bench, called, shim
+
+
+def test_autolaunch_skips_env_probe_when_all_specs_are_staged(tmp_path):
+    """A content-keyed marker for every spec short-circuits the engine probe.
+
+    Probing the engine for every catalog repo made one tick take 10+
+    minutes; the lock then skipped later ticks and the drain stalled.
+    """
+    bench, called, shim = _staged_bench(tmp_path, staged=True)
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO,
+        env=dict(os.environ, BENCH_HOME=str(bench),
+                 PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
+        capture_output=True, text=True, check=True,
+    )
+    assert not called.exists(), "engine probe ran despite full staging"
+    assert "+ launch oxo-flow-thing" in proc.stdout
+
+
+def test_autolaunch_probes_env_for_nested_specs(tmp_path):
+    """Zero shallow specs is not readiness.
+
+    venus keeps its manifests at envs/<module>/pixi.toml and fetchngs is
+    docker-only; the engine probe must still run for those.
+    """
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-nested"
+    (d / "envs" / "mod").mkdir(parents=True)
+    (d / "nested.oxoflow").write_text("# wf\n")
+    (d / "envs" / "mod" / "pixi.toml").write_text("[project]\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    called = tmp_path / "engine-called"
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text(f"#!/bin/bash\ntouch '{called}'\nexit 1\n")
+    engine.chmod(0o755)
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+    (shim / "timeout").chmod(0o755)
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO,
+        env=dict(os.environ, BENCH_HOME=str(bench),
+                 PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
+        capture_output=True, text=True, check=True,
+    )
+    assert called.exists(), "nested-only repo skipped the engine probe"
+
+
+def test_autolaunch_probes_env_when_a_spec_is_unstaged(tmp_path):
+    """A missing marker still falls back to the engine probe."""
+    bench, called, shim = _staged_bench(tmp_path, staged=False)
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO,
+        env=dict(os.environ, BENCH_HOME=str(bench),
+                 PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
+        capture_output=True, text=True, check=True,
+    )
+    assert called.exists(), "engine probe did not run for an unstaged spec"
+    assert "skip oxo-flow-thing: envs not ready" in proc.stdout
+
+
 def test_autolaunch_slurm_mode_wiring(tmp_path):
     """BENCH_LAUNCH_MODE=slurm must launch the engine as the driver with
     --profile <name> and no --skip-env-setup / budget flags, and materialize
@@ -708,6 +806,10 @@ def test_autolaunch_env_gate(tmp_path):
         d = repos / "oxo-flow-thing"
         d.mkdir(parents=True)
         (d / "thing.oxoflow").write_text("# wf\n")
+        # An unmarked spec forces the engine probe (a fully staged repo now
+        # takes the marker fast path and is never probed).
+        (d / "envs").mkdir()
+        (d / "envs" / "a.yaml").write_text("name: a\n")
         (bench / "etc").mkdir(parents=True)
         (bench / "etc" / "parked.txt").write_text("")
         engine = bench / "engine" / "oxo-flow"
@@ -949,6 +1051,9 @@ def test_autolaunch_cadence_skip_never_probes_engine(tmp_path):
     fresh = bench / "runs" / "repos" / "oxo-flow-fresh"
     fresh.mkdir(parents=True)
     (fresh / "fresh.oxoflow").write_text("# wf\n")
+    # Unmarked spec: the readiness fast path must fall through to the probe.
+    (fresh / "envs").mkdir()
+    (fresh / "envs" / "a.yaml").write_text("name: a\n")
     _verdict(bench, "oxo-flow-thing", ts=_iso_days_ago(4))
     _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(5))
 
