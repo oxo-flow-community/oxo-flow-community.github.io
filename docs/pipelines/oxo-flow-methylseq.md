@@ -110,31 +110,43 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy accel = value" aria-label="Copy accel = false to clipboard" data-copy="accel = false">accel</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
+<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy accept_rastair2_license = value" aria-label="Copy accept_rastair2_license = false to clipboard" data-copy="accept_rastair2_license = false">accept_rastair2_license</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">Accept the rastair 2 non-commercial license terms (upstream:<br>--accept_rastair2_license, default false). Required when taps_caller is<br>rastair2; config_guard fails fast otherwise.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy aligner = value" aria-label="Copy aligner = bismark to clipboard" data-copy="aligner = bismark">aligner</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>bismark</code></td>
-<td class="ox-p-desc">Aligner (upstream: --aligner, default &#x27;bismark&#x27;). One of:<br>&#x27;bismark&#x27;       - bowtie2, the default main path<br>&#x27;bismark_hisat&#x27; - hisat2 (needs a --known_splices GTF for splice sites)<br>&#x27;bwameth&#x27;       - bwa-meth (needs a --use_mem2 flag to use the mem2 index)<br>&#x27;bwamem&#x27;        - BWA-MEM (TAPS-optimized)<br><span class="ox-param-usedby">used by <code>56</code> rules</span></td>
+<td class="ox-p-desc">Aligner (upstream: --aligner, default &#x27;bismark&#x27;). One of:<br>&#x27;bismark&#x27;       - bowtie2, the default main path; with taps/illumina_5base<br>this is Bismark&#x27;s 5-Base/TAPS mode (bwa-mem3 alignment)<br>&#x27;bismark_hisat&#x27; - hisat2 (needs a --known_splices GTF for splice sites)<br>&#x27;bwameth&#x27;       - bwa-meth (needs a --use_mem2 flag to use the mem2 index)<br>&#x27;bwamem&#x27;        - BWA-MEM (TAPS-optimized)<br>&#x27;bwamem3&#x27;       - bwa-mem3 0.18.0 (<code>mem --meth</code> on bisulfite/EM-seq reads,<br><code>mem --meth=taps</code> with taps or illumina_5base)<br><span class="ox-param-usedby">used by <code>122</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy all_contexts = value" aria-label="Copy all_contexts = false to clipboard" data-copy="all_contexts = false">all_contexts</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
+<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>10</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy bamqc_regions_file = value" aria-label="Copy bamqc_regions_file =  to clipboard" data-copy="bamqc_regions_file = ">bamqc_regions_file</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">Targeted-sequencing inputs (upstream: --target_regions_file /<br>--bamqc_regions_file, default empty)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">Multi-panel targeted sequencing: a TSV manifest with a <code>panel&lt;TAB&gt;bed</code><br>header and one row per panel (Phase 3 replaces upstream&#x27;s comma-separated<br>--target_regions_file list, whose variable length oxo-flow&#x27;s static rule<br>outputs cannot express). Panel names are unique, use only letters, digits,<br>&#x27;.&#x27;, &#x27;_&#x27; and &#x27;-&#x27;, and become the per-panel file labels; each BED must exist<br>and be non-empty. Requires run_targeted_sequencing = true and excludes<br>target_regions_file. Per-panel files are published under<br>results/targeted/panels/&lt;stage&gt;/&lt;sample&gt;/ and aggregated into declared<br>directory/metrics outputs (see README deviations). Never silently dropped:<br>config_guard rejects a missing/empty BED or a duplicate/colliding name.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy bismark_index = value" aria-label="Copy bismark_index =  to clipboard" data-copy="bismark_index = ">bismark_index</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">Prebuilt Bismark index archive (.tar.gz/.tar.bz2, as produced by<br>bismark_genome_preparation). Empty string (default) = build the index from<br>config.fasta (upstream default). When set, the archive is untarred into<br>refs/BismarkIndex and the build is skipped, like the upstream UNTAR module.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">Prebuilt Bismark index archive (.tar.gz/.tar.bz2, as produced by<br>bismark_genome_preparation). Empty string (default) = build the index from<br>config.fasta (upstream default). When set, the archive is untarred into<br>refs/BismarkIndex and the build is skipped, like the upstream UNTAR module.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy bwamem3_index = value" aria-label="Copy bwamem3_index =  to clipboard" data-copy="bwamem3_index = ">bwamem3_index</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Prebuilt bwa-mem3 <code>--meth</code> index (upstream: --bwamem3_index, default empty).<br>Accepts a .tar.gz archive, a directory, or an index prefix whose<br>&lt;prefix&gt;.{amb,ann,pac,meth.amb,meth.ann,meth.bwt.2bit.64,meth.pac} files<br>exist. Empty = build one from config.fasta (upstream default).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy cat_fastq = value" aria-label="Copy cat_fastq = true to clipboard" data-copy="cat_fastq = true">cat_fastq</button></td>
@@ -152,13 +164,13 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy clip_r2 = value" aria-label="Copy clip_r2 = 0 to clipboard" data-copy="clip_r2 = 0">clip_r2</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>0</code></td>
-<td class="ox-p-desc">Trimming options (upstream params with the same defaults)<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Trimming options (upstream params with the same defaults)<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy collecthsmetrics = value" aria-label="Copy collecthsmetrics = false to clipboard" data-copy="collecthsmetrics = false">collecthsmetrics</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Collect Picard HS metrics within the targeted-sequencing branch<br>(upstream: --collecthsmetrics, default false)<br><span class="ox-param-usedby">used by <code>7</code> rules</span></td>
+<td class="ox-p-desc">Collect Picard HS metrics within the targeted-sequencing branch<br>(upstream: --collecthsmetrics, default false)<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy combined_index = value" aria-label="Copy combined_index = auto to clipboard" data-copy="combined_index = auto">combined_index</button></td>
@@ -173,22 +185,58 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-desc">Merged (--comprehensive) methylation-call files instead of the per-strand<br>split files (upstream default false; both variants are ported as separate<br>gated rules because oxo-flow validates every declared output).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy control_contigs = value" aria-label="Copy control_contigs =  to clipboard" data-copy="control_contigs = ">control_contigs</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Spike-in controls (upstream: --control_contigs / --control_fasta /<br>--control_reads). control_contigs is a comma-separated list of contigs in<br>the reference; control_fasta is a separate (optionally gzipped) FASTA whose<br>first control_reads reads per sample are aligned with Bismark on the plain<br>bismark/bismark_hisat routes only (not NOMe, not 5-Base/TAPS).<br><span class="ox-param-usedby">used by <code>11</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy control_fasta = value" aria-label="Copy control_fasta =  to clipboard" data-copy="control_fasta = ">control_fasta</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Spike-in controls (upstream: --control_contigs / --control_fasta /<br>--control_reads). control_contigs is a comma-separated list of contigs in<br>the reference; control_fasta is a separate (optionally gzipped) FASTA whose<br>first control_reads reads per sample are aligned with Bismark on the plain<br>bismark/bismark_hisat routes only (not NOMe, not 5-Base/TAPS).<br><span class="ox-param-usedby">used by <code>9</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy control_reads = value" aria-label="Copy control_reads = 2000000 to clipboard" data-copy="control_reads = 2000000">control_reads</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>2000000</code></td>
+<td class="ox-p-desc">Spike-in controls (upstream: --control_contigs / --control_fasta /<br>--control_reads). control_contigs is a comma-separated list of contigs in<br>the reference; control_fasta is a separate (optionally gzipped) FASTA whose<br>first control_reads reads per sample are aligned with Bismark on the plain<br>bismark/bismark_hisat routes only (not NOMe, not 5-Base/TAPS).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy cytosine_report = value" aria-label="Copy cytosine_report = false to clipboard" data-copy="cytosine_report = false">cytosine_report</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Bismark options<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Bismark options<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy dedup_tool = value" aria-label="Copy dedup_tool =  to clipboard" data-copy="dedup_tool = ">dedup_tool</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Duplicate marking tool on the bwa-mem3 non-UMI route (upstream:<br>--dedup_tool, default empty = dupblaster with bwa-mem3 and Picard<br>otherwise). Values: &quot;&quot; (auto), &quot;dupblaster&quot; or &quot;picard&quot;. dupblaster only<br>applies to aligner = &quot;bwamem3&quot;.<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy dupblaster_sequencing_duplicates = value" aria-label="Copy dupblaster_sequencing_duplicates = false to clipboard" data-copy="dupblaster_sequencing_duplicates = false">dupblaster_sequencing_duplicates</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">dupblaster sequencing-duplicate detection (upstream:<br>--dupblaster_sequencing_duplicates, default false). Off, dupblaster only<br>marks library duplicates; on, it also detects optical/sequencing duplicates.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy em_seq = value" aria-label="Copy em_seq = false to clipboard" data-copy="em_seq = false">em_seq</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>7</code> rules</span></td>
+<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>9</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy fasta = value" aria-label="Copy fasta = test/fixtures/refs/genome.fa to clipboard" data-copy="fasta = test/fixtures/refs/genome.fa">fasta</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>test/fixtures/refs/genome.fa</code></td>
-<td class="ox-p-desc">Reference genome (upstream: --fasta). Uncompressed FASTA (a .gz FASTA is<br>decompressed automatically before indexing, like the upstream GUNZIP<br>module). The Bismark index is built from it automatically (upstream default<br>when --bismark_index is not supplied). Point this at your genome; the repo<br>default ships the tiny test fixture.<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
+<td class="ox-p-desc">Reference genome (upstream: --fasta). Uncompressed FASTA (a .gz FASTA is<br>decompressed automatically before indexing, like the upstream GUNZIP<br>module). The Bismark index is built from it automatically (upstream default<br>when --bismark_index is not supplied). Point this at your genome; the repo<br>default ships the tiny test fixture.<br><span class="ox-param-usedby">used by <code>7</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy five_base_baseq = value" aria-label="Copy five_base_baseq = 0 to clipboard" data-copy="five_base_baseq = 0">five_base_baseq</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>0</code></td>
+<td class="ox-p-desc">Minimum base quality for Bismark&#x27;s 5-Base mode (upstream:<br>--five_base_baseq, default 0 = Bismark&#x27;s own default). Only applies to<br>Bismark&#x27;s 5-Base/TAPS mode.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_3prime_r1 = value" aria-label="Copy ignore_3prime_r1 = 0 to clipboard" data-copy="ignore_3prime_r1 = 0">ignore_3prime_r1</button></td>
@@ -200,13 +248,13 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_3prime_r2 = value" aria-label="Copy ignore_3prime_r2 =  to clipboard" data-copy="ignore_3prime_r2 = ">ignore_3prime_r2</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_flags = value" aria-label="Copy ignore_flags = false to clipboard" data-copy="ignore_flags = false">ignore_flags</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_r1 = value" aria-label="Copy ignore_r1 = 0 to clipboard" data-copy="ignore_r1 = 0">ignore_r1</button></td>
@@ -218,13 +266,19 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_r2 = value" aria-label="Copy ignore_r2 =  to clipboard" data-copy="ignore_r2 = ">ignore_r2</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy illumina_5base = value" aria-label="Copy illumina_5base = false to clipboard" data-copy="illumina_5base = false">illumina_5base</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">Illumina 5-Base library (upstream: --illumina_5base, default false). Same<br>alignment as --taps; on the bismark aligner it selects Bismark&#x27;s<br>--illumina_5base mode, on the bwa aligners the rastair route.<br><span class="ox-param-usedby">used by <code>50</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy known_splices = value" aria-label="Copy known_splices =  to clipboard" data-copy="known_splices = ">known_splices</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">bismark_hisat splice-site GTF (upstream: --known_splices, default empty).<br>When set and aligner = &#x27;bismark_hisat&#x27;, bismark is given the splice sites<br>extracted from this file (upstream uses process substitution for the same<br>data).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">bismark_hisat splice-site GTF (upstream: --known_splices, default empty).<br>When set and aligner = &#x27;bismark_hisat&#x27;, bismark is given the splice sites<br>extracted from this file (upstream uses process substitution for the same<br>data).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy length_trim = value" aria-label="Copy length_trim = 0 to clipboard" data-copy="length_trim = 0">length_trim</button></td>
@@ -242,13 +296,13 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy maxins = value" aria-label="Copy maxins =  to clipboard" data-copy="maxins = ">maxins</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy merge_context = value" aria-label="Copy merge_context = false to clipboard" data-copy="merge_context = false">merge_context</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy meth_cutoff = value" aria-label="Copy meth_cutoff =  to clipboard" data-copy="meth_cutoff = ">meth_cutoff</button></td>
@@ -257,28 +311,46 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-desc">Merged (--comprehensive) methylation-call files instead of the per-strand<br>split files (upstream default false; both variants are ported as separate<br>gated rules because oxo-flow validates every declared output).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy methurator_compute_ci = value" aria-label="Copy methurator_compute_ci = false to clipboard" data-copy="methurator_compute_ci = false">methurator_compute_ci</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">methurator genome-wide methylation saturation estimate (upstream:<br>--run_methurator + the three options, default false). The upstream<br>gtestimator/plot processes are error-ignored (conf/base.config); the port&#x27;s<br>rules fail loudly instead (documented deviation).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy methurator_minimum_coverage = value" aria-label="Copy methurator_minimum_coverage = 1,10,15 to clipboard" data-copy="methurator_minimum_coverage = 1,10,15">methurator_minimum_coverage</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>1,10,15</code></td>
+<td class="ox-p-desc">methurator genome-wide methylation saturation estimate (upstream:<br>--run_methurator + the three options, default false). The upstream<br>gtestimator/plot processes are error-ignored (conf/base.config); the port&#x27;s<br>rules fail loudly instead (documented deviation).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy methurator_t_max = value" aria-label="Copy methurator_t_max = 10 to clipboard" data-copy="methurator_t_max = 10">methurator_t_max</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>10</code></td>
+<td class="ox-p-desc">methurator genome-wide methylation saturation estimate (upstream:<br>--run_methurator + the three options, default false). The upstream<br>gtestimator/plot processes are error-ignored (conf/base.config); the port&#x27;s<br>rules fail loudly instead (documented deviation).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy methyl_kit = value" aria-label="Copy methyl_kit = false to clipboard" data-copy="methyl_kit = false">methyl_kit</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy min_depth = value" aria-label="Copy min_depth = 0 to clipboard" data-copy="min_depth = 0">min_depth</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>0</code></td>
-<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Methyldackel options (upstream params with the same defaults, active on<br>the bwameth branch when TAPS is off)<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy minins = value" aria-label="Copy minins =  to clipboard" data-copy="minins = ">minins</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy multiqc_title = value" aria-label="Copy multiqc_title =  to clipboard" data-copy="multiqc_title = ">multiqc_title</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">MultiQC<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">MultiQC<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy nextseq_trim = value" aria-label="Copy nextseq_trim = 0 to clipboard" data-copy="nextseq_trim = 0">nextseq_trim</button></td>
@@ -290,115 +362,163 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy no_overlap = value" aria-label="Copy no_overlap = true to clipboard" data-copy="no_overlap = true">no_overlap</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>true</code></td>
-<td class="ox-p-desc">Merged (--comprehensive) methylation-call files instead of the per-strand<br>split files (upstream default false; both variants are ported as separate<br>gated rules because oxo-flow validates every declared output).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">Merged (--comprehensive) methylation-call files instead of the per-strand<br>split files (upstream default false; both variants are ported as separate<br>gated rules because oxo-flow validates every declared output).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy nomeseq = value" aria-label="Copy nomeseq = false to clipboard" data-copy="nomeseq = false">nomeseq</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Bismark options<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
+<td class="ox-p-desc">Bismark options<br><span class="ox-param-usedby">used by <code>13</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy non_directional = value" aria-label="Copy non_directional = false to clipboard" data-copy="non_directional = false">non_directional</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Tombstone for the upstream-removed SLAM-seq preset. Declared only so<br>config_guard can fail fast when it is set true; engine 0.35 otherwise<br>ignores undeclared keys with a warning. Must stay false.<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
+<td class="ox-p-desc">Tombstone for the upstream-removed SLAM-seq preset. Declared only so<br>config_guard can fail fast when it is set true; engine 0.35 otherwise<br>ignores undeclared keys with a warning. Must stay false.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy num_mismatches = value" aria-label="Copy num_mismatches = 0.6 to clipboard" data-copy="num_mismatches = 0.6">num_mismatches</button></td>
 <td class="ox-p-t"><code>float</code></td>
 <td class="ox-p-d"><code>0.6</code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy out_dir = value" aria-label="Copy out_dir = results to clipboard" data-copy="out_dir = results">out_dir</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>results</code></td>
-<td class="ox-p-desc">Input reads directory: raw/&lt;sample&gt;_R1.fastq.gz + _R2.fastq.gz (paired-end).<br>The repo default ships the tiny test fixtures; point this at your data.<br><span class="ox-param-usedby">used by <code>60</code> rules</span></td>
+<td class="ox-p-desc">Input reads directory: raw/&lt;sample&gt;_R1.fastq.gz + _R2.fastq.gz (paired-end).<br>The repo default ships the tiny test fixtures; point this at your data.<br><span class="ox-param-usedby">used by <code>125</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy pbat = value" aria-label="Copy pbat = false to clipboard" data-copy="pbat = false">pbat</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
+<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>14</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy rastair2_all_sites = value" aria-label="Copy rastair2_all_sites = false to clipboard" data-copy="rastair2_all_sites = false">rastair2_all_sites</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">rastair 2 calling options (upstream defaults: keep CpG-only calls, use the<br>ML model). --no-ml and --ml are mutually exclusive; an unset<br>rastair2_ml_threshold means no --ml flag.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy rastair2_mbias_region = value" aria-label="Copy rastair2_mbias_region =  to clipboard" data-copy="rastair2_mbias_region = ">rastair2_mbias_region</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">rastair 2 M-bias region (upstream: --rastair2_mbias_region, default empty =<br>the first 10 Mb of the longest contig). Only with taps_caller = rastair2.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy rastair2_ml_threshold = value" aria-label="Copy rastair2_ml_threshold =  to clipboard" data-copy="rastair2_ml_threshold = ">rastair2_ml_threshold</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">rastair 2 calling options (upstream defaults: keep CpG-only calls, use the<br>ML model). --no-ml and --ml are mutually exclusive; an unset<br>rastair2_ml_threshold means no --ml flag.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy rastair2_no_ml = value" aria-label="Copy rastair2_no_ml = false to clipboard" data-copy="rastair2_no_ml = false">rastair2_no_ml</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">rastair 2 calling options (upstream defaults: keep CpG-only calls, use the<br>ML model). --no-ml and --ml are mutually exclusive; an unset<br>rastair2_ml_threshold means no --ml flag.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy raw_dir = value" aria-label="Copy raw_dir = test/fixtures/raw to clipboard" data-copy="raw_dir = test/fixtures/raw">raw_dir</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>test/fixtures/raw</code></td>
-<td class="ox-p-desc">Input reads directory: raw/&lt;sample&gt;_R1.fastq.gz + _R2.fastq.gz (paired-end).<br>The repo default ships the tiny test fixtures; point this at your data.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
+<td class="ox-p-desc">Input reads directory: raw/&lt;sample&gt;_R1.fastq.gz + _R2.fastq.gz (paired-end).<br>The repo default ships the tiny test fixtures; point this at your data.<br><span class="ox-param-usedby">used by <code>19</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy relax_mismatches = value" aria-label="Copy relax_mismatches = false to clipboard" data-copy="relax_mismatches = false">relax_mismatches</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy rrbs = value" aria-label="Copy rrbs = false to clipboard" data-copy="rrbs = false">rrbs</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>11</code> rules</span></td>
+<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>28</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_methurator = value" aria-label="Copy run_methurator = false to clipboard" data-copy="run_methurator = false">run_methurator</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">methurator genome-wide methylation saturation estimate (upstream:<br>--run_methurator + the three options, default false). The upstream<br>gtestimator/plot processes are error-ignored (conf/base.config); the port&#x27;s<br>rules fail loudly instead (documented deviation).<br><span class="ox-param-usedby">used by <code>9</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_methylation_summary = value" aria-label="Copy run_methylation_summary = false to clipboard" data-copy="run_methylation_summary = false">run_methylation_summary</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">Per-sample methylation summary for MultiQC from the MethylDackel bedGraphs,<br>Bismark coverage files or rastair 0.8 calls (upstream:<br>--run_methylation_summary, default false)<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_methylsieve = value" aria-label="Copy run_methylsieve = false to clipboard" data-copy="run_methylsieve = false">run_methylsieve</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">methylsieve conversion/M-bias metrics on the rastair TAPS/5-Base route<br>(upstream: --run_methylsieve, default false; upstream only invokes it inside<br>the isTaps() branch, the port rejects other routes at launch).<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_preseq = value" aria-label="Copy run_preseq = false to clipboard" data-copy="run_preseq = false">run_preseq</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Optional QC branches (upstream params, all off by default)<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
+<td class="ox-p-desc">Optional QC branches (upstream params, all off by default)<br><span class="ox-param-usedby">used by <code>7</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_qualimap = value" aria-label="Copy run_qualimap = false to clipboard" data-copy="run_qualimap = false">run_qualimap</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Optional QC branches (upstream params, all off by default)<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
+<td class="ox-p-desc">Optional QC branches (upstream params, all off by default)<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_riker = value" aria-label="Copy run_riker = false to clipboard" data-copy="run_riker = false">run_riker</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">riker multi alignment/insert-size/coverage/GC-bias metrics on the final BAM<br>of every aligner (upstream: --run_riker, default false)<br><span class="ox-param-usedby">used by <code>9</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_targeted_sequencing = value" aria-label="Copy run_targeted_sequencing = false to clipboard" data-copy="run_targeted_sequencing = false">run_targeted_sequencing</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Optional QC branches (upstream params, all off by default)<br><span class="ox-param-usedby">used by <code>10</code> rules</span></td>
+<td class="ox-p-desc">Optional QC branches (upstream params, all off by default)<br><span class="ox-param-usedby">used by <code>31</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy single_cell = value" aria-label="Copy single_cell = false to clipboard" data-copy="single_cell = false">single_cell</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
+<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>14</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy single_end_mode = value" aria-label="Copy single_end_mode = false to clipboard" data-copy="single_end_mode = false">single_end_mode</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Single-end reads (upstream: the samplesheet <code>single_end</code> column, absent<br>fastq_2 -&gt; single_end). Off by default (all samples paired-end, the<br>byte-identical default). Set to true AND uncomment [workflow]<br>metadata_file to route samples per-row: metadata/samples.tsv lists each<br>sample&#x27;s <code>endedness</code> (SE or PE); a sample without a row — or with no<br>metadata_file at all — stays paired-end. The SE branches are separate<br>gated rules mirroring the upstream per-sample routing (bismark chain:<br>fastqc_se -&gt; trimgalore_se -&gt; bismark_align_se -&gt; bismark_deduplicate_se<br>-&gt; bismark_methylationextractor_se -&gt; bismark_report_se; the bwameth/<br>bwamem aligners take the trimmed single read directly). Requires<br>oxo-flow &gt;= 0.17.0: on older engines <code>{meta.*}</code> is inert, so the SE rules<br>stay closed while this key is false.<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
+<td class="ox-p-desc">Single-end reads (upstream: the samplesheet <code>single_end</code> column, absent<br>fastq_2 -&gt; single_end). Off by default (all samples paired-end, the<br>byte-identical default). Set to true AND uncomment [workflow]<br>metadata_file to route samples per-row: metadata/samples.tsv lists each<br>sample&#x27;s <code>endedness</code> (SE or PE); a sample without a row — or with no<br>metadata_file at all — stays paired-end. The SE branches are separate<br>gated rules mirroring the upstream per-sample routing (bismark chain:<br>fastqc_se -&gt; trimgalore_se -&gt; bismark_align_se -&gt; bismark_deduplicate_se<br>-&gt; bismark_methylationextractor_se -&gt; bismark_report_se; the bwameth/<br>bwamem aligners take the trimmed single read directly). Requires<br>oxo-flow &gt;= 0.17.0: on older engines <code>{meta.*}</code> is inert, so the SE rules<br>stay closed while this key is false.<br><span class="ox-param-usedby">used by <code>13</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy skip_deduplication = value" aria-label="Copy skip_deduplication = false to clipboard" data-copy="skip_deduplication = false">skip_deduplication</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Skip options (upstream: --skip_fastqc / --skip_trimming / --skip_deduplication /<br>--skip_multiqc). Same defaults as upstream.<br><span class="ox-param-usedby">used by <code>9</code> rules</span></td>
+<td class="ox-p-desc">Skip options (upstream: --skip_fastqc / --skip_trimming / --skip_deduplication /<br>--skip_multiqc). Same defaults as upstream.<br><span class="ox-param-usedby">used by <code>31</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy skip_fastqc = value" aria-label="Copy skip_fastqc = false to clipboard" data-copy="skip_fastqc = false">skip_fastqc</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Skip options (upstream: --skip_fastqc / --skip_trimming / --skip_deduplication /<br>--skip_multiqc). Same defaults as upstream.<br><span class="ox-param-usedby">used by <code>9</code> rules</span></td>
+<td class="ox-p-desc">Skip options (upstream: --skip_fastqc / --skip_trimming / --skip_deduplication /<br>--skip_multiqc). Same defaults as upstream.<br><span class="ox-param-usedby">used by <code>10</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy skip_multiqc = value" aria-label="Copy skip_multiqc = false to clipboard" data-copy="skip_multiqc = false">skip_multiqc</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Skip options (upstream: --skip_fastqc / --skip_trimming / --skip_deduplication /<br>--skip_multiqc). Same defaults as upstream.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Skip options (upstream: --skip_fastqc / --skip_trimming / --skip_deduplication /<br>--skip_multiqc). Same defaults as upstream.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy skip_trimming = value" aria-label="Copy skip_trimming = false to clipboard" data-copy="skip_trimming = false">skip_trimming</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Skip options (upstream: --skip_fastqc / --skip_trimming / --skip_deduplication /<br>--skip_multiqc). Same defaults as upstream.<br><span class="ox-param-usedby">used by <code>11</code> rules</span></td>
+<td class="ox-p-desc">Skip options (upstream: --skip_fastqc / --skip_trimming / --skip_deduplication /<br>--skip_multiqc). Same defaults as upstream.<br><span class="ox-param-usedby">used by <code>14</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy skip_trimming_presets = value" aria-label="Copy skip_trimming_presets = false to clipboard" data-copy="skip_trimming_presets = false">skip_trimming_presets</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Trimming options (upstream params with the same defaults)<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
+<td class="ox-p-desc">Trimming options (upstream params with the same defaults)<br><span class="ox-param-usedby">used by <code>7</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy slamseq = value" aria-label="Copy slamseq = false to clipboard" data-copy="slamseq = false">slamseq</button></td>
@@ -410,13 +530,25 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy taps = value" aria-label="Copy taps = false to clipboard" data-copy="taps = false">taps</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">TAPS protocol (upstream: --taps, default false). Runs rastair 0.8 conversion<br>on the alignments. Only meaningful with the bwameth or bwamem aligners<br>(upstream 4.2.0 built no fasta index for TAPS on the bismark aligners, so<br>rastair silently produced nothing there — replicated). Upstream 5.0.0<br>defaults --taps to the bwa-mem3 aligner; bwa-mem3 and rastair2 are not<br>ported in this phase (see README), so taps still requires an explicit<br>bwameth/bwamem aligner here.<br><span class="ox-param-usedby">used by <code>15</code> rules</span></td>
+<td class="ox-p-desc">TAPS protocol (upstream: --taps, default false). Methylated C reads as T.<br>Route depends on the aligner, exactly like upstream:<br>- &#x27;bwamem3&#x27; / &#x27;bwameth&#x27; / &#x27;bwamem&#x27;: rastair calls (taps_caller selects<br>rastair 0.8 or rastair 2); bwamem is always on the rastair route.<br>- &#x27;bismark&#x27;: Bismark&#x27;s 5-Base/TAPS mode, which aligns with bwa-mem3 and<br>makes the calls with Bismark (taps_caller is ignored).<br>Upstream 5.0.0 also makes --taps default the aligner to bwamem3; oxo-flow<br>config values are static, so set aligner = &quot;bwamem3&quot; explicitly for the<br>rastair route.<br><span class="ox-param-usedby">used by <code>52</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy taps_caller = value" aria-label="Copy taps_caller = rastair to clipboard" data-copy="taps_caller = rastair">taps_caller</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>rastair</code></td>
+<td class="ox-p-desc">TAPS caller on the rastair route (upstream: --taps_caller, default<br>&quot;rastair&quot; = rastair 0.8). &quot;rastair2&quot; selects rastair version 2, which is<br>free for non-commercial research use only; accept_rastair2_license must<br>confirm the use complies.<br><span class="ox-param-usedby">used by <code>23</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy target_panels_manifest = value" aria-label="Copy target_panels_manifest =  to clipboard" data-copy="target_panels_manifest = ">target_panels_manifest</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Multi-panel targeted sequencing: a TSV manifest with a <code>panel&lt;TAB&gt;bed</code><br>header and one row per panel (Phase 3 replaces upstream&#x27;s comma-separated<br>--target_regions_file list, whose variable length oxo-flow&#x27;s static rule<br>outputs cannot express). Panel names are unique, use only letters, digits,<br>&#x27;.&#x27;, &#x27;_&#x27; and &#x27;-&#x27;, and become the per-panel file labels; each BED must exist<br>and be non-empty. Requires run_targeted_sequencing = true and excludes<br>target_regions_file. Per-panel files are published under<br>results/targeted/panels/&lt;stage&gt;/&lt;sample&gt;/ and aggregated into declared<br>directory/metrics outputs (see README deviations). Never silently dropped:<br>config_guard rejects a missing/empty BED or a duplicate/colliding name.<br><span class="ox-param-usedby">used by <code>26</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy target_regions_file = value" aria-label="Copy target_regions_file =  to clipboard" data-copy="target_regions_file = ">target_regions_file</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">Targeted-sequencing inputs (upstream: --target_regions_file /<br>--bamqc_regions_file, default empty)<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
+<td class="ox-p-desc">Targeted-sequencing inputs (upstream: --target_regions_file /<br>--bamqc_regions_file, default empty). target_regions_file stays the<br>single-panel BED, exactly like the upstream single-panel invocation.<br><span class="ox-param-usedby">used by <code>10</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy three_prime_clip_r1 = value" aria-label="Copy three_prime_clip_r1 = 0 to clipboard" data-copy="three_prime_clip_r1 = 0">three_prime_clip_r1</button></td>
@@ -428,13 +560,37 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy three_prime_clip_r2 = value" aria-label="Copy three_prime_clip_r2 = 0 to clipboard" data-copy="three_prime_clip_r2 = 0">three_prime_clip_r2</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>0</code></td>
-<td class="ox-p-desc">Trimming options (upstream params with the same defaults)<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Trimming options (upstream params with the same defaults)<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy trim_OB = value" aria-label="Copy trim_OB =  to clipboard" data-copy="trim_OB = ">trim_OB</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Explicit TAPS read-end trims (upstream: --trim_OT / --trim_OB, default<br>empty = M-bias estimate). Format &quot;r1_start,r1_end,r2_start,r2_end&quot;; an<br>unset one with the other set means &quot;0,0,0,0&quot; (no trimming), exactly like<br>upstream. Both callers use them; the M-bias steps are skipped.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy trim_OT = value" aria-label="Copy trim_OT =  to clipboard" data-copy="trim_OT = ">trim_OT</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">Explicit TAPS read-end trims (upstream: --trim_OT / --trim_OB, default<br>empty = M-bias estimate). Format &quot;r1_start,r1_end,r2_start,r2_end&quot;; an<br>unset one with the other set means &quot;0,0,0,0&quot; (no trimming), exactly like<br>upstream. Both callers use them; the M-bias steps are skipped.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy umi_dedup_strategy = value" aria-label="Copy umi_dedup_strategy = adjacency to clipboard" data-copy="umi_dedup_strategy = adjacency">umi_dedup_strategy</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>adjacency</code></td>
+<td class="ox-p-desc">UMI-aware duplicate marking (upstream: --with_umi, --umi_read_structure,<br>--umi_dedup_strategy). Inline UMIs use one read structure per FASTQ (two for<br>paired-end, the first one for single-end); empty means the UMI is the last<br>colon-separated field of the read names. fgumi dedup runs on the bwa routes;<br>Bismark deduplicates on the UMI in the read names (deduplicate_bismark<br>--barcode). With UMIs, --rrbs no longer skips deduplication, like upstream.<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy umi_read_structure = value" aria-label="Copy umi_read_structure =  to clipboard" data-copy="umi_read_structure = ">umi_read_structure</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code></code></td>
+<td class="ox-p-desc">UMI-aware duplicate marking (upstream: --with_umi, --umi_read_structure,<br>--umi_dedup_strategy). Inline UMIs use one read structure per FASTQ (two for<br>paired-end, the first one for single-end); empty means the UMI is the last<br>colon-separated field of the read names. fgumi dedup runs on the bwa routes;<br>Bismark deduplicates on the UMI in the read names (deduplicate_bismark<br>--barcode). With UMIs, --rrbs no longer skips deduplication, like upstream.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy unmapped = value" aria-label="Copy unmapped = false to clipboard" data-copy="unmapped = false">unmapped</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy use_mem2 = value" aria-label="Copy use_mem2 = false to clipboard" data-copy="use_mem2 = false">use_mem2</button></td>
@@ -443,10 +599,16 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-desc">bwameth index variant (upstream: --use_mem2, default false).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy with_umi = value" aria-label="Copy with_umi = false to clipboard" data-copy="with_umi = false">with_umi</button></td>
+<td class="ox-p-t"><code>bool</code></td>
+<td class="ox-p-d"><code>false</code></td>
+<td class="ox-p-desc">UMI-aware duplicate marking (upstream: --with_umi, --umi_read_structure,<br>--umi_dedup_strategy). Inline UMIs use one read structure per FASTQ (two for<br>paired-end, the first one for single-end); empty means the UMI is the last<br>colon-separated field of the read names. fgumi dedup runs on the bwa routes;<br>Bismark deduplicates on the UMI in the read names (deduplicate_bismark<br>--barcode). With UMIs, --rrbs no longer skips deduplication, like upstream.<br><span class="ox-param-usedby">used by <code>45</code> rules</span></td>
+</tr>
+<tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy zymo = value" aria-label="Copy zymo = false to clipboard" data-copy="zymo = false">zymo</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
+<td class="ox-p-desc">Library presets (upstream params with the same defaults). --slamseq was<br>removed in upstream 5.0.0 (Bismark 3.x has no SLAM-seq mode); the port<br>keeps a false tombstone key (validated by config_guard) so setting it<br>fails fast. Engine 0.35 otherwise ignores undeclared keys with a warning,<br>so remove old keys rather than relying on a rejection.<br><span class="ox-param-usedby">used by <code>14</code> rules</span></td>
 </tr>
 </tbody>
 </table>
@@ -455,11 +617,17 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 ## Workflow graph
 
+<details class="ox-flow-view">
+<summary>Exact rule DAG (multi-route truth — operational view)</summary>
+<div class="ox-dag-card ox-dag-card--wide">
+<a href="/assets/dag/oxo-flow-methylseq-rules.svg?v=4d790a8ae6" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-methylseq-rules.svg?v=4d790a8ae6" alt="oxo-flow-methylseq rule-level detail" loading="lazy"></a>
+</div>
+</details>
 <details class="ox-flow-view" open>
 <summary>Overview — all modules</summary>
 <div class="ox-dag-card ox-dag-card--wide" markdown="1">
 
-<a href="/assets/dag/oxo-flow-methylseq.svg?v=34a200e206" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-methylseq.svg?v=34a200e206" alt="oxo-flow-methylseq pipeline overview" loading="lazy"></a>
+<a href="/assets/dag/oxo-flow-methylseq.svg?v=6c9d9516e5" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-methylseq.svg?v=6c9d9516e5" alt="oxo-flow-methylseq pipeline overview" loading="lazy"></a>
 
 <p class="ox-dag-caption">figure · oxo-flow-methylseq — Run end-to-end bisulfite/TAPS methylation analysis (WGBS, RRBS-compatible, EM-seq, Illumina 5-Base and TAPS) of paired-end reads (default) and single-end reads (upstream single_end samplesheet column, via the engine metadata binding).</p>
 
