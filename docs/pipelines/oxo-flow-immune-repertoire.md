@@ -10,7 +10,7 @@ description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUS
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-immune-repertoire" data-fleet-mode="full"></div>
 <p class="ox-desc">Reproducible extraction of TCR/BCR clonotypes from TCGA bulk RNA-seq BAMs with MiXCR and TRUST4, normalized into per-sample AIRR/unified tables plus repertoire metrics. Designed for Slurm clusters with a reference genome.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
-<div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#preview-the-plan">▶ Preview the plan</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-immune-repertoire" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow dry-run main.oxoflow</code></div>
+<div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#preview-the-plan">▶ Preview the plan</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-immune-repertoire" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow pull gh:oxo-flow-community/oxo-flow-immune-repertoire &amp;&amp; oxo-flow dry-run oxo-flow-immune-repertoire/main.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
@@ -36,12 +36,11 @@ description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUS
 ## Preview the plan
 
 ```bash
-oxo-flow dry-run main.oxoflow
+oxo-flow pull gh:oxo-flow-community/oxo-flow-immune-repertoire
+oxo-flow dry-run oxo-flow-immune-repertoire/main.oxoflow
 ```
 
-Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-immune-repertoire` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-immune-repertoire@<branch-or-tag>`.
-
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-immune-repertoire` fetches the repo, then `oxo-flow dry-run main.oxoflow`.
+Previews from a local clone: `oxo-flow pull gh:oxo-flow-community/oxo-flow-immune-repertoire` clones the repo into `./oxo-flow-immune-repertoire`, then `oxo-flow dry-run oxo-flow-immune-repertoire/main.oxoflow` plans it without executing any rule. This entry has no full-run quickstart — running it needs the data and references under Requirements.
 
 
 Data-gated: MiXCR/TRUST4 need BAM inputs and the TRUST4 reference FASTAs (hg38_bcrtcr.fa, human_IMGT+C.fa, not committed). Dry-run works against the committed manifests; the shard variant demonstrates the production layout.

@@ -9847,24 +9847,9 @@
     "config": [
       {
         "default": "",
-        "description": "dbGaP authorized-access certificate for the sratools branch (upstream\n--dbgap_key): path to a .ngc or .jwt file. Empty = public data only — the\npublic sratools branch works without it; when set, the certificate is\npassed through verbatim (prefetch/fasterq-dump --ngc or --perm).",
+        "description": "dbGaP authorized-access certificate for the sratools branch (upstream\n--dbgap_key): path to a .ngc or .jwt file. Empty = public data only — the\npublic sratools branch works without it; when set, the certificate is\npassed through verbatim (prefetch/fasterq-dump --ngc or --perm).\nDeclared sensitive so the value is env-routed and never lands in plaintext\nin command records, logs, or the checkpoint (lint W032).",
         "key": "dbgap_key",
         "used_by": [
-          "sra_fastq_sratools",
-          "sra_fastq_sratools_dbgap",
-          "sra_prefetch",
-          "sra_prefetch_dbgap"
-        ],
-        "value_type": "string"
-      },
-      {
-        "default": "ftp",
-        "description": "Download method, one of 'ftp' (upstream default), 'sratools' or 'aspera'.\nEach method gates its own branch of download rules; the default 'ftp'\nplan is unchanged when the other branches are off.",
-        "key": "download_method",
-        "used_by": [
-          "sra_fastq_aspera",
-          "sra_fastq_ftp",
-          "sra_fastq_ftp_aspera_fallback",
           "sra_fastq_sratools",
           "sra_fastq_sratools_dbgap",
           "sra_fastq_sratools_fallback",
@@ -9875,15 +9860,34 @@
         "value_type": "string"
       },
       {
+        "default": "ftp",
+        "description": "Download method, one of 'ftp' (upstream default), 'sratools', 'aspera' or\n'fastq-dl' (upstream 1.13.0: fastq-dl queries ENA directly and downloads\nfrom ENA's own mirrors, bypassing NCBI/SRA endpoints).\nEach method gates its own branch of download rules; the default 'ftp'\nplan is unchanged when the other branches are off.",
+        "key": "download_method",
+        "used_by": [
+          "sra_fastq_aspera",
+          "sra_fastq_fastqdl",
+          "sra_fastq_ftp",
+          "sra_fastq_ftp_aspera_fallback",
+          "sra_fastq_sratools",
+          "sra_fastq_sratools_dbgap",
+          "sra_fastq_sratools_fallback",
+          "sra_prefetch",
+          "sra_prefetch_dbgap",
+          "sra_prefetch_fallback",
+          "sra_to_samplesheet"
+        ],
+        "value_type": "string"
+      },
+      {
         "default": "",
-        "description": "Completion notifications (upstream PIPELINE_COMPLETION, --email /\n--email_on_fail / --hook_url; upstream defaults are null, here \"\"):\n- email          address the completion summary is mailed to (sendmail/mail\non the host) after a run without failed rules\n- email_on_fail  address mailed after a failed run; falls back to `email`\nwhen empty (nf-core sends the failure mail to email_on_fail,\nor to email when only that is set)\n- hook_url       webhook URL receiving a JSON notification (curl POST) with\nthe run counters, on completion and failure alike\nThese drive the [workflow] on_complete / on_error hooks above (engine >=\n0.17.0). With all three empty (the default) both hooks are no-ops, matching\nupstream's null params; older engines ignore the [workflow] keys entirely.\nsraCurateSamplesheetWarn (the upstream end-of-run \"double-check the\nsamplesheet\" log note) has no hook: the auto-created samplesheet curation\ncaveat is documented in README.md instead.",
+        "description": "Completion notifications (upstream PIPELINE_COMPLETION, --email /\n--email_on_fail; upstream defaults are null, here \"\"):\n- email          address the completion summary is mailed to (sendmail/mail\non the host) after a run without failed rules\n- email_on_fail  address mailed after a failed run; falls back to `email`\nwhen empty (nf-core sends the failure mail to email_on_fail,\nor to email when only that is set)\nUpstream 1.13.0 removed --hook_url / imNotification (the webhook JSON-card\npath and its assets/adaptivecard.json + assets/slackreport.json payloads\nwere dropped), so there is no webhook branch here either; the upstream\nworkflow.onError troubleshooting note is echoed by the hook script.\nThese drive the [workflow] on_complete / on_error hooks above (engine >=\n0.17.0). With both empty (the default) both hooks are no-ops, matching\nupstream's null params; older engines ignore the [workflow] keys entirely.\nsraCurateSamplesheetWarn (the upstream end-of-run \"double-check the\nsamplesheet\" log note) has no hook: the auto-created samplesheet curation\ncaveat is documented in README.md instead.",
         "key": "email",
         "used_by": [],
         "value_type": "string"
       },
       {
         "default": "",
-        "description": "Completion notifications (upstream PIPELINE_COMPLETION, --email /\n--email_on_fail / --hook_url; upstream defaults are null, here \"\"):\n- email          address the completion summary is mailed to (sendmail/mail\non the host) after a run without failed rules\n- email_on_fail  address mailed after a failed run; falls back to `email`\nwhen empty (nf-core sends the failure mail to email_on_fail,\nor to email when only that is set)\n- hook_url       webhook URL receiving a JSON notification (curl POST) with\nthe run counters, on completion and failure alike\nThese drive the [workflow] on_complete / on_error hooks above (engine >=\n0.17.0). With all three empty (the default) both hooks are no-ops, matching\nupstream's null params; older engines ignore the [workflow] keys entirely.\nsraCurateSamplesheetWarn (the upstream end-of-run \"double-check the\nsamplesheet\" log note) has no hook: the auto-created samplesheet curation\ncaveat is documented in README.md instead.",
+        "description": "Completion notifications (upstream PIPELINE_COMPLETION, --email /\n--email_on_fail; upstream defaults are null, here \"\"):\n- email          address the completion summary is mailed to (sendmail/mail\non the host) after a run without failed rules\n- email_on_fail  address mailed after a failed run; falls back to `email`\nwhen empty (nf-core sends the failure mail to email_on_fail,\nor to email when only that is set)\nUpstream 1.13.0 removed --hook_url / imNotification (the webhook JSON-card\npath and its assets/adaptivecard.json + assets/slackreport.json payloads\nwere dropped), so there is no webhook branch here either; the upstream\nworkflow.onError troubleshooting note is echoed by the hook script.\nThese drive the [workflow] on_complete / on_error hooks above (engine >=\n0.17.0). With both empty (the default) both hooks are no-ops, matching\nupstream's null params; older engines ignore the [workflow] keys entirely.\nsraCurateSamplesheetWarn (the upstream end-of-run \"double-check the\nsamplesheet\" log note) has no hook: the auto-created samplesheet curation\ncaveat is documented in README.md instead.",
         "key": "email_on_fail",
         "used_by": [],
         "value_type": "string"
@@ -9898,15 +9902,8 @@
         "value_type": "string"
       },
       {
-        "default": "",
-        "description": "Completion notifications (upstream PIPELINE_COMPLETION, --email /\n--email_on_fail / --hook_url; upstream defaults are null, here \"\"):\n- email          address the completion summary is mailed to (sendmail/mail\non the host) after a run without failed rules\n- email_on_fail  address mailed after a failed run; falls back to `email`\nwhen empty (nf-core sends the failure mail to email_on_fail,\nor to email when only that is set)\n- hook_url       webhook URL receiving a JSON notification (curl POST) with\nthe run counters, on completion and failure alike\nThese drive the [workflow] on_complete / on_error hooks above (engine >=\n0.17.0). With all three empty (the default) both hooks are no-ops, matching\nupstream's null params; older engines ignore the [workflow] keys entirely.\nsraCurateSamplesheetWarn (the upstream end-of-run \"double-check the\nsamplesheet\" log note) has no hook: the auto-created samplesheet curation\ncaveat is documented in README.md instead.",
-        "key": "hook_url",
-        "used_by": [],
-        "value_type": "string"
-      },
-      {
         "default": "test/fixtures/ids.txt",
-        "description": "File containing SRA/ENA/GEO/DDBJ identifiers, one per line (upstream --input).\nKeep in sync with the [[sample_groups]] list below: check_ids validates this\nfile, the sample source drives the per-id expansion. Add extra ids on the\nCLI with `oxo-flow run main.oxoflow --sample <ID>`.",
+        "description": "File containing SRA/ENA/GEO/DDBJ identifiers, one per line (upstream --input).\nKeep in sync with the [[sample_groups]] list below: check_ids validates this\nfile, the sample source drives the per-id expansion. Add extra ids to the\n[[sample_groups]] list below (and keep this file in sync).",
         "key": "input",
         "used_by": [
           "check_ids"
@@ -9915,7 +9912,7 @@
       },
       {
         "default": "",
-        "description": "nf-core pipeline to tailor the samplesheet for (rnaseq/atacseq/taxprofiler); empty = none.",
+        "description": "nf-core pipeline to tailor the samplesheet for (upstream 1.13.0 schema\nenum: ampliseq / atacseq / mag / metatdenovo / rnaseq / sarek / taxprofiler /\nviralrecon; metatdenovo and viralrecon add no extra columns); empty = none.",
         "key": "nf_core_pipeline",
         "used_by": [
           "sra_to_samplesheet"
@@ -9924,7 +9921,7 @@
       },
       {
         "default": "auto",
-        "description": "nf-core pipeline to tailor the samplesheet for (rnaseq/atacseq/taxprofiler); empty = none.",
+        "description": "nf-core pipeline to tailor the samplesheet for (upstream 1.13.0 schema\nenum: ampliseq / atacseq / mag / metatdenovo / rnaseq / sarek / taxprofiler /\nviralrecon; metatdenovo and viralrecon add no extra columns); empty = none.",
         "key": "nf_core_rnaseq_strandedness",
         "used_by": [
           "sra_to_samplesheet"
@@ -9933,7 +9930,7 @@
       },
       {
         "default": "results",
-        "description": "File containing SRA/ENA/GEO/DDBJ identifiers, one per line (upstream --input).\nKeep in sync with the [[sample_groups]] list below: check_ids validates this\nfile, the sample source drives the per-id expansion. Add extra ids on the\nCLI with `oxo-flow run main.oxoflow --sample <ID>`.",
+        "description": "File containing SRA/ENA/GEO/DDBJ identifiers, one per line (upstream --input).\nKeep in sync with the [[sample_groups]] list below: check_ids validates this\nfile, the sample source drives the per-id expansion. Add extra ids to the\n[[sample_groups]] list below (and keep this file in sync).",
         "key": "out_dir",
         "used_by": [
           "check_ids",
@@ -9941,6 +9938,7 @@
           "combine_samplesheets",
           "multiqc_mappings_config",
           "sra_fastq_aspera",
+          "sra_fastq_fastqdl",
           "sra_fastq_ftp",
           "sra_fastq_ftp_aspera_fallback",
           "sra_fastq_sratools",
@@ -9957,7 +9955,7 @@
       },
       {
         "default": "experiment_accession,run_accession,sample_accession,experiment_alias,run_alias,sample_alias,experiment_title,sample_title,sample_description",
-        "description": "nf-core pipeline to tailor the samplesheet for (rnaseq/atacseq/taxprofiler); empty = none.",
+        "description": "nf-core pipeline to tailor the samplesheet for (upstream 1.13.0 schema\nenum: ampliseq / atacseq / mag / metatdenovo / rnaseq / sarek / taxprofiler /\nviralrecon; metatdenovo and viralrecon add no extra columns); empty = none.",
         "key": "sample_mapping_fields",
         "used_by": [
           "multiqc_mappings_config",
@@ -9967,12 +9965,13 @@
       },
       {
         "default": false,
-        "description": "Download method, one of 'ftp' (upstream default), 'sratools' or 'aspera'.\nEach method gates its own branch of download rules; the default 'ftp'\nplan is unchanged when the other branches are off.",
+        "description": "Download method, one of 'ftp' (upstream default), 'sratools', 'aspera' or\n'fastq-dl' (upstream 1.13.0: fastq-dl queries ENA directly and downloads\nfrom ENA's own mirrors, bypassing NCBI/SRA endpoints).\nEach method gates its own branch of download rules; the default 'ftp'\nplan is unchanged when the other branches are off.",
         "key": "skip_fastq_download",
         "used_by": [
           "combine_mappings",
           "combine_samplesheets",
           "sra_fastq_aspera",
+          "sra_fastq_fastqdl",
           "sra_fastq_ftp",
           "sra_fastq_ftp_aspera_fallback",
           "sra_fastq_sratools",
@@ -9987,7 +9986,7 @@
       },
       {
         "default": false,
-        "description": "Per-run fallback (upstream SRA workflow `branch`), off by default so the\ndefault 'ftp' plan stays byte-identical; enable to match upstream's\nper-run triage for both methods:\n- download_method = 'ftp': runs whose ENA metadata has NEITHER an FTP\nlink (fastq_1) NOR a fasp link (fastq_aspera) are routed to prefetch\n+ fasterq-dump at runtime (sra_prefetch_fallback +\nsra_fastq_sratools_fallback);\n- download_method = 'aspera': runs without a fasp link are routed to\nthe FTP branch when they have an FTP link (fastq_1,\nsra_fastq_ftp_aspera_fallback) and to prefetch + fasterq-dump\notherwise (the same fallback rules).\nWithout it, such runs are skipped with a warning.",
+        "description": "Per-run fallback (upstream SRA workflow `branch`), off by default so the\ndefault 'ftp' plan stays byte-identical; enable to match upstream's\nper-run triage for both methods:\n- download_method = 'ftp': runs whose ENA metadata has NEITHER an FTP\nlink (fastq_1) NOR a fasp link (fastq_aspera) are routed to prefetch\n+ fasterq-dump at runtime (sra_prefetch_fallback +\nsra_fastq_sratools_fallback);\n- download_method = 'aspera': runs without a fasp link are routed to\nthe FTP branch when they have an FTP link (fastq_1,\nsra_fastq_ftp_aspera_fallback) and to prefetch + fasterq-dump\notherwise (the same fallback rules).\nWithout it, such runs are skipped with a warning. With\ndownload_method = 'fastq-dl' the triage runs UNCONDITIONALLY (upstream\n1.13.0 routes runs without download links to the sratools subworkflow for\nevery method): the same two fallback rules carry it regardless of this\ntoggle.",
         "key": "sra_tools_fallback",
         "used_by": [
           "sra_fastq_ftp_aspera_fallback",

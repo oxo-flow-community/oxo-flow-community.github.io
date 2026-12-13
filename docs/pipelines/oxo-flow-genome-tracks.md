@@ -10,7 +10,7 @@ description: "Genome browser tracks: coverage, gene plots and UCSC hub — a sna
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-genome-tracks" data-fleet-mode="full"></div>
 <p class="ox-desc">Merge BAM files per experimental group with samtools, compute normalized bigWig coverage with deepTools bamCoverage (RPGC by default), plot isoform-aware per-gene and per-region genome tracks with gtracks/pyGenomeTracks, and publish a UCSC genome browser track hub — end-to-end track generation for RNA-seq, ATAC-seq and other aligned BAM data, plus the single-cell branch (sinto per-cell-barcode splitting of sc BAMs into per-group BAMs), an opt-in IGV report of all merged BAMs over the annotated gene regions, and opt-in conda environment export rules (env_export_*, conda env export).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
-<div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-genome-tracks" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow --samples first:1</code></div>
+<div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-genome-tracks" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-genome-tracks --samples first:1</code></div>
 </div>
 <div>
 <div class="ox-glance">
@@ -57,7 +57,7 @@ oxo-flow run gh:oxo-flow-community/oxo-flow-genome-tracks --samples first:1
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-genome-tracks` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-genome-tracks@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-genome-tracks` fetches the repo, then `oxo-flow dry-run main.oxoflow`.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-genome-tracks` clones the repo into `./oxo-flow-genome-tracks`, then `oxo-flow dry-run oxo-flow-genome-tracks/main.oxoflow` previews it.
 
 
 Lightweight; `--samples first:1` keeps the first run small.
@@ -97,7 +97,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-genome-tracks
 
 ## Parameters
 
-<p class="ox-param-usage">Parameters are consumed by rules through <code>{config.key}</code> placeholders in inputs, outputs, and shells. Set a value in the workflow's <code>[config]</code> section (edit the file), or override at run time with <code>oxo-flow run -e key=value workflow.oxoflow</code> — repeat <code>-e</code> for multiple keys. Copy a row to paste the key directly. Click any parameter name to copy <code>key = value</code>; clicking <code>default</code> copies just the value.</p>
+<p class="ox-param-usage">Parameters are consumed by rules through <code>{config.key}</code> placeholders in inputs, outputs, and shells. Set a value in the workflow's <code>[config]</code> section (edit the file), or override at run time with <code>oxo-flow run gh:oxo-flow-community/oxo-flow-genome-tracks key=value</code> (positional, or <code>--arg key=value</code>; repeat for multiple keys). Copy a row to paste the key directly. Click any parameter name to copy <code>key = value</code>; clicking <code>default</code> copies just the value.</p>
 <table class="ox-params">
 <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>

@@ -10,7 +10,7 @@ description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and sig
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-venus" data-fleet-mode="full"></div>
 <p class="ox-desc">Tumor multi-omics pipeline covering the full path from raw FASTQ to a cohort clinical report with an auto-generated methods section. DNA chain: BWA-MEM2 alignment with MarkDuplicates and BQSR, Mutect2 somatic SNV/indel calling in paired and tumor-only modes with orientation-bias filtering, CNVkit copy-number profiles, ASCAT purity/ploidy fits, AmpliconSuite ecDNA classification, Manta SVs, MSIsensor MSI and in-house SBS96/COSMIC signature fits, annotated with vep-rs and tiered by CIViC-based clinical interpretation. RNA chain: two-pass STAR + featureCounts bulk RNA-seq with fusion screening, dnbc4tools single-cell counting, and SpecHLA -&gt; VEP -&gt; pVACseq/pVACfuse neoantigen prediction. Cohort reports (TMB, clinical evidence tables, MSI/frameshift and ICB pages) aggregate exactly the runs that executed, per the engine rule_runs checkpoint.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
-<div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#preview-the-plan">▶ Preview the plan</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-venus" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow dry-run venus.oxoflow</code></div>
+<div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#preview-the-plan">▶ Preview the plan</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-venus" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow pull gh:WangLabCSU/oxo-flow-venus &amp;&amp; oxo-flow dry-run oxo-flow-venus/venus.oxoflow</code></div>
 </div>
 <div>
 <div class="ox-glance">
@@ -36,12 +36,11 @@ description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and sig
 ## Preview the plan
 
 ```bash
-oxo-flow dry-run venus.oxoflow
+oxo-flow pull gh:WangLabCSU/oxo-flow-venus
+oxo-flow dry-run oxo-flow-venus/venus.oxoflow
 ```
 
-Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-venus` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:WangLabCSU/oxo-flow-venus@<branch-or-tag>`.
-
-Preview the plan first: `oxo-flow pull gh:WangLabCSU/oxo-flow-venus` fetches the repo, then `oxo-flow dry-run venus.oxoflow`.
+Previews from a local clone: `oxo-flow pull gh:WangLabCSU/oxo-flow-venus` clones the repo into `./oxo-flow-venus`, then `oxo-flow dry-run oxo-flow-venus/venus.oxoflow` plans it without executing any rule. This entry has no full-run quickstart — running it needs the data and references under Requirements.
 
 
 Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheets). Dry-run validates the DAG without compute; committed `tests/` parse and cross-check the shipped workflow fragments and pixi environments.

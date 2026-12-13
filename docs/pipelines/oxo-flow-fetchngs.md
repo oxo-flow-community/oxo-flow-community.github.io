@@ -10,7 +10,7 @@ description: "Fetching public sequencing data: FastQ download, metadata and samp
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-fetchngs" data-fleet-mode="full"></div>
 <p class="ox-desc">Fetch metadata and raw FastQ files from public sequence databases (SRA/ENA/DDBJ/GEO). Given a list of database identifiers — run accessions (SRR/ERR/DRR), experiments, studies, biosamples or GEO series — the pipeline retrieves the ENA run metadata, downloads the FastQ files over FTP, validates every download against its ENA md5 sum, and auto-creates a samplesheet plus sample id-mappings and a MultiQC mappings config, ready for downstream nf-core pipelines such as rnaseq, atacseq or taxprofiler.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
-<div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-fetchngs" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run main.oxoflow</code></div>
+<div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-fetchngs" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-fetchngs</code></div>
 </div>
 <div>
 <div class="ox-glance">
@@ -58,7 +58,7 @@ oxo-flow run gh:oxo-flow-community/oxo-flow-fetchngs
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-fetchngs` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-fetchngs@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-fetchngs` fetches the repo, then `oxo-flow dry-run main.oxoflow`.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-fetchngs` clones the repo into `./oxo-flow-fetchngs`, then `oxo-flow dry-run oxo-flow-fetchngs/main.oxoflow` previews it.
 
 
 Downloads public data by SRA/ENA accessions (network required) — configure your IDs first.
@@ -95,7 +95,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-fetchngs
 
 ## Parameters
 
-<p class="ox-param-usage">Parameters are consumed by rules through <code>{config.key}</code> placeholders in inputs, outputs, and shells. Set a value in the workflow's <code>[config]</code> section (edit the file), or override at run time with <code>oxo-flow run -e key=value workflow.oxoflow</code> — repeat <code>-e</code> for multiple keys. Copy a row to paste the key directly. Click any parameter name to copy <code>key = value</code>; clicking <code>default</code> copies just the value.</p>
+<p class="ox-param-usage">Parameters are consumed by rules through <code>{config.key}</code> placeholders in inputs, outputs, and shells. Set a value in the workflow's <code>[config]</code> section (edit the file), or override at run time with <code>oxo-flow run gh:oxo-flow-community/oxo-flow-fetchngs key=value</code> (positional, or <code>--arg key=value</code>; repeat for multiple keys). Copy a row to paste the key directly. Click any parameter name to copy <code>key = value</code>; clicking <code>default</code> copies just the value.</p>
 <table class="ox-params">
 <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
@@ -103,25 +103,25 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-fetchngs
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy dbgap_key = value" aria-label="Copy dbgap_key =  to clipboard" data-copy="dbgap_key = ">dbgap_key</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">dbGaP authorized-access certificate for the sratools branch (upstream<br>--dbgap_key): path to a .ngc or .jwt file. Empty = public data only — the<br>public sratools branch works without it; when set, the certificate is<br>passed through verbatim (prefetch/fasterq-dump --ngc or --perm).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">dbGaP authorized-access certificate for the sratools branch (upstream<br>--dbgap_key): path to a .ngc or .jwt file. Empty = public data only — the<br>public sratools branch works without it; when set, the certificate is<br>passed through verbatim (prefetch/fasterq-dump --ngc or --perm).<br>Declared sensitive so the value is env-routed and never lands in plaintext<br>in command records, logs, or the checkpoint (lint W032).<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy download_method = value" aria-label="Copy download_method = ftp to clipboard" data-copy="download_method = ftp">download_method</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>ftp</code></td>
-<td class="ox-p-desc">Download method, one of &#x27;ftp&#x27; (upstream default), &#x27;sratools&#x27; or &#x27;aspera&#x27;.<br>Each method gates its own branch of download rules; the default &#x27;ftp&#x27;<br>plan is unchanged when the other branches are off.<br><span class="ox-param-usedby">used by <code>9</code> rules</span></td>
+<td class="ox-p-desc">Download method, one of &#x27;ftp&#x27; (upstream default), &#x27;sratools&#x27;, &#x27;aspera&#x27; or<br>&#x27;fastq-dl&#x27; (upstream 1.13.0: fastq-dl queries ENA directly and downloads<br>from ENA&#x27;s own mirrors, bypassing NCBI/SRA endpoints).<br>Each method gates its own branch of download rules; the default &#x27;ftp&#x27;<br>plan is unchanged when the other branches are off.<br><span class="ox-param-usedby">used by <code>11</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy email = value" aria-label="Copy email =  to clipboard" data-copy="email = ">email</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">Completion notifications (upstream PIPELINE_COMPLETION, --email /<br>--email_on_fail / --hook_url; upstream defaults are null, here &quot;&quot;):<br>- email          address the completion summary is mailed to (sendmail/mail<br>on the host) after a run without failed rules<br>- email_on_fail  address mailed after a failed run; falls back to <code>email</code><br>when empty (nf-core sends the failure mail to email_on_fail,<br>or to email when only that is set)<br>- hook_url       webhook URL receiving a JSON notification (curl POST) with<br>the run counters, on completion and failure alike<br>These drive the [workflow] on_complete / on_error hooks above (engine &gt;=<br>0.17.0). With all three empty (the default) both hooks are no-ops, matching<br>upstream&#x27;s null params; older engines ignore the [workflow] keys entirely.<br>sraCurateSamplesheetWarn (the upstream end-of-run &quot;double-check the<br>samplesheet&quot; log note) has no hook: the auto-created samplesheet curation<br>caveat is documented in README.md instead.<br><span class="ox-param-unused">not referenced by any rule (ported for upstream compatibility — overriding has no effect here)</span></td>
+<td class="ox-p-desc">Completion notifications (upstream PIPELINE_COMPLETION, --email /<br>--email_on_fail; upstream defaults are null, here &quot;&quot;):<br>- email          address the completion summary is mailed to (sendmail/mail<br>on the host) after a run without failed rules<br>- email_on_fail  address mailed after a failed run; falls back to <code>email</code><br>when empty (nf-core sends the failure mail to email_on_fail,<br>or to email when only that is set)<br>Upstream 1.13.0 removed --hook_url / imNotification (the webhook JSON-card<br>path and its assets/adaptivecard.json + assets/slackreport.json payloads<br>were dropped), so there is no webhook branch here either; the upstream<br>workflow.onError troubleshooting note is echoed by the hook script.<br>These drive the [workflow] on_complete / on_error hooks above (engine &gt;=<br>0.17.0). With both empty (the default) both hooks are no-ops, matching<br>upstream&#x27;s null params; older engines ignore the [workflow] keys entirely.<br>sraCurateSamplesheetWarn (the upstream end-of-run &quot;double-check the<br>samplesheet&quot; log note) has no hook: the auto-created samplesheet curation<br>caveat is documented in README.md instead.<br><span class="ox-param-unused">not referenced by any rule (ported for upstream compatibility — overriding has no effect here)</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy email_on_fail = value" aria-label="Copy email_on_fail =  to clipboard" data-copy="email_on_fail = ">email_on_fail</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">Completion notifications (upstream PIPELINE_COMPLETION, --email /<br>--email_on_fail / --hook_url; upstream defaults are null, here &quot;&quot;):<br>- email          address the completion summary is mailed to (sendmail/mail<br>on the host) after a run without failed rules<br>- email_on_fail  address mailed after a failed run; falls back to <code>email</code><br>when empty (nf-core sends the failure mail to email_on_fail,<br>or to email when only that is set)<br>- hook_url       webhook URL receiving a JSON notification (curl POST) with<br>the run counters, on completion and failure alike<br>These drive the [workflow] on_complete / on_error hooks above (engine &gt;=<br>0.17.0). With all three empty (the default) both hooks are no-ops, matching<br>upstream&#x27;s null params; older engines ignore the [workflow] keys entirely.<br>sraCurateSamplesheetWarn (the upstream end-of-run &quot;double-check the<br>samplesheet&quot; log note) has no hook: the auto-created samplesheet curation<br>caveat is documented in README.md instead.<br><span class="ox-param-unused">not referenced by any rule (ported for upstream compatibility — overriding has no effect here)</span></td>
+<td class="ox-p-desc">Completion notifications (upstream PIPELINE_COMPLETION, --email /<br>--email_on_fail; upstream defaults are null, here &quot;&quot;):<br>- email          address the completion summary is mailed to (sendmail/mail<br>on the host) after a run without failed rules<br>- email_on_fail  address mailed after a failed run; falls back to <code>email</code><br>when empty (nf-core sends the failure mail to email_on_fail,<br>or to email when only that is set)<br>Upstream 1.13.0 removed --hook_url / imNotification (the webhook JSON-card<br>path and its assets/adaptivecard.json + assets/slackreport.json payloads<br>were dropped), so there is no webhook branch here either; the upstream<br>workflow.onError troubleshooting note is echoed by the hook script.<br>These drive the [workflow] on_complete / on_error hooks above (engine &gt;=<br>0.17.0). With both empty (the default) both hooks are no-ops, matching<br>upstream&#x27;s null params; older engines ignore the [workflow] keys entirely.<br>sraCurateSamplesheetWarn (the upstream end-of-run &quot;double-check the<br>samplesheet&quot; log note) has no hook: the auto-created samplesheet curation<br>caveat is documented in README.md instead.<br><span class="ox-param-unused">not referenced by any rule (ported for upstream compatibility — overriding has no effect here)</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ena_metadata_fields = value" aria-label="Copy ena_metadata_fields =  to clipboard" data-copy="ena_metadata_fields = ">ena_metadata_fields</button></td>
@@ -130,52 +130,46 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-fetchngs
 <td class="ox-p-desc">Comma-separated ENA metadata fields; empty = upstream default field list.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
-<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy hook_url = value" aria-label="Copy hook_url =  to clipboard" data-copy="hook_url = ">hook_url</button></td>
-<td class="ox-p-t"><code>string</code></td>
-<td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">Completion notifications (upstream PIPELINE_COMPLETION, --email /<br>--email_on_fail / --hook_url; upstream defaults are null, here &quot;&quot;):<br>- email          address the completion summary is mailed to (sendmail/mail<br>on the host) after a run without failed rules<br>- email_on_fail  address mailed after a failed run; falls back to <code>email</code><br>when empty (nf-core sends the failure mail to email_on_fail,<br>or to email when only that is set)<br>- hook_url       webhook URL receiving a JSON notification (curl POST) with<br>the run counters, on completion and failure alike<br>These drive the [workflow] on_complete / on_error hooks above (engine &gt;=<br>0.17.0). With all three empty (the default) both hooks are no-ops, matching<br>upstream&#x27;s null params; older engines ignore the [workflow] keys entirely.<br>sraCurateSamplesheetWarn (the upstream end-of-run &quot;double-check the<br>samplesheet&quot; log note) has no hook: the auto-created samplesheet curation<br>caveat is documented in README.md instead.<br><span class="ox-param-unused">not referenced by any rule (ported for upstream compatibility — overriding has no effect here)</span></td>
-</tr>
-<tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy input = value" aria-label="Copy input = test/fixtures/ids.txt to clipboard" data-copy="input = test/fixtures/ids.txt">input</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>test/fixtures/ids.txt</code></td>
-<td class="ox-p-desc">File containing SRA/ENA/GEO/DDBJ identifiers, one per line (upstream --input).<br>Keep in sync with the [[sample_groups]] list below: check_ids validates this<br>file, the sample source drives the per-id expansion. Add extra ids on the<br>CLI with <code>oxo-flow run main.oxoflow --sample &lt;ID&gt;</code>.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">File containing SRA/ENA/GEO/DDBJ identifiers, one per line (upstream --input).<br>Keep in sync with the [[sample_groups]] list below: check_ids validates this<br>file, the sample source drives the per-id expansion. Add extra ids to the<br>[[sample_groups]] list below (and keep this file in sync).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy nf_core_pipeline = value" aria-label="Copy nf_core_pipeline =  to clipboard" data-copy="nf_core_pipeline = ">nf_core_pipeline</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">nf-core pipeline to tailor the samplesheet for (rnaseq/atacseq/taxprofiler); empty = none.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">nf-core pipeline to tailor the samplesheet for (upstream 1.13.0 schema<br>enum: ampliseq / atacseq / mag / metatdenovo / rnaseq / sarek / taxprofiler /<br>viralrecon; metatdenovo and viralrecon add no extra columns); empty = none.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy nf_core_rnaseq_strandedness = value" aria-label="Copy nf_core_rnaseq_strandedness = auto to clipboard" data-copy="nf_core_rnaseq_strandedness = auto">nf_core_rnaseq_strandedness</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>auto</code></td>
-<td class="ox-p-desc">nf-core pipeline to tailor the samplesheet for (rnaseq/atacseq/taxprofiler); empty = none.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">nf-core pipeline to tailor the samplesheet for (upstream 1.13.0 schema<br>enum: ampliseq / atacseq / mag / metatdenovo / rnaseq / sarek / taxprofiler /<br>viralrecon; metatdenovo and viralrecon add no extra columns); empty = none.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy out_dir = value" aria-label="Copy out_dir = results to clipboard" data-copy="out_dir = results">out_dir</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>results</code></td>
-<td class="ox-p-desc">File containing SRA/ENA/GEO/DDBJ identifiers, one per line (upstream --input).<br>Keep in sync with the [[sample_groups]] list below: check_ids validates this<br>file, the sample source drives the per-id expansion. Add extra ids on the<br>CLI with <code>oxo-flow run main.oxoflow --sample &lt;ID&gt;</code>.<br><span class="ox-param-usedby">used by <code>16</code> rules</span></td>
+<td class="ox-p-desc">File containing SRA/ENA/GEO/DDBJ identifiers, one per line (upstream --input).<br>Keep in sync with the [[sample_groups]] list below: check_ids validates this<br>file, the sample source drives the per-id expansion. Add extra ids to the<br>[[sample_groups]] list below (and keep this file in sync).<br><span class="ox-param-usedby">used by <code>17</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy sample_mapping_fields = value" aria-label="Copy sample_mapping_fields = experiment_accession,run_accession,sample_accession,experiment_alias,run_alias,sample_alias,experiment_title,sample_title,sample_description to clipboard" data-copy="sample_mapping_fields = experiment_accession,run_accession,sample_accession,experiment_alias,run_alias,sample_alias,experiment_title,sample_title,sample_description">sample_mapping_fields</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>experiment_accession,run_accession,sample_accession,experiment_alias,run_alias,sample_alias,experiment_title,sample_title,sample_description</code></td>
-<td class="ox-p-desc">nf-core pipeline to tailor the samplesheet for (rnaseq/atacseq/taxprofiler); empty = none.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">nf-core pipeline to tailor the samplesheet for (upstream 1.13.0 schema<br>enum: ampliseq / atacseq / mag / metatdenovo / rnaseq / sarek / taxprofiler /<br>viralrecon; metatdenovo and viralrecon add no extra columns); empty = none.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy skip_fastq_download = value" aria-label="Copy skip_fastq_download = false to clipboard" data-copy="skip_fastq_download = false">skip_fastq_download</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Download method, one of &#x27;ftp&#x27; (upstream default), &#x27;sratools&#x27; or &#x27;aspera&#x27;.<br>Each method gates its own branch of download rules; the default &#x27;ftp&#x27;<br>plan is unchanged when the other branches are off.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
+<td class="ox-p-desc">Download method, one of &#x27;ftp&#x27; (upstream default), &#x27;sratools&#x27;, &#x27;aspera&#x27; or<br>&#x27;fastq-dl&#x27; (upstream 1.13.0: fastq-dl queries ENA directly and downloads<br>from ENA&#x27;s own mirrors, bypassing NCBI/SRA endpoints).<br>Each method gates its own branch of download rules; the default &#x27;ftp&#x27;<br>plan is unchanged when the other branches are off.<br><span class="ox-param-usedby">used by <code>13</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy sra_tools_fallback = value" aria-label="Copy sra_tools_fallback = false to clipboard" data-copy="sra_tools_fallback = false">sra_tools_fallback</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Per-run fallback (upstream SRA workflow <code>branch</code>), off by default so the<br>default &#x27;ftp&#x27; plan stays byte-identical; enable to match upstream&#x27;s<br>per-run triage for both methods:<br>- download_method = &#x27;ftp&#x27;: runs whose ENA metadata has NEITHER an FTP<br>link (fastq_1) NOR a fasp link (fastq_aspera) are routed to prefetch<br>+ fasterq-dump at runtime (sra_prefetch_fallback +<br>sra_fastq_sratools_fallback);<br>- download_method = &#x27;aspera&#x27;: runs without a fasp link are routed to<br>the FTP branch when they have an FTP link (fastq_1,<br>sra_fastq_ftp_aspera_fallback) and to prefetch + fasterq-dump<br>otherwise (the same fallback rules).<br>Without it, such runs are skipped with a warning.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Per-run fallback (upstream SRA workflow <code>branch</code>), off by default so the<br>default &#x27;ftp&#x27; plan stays byte-identical; enable to match upstream&#x27;s<br>per-run triage for both methods:<br>- download_method = &#x27;ftp&#x27;: runs whose ENA metadata has NEITHER an FTP<br>link (fastq_1) NOR a fasp link (fastq_aspera) are routed to prefetch<br>+ fasterq-dump at runtime (sra_prefetch_fallback +<br>sra_fastq_sratools_fallback);<br>- download_method = &#x27;aspera&#x27;: runs without a fasp link are routed to<br>the FTP branch when they have an FTP link (fastq_1,<br>sra_fastq_ftp_aspera_fallback) and to prefetch + fasterq-dump<br>otherwise (the same fallback rules).<br>Without it, such runs are skipped with a warning. With<br>download_method = &#x27;fastq-dl&#x27; the triage runs UNCONDITIONALLY (upstream<br>1.13.0 routes runs without download links to the sratools subworkflow for<br>every method): the same two fallback rules carry it regardless of this<br>toggle.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 </tbody>
 </table>

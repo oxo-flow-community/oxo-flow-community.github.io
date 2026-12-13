@@ -304,11 +304,36 @@ def badge_row(p: dict) -> str:
             f'{eng}{("<span class=ox-tag-sep></span>" + tags) if tags else ""}</div>')
 
 
+def _quickstart_parts(p: dict) -> tuple[str, str, list[str]]:
+    """Split a validated quickstart into (mode, workflow file, arguments)."""
+    tokens = (p.get("quickstart") or "oxo-flow run main.oxoflow").split()
+    if len(tokens) < 3:
+        return "run", "main.oxoflow", []
+    wf = next((t for t in tokens[2:] if t.endswith(".oxoflow")), "main.oxoflow")
+    args = [t for t in tokens[2:] if not t.endswith(".oxoflow")]
+    return tokens[1], wf, args
+
+
+def catalog_command(p: dict) -> str:
+    """A self-contained command for the hero bar.
+
+    `oxo-flow run gh:owner/repo` is the engine's repository form; `dry-run`
+    has no repository form, so preview-only entries show the pull-then-plan
+    pair against the clone directory that `pull` creates."""
+    mode, wf, args = _quickstart_parts(p)
+    slug = gh_slug(p)
+    if mode == "dry-run":
+        base = f"oxo-flow pull gh:{slug} && oxo-flow dry-run {p['name']}/{wf}"
+    else:
+        base = f"oxo-flow run gh:{slug}"
+    return " ".join([base, *args])
+
+
 def hero_cta(p: dict, anchor: str) -> str:
     """Hero call-to-action: run command + repository button. The button
     mirrors what the anchor section actually does — a dry-run entry's
     section only previews, so the CTA must not promise "Run"."""
-    cmd = _esc(p.get("quickstart") or "oxo-flow run main.oxoflow")
+    cmd = _esc(catalog_command(p))
     repo = _esc(p.get("repo_url", ""))
     label = "▶ Preview the plan" if anchor == "preview-the-plan" else "▶ Run it"
     return (f'<div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#{anchor}">{label}</a>'
@@ -564,8 +589,9 @@ def params_section(p: dict, config: list[dict] | None) -> list[str]:
         "<code>{config.key}</code> placeholders in inputs, outputs, and "
         "shells. Set a value in the workflow's <code>[config]</code> "
         "section (edit the file), or override at run time with "
-        "<code>oxo-flow run -e key=value workflow.oxoflow</code> — repeat "
-        "<code>-e</code> for multiple keys. Copy a row to paste the key "
+        f"<code>oxo-flow run gh:{gh_slug(p)} key=value</code> "
+        "(positional, or <code>--arg key=value</code>; repeat for multiple "
+        "keys). Copy a row to paste the key "
         "directly. Click any parameter name to copy <code>key = value</code>; "
         "clicking <code>default</code> copies just the value.</p>",
         '<table class="ox-params">',
@@ -877,13 +903,22 @@ def run_cmd(p: dict) -> str:
     promote a never-tested workflow to a full-run example command."""
     name = p["name"]
     slug = gh_slug(p)
-    tokens = p.get("quickstart", "oxo-flow run main.oxoflow").split()
-    wf = next((t for t in tokens[2:] if t.endswith(".oxoflow")), "main.oxoflow")
-    if tokens[1] == "dry-run":
-        cmd = " ".join(tokens)
-    else:
-        argtail = " ".join(t for t in tokens[2:] if not t.endswith(".oxoflow"))
-        cmd = f"oxo-flow run gh:{slug}" + (f" {argtail}" if argtail else "")
+    mode, wf, args = _quickstart_parts(p)
+    argtail = " ".join(args)
+    if mode == "dry-run":
+        preview = f"oxo-flow dry-run {name}/{wf}" + (f" {argtail}" if argtail else "")
+        return "\n".join([
+            "```bash",
+            f"oxo-flow pull gh:{slug}",
+            shell_wrap(preview),
+            "```",
+            "",
+            f"Previews from a local clone: `oxo-flow pull gh:{slug}` clones the "
+            f"repo into `./{name}`, then `oxo-flow dry-run {name}/{wf}` plans it "
+            "without executing any rule. This entry has no full-run quickstart — "
+            "running it needs the data and references under Requirements.",
+        ])
+    cmd = f"oxo-flow run gh:{slug}" + (f" {argtail}" if argtail else "")
     return "\n".join([
         "```bash",
         shell_wrap(cmd),
@@ -894,8 +929,8 @@ def run_cmd(p: dict) -> str:
         "directory, no manual clone. Pin a revision with "
         f"`gh:{slug}@<branch-or-tag>`.",
         "",
-        "Preview the plan first: `oxo-flow pull gh:" + slug +
-        "` fetches the repo, then `oxo-flow dry-run " + wf + "`.",
+        f"Preview the plan first: `oxo-flow pull gh:{slug}` clones the repo "
+        f"into `./{name}`, then `oxo-flow dry-run {name}/{wf}` previews it.",
     ])
 
 

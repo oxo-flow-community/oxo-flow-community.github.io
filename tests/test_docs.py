@@ -159,3 +159,40 @@ def test_fidelity_relative_anchors_point_at_source_repo():
         "see [Multi-lane merging](https://github.com/o/r#multi-lane-merging) "
         "and [x](https://github.com/o/r#known-divergences)")
     assert fidelity_links("no links", "https://github.com/o/r") == "no links"
+
+
+def test_pipeline_hero_commands_are_runnable():
+    import re
+    for page in sorted(pathlib.Path("docs/pipelines").glob("*.md")):
+        if page.name == "index.md":
+            continue
+        text = page.read_text()
+        m = re.search(r'<code class="ox-hero-cmd">\$ ([^<]+)</code>', text)
+        assert m, page
+        cmd = m.group(1)
+        assert cmd.startswith("oxo-flow run gh:") or (
+            cmd.startswith("oxo-flow pull gh:") and "oxo-flow dry-run " in cmd
+        ), f"{page.name}: {cmd}"
+        assert "oxo-flow run main.oxoflow" not in cmd
+        assert "oxo-flow dry-run main.oxoflow" not in cmd
+
+
+def test_pipeline_run_sections_are_self_contained():
+    import re
+    for page in sorted(pathlib.Path("docs/pipelines").glob("*.md")):
+        if page.name == "index.md":
+            continue
+        text = page.read_text()
+        for heading in ("## Run it", "## Preview the plan"):
+            if heading not in text:
+                continue
+            block = text.split(heading, 1)[1]
+            m = re.search(r"```bash\n(.*?)\n```", block, re.S)
+            assert m, page
+            lines = m.group(1).splitlines()
+            if heading == "## Run it":
+                assert lines[0].startswith("oxo-flow run gh:"), page
+            else:
+                assert lines[0].startswith("oxo-flow pull gh:"), page
+                assert lines[1].startswith("oxo-flow dry-run oxo-flow-"), page
+        assert "oxo-flow run -e " not in text

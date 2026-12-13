@@ -23,9 +23,10 @@ description: >-
 <span class="ox-term-title">oxo-flow — run</span>
 </div>
 <div class="ox-term-body">
-<div><span class="p">$</span> oxo-flow run main.oxoflow</div>
-<div><span class="ok">✔</span> validated — 44 rules · 3 samples · 132 instances</div>
-<div><span class="ok">✔</span> run — 132 instances submitted · environments pinned</div>
+<div><span class="p">$</span> oxo-flow run gh:oxo-flow-community/oxo-flow-rnaseq</div>
+<div><span class="ok">✔</span> fetched — oxo-flow-rnaseq @ main</div>
+<div><span class="ok">✔</span> validated — 161 rules · environments pinned</div>
+<div><span class="ok">✔</span> run — outputs in the current directory</div>
 <div><span class="faint"># classified, rated, and documented in the catalog</span></div>
 </div>
 </div>
