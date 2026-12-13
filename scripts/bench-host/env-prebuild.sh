@@ -51,6 +51,14 @@ if [ "$DRY" = 0 ]; then
   fi
 fi
 
+# Per-build bound: a post-link data download (checkm pulls a multi-GB
+# Zenodo tarball) can otherwise hold the prebuild lock for hours and
+# starve every later tick (observed twice: 1h45m, 2h16m). On timeout the
+# prefix is removed and the next pass retries; -k 30 reaps grandchildren
+# (the downloader is a child of conda, not of this shell).
+BUILD_TIMEOUT="${BENCH_ENV_BUILD_TIMEOUT:-5400}"
+case "$BUILD_TIMEOUT" in ''|*[!0-9]*) BUILD_TIMEOUT=5400 ;; esac
+
 # Pin audit: dependencies-section pins must resolve in the env's
 # conda-meta. Section-aware (channels:/pip: subsections are not packages),
 # top-level list items only.
@@ -83,7 +91,10 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
       *.toml)
         # pixi manifest: materialize in the repo via pixi (the engine's
         # pixi backend reads the manifest there); conda cannot read TOML.
-        if (cd "$dest" && pixi install >/dev/null 2>&1); then
+        # 9>&-: a build must not inherit the prebuild lock fd — flock is
+        # bound to the open file description, so an orphaned child would
+        # keep the lock after its parent died and wedge every later tick.
+        if (cd "$dest" && timeout -k 30 "$BUILD_TIMEOUT" pixi install >/dev/null 2>&1) 9>&-; then
           echo "$marker" >>"$STAGED_FILE"
           log "staged pixi env $repo/$rel"
         else
@@ -100,18 +111,20 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
     fi
     # Content-correct build at the hashed name (conda directly — the
     # engine's env create materializes plain names, the naming-gap defect).
-    if conda env create -n "$stem-$hash8" -f "$spec" >/dev/null 2>&1 \
+    # 9>&-: do not leak the prebuild lock into the build (see pixi branch).
+    if timeout -k 30 "$BUILD_TIMEOUT" \
+         conda env create -n "$stem-$hash8" -f "$spec" >/dev/null 2>&1 9>&- \
        && verify_env_pins "$CONDA_ENVS/$stem-$hash8" "$spec" \
        && [ -d "$CONDA_ENVS/$stem-$hash8" ]; then
       echo "$marker" >>"$STAGED_FILE"
       log "built $repo/$rel ($stem-$hash8)"
       BUILT=$((BUILT + 1))
     else
-      conda env remove -n "$stem-$hash8" >/dev/null 2>&1 || true
+      conda env remove -n "$stem-$hash8" >/dev/null 2>&1 9>&- || true
       log "WARN env build failed: $repo $rel"
     fi
   done
-  if timeout 120 bash -c "cd '$dest' && '$ENGINE' env check '$WF' >/dev/null 2>&1"; then
+  if timeout 120 bash -c "cd '$dest' && '$ENGINE' env check '$WF' >/dev/null 2>&1" 9>&-; then
     READY=$((READY + 1))
   else
     FAILED=$((FAILED + 1)); log "WARN envs still not ready: $repo ($WF)"
