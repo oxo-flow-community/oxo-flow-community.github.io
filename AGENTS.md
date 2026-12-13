@@ -85,8 +85,9 @@ bench host (BENCH_HOME):
 
 **Cron block** (installed/updated by `bootstrap.sh`; one tagged block):
 `publish-bench` and `lane-supervisor` and `autolaunch` every 5 min,
-`sync-repos` hourly at :50, `env-prebuild` hourly at :10, `disk-watchdog`
-every 10 min.
+`ff-site` every 15 min (merged site code reaches the host without a
+re-bootstrap), `sync-repos` hourly at :50, `env-prebuild` hourly at :10,
+`disk-watchdog` every 10 min.
 
 ## 4. The fully automated live-test loop
 

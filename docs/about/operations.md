@@ -17,6 +17,7 @@ standard is in [Live testing](live-testing.md).
 | Daily 06:30 UTC | `sync-registry.yml` syncs repository metadata; opens a PR only on changes | Actions → sync-registry; open PRs |
 | Every push to `main` | `deploy.yml` drift gate, engine spot-check, Pages deploy, smoke test | Actions → deploy |
 | Every 5 minutes | bench server publishes `bench.json` | `/status/` bench panel; `bench` branch |
+| Every 15 minutes | bench server fast-forwards its `site/` checkout to `origin/main` | `var/log/ff-site.log` |
 | Manual | `bench-check.yml` probes `BENCH_TOKEN` and the publisher | Actions → bench-check |
 
 A typical maintainer loop is: merge a workflow/registry PR → let `deploy.yml`
@@ -194,11 +195,15 @@ The installed block calls the scripts from the checkout, so fast-forwarding
 */5 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/live-test/lane-supervisor.sh
 */10 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/live-test/disk-watchdog.sh
 */5 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/autolaunch.sh
+*/15 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/ff-site.sh
 50 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/sync-repos.sh
 # END oxo-bench
 ```
 
-With the last three lines the bench is fully automatic: `sync-repos.sh` reads
+With these lines the bench is fully automatic: `ff-site.sh` fast-forwards
+`site/` to `origin/main` every 15 minutes so merged bench code reaches the
+host without a re-bootstrap (a dirty tree, a non-fast-forward head, and an
+egress failure are logged and retried, never forced); `sync-repos.sh` reads
 the catalog (`data/pipelines.json`) hourly and clones/fast-forwards every
 workflow's repo into `runs/repos/` (pre-existing directories are never
 deleted — a failed clone removes only its own partial copy, and a directory
