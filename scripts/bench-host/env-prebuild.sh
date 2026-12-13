@@ -88,7 +88,7 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
 
   if [ "$DRY" = 1 ]; then log "+ stage envs for $repo ($WF)"; continue; fi
   built_here=1
-  for spec in "$dest"/envs/*.yaml "$dest"/envs/*.yml; do
+  for spec in "$dest"/envs/*.yaml "$dest"/envs/*.yml "$dest"/pixi.toml; do
     [ -f "$spec" ] || continue
     rel="${spec#"$dest"/}"
     grep -qxF "$repo/$rel" "$STAGED_FILE" && continue
