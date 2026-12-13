@@ -4,7 +4,7 @@
 
   const NAV = [
     { label: "Home", href: "/" },
-    { label: "Get started", href: "/about/getting-started/" },
+    { label: "Contributing", href: "/about/contributing/" },
     { label: "Catalog", href: "/pipelines/" },
     {
       label: "Guides",
@@ -22,7 +22,6 @@
         { label: "Fleet status", href: "/status/" },
         { label: "Architecture", href: "/about/architecture/" },
         { label: "Operations", href: "/about/operations/" },
-        { label: "Contributing", href: "/about/contributing/" },
         { label: "Audits", href: "/about/audits/" },
         {
           label: "Report an issue",

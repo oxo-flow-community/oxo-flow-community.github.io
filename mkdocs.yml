@@ -68,7 +68,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Get started: about/getting-started.md
+  - Contributing: about/contributing.md
   - Catalog: pipelines/index.md
   - Guides:
       - Curation & ratings: about/curation.md
@@ -81,7 +81,6 @@ nav:
       - Architecture: about/architecture.md
       - Operations: about/operations.md
       - Bench fleet: about/bench-fleet.md
-      - Contributing: about/contributing.md
       - Audits:
           - 2026 08 Campaign Summary: about/audits/2026-08-campaign-summary.md
           - Ampliseq (2026 08): about/audits/ampliseq-2026-08.md

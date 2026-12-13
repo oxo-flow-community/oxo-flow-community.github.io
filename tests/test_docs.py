@@ -196,3 +196,14 @@ def test_pipeline_run_sections_are_self_contained():
                 assert lines[0].startswith("oxo-flow pull gh:"), page
                 assert lines[1].startswith("oxo-flow dry-run oxo-flow-"), page
         assert "oxo-flow run -e " not in text
+
+
+def test_primary_nav_label_matches_contributing_page():
+    js = pathlib.Path("docs/javascripts/site.js").read_text()
+    mk = pathlib.Path("mkdocs.yml").read_text()
+    assert 'label: "Contributing", href: "/about/contributing/"' in js
+    assert 'label: "Get started"' not in js
+    assert mk.count("- Contributing: about/contributing.md") == 1
+    assert "- Get started:" not in mk
+    page = pathlib.Path("docs/about/getting-started.md").read_text()
+    assert "[Contributing](contributing.md)" in page
