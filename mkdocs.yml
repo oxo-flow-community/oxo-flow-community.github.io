@@ -73,7 +73,7 @@ nav:
   - Guides:
       - Curation & ratings: about/curation.md
       - Selection: about/selection.md
-      - Porting guide: about/porting.md
+      - Porting guide (historical): about/porting.md
       - Workflow repo spec: about/workflow-repo-spec.md
       - Live testing: about/live-testing.md
   - Project:

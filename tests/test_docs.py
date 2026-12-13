@@ -244,6 +244,8 @@ def test_nav_exposes_bench_fleet_and_fleet_status():
     mk = pathlib.Path("mkdocs.yml").read_text()
     assert 'label: "Bench fleet", href: "/about/bench-fleet/"' in js
     assert "- Fleet status: status.md" in mk
+    assert "Porting guide (historical)" in js
+    assert "- Porting guide (historical): about/porting.md" in mk
 
 
 def test_live_rating_and_bench_verdicts_are_distinguished():

@@ -11,7 +11,7 @@
       items: [
         { label: "Curation & ratings", href: "/about/curation/" },
         { label: "Selection", href: "/about/selection/" },
-        { label: "Porting guide", href: "/about/porting/" },
+        { label: "Porting guide (historical)", href: "/about/porting/" },
         { label: "Workflow repo spec", href: "/about/workflow-repo-spec/" },
         { label: "Live testing", href: "/about/live-testing/" },
       ],
