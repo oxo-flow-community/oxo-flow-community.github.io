@@ -110,6 +110,9 @@ if [ "$DRY" = 0 ]; then mkdir -p "$LOG_DIR"; fi
 # Cadence policy inputs (directive 3). The engine version comes from
 # etc/host.env (BENCH_ENGINE_VERSION), sourced above.
 STATE="$BENCH_HOME/var/test-state.tsv"
+# Content-keyed env build markers (written by env-prebuild): the fast
+# readiness source — no engine probe when every declared spec is staged.
+STAGED="$BENCH_HOME/var/env-staged.txt"
 # Days must be digits only (^[0-9]+$), parsed base-10: bash arithmetic would
 # otherwise read "08"/"09" as bad octal and "060" as forty-eight.
 FULL_PASS_DAYS_RAW="${BENCH_FULL_PASS_DAYS:-30}"
@@ -151,6 +154,21 @@ running_repos() {
     cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null) || continue
     basename "$cwd"
   done | sort -u
+}
+
+envs_staged() {  # <repo>: every declared spec carries a content-keyed marker
+  local repo="$1" dest="$RUNS_ROOT/repos/$1" spec rel h
+  for spec in "$dest"/envs/*.yaml "$dest"/envs/*.yml "$dest"/pixi.toml; do
+    [ -f "$spec" ] || continue
+    rel="${spec#"$dest"/}"
+    if command -v sha256sum >/dev/null 2>&1; then
+      h=$(sha256sum "$spec" | cut -c1-8)
+    else
+      h=$(shasum -a 256 "$spec" | cut -c1-8)
+    fi
+    grep -qxF "$repo/$rel $h" "$STAGED" 2>/dev/null || return 1
+  done
+  return 0
 }
 
 is_parked() {
@@ -288,8 +306,14 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   if [ -f "$prof" ]; then prof_args=$(head -n1 "$prof" | tr -d '\r'); fi
   ARGS="$ARGS${MODE_ARGS:+ $MODE_ARGS}${LAUNCH_BUDGET:+ $LAUNCH_BUDGET}${prof_args:+ $prof_args}"
   if [ -x "$ENGINE_BIN" ]; then
-    if (cd "$RUNS_ROOT/repos/$repo" \
-        && timeout 120 "$ENGINE_BIN" env check "$WF" >/dev/null 2>&1); then
+    # Fast path: the markers env-prebuild writes prove every declared spec
+    # was built at the resolved name; probing the engine for every repo
+    # made a tick take 10+ minutes (and the lock then skips later ticks).
+    # Fall back to the engine probe only when a marker is missing (e.g. a
+    # nested spec the envs/*.yaml glob does not cover).
+    if envs_staged "$repo" \
+       || (cd "$RUNS_ROOT/repos/$repo" \
+           && timeout 120 "$ENGINE_BIN" env check "$WF" >/dev/null 2>&1); then
       # In slurm mode env setup never runs on the cluster path anyway.
       [ "$LAUNCH_MODE" = "slurm" ] || ARGS="$ARGS --skip-env-setup"
     else
