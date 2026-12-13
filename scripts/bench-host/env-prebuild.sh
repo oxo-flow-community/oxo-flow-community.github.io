@@ -1,6 +1,8 @@
 #!/bin/bash
 # Pre-build workflow conda environments on the LOGIN node (cron hourly, via
-# bootstrap.sh's tagged block).
+# bootstrap.sh's tagged block), then alias any content-hash env names that
+# runs observed missing (engine create-vs-run naming gap) to their plain
+# envs — the self-healing form of the engine's documented symlink workaround.
 #
 # Why: bench compute nodes often have no outbound network, so any rule that
 # needs a fresh conda environment dies there (real fleet finding: every
@@ -36,7 +38,39 @@ log() {
   else echo "$(date -Is) $(hostname) $*" >>"$LOG"; fi
 }
 
+# Single instance: conda solves are expensive (CPU/RAM on the shared login
+# node); overlapping hourly runs would contend with research workloads.
+if [ "$DRY" = 0 ]; then
+  LOCK="$BENCH_HOME/var/env-prebuild.lock"
+  exec 9>>"$LOCK"
+  if ! flock -n 9; then
+    echo "$(date -Is) $(hostname) another env-prebuild holds the lock; skipping" >>"$LOG"
+    exit 0
+  fi
+fi
+
 BUILT=0; READY=0; FAILED=0
+
+# Engine naming bridge (engine issue #159 class): `env create` materializes
+# the plain spec name, while `run --skip-env-setup` resolves a content-hash
+# suffixed name. The engine's own WARN documents the symlink workaround —
+# automate it: every hashed env name observed missing in the fleet's run
+# logs gets aliased to its plain-named env when that exists. This turns the
+# per-incident manual symlink into a self-healing mechanism.
+fix_env_aliases() {
+  local store="${OXO_ENV_STORE:-$HOME/.conda/envs}"
+  local hashed seen
+  seen=$(grep -rhoE "\.conda/envs/[a-zA-Z0-9_]+-[0-9a-f]{8}\b" \
+    "$RUNS_ROOT"/logs/*.log 2>/dev/null | sed "s|.*envs/||" | sort -u)
+  for hashed in $seen; do
+    [ -e "$store/$hashed" ] && continue
+    base=${hashed%-*}
+    [ -d "$store/$base" ] || continue
+    ln -sfn "$store/$base" "$store/$hashed"
+    log "aliased env $hashed -> $base (engine naming gap)"
+  done
+}
+fix_env_aliases
 for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   dest="$RUNS_ROOT/repos/$repo"
   [ -d "$dest" ] || continue
