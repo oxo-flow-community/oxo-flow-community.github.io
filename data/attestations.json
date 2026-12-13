@@ -482,8 +482,8 @@
       "approved_rating": "community",
       "maintainer": "author",
       "review": null,
-      "reviewed_at": "2026-12-11",
-      "reviewed_commit": "f29aadd0b65e720e36413eef37458ff92b5cd4e6",
+      "reviewed_at": "2026-12-13",
+      "reviewed_commit": "76198da2463c51bb2e00ff29656dbffe07319238",
       "source": {
         "license": "Apache-2.0",
         "repo": "WangLabCSU/oxo-flow-venus",
@@ -491,7 +491,7 @@
         "tag": "v0.5.0",
         "url": "https://github.com/WangLabCSU/oxo-flow-venus"
       },
-      "surface_hash": "sha256:5434577f5ccb178e730405e0ad1613d64382cd6fef9c5480f9aac16332eacd20",
+      "surface_hash": "sha256:ca09c26d45c365c41d1be37cdd406e276a29cfb0778e62fe0e13de9b2eb89fab",
       "surface_version": 1
     },
     "oxo-flow-viralrecon": {

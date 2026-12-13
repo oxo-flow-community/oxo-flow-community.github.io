@@ -17,7 +17,7 @@ description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and sig
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-venus" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">82</span></div>
-<div class="ox-kv"><span class="k">Compute</span><span class="v">—</span></div>
+<div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 22 threads / 64 GB per rule (ascat_paired); 16 threads / 64 GB for bwa_mem2, star_align, scrna_count and ampliconsuite; whole-cohort runs need the full WGS/WES + RNA FASTQ set and GB-to-TB scratch under .oxo-flow/">up to 22 threads / 64 GB per rule (ascat_paired); 16 threads…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Original</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">cancer genomics</span></div>
