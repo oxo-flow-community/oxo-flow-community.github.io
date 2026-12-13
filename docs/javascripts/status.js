@@ -153,6 +153,64 @@
       ` · queue ${(bench.queue || []).length}` +
       ` · disk ${esc(bench.disk_free_gb)} GB free`;
     benchMount.classList.toggle("ox-status-stale", !online);
+    renderTests(bench);
+  }
+
+  /* Live-test table: one row per catalog repo, from the heartbeat's tests
+     section (published every 5 min on the bench branch). */
+  const TEST_ORDER = { fail: 0, parked: 1, never_run: 2, pass: 3 };
+  const TEST_BADGE = {
+    pass: "ox-status-health--ok",
+    fail: "ox-status-health--bad",
+    parked: "ox-status-health--warn",
+    never_run: "ox-status-health--warn",
+  };
+  const TEST_GLYPH = { pass: "✔", fail: "✘", parked: "⏸", never_run: "…" };
+
+  function renderTests(bench) {
+    const testsMount = document.getElementById("ox-bench-tests");
+    if (!testsMount) return;
+    const tests = bench.tests || {};
+    const names = Object.keys(tests).sort((a, b) => {
+      const va = (tests[a] || {}).verdict || "never_run";
+      const vb = (tests[b] || {}).verdict || "never_run";
+      return ((TEST_ORDER[va] ?? 9) - (TEST_ORDER[vb] ?? 9)) ||
+        a.localeCompare(b);
+    });
+    const rows = names.map((repo) => {
+      const t = tests[repo] || {};
+      const verdict = t.verdict || "never_run";
+      const badge = TEST_BADGE[verdict] || "ox-status-health--warn";
+      const cause = t.root_cause || "";
+      const rule = t.failed_rule || "";
+      const at = (t.at || "").slice(0, 19);
+      return [
+        `<tr class="${verdict === "fail" ? "ox-status-bad" : ""}">`,
+        `<th scope="row"><a href="/pipelines/${esc(repo)}/">${esc(repo)}</a></th>`,
+        `<td><span class="ox-status-health ${badge}">` +
+          `${esc(TEST_GLYPH[verdict] || "?")} ${esc(verdict)}</span></td>`,
+        `<td>${esc(t.exit != null ? `exit ${esc(t.exit)}` : "—")}</td>`,
+        `<td>${esc(at || "—")}</td>`,
+        `<td title="${esc(rule)}">${esc(rule || "—")}</td>`,
+        `<td title="${esc(cause)}">${esc(cause || "—")}</td>`,
+        "</tr>",
+      ].join("");
+    });
+    const count = (v) => names.filter(
+      (r) => (tests[r] || {}).verdict === v).length;
+    testsMount.innerHTML =
+      '<div class="ox-status-scroll" tabindex="0" role="region" ' +
+      'aria-label="Live test results table"><table class="ox-status-table">' +
+      "<thead><tr><th scope=\"col\">Workflow</th>" +
+      '<th scope="col">Verdict</th><th scope="col">Exit</th>' +
+      '<th scope="col">Last run</th><th scope="col">Failing rule</th>' +
+      "<th scope=\"col\">Root cause</th></tr></thead><tbody>" +
+      rows.join("") +
+      "</tbody></table></div>" +
+      `<p class="ox-status-hint">` +
+      `${count("pass")} pass · ${count("fail")} fail · ` +
+      `${count("parked")} parked · ${count("never_run")} never run · ` +
+      `published ${(bench.heartbeat_at || "unknown")} (every 5 min)</p>`;
   }
 
   fetch(FLEET_URL, { cache: "no-store" })

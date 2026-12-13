@@ -19,9 +19,9 @@ def lane_repo(cwd: str, runs_root: pathlib.Path) -> str | None:
 
 def build_heartbeat(*, now: str, host: str, engine: str | None, state: str,
                     lanes: list[dict], queue: list[str], disk_free_gb: int,
-                    load1: float) -> dict:
-    return {
-        "schema_version": 1,
+                    load1: float, tests: dict | None = None) -> dict:
+    payload = {
+        "schema_version": 2,
         "heartbeat_at": now,
         "host": host,
         "engine": engine,
@@ -31,6 +31,9 @@ def build_heartbeat(*, now: str, host: str, engine: str | None, state: str,
         "disk_free_gb": disk_free_gb,
         "load1": load1,
     }
+    if tests is not None:
+        payload["tests"] = tests
+    return payload
 
 
 def _last_rule(log_path: pathlib.Path) -> str:
@@ -73,4 +76,67 @@ def collect_state(runs_root: pathlib.Path, running: list[dict],
         "queue": queue,
         "disk_free_gb": disk_free,
         "load1": float(os.getloadavg()[0]),
+        "tests": collect_tests(runs_root, parked),
     }
+
+
+def _last_run(log_path: pathlib.Path) -> str:
+    """The last-run window: everything after the final 'run start' line."""
+    if not log_path.is_file():
+        return ""
+    buf: list[str] = []
+    for line in log_path.read_text(errors="replace").splitlines():
+        if "run start:" in line:
+            buf = []
+        buf.append(line)
+    return "\n".join(buf)
+
+
+def _repo_test(log_path: pathlib.Path) -> dict | None:
+    window = _last_run(log_path)
+    if not window:
+        return None
+    verdict, exit_code, at = "fail", None, ""
+    for line in window.splitlines():
+        if "run end: exit=" in line:
+            parts = line.split()
+            at = parts[1] if len(parts) > 1 else ""
+            exit_code = int(line.rsplit("exit=", 1)[1].split()[0])
+            verdict = "pass" if exit_code == 0 else "fail"
+    entry: dict = {"verdict": verdict, "at": at}
+    if exit_code is not None:
+        entry["exit"] = exit_code
+    failed_rule = ""
+    root_cause = ""
+    for line in window.splitlines():
+        if '"event":"rule_failed"' in line and '"rule":"' in line:
+            failed_rule = line.split('"rule":"', 1)[1].split('"', 1)[0]
+        if "Root Cause: " in line:
+            root_cause = line.split("Root Cause: ", 1)[1].strip()
+    if failed_rule:
+        entry["failed_rule"] = failed_rule[:120]
+    if root_cause:
+        entry["root_cause"] = root_cause[:160]
+    return entry
+
+
+def collect_tests(runs_root: pathlib.Path, parked: set[str]) -> dict:
+    """Per-repo live-test status for the public heartbeat: verdict, when,
+    and the engine's own root cause for the latest failure."""
+    runs_root = pathlib.Path(runs_root)
+    repos_root = runs_root / "repos"
+    tests: dict = {}
+    if not repos_root.is_dir():
+        return tests
+    for repo_dir in sorted(repos_root.iterdir()):
+        if not repo_dir.is_dir():
+            continue
+        repo = repo_dir.name
+        entry = _repo_test(runs_root / "logs" / f"{repo}.log")
+        if entry is None:
+            entry = {"verdict": "never_run"}
+        if repo in parked:
+            entry["verdict"] = "parked"
+            entry["parked"] = True
+        tests[repo] = entry
+    return tests

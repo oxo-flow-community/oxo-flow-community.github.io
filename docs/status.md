@@ -29,6 +29,18 @@ state; the checked date links to the per-entry JSON.
 </div>
 <div id="ox-bench" class="ox-bench-panel" aria-live="polite"></div>
 
+## Live tests
+
+Every catalog workflow is periodically executed end-to-end on the bench
+server; the result is published with each heartbeat (every 5 minutes) and
+rendered here. `fail` rows carry the failing rule and the engine's own root
+cause — the same signal the triage loop consumes. Raw snapshot:
+<a href="https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/bench/bench.json">bench/bench.json</a>.
+
+<div id="ox-bench-tests" aria-live="polite">
+  <p class="ox-empty">Loading live-test status…</p>
+</div>
+
 <noscript>
   <p class="ox-empty">
     The live table needs JavaScript. The raw snapshot is at
