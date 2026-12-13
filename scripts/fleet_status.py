@@ -13,6 +13,7 @@ import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import date, datetime, timezone
 
@@ -21,7 +22,7 @@ from scripts.fleet.badges import live_badge, rating_badge, upstream_badge
 from scripts.fleet.checks import CheckResult, Checks, check_payload, run_checks
 import scripts.fleet.engine as engine_mod
 from scripts.fleet.engine import EngineError, parse_engine_version
-from scripts.fleet.evidence import load_live
+from scripts.fleet.evidence import load_live, load_live_store
 from scripts.fleet.github import GitHub
 from scripts.fleet.publish import publish_status_tree
 from scripts.fleet.rating import RatingInputs, derive_rating
@@ -225,10 +226,28 @@ def seed_attestations(registry: list[dict], download_root: pathlib.Path,
     return data
 
 
+def _fetch_evidence_store() -> pathlib.Path | None:
+    """Fetch the site repo's evidence branch into a temp dir (once per
+    verify invocation). None when the branch does not exist yet or the
+    fetch fails — callers then fall back to legacy in-repo evidence."""
+    try:
+        subprocess.run(["git", "fetch", "--quiet", "origin", "evidence"],
+                       check=True, capture_output=True, timeout=120)
+        store = pathlib.Path(tempfile.mkdtemp(prefix="evidence-store-"))
+        archive = subprocess.run(["git", "archive", "origin/evidence"],
+                                 check=True, capture_output=True, timeout=120)
+        subprocess.run(["tar", "-x", "-C", str(store)],
+                       input=archive.stdout, check=True, timeout=120)
+        return store
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
                head_sha: str, entry: str | None = None,
                head_ref: str = "main", repo_url: str | None = None,
                compat_engine_bin: pathlib.Path | None = None,
+               evidence_store: pathlib.Path | None = None,
                budget_s: int = 1200) -> dict:
     if not validate_name(name):
         raise ValueError(f"unsafe workflow name: {name!r}")
@@ -253,7 +272,15 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
         checks = run_checks(repo_dir, resolved, engine_bin,
                             timeout_s=command_timeout())
         surface = compute_surface(repo_dir)
-        live = load_live(repo_dir, surface, None)
+        # Evidence store first (upstream repos stay pristine — the pairs
+        # live on the site repo's evidence branch, not in the workflows).
+        live = {"state": "missing", "evidence": None}
+        if evidence_store is not None:
+            live = load_live_store(evidence_store, name, surface)
+        if live["state"] == "missing":
+            # Transition: fall back to legacy in-repo evidence pairs and
+            # attestations until repos migrate to the store.
+            live = load_live(repo_dir, surface, None)
     elif metadata_valid:
         checks = _unknown_checks()
         surface = compute_surface(repo_dir)

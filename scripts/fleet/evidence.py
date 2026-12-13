@@ -44,6 +44,44 @@ def _verified(data: dict, repo_dir: pathlib.Path, surface: Surface) -> bool:
         "report_sha256")
 
 
+def load_live_store(store_dir: pathlib.Path, repo: str,
+                    surface: Surface) -> dict:
+    """Verify a fleet-store evidence pair for one repo.
+
+    The store mirrors the in-repo evidence/live layout under
+    <store_dir>/<repo>/ — the pair and its report copy are self-contained
+    (surface fields match, exit 0, the report copy's sha256 matches), so
+    verification never needs the workflow repo tree. Keeps upstream repos
+    pristine: evidence lives in fleet infrastructure, not in the repos.
+    """
+    repo_dir = pathlib.Path(store_dir) / repo
+    live_dir = repo_dir / "evidence" / "live"
+    files = sorted(path for path in live_dir.glob("*.json")
+                   if not path.name.endswith(".report.json"))
+    stale: list[dict] = []
+    for file in files:
+        data = _read(file)
+        if not data:
+            continue
+        report = file.with_name(file.stem + ".report.json")
+        ok = (data.get("surface_version") == surface.version
+              and data.get("surface_hash") == surface.hash
+              and data.get("exit") == 0
+              and bool(data.get("engine")) and bool(data.get("date"))
+              and report.is_file()
+              and hashlib.sha256(report.read_bytes()).hexdigest()
+              == data.get("report_sha256"))
+        if ok:
+            return {"state": "valid", "evidence": _summary(data)}
+        stale.append(data)
+    if stale:
+        latest = max(stale, key=lambda item: str(item.get("date") or ""),
+                     default=None)
+        return {"state": "stale",
+                "evidence": _summary(latest) if latest else None}
+    return {"state": "missing", "evidence": None}
+
+
 def _summary(data: dict) -> dict:
     return {key: data.get(key) for key in
             ("date", "engine", "commit", "surface_hash", "operator",
@@ -55,8 +93,7 @@ def load_live(repo_dir: pathlib.Path, surface: Surface,
     repo_dir = pathlib.Path(repo_dir)
     live_dir = repo_dir / "evidence" / "live"
     files = sorted(path for path in live_dir.glob("*.json")
-                   if not path.name.endswith(".report.json")) \
-        if live_dir.is_dir() else []
+                   if not path.name.endswith(".report.json"))        if live_dir.is_dir() else []
     stale = []
     for file in files:
         data = _read(file)
