@@ -63,6 +63,9 @@ else
 fi
 ENGINE_BIN="${BENCH_ENGINE_BIN:-$BENCH_HOME/engine/oxo-flow}"
 RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
+# Physical path of the catalog checkouts: /proc/<pid>/cwd is symlink-free,
+# so a BENCH_HOME behind a symlink must match its resolved form.
+REPOS_PHYS="$(cd "$RUNS_ROOT/repos" 2>/dev/null && pwd -P || true)"
 # Budget flag headroom (node mode only): production-scale rule declarations
 # exceed a single bench step's physical budget, so hosts raise the *budget*
 # via host.env, e.g. BENCH_LAUNCH_ARGS='--max-threads 24'. Ignored in slurm
@@ -152,7 +155,15 @@ running_repos() {
   } 2>/dev/null | while IFS= read -r line; do
     pid=${line%% *}
     cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null) || continue
-    basename "$cwd"
+    # Only a process working from a catalog checkout is a lane. A matching
+    # command line anywhere else (an operator's diagnostic pgrep, an
+    # editor) must not consume a lane slot: observed once when a pgrep
+    # whose own argv named wf-run.sh counted as a running repo.
+    if [ -n "$REPOS_PHYS" ]; then
+      case "$cwd" in
+        "$REPOS_PHYS"/*) basename "$cwd" ;;
+      esac
+    fi
   done | sort -u
 }
 
