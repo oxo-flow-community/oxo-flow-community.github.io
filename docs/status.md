@@ -1,5 +1,5 @@
 ---
-title: Status
+title: Fleet status
 description: >-
   Live fleet status for the oxo-flow catalog: engine validation, upstream drift,
   live-test evidence age, and bench heartbeat.
