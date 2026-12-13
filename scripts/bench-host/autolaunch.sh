@@ -319,8 +319,12 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
   log "launch $repo ($wf) $args"
   # wf-run.sh tees the full run into runs/logs/<repo>.log; its stdout is
   # noise. OXO_BIN/BENCH_HOME travel explicitly so the child cannot miss them.
+  # 9>&-: the launched run must NOT inherit the tick's lock fd — flock is
+  # bound to the open file description, so an inherited fd 9 would hold it
+  # for the whole run (slurm walltime: hours) and every later tick would
+  # skip while freed lanes idle.
   BENCH_HOME="$BENCH_HOME" OXO_BIN="$OXO_BIN" \
     setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $args \
-    >/dev/null 2>&1 &
+    >/dev/null 2>&1 9>&- &
 done
 exit 0
