@@ -157,9 +157,10 @@ running_repos() {
 }
 
 envs_staged() {  # <repo>: every declared spec carries a content-keyed marker
-  local repo="$1" dest="$RUNS_ROOT/repos/$1" spec rel h
+  local repo="$1" dest="$RUNS_ROOT/repos/$1" spec rel h n=0
   for spec in "$dest"/envs/*.yaml "$dest"/envs/*.yml "$dest"/pixi.toml; do
     [ -f "$spec" ] || continue
+    n=$((n + 1))
     rel="${spec#"$dest"/}"
     if command -v sha256sum >/dev/null 2>&1; then
       h=$(sha256sum "$spec" | cut -c1-8)
@@ -168,7 +169,10 @@ envs_staged() {  # <repo>: every declared spec carries a content-keyed marker
     fi
     grep -qxF "$repo/$rel $h" "$STAGED" 2>/dev/null || return 1
   done
-  return 0
+  # Zero shallow matches is NOT proof of readiness: some repos keep specs
+  # nested (venus: envs/<module>/pixi.toml) or define docker-only rules
+  # (fetchngs) that the engine probe validates. Fall back to the probe.
+  [ "$n" -gt 0 ]
 }
 
 is_parked() {

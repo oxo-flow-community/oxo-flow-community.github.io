@@ -705,6 +705,39 @@ def test_autolaunch_skips_env_probe_when_all_specs_are_staged(tmp_path):
     assert "+ launch oxo-flow-thing" in proc.stdout
 
 
+def test_autolaunch_probes_env_for_nested_specs(tmp_path):
+    """Zero shallow specs is not readiness.
+
+    venus keeps its manifests at envs/<module>/pixi.toml and fetchngs is
+    docker-only; the engine probe must still run for those.
+    """
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-nested"
+    (d / "envs" / "mod").mkdir(parents=True)
+    (d / "nested.oxoflow").write_text("# wf\n")
+    (d / "envs" / "mod" / "pixi.toml").write_text("[project]\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    called = tmp_path / "engine-called"
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text(f"#!/bin/bash\ntouch '{called}'\nexit 1\n")
+    engine.chmod(0o755)
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+    (shim / "timeout").chmod(0o755)
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO,
+        env=dict(os.environ, BENCH_HOME=str(bench),
+                 PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
+        capture_output=True, text=True, check=True,
+    )
+    assert called.exists(), "nested-only repo skipped the engine probe"
+
+
 def test_autolaunch_probes_env_when_a_spec_is_unstaged(tmp_path):
     """A missing marker still falls back to the engine probe."""
     bench, called, shim = _staged_bench(tmp_path, staged=False)
