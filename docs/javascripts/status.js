@@ -123,8 +123,8 @@
     }
     if (banner) {
       const count = (state) => entries.filter((e) => e.health === state).length;
-      const summary = `${count("ok")} ok · ${count("failing")} failing · ` +
-        `${count("unknown")} unknown`;
+      const summary = `${count("ok")}/${entries.length} passing · ` +
+        `${count("failing")} failing · ${count("unknown")} unknown`;
       const generated = Date.parse(fleet.generated_at || "");
       const age = Date.now() - generated;
       if (!Number.isFinite(generated) || age > STALE_MS) {
@@ -133,7 +133,8 @@
           `(${summary}).`;
         banner.classList.add("ox-status-stale");
       } else {
-        banner.textContent = `Fleet checked ${fleet.generated_at} · ${summary}.`;
+        banner.textContent =
+          `Catalog checks · last checked ${fleet.generated_at} · ${summary}.`;
         banner.classList.remove("ox-status-stale");
       }
     }

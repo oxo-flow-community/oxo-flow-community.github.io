@@ -263,6 +263,9 @@ def test_live_rating_and_bench_verdicts_are_distinguished():
     assert "Catalog checks" in js
     assert "Fleet now" not in js
     assert "passing" in js
+    status_js = pathlib.Path("docs/javascripts/status.js").read_text()
+    assert "Fleet checked" not in status_js
+    assert "Catalog checks · last checked" in status_js
 
 
 def test_pipeline_pages_have_no_removed_sample_flag():
