@@ -754,8 +754,14 @@ def make_page(p: dict, configs: dict) -> str:
     # gates used below for the Parameters table, the Workflow graph and the
     # semantic card, so no tab ever links to an unrendered heading.
     cfg = configs.get(p["name"], {})
+    has_scope = bool(p.get("scope") or p.get("excluded"))
+    self_sourced = p.get("origin") == "original" and (
+        not src or src.get("url") == p.get("repo_url"))
     has_semantic = (
         pathlib.Path(ROOT) / "scripts" / "semantic_maps" / f"{p['name']}.md"
+    ).is_file()
+    has_graph = (
+        pathlib.Path(ROOT) / "docs" / "assets" / "dag" / f"{p['name']}.svg"
     ).is_file()
     parts = [
         # No front matter here: main() prepends page_meta() (title +
@@ -781,8 +787,8 @@ def make_page(p: dict, configs: dict) -> str:
         "</div>",
         "</div>",
         "",
-        section_tabs(p, bool(src), bool(fidelity), has_semantic,
-                     bool(cfg.get("config")), p["name"] in configs),
+        section_tabs(p, has_scope, bool(fidelity), has_semantic,
+                     bool(cfg.get("config")), has_graph),
         "",
         *semantic_card(p),
         "",
@@ -798,12 +804,11 @@ def make_page(p: dict, configs: dict) -> str:
         install_section(p),
         *params_section(p, configs.get(p["name"], {}).get("config")),
     ]
-    # Same signal as the Parameters table: a staged workflow existed at
-    # regen time, so the DAG SVG must exist too (dag_section fails loudly).
-    if p["name"] in configs:
+    # A committed DAG SVG is the authoritative signal for the graph
+    # section; Parameters may exist without one (newly staged workflows).
+    if has_graph:
         parts += dag_section(p, configs)
-    if src:
-        self_sourced = p.get("origin") == "original" and src.get("url") == p.get("repo_url")
+    if has_scope:
         intro = (
             "Native oxo-flow design — no upstream port: steps implemented by "
             "this workflow are listed as in scope; alternate paths of the "
@@ -820,7 +825,7 @@ def make_page(p: dict, configs: dict) -> str:
             "",
             "**In scope**",
             "",
-            scope,
+            scope or "- none",
             "",
             "**Excluded**",
             "",
@@ -861,14 +866,16 @@ def make_page(p: dict, configs: dict) -> str:
         parts += [
             f"- Upstream: [{src['repo']}]({src['url']})"
             + (f" @ `{src['tag']}`" if src.get("tag") else ""),
-            f"- License: {p.get('license', 'Apache-2.0')} (this workflow)"
-            + (f" · {p.get('upstream_license') or src.get('license')} (upstream)" if src else ""),
-            "",
-            "Created on " + p.get("created", "2026-08-15")
-            + (f" · last catalog sync {p['updated']}." if p.get("updated")
-               else " — this entry may lag behind upstream releases.")
-            + " See the repository's NOTICE for full attribution.",
         ]
+    parts += [
+        f"- License: {p.get('license', 'Apache-2.0')} (this workflow)"
+        + (f" · {p.get('upstream_license') or src.get('license')} (upstream)" if src else ""),
+        "",
+        "Created on " + p.get("created", "2026-08-15")
+        + (f" · last catalog sync {p['updated']}." if p.get("updated")
+           else " — this entry may lag behind upstream releases.")
+        + " See the repository's NOTICE for full attribution.",
+    ]
     return "\n".join(parts) + "\n"
 
 
@@ -913,6 +920,9 @@ def run_cmd(p: dict) -> str:
             shell_wrap(preview),
             "```",
             "",
+            "Install the engine first (see [Installation](#installation)); "
+            "the pull step clones the workflow.",
+            "",
             f"Previews from a local clone: `oxo-flow pull gh:{slug}` clones the "
             f"repo into `./{name}`, then `oxo-flow dry-run {name}/{wf}` plans it "
             "without executing any rule. This entry has no full-run quickstart — "
@@ -923,6 +933,9 @@ def run_cmd(p: dict) -> str:
         "```bash",
         shell_wrap(cmd),
         "```",
+        "",
+        "Install the engine first (see [Installation](#installation)); the "
+        "command fetches the workflow itself.",
         "",
         f"Runs straight from the catalog — `oxo-flow` checks the repo out under "
         f"`.oxo-flow/repos/{name}` and keeps outputs/checkpoints in the current "
@@ -972,8 +985,10 @@ def section_tabs(p: dict, has_scope: bool, has_fidelity: bool,
     if has_semantic:
         anchors.append(("#semantic-overview", "Introduction"))
     anchors.append(
-        ("#preview-the-plan" if "dry-run" in p["quickstart"] else "#run-it", "Usage")
+        ("#preview-the-plan" if "dry-run" in p["quickstart"] else "#run-it",
+         "Preview the plan" if "dry-run" in p["quickstart"] else "Run it")
     )
+    anchors.append(("#installation", "Installation"))
     if has_params:
         anchors.append(("#parameters", "Parameters"))
     if has_graph:

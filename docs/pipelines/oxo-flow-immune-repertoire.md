@@ -30,7 +30,7 @@ description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUS
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#preview-the-plan">Usage</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#preview-the-plan">Preview the plan</a><a href="#installation">Installation</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a></nav>
 
 
 ## Preview the plan
@@ -39,6 +39,8 @@ description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUS
 oxo-flow pull gh:oxo-flow-community/oxo-flow-immune-repertoire
 oxo-flow dry-run oxo-flow-immune-repertoire/main.oxoflow
 ```
+
+Install the engine first (see [Installation](#installation)); the pull step clones the workflow.
 
 Previews from a local clone: `oxo-flow pull gh:oxo-flow-community/oxo-flow-immune-repertoire` clones the repo into `./oxo-flow-immune-repertoire`, then `oxo-flow dry-run oxo-flow-immune-repertoire/main.oxoflow` plans it without executing any rule. This entry has no full-run quickstart — running it needs the data and references under Requirements.
 
@@ -73,6 +75,41 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-immune-repertoire
 #    git clone https://github.com/oxo-flow-community/oxo-flow-immune-repertoire
 ```
 
+## Workflow graph
+
+<details class="ox-flow-view" open>
+<summary>Overview — all modules</summary>
+<div class="ox-dag-card" markdown="1">
+
+<a href="/assets/dag/oxo-flow-immune-repertoire.svg?v=5b9948db8e" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-immune-repertoire.svg?v=5b9948db8e" alt="oxo-flow-immune-repertoire pipeline overview" loading="lazy"></a>
+
+<p class="ox-dag-caption">figure · oxo-flow-immune-repertoire — Reproducible extraction of TCR/BCR clonotypes from TCGA bulk RNA-seq BAMs with MiXCR and TRUST4, normalized into per-sample AIRR/unified tables plus repertoire metrics.</p>
+
+</div>
+</details>
+
+<p class="ox-dag-note">Read: stations are rules (or module groups); a line is a data dependency; stations without any line are <em>off-track</em> inputs/terminal exports with no dataflow edge; separate groups of lines are independent chains (e.g. a quantifier reading raw reads while the alignment chain runs aside — live: tcasia salmon_quant). The map shows the template DAG; <code>oxo-flow graph --expanded</code> adds one node per sample instance.</p>
+
+The graph is derived at catalog-build time from `oxo-flow graph -f metro` through the adaptive render ladder (`scripts/metro_tiers.py`): each workflow gets the finest metro tier that nf-metro renders while staying readable at site width — rule-level stations for smaller workflows, module-stage or moduleoverview stations for dense ones. Colored transit lines group stations by analysis stage. Wildcard `{sample}` instances expand at run time when sample data is discovered (the runtime view is `oxo-flow graph --expanded`).
+
+## Scope
+
+Native oxo-flow design — no upstream port: steps implemented by this workflow are listed as in scope; alternate paths of the domain's conventional pipelines appear under excluded.
+
+**In scope**
+
+- mixcr
+- trust4
+- standardize
+- cleanup
+
+**Excluded**
+
+- none
+
 ## Links
 
 - Repository: [oxo-flow-immune-repertoire](https://github.com/oxo-flow-community/oxo-flow-immune-repertoire)
+- License: Apache-2.0 (this workflow)
+
+Created on 2026-11-16 — this entry may lag behind upstream releases. See the repository's NOTICE for full attribution.

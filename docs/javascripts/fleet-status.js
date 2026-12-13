@@ -3,6 +3,8 @@
   "use strict";
   const FLEET_URL =
     "https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/status/fleet.json";
+  const BENCH_URL =
+    "https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/bench/bench.json";
   const mounts = document.querySelectorAll(
     "[data-fleet-name], [data-fleet-mode='summary']");
   if (!mounts.length) return;
@@ -34,10 +36,10 @@
   const live = (entry) => {
     const value = entry.live || {};
     const date = (value.evidence || {}).date || "";
-    if (value.state === "valid") return `live ${date}`.trim();
-    if (value.state === "stale") return `live stale ${date}`.trim();
-    if (value.state === "legacy") return `live legacy ${date}`.trim();
-    return "live —";
+    if (value.state === "valid") return `live evidence ${date}`.trim();
+    if (value.state === "stale") return `live evidence stale ${date}`.trim();
+    if (value.state === "legacy") return `live evidence legacy ${date}`.trim();
+    return "live evidence —";
   };
 
   const upstream = (entry) => {
@@ -101,9 +103,33 @@
     }).length;
     stat.textContent = `${live}/${entries.length}`;
     const label = document.getElementById("ox-stat-live-label");
-    if (label) label.textContent = "fleet live-tested";
-    stat.title = `fleet-derived; registry: ` +
-      `${stat.dataset.registryLive || "?"}/${entries.length}`;
+    if (label) label.textContent = "live-tested rating";
+    stat.title = `surface-bound live evidence; registry: ` +
+      `${stat.dataset.registryLive || "?"}/${entries.length}; ` +
+      "bench verdicts are separate";
+  }
+
+  let benchRequested = false;
+  function paintBenchStat() {
+    const el = document.getElementById("ox-stat-bench");
+    if (!el || benchRequested) return;
+    benchRequested = true;
+    fetch(BENCH_URL, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((bench) => {
+        const tests = bench.tests || {};
+        const values = Object.values(tests);
+        const pass = values.filter(
+          (test) => test && test.verdict === "pass").length;
+        el.innerHTML = `Bench test runs: <strong>${pass}/${values.length}</strong>` +
+          ' pass — operational verdicts, not the live-tested rating. ' +
+          '<a href="/status/">Status</a>';
+        el.hidden = false;
+      })
+      .catch(() => {});
   }
 
   function badge(entry) {
@@ -182,6 +208,7 @@
       "[data-fleet-name], [data-fleet-mode='summary']").forEach(decorate);
     paintRatings(document);
     paintStats();
+    paintBenchStat();
   }
 
   fetch(FLEET_URL, { cache: "no-store" })
@@ -206,6 +233,7 @@
               "[data-fleet-name], [data-fleet-mode='summary']").forEach(decorate);
             paintRatings(node);
             paintStats();
+            paintBenchStat();
           });
         });
       });

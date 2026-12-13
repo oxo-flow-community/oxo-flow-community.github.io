@@ -11,7 +11,7 @@ description: >-
 
 Every workflow in the catalog. Ratings are an [evidence ladder](../about/curation.md):
 **✔ live-tested** end-to-end on real data, **★ verified** (fidelity-checked,
-passes `validate` + `dry-run` in CI), **◆ dry-run verified** (maintained like
+passes `validate` + `dry-run` in the daily fleet), **◆ dry-run verified** (maintained like
 ★ but no full end-to-end run yet), **☆ community** (meets listing
 requirements, maintained by its authors). Filter by domain, origin, or source
 engine; search by name, tool, tag, or description.

@@ -107,7 +107,7 @@
       '<div class="ox-status-scroll" tabindex="0" role="region" ' +
       'aria-label="Fleet status table"><table class="ox-status-table">' +
       "<thead><tr><th scope=\"col\">Workflow</th>" +
-      "<th scope=\"col\">Rating / live</th><th scope=\"col\">Checks</th>" +
+      "<th scope=\"col\">Rating / live evidence</th><th scope=\"col\">Checks</th>" +
       "<th scope=\"col\">Engine / upstream</th><th scope=\"col\">Checked</th>" +
       "</tr></thead><tbody>" +
       rows.join("") +

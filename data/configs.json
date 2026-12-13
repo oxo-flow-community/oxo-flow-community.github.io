@@ -15467,5 +15467,1120 @@
       "is_rule_level": true,
       "aspect": 2.76
     }
+  },
+  "oxo-flow-erv": {
+    "workflow": "main.oxoflow",
+    "config": [
+      {
+        "default": "^chr([0-9]+|X|Y)$",
+        "description": "ERV definition: the four repFamily values of the RepeatMasker table.  These\nare exactly the families of the source project's 550-subfamily dictionary\n(ERV1 300, ERVL 124, ERVL-MaLR 84, ERVK 42), so no dictionary file is needed.",
+        "key": "chroms",
+        "used_by": [
+          "annotation::build_full_locus_map",
+          "annotation::build_locus_gtf"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "ERV1,ERVK,ERVL,ERVL-MaLR",
+        "description": "ERV definition: the four repFamily values of the RepeatMasker table.  These\nare exactly the families of the source project's 550-subfamily dictionary\n(ERV1 300, ERVL 124, ERVL-MaLR 84, ERVK 42), so no dictionary file is needed.",
+        "key": "erv_families",
+        "used_by": [
+          "annotation::build_locus_gtf"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 1000000,
+        "description": "ERVmap STAR (parameters of the project's ERVmap rerun)",
+        "key": "ervmap_align_intron_max",
+        "used_by": [
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 20,
+        "description": "ERVmap STAR (parameters of the project's ERVmap rerun)",
+        "key": "ervmap_align_intron_min",
+        "used_by": [
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 1000000,
+        "description": "ERVmap STAR (parameters of the project's ERVmap rerun)",
+        "key": "ervmap_align_mates_gap_max",
+        "used_by": [
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "test/fixtures/reference/ERVmap.bed",
+        "description": "reference (tiny synthetic kit; real hg38 for production)",
+        "key": "ervmap_bed",
+        "used_by": [
+          "annotation::ervmap_bed_sorted"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 0,
+        "description": "0 = do not pass --limitBAMsortRAM (STAR sizes it from available memory).\nThe project scripts pinned 151290751290 bytes on their host; set that value\nto reproduce their exact invocation.",
+        "key": "ervmap_limit_bam_sort_ram",
+        "used_by": [
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 0.02,
+        "description": "ERVmap STAR (parameters of the project's ERVmap rerun)",
+        "key": "ervmap_mismatch_nover_lmax",
+        "used_by": [
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se"
+        ],
+        "value_type": "float"
+      },
+      {
+        "default": 1,
+        "description": "ERVmap STAR (parameters of the project's ERVmap rerun)",
+        "key": "ervmap_multimap_nmax",
+        "used_by": [
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 36,
+        "description": "fastp (parameters inherited from the TCASIA-aligned alignment stage)",
+        "key": "fastp_min_length",
+        "used_by": [
+          "alignment::fastp_pe",
+          "alignment::fastp_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 5,
+        "description": "fastp (parameters inherited from the TCASIA-aligned alignment stage)",
+        "key": "fastp_n_base_limit",
+        "used_by": [
+          "alignment::fastp_pe",
+          "alignment::fastp_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 20,
+        "description": "fastp (parameters inherited from the TCASIA-aligned alignment stage)",
+        "key": "fastp_qualified_quality_phred",
+        "used_by": [
+          "alignment::fastp_pe",
+          "alignment::fastp_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 40,
+        "description": "fastp (parameters inherited from the TCASIA-aligned alignment stage)",
+        "key": "fastp_unqualified_percent_limit",
+        "used_by": [
+          "alignment::fastp_pe",
+          "alignment::fastp_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "test/fixtures/reference/genes.gtf",
+        "description": "reference (tiny synthetic kit; real hg38 for production)",
+        "key": "gene_gtf",
+        "used_by": [
+          "alignment::featurecounts_pe",
+          "alignment::featurecounts_se",
+          "tetranscripts::tetranscripts_count"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "test/fixtures/reference/genome.fa",
+        "description": "reference (tiny synthetic kit; real hg38 for production)",
+        "key": "genome_fa",
+        "used_by": [
+          "annotation::genome_fai"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "pe",
+        "description": "library layout",
+        "key": "layout",
+        "used_by": [
+          "alignment::fastp_pe",
+          "alignment::fastp_se",
+          "alignment::featurecounts_pe",
+          "alignment::featurecounts_se",
+          "alignment::star_align_pe",
+          "alignment::star_align_se",
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 2,
+        "description": "a subfamily counts as \"supported by a tool\" when any sample reaches this count.\n2 is the source default, our platform-wide noise floor. It only affects\nerv_subfamily_evidence.tsv (never the per-sample counts); set 1 to reproduce\nthe upstream raw-count comparison, which applied no threshold.",
+        "key": "min_count",
+        "used_by": [
+          "aggregate::merge_aggregate"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "results",
+        "description": "input / output",
+        "key": "out_dir",
+        "used_by": [
+          "aggregate::aggregate_sample",
+          "aggregate::merge_aggregate",
+          "alignment::fastp_pe",
+          "alignment::fastp_se",
+          "alignment::featurecounts_pe",
+          "alignment::featurecounts_se",
+          "alignment::samtools_sort",
+          "alignment::star_align_pe",
+          "alignment::star_align_se",
+          "annotation::build_full_locus_map",
+          "annotation::build_locus_gtf",
+          "annotation::ervmap_annotate",
+          "annotation::ervmap_bed_sorted",
+          "annotation::genome_fai",
+          "annotation::squire_clean_folder",
+          "ervmap::ervmap_count",
+          "ervmap::ervmap_normalize",
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se",
+          "squire::squire_count",
+          "telescope::telescope_assign",
+          "tetranscripts::tetranscripts_count"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "test/fixtures/raw",
+        "description": "input / output",
+        "key": "reads_dir",
+        "used_by": [
+          "alignment::fastp_pe",
+          "alignment::fastp_se",
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "test/fixtures/reference/rmsk.txt",
+        "description": "reference (tiny synthetic kit; real hg38 for production)",
+        "key": "rmsk_table",
+        "used_by": [
+          "annotation::build_full_locus_map",
+          "annotation::build_locus_gtf"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "hg38",
+        "description": "36 is the source default and the value hard-coded in the rerun scripts\n(`squire Count --read_length 36`); set it to your actual read length otherwise.",
+        "key": "squire_build",
+        "used_by": [
+          "squire::squire_count"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "on",
+        "description": "\"on\" patches a private copy of SQuIRE's Count.py once, because the stock\nversion raises ZeroDivisionError on samples whose reads are all uniquely\nmapped (an empty temp file makes `awk 'FNR==NR'` drop every line). Set \"off\"\nto run the conda environment unchanged.",
+        "key": "squire_patch",
+        "used_by": [
+          "squire::squire_count"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 36,
+        "description": "36 is the source default and the value hard-coded in the rerun scripts\n(`squire Count --read_length 36`); set it to your actual read length otherwise.",
+        "key": "squire_read_length",
+        "used_by": [
+          "squire::squire_count"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "test/fixtures/reference/STAR_index",
+        "description": "reference (tiny synthetic kit; real hg38 for production)",
+        "key": "star_index_dir",
+        "used_by": [
+          "alignment::star_align_pe",
+          "alignment::star_align_se",
+          "ervmap::ervmap_star_pe",
+          "ervmap::ervmap_star_se"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 0,
+        "description": "0 = do not pass --limitBAMsortRAM (STAR then sizes it itself).  The source\npipeline pinned ~36 GB; set a byte count to reproduce that exactly.",
+        "key": "star_limit_bam_sort_ram",
+        "used_by": [
+          "alignment::star_align_pe",
+          "alignment::star_align_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 15,
+        "description": "STAR (genome alignment for the three RepeatMasker-based tools)",
+        "key": "star_out_filter_mismatch_nmax",
+        "used_by": [
+          "alignment::star_align_pe",
+          "alignment::star_align_se"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 200,
+        "description": "Telescope",
+        "key": "telescope_max_iter",
+        "used_by": [
+          "telescope::telescope_assign"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 1,
+        "description": "source value; telescope 1.0.3 takes an integer (\"equivalent to adding n\nnon-unique reads\")",
+        "key": "telescope_ncpu",
+        "used_by": [
+          "telescope::telescope_assign"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": 200000,
+        "description": "source value; telescope 1.0.3 takes an integer (\"equivalent to adding n\nnon-unique reads\")",
+        "key": "telescope_theta_prior",
+        "used_by": [
+          "telescope::telescope_assign"
+        ],
+        "value_type": "int"
+      }
+    ],
+    "graph": {
+      "tier": "module-stage",
+      "stations": 7,
+      "is_rule_level": false,
+      "aspect": 1.1
+    }
+  },
+  "oxo-flow-venus": {
+    "workflow": "venus.oxoflow",
+    "config": [
+      {
+        "default": "refdata/aa_data_repo",
+        "description": "ecDNA (AmpliconSuite): aa_data_repo is the suite's AA_DATA_REPO data dir\n(conserved-region blacklist, gene models, centromere gaps, prebuilt CNVkit\ntumor-only references; download with the suite's install.sh). aa_solver is\nAmpliconArchitect's conic solver — \"clarabel\" needs no license (mosek does;\nthe rule pip-installs the mosek wheel only so its module-level import\nsucceeds). ecdna_args passes extra suite flags verbatim, e.g. --normal_bam/\n--sv_vcf/--cnv_bed (see rules/ecdna.oxoflow header).",
+        "key": "aa_data_repo",
+        "used_by": [
+          "ampliconsuite"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "clarabel",
+        "description": "ecDNA (AmpliconSuite): aa_data_repo is the suite's AA_DATA_REPO data dir\n(conserved-region blacklist, gene models, centromere gaps, prebuilt CNVkit\ntumor-only references; download with the suite's install.sh). aa_solver is\nAmpliconArchitect's conic solver — \"clarabel\" needs no license (mosek does;\nthe rule pip-installs the mosek wheel only so its module-level import\nsucceeds). ecdna_args passes extra suite flags verbatim, e.g. --normal_bam/\n--sv_vcf/--cnv_bed (see rules/ecdna.oxoflow header).",
+        "key": "aa_solver",
+        "used_by": [
+          "ampliconsuite"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/v3.2-hg38-wgs",
+        "description": "ASCAT (allelic CNV) reference: G1000 loci/alleles + GC/RT correction\n(VanLoo-lab Zenodo record 14008443, WGS hg38 set).",
+        "key": "ascat_refdir",
+        "used_by": [
+          "ascat_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "GRCh38",
+        "description": "VEP — vep-rs 0.3.1 with a JSON transcript cache (v113, GRCh38)",
+        "key": "assembly",
+        "used_by": [
+          "vep_annotate"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/bin",
+        "description": "BigMHC is invoked by the bare name \"bigmhc_predict\" over PATH; this dir\nholds the memory/CPU-bound shim wrapper that shadows the pvac env binary\n(see rules/neoantigen.oxoflow PATH wiring).",
+        "key": "bigmhc_shim_dir",
+        "used_by": [
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/GRCh38.d1.vd1.fa",
+        "description": "Reference — GRCh38.d1.vd1 (GDC build; chr-prefixed contigs)",
+        "key": "bwa_prefix",
+        "used_by": [
+          "bwa_mem2"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": [
+          "chr1",
+          "chr2",
+          "chr3",
+          "chr4",
+          "chr5",
+          "chr6",
+          "chr7",
+          "chr8",
+          "chr9",
+          "chr10",
+          "chr11",
+          "chr12",
+          "chr13",
+          "chr14",
+          "chr15",
+          "chr16",
+          "chr17",
+          "chr18",
+          "chr19",
+          "chr20",
+          "chr21",
+          "chr22",
+          "chrX",
+          "chrY"
+        ],
+        "description": "Chromosomes scattered over for Mutect2 (must match reference contig names)",
+        "key": "chromosomes",
+        "used_by": [],
+        "value_type": "array"
+      },
+      {
+        "default": "refdata/01-Oct-2026-AcceptedAssertionSummaries.tsv",
+        "description": "cohort_tumor_type gates the curated NMPA/CSCO therapy table by indication\n(P1): the table's tumor_scope column tags every row (gastric_gej /\ncolorectal / pan_cancer / ...). A cohort declares its own type here and\nclinical_interpret.py suppresses rows matching a DIFFERENT solid-tumor\nindication (pan_cancer rows always survive). Empty string disables scoping\nand reproduces the pre-scope behaviour (every row emitted). Comma-separate\nto allow more than one type (OR-ed).",
+        "key": "civic_assertion_tsv",
+        "used_by": [
+          "clinical_kb_prep",
+          "clinical_snv_annotate"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/01-Oct-2026-AcceptedClinicalEvidenceSummaries.tsv",
+        "description": "cohort_tumor_type gates the curated NMPA/CSCO therapy table by indication\n(P1): the table's tumor_scope column tags every row (gastric_gej /\ncolorectal / pan_cancer / ...). A cohort declares its own type here and\nclinical_interpret.py suppresses rows matching a DIFFERENT solid-tumor\nindication (pan_cancer rows always survive). Empty string disables scoping\nand reproduces the pre-scope behaviour (every row emitted). Comma-separate\nto allow more than one type (OR-ed).",
+        "key": "civic_evidence_tsv",
+        "used_by": [
+          "clinical_kb_prep",
+          "clinical_snv_annotate"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/01-Oct-2026-VariantSummaries.tsv",
+        "description": "cohort_tumor_type gates the curated NMPA/CSCO therapy table by indication\n(P1): the table's tumor_scope column tags every row (gastric_gej /\ncolorectal / pan_cancer / ...). A cohort declares its own type here and\nclinical_interpret.py suppresses rows matching a DIFFERENT solid-tumor\nindication (pan_cancer rows always survive). Empty string disables scoping\nand reproduces the pre-scope behaviour (every row emitted). Comma-separate\nto allow more than one type (OR-ed).",
+        "key": "civic_variant_tsv",
+        "used_by": [
+          "clinical_kb_prep",
+          "clinical_snv_annotate"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "CIViC_01-Oct-2026",
+        "description": "Clinical interpretation knowledgebases (CIViC monthly dump + ClinVar weekly\nVCF; download/refresh via scripts/prepare_clinical_kb.sh, checklist in\ndocs/refdata.md). CIViC coordinates are GRCh37 — clinical_tier.py matches\nbuild-independently (gene+protein change, ClinVar VariationID bridge).\nclinical_kb_tag is provenance only; bump it when the dumps are refreshed.\noncokb_token_file: path to a file containing the OncoKB API token (free\nacademic registration at https://www.oncokb.org/api-access). A file keeps\nthe token out of engine command logs/checkpoints. Empty string disables the\nOncoKB enrichment rule (CIViC remains the backbone).",
+        "key": "clinical_kb_tag",
+        "used_by": [
+          "clinical_biomarkers_paired",
+          "clinical_biomarkers_tumoronly",
+          "clinical_kb_prep",
+          "clinical_snv_annotate"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/clinvar.chr.vcf.gz",
+        "description": "cohort_tumor_type gates the curated NMPA/CSCO therapy table by indication\n(P1): the table's tumor_scope column tags every row (gastric_gej /\ncolorectal / pan_cancer / ...). A cohort declares its own type here and\nclinical_interpret.py suppresses rows matching a DIFFERENT solid-tumor\nindication (pan_cancer rows always survive). Empty string disables scoping\nand reproduces the pre-scope behaviour (every row emitted). Comma-separate\nto allow more than one type (OR-ed).",
+        "key": "clinvar_vcf",
+        "used_by": [
+          "clinical_kb_prep",
+          "clinical_snv_annotate"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "CNVkit gene model for bin naming (gene column of .cnn/.cnr/.cns). Empty \"\"\nleaves gene = \"-\"; set e.g. --annotate /path/gencode_v47.gene.bed so report\ntables show gene names without coordinate fallbacks. Only valid where a\nreference is BUILT (paired mode / reference build): cnvkit batch --reference\nrejects it. Tumor-only naming comes from the reference .cnn gene column —\nre-annotate that file with scripts/annotate_cnv_reference.py.",
+        "key": "cnv_annotate_args",
+        "used_by": [
+          "cnvkit_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "wgs",
+        "description": "CNVkit binning method: \"wgs\" (default) or \"hybrid\" for exome/panel capture.",
+        "key": "cnv_method",
+        "used_by": [
+          "cnvkit_paired",
+          "cnvkit_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/hg38.wgs.reference.cnn",
+        "description": "CNV: tumor-only mode falls back to a prebuilt normal reference (.cnn).\nCNV target argument fragment: \"\" for WGS; for WES/panel set e.g.\n--targets /path/to/regions.bed (passed through verbatim to cnvkit batch).",
+        "key": "cnv_reference",
+        "used_by": [
+          "cnvkit_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "CNV: tumor-only mode falls back to a prebuilt normal reference (.cnn).\nCNV target argument fragment: \"\" for WGS; for WES/panel set e.g.\n--targets /path/to/regions.bed (passed through verbatim to cnvkit batch).",
+        "key": "cnv_targets_args",
+        "used_by": [
+          "cnvkit_paired",
+          "cnvkit_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "cohort_tumor_type gates the curated NMPA/CSCO therapy table by indication\n(P1): the table's tumor_scope column tags every row (gastric_gej /\ncolorectal / pan_cancer / ...). A cohort declares its own type here and\nclinical_interpret.py suppresses rows matching a DIFFERENT solid-tumor\nindication (pan_cancer rows always survive). Empty string disables scoping\nand reproduces the pre-scope behaviour (every row emitted). Comma-separate\nto allow more than one type (OR-ed).",
+        "key": "cohort_tumor_type",
+        "used_by": [
+          "clinical_biomarkers_paired",
+          "clinical_biomarkers_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/Homo_sapiens_assembly38.dbsnp138.vcf.gz",
+        "description": "Variant-calling resources (GATK resource bundle, hg38)",
+        "key": "dbsnp",
+        "used_by": [
+          "bqsr"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "ecDNA (AmpliconSuite): aa_data_repo is the suite's AA_DATA_REPO data dir\n(conserved-region blacklist, gene models, centromere gaps, prebuilt CNVkit\ntumor-only references; download with the suite's install.sh). aa_solver is\nAmpliconArchitect's conic solver — \"clarabel\" needs no license (mosek does;\nthe rule pip-installs the mosek wheel only so its module-level import\nsucceeds). ecdna_args passes extra suite flags verbatim, e.g. --normal_bam/\n--sv_vcf/--cnv_bed (see rules/ecdna.oxoflow header).",
+        "key": "ecdna_args",
+        "used_by": [
+          "ampliconsuite"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "0",
+        "description": "featureCounts strandedness (-s): 0 = unstranded (current default, verified\nempirically for this library type — see README \"Library strandedness\");\n1 = sense/forward, 2 = antisense/reverse. Changing this value re-runs\nfeatureCounts on the next run (config-referencing rules are invalidated) and\ninvalidates every downstream consumer of the count matrix (merge_counts,\nneoantigen expression filter). Verify before flipping: a stranded library\ncounted with the wrong -s silently halves/zeroes counts.",
+        "key": "featurecounts_strandedness",
+        "used_by": [
+          "featurecounts"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/gencode.v47.primary_assembly.annotation.gtf",
+        "description": "Bulk-RNA alignment (built from GRCh38.d1.vd1.fa + GENCODE v47 GTF)",
+        "key": "gencode_gtf",
+        "used_by": [
+          "clinical_cnv_genes",
+          "clinical_sv_fusions_paired",
+          "clinical_sv_fusions_tumoronly",
+          "featurecounts",
+          "gene_symbol_map",
+          "merge_counts",
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "rna_fusion_screen"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/GRCh38.d1.vd1.dict",
+        "description": "Reference — GRCh38.d1.vd1 (GDC build; chr-prefixed contigs)",
+        "key": "genome_dict",
+        "used_by": [
+          "bqsr",
+          "mutect2_paired",
+          "mutect2_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/GRCh38.d1.vd1.fa",
+        "description": "Reference — GRCh38.d1.vd1 (GDC build; chr-prefixed contigs)",
+        "key": "genome_fa",
+        "used_by": [
+          "bqsr",
+          "bwa_mem2",
+          "cnvkit_paired",
+          "cnvkit_tumoronly",
+          "filter_mutect",
+          "manta_paired",
+          "manta_tumoronly",
+          "msisensor_scan",
+          "mutect2_paired",
+          "mutect2_tumoronly",
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "sbs96_fit",
+          "select_pass",
+          "vep_annotate",
+          "vep_reannotate_plugins"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/GRCh38.d1.vd1.fa.fai",
+        "description": "Reference — GRCh38.d1.vd1 (GDC build; chr-prefixed contigs)",
+        "key": "genome_fai",
+        "used_by": [
+          "manta_paired",
+          "manta_tumoronly",
+          "sbs96_fit"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/af-only-gnomad.hg38.vcf.gz",
+        "description": "Variant-calling resources (GATK resource bundle, hg38)",
+        "key": "gnomad",
+        "used_by": [
+          "clinical_snv_annotate",
+          "mutect2_paired",
+          "mutect2_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "true",
+        "description": "DNA-input presence flag for report gating: \"true\" = the cohort has\nat least one DNA sample (a DNA group in config/groups.tsv). String flag\n(same convention as tumor_only; when-comparisons compare strings). The\nDNA-anchored cohort collector wgs_alignqc_summary is gated on\nhas_dna == \"true\"; its companion wgs_alignqc_summary_nodna\n(== \"false\", input = []) writes the header-only table so the report\nchain stays resolvable for cohorts with no DNA samples. The engine has no\nbuiltin to test a group presence from config/groups.tsv, so this key MUST\nbe set by the operator: default \"true\" keeps existing (DNA-bearing) runs\nunchanged; a no-DNA run passes --arg has_dna=false.",
+        "key": "has_dna",
+        "used_by": [
+          "wgs_alignqc_summary",
+          "wgs_alignqc_summary_nodna"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 5,
+        "description": "HLA-LOH (venus#31 P1 item 4, hla_loh): spechla-loh (SpecHLA 1.0.12's\nbuilt-in cal.hla.copy.pl — DASH is not packaged on bioconda/pypi, disclosed\nin the method rationale) with purity/ploidy from the ASCAT fit. \"false\"\n(default): opt-in — spechla-loh is not auto-invoked by SpecHLA and its\ncopy-ratio inference inherits tumor-purity uncertainty. \"true\" + a paired\ncohort instantiates hla_loh/{pair_id}.loh.tsv per WGS pair. -C het-SNP\ncutoff stays at the tool default 5 (hla_loh_het_cutoff).",
+        "key": "hla_loh_het_cutoff",
+        "used_by": [
+          "hla_loh"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "refdata/mhcflurry_data",
+        "description": "MHC-II epitope window (decision 2026-12-08): --class-ii-epitope-length\n(-e2) takes a comma list. A single 15 collapsed class-II prediction to\n15-mers only; restore the full pVACtools-author default [12..18]. The\nwindow is a subset of both class-II predictors' valid lengths\n(MHCnuggetsII 11-30, MixMHC2pred 12-21), so every length is predictable\nand the union still covers the canonical 9-mer-core register.",
+        "key": "mhcflurry_data_dir",
+        "used_by": [
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz",
+        "description": "Variant-calling resources (GATK resource bundle, hg38)",
+        "key": "mills",
+        "used_by": [
+          "bqsr"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/MixMHC2pred-2.0",
+        "description": "MixMHC2pred v2.0.2 (free for all use) — predict() resolves the literal\nbinary \"MixMHC2pred_unix\" from PATH; on the pvac PATH line below.",
+        "key": "mixmhc2pred_dir",
+        "used_by": [
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/MixMHCpred-3.0",
+        "key": "mixmhcpred_dir",
+        "used_by": [
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "15",
+        "description": "MSI (MSIsensor-pro): per-site coverage threshold (-c; tool default 15 for\nWGS, 20 recommended for WES). Paired runs only — tumor-only MSI needs a\npanel-of-normals baseline MSIsensor-pro cannot build from a single cohort.\nmsi_targets_args is RESERVED and must stay \"\": msisensor-pro v1.3.0 has no\nBED/target-restriction flag (its -b sets the thread count, which the rule\nbinds to {threads}), so capture-restricted MSI is not available.",
+        "key": "msi_coverage",
+        "used_by": [
+          "msi_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "MSI (MSIsensor-pro): per-site coverage threshold (-c; tool default 15 for\nWGS, 20 recommended for WES). Paired runs only — tumor-only MSI needs a\npanel-of-normals baseline MSIsensor-pro cannot build from a single cohort.\nmsi_targets_args is RESERVED and must stay \"\": msisensor-pro v1.3.0 has no\nBED/target-restriction flag (its -b sets the thread count, which the rule\nbinds to {threads}), so capture-restricted MSI is not available.",
+        "key": "msi_targets_args",
+        "used_by": [
+          "msi_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "WES/panel mode: target intervals + captured Mb. Empty target_bed => WGS\nmode. target_mb is the ALL-somatic TMB denominator (default ~3000 Mb\ncallable WGS); the clinical TMB denominator is coding territory (~34 Mb\nCCDS via --coding-mb in tmb_from_maf.py) for BOTH WGS and WES. Pass\ntmb_target_args = \"--target-bed /path/regions.bed\" for WES/panel so the\nall-somatic Mb is computed from merged capture intervals instead.\ntarget_bed itself is the documented anchor for the interval set; the tools\nthat need it receive it through the *_args fragments below (rules cannot\nbranch on config, so each tool has its own passthrough key).",
+        "key": "mutect_target_args",
+        "used_by": [
+          "mutect2_paired",
+          "mutect2_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 500,
+        "description": "MHC-II epitope window (decision 2026-12-08): --class-ii-epitope-length\n(-e2) takes a comma list. A single 15 collapsed class-II prediction to\n15-mers only; restore the full pVACtools-author default [12..18]. The\nwindow is a subset of both class-II predictors' valid lengths\n(MHCnuggetsII 11-30, MixMHC2pred 12-21), so every length is predictable\nand the union still covers the canonical 9-mer-core register.",
+        "key": "neo_binding_nm",
+        "used_by": [
+          "msi_frameshift_page",
+          "neoantigen_report",
+          "neoantigen_report_paired",
+          "neoantigen_report_scrna",
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "12,13,14,15,16,17,18",
+        "description": "MHC-II epitope window (decision 2026-12-08): --class-ii-epitope-length\n(-e2) takes a comma list. A single 15 collapsed class-II prediction to\n15-mers only; restore the full pVACtools-author default [12..18]. The\nwindow is a subset of both class-II predictors' valid lengths\n(MHCnuggetsII 11-30, MixMHC2pred 12-21), so every length is predictable\nand the union still covers the canonical 9-mer-core register.",
+        "key": "neo_class_ii_epitope_len",
+        "used_by": [
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 2,
+        "description": "MHC-II epitope window (decision 2026-12-08): --class-ii-epitope-length\n(-e2) takes a comma list. A single 15 collapsed class-II prediction to\n15-mers only; restore the full pVACtools-author default [12..18]. The\nwindow is a subset of both class-II predictors' valid lengths\n(MHCnuggetsII 11-30, MixMHC2pred 12-21), so every length is predictable\nand the union still covers the canonical 9-mer-core register.",
+        "key": "neo_min_alleles",
+        "used_by": [
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "MHCflurry MixMHCpred PRIME BigMHC_EL BigMHC_IM",
+        "description": "Neoantigen module (venus#31): SpecHLA typing + pVACtools prediction.\nP0 predictor = MHCflurry (Apache-2.0, models pre-fetched by\nscripts/prepare_neoantigen_ref.sh into mhcflurry_data_dir); DTU\nNetMHCpan/NetMHCIIpan are excluded until an operator manually installs\nthem (academic license forbids redistribution; see vep_plugins_dir for the\nEnsembl VEP plugin dir used by the re-annotation rule).\nTumor purity stays unset in the tumor-only organoid cohort: pvactools then\nestimates purity directly from the variant VAFs (no ASCAT matched-normal\nestimate available). --tumor-ploidy does not exist in pvactools 7.x.\nMHC-II channel (decision 2026-12-01): pvacseq runs BOTH classes in one pass —\nMHCflurry (MHC-I) + MHCnuggetsII + MixMHC2pred (MHC-II). Both class-II\npredictors are free/open (no DTU academic-license application); MixMHC2pred\nis the v2.0.2 binary in mixmhc2pred_dir. neo_predictors stays the class-I-only\nlist for the pVACfuse rules and for the report's MHC-I provenance string;\nneo_predictors_seq is what pvacseq consumes (class-II-inclusive).",
+        "key": "neo_predictors",
+        "used_by": [
+          "neoantigen_report",
+          "neoantigen_report_paired",
+          "neoantigen_report_scrna",
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "MHCflurry MixMHCpred PRIME BigMHC_EL BigMHC_IM MHCnuggetsII MixMHC2pred",
+        "description": "Neoantigen module (venus#31): SpecHLA typing + pVACtools prediction.\nP0 predictor = MHCflurry (Apache-2.0, models pre-fetched by\nscripts/prepare_neoantigen_ref.sh into mhcflurry_data_dir); DTU\nNetMHCpan/NetMHCIIpan are excluded until an operator manually installs\nthem (academic license forbids redistribution; see vep_plugins_dir for the\nEnsembl VEP plugin dir used by the re-annotation rule).\nTumor purity stays unset in the tumor-only organoid cohort: pvactools then\nestimates purity directly from the variant VAFs (no ASCAT matched-normal\nestimate available). --tumor-ploidy does not exist in pvactools 7.x.\nMHC-II channel (decision 2026-12-01): pvacseq runs BOTH classes in one pass —\nMHCflurry (MHC-I) + MHCnuggetsII + MixMHC2pred (MHC-II). Both class-II\npredictors are free/open (no DTU academic-license application); MixMHC2pred\nis the v2.0.2 binary in mixmhc2pred_dir. neo_predictors stays the class-I-only\nlist for the pVACfuse rules and for the report's MHC-I provenance string;\nneo_predictors_seq is what pvacseq consumes (class-II-inclusive).",
+        "key": "neo_predictors_seq",
+        "used_by": [
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "MHC-II epitope window (decision 2026-12-08): --class-ii-epitope-length\n(-e2) takes a comma list. A single 15 collapsed class-II prediction to\n15-mers only; restore the full pVACtools-author default [12..18]. The\nwindow is a subset of both class-II predictors' valid lengths\n(MHCnuggetsII 11-30, MixMHC2pred 12-21), so every length is predictable\nand the union still covers the canonical 9-mer-core register.",
+        "key": "neo_tumor_purity",
+        "used_by": [
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "cohort_tumor_type gates the curated NMPA/CSCO therapy table by indication\n(P1): the table's tumor_scope column tags every row (gastric_gej /\ncolorectal / pan_cancer / ...). A cohort declares its own type here and\nclinical_interpret.py suppresses rows matching a DIFFERENT solid-tumor\nindication (pan_cancer rows always survive). Empty string disables scoping\nand reproduces the pre-scope behaviour (every row emitted). Comma-separate\nto allow more than one type (OR-ed).",
+        "key": "oncokb_token_file",
+        "used_by": [
+          "clinical_oncokb",
+          "clinical_oncokb_skip"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/1000g_pon.hg38.vcf.gz",
+        "description": "Variant-calling resources (GATK resource bundle, hg38)",
+        "key": "pon",
+        "used_by": [
+          "mutect2_paired",
+          "mutect2_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/PRIME-2.1",
+        "key": "prime_dir",
+        "used_by": [
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "envs/pvac/.pixi/envs/default/bin",
+        "description": "The pvac pixi env's own bin dir: MHCnuggets II's predict() shells out to the\nliteral command \"python\", which must resolve to the pvac env interpreter.",
+        "key": "pvac_env_bin",
+        "used_by": [
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "pvacseq_run",
+          "pvacseq_run_paired"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "BGI",
+        "description": "Read-group PL (platform unit) written into BAM headers. \"BGI\" for\nDNBSEQ/MGISEQ data; set \"ILLUMINA\" for Illumina FASTQs.",
+        "key": "read_group_platform",
+        "used_by": [
+          "bwa_mem2",
+          "star_align"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "true",
+        "description": "Base-recalibration: \"true\"/\"false\" (string; tested with when = comparisons).\n\"false\" publishes the un-recalibrated markdup BAM under the same bqsr/\npaths via the companion rule bqsr_passthrough (rules/align.oxoflow), so the\nfull downstream somatic chain stays producible without BQSR (issue #33 N1).\n\"true\" runs the GATK BQSR chain as before. Note the swap invalidates the\naffected rules' fingerprints (different producing rule behind identical\noutput paths) — the bqsr/{sample}/ products are re-created on next run.",
+        "key": "run_bqsr",
+        "used_by": [
+          "bqsr",
+          "bqsr_passthrough"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "false",
+        "description": "HLA-LOH (venus#31 P1 item 4, hla_loh): spechla-loh (SpecHLA 1.0.12's\nbuilt-in cal.hla.copy.pl — DASH is not packaged on bioconda/pypi, disclosed\nin the method rationale) with purity/ploidy from the ASCAT fit. \"false\"\n(default): opt-in — spechla-loh is not auto-invoked by SpecHLA and its\ncopy-ratio inference inherits tumor-purity uncertainty. \"true\" + a paired\ncohort instantiates hla_loh/{pair_id}.loh.tsv per WGS pair. -C het-SNP\ncutoff stays at the tool default 5 (hla_loh_het_cutoff).",
+        "key": "run_hla_loh",
+        "used_by": [
+          "hla_loh",
+          "hla_loh_cohort",
+          "hla_loh_cohort_none"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "false",
+        "description": "RNA-side HLA typing (venus#31 P1 item 3, hla_dna_rna_qc): arcasHLA from the\nbulk-RNA BAM, cross-checked against the SpecHLA DNA typing per gene\n(hla_qc/{pair_id}.consistency.tsv). \"false\" (default) = not a hard\ndependency — same rationale as run_tcr: opt-in bulk-RNA module whose\nreference bring-up is a per-machine ops step (arcasHLA builds dat/ INSIDE\nits env prefix; run scripts/prepare_arcas_ref.sh once after pixi install of\nenvs/arcas). \"true\" instantiates hla_rna/{sample}/... per bulk-RNA sample\nand hla_qc/{pair_id}.consistency.tsv per WGS pair.",
+        "key": "run_hla_rna",
+        "used_by": [
+          "hla_dna_rna_qc",
+          "hla_type_rna"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "false",
+        "description": "scRNA corroboration of neoantigen candidates (venus#31 P1 item 5,\nscrna_corroboration + neoantigen_report_scrna): %positive of each candidate\ngene in the pair's OWN scrna/count/{pair_id}/outs/filter_feature.h5ad,\nmerged into the per-patient neoantigen report as scrna_* columns.\n\"false\" (default): opt-in — (a) the h5ad only exists for cohorts that ran\nthe scrna module; (b) the corroboration runs in envs/scrna (the only env\nwith h5py — reused, so NO new env and NO new lock gap). HONEST CAVEAT:\ndnbc4tools' h5ad carries NO malignant-cell annotation, so %positive is\nover ALL filtered cells of the sample — a coarse \"is the mutated gene\nexpressed at all\" signal, never tumor-cell expression prevalence; the\ncaveat travels with the data (report summary detail + markdown).",
+        "key": "run_scrna_corr",
+        "used_by": [
+          "neoantigen_report",
+          "neoantigen_report_paired",
+          "neoantigen_report_scrna",
+          "scrna_corroboration"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "false",
+        "description": "TCR repertoire (venus#31 P1 item 2): TRUST4 from the bulk-RNA BAM.\n\"false\" (default) = not a hard dependency — most venus cohorts are\ntumor-only organoids where bulk-RNA TCR adds little and sensitivity is\ndepth-dependent. \"true\" instantiates tcr/{sample}.tcrb.clonotypes.tsv per\nbulk-RNA sample. Requires trust_bcrtcr_fa + trust_imgt_fa built once via\nscripts/prepare_trust4_ref.sh (venus.oxoflow: trust_ref_dir usage).",
+        "key": "run_tcr",
+        "used_by": [
+          "tcr_from_rna"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/dnbc4tools",
+        "description": "Single-cell reference (dnbc4tools genomeDir; includes STAR index + genes)",
+        "key": "scrna_bin",
+        "used_by": [
+          "scrna_count"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "scRNAv2HT",
+        "description": "Single-cell reference (dnbc4tools genomeDir; includes STAR index + genes)",
+        "key": "scrna_chemistry",
+        "used_by": [
+          "scrna_count"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "R1,R1",
+        "description": "Single-cell reference (dnbc4tools genomeDir; includes STAR index + genes)",
+        "key": "scrna_darkreaction",
+        "used_by": [
+          "scrna_count"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": 1000,
+        "description": "Single-cell reference (dnbc4tools genomeDir; includes STAR index + genes)",
+        "key": "scrna_min_umi",
+        "used_by": [
+          "scrna_count"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "refdata/ref-Homo_sapiens",
+        "description": "Single-cell reference (dnbc4tools genomeDir; includes STAR index + genes)",
+        "key": "scrna_reference",
+        "used_by": [
+          "scrna_count"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/star_index_GRCh38_d1vd1",
+        "description": "Bulk-RNA alignment (built from GRCh38.d1.vd1.fa + GENCODE v47 GTF)",
+        "key": "star_index",
+        "used_by": [
+          "star_align"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "SV (Manta): \"\" for WGS; for WES/panel set \"--exome\" so Manta's depth-based\nfilters (off-target high-depth suppression) do not discard real events.",
+        "key": "sv_exome_args",
+        "used_by": [
+          "manta_paired",
+          "manta_tumoronly"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "",
+        "description": "WES/panel mode: target intervals + captured Mb. Empty target_bed => WGS\nmode. target_mb is the ALL-somatic TMB denominator (default ~3000 Mb\ncallable WGS); the clinical TMB denominator is coding territory (~34 Mb\nCCDS via --coding-mb in tmb_from_maf.py) for BOTH WGS and WES. Pass\ntmb_target_args = \"--target-bed /path/regions.bed\" for WES/panel so the\nall-somatic Mb is computed from merged capture intervals instead.\ntarget_bed itself is the documented anchor for the interval set; the tools\nthat need it receive it through the *_args fragments below (rules cannot\nbranch on config, so each tool has its own passthrough key).",
+        "key": "target_bed",
+        "used_by": [],
+        "value_type": "string"
+      },
+      {
+        "default": 3000,
+        "description": "WES/panel mode: target intervals + captured Mb. Empty target_bed => WGS\nmode. target_mb is the ALL-somatic TMB denominator (default ~3000 Mb\ncallable WGS); the clinical TMB denominator is coding territory (~34 Mb\nCCDS via --coding-mb in tmb_from_maf.py) for BOTH WGS and WES. Pass\ntmb_target_args = \"--target-bed /path/regions.bed\" for WES/panel so the\nall-somatic Mb is computed from merged capture intervals instead.\ntarget_bed itself is the documented anchor for the interval set; the tools\nthat need it receive it through the *_args fragments below (rules cannot\nbranch on config, so each tool has its own passthrough key).",
+        "key": "target_mb",
+        "used_by": [
+          "tmb_per_pair"
+        ],
+        "value_type": "int"
+      },
+      {
+        "default": "",
+        "description": "WES/panel mode: target intervals + captured Mb. Empty target_bed => WGS\nmode. target_mb is the ALL-somatic TMB denominator (default ~3000 Mb\ncallable WGS); the clinical TMB denominator is coding territory (~34 Mb\nCCDS via --coding-mb in tmb_from_maf.py) for BOTH WGS and WES. Pass\ntmb_target_args = \"--target-bed /path/regions.bed\" for WES/panel so the\nall-somatic Mb is computed from merged capture intervals instead.\ntarget_bed itself is the documented anchor for the interval set; the tools\nthat need it receive it through the *_args fragments below (rules cannot\nbranch on config, so each tool has its own passthrough key).",
+        "key": "tmb_target_args",
+        "used_by": [
+          "tmb_per_pair"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/bcrtcr.fa",
+        "description": "TCR repertoire (venus#31 P1 item 2): TRUST4 from the bulk-RNA BAM.\n\"false\" (default) = not a hard dependency — most venus cohorts are\ntumor-only organoids where bulk-RNA TCR adds little and sensitivity is\ndepth-dependent. \"true\" instantiates tcr/{sample}.tcrb.clonotypes.tsv per\nbulk-RNA sample. Requires trust_bcrtcr_fa + trust_imgt_fa built once via\nscripts/prepare_trust4_ref.sh (venus.oxoflow: trust_ref_dir usage).",
+        "key": "trust_bcrtcr_fa",
+        "used_by": [
+          "tcr_from_rna"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/human_IMGT+C.fa",
+        "description": "TCR repertoire (venus#31 P1 item 2): TRUST4 from the bulk-RNA BAM.\n\"false\" (default) = not a hard dependency — most venus cohorts are\ntumor-only organoids where bulk-RNA TCR adds little and sensitivity is\ndepth-dependent. \"true\" instantiates tcr/{sample}.tcrb.clonotypes.tsv per\nbulk-RNA sample. Requires trust_bcrtcr_fa + trust_imgt_fa built once via\nscripts/prepare_trust4_ref.sh (venus.oxoflow: trust_ref_dir usage).",
+        "key": "trust_imgt_fa",
+        "used_by": [
+          "tcr_from_rna"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "false",
+        "description": "Cohort mode flag for report gating: \"true\" = tumor-only cohort (no pair in\nconfig/pairs.tsv has a control). String flag (same convention as run_bqsr —\nwhen-comparisons compare strings). In a tumor-only cohort the paired-only\nrules (ascat_paired, msi_paired, cnvkit_paired) are not instantiated, and\ntheir cohort consumers are redirected to tumor-only companions that share\noutput paths with complementary when-gates:\nascat_cohort (tumor_only != 'true')  <->  ascat_cohort_tumoronly (== 'true')\nmsi_cohort   (tumor_only != 'true')  <->  msi_cohort_tumoronly (== 'true')\nDefault \"false\" (paired cohort) keeps existing runs unchanged; tumor-only\nruns pass --arg tumor_only=true. A MIXED cohort (some pairs with a control,\nsome without) is NOT resolved by this flag — the paired cohort rules'\nexpand_inputs fan-out over config.pairs_list still references unproducible\nper-pair inputs for the tumor-only pairs (engine limitation: no injected\nlist of paired-only pairs; documented in README \"Tumor-only cohorts\").",
+        "key": "tumor_only",
+        "used_by": [
+          "ascat_cohort",
+          "ascat_cohort_tumoronly",
+          "hla_loh_cohort",
+          "hla_loh_cohort_none",
+          "msi_cohort",
+          "msi_cohort_tumoronly",
+          "neoantigen_report",
+          "neoantigen_report_paired",
+          "neoantigen_report_scrna",
+          "pvacseq_run",
+          "pvacseq_run_paired",
+          "scrna_corroboration"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "scripts",
+        "description": "Pipeline helpers",
+        "key": "venus_tools",
+        "used_by": [
+          "ascat_cohort",
+          "ascat_paired",
+          "clinical_biomarkers_paired",
+          "clinical_biomarkers_tumoronly",
+          "clinical_cnv_genes",
+          "clinical_cohort",
+          "clinical_oncokb",
+          "clinical_report",
+          "clinical_snv_annotate",
+          "clinical_sv_fusions_paired",
+          "clinical_sv_fusions_tumoronly",
+          "cohort_tables",
+          "ecdna_cohort",
+          "hla_dna_rna_qc",
+          "hla_loh",
+          "hla_loh_cohort",
+          "hla_loh_cohort_none",
+          "hla_type_dna",
+          "hla_type_rna",
+          "icb_linkage_page",
+          "merge_counts",
+          "methods_from_rule_runs",
+          "msi_cohort",
+          "msi_frameshift_page",
+          "neoantigen_cohort",
+          "neoantigen_report",
+          "neoantigen_report_paired",
+          "neoantigen_report_scrna",
+          "pvacfuse_run_paired",
+          "pvacfuse_run_tumoronly",
+          "pvacseq_run",
+          "pvacseq_run_paired",
+          "rna_fusion_cohort",
+          "rna_fusion_screen",
+          "rna_qc_summary",
+          "sbs96_fit",
+          "scrna_corroboration",
+          "scrna_integrate",
+          "scrna_metrics_cohort",
+          "scrna_qc_cluster",
+          "tcr_from_rna",
+          "tmb_per_pair",
+          "vcf2maf",
+          "wgs_alignqc_summary"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/vep",
+        "description": "VEP — vep-rs 0.3.1 with a JSON transcript cache (v113, GRCh38)",
+        "key": "vep_bin",
+        "used_by": [
+          "vep_annotate"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/vep_cache",
+        "description": "VEP — vep-rs 0.3.1 with a JSON transcript cache (v113, GRCh38)",
+        "key": "vep_cache_dir",
+        "used_by": [
+          "vep_annotate"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/vep_cache_perl",
+        "description": "Standard (Perl) VEP cache for the neoantigen re-annotation rule. The\npipeline's primary cache (vep_cache_dir) is a vep-rs JSON cache that Perl\nVEP cannot read — the two are separate deployments of the same release.",
+        "key": "vep_perl_cache",
+        "used_by": [
+          "vep_reannotate_plugins"
+        ],
+        "value_type": "string"
+      },
+      {
+        "default": "refdata/vep_plugins",
+        "description": "The pvac pixi env's own bin dir: MHCnuggets II's predict() shells out to the\nliteral command \"python\", which must resolve to the pvac env interpreter.",
+        "key": "vep_plugins_dir",
+        "used_by": [
+          "vep_reannotate_plugins"
+        ],
+        "value_type": "string"
+      }
+    ],
+    "graph": {
+      "tier": "module-stage",
+      "stations": 13,
+      "is_rule_level": false,
+      "aspect": 1.44
+    }
+  },
+  "oxo-flow-immune-repertoire": {
+    "workflow": "main.oxoflow",
+    "config": [],
+    "graph": {
+      "tier": "rule-sections",
+      "stations": 4,
+      "is_rule_level": true,
+      "aspect": 1.02
+    }
   }
 }

@@ -37,8 +37,11 @@ work end-to-end. A passing dry-run does **not** by itself award ◆: the tier al
 encodes who maintains/reviewed the repo. Author-maintained entries stay
 **Community** even when their checks pass; ◆/★ require community-team
 maintenance and a surface-bound attestation. Check health and per-check results
-are shown on `/status/` and the fleet line. Live-test verdicts are tracked by the community test bench. A
-material change invalidates the surface-bound attestation **and** live evidence;
+are shown on `/status/` and the fleet line. Bench-test verdicts are published on
+`/status/` as **operational** run results; the live-tested rating requires
+surface-bound evidence committed to the workflow repository and accepted by the
+fleet for the current surface. A material change invalidates the surface-bound
+attestation **and** live evidence;
 the derived rating falls back to **Community** until the new surface is
 reviewed/re-attested (or live-tested again).
 Verified status is re-checked by the daily fleet after a material change: the

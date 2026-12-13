@@ -137,10 +137,11 @@
     const live = P.filter((p) => p.rating === "live-verified").length;
     el.innerHTML = `
       <div class="ox-stat"><div class="v">${P.length}</div><div class="k">workflows</div></div>
-      <div class="ox-stat"><div class="v" id="ox-stat-live" data-registry-live="${live}">${live}/${P.length}</div><div class="k" id="ox-stat-live-label">registry live-tested</div></div>
+      <div class="ox-stat"><div class="v" id="ox-stat-live" data-registry-live="${live}">${live}/${P.length}</div><div class="k" id="ox-stat-live-label">live-tested (registry)</div></div>
       <div class="ox-stat"><div class="v">${rules}</div><div class="k">rules</div></div>
       <div class="ox-stat"><div class="v">${tools}</div><div class="k">tools pinned</div></div>
-      <p class="ox-stats-note">Ratings are an evidence ladder — ✔ live-tested already includes ★ verified. <a href="/about/curation/">What the ratings mean</a></p>`;
+      <p class="ox-stats-note">Ratings are an evidence ladder — ✔ live-tested already includes ★ verified. <a href="/about/curation/">What the ratings mean</a></p>
+      <p class="ox-stats-note" id="ox-stat-bench" hidden></p>`;
   }
 
   function renderFeatured() {

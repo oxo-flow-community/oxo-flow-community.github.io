@@ -1,5 +1,7 @@
 ---
 description: "This page has moved to the catalog contributing guide."
+search:
+  exclude: true
 ---
 
 # Contributing

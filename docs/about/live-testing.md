@@ -229,7 +229,8 @@ chat, commit, or workflow file.
 The `/status/` page shows `bench online/offline`, the running lanes, queue length, and
 free disk. The heartbeat is operational state, not evidence: a stale heartbeat is
 displayed as offline, and live evidence still comes from the committed per-workflow
-evidence pair.
+evidence pair. A bench pass is an operational verdict until that evidence pair
+exists; it does not by itself change the catalog rating.
 
 Exactly one publisher per host (§5) — but the guarantee has two layers, because a
 second publisher corrupts the first: each reclaims worktrees it judges stale and

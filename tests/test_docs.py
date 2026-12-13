@@ -207,3 +207,54 @@ def test_primary_nav_label_matches_contributing_page():
     assert "- Get started:" not in mk
     page = pathlib.Path("docs/about/getting-started.md").read_text()
     assert "[Contributing](contributing.md)" in page
+
+
+def test_pipeline_section_tabs_match_headings():
+    for page in sorted(pathlib.Path("docs/pipelines").glob("*.md")):
+        if page.name == "index.md":
+            continue
+        text = page.read_text()
+        nav = text.split('<nav class="ox-tabs"', 1)[1].split("</nav>", 1)[0]
+        assert ('<a href="#run-it">Run it</a>' in nav) or (
+            '<a href="#preview-the-plan">Preview the plan</a>' in nav
+        ), page
+        assert '<a href="#installation">Installation</a>' in nav, page
+        if "#parameters" in nav:
+            assert nav.index("#installation") < nav.index("#parameters"), page
+        if "#parameters" in nav and "#workflow-graph" in nav:
+            assert nav.index("#parameters") < nav.index("#workflow-graph"), page
+
+
+def test_port_entries_carry_a_fidelity_section():
+    import json
+    for entry in json.loads(pathlib.Path("data/pipelines.json").read_text()):
+        if entry.get("origin") == "port":
+            assert entry.get("fidelity_md"), entry["name"]
+
+
+def test_scope_renders_for_sourceless_originals():
+    page = pathlib.Path("docs/pipelines/oxo-flow-immune-repertoire.md").read_text()
+    assert "## Scope" in page
+    assert "**In scope**" in page
+    assert "Created on" in page
+
+
+def test_nav_exposes_bench_fleet_and_fleet_status():
+    js = pathlib.Path("docs/javascripts/site.js").read_text()
+    mk = pathlib.Path("mkdocs.yml").read_text()
+    assert 'label: "Bench fleet", href: "/about/bench-fleet/"' in js
+    assert "- Fleet status: status.md" in mk
+
+
+def test_live_rating_and_bench_verdicts_are_distinguished():
+    status = pathlib.Path("docs/status.md").read_text()
+    js = pathlib.Path("docs/javascripts/fleet-status.js").read_text()
+    catalog = pathlib.Path("docs/javascripts/catalog.js").read_text()
+    assert "## Bench test runs" in status
+    assert "operational" in status
+    assert "not the bench verdict" in status
+    assert "BENCH_URL" in js
+    assert "live-tested rating" in js
+    assert "not the live-tested rating" in js
+    assert 'id="ox-stat-bench"' in catalog
+    assert "live evidence" in js

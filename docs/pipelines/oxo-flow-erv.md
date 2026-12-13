@@ -31,7 +31,7 @@ description: ERV / transposable-element quantification with four tools on one an
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#run-it">Usage</a><a href="#scope">Scope</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
 
 
 ## Run it
@@ -39,6 +39,8 @@ description: ERV / transposable-element quantification with four tools on one an
 ```bash
 oxo-flow run gh:oxo-flow-community/oxo-flow-erv
 ```
+
+Install the engine first (see [Installation](#installation)); the command fetches the workflow itself.
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-erv` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-erv@<branch-or-tag>`.
 
@@ -75,6 +77,214 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-erv
 #    (alternative: plain git clone)
 #    git clone https://github.com/oxo-flow-community/oxo-flow-erv
 ```
+
+## Parameters
+
+<p class="ox-param-usage">Parameters are consumed by rules through <code>{config.key}</code> placeholders in inputs, outputs, and shells. Set a value in the workflow's <code>[config]</code> section (edit the file), or override at run time with <code>oxo-flow run gh:oxo-flow-community/oxo-flow-erv key=value</code> (positional, or <code>--arg key=value</code>; repeat for multiple keys). Copy a row to paste the key directly. Click any parameter name to copy <code>key = value</code>; clicking <code>default</code> copies just the value.</p>
+<table class="ox-params">
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy chroms = value" aria-label="Copy chroms = ^chr([0-9]+|X|Y)$ to clipboard" data-copy="chroms = ^chr([0-9]+|X|Y)$">chroms</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>^chr([0-9]+|X|Y)$</code></td>
+<td class="ox-p-desc">ERV definition: the four repFamily values of the RepeatMasker table.  These<br>are exactly the families of the source project&#x27;s 550-subfamily dictionary<br>(ERV1 300, ERVL 124, ERVL-MaLR 84, ERVK 42), so no dictionary file is needed.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy erv_families = value" aria-label="Copy erv_families = ERV1,ERVK,ERVL,ERVL-MaLR to clipboard" data-copy="erv_families = ERV1,ERVK,ERVL,ERVL-MaLR">erv_families</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>ERV1,ERVK,ERVL,ERVL-MaLR</code></td>
+<td class="ox-p-desc">ERV definition: the four repFamily values of the RepeatMasker table.  These<br>are exactly the families of the source project&#x27;s 550-subfamily dictionary<br>(ERV1 300, ERVL 124, ERVL-MaLR 84, ERVK 42), so no dictionary file is needed.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ervmap_align_intron_max = value" aria-label="Copy ervmap_align_intron_max = 1000000 to clipboard" data-copy="ervmap_align_intron_max = 1000000">ervmap_align_intron_max</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>1000000</code></td>
+<td class="ox-p-desc">ERVmap STAR (parameters of the project&#x27;s ERVmap rerun)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ervmap_align_intron_min = value" aria-label="Copy ervmap_align_intron_min = 20 to clipboard" data-copy="ervmap_align_intron_min = 20">ervmap_align_intron_min</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>20</code></td>
+<td class="ox-p-desc">ERVmap STAR (parameters of the project&#x27;s ERVmap rerun)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ervmap_align_mates_gap_max = value" aria-label="Copy ervmap_align_mates_gap_max = 1000000 to clipboard" data-copy="ervmap_align_mates_gap_max = 1000000">ervmap_align_mates_gap_max</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>1000000</code></td>
+<td class="ox-p-desc">ERVmap STAR (parameters of the project&#x27;s ERVmap rerun)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ervmap_bed = value" aria-label="Copy ervmap_bed = test/fixtures/reference/ERVmap.bed to clipboard" data-copy="ervmap_bed = test/fixtures/reference/ERVmap.bed">ervmap_bed</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>test/fixtures/reference/ERVmap.bed</code></td>
+<td class="ox-p-desc">reference (tiny synthetic kit; real hg38 for production)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ervmap_limit_bam_sort_ram = value" aria-label="Copy ervmap_limit_bam_sort_ram = 0 to clipboard" data-copy="ervmap_limit_bam_sort_ram = 0">ervmap_limit_bam_sort_ram</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>0</code></td>
+<td class="ox-p-desc">0 = do not pass --limitBAMsortRAM (STAR sizes it from available memory).<br>The project scripts pinned 151290751290 bytes on their host; set that value<br>to reproduce their exact invocation.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ervmap_mismatch_nover_lmax = value" aria-label="Copy ervmap_mismatch_nover_lmax = 0.02 to clipboard" data-copy="ervmap_mismatch_nover_lmax = 0.02">ervmap_mismatch_nover_lmax</button></td>
+<td class="ox-p-t"><code>float</code></td>
+<td class="ox-p-d"><code>0.02</code></td>
+<td class="ox-p-desc">ERVmap STAR (parameters of the project&#x27;s ERVmap rerun)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ervmap_multimap_nmax = value" aria-label="Copy ervmap_multimap_nmax = 1 to clipboard" data-copy="ervmap_multimap_nmax = 1">ervmap_multimap_nmax</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>1</code></td>
+<td class="ox-p-desc">ERVmap STAR (parameters of the project&#x27;s ERVmap rerun)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy fastp_min_length = value" aria-label="Copy fastp_min_length = 36 to clipboard" data-copy="fastp_min_length = 36">fastp_min_length</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>36</code></td>
+<td class="ox-p-desc">fastp (parameters inherited from the TCASIA-aligned alignment stage)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy fastp_n_base_limit = value" aria-label="Copy fastp_n_base_limit = 5 to clipboard" data-copy="fastp_n_base_limit = 5">fastp_n_base_limit</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>5</code></td>
+<td class="ox-p-desc">fastp (parameters inherited from the TCASIA-aligned alignment stage)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy fastp_qualified_quality_phred = value" aria-label="Copy fastp_qualified_quality_phred = 20 to clipboard" data-copy="fastp_qualified_quality_phred = 20">fastp_qualified_quality_phred</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>20</code></td>
+<td class="ox-p-desc">fastp (parameters inherited from the TCASIA-aligned alignment stage)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy fastp_unqualified_percent_limit = value" aria-label="Copy fastp_unqualified_percent_limit = 40 to clipboard" data-copy="fastp_unqualified_percent_limit = 40">fastp_unqualified_percent_limit</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>40</code></td>
+<td class="ox-p-desc">fastp (parameters inherited from the TCASIA-aligned alignment stage)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy gene_gtf = value" aria-label="Copy gene_gtf = test/fixtures/reference/genes.gtf to clipboard" data-copy="gene_gtf = test/fixtures/reference/genes.gtf">gene_gtf</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>test/fixtures/reference/genes.gtf</code></td>
+<td class="ox-p-desc">reference (tiny synthetic kit; real hg38 for production)<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy genome_fa = value" aria-label="Copy genome_fa = test/fixtures/reference/genome.fa to clipboard" data-copy="genome_fa = test/fixtures/reference/genome.fa">genome_fa</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>test/fixtures/reference/genome.fa</code></td>
+<td class="ox-p-desc">reference (tiny synthetic kit; real hg38 for production)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy layout = value" aria-label="Copy layout = pe to clipboard" data-copy="layout = pe">layout</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>pe</code></td>
+<td class="ox-p-desc">library layout<br><span class="ox-param-usedby">used by <code>8</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy min_count = value" aria-label="Copy min_count = 2 to clipboard" data-copy="min_count = 2">min_count</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>2</code></td>
+<td class="ox-p-desc">a subfamily counts as &quot;supported by a tool&quot; when any sample reaches this count.<br>2 is the source default, our platform-wide noise floor. It only affects<br>erv_subfamily_evidence.tsv (never the per-sample counts); set 1 to reproduce<br>the upstream raw-count comparison, which applied no threshold.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy out_dir = value" aria-label="Copy out_dir = results to clipboard" data-copy="out_dir = results">out_dir</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>results</code></td>
+<td class="ox-p-desc">input / output<br><span class="ox-param-usedby">used by <code>22</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy reads_dir = value" aria-label="Copy reads_dir = test/fixtures/raw to clipboard" data-copy="reads_dir = test/fixtures/raw">reads_dir</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>test/fixtures/raw</code></td>
+<td class="ox-p-desc">input / output<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy rmsk_table = value" aria-label="Copy rmsk_table = test/fixtures/reference/rmsk.txt to clipboard" data-copy="rmsk_table = test/fixtures/reference/rmsk.txt">rmsk_table</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>test/fixtures/reference/rmsk.txt</code></td>
+<td class="ox-p-desc">reference (tiny synthetic kit; real hg38 for production)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy squire_build = value" aria-label="Copy squire_build = hg38 to clipboard" data-copy="squire_build = hg38">squire_build</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>hg38</code></td>
+<td class="ox-p-desc">36 is the source default and the value hard-coded in the rerun scripts<br>(<code>squire Count --read_length 36</code>); set it to your actual read length otherwise.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy squire_patch = value" aria-label="Copy squire_patch = on to clipboard" data-copy="squire_patch = on">squire_patch</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>on</code></td>
+<td class="ox-p-desc">&quot;on&quot; patches a private copy of SQuIRE&#x27;s Count.py once, because the stock<br>version raises ZeroDivisionError on samples whose reads are all uniquely<br>mapped (an empty temp file makes <code>awk &#x27;FNR==NR&#x27;</code> drop every line). Set &quot;off&quot;<br>to run the conda environment unchanged.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy squire_read_length = value" aria-label="Copy squire_read_length = 36 to clipboard" data-copy="squire_read_length = 36">squire_read_length</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>36</code></td>
+<td class="ox-p-desc">36 is the source default and the value hard-coded in the rerun scripts<br>(<code>squire Count --read_length 36</code>); set it to your actual read length otherwise.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy star_index_dir = value" aria-label="Copy star_index_dir = test/fixtures/reference/STAR_index to clipboard" data-copy="star_index_dir = test/fixtures/reference/STAR_index">star_index_dir</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>test/fixtures/reference/STAR_index</code></td>
+<td class="ox-p-desc">reference (tiny synthetic kit; real hg38 for production)<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy star_limit_bam_sort_ram = value" aria-label="Copy star_limit_bam_sort_ram = 0 to clipboard" data-copy="star_limit_bam_sort_ram = 0">star_limit_bam_sort_ram</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>0</code></td>
+<td class="ox-p-desc">0 = do not pass --limitBAMsortRAM (STAR then sizes it itself).  The source<br>pipeline pinned ~36 GB; set a byte count to reproduce that exactly.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy star_out_filter_mismatch_nmax = value" aria-label="Copy star_out_filter_mismatch_nmax = 15 to clipboard" data-copy="star_out_filter_mismatch_nmax = 15">star_out_filter_mismatch_nmax</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>15</code></td>
+<td class="ox-p-desc">STAR (genome alignment for the three RepeatMasker-based tools)<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy telescope_max_iter = value" aria-label="Copy telescope_max_iter = 200 to clipboard" data-copy="telescope_max_iter = 200">telescope_max_iter</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>200</code></td>
+<td class="ox-p-desc">Telescope<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy telescope_ncpu = value" aria-label="Copy telescope_ncpu = 1 to clipboard" data-copy="telescope_ncpu = 1">telescope_ncpu</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>1</code></td>
+<td class="ox-p-desc">source value; telescope 1.0.3 takes an integer (&quot;equivalent to adding n<br>non-unique reads&quot;)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy telescope_theta_prior = value" aria-label="Copy telescope_theta_prior = 200000 to clipboard" data-copy="telescope_theta_prior = 200000">telescope_theta_prior</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>200000</code></td>
+<td class="ox-p-desc">source value; telescope 1.0.3 takes an integer (&quot;equivalent to adding n<br>non-unique reads&quot;)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+</tbody>
+</table>
+
+Descriptions are the workflow's own `#` comments from its `[config]` section (and the `[config]` sections of its included modules), surfaced by `oxo-flow info` — no schema file to maintain.
+
+## Workflow graph
+
+<details class="ox-flow-view">
+<summary>Exact rule DAG (multi-route truth — operational view)</summary>
+<div class="ox-dag-card ox-dag-card--wide">
+<a href="/assets/dag/oxo-flow-erv-rules.svg?v=b3143e19c4" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-erv-rules.svg?v=b3143e19c4" alt="oxo-flow-erv rule-level detail" loading="lazy"></a>
+</div>
+</details>
+<details class="ox-flow-view" open>
+<summary>Overview — all modules</summary>
+<div class="ox-dag-card" markdown="1">
+
+<a href="/assets/dag/oxo-flow-erv.svg?v=45d3cfe6ea" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-erv.svg?v=45d3cfe6ea" alt="oxo-flow-erv pipeline overview" loading="lazy"></a>
+
+<p class="ox-dag-caption">figure · oxo-flow-erv — RNA-seq from FASTQ to a comparable ERV expression table.</p>
+
+</div>
+</details>
+
+<p class="ox-dag-note">Read: stations are rules (or module groups); a line is a data dependency; stations without any line are <em>off-track</em> inputs/terminal exports with no dataflow edge; separate groups of lines are independent chains (e.g. a quantifier reading raw reads while the alignment chain runs aside — live: tcasia salmon_quant). The map shows the template DAG; <code>oxo-flow graph --expanded</code> adds one node per sample instance.</p>
+
+The graph is derived at catalog-build time from `oxo-flow graph -f metro` through the adaptive render ladder (`scripts/metro_tiers.py`): each workflow gets the finest metro tier that nf-metro renders while staying readable at site width — rule-level stations for smaller workflows, module-stage or moduleoverview stations for dense ones. Colored transit lines group stations by analysis stage. Wildcard `{sample}` instances expand at run time when sample data is discovered (the runtime view is `oxo-flow graph --expanded`).
 
 ## Scope
 
@@ -113,6 +323,37 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - export_standard
 - squire_map
 - annotation_check
+
+## Fidelity
+
+Ported at upstream `main@77cf1ec` (12 commits after the original `main@02ae748`
+pin). The audit found no ported command that needed changing: `-O`, the SQuIRE
+runtime patch and the four-tool long/QC/subfamily products were already present.
+The one output-schema gap — the aggregation column was named `group` — is fixed
+here to match upstream's `cohort`.
+
+| Upstream rule (Snakemake) | oxo-flow rule | Tool (version) | Notes |
+|---|---|---|---|
+| `fastp` | `alignment::fastp_pe` / `fastp_se` | fastp 0.23.4 | same flags; the port splits paired/single-end and gates on `layout` (upstream branches on `fq2`) |
+| `star_align` | `alignment::star_align_pe` / `star_align_se` | STAR 2.7.7a | same flags; upstream pins `--limitBAMsortRAM` (~39 GB), the port passes it only when `star_limit_bam_sort_ram > 0` |
+| `samtools_sort` | `alignment::samtools_sort` | samtools 1.15 | same `sort -m 2G` + index in one rule |
+| `gene_counts` | `alignment::featurecounts_pe` / `featurecounts_se` | subread 2.0.1 | same flags incl. `-O` (upstream `44a6673`); `-p` only for paired-end, `-s 0` explicit |
+| `build_locus_gtf` | `annotation::build_locus_gtf` | python 3.10 | family filter instead of the 550-name dictionary (see Deviations); one rmsk fragment = one locus |
+| `build_full_locus_map` | `annotation::build_full_locus_map` | python 3.10 | identical |
+| `squire_clean_folder` | `annotation::squire_clean_folder` | python 3.10 | identical |
+| `annotation_check` | — | — | diagnostic overlap report over the private provirus GTF; not ported (the port does not depend on that GTF) |
+| `ervmap_import` | `ervmap::ervmap_normalize` | python 3.10 | port computes ERVmap instead of importing; same normalized provirus table with subfamily |
+| `ervmap_provirus_map` | `annotation::ervmap_annotate` | python 3.10 | max-overlap assignment to rmsk fragments instead of the private `int_model` catalog |
+| — (new) | `annotation::ervmap_bed_sorted` | bedtools 2.31.1 | contig-name guard + BED sort into BAM order |
+| `telescope_assign` | `telescope::telescope_assign` | telescope 1.0.3 + samtools 1.18 | identical command |
+| `tetranscripts_locus` | `tetranscripts::tetranscripts_count` | TEtranscripts 2.2.3 | identical command |
+| `squire_count` | `squire::squire_count` | SQuIRE 0.9.9.92 | same `Count` call on the same clean_folder; conda instead of the container; `squire_patch` mirrors the shipped upstream patch (`6adb30e`) |
+| `aggregate_shard` + `aggregate_expression` | `aggregate::aggregate_sample` + `merge_aggregate` | python 3.10 | port shards per sample (finer than the upstream per-cohort shard), then merges; both write the upstream `cohort` column |
+| `export_standard` | — | — | excluded; the unified long table is the deliverable. Upstream's Telescope subfamily CSV (`73fbced`) matches the telescope subfamily rows already present in that long table |
+| `merge_gene_counts` / `compute_gene_factors` | — | — | excluded; gene counts stay per sample. Upstream's per-cohort median-ratio factors (`3a153c2`) belong to this excluded layer |
+| `import_external_gene_counts` | — | — | excluded (needs precomputed cohort matrices) |
+| `squire_map` | — | — | excluded (would rebuild a STAR index per sample) |
+| `rule all` | — (DAG targets) | — | every output above is a default target of the chained DAG |
 
 ## Links
 

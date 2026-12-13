@@ -11,7 +11,9 @@ charter: what it must do, the rules it operates under, and how to run it.
    source of truth) is live-tested automatically — no repo is tested only
    when someone remembers.
 2. **Honest verdicts**: a live test is a complete run of the workflow's full
-   computation on real (simulated, tiny) data. Cached "up-to-date" greens do
+   computation on real (simulated, tiny) data. A verdict is operational: it
+   becomes a ✔ Live-tested rating only when the surface-bound evidence pair is
+   committed to the workflow repository and accepted by the fleet. Cached "up-to-date" greens do
    not count as verification; full re-runs use `--rerun`.
 3. **Cadence**: a repo or engine change triggers a run immediately; with no
    changes, a full re-verification at most once per month (configurable).

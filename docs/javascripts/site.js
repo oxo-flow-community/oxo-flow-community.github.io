@@ -22,6 +22,7 @@
         { label: "Fleet status", href: "/status/" },
         { label: "Architecture", href: "/about/architecture/" },
         { label: "Operations", href: "/about/operations/" },
+        { label: "Bench fleet", href: "/about/bench-fleet/" },
         { label: "Audits", href: "/about/audits/" },
         {
           label: "Report an issue",

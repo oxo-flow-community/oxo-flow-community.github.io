@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="454" height="450" viewBox="-20 0 494 450" style="color-scheme: light" role="img"><title>oxo-flow-erv workflow DAG</title>
+<defs>
+</defs>
+<metadata id="diagram-manifest" data-schema-version="1.0"><![CDATA[{"groups":[{"color":"#54A24B","id":"align","label":"Alignment"},{"color":"#72B7B2","id":"annotate","label":"Annotation"},{"color":"#79706E","id":"generic","label":"Analysis"}],"height":450,"match":{"flags":"i","target":"fqProcessName","type":"regex"},"nodes":[{"groups":["align"],"h":10.0,"id":"g_alignment_align","label":"Alignment","patterns":[],"r":5.0,"rx":5.0,"w":10.0,"x":80.0,"y":120.0},{"groups":["annotate"],"h":10.0,"id":"g_annotation_annotate","label":"Annotation","patterns":[],"r":5.0,"rx":5.0,"w":10.0,"x":80.0,"y":184.0},{"groups":["annotate","generic"],"h":14.0,"id":"g_ervmap_align","label":"Ervmap","patterns":[],"r":5.0,"rx":5.0,"w":10.0,"x":259.5,"y":306.0},{"groups":["align","annotate","generic"],"h":18.0,"id":"g_telescope_generic","label":"Telescope","patterns":[],"r":5.0,"rx":5.0,"w":10.0,"x":259.5,"y":124.0},{"groups":["align","annotate","generic"],"h":18.0,"id":"g_tetranscripts_generic","label":"Tetranscripts","patterns":[],"r":5.0,"rx":5.0,"w":10.0,"x":259.5,"y":184.0},{"groups":["align","annotate","generic"],"h":18.0,"id":"g_squire_generic","label":"Squire","patterns":[],"r":5.0,"rx":5.0,"w":10.0,"x":259.5,"y":244.0},{"groups":["annotate","generic"],"h":14.0,"id":"g_aggregate_generic","label":"Aggregate","patterns":[],"r":5.0,"rx":5.0,"w":10.0,"x":394.0,"y":186.0}],"regions":[],"title":"","version":"1.0","width":454}]]></metadata>
+<style>.nf-metro-bg { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }
+.nf-metro-title { fill: var(--nfm-map-title-color, light-dark(#111111, #ffffff)); }
+.nf-metro-station-label { fill: var(--nfm-map-label-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-section-box { fill: var(--nfm-map-section-fill, light-dark(#ededed, #373737)); stroke: var(--nfm-map-section-stroke, light-dark(#e6e6e6, #595959)); }
+.nf-metro-section-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-underline { stroke: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-legend-bg { fill: var(--nfm-map-legend-bg, light-dark(rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.3))); }
+.nf-metro-legend-text { fill: var(--nfm-map-legend-text-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-marker-stroke { stroke: var(--nfm-map-marker-stroke, light-dark(#333333, #f0f0f0)); }
+.nf-metro-label-halo { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); stroke: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }</style>
+<rect x="0" y="0" width="454" height="450" fill="#f5f5f5" class="nf-metro-bg" />
+<path d="M259.5,308.0 L313.5,308.0 Q323.5,308.0,325.92535625036334,298.29857499854666 L351.07464374963666,197.70142500145332 Q353.5,188.0,363.5,188.0 L394.0,188.0" stroke="#79706E" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-generic" data-line-id="generic" />
+<path d="M259.5,248.0 L313.5,248.0 Q323.5,248.0,327.9721359549996,239.05572809000085 L349.0278640450004,196.94427190999915 Q353.5,188.0,363.5,188.0 L394.0,188.0" stroke="#79706E" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-generic" data-line-id="generic" />
+<path d="M259.5,128.0 L313.5,128.0 Q323.5,128.0,327.9721359549996,136.94427190999915 L349.0278640450004,179.05572809000085 Q353.5,188.0,363.5,188.0 L394.0,188.0" stroke="#79706E" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-generic" data-line-id="generic" />
+<path d="M259.5,188.0 L394.0,188.0" stroke="#79706E" stroke-width="3.0" stroke-linecap="round" class="metro-line-generic" data-line-id="generic" />
+<path d="M80.0,184.0 L394.0,184.0" stroke="#72B7B2" stroke-width="3.0" stroke-linecap="round" class="metro-line-annotate" data-line-id="annotate" />
+<path d="M80.0,184.0 L115.0,184.0 Q125.0,184.0,127.42535625036334,193.70142500145332 L152.57464374963666,294.29857499854666 Q155.0,304.0,165.0,304.0 L259.5,304.0" stroke="#72B7B2" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-annotate" data-line-id="annotate" />
+<path d="M80.0,184.0 L115.0,184.0 Q125.0,184.0,129.47213595499957,192.94427190999915 L150.52786404500043,235.05572809000085 Q155.0,244.0,165.0,244.0 L259.5,244.0" stroke="#72B7B2" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-annotate" data-line-id="annotate" />
+<path d="M80.0,184.0 L115.0,184.0 Q125.0,184.0,129.47213595499957,175.05572809000085 L150.52786404500043,132.94427190999915 Q155.0,124.0,165.0,124.0 L259.5,124.0" stroke="#72B7B2" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-annotate" data-line-id="annotate" />
+<path d="M80.0,184.0 L259.5,184.0" stroke="#72B7B2" stroke-width="3.0" stroke-linecap="round" class="metro-line-annotate" data-line-id="annotate" />
+<path d="M80.0,120.0 L110.5,120.0 Q120.5,120.0,122.92535625036334,129.70142500145332 L148.07464374963666,230.29857499854668 Q150.5,240.0,160.5,240.0 L259.5,240.0" stroke="#54A24B" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-align" data-line-id="align" />
+<path d="M80.0,120.0 L259.5,120.0" stroke="#54A24B" stroke-width="3.0" stroke-linecap="round" class="metro-line-align" data-line-id="align" />
+<path d="M80.0,120.0 L110.5,120.0 Q120.5,120.0,124.97213595499957,128.94427190999915 L146.02786404500043,171.05572809000085 Q150.5,180.0,160.5,180.0 L259.5,180.0" stroke="#54A24B" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-align" data-line-id="align" />
+<g class="nf-metro-station-group" data-node-id="g_alignment_align" data-node-cx="80.0" data-node-cy="120.0" data-node-r="5.0" data-node-groups="align" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="75.0" y="115.0" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="g_alignment_align" data-station-lines="align" data-station-label="Alignment" />
+</g>
+<g class="nf-metro-station-group" data-node-id="g_annotation_annotate" data-node-cx="80.0" data-node-cy="184.0" data-node-r="5.0" data-node-groups="annotate" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="75.0" y="179.0" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="g_annotation_annotate" data-station-lines="annotate" data-station-label="Annotation" />
+</g>
+<g class="nf-metro-station-group" data-node-id="g_ervmap_align" data-node-cx="259.5" data-node-cy="306.0" data-node-r="5.0" data-node-groups="annotate,generic" data-node-w="10.0" data-node-h="14.0" data-node-rx="5.0">
+<rect x="254.5" y="299.0" width="10.0" height="14.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="g_ervmap_align" data-station-lines="annotate,generic" data-station-label="Ervmap" />
+</g>
+<g class="nf-metro-station-group" data-node-id="g_telescope_generic" data-node-cx="259.5" data-node-cy="124.0" data-node-r="5.0" data-node-groups="align,annotate,generic" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="254.5" y="115.0" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="g_telescope_generic" data-station-lines="align,annotate,generic" data-station-label="Telescope" />
+</g>
+<g class="nf-metro-station-group" data-node-id="g_tetranscripts_generic" data-node-cx="259.5" data-node-cy="184.0" data-node-r="5.0" data-node-groups="align,annotate,generic" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="254.5" y="175.0" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="g_tetranscripts_generic" data-station-lines="align,annotate,generic" data-station-label="Tetranscripts" />
+</g>
+<g class="nf-metro-station-group" data-node-id="g_squire_generic" data-node-cx="259.5" data-node-cy="244.0" data-node-r="5.0" data-node-groups="align,annotate,generic" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="254.5" y="235.0" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="g_squire_generic" data-station-lines="align,annotate,generic" data-station-label="Squire" />
+</g>
+<g class="nf-metro-station-group" data-node-id="g_aggregate_generic" data-node-cx="394.0" data-node-cy="186.0" data-node-r="5.0" data-node-groups="annotate,generic" data-node-w="10.0" data-node-h="14.0" data-node-rx="5.0">
+<rect x="389.0" y="179.0" width="10.0" height="14.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="g_aggregate_generic" data-station-lines="annotate,generic" data-station-label="Aggregate" />
+</g>
+<text x="80.0" y="131.0" font-size="13.0" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">Alignment</text>
+<text x="80.0" y="131.0" font-size="13.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="g_alignment_align" class="nf-metro-station-label">Alignment</text>
+<text x="80.0" y="195.0" font-size="13.0" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">Annotation</text>
+<text x="80.0" y="195.0" font-size="13.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="g_annotation_annotate" class="nf-metro-station-label">Annotation</text>
+<text x="259.5" y="106.0" font-size="13.0" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Telescope</text>
+<text x="259.5" y="106.0" font-size="13.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="g_telescope_generic" class="nf-metro-station-label">Telescope</text>
+<text x="259.5" y="166.0" font-size="13.0" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Tetranscripts</text>
+<text x="259.5" y="166.0" font-size="13.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="g_tetranscripts_generic" class="nf-metro-station-label">Tetranscripts</text>
+<text x="259.5" y="226.0" font-size="13.0" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Squire</text>
+<text x="259.5" y="226.0" font-size="13.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="g_squire_generic" class="nf-metro-station-label">Squire</text>
+<text x="259.5" y="290.0" font-size="13.0" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Ervmap</text>
+<text x="259.5" y="290.0" font-size="13.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="g_ervmap_align" class="nf-metro-station-label">Ervmap</text>
+<text x="394.0" y="199.0" font-size="13.0" fill="#f5f5f5" stroke="#f5f5f5" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">Aggregate</text>
+<text x="394.0" y="199.0" font-size="13.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="g_aggregate_generic" class="nf-metro-station-label">Aggregate</text>
+<rect x="60.0" y="330.0" width="137.0" height="96.0" rx="6" ry="6" fill="rgba(255, 255, 255, 0.8)" class="nf-metro-legend-bg" />
+<path d="M72.0,354.0 L96.0,354.0" stroke="#54A24B" stroke-width="3.0" stroke-linecap="round" />
+<text x="108.0" y="354.0" font-size="14.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Alignment</text>
+<path d="M72.0,378.0 L96.0,378.0" stroke="#72B7B2" stroke-width="3.0" stroke-linecap="round" />
+<text x="108.0" y="378.0" font-size="14.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Annotation</text>
+<path d="M72.0,402.0 L96.0,402.0" stroke="#79706E" stroke-width="3.0" stroke-linecap="round" />
+<text x="108.0" y="402.0" font-size="14.0" fill="#333333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Analysis</text>
+<text x="424.0" y="442.0" font-size="8" fill="rgba(150, 150, 150, 0.6)" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="end">created with nf-metro v1.1.0</text>
+</svg>
