@@ -61,7 +61,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-snparcher` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-snparcher@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-snparcher` clones the repo into `./oxo-flow-snparcher`, then `oxo-flow dry-run oxo-flow-snparcher/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-snparcher` clones the repo into `./oxo-flow-snparcher`, then `oxo-flow dry-run oxo-flow-snparcher/main.oxoflow` previews it. If `./oxo-flow-snparcher` already exists, reuse it and run only the dry-run command.
 
 
 Set your reference genome as shown; preview with `oxo-flow dry-run oxo-flow-snparcher/main.oxoflow`.

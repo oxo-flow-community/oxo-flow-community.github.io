@@ -926,7 +926,9 @@ def run_cmd(p: dict) -> str:
             f"Previews from a local clone: `oxo-flow pull gh:{slug}` clones the "
             f"repo into `./{name}`, then `oxo-flow dry-run {name}/{wf}` plans it "
             "without executing any rule. This entry has no full-run quickstart — "
-            "running it needs the data and references under Requirements.",
+            "running it needs the data and references under Requirements. If "
+            f"`./{name}` already exists, skip the pull and re-run only the "
+            "dry-run line.",
         ])
     cmd = f"oxo-flow run gh:{slug}" + (f" {argtail}" if argtail else "")
     return "\n".join([
@@ -943,7 +945,8 @@ def run_cmd(p: dict) -> str:
         f"`gh:{slug}@<branch-or-tag>`.",
         "",
         f"Preview the plan first: `oxo-flow pull gh:{slug}` clones the repo "
-        f"into `./{name}`, then `oxo-flow dry-run {name}/{wf}` previews it.",
+        f"into `./{name}`, then `oxo-flow dry-run {name}/{wf}` previews it. If "
+        f"`./{name}` already exists, reuse it and run only the dry-run command.",
     ])
 
 

@@ -64,7 +64,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-clindet` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:WangLabCSU/oxo-flow-clindet@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:WangLabCSU/oxo-flow-clindet` clones the repo into `./oxo-flow-clindet`, then `oxo-flow dry-run oxo-flow-clindet/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:WangLabCSU/oxo-flow-clindet` clones the repo into `./oxo-flow-clindet`, then `oxo-flow dry-run oxo-flow-clindet/main.oxoflow` previews it. If `./oxo-flow-clindet` already exists, reuse it and run only the dry-run command.
 
 
 Needs clinical sequencing inputs — see Requirements.

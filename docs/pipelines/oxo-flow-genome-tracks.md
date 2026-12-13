@@ -59,7 +59,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-genome-tracks` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-genome-tracks@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-genome-tracks` clones the repo into `./oxo-flow-genome-tracks`, then `oxo-flow dry-run oxo-flow-genome-tracks/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-genome-tracks` clones the repo into `./oxo-flow-genome-tracks`, then `oxo-flow dry-run oxo-flow-genome-tracks/main.oxoflow` previews it. If `./oxo-flow-genome-tracks` already exists, reuse it and run only the dry-run command.
 
 
 Lightweight; `--samples first:1` keeps the first run small.

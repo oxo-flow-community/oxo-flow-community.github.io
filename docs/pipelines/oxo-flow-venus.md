@@ -42,7 +42,7 @@ oxo-flow dry-run oxo-flow-venus/venus.oxoflow
 
 Install the engine first (see [Installation](#installation)); the pull step clones the workflow.
 
-Previews from a local clone: `oxo-flow pull gh:WangLabCSU/oxo-flow-venus` clones the repo into `./oxo-flow-venus`, then `oxo-flow dry-run oxo-flow-venus/venus.oxoflow` plans it without executing any rule. This entry has no full-run quickstart — running it needs the data and references under Requirements.
+Previews from a local clone: `oxo-flow pull gh:WangLabCSU/oxo-flow-venus` clones the repo into `./oxo-flow-venus`, then `oxo-flow dry-run oxo-flow-venus/venus.oxoflow` plans it without executing any rule. This entry has no full-run quickstart — running it needs the data and references under Requirements. If `./oxo-flow-venus` already exists, skip the pull and re-run only the dry-run line.
 
 
 Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheets). Dry-run validates the DAG without compute; committed `tests/` parse and cross-check the shipped workflow fragments and pixi environments.

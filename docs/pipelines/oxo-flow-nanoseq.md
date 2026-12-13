@@ -64,7 +64,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-nanoseq` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-nanoseq@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-nanoseq` clones the repo into `./oxo-flow-nanoseq`, then `oxo-flow dry-run oxo-flow-nanoseq/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-nanoseq` clones the repo into `./oxo-flow-nanoseq`, then `oxo-flow dry-run oxo-flow-nanoseq/main.oxoflow` previews it. If `./oxo-flow-nanoseq` already exists, reuse it and run only the dry-run command.
 
 
 Default path is the DNA protocol with all gated branches off (matching upstream); `protocol=cDNA skip_bigwig=true` switches to the transcriptome path (see README).

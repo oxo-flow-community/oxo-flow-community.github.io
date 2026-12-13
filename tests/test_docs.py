@@ -258,3 +258,12 @@ def test_live_rating_and_bench_verdicts_are_distinguished():
     assert "not the live-tested rating" in js
     assert 'id="ox-stat-bench"' in catalog
     assert "live evidence" in js
+
+
+def test_pipeline_pages_have_no_removed_sample_flag():
+    import re
+    for page in sorted(pathlib.Path("docs/pipelines").glob("*.md")):
+        if page.name == "index.md":
+            continue
+        text = page.read_text()
+        assert not re.search(r"oxo-flow[^\n]*--sample(?!s|_)", text), page

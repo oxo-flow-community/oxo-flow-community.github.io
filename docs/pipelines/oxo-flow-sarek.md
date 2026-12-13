@@ -60,7 +60,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-sarek` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-sarek@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-sarek` clones the repo into `./oxo-flow-sarek`, then `oxo-flow dry-run oxo-flow-sarek/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-sarek` clones the repo into `./oxo-flow-sarek`, then `oxo-flow dry-run oxo-flow-sarek/main.oxoflow` previews it. If `./oxo-flow-sarek` already exists, reuse it and run only the dry-run command.
 
 
 Point the `[config]` fasta / bwa_index / dbsnp / known_indels paths at your GRCh38 bundle and place reads as `raw/<sample>_R1.fastq.gz` / `_R2.fastq.gz`; `oxo-flow dry-run oxo-flow-sarek/main.oxoflow` previews the plan.

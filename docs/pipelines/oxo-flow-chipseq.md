@@ -60,7 +60,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-chipseq` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-chipseq@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-chipseq` clones the repo into `./oxo-flow-chipseq`, then `oxo-flow dry-run oxo-flow-chipseq/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-chipseq` clones the repo into `./oxo-flow-chipseq`, then `oxo-flow dry-run oxo-flow-chipseq/main.oxoflow` previews it. If `./oxo-flow-chipseq` already exists, reuse it and run only the dry-run command.
 
 
 Runs the default path on the shipped fixtures — about 153 instances (212-rule DAG; 59 rules gated off). Multi-antibody runs: `oxo-flow run gh:oxo-flow-community/oxo-flow-chipseq --profile multi_antibody` (consensus chain once per antibody). Preview with `oxo-flow dry-run oxo-flow-chipseq/main.oxoflow`.

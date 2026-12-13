@@ -58,7 +58,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-mixscape` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-mixscape@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-mixscape` clones the repo into `./oxo-flow-mixscape`, then `oxo-flow dry-run oxo-flow-mixscape/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-mixscape` clones the repo into `./oxo-flow-mixscape`, then `oxo-flow dry-run oxo-flow-mixscape/main.oxoflow` previews it. If `./oxo-flow-mixscape` already exists, reuse it and run only the dry-run command.
 
 
 Point `data_dir=` and `annotation=` at your inputs (see README); the shipped fixtures preview the plan.

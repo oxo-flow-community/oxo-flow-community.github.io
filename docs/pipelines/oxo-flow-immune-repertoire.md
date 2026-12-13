@@ -42,7 +42,7 @@ oxo-flow dry-run oxo-flow-immune-repertoire/main.oxoflow
 
 Install the engine first (see [Installation](#installation)); the pull step clones the workflow.
 
-Previews from a local clone: `oxo-flow pull gh:oxo-flow-community/oxo-flow-immune-repertoire` clones the repo into `./oxo-flow-immune-repertoire`, then `oxo-flow dry-run oxo-flow-immune-repertoire/main.oxoflow` plans it without executing any rule. This entry has no full-run quickstart — running it needs the data and references under Requirements.
+Previews from a local clone: `oxo-flow pull gh:oxo-flow-community/oxo-flow-immune-repertoire` clones the repo into `./oxo-flow-immune-repertoire`, then `oxo-flow dry-run oxo-flow-immune-repertoire/main.oxoflow` plans it without executing any rule. This entry has no full-run quickstart — running it needs the data and references under Requirements. If `./oxo-flow-immune-repertoire` already exists, skip the pull and re-run only the dry-run line.
 
 
 Data-gated: MiXCR/TRUST4 need BAM inputs and the TRUST4 reference FASTAs (hg38_bcrtcr.fa, human_IMGT+C.fa, not committed). Dry-run works against the committed manifests; the shard variant demonstrates the production layout.

@@ -62,7 +62,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-rnaseq` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-rnaseq@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-rnaseq` clones the repo into `./oxo-flow-rnaseq`, then `oxo-flow dry-run oxo-flow-rnaseq/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-rnaseq` clones the repo into `./oxo-flow-rnaseq`, then `oxo-flow dry-run oxo-flow-rnaseq/main.oxoflow` previews it. If `./oxo-flow-rnaseq` already exists, reuse it and run only the dry-run command.
 
 
 The default config ships with `test/fixtures/` so the plan previews with no data; a real run needs your reads plus the reference artifacts under Requirements (STAR index, GTF, transcriptome, gene BED, chrom.sizes). Preview first: `oxo-flow dry-run oxo-flow-rnaseq/main.oxoflow --samples first:1`.

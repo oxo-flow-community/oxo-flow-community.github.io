@@ -60,7 +60,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-eager` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-eager@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-eager` clones the repo into `./oxo-flow-eager`, then `oxo-flow dry-run oxo-flow-eager/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-eager` clones the repo into `./oxo-flow-eager`, then `oxo-flow dry-run oxo-flow-eager/main.oxoflow` previews it. If `./oxo-flow-eager` already exists, reuse it and run only the dry-run command.
 
 
 Needs reference genome and reads — see Requirements.

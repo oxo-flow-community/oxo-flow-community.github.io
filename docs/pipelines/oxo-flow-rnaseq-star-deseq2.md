@@ -60,7 +60,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-rnaseq-star-deseq2` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-rnaseq-star-deseq2@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-rnaseq-star-deseq2` clones the repo into `./oxo-flow-rnaseq-star-deseq2`, then `oxo-flow dry-run oxo-flow-rnaseq-star-deseq2/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-rnaseq-star-deseq2` clones the repo into `./oxo-flow-rnaseq-star-deseq2`, then `oxo-flow dry-run oxo-flow-rnaseq-star-deseq2/main.oxoflow` previews it. If `./oxo-flow-rnaseq-star-deseq2` already exists, reuse it and run only the dry-run command.
 
 
 Needs reference genome, annotation and reads — see Requirements.

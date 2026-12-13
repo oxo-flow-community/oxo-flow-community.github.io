@@ -59,7 +59,7 @@ Install the engine first (see [Installation](#installation)); the command fetche
 
 Runs straight from the catalog — `oxo-flow` checks the repo out under `.oxo-flow/repos/oxo-flow-enrichment` and keeps outputs/checkpoints in the current directory, no manual clone. Pin a revision with `gh:oxo-flow-community/oxo-flow-enrichment@<branch-or-tag>`.
 
-Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-enrichment` clones the repo into `./oxo-flow-enrichment`, then `oxo-flow dry-run oxo-flow-enrichment/main.oxoflow` previews it.
+Preview the plan first: `oxo-flow pull gh:oxo-flow-community/oxo-flow-enrichment` clones the repo into `./oxo-flow-enrichment`, then `oxo-flow dry-run oxo-flow-enrichment/main.oxoflow` previews it. If `./oxo-flow-enrichment` already exists, reuse it and run only the dry-run command.
 
 
 Needs ATAC peak / BAM inputs — see Requirements.
