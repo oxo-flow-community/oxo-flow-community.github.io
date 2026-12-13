@@ -1,3 +1,7 @@
+---
+description: "The automated live-test fleet: charter, protocol, and runbook for executing every catalog workflow end-to-end on the bench server."
+---
+
 # The bench fleet — charter, protocol, and runbook
 
 The automated live-test fleet runs every catalog workflow end-to-end on the
