@@ -488,6 +488,50 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     assert f"BENCH_HOME={bench}" in line
 
 
+def test_autolaunch_slurm_mode_wiring(tmp_path):
+    """BENCH_LAUNCH_MODE=slurm must launch the engine as the driver with
+    --profile <name> and no --skip-env-setup / budget flags, and materialize
+    the [cluster] profile in the repo checkout."""
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text("#!/bin/bash\nexit 0\n")
+    engine.chmod(0o755)
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+    (shim / "timeout").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               BENCH_LAUNCH_MODE="slurm",
+               BENCH_LAUNCH_ARGS="--max-threads 24",
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    out = proc.stdout
+    assert "--profile bench-slurm" in out
+    assert "--skip-env-setup" not in out
+    assert "--max-threads 24" not in out  # budget flags are inert in slurm mode
+
+
+def test_ensure_slurm_profile_materialized():
+    """The slurm profile block is operator-side and matches the engine's
+    [cluster] schema shape (backend/partition/walltime/max_submitted/
+    extra_args)."""
+    text = (BENCH_HOST / "autolaunch.sh").read_text()
+    for key in ("backend = \"slurm\"", "partition =",
+                "walltime =", "max_submitted =", "extra_args = [\"--nodelist="):
+        assert key in text
+
+
 def test_autolaunch_env_gate(tmp_path):
     """--skip-env-setup is appended only when the engine reports every
     environment ready; a not-ready repo is skipped this tick (the hourly
