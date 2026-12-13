@@ -172,7 +172,9 @@
     const total = entries.length;
     const parts = [
       '<span class="ox-fleet-label">Catalog checks</span>',
-      `<span class="ox-fleet-badge ox-fleet-badge--ok">✔ ${ok}/${total} passing</span>`,
+      `<span class="ox-fleet-badge ox-fleet-badge--ok" ` +
+        `title="daily validate, lint, dry-run and repository CI">` +
+        `✔ ${ok}/${total} passing</span>`,
     ];
     if (bad) {
       parts.push(`<span class="ox-fleet-badge ox-fleet-badge--bad">✘ ${bad} failing</span>`);
