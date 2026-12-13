@@ -537,6 +537,38 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     assert f"BENCH_HOME={bench}" in line
 
 
+def test_autolaunch_single_instance_lock(tmp_path):
+    """A tick that cannot take the lock skips instead of double-planning.
+
+    The env probe can outlive the five-minute period; two overlapping
+    ticks would each plan from the same snapshot and launch the same repo,
+    queueing duplicate engines behind one lane lock.
+    """
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    # The lock is held by another tick: flock -n fails.
+    (shim / "flock").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "flock").chmod(0o755)
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    log_text = (bench / "var" / "log" / "autolaunch.log").read_text()
+    assert "skip: previous autolaunch still running" in log_text
+    assert "launch oxo-flow-thing" not in log_text
+
+
 def test_autolaunch_slurm_mode_wiring(tmp_path):
     """BENCH_LAUNCH_MODE=slurm must launch the engine as the driver with
     --profile <name> and no --skip-env-setup / budget flags, and materialize

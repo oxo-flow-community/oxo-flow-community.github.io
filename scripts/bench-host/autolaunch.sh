@@ -124,6 +124,20 @@ log() {
   else echo "$(date -Is) $(hostname) $*" >>"$LOG"; fi
 }
 
+# Single instance: the env-readiness probe below can take minutes per repo,
+# so a tick can outlive the five-minute cron period. Overlapping ticks plan
+# from the same RUNNING snapshot and launch the same repo twice (observed:
+# duplicate engines queued behind one lane lock). A tick that cannot take
+# the lock skips; the next one replans from fresh state. Dry runs do not
+# lock — they write nothing.
+if [ "$DRY" = 0 ]; then
+  mkdir -p "$BENCH_HOME/var"
+  exec 9>"$BENCH_HOME/var/autolaunch.lock"
+  if command -v flock >/dev/null 2>&1; then
+    flock -n 9 || { log "skip: previous autolaunch still running"; exit 0; }
+  fi
+fi
+
 running_repos() {
   # Count both the lane launcher and the lock holder. A wf-run.sh killed by
   # an operator (or OOM) leaves its flock child running the engine with
