@@ -313,7 +313,7 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
     # nested spec the envs/*.yaml glob does not cover).
     if envs_staged "$repo" \
        || (cd "$RUNS_ROOT/repos/$repo" \
-           && timeout 120 "$ENGINE_BIN" env check "$WF" >/dev/null 2>&1); then
+           && timeout 120 "$ENGINE_BIN" env check "$WF" >/dev/null 2>&1) 9>&-; then
       # In slurm mode env setup never runs on the cluster path anyway.
       [ "$LAUNCH_MODE" = "slurm" ] || ARGS="$ARGS --skip-env-setup"
     else
