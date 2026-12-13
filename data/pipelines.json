@@ -4352,10 +4352,11 @@
   "license": "Apache-2.0",
   "quickstart": "oxo-flow dry-run venus.oxoflow",
   "quickstart_note": "Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheets). Dry-run validates the DAG without compute; committed `tests/` parse and cross-check the shipped workflow fragments and pixi environments.",
+  "compute": "up to 22 threads / 64 GB per rule (ascat_paired); 16 threads / 64 GB for bwa_mem2, star_align, scrna_count and ampliconsuite; whole-cohort runs need the full WGS/WES + RNA FASTQ set and GB-to-TB scratch under .oxo-flow/",
   "repo_head": {
-   "sha": "488b8d7d49840bbce7ae07bd638f672dadcd009c",
+   "sha": "76198da2463c51bb2e00ff29656dbffe07319238",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-13"
  }
 ]
