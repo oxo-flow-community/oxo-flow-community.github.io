@@ -6405,7 +6405,7 @@
    },
    {
     "default": "",
-    "description": "Multi-panel targeted sequencing: a TSV manifest with a `panel<TAB>bed`\nheader and one row per panel (Phase 3 replaces upstream's comma-separated\n--target_regions_file list, whose variable length oxo-flow's static rule\noutputs cannot express). Panel names are unique, use only letters, digits,\n'.', '_' and '-', and become the per-panel file labels; each BED must exist\nand be non-empty. Requires run_targeted_sequencing = true and excludes\ntarget_regions_file. Per-panel files are published under\nresults/targeted/panels/<stage>/<sample>/ and aggregated into declared\ndirectory/metrics outputs (see README deviations). Never silently dropped:\nconfig_guard rejects a missing/empty BED or a duplicate/colliding name.",
+    "description": "QualiMap BamQC target regions (upstream: --bamqc_regions_file, default\nempty): a GFF or BED file passed to QualiMap as --gff for coverage stats\nover a region list (e.g. targeted methylation sequencing); requires\nrun_qualimap.",
     "key": "bamqc_regions_file",
     "used_by": [
      "config_guard",
@@ -6642,7 +6642,7 @@
    },
    {
     "default": 0,
-    "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
+    "description": "Ignore methylation in the last n bases of the 3' end of R1 (also used for\nsingle-end reads; upstream --ignore_3prime_r1, default 0).",
     "key": "ignore_3prime_r1",
     "used_by": [
      "bismark_methylationextractor",
@@ -6654,7 +6654,7 @@
    },
    {
     "default": "",
-    "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
+    "description": "Ignore methylation in the last n bases of the 3' end of R2 (upstream\n--ignore_3prime_r2). Empty means auto: 0 with a trimming preset,\nthree_prime_clip_r2 or --rrbs, else 2; set a number to override, 0 disables.",
     "key": "ignore_3prime_r2",
     "used_by": [
      "bismark_methylationextractor",
@@ -6681,7 +6681,7 @@
    },
    {
     "default": 0,
-    "description": "Merged (--comprehensive) methylation-call files instead of the per-strand\nsplit files (upstream default false; both variants are ported as separate\ngated rules because oxo-flow validates every declared output).",
+    "description": "Ignore methylation in the first n bases of the 5' end of R1 (also used for\nsingle-end reads; upstream --ignore_r1, default 0).",
     "key": "ignore_r1",
     "used_by": [
      "bismark_methylationextractor",
@@ -6785,7 +6785,7 @@
    },
    {
     "default": false,
-    "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
+    "description": "Allow soft-clipping with Bismark --local (upstream --local_alignment;\ndisables the combined index and cannot be combined with relax_mismatches\nfor the bismark aligner).",
     "key": "local_alignment",
     "used_by": [
      "bismark_align",
@@ -6797,7 +6797,7 @@
    },
    {
     "default": "",
-    "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
+    "description": "Maximum insert size for valid paired-end alignments (upstream --maxins,\npaired-end only; empty = no flag, Bismark default 500; em_seq forces 1000).",
     "key": "maxins",
     "used_by": [
      "bismark_align",
@@ -6822,7 +6822,7 @@
    },
    {
     "default": "",
-    "description": "Merged (--comprehensive) methylation-call files instead of the per-strand\nsplit files (upstream default false; both variants are ported as separate\ngated rules because oxo-flow validates every declared output).",
+    "description": "Minimum read coverage (in fold coverage) required to report a methylation\ncall in Bismark's methylation extractor (upstream --meth_cutoff; empty =\nno flag).",
     "key": "meth_cutoff",
     "used_by": [
      "bismark_methylationextractor",
@@ -6888,7 +6888,7 @@
    },
    {
     "default": "",
-    "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
+    "description": "Minimum insert size for valid paired-end alignments (upstream --minins,\npaired-end only; empty = no flag, Bismark default 0).",
     "key": "minins",
     "used_by": [
      "bismark_align",
@@ -6923,7 +6923,7 @@
    },
    {
     "default": true,
-    "description": "Merged (--comprehensive) methylation-call files instead of the per-strand\nsplit files (upstream default false; both variants are ported as separate\ngated rules because oxo-flow validates every declared output).",
+    "description": "Ignore read-2 methylation where it overlaps read 1, so overlapping calls\nare not scored twice (upstream --no_overlap, default true; paired-end only).",
     "key": "no_overlap",
     "used_by": [
      "bismark_methylationextractor",
@@ -6955,7 +6955,7 @@
    },
    {
     "default": false,
-    "description": "Tombstone for the upstream-removed SLAM-seq preset. Declared only so\nconfig_guard can fail fast when it is set true; engine 0.35 otherwise\nignores undeclared keys with a warning. Must stay false.",
+    "description": "Align against all four possible strands (upstream --non_directional).\nsingle_cell and zymo set it automatically; only rrbs + non_directional also\npasses it to Trim Galore.",
     "key": "non_directional",
     "used_by": [
      "bismark_align",
@@ -6975,7 +6975,7 @@
    },
    {
     "default": 0.6,
-    "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
+    "description": "Penalty used with relax_mismatches (upstream --num_mismatches, default 0.6;\n0.6 allows about 0.6 x read length).",
     "key": "num_mismatches",
     "used_by": [
      "bismark_align",
@@ -6986,7 +6986,7 @@
    },
    {
     "default": "results",
-    "description": "Input reads directory: raw/<sample>_R1.fastq.gz + _R2.fastq.gz (paired-end).\nThe repo default ships the tiny test fixtures; point this at your data.",
+    "description": "Output directory where the results are saved (upstream: --outdir, default\n\"results\"). Absolute paths are supported; relative paths resolve against\nthe project working directory.",
     "key": "out_dir",
     "used_by": [
      "bcftools_stats",
@@ -7210,7 +7210,7 @@
    },
    {
     "default": false,
-    "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
+    "description": "Relax Bismark's alignment stringency (upstream --relax_mismatches): adds\n--score_min L,0,-<num_mismatches>; cannot be combined with local_alignment\nfor the bismark aligner.",
     "key": "relax_mismatches",
     "used_by": [
      "bismark_align",
@@ -7355,7 +7355,7 @@
    },
    {
     "default": false,
-    "description": "Optional QC branches (upstream params, all off by default)",
+    "description": "Run the targeted-sequencing branch (upstream --run_targeted_sequencing,\ndefault false): filter calls to a target BED or panel manifest, with\noptional CollectHsMetrics and per-panel methylation summaries.",
     "key": "run_targeted_sequencing",
     "used_by": [
      "bedtools_intersect",
@@ -7785,7 +7785,7 @@
    },
    {
     "default": false,
-    "description": "R2 ignore defaults are estimated like upstream 5.0.0: empty means auto\n(0 when Trim Galore already handles that R2 end — clip_r2 /\nthree_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to\noverride; 0 disables the flag.",
+    "description": "Bismark only: pass --unmapped and publish unmapped reads as FASTQ under\nresults/bismark/alignments/unmapped/<sample>/ (upstream --unmapped; also\nworks in 5-Base/TAPS mode; see README deviation 34).",
     "key": "unmapped",
     "used_by": [
      "bismark_align",
@@ -7885,7 +7885,7 @@
    "tier": "spine",
    "stations": 138,
    "is_rule_level": false,
-   "aspect": 0.69
+   "aspect": 0.71
   }
  },
  "oxo-flow-nanoseq": {

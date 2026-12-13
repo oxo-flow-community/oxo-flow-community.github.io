@@ -272,7 +272,7 @@
       "maintainer": "community-team",
       "review": "fidelity",
       "reviewed_at": "2026-12-14",
-      "reviewed_commit": "d3e6621358a11ee6a27cac42e9371639b20cd3e2",
+      "reviewed_commit": "669a7708b4998500515f4684eb6bd517fc80637d",
       "source": {
         "repo": "nf-core/methylseq",
         "url": "https://github.com/nf-core/methylseq",

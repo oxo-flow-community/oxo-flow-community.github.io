@@ -134,7 +134,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy bamqc_regions_file = value" aria-label="Copy bamqc_regions_file =  to clipboard" data-copy="bamqc_regions_file = ">bamqc_regions_file</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">Multi-panel targeted sequencing: a TSV manifest with a <code>panel&lt;TAB&gt;bed</code><br>header and one row per panel (Phase 3 replaces upstream&#x27;s comma-separated<br>--target_regions_file list, whose variable length oxo-flow&#x27;s static rule<br>outputs cannot express). Panel names are unique, use only letters, digits,<br>&#x27;.&#x27;, &#x27;_&#x27; and &#x27;-&#x27;, and become the per-panel file labels; each BED must exist<br>and be non-empty. Requires run_targeted_sequencing = true and excludes<br>target_regions_file. Per-panel files are published under<br>results/targeted/panels/&lt;stage&gt;/&lt;sample&gt;/ and aggregated into declared<br>directory/metrics outputs (see README deviations). Never silently dropped:<br>config_guard rejects a missing/empty BED or a duplicate/colliding name.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">QualiMap BamQC target regions (upstream: --bamqc_regions_file, default<br>empty): a GFF or BED file passed to QualiMap as --gff for coverage stats<br>over a region list (e.g. targeted methylation sequencing); requires<br>run_qualimap.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy bismark_index = value" aria-label="Copy bismark_index =  to clipboard" data-copy="bismark_index = ">bismark_index</button></td>
@@ -242,13 +242,13 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_3prime_r1 = value" aria-label="Copy ignore_3prime_r1 = 0 to clipboard" data-copy="ignore_3prime_r1 = 0">ignore_3prime_r1</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>0</code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Ignore methylation in the last n bases of the 3&#x27; end of R1 (also used for<br>single-end reads; upstream --ignore_3prime_r1, default 0).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_3prime_r2 = value" aria-label="Copy ignore_3prime_r2 =  to clipboard" data-copy="ignore_3prime_r2 = ">ignore_3prime_r2</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Ignore methylation in the last n bases of the 3&#x27; end of R2 (upstream<br>--ignore_3prime_r2). Empty means auto: 0 with a trimming preset,<br>three_prime_clip_r2 or --rrbs, else 2; set a number to override, 0 disables.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_flags = value" aria-label="Copy ignore_flags = false to clipboard" data-copy="ignore_flags = false">ignore_flags</button></td>
@@ -260,7 +260,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_r1 = value" aria-label="Copy ignore_r1 = 0 to clipboard" data-copy="ignore_r1 = 0">ignore_r1</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>0</code></td>
-<td class="ox-p-desc">Merged (--comprehensive) methylation-call files instead of the per-strand<br>split files (upstream default false; both variants are ported as separate<br>gated rules because oxo-flow validates every declared output).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Ignore methylation in the first n bases of the 5&#x27; end of R1 (also used for<br>single-end reads; upstream --ignore_r1, default 0).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ignore_r2 = value" aria-label="Copy ignore_r2 =  to clipboard" data-copy="ignore_r2 = ">ignore_r2</button></td>
@@ -290,13 +290,13 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy local_alignment = value" aria-label="Copy local_alignment = false to clipboard" data-copy="local_alignment = false">local_alignment</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Allow soft-clipping with Bismark --local (upstream --local_alignment;<br>disables the combined index and cannot be combined with relax_mismatches<br>for the bismark aligner).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy maxins = value" aria-label="Copy maxins =  to clipboard" data-copy="maxins = ">maxins</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Maximum insert size for valid paired-end alignments (upstream --maxins,<br>paired-end only; empty = no flag, Bismark default 500; em_seq forces 1000).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy merge_context = value" aria-label="Copy merge_context = false to clipboard" data-copy="merge_context = false">merge_context</button></td>
@@ -308,7 +308,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy meth_cutoff = value" aria-label="Copy meth_cutoff =  to clipboard" data-copy="meth_cutoff = ">meth_cutoff</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">Merged (--comprehensive) methylation-call files instead of the per-strand<br>split files (upstream default false; both variants are ported as separate<br>gated rules because oxo-flow validates every declared output).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Minimum read coverage (in fold coverage) required to report a methylation<br>call in Bismark&#x27;s methylation extractor (upstream --meth_cutoff; empty =<br>no flag).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy methurator_compute_ci = value" aria-label="Copy methurator_compute_ci = false to clipboard" data-copy="methurator_compute_ci = false">methurator_compute_ci</button></td>
@@ -344,7 +344,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy minins = value" aria-label="Copy minins =  to clipboard" data-copy="minins = ">minins</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Minimum insert size for valid paired-end alignments (upstream --minins,<br>paired-end only; empty = no flag, Bismark default 0).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy multiqc_title = value" aria-label="Copy multiqc_title =  to clipboard" data-copy="multiqc_title = ">multiqc_title</button></td>
@@ -362,7 +362,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy no_overlap = value" aria-label="Copy no_overlap = true to clipboard" data-copy="no_overlap = true">no_overlap</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>true</code></td>
-<td class="ox-p-desc">Merged (--comprehensive) methylation-call files instead of the per-strand<br>split files (upstream default false; both variants are ported as separate<br>gated rules because oxo-flow validates every declared output).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Ignore read-2 methylation where it overlaps read 1, so overlapping calls<br>are not scored twice (upstream --no_overlap, default true; paired-end only).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy nomeseq = value" aria-label="Copy nomeseq = false to clipboard" data-copy="nomeseq = false">nomeseq</button></td>
@@ -374,19 +374,19 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy non_directional = value" aria-label="Copy non_directional = false to clipboard" data-copy="non_directional = false">non_directional</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Tombstone for the upstream-removed SLAM-seq preset. Declared only so<br>config_guard can fail fast when it is set true; engine 0.35 otherwise<br>ignores undeclared keys with a warning. Must stay false.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
+<td class="ox-p-desc">Align against all four possible strands (upstream --non_directional).<br>single_cell and zymo set it automatically; only rrbs + non_directional also<br>passes it to Trim Galore.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy num_mismatches = value" aria-label="Copy num_mismatches = 0.6 to clipboard" data-copy="num_mismatches = 0.6">num_mismatches</button></td>
 <td class="ox-p-t"><code>float</code></td>
 <td class="ox-p-d"><code>0.6</code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">Penalty used with relax_mismatches (upstream --num_mismatches, default 0.6;<br>0.6 allows about 0.6 x read length).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy out_dir = value" aria-label="Copy out_dir = results to clipboard" data-copy="out_dir = results">out_dir</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>results</code></td>
-<td class="ox-p-desc">Input reads directory: raw/&lt;sample&gt;_R1.fastq.gz + _R2.fastq.gz (paired-end).<br>The repo default ships the tiny test fixtures; point this at your data.<br><span class="ox-param-usedby">used by <code>125</code> rules</span></td>
+<td class="ox-p-desc">Output directory where the results are saved (upstream: --outdir, default<br>&quot;results&quot;). Absolute paths are supported; relative paths resolve against<br>the project working directory.<br><span class="ox-param-usedby">used by <code>125</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy pbat = value" aria-label="Copy pbat = false to clipboard" data-copy="pbat = false">pbat</button></td>
@@ -428,7 +428,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy relax_mismatches = value" aria-label="Copy relax_mismatches = false to clipboard" data-copy="relax_mismatches = false">relax_mismatches</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
+<td class="ox-p-desc">Relax Bismark&#x27;s alignment stringency (upstream --relax_mismatches): adds<br>--score_min L,0,-&lt;num_mismatches&gt;; cannot be combined with local_alignment<br>for the bismark aligner.<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy rrbs = value" aria-label="Copy rrbs = false to clipboard" data-copy="rrbs = false">rrbs</button></td>
@@ -476,7 +476,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy run_targeted_sequencing = value" aria-label="Copy run_targeted_sequencing = false to clipboard" data-copy="run_targeted_sequencing = false">run_targeted_sequencing</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">Optional QC branches (upstream params, all off by default)<br><span class="ox-param-usedby">used by <code>31</code> rules</span></td>
+<td class="ox-p-desc">Run the targeted-sequencing branch (upstream --run_targeted_sequencing,<br>default false): filter calls to a target BED or panel manifest, with<br>optional CollectHsMetrics and per-panel methylation summaries.<br><span class="ox-param-usedby">used by <code>31</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy single_cell = value" aria-label="Copy single_cell = false to clipboard" data-copy="single_cell = false">single_cell</button></td>
@@ -590,7 +590,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-methylseq
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy unmapped = value" aria-label="Copy unmapped = false to clipboard" data-copy="unmapped = false">unmapped</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">R2 ignore defaults are estimated like upstream 5.0.0: empty means auto<br>(0 when Trim Galore already handles that R2 end — clip_r2 /<br>three_prime_clip_r2, a trimming preset or --rrbs — else 2). Set a number to<br>override; 0 disables the flag.<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
+<td class="ox-p-desc">Bismark only: pass --unmapped and publish unmapped reads as FASTQ under<br>results/bismark/alignments/unmapped/&lt;sample&gt;/ (upstream --unmapped; also<br>works in 5-Base/TAPS mode; see README deviation 34).<br><span class="ox-param-usedby">used by <code>5</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy use_mem2 = value" aria-label="Copy use_mem2 = false to clipboard" data-copy="use_mem2 = false">use_mem2</button></td>
@@ -806,7 +806,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 | BISMARK_ALIGN (5-Base/TAPS) | `bismark_align_5base` | bismark 3.6.0, bwa-mem3 0.18.0 | `--taps --bwamem3` or `--illumina_5base --bwamem3`, `--five_base_index <prefix>` from `refs/Bwamem3Index`, `--genome refs/FastaRef`, `--five_base_baseq` when set, `-p max(2, cpus)`; writes the normal downstream names (the upstream `_bismark_bwamem3_` infix is renamed, see deviations) |
 | BISMARK_COVERAGE2CYTOSINE (5-Base/TAPS) | `bismark_coverage2cytosine_5base` | bismark 3.6.0 | `coverage2cytosine --genome refs/FastaRef` (no Bismark index in this mode); same CpG report + context summary outputs |
 | BWAMEM3 downstream | `methyldackel_*_bwamem3`, `rastair_*_bwamem3`, `rastair2_*_bwamem3`, `samtools_*_bwamem3`, `qualimap_bamqc_bwamem3`, `preseq_lcextrap_bwamem3` | as their upstream tools | final BAM is the deduplicated `*.markdup.sorted.bam` or, with `skip_deduplication`/`rrbs`, `*.sorted.bam`; MethylDackel files use canonical `*.markdup.sorted_*` names in both modes (deviation) |
-| BISMARK_DEDUPLICATE | `bismark_deduplicate` / `bismark_deduplicate_se` | bismark 3.6.0 | identical command plus `--parallel min(cpus, 8)` (5.0.0 BGZF decode/encode threads); `-s`/`-p`; skipped with `skip_deduplication`/`rrbs` like upstream (see Excluded limitations) |
+| BISMARK_DEDUPLICATE | `bismark_deduplicate` / `bismark_deduplicate_se` | bismark 3.6.0 | identical command plus `--parallel min(cpus, 8)` (5.0.0 BGZF decode/encode threads); `-s`/`-p`; skipped with `skip_deduplication`/`rrbs` like upstream (the alignment BAM is staged canonically instead; see deviation 9 and the `bismark_stage_skipdedup` rules) |
 | SAMTOOLS_SORT | `samtools_sort` | samtools 1.25, htslib 1.25 | upstream prefix `${sample}.deduplicated.sorted`; takes the SE deduplicated BAM when the sample is single-end |
 | SAMTOOLS_INDEX | `samtools_index` | samtools 1.25 | identical command |
 | BISMARK_METHYLATIONEXTRACTOR | `bismark_methylationextractor` / `_se` (+ `_comprehensive` variants) | bismark 3.6.0 | identical 5.0.0 command on the deduplicated BAM; no `--multicore`/`--buffer_size`; split `CpG_OT`/`CpG_OB`/... calls by default, merged `*_context_*` files with `comprehensive = true`; R2 ignore auto (0 when Trim Galore handles the end, else 2); `--CX` for `nomeseq`; single-end uses `-s` and drops the R2 flags |
@@ -910,12 +910,17 @@ limitation — never a silent claim of parity:
 8. **`bwa_index` resources** — upstream requests `5.37 x fasta.size()`
    memory dynamically; the port uses a fixed 4 threads / 24G / 24h budget.
 9. **`skip_deduplication`/`rrbs`** — upstream passes the *alignment* BAM
-   downstream when deduplication is skipped, and preseq now runs on the
-   pre-dedup BAM. The port's downstream rules consume the deduplicated BAM,
-   so the bismark and bwa branches require deduplication in this phase
-   (recorded exclusion, not a silent fallback). The R2-ignore auto rule
-   still treats `rrbs` as an R2-handling mode, matching the upstream
-   estimation.
+   downstream when deduplication is skipped, and preseq therefore runs on
+   the pre-dedup BAM. The port publishes a canonical
+   `<sample>...deduplicated.bam` (Bismark) or `<sample>.markdup.sorted.bam`
+   (bwameth/bwamem) symlink to that alignment BAM via
+   `bismark_stage_skipdedup`/`bismark_stage_skipdedup_se` and
+   `bwa_stage_skipdedup`. Extraction, coverage2cytosine, reports,
+   MethylDackel, qualimap, preseq, riker and methurator all consume the same
+   pre-dedup bytes under the deduplicated name, matching upstream's
+   downstream input but not its file name (naming/staging deviation 28).
+   This is not a missing path. The R2-ignore auto rule still treats `rrbs`
+   as an R2-handling mode, matching the upstream estimation.
 10. **MethylDackel `--methylKit`** — the tool emits only `*.methylKit` files
     when the flag is given, so the port runs
     `methyldackel_extract_methylkit` as a separate gated rule in addition to
@@ -947,12 +952,23 @@ limitation — never a silent claim of parity:
     separate Trim Galore rules because the raw/trimmed FastQC outputs are
     conditional; the trimmed-read/report paths are shared and the
     complementary `when` gates select the writer.
-18. **`--unmapped` outputs** — the flag is passed to Bismark, but the
-    unmapped read FASTQ files are not declared/published by the port
-    (pre-existing limitation).
+18. **`--unmapped` outputs** — the flag is passed to Bismark and the
+    `bismark_unmapped`/`bismark_unmapped_se` rules publish the files Bismark
+    writes: paired-end
+    `<sample>_1_val_1.fq.gz_unmapped_reads_1.fq.gz` and
+    `<sample>_2_val_2.fq.gz_unmapped_reads_2.fq.gz`, single-end
+    `<sample>_trimmed.fq.gz_unmapped_reads.fq.gz`, under
+    `results/bismark/alignments/unmapped/<sample>/` (see deviation 34).
+    With zero unmapped reads the per-sample directory is empty, matching
+    upstream's glob that publishes nothing. Applies to the plain
+    bismark/bismark_hisat routes, including 5-Base/TAPS mode.
 19. **rastair 0.8 single-end warning** — upstream 5.0.0 warns that rastair
-    0.8 cannot call single-end TAPS samples; the port does not emit that
-    warning (single-end TAPS is not live-verified).
+    0.8 cannot call single-end TAPS samples. The three rastair 0.8 call
+    rules (`rastair_call_bwameth`, `rastair_call_bwamem`,
+    `rastair_call_bwamem3`) emit the same warning on single-end samples and
+    continue without failing; single-end TAPS users should use
+    `taps_caller = "rastair2"`. The warning branch is asserted in the
+    acceptance suite.
 20. **`taps` does not change `aligner`** — upstream's config default
     `aligner = params.taps ? 'bwamem3' : 'bismark'` is dynamic; oxo-flow
     config values are literal, so `taps = true` alone keeps `bismark`
@@ -979,12 +995,14 @@ limitation — never a silent claim of parity:
     `results/bwamem3/deduplicated/dupblaster/<sample>.markdup.bam` so the
     oxo-flow DAG has a concrete intermediate. The dupblaster
     `sequencing-units`/`spectrum`/PDF outputs are not declared.
-25. **Targeted multi-panel and coverage naming** — multi-panel
-    `--target_regions_file` remains Phase 3 (rejected by config_guard rather
-    than mis-read as one path); single-panel `*.targeted.cov` and
+25. **Targeted panel input and coverage naming** — multi-panel runs use the
+    explicit `target_panels_manifest` TSV instead of upstream's
+    comma-separated `--target_regions_file` list; config_guard rejects a
+    comma list rather than mis-reading it as one path (see deviation 30 for
+    the manifest and output layout). Per-panel files keep the upstream
+    `<source>.<panel>.targeted.*` names; single-panel `*.targeted.cov` and
     `*.targeted.bedGraph` keep the port's canonical sample names, while
-    upstream prefixes them with the input file's basename and (for several
-    panels) the panel label.
+    upstream prefixes them with the input file's basename.
 26. **rastair 2 M-bias report on macOS** — rastair's `QC_report.Rmd` calls
     `zcat`; macOS `/usr/bin/zcat` is BSD and refuses `.gz` files. The rule
     prepends a GNU-compatible `zcat` shim (`gzip -cd`) to PATH for that call,
@@ -1061,7 +1079,7 @@ limitation — never a silent claim of parity:
 
 <details class="ox-evidence" markdown="1"><summary>Verification evidence</summary>
 
-Phase 3 completes the nf-core/methylseq 5.0.0 refresh: riker and methurator QC, methylsieve conversion/M-bias metrics on the whole BAM and on panel/control regions, the general methylation summary with spike-in control alignment, UMI/fgumi deduplication on the Bismark, bwa-meth and bwa-mem/bwa-mem3 routes, multi-panel targeted sequencing with per-panel HsMetrics/MultiQC/methylation summaries, --unmapped publication and canonical staging for skip-deduplication/rrbs. 138 rules; validate/lint/dry-run are green and every new branch was exercised live on the bundled fixtures. PR #17 passed three independent review rounds, including the scientific-correctness fixes for UMI+skip_trimming, UMI+skip-deduplication, riker+targeted, per-panel CHG/CHH classification and absolute out_dir. No surface-bound evidence pair exists for this surface yet, so the rating is Verified, not Live-tested. Excluded: the upstream mouse test_taps dataset (a synthetic C->T fixture exercises the TAPS paths; no upstream-data comparison claimed), riker PDF/RNA/BigWig extras, and methurator's upstream error-ignore policy (the port fails loudly).
+Phase 3 completes the nf-core/methylseq 5.0.0 refresh: riker and methurator QC, methylsieve conversion/M-bias metrics on the whole BAM and on panel/control regions, the general methylation summary with spike-in control alignment, UMI/fgumi deduplication on the Bismark, bwa-meth and bwa-mem/bwa-mem3 routes, multi-panel targeted sequencing with per-panel HsMetrics/MultiQC/methylation summaries, --unmapped publication and canonical staging for skip-deduplication/rrbs. 138 rules; validate/lint/dry-run are green and every new branch was exercised live on the bundled fixtures. The independent review blocked the merge twice on scientific-correctness issues (UMI+skip_trimming, UMI+skip-deduplication, riker+targeted, per-panel CHG/CHH classification and absolute out_dir) and passed only after they were fixed. No surface-bound evidence pair exists for this surface yet, so the rating is Verified, not Live-tested. Excluded: the upstream mouse test_taps dataset (a synthetic C->T fixture exercises the TAPS paths; no upstream-data comparison claimed), riker PDF/RNA/BigWig extras, and methurator's upstream error-ignore policy (the port fails loudly).
 
 </details>
 
