@@ -15,6 +15,9 @@ charter: what it must do, the rules it operates under, and how to run it.
    not count as verification; full re-runs use `--rerun`.
 3. **Cadence**: a repo or engine change triggers a run immediately; with no
    changes, a full re-verification at most once per month (configurable).
+   *Status: the drainer currently re-verifies continuously; the
+   change-triggered scheduler and monthly cap are specified but not yet
+   implemented (tracked as the fleet's next automation PR).*
 4. **Visibility**: verdicts, failing rules, and the engine's own root causes
    are published on the [status page](/status/) with every heartbeat. Fixes
    and their effects are publicly traceable.
@@ -43,7 +46,8 @@ autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
 compute                  wf-run → oxo-node → scheduler step (cu02)
 lane-supervisor (5 min)  parks stalled / 3×same-signature failures
 publish-bench (5 min)    heartbeat: lanes, queue, and the tests table
-on pass                  publish the surface-bound evidence pair (PR) → badge
+on pass                  evidence pair published to a PR (operator-run
+                         today; fleet automation queued) → badge
 ```
 
 Container-dependent repos (rules declaring docker/singularity where those
@@ -59,8 +63,8 @@ at the layer it belongs to:
 | Class | Example fix | Precedent |
 |---|---|---|
 | Fixture/config defaults | align the default cohort with shipped fixtures | oxo-flow-mag #46 |
-| Declared-output contract | declare + publish the directory the consumers require | oxo-flow-mag #47/#48/#50 |
-| Byte-exact linking artifacts | drop unducable directory inputs (depends_on covers ordering) | oxo-flow-mag #49 |
+| Declared-output contract | declare + publish the directory the consumers require | oxo-flow-mag #47/#48 |
+| Byte-exact linking artifacts | drop unducable directory inputs (depends_on covers ordering) | oxo-flow-mag #49/#50 |
 | Backend unavailable | port docker directives to conda env specs | oxo-flow-atacseq #12, oxo-flow-chipseq #17 |
 | Threads over budget | clamp to the node (deviation-commented) | oxo-flow-clindet #22 |
 | Env staging gap | stage the declared specs (store dedupes) | env-prebuild v2 |
