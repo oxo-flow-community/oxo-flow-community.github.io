@@ -107,12 +107,23 @@ def _repo_test(log_path: pathlib.Path) -> dict | None:
     if exit_code is not None:
         entry["exit"] = exit_code
     failed_rule = ""
+    cancelled_rule = ""
     root_cause = ""
     for line in window.splitlines():
         if '"event":"rule_failed"' in line and '"rule":"' in line:
-            failed_rule = line.split('"rule":"', 1)[1].split('"', 1)[0]
+            rule = line.split('"rule":"', 1)[1].split('"', 1)[0]
+            # The root cause is the rule that failed on its own; the rules
+            # a required-rule failure cancels log their own rule_failed
+            # with a signal and arrive last. Reporting the last one names a
+            # victim (bgcflow: copy_custom_* instead of antismash_db_setup).
+            if '"signal":null' in line:
+                failed_rule = rule
+            else:
+                cancelled_rule = rule
         if "Root Cause: " in line:
             root_cause = line.split("Root Cause: ", 1)[1].strip()
+    if not failed_rule:
+        failed_rule = cancelled_rule
     if failed_rule:
         entry["failed_rule"] = failed_rule[:120]
     if root_cause:

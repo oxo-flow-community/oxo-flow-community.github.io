@@ -35,6 +35,26 @@ PASS_LOG = (
     "=== 2026-12-11T05:40:00Z run start: main.oxoflow -j 4 ===\n"
     "=== 2026-12-11T05:42:00Z run end: exit=0 ===\n"
 )
+# A required rule fails, then the engine cancels its dependants (SIGTERM).
+# The cancelled rules log rule_failed last; the heartbeat must name the
+# required rule, not a victim.
+CANCEL_LOG = (
+    "=== 2026-12-11T05:40:00Z run start: main.oxoflow -j 4 ===\n"
+    "INFO {\"event\":\"rule_failed\",\"exit_code\":1,\"retries\":0,"
+    "\"rule\":\"antismash_db_setup\",\"signal\":null}\n"
+    "INFO {\"event\":\"rule_failed\",\"exit_code\":null,\"retries\":0,"
+    "\"rule\":\"copy_custom_fasta_genomes_S1\",\"signal\":15}\n"
+    "=== 2026-12-11T05:42:00Z run end: exit=1 ===\n"
+)
+
+
+def test_collect_tests_prefers_the_required_rule_over_cancelled_victims(tmp_path):
+    runs = tmp_path / "runs"
+    (runs / "repos" / "bgc").mkdir(parents=True)
+    (runs / "logs").mkdir()
+    (runs / "logs" / "bgc.log").write_text(CANCEL_LOG)
+    tests = collect_tests(runs, parked=set())
+    assert tests["bgc"]["failed_rule"] == "antismash_db_setup"
 
 
 def test_collect_tests_reports_verdicts_and_causes(tmp_path):
