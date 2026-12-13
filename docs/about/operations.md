@@ -213,7 +213,12 @@ parked or already-running repos, never launching a repo whose root has no
 `<short-name>.oxoflow` / `main.oxoflow` to run, and passing
 `--skip-env-setup` only when the engine reports every environment ready (a
 not-ready repo waits for the prebuild pass instead of dying on the compute
-node). The supervisor keeps parking
+node). A repo is only skipped as already verified when its last verdict is
+green and newer than the recorded launch, its checkout HEAD and
+`BENCH_ENGINE_VERSION` are unchanged, and its last launch is younger than
+`BENCH_FULL_PASS_DAYS` (default 30) — logged as
+`verified <age>d ago; unchanged`; `BENCH_VERIFY_ALL=1` forces an operator
+full pass. The supervisor keeps parking
 stalled or repeatedly-failing repos out of the rotation automatically, so a
 workflow that cannot pass its live test stops consuming compute until fixed
 and `requeue-one.sh` brings it back.

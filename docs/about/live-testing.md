@@ -214,7 +214,11 @@ block — also keeps the whole catalog under live test by itself: hourly
 `sync-repos.sh` clones/fast-forwards every workflow in `data/pipelines.json`
 into `runs/repos/`, and the five-minute `autolaunch.sh` drainer launches
 never-run, then failed, then stale-green repos (≤2 concurrent lanes, parked
-repos excluded, the supervisor keeps park/unpark decisions). The cron block is
+repos excluded, the supervisor keeps park/unpark decisions). Repos are skipped
+as already verified only when their last verdict is green and newer than the
+recorded launch, their HEAD and `BENCH_ENGINE_VERSION` are unchanged, and the
+launch is younger than `BENCH_FULL_PASS_DAYS` (default 30 days);
+`BENCH_VERIFY_ALL=1` forces a full pass. The cron block is
 installed by `scripts/bench-host/bootstrap.sh` (see `docs/about/operations.md`
 "Bench heartbeat" for the unified `$BENCH_HOME` layout); one of its lines is
 equivalent to:

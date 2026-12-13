@@ -9,10 +9,12 @@ import importlib.util
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 BENCH_HOST = REPO / "scripts" / "bench-host"
@@ -581,3 +583,230 @@ def test_cron_block_targets_repo_scripts(tmp_path):
     ):
         assert rel in text
     assert "BENCH_HOME=$BENCH_HOME" in text  # cron exports the resolved root
+
+
+# --- cadence policy (charter directive 3) ---------------------------------
+
+def _git_commit(repo, message):
+    if not (repo / ".git").exists():
+        subprocess.run(["git", "init", "-q", "-b", "main", str(repo)],
+                       check=True)
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(repo), "-c", "user.email=t@t",
+                    "-c", "user.name=t", "commit", "-qm", message], check=True)
+    return subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                          capture_output=True, text=True,
+                          check=True).stdout.strip()
+
+
+def _cadence_bench(tmp_path, name="oxo-flow-thing"):
+    """A one-repo BENCH_HOME with a real git checkout; (bench, repo, head)."""
+    bench = tmp_path / "bench"
+    repo = bench / "runs" / "repos" / name
+    repo.mkdir(parents=True)
+    (repo / "main.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    return bench, repo, _git_commit(repo, "seed")
+
+
+def _verdict(bench, name, rc="exit=0", ts="2026-12-10T10:00:00+08:00"):
+    logs = bench / "runs" / "logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    (logs / f"{name}.log").write_text(f"=== {ts} run end: {rc} ===\n")
+
+
+def _write_state(bench, name, head, engine, ts):
+    state = bench / "var" / "test-state.tsv"
+    state.parent.mkdir(parents=True, exist_ok=True)
+    state.write_text(f"{name}\t{head}\t{engine}\t{ts}\n")
+
+
+def _iso_days_ago(days):
+    stamp = datetime.now(timezone.utc) - timedelta(days=days)
+    return stamp.strftime("%Y-%m-%dT%H:%M:%S+0000")
+
+
+def _autolaunch(bench, *args, **env_extra):
+    env = dict(os.environ)
+    env["BENCH_HOME"] = str(bench)
+    for var in ("BENCH_VERIFY_ALL", "BENCH_FULL_PASS_DAYS",
+                "BENCH_ENGINE_VERSION"):
+        env.pop(var, None)
+    env.update(env_extra)
+    return subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), *args],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+
+
+def _launched(proc):
+    return [ln for ln in proc.stdout.splitlines() if "+ launch" in ln]
+
+
+def test_autolaunch_skips_unchanged_recent_green(tmp_path):
+    """Directive 3: matching HEAD/engine and a recent launch record -> skip."""
+    bench, _repo, head = _cadence_bench(tmp_path)
+    _verdict(bench, "oxo-flow-thing", ts=_iso_days_ago(4))
+    _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(5))
+
+    proc = _autolaunch(bench, "--dry-run")
+    assert "skip oxo-flow-thing: verified 5d ago; unchanged" in proc.stdout
+    assert _launched(proc) == []
+
+
+def test_autolaunch_head_change_makes_repo_eligible(tmp_path):
+    """3(c): a checkout whose HEAD moved since the launch record is eligible."""
+    bench, repo, head = _cadence_bench(tmp_path)
+    _verdict(bench, "oxo-flow-thing")
+    _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(1))
+    (repo / "change.txt").write_text("new checkout content\n")
+    _git_commit(repo, "workflow change")
+
+    proc = _autolaunch(bench, "--dry-run")
+    assert len(_launched(proc)) == 1
+
+
+def test_autolaunch_engine_change_makes_repo_eligible(tmp_path):
+    """3(d): BENCH_ENGINE_VERSION (host.env) differing from the record runs."""
+    bench, _repo, head = _cadence_bench(tmp_path)
+    _verdict(bench, "oxo-flow-thing")
+    _write_state(bench, "oxo-flow-thing", head, "1.0.0", _iso_days_ago(1))
+    (bench / "etc" / "host.env").write_text("BENCH_ENGINE_VERSION=2.0.0\n")
+
+    proc = _autolaunch(bench, "--dry-run")
+    assert len(_launched(proc)) == 1
+
+
+def test_autolaunch_never_launched_is_eligible(tmp_path):
+    """3(a): no state entry means the repo has never launched -> eligible."""
+    bench, _repo, _head = _cadence_bench(tmp_path)
+    proc = _autolaunch(bench, "--dry-run")
+    assert len(_launched(proc)) == 1
+
+
+def test_autolaunch_aged_launch_is_eligible(tmp_path):
+    """3(e): older than BENCH_FULL_PASS_DAYS (default 30) -> re-verify."""
+    bench, _repo, head = _cadence_bench(tmp_path)
+    _verdict(bench, "oxo-flow-thing", ts=_iso_days_ago(30))
+    _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(31))
+
+    assert len(_launched(_autolaunch(bench, "--dry-run"))) == 1
+    # The window is configurable: 31d is fresh when the window is 60d.
+    proc = _autolaunch(bench, "--dry-run", BENCH_FULL_PASS_DAYS="60")
+    assert _launched(proc) == []
+
+
+def test_autolaunch_verify_all_overrides_cadence(tmp_path):
+    """BENCH_VERIFY_ALL=1 is the operator-forced full pass."""
+    bench, _repo, head = _cadence_bench(tmp_path)
+    _verdict(bench, "oxo-flow-thing", ts=_iso_days_ago(4))
+    _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(5))
+
+    assert _launched(_autolaunch(bench, "--dry-run")) == []
+    proc = _autolaunch(bench, "--dry-run", BENCH_VERIFY_ALL="1")
+    assert len(_launched(proc)) == 1
+
+
+def test_autolaunch_state_written_at_launch_but_not_in_dry_run(tmp_path):
+    """Launch state is written when the run starts, never by --dry-run."""
+    bench, _repo, head = _cadence_bench(tmp_path)
+    state = bench / "var" / "test-state.tsv"
+
+    dry = _autolaunch(bench, "--dry-run")
+    assert len(_launched(dry)) == 1
+    assert not state.exists(), "dry run must not write launch state"
+
+    # Real (non-dry) tick: a fake wf-run and a setsid passthrough for macOS.
+    fake = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+    fake.parent.mkdir(parents=True)
+    fake.write_text("#!/bin/bash\nexit 0\n")
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    _autolaunch(bench, PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+
+    lines = state.read_text().splitlines()
+    assert len(lines) == 1
+    repo_name, rec_head, engine, launched = lines[0].split("\t")
+    assert (repo_name, rec_head, engine) == ("oxo-flow-thing", head, "unknown")
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{4}",
+                        launched)
+
+
+def test_autolaunch_failed_verdict_retries_even_when_recent(tmp_path):
+    """3(b): a failed verdict outranks the age rule and retries at once."""
+    bench, _repo, head = _cadence_bench(tmp_path)
+    _verdict(bench, "oxo-flow-thing", rc="exit=1")
+    _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(0))
+
+    proc = _autolaunch(bench, "--dry-run")
+    assert len(_launched(proc)) == 1
+
+
+def test_autolaunch_launch_without_verdict_retries(tmp_path):
+    """Regression (review-blocking): a launch recorded at launch time that
+    produced NO verdict (OOM/SIGKILL/stall-kill/launcher failure) must not be
+    treated as verified and suppressed until BENCH_FULL_PASS_DAYS."""
+    bench, _repo, head = _cadence_bench(tmp_path)
+    # The last verdict predates the recorded launch: that launch never
+    # finished, so the state record alone proves nothing.
+    _verdict(bench, "oxo-flow-thing", ts=_iso_days_ago(30))
+    _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(0))
+    assert len(_launched(_autolaunch(bench, "--dry-run"))) == 1
+
+    # Same rule when there is no verdict log at all (state still exists).
+    (bench / "runs" / "logs" / "oxo-flow-thing.log").unlink()
+    assert len(_launched(_autolaunch(bench, "--dry-run"))) == 1
+
+
+def test_autolaunch_full_pass_days_parsed_as_decimal(tmp_path):
+    """Regression: 08/060 are decimal days, not bash octal."""
+    bench, _repo, head = _cadence_bench(tmp_path)
+    _verdict(bench, "oxo-flow-thing", ts=_iso_days_ago(0))
+    _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(5))
+    proc = _autolaunch(bench, "--dry-run", BENCH_FULL_PASS_DAYS="08")
+    assert _launched(proc) == []                  # 5d < 8d
+    assert "value too great" not in proc.stderr   # no octal arithmetic error
+
+    # "060" means sixty: a 50-day-old launch is still inside the window,
+    # while an octal reading (48) would have re-launched it.
+    _verdict(bench, "oxo-flow-thing", ts=_iso_days_ago(49))
+    _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(50))
+    proc = _autolaunch(bench, "--dry-run", BENCH_FULL_PASS_DAYS="060")
+    assert _launched(proc) == []
+
+
+def test_autolaunch_cadence_skip_never_probes_engine(tmp_path):
+    """The cadence gate runs BEFORE the env probe: a skipped repo must not
+    invoke the engine, while an eligible repo is probed exactly once."""
+    bench, _repo, head = _cadence_bench(tmp_path)
+    fresh = bench / "runs" / "repos" / "oxo-flow-fresh"
+    fresh.mkdir(parents=True)
+    (fresh / "fresh.oxoflow").write_text("# wf\n")
+    _verdict(bench, "oxo-flow-thing", ts=_iso_days_ago(4))
+    _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(5))
+
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    calls = tmp_path / "engine-calls"
+    engine.write_text(
+        "#!/bin/bash\n"
+        f'echo "$*" >> "{calls}"\n'
+        "exit 0\n"
+    )
+    engine.chmod(0o755)
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+    (shim / "timeout").chmod(0o755)
+
+    proc = _autolaunch(
+        bench, "--dry-run",
+        PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    planned = _launched(proc)
+    assert len(planned) == 1 and "oxo-flow-fresh" in planned[0]
+    calls_text = calls.read_text()
+    assert calls_text.count("env check") == 1    # the skipped repo was not probed
+    assert "fresh.oxoflow" in calls_text

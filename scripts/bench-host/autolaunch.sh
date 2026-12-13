@@ -7,14 +7,33 @@
 #   1. Candidates = repos under $BENCH_HOME/runs/repos that are NOT parked
 #      and NOT currently running (pgrep wf-run + /proc/<pid>/cwd, the same
 #      technique lane-supervisor.sh and publish-bench.py use).
-#   2. Priority: never-run first, then last-verdict-failed, then
+#   2. Cadence gate (charter directive 3): a repo is eligible for a
+#      (re)launch when ANY of:
+#        a) it has never been launched (no test-state line);
+#        b) its last verdict failed (exit != 0) — retry regardless of age;
+#        c) the checkout's current HEAD differs from the recorded one;
+#        d) BENCH_ENGINE_VERSION differs from the recorded engine;
+#        e) the recorded launch is older than BENCH_FULL_PASS_DAYS
+#           (default 30) — the periodic full re-verification.
+#      A recorded launch only counts as verified when the last verdict was
+#      produced AFTER it (a run killed before writing one retries). Otherwise
+#      the repo is skipped this tick:
+#        "skip <repo>: verified <age>d ago; unchanged".
+#      BENCH_VERIFY_ALL=1 is the operator override: everything is eligible.
+#      State: $BENCH_HOME/var/test-state.tsv, one line per repo —
+#        "<repo>\t<head_sha>\t<engine>\t<launched_at_iso>"
+#      ("-" / "unknown" when HEAD / engine version is unavailable). It is
+#      written AT LAUNCH TIME, so a failed launch counts as recent while the
+#      FAIL priority below still retries it.
+#   3. Priority: never-run first, then last-verdict-failed, then
 #      longest-since-green (verdict ISO timestamps sort lexicographically).
-#   3. Launch at most (2 - running) repos so at most 2 wf-run processes ever
+#   4. Launch at most (2 - running) repos so at most 2 wf-run processes ever
 #      exist — the two-lane flock stays the hard concurrency bound. Each run
 #      is profiled -j 4 --max-threads 8 (the cu02 step is 8 threads / 32 GB).
-#   4. Workflow file discovery: <short-name>.oxoflow, else main.oxoflow,
+#   5. Workflow file discovery: <short-name>.oxoflow, else main.oxoflow,
 #      else skip with a log line (no guessing).
-# `--dry-run` prints the launch plan and starts nothing.
+# `--dry-run` prints the same launch/skip decisions and starts nothing; it
+# never writes the state file.
 # Docs: docs/about/operations.md "Bench heartbeat".
 set -u
 
@@ -87,6 +106,18 @@ MAX_LANES=2
 PROFILE="-j 4"
 if [ "$DRY" = 0 ]; then mkdir -p "$LOG_DIR"; fi
 
+# Cadence policy inputs (directive 3). The engine version comes from
+# etc/host.env (BENCH_ENGINE_VERSION), sourced above.
+STATE="$BENCH_HOME/var/test-state.tsv"
+# Days must be digits only (^[0-9]+$), parsed base-10: bash arithmetic would
+# otherwise read "08"/"09" as bad octal and "060" as forty-eight.
+FULL_PASS_DAYS_RAW="${BENCH_FULL_PASS_DAYS:-30}"
+case "$FULL_PASS_DAYS_RAW" in ''|*[!0-9]*) FULL_PASS_DAYS_RAW=30 ;; esac
+FULL_PASS_DAYS=$((10#$FULL_PASS_DAYS_RAW))
+VERIFY_ALL="${BENCH_VERIFY_ALL:-0}"
+ENGINE_VERSION="${BENCH_ENGINE_VERSION:-unknown}"
+NOW_EPOCH="$(date +%s)"
+
 log() {
   if [ "$DRY" = 1 ]; then echo "[autolaunch] $*"
   else echo "$(date -Is) $(hostname) $*" >>"$LOG"; fi
@@ -112,6 +143,75 @@ last_verdict_rc() {  # empty when the repo has never run
 last_verdict_ts() {  # the "run end" line's ISO timestamp (sorts lexically)
   # Line shape: "=== <ISO-ts> run end: exit=N ===" — field 2 is the timestamp.
   grep "run end: exit=" "$RUNS_ROOT/logs/$1.log" 2>/dev/null | tail -1 | awk '{print $2}'
+}
+
+repo_head() {  # <repo>: checkout HEAD, "-" when unavailable (not a git repo)
+  git -C "$RUNS_ROOT/repos/$1" rev-parse --verify HEAD 2>/dev/null \
+    || printf '%s' "-"
+}
+
+state_line() {  # <repo>: its test-state line, empty when never launched
+  [ -f "$STATE" ] || return 0
+  awk -F'\t' -v r="$1" '$1==r {print; exit}' "$STATE"
+}
+
+iso_now() {  # launch timestamp; "+0800" offsets parse on GNU and BSD date
+  date +"%Y-%m-%dT%H:%M:%S%z"
+}
+
+iso_epoch() {  # <iso-ts>: epoch seconds, empty when unparseable
+  local ts="$1" compact
+  [ -n "$ts" ] || return 0
+  # Accept both +08:00 (date -Is) and +0800 (iso_now) offsets.
+  compact=$(printf '%s' "$ts" | sed 's/\([+-][0-9][0-9]\):\([0-9][0-9]\)$/\1\2/')
+  date -d "$compact" +%s 2>/dev/null \
+    || date -j -f "%Y-%m-%dT%H:%M:%S%z" "$compact" +%s 2>/dev/null
+}
+
+cadence_reason() {  # <repo> <last_verdict_rc> <last_verdict_ts>
+  local repo="$1" rc="$2" vts="$3" line rec_head rec_engine rec_ts head
+  local leapts vepts age_s
+  if [ "$VERIFY_ALL" = "1" ]; then printf 'launch:verify-all'; return 0; fi
+  line="$(state_line "$repo")"
+  [ -n "$line" ] || { printf 'launch:never-run'; return 0; }
+  IFS=$'\t' read -r _ rec_head rec_engine rec_ts <<<"$line"
+  # b) A failed verdict always retries, however recent the launch record is.
+  if [ -n "$rc" ] && [ "$rc" != "0" ]; then printf 'launch:failed'; return 0; fi
+  # c)/d) repo or engine changed since the last launch.
+  head="$(repo_head "$repo")"
+  if [ "$head" != "$rec_head" ]; then printf 'launch:head-changed'; return 0; fi
+  if [ "$ENGINE_VERSION" != "$rec_engine" ]; then
+    printf 'launch:engine-changed'; return 0
+  fi
+  # The launch record alone is not verification: the last verdict must have
+  # been produced after the recorded launch. A run killed before writing one
+  # (OOM/SIGKILL/stall-kill/launcher failure) must retry.
+  leapts="$(iso_epoch "$rec_ts")"
+  if [ -z "$leapts" ]; then printf 'launch:bad-state'; return 0; fi
+  vepts="$(iso_epoch "$vts")"
+  if [ -z "$vepts" ] || [ "$vepts" -lt "$leapts" ]; then
+    printf 'launch:no-verdict'; return 0
+  fi
+  # e) periodic full re-verification; unparseable state is treated as stale.
+  age_s=$((NOW_EPOCH - leapts))
+  [ "$age_s" -lt 0 ] && age_s=0
+  if [ "$age_s" -gt $((FULL_PASS_DAYS * 86400)) ]; then
+    printf 'launch:aged'; return 0
+  fi
+  printf 'skip:%d' $((age_s / 86400))
+}
+
+record_state() {  # <repo> <head> <engine> <iso-ts>: upsert the launch record
+  local repo="$1" head="$2" engine="$3" ts="$4" tmp
+  mkdir -p "$(dirname "$STATE")"
+  tmp="$STATE.tmp.$$"
+  if [ -f "$STATE" ]; then
+    awk -F'\t' -v r="$repo" '$1!=r' "$STATE" >"$tmp"
+  else
+    : >"$tmp"
+  fi
+  printf '%s\t%s\t%s\t%s\n' "$repo" "$head" "$engine" "$ts" >>"$tmp"
+  mv -f "$tmp" "$STATE"
 }
 
 wf_for() {  # echoes the workflow file, or empty when neither convention exists
@@ -144,6 +244,13 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   WF="$(wf_for "$repo")"
   [ -n "$WF" ] || { log "skip $repo: no workflow file at repo root"; continue; }
   RC="$(last_verdict_rc "$repo")"; TS="$(last_verdict_ts "$repo")"
+  REASON="$(cadence_reason "$repo" "$RC" "$TS")"
+  case "$REASON" in
+    skip:*)
+      log "skip $repo: verified ${REASON#skip:}d ago; unchanged"
+      continue
+      ;;
+  esac
   if [ -z "$RC" ]; then PRIO=0; TS="${TS:-0000-00-00}"
   elif [ "$RC" != "0" ]; then PRIO=1
   else PRIO=2
@@ -184,6 +291,9 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
   fi
   cd "$RUNS_ROOT/repos/$repo" || { log "WARN cd failed: $repo"; continue; }
   [ "$LAUNCH_MODE" = "slurm" ] && ensure_slurm_profile "$RUNS_ROOT/repos/$repo"
+  # Record at launch time, never in --dry-run: a failed launch stays recent,
+  # while the FAIL priority above still retries it on the next tick.
+  record_state "$repo" "$(repo_head "$repo")" "$ENGINE_VERSION" "$(iso_now)"
   log "launch $repo ($wf) $args"
   # wf-run.sh tees the full run into runs/logs/<repo>.log; its stdout is
   # noise. OXO_BIN/BENCH_HOME travel explicitly so the child cannot miss them.
