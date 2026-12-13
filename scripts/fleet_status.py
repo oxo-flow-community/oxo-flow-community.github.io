@@ -647,6 +647,7 @@ def main(argv: list[str] | None = None) -> int:
             entry=args.entry, head_ref=args.head_ref, repo_url=args.repo_url,
             compat_engine_bin=(pathlib.Path(args.compat_engine_bin)
                                if args.compat_engine_bin else None),
+            evidence_store=_fetch_evidence_store(),
         )
         _dump(pathlib.Path(args.out), verdict)
         print(f"verified {args.name}: health={verdict['checks']['health']}")

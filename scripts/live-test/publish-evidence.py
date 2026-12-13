@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import pathlib
+import shutil
 import subprocess
 import sys
 from datetime import date
@@ -82,6 +83,21 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     branch = f"evidence/{data['surface_hash'].split(':', 1)[-1][:8]}"
+    subprocess.run(["git", "-C", str(repo_dir), "checkout", "-B", branch],
+                   check=True)
+    subprocess.run(["git", "-C", str(repo_dir), "add", "evidence"], check=True)
+    subprocess.run([
+        "git", "-C", str(repo_dir),
+        "-c", "user.name=oxo-flow-bench",
+        "-c", "user.email=bench@oxo-flow-community.invalid",
+        "commit", "-m", f"test(live): evidence for {data['surface_hash'][:19]}",
+    ], check=True)
+    if args.push:
+        subprocess.run(["git", "-C", str(repo_dir), "push", "-u", "origin",
+                        branch], check=True)
+        subprocess.run(["gh", "pr", "create", "--fill"], cwd=repo_dir,
+                       check=True)
+    return 0
 
 
 if __name__ == "__main__":

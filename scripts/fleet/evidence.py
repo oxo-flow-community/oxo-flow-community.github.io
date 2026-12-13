@@ -92,8 +92,10 @@ def load_live(repo_dir: pathlib.Path, surface: Surface,
               attestation: dict | None) -> dict:
     repo_dir = pathlib.Path(repo_dir)
     live_dir = repo_dir / "evidence" / "live"
-    files = sorted(path for path in live_dir.glob("*.json")
-                   if not path.name.endswith(".report.json"))        if live_dir.is_dir() else []
+    files = sorted(
+        path for path in live_dir.glob("*.json")
+        if not path.name.endswith(".report.json")
+    ) if live_dir.is_dir() else []
     stale = []
     for file in files:
         data = _read(file)
