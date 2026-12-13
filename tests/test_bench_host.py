@@ -738,8 +738,8 @@ def test_autolaunch_probes_env_for_nested_specs(tmp_path):
     assert called.exists(), "nested-only repo skipped the engine probe"
 
 
-def test_autolaunch_probes_env_when_a_spec_is_unstaged(tmp_path):
-    """A missing marker still falls back to the engine probe."""
+def test_autolaunch_skips_unstaged_specs_without_probing(tmp_path):
+    """A missing marker means prebuild owns the build: skip, do not probe."""
     bench, called, shim = _staged_bench(tmp_path, staged=False)
     proc = subprocess.run(
         ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
@@ -748,8 +748,8 @@ def test_autolaunch_probes_env_when_a_spec_is_unstaged(tmp_path):
                  PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
         capture_output=True, text=True, check=True,
     )
-    assert called.exists(), "engine probe did not run for an unstaged spec"
-    assert "skip oxo-flow-thing: envs not ready" in proc.stdout
+    assert not called.exists(), "engine probed for a spec with no marker"
+    assert "skip oxo-flow-thing: envs not staged" in proc.stdout
 
 
 def test_autolaunch_slurm_mode_wiring(tmp_path):
@@ -806,10 +806,6 @@ def test_autolaunch_env_gate(tmp_path):
         d = repos / "oxo-flow-thing"
         d.mkdir(parents=True)
         (d / "thing.oxoflow").write_text("# wf\n")
-        # An unmarked spec forces the engine probe (a fully staged repo now
-        # takes the marker fast path and is never probed).
-        (d / "envs").mkdir()
-        (d / "envs" / "a.yaml").write_text("name: a\n")
         (bench / "etc").mkdir(parents=True)
         (bench / "etc" / "parked.txt").write_text("")
         engine = bench / "engine" / "oxo-flow"
@@ -1051,9 +1047,6 @@ def test_autolaunch_cadence_skip_never_probes_engine(tmp_path):
     fresh = bench / "runs" / "repos" / "oxo-flow-fresh"
     fresh.mkdir(parents=True)
     (fresh / "fresh.oxoflow").write_text("# wf\n")
-    # Unmarked spec: the readiness fast path must fall through to the probe.
-    (fresh / "envs").mkdir()
-    (fresh / "envs" / "a.yaml").write_text("name: a\n")
     _verdict(bench, "oxo-flow-thing", ts=_iso_days_ago(4))
     _write_state(bench, "oxo-flow-thing", head, "unknown", _iso_days_ago(5))
 
