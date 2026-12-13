@@ -39,7 +39,11 @@ def parse_pins(spec_text: str) -> dict[str, str]:
             dep_indent = indent
         elif indent != dep_indent:
             continue  # nested pip entry
-        m = re.match(r"-\s*([A-Za-z0-9_.]+)\s*(?:=\s*([0-9][^ \t#]*))?", item)
+        m = re.match(
+            r"-\s*(?:[A-Za-z0-9_.-]+::)?([A-Za-z0-9_.-]+)\s*"
+            r"(?:=\s*([0-9][^ \t#]*))?",
+            item,
+        )
         if m and m.group(1) and m.group(1).lower() != "pip":
             pins[m.group(1).lower()] = (m.group(2) or "").lower()
     return pins
