@@ -70,10 +70,18 @@ verify_env_pins() {  # <env_dir> <spec_file>
 
 STAGED_FILE="$BENCH_HOME/var/env-staged.txt"
 if [ "$DRY" = 0 ]; then touch "$STAGED_FILE"; fi
+# Parked repos stop consuming compute until fixed (AGENTS.md directive 8):
+# their unresolvable specs otherwise retry and hold the prebuild lock for
+# up to BUILD_TIMEOUT every pass (mag checkm/metabinner hung 90 minutes).
+PARK_FILE="${PARK_FILE:-$BENCH_HOME/etc/parked.txt}"
 READY=0; BUILT=0; FAILED=0
 for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   dest="$RUNS_ROOT/repos/$repo"
   [ -d "$dest" ] || continue
+  if [ -f "$PARK_FILE" ] && grep -qx "$repo" "$PARK_FILE"; then
+    log "skip $repo: parked"
+    continue
+  fi
   short=${repo#oxo-flow-}
   if [ -f "$dest/$short.oxoflow" ]; then WF="$short.oxoflow"
   elif [ -f "$dest/main.oxoflow" ]; then WF="main.oxoflow"

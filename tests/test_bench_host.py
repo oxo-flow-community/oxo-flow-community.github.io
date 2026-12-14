@@ -1175,3 +1175,55 @@ def test_wf_run_forces_full_computation_with_rerun(tmp_path):
     assert argv[0] == "run" and argv[1] == "main.oxoflow"
     assert "--rerun" in argv
     assert argv[argv.index("--profile") + 1] == "bench-slurm"
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+def test_env_prebuild_skips_parked_repos(tmp_path):
+    """Parked repos stop consuming compute (directive 8): env-prebuild must
+    not attempt their specs (an unresolvable parked spec once held the
+    prebuild lock for 90 minutes every pass)."""
+    bench = tmp_path / "bench"
+    for name, wf in (("oxo-flow-parked", "parked.oxoflow"),
+                     ("oxo-flow-active", "active.oxoflow")):
+        d = bench / "runs" / "repos" / name
+        (d / "envs").mkdir(parents=True)
+        (d / wf).write_text("# wf\n")
+        (d / "envs" / "tool.yaml").write_text(
+            f"name: {name.replace('oxo-flow-', '')}-tool\n"
+            "dependencies:\n  - zlib=1.2.13\n"
+        )
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("oxo-flow-parked\n")
+    site_scripts = bench / "site" / "scripts" / "bench-host"
+    site_scripts.mkdir(parents=True)
+    shutil.copy(BENCH_HOST / "check_env_pins.py", site_scripts / "check_env_pins.py")
+    calls = tmp_path / "calls.txt"
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "flock").write_text("#!/bin/bash\nexit 0\n")
+    (shim / "conda").write_text(
+        "#!/bin/bash\n" f'echo "$*" >> "{calls}"\n' "exit 1\n"
+    )
+    (shim / "timeout").write_text(
+        "#!/bin/bash\n"
+        "while :; do case \"$1\" in -k) shift 2;; [0-9]*) shift;; *) break;; esac; done\n"
+        'exec "$@"\n'
+    )
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text("#!/bin/bash\nexit 0\n")
+    for f in ("flock", "conda", "timeout", "oxo-flow"):
+        pth = shim / f if f != "oxo-flow" else engine
+        pth.chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               CONDA_ENVS=str(tmp_path / "conda-envs"),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "env-prebuild.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    log = (bench / "var" / "log" / "env-prebuild.log").read_text()
+    assert "skip oxo-flow-parked: parked" in log
+    calls_text = calls.read_text() if calls.exists() else ""
+    assert "oxo-flow-parked" not in calls_text
+    assert "oxo-flow-active" in calls_text
