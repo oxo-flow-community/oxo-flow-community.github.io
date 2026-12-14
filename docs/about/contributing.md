@@ -74,7 +74,9 @@ real data — the [live-testing practice](live-testing.md) documents the
 whole loop (minimal fixtures, 2-lane queue harness, checkpoint-based
 diagnosis, gated contracts for user-data steps), with a Claude Code
 skill (`skills/live-test/`) and the accumulated failure catalog as the
-AI-optional reference. Commit the evidence pair under
-`evidence/live/` in the workflow repository (surface hash, report SHA-256,
-engine, date); the fleet accepts it only for the current surface. See
+AI-optional reference. The evidence pair (surface hash, report SHA-256,
+engine, date) is published to the fleet store — the site repository's
+`evidence` branch under `evidence/<repo>/evidence/live/` — automatically by
+the bench host (or manually with `publish-evidence.py --store`); the fleet
+accepts it only for the current surface. See
 [Operating the catalog](operations.md#5-add-live-evidence-when-available).

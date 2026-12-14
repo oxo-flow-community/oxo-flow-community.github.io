@@ -30,6 +30,7 @@ SHELL_SCRIPTS = [
     BENCH_HOST / "ff-site.sh",
     BENCH_HOST / "sync-repos.sh",
     BENCH_HOST / "env-prebuild.sh",
+    BENCH_HOST / "publish-evidence.sh",
     REPO / "scripts" / "live-test" / "wf-run.sh",
     REPO / "scripts" / "live-test" / "lane-supervisor.sh",
     REPO / "scripts" / "live-test" / "queue-report.sh",
@@ -506,7 +507,8 @@ def test_bootstrap_cron_block_has_all_lines():
                    "bench-host/autolaunch.sh",
                    "bench-host/ff-site.sh",
                    "bench-host/sync-repos.sh",
-                   "bench-host/env-prebuild.sh"):
+                   "bench-host/env-prebuild.sh",
+                   "bench-host/publish-evidence.sh"):
         assert f"/bin/bash $BENCH_HOME/site/scripts/{marker}" in text
 
 
@@ -1227,3 +1229,55 @@ def test_env_prebuild_skips_parked_repos(tmp_path):
     calls_text = calls.read_text() if calls.exists() else ""
     assert "oxo-flow-parked" not in calls_text
     assert "oxo-flow-active" in calls_text
+
+
+def test_publish_evidence_wrapper_dry_run(tmp_path):
+    """Dry-run writes nothing, needs no token, and passes the bench wiring."""
+    bench = tmp_path / "bench"
+    calls = tmp_path / "calls"
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "python3").write_text(
+        "#!/bin/bash\n" f'printf "%s\\n" "$@" > "{calls}"\n' "exit 0\n")
+    (shim / "python3").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               BENCH_ENGINE_VERSION="0.35.1",
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "publish-evidence.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    args = calls.read_text().splitlines()
+    assert any(arg.endswith("bench-host/publish-evidence.py") for arg in args)
+    assert "--dry-run" in args
+    assert str(bench / "runs") in args
+    assert "0.35.1" in args
+    assert not (bench / "var").exists()  # no log/lock files on dry-run
+
+
+def test_publish_evidence_wrapper_skips_when_lock_held(tmp_path):
+    bench = tmp_path / "bench"
+    (bench / "var").mkdir(parents=True)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "bench-token").write_text("dummy\n")
+    calls = tmp_path / "calls"
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "flock").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "flock").chmod(0o755)
+    (shim / "python3").write_text(
+        "#!/bin/bash\n" f'touch "{calls}"\n' "exit 0\n")
+    (shim / "python3").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               BENCH_ENGINE_VERSION="0.35.1",
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "publish-evidence.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    log = (bench / "var" / "log" / "publish-evidence.log").read_text()
+    assert "another evidence publisher holds the lock; skipping" in log
+    assert not calls.exists()
+

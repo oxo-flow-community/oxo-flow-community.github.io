@@ -39,8 +39,8 @@ encodes who maintains/reviewed the repo. Author-maintained entries stay
 maintenance and a surface-bound attestation. Check health and per-check results
 are shown on `/status/` and the fleet line. Bench-test verdicts are published on
 `/status/` as **operational** run results; the live-tested rating requires
-surface-bound evidence committed to the workflow repository and accepted by the
-fleet for the current surface. A material change invalidates the surface-bound
+surface-bound evidence in the fleet store (the site repository's `evidence`
+branch) accepted for the current surface. A material change invalidates the surface-bound
 attestation **and** live evidence;
 the derived rating falls back to **Community** until the new surface is
 reviewed/re-attested (or live-tested again).

@@ -16,7 +16,7 @@ claims what its evidence supports.
 Legend: **health** is the overall state of the daily checks. **Rating** is the
 fleet-derived evidence tier (the catalog's registry value is shown in parentheses
 when it differs). **Live** is the state and date of the surface-bound live
-evidence committed to the workflow repository — not the bench verdict; **upstream**
+evidence in the fleet store (the site repository's `evidence` branch) — not the bench verdict; **upstream**
 is the latest upstream-tag drift.
 
 **V/L/D** = validate / lint / dry-run, **CI** = the repository's own CI;

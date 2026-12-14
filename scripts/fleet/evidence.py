@@ -82,6 +82,37 @@ def load_live_store(store_dir: pathlib.Path, repo: str,
     return {"state": "missing", "evidence": None}
 
 
+def store_has_current(store_root: pathlib.Path, repo: str, surface: Surface,
+                      commit: str, engine: str) -> bool:
+    """True when the fleet store already holds a current pair for `repo`.
+
+    Stricter than load_live_store's validity check: the pair must also be
+    bound to the bench clone's checked-out commit and to the host's current
+    engine version, and its report copy's sha256 must verify.
+    """
+    if not commit or not engine:
+        return False
+    repo_root = pathlib.Path(store_root)
+    live_dir = repo_root / "evidence" / repo / "evidence" / "live"
+    evidence_path = live_dir / evidence_relpath(surface).name
+    data = _read(evidence_path)
+    if not data:
+        return False
+    if data.get("surface_version") != surface.version:
+        return False
+    if data.get("surface_hash") != surface.hash:
+        return False
+    if data.get("exit") != 0:
+        return False
+    if data.get("commit") != commit or data.get("engine") != engine:
+        return False
+    report = live_dir / (evidence_path.stem + ".report.json")
+    if not report.is_file():
+        return False
+    return (hashlib.sha256(report.read_bytes()).hexdigest()
+            == data.get("report_sha256"))
+
+
 def _summary(data: dict) -> dict:
     return {key: data.get(key) for key in
             ("date", "engine", "commit", "surface_hash", "operator",
