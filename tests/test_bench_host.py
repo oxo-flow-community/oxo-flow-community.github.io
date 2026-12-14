@@ -1317,7 +1317,7 @@ def test_supervisor_stall_ignores_activity_before_last_run(tmp_path):
     child = subprocess.Popen(["bash", str(wf)], cwd=repo)
     try:
         time.sleep(0.3)
-        env = dict(os.environ, BENCH_HOME=str(bench))
+        env = dict(os.environ, BENCH_HOME=str(bench), TZ="UTC")
         subprocess.run(
             ["bash", str(REPO / "scripts" / "live-test" / "lane-supervisor.sh")],
             env=env, capture_output=True, text=True, check=True,

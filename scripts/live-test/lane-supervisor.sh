@@ -47,9 +47,9 @@ for repo in $(ls "$RUNS_ROOT/repos/" | sort -u); do
 
   # --- stall: no rule activity in 30 min while the run is live ---
   # Judge activity from the LAST-RUN WINDOW only: the log accumulates
-  # history, and an old activity line (even one without a parseable
-  # timestamp) made the age arithmetic land in the stall range and killed
-  # a healthy slurm run whose fast ref jobs were still in flight.
+  # history, and an old activity line with an old parseable timestamp made
+  # the age arithmetic land in the stall range and would park a healthy
+  # slurm run whose ref jobs were still in flight.
   if [ "$RUNNING" -gt 0 ]; then
     WINDOW=$(awk '/run start:/{buf=""} {buf=buf $0 "\n"} END{printf "%s", buf}' "$LOG")
     LAST_ACT=$(printf '%s' "$WINDOW" | grep -E "Running: |✓ rule|✗ rule" | tail -1 | grep -oE "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+Z?" | head -1 | sed "s/Z$//")
