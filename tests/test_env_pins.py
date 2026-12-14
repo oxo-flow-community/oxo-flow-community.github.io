@@ -127,3 +127,19 @@ def test_build_string_pins_audit_by_version_only():
             "  - rastair=1.0=py39h123\n")
     pins = check_env_pins.parse_pins(spec)
     assert pins == {"bowtie2": "2.5.1", "rastair": "1.0"}
+
+
+def test_spec_env_name_mirrors_engine_rules(tmp_path):
+    """The stem must match the engine's conda_env_name_from_spec rules."""
+    def nm(text):
+        sp = tmp_path / "s.yaml"
+        sp.write_text(text)
+        return check_env_pins.spec_env_name(sp)
+
+    assert nm("name: erv-fastp\ndependencies: []\n") == "erv-fastp"
+    assert nm('name: "quoted-name"\n') == "quoted-name"
+    assert nm("name : spaced\n") == "spaced"
+    assert nm("# c\nname:   padded   \n") == "padded"
+    assert nm("dependencies:\n  - name: nested\n") == "s"   # indented ignored
+    assert nm("name: bad.name\n") == "s"                      # invalid -> stem
+    assert nm("dependencies: []\n") == "s"                    # absent -> stem
