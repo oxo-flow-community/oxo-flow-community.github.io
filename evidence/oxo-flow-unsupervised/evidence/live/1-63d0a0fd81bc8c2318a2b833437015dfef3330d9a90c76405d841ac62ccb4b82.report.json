@@ -1,0 +1,3875 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "oxo-flow-unsupervised Report",
+  "generated_at": "2026-12-14T16:22:29.687034139Z",
+  "workflow_name": "oxo-flow-unsupervised",
+  "workflow_version": "0.11.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "59 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "61",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "525.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "aggregate_all_clustering_results_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "aggregate_clustering_results_cohort_digits",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "aggregate_rank_internal_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "annot_export",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "clustree_analysis_custom_cohort_digits",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "clustree_analysis_default_cohort_digits",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "clustree_analysis_metadata_cohort_digits",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "densmap_embed_2d_cohort_digits",
+            "success",
+            "20.0s",
+            "0"
+          ],
+          [
+            "densmap_embed_3d_cohort_digits",
+            "success",
+            "19.0s",
+            "0"
+          ],
+          [
+            "distance_matrix_features_correlation_cohort_digits",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "distance_matrix_features_cosine_cohort_digits",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "distance_matrix_observations_correlation_cohort_digits",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "distance_matrix_observations_cosine_cohort_digits",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "env_export_ComplexHeatmap",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "env_export_clusterCrit",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "env_export_clustree",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "env_export_ggplot",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "env_export_plotly",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "env_export_pymcdm",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "env_export_umap_leiden",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "leiden_ModularityVertexPartition_NA_cohort_digits",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1_cohort_digits",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_2_cohort_digits",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_4_cohort_digits",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "pca_cohort_digits",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_clustering_densmap_cohort_digits",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_clustering_pca_cohort_digits",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_clustering_umap_cohort_digits",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_densmap_2d_cohort_digits",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_densmap_3d_cohort_digits",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_pca_2d_cohort_digits",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_pca_3d_cohort_digits",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_umap_2d_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_umap_3d_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_metadata_densmap_cohort_digits",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_metadata_pca_cohort_digits",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_metadata_umap_cohort_digits",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "plot_heatmap_correlation_cohort_digits",
+            "success",
+            "32.0s",
+            "0"
+          ],
+          [
+            "plot_heatmap_cosine_cohort_digits",
+            "success",
+            "32.0s",
+            "0"
+          ],
+          [
+            "plot_indices_external_cohort_digits",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "plot_indices_internal_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_pca_diagnostics_cohort_digits",
+            "success",
+            "39.0s",
+            "0"
+          ],
+          [
+            "plot_umap_connectivity_densmap_cohort_digits",
+            "success",
+            "35.0s",
+            "0"
+          ],
+          [
+            "plot_umap_connectivity_umap_cohort_digits",
+            "success",
+            "33.0s",
+            "0"
+          ],
+          [
+            "plot_umap_diagnostics_densmap_cohort_digits",
+            "success",
+            "13.0s",
+            "0"
+          ],
+          [
+            "plot_umap_diagnostics_umap_cohort_digits",
+            "success",
+            "13.0s",
+            "0"
+          ],
+          [
+            "prep_feature_plot_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "umap_embed_2d_cohort_digits",
+            "success",
+            "15.0s",
+            "0"
+          ],
+          [
+            "umap_embed_3d_cohort_digits",
+            "success",
+            "16.0s",
+            "0"
+          ],
+          [
+            "umap_graph_cohort_digits",
+            "success",
+            "26.0s",
+            "0"
+          ],
+          [
+            "validation_external_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_BIC_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_C_index_cohort_digits",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "validation_internal_Calinski_Harabasz_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_Davies_Bouldin_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_Dunn_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_Silhouette_cohort_digits",
+            "success",
+            "3.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "aggregate_all_clustering_results_cohort_digits",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "aggregate_clustering_results_cohort_digits",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "aggregate_rank_internal_cohort_digits",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "annot_export",
+            "0.00s",
+            "3MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "clustree_analysis_custom_cohort_digits",
+            "6.00s",
+            "3MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "clustree_analysis_default_cohort_digits",
+            "6.00s",
+            "3MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "clustree_analysis_metadata_cohort_digits",
+            "7.00s",
+            "3MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "densmap_embed_2d_cohort_digits",
+            "20.00s",
+            "1MB",
+            "18.0s",
+            "0"
+          ],
+          [
+            "densmap_embed_3d_cohort_digits",
+            "19.00s",
+            "1MB",
+            "18.0s",
+            "0"
+          ],
+          [
+            "distance_matrix_features_correlation_cohort_digits",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "distance_matrix_features_cosine_cohort_digits",
+            "4.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "distance_matrix_observations_correlation_cohort_digits",
+            "7.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "distance_matrix_observations_cosine_cohort_digits",
+            "7.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "env_export_ComplexHeatmap",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "env_export_clusterCrit",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "env_export_clustree",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "env_export_ggplot",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "env_export_plotly",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "env_export_pymcdm",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "env_export_umap_leiden",
+            "5.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "leiden_ModularityVertexPartition_NA_cohort_digits",
+            "10.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
+            "10.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1_cohort_digits",
+            "10.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
+            "10.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_2_cohort_digits",
+            "10.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_4_cohort_digits",
+            "10.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "pca_cohort_digits",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_clustering_densmap_cohort_digits",
+            "6.00s",
+            "3MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_clustering_pca_cohort_digits",
+            "6.00s",
+            "3MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_clustering_umap_cohort_digits",
+            "6.00s",
+            "3MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_densmap_2d_cohort_digits",
+            "5.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_densmap_3d_cohort_digits",
+            "5.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_pca_2d_cohort_digits",
+            "5.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_pca_3d_cohort_digits",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_umap_2d_cohort_digits",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_interactive_umap_3d_cohort_digits",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_metadata_densmap_cohort_digits",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_metadata_pca_cohort_digits",
+            "5.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_dimred_metadata_umap_cohort_digits",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_heatmap_correlation_cohort_digits",
+            "32.00s",
+            "2602MB",
+            "32.0s",
+            "0"
+          ],
+          [
+            "plot_heatmap_cosine_cohort_digits",
+            "32.00s",
+            "1820MB",
+            "31.0s",
+            "0"
+          ],
+          [
+            "plot_indices_external_cohort_digits",
+            "4.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "plot_indices_internal_cohort_digits",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plot_pca_diagnostics_cohort_digits",
+            "39.00s",
+            "361MB",
+            "46.0s",
+            "0"
+          ],
+          [
+            "plot_umap_connectivity_densmap_cohort_digits",
+            "35.00s",
+            "540MB",
+            "44.0s",
+            "0"
+          ],
+          [
+            "plot_umap_connectivity_umap_cohort_digits",
+            "33.00s",
+            "528MB",
+            "41.0s",
+            "0"
+          ],
+          [
+            "plot_umap_diagnostics_densmap_cohort_digits",
+            "13.00s",
+            "3MB",
+            "13.0s",
+            "0"
+          ],
+          [
+            "plot_umap_diagnostics_umap_cohort_digits",
+            "13.00s",
+            "3MB",
+            "13.0s",
+            "0"
+          ],
+          [
+            "prep_feature_plot_cohort_digits",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "umap_embed_2d_cohort_digits",
+            "15.00s",
+            "3MB",
+            "15.0s",
+            "0"
+          ],
+          [
+            "umap_embed_3d_cohort_digits",
+            "16.00s",
+            "3MB",
+            "14.0s",
+            "0"
+          ],
+          [
+            "umap_graph_cohort_digits",
+            "26.00s",
+            "3MB",
+            "24.0s",
+            "0"
+          ],
+          [
+            "validation_external_cohort_digits",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_BIC_cohort_digits",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_C_index_cohort_digits",
+            "6.00s",
+            "3MB",
+            "6.0s",
+            "0"
+          ],
+          [
+            "validation_internal_Calinski_Harabasz_cohort_digits",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_Davies_Bouldin_cohort_digits",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_Dunn_cohort_digits",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "validation_internal_Silhouette_cohort_digits",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "oxo-flow-unsupervised"
+          ],
+          [
+            "Version",
+            "0.11.0"
+          ],
+          [
+            "Total Rules",
+            "61"
+          ],
+          [
+            "Detected Domain",
+            "Generic"
+          ],
+          [
+            "Description",
+            "Unsupervised analyses of omics matrices: PCA, UMAP/densMAP embeddings, hierarchical clustering heatmaps, Leiden clustering, clustree and cluster validation. Port of epigen/unsupervised_analysis v4.0.2 (default parameters main path)."
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "clustree_categorical_label_option, clustree_count_filter, clustree_layout, clustree_numerical_aggregation_option, clustree_prop_filter, coord_fixed, data_dir, features_to_plot, heatmap_hclust_method, heatmap_n_features, heatmap_n_observations, leiden_metric, leiden_n_iterations, leiden_n_neighbors, mem_mb, metadata_of_interest, paired_pairs_count, paired_pairs_list, pca_n_components, pca_svd_solver, plot_dimred_features, project_name, result_path, sample_proportion, samples_by_features, samples_cohort, samples_list, scatterplot2d_alpha, scatterplot2d_size, threads, umap_connectivity, umap_densmap, umap_diagnostics, umap_metric, umap_min_dist, umap_n_neighbors"
+          ],
+          [
+            "Samples",
+            "1"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "pca_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/PCA'\\''\npython scripts/pca.py --data test/fixtures/digits_data.csv --out-object results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_object.pickle --out-data results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv --out-data-small results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv --out-loadings results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_loadings.csv --out-loadings-small results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_loadings_small.csv --out-var results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv --out-axes results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv --samples-by-features 1 --n-components 0.9 --svd-solver auto'"
+          ],
+          [
+            "umap_graph_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/UMAP'\\''\npython scripts/umap_graph.py --data test/fixtures/digits_data.csv --out results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --samples-by-features 1 --metric euclidean --n-neighbors 15'"
+          ],
+          [
+            "umap_embed_2d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/UMAP'\\''\npython scripts/umap_embed.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out-object results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_object.pickle --out-data results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv --out-axes results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_axes.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --min-dist 0.1 --n-components 2 --densmap 0'"
+          ],
+          [
+            "umap_embed_3d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/UMAP'\\''\npython scripts/umap_embed.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out-object results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_3_object.pickle --out-data results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_3_data.csv --out-axes results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_3_axes.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --min-dist 0.1 --n-components 3 --densmap 0'"
+          ],
+          [
+            "densmap_embed_2d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/densMAP'\\''\npython scripts/umap_embed.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out-object results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_object.pickle --out-data results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv --out-axes results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_axes.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --min-dist 0.1 --n-components 2 --densmap 1'"
+          ],
+          [
+            "densmap_embed_3d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/densMAP'\\''\npython scripts/umap_embed.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out-object results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_3_object.pickle --out-data results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_3_data.csv --out-axes results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_3_axes.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --min-dist 0.1 --n-components 3 --densmap 1'"
+          ],
+          [
+            "distance_matrix_observations_correlation_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Heatmap'\\''\npython scripts/distance_matrix.py --data test/fixtures/digits_data.csv --out results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_correlation_observations.csv --samples-by-features 1 --type observations --metric correlation --n-observations 1 --n-features 0.5'"
+          ],
+          [
+            "distance_matrix_observations_cosine_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Heatmap'\\''\npython scripts/distance_matrix.py --data test/fixtures/digits_data.csv --out results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_cosine_observations.csv --samples-by-features 1 --type observations --metric cosine --n-observations 1 --n-features 0.5'"
+          ],
+          [
+            "distance_matrix_features_correlation_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Heatmap'\\''\npython scripts/distance_matrix.py --data test/fixtures/digits_data.csv --out results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_correlation_features.csv --samples-by-features 1 --type features --metric correlation --n-observations 1 --n-features 0.5'"
+          ],
+          [
+            "distance_matrix_features_cosine_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Heatmap'\\''\npython scripts/distance_matrix.py --data test/fixtures/digits_data.csv --out results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_cosine_features.csv --samples-by-features 1 --type features --metric cosine --n-observations 1 --n-features 0.5'"
+          ],
+          [
+            "prep_feature_plot_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits'\\''\npython scripts/subset_data.py --data \"test/fixtures/digits_data.csv\" --out \"results/unsupervised_analysis/digits/metadata_features.csv\" --samples-by-features 1 --features \"\"'"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Leiden'\\''\npython scripts/leiden_cluster.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_0.5_clustering.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --partition-type RBConfigurationVertexPartition --resolution 0.5 --n-iterations 2'"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Leiden'\\''\npython scripts/leiden_cluster.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_1_clustering.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --partition-type RBConfigurationVertexPartition --resolution 1 --n-iterations 2'"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Leiden'\\''\npython scripts/leiden_cluster.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_1.5_clustering.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --partition-type RBConfigurationVertexPartition --resolution 1.5 --n-iterations 2'"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_2_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Leiden'\\''\npython scripts/leiden_cluster.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_2_clustering.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --partition-type RBConfigurationVertexPartition --resolution 2 --n-iterations 2'"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_4_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Leiden'\\''\npython scripts/leiden_cluster.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_4_clustering.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --partition-type RBConfigurationVertexPartition --resolution 4 --n-iterations 2'"
+          ],
+          [
+            "leiden_ModularityVertexPartition_NA_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Leiden'\\''\npython scripts/leiden_cluster.py --data test/fixtures/digits_data.csv --graph results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle --out results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_ModularityVertexPartition_NA_clustering.csv --samples-by-features 1 --metric euclidean --n-neighbors 15 --partition-type ModularityVertexPartition --resolution NA --n-iterations 2'"
+          ],
+          [
+            "aggregate_clustering_results_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n plotly-33218e19 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Leiden'\\''\npython scripts/aggregate_clustering.py --inputs test/fixtures/digits_labels.csv results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_0.5_clustering.csv results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_1_clustering.csv results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_1.5_clustering.csv results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_2_clustering.csv results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_4_clustering.csv results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_ModularityVertexPartition_NA_clustering.csv --out results/unsupervised_analysis/digits/Leiden/Leiden_clusterings.csv'"
+          ],
+          [
+            "aggregate_all_clustering_results_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n plotly-33218e19 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits'\\''\npython scripts/aggregate_all_clustering.py --inputs results/unsupervised_analysis/digits/Leiden/Leiden_clusterings.csv --out results/unsupervised_analysis/digits/metadata_clusterings.csv'"
+          ],
+          [
+            "plot_dimred_features_pca",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "plot_dimred_features_umap",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "plot_dimred_metadata_pca_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_2'\\''\nRscript scripts/plot_2d.R --data results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv --axes results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv --metadata test/fixtures/digits_labels.csv --out results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_2/metadata --size 1 --alpha 1 --coord-fixed 0'"
+          ],
+          [
+            "plot_dimred_metadata_umap_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2'\\''\nRscript scripts/plot_2d.R --data results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv --axes results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_axes.csv --metadata test/fixtures/digits_labels.csv --out results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2/metadata --size 1 --alpha 1 --coord-fixed 0'"
+          ],
+          [
+            "plot_dimred_metadata_densmap_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2'\\''\nRscript scripts/plot_2d.R --data results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv --axes results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_axes.csv --metadata test/fixtures/digits_labels.csv --out results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2/metadata --size 1 --alpha 1 --coord-fixed 0'"
+          ],
+          [
+            "plot_dimred_clustering_pca_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_2'\\''\nRscript scripts/plot_2d.R --data results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv --axes results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv --metadata results/unsupervised_analysis/digits/metadata_clusterings.csv --out results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_2/clustering --size 1 --alpha 1 --coord-fixed 0'"
+          ],
+          [
+            "plot_dimred_clustering_umap_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2'\\''\nRscript scripts/plot_2d.R --data results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv --axes results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_axes.csv --metadata results/unsupervised_analysis/digits/metadata_clusterings.csv --out results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2/clustering --size 1 --alpha 1 --coord-fixed 0'"
+          ],
+          [
+            "plot_dimred_clustering_densmap_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2'\\''\nRscript scripts/plot_2d.R --data results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv --axes results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_axes.csv --metadata results/unsupervised_analysis/digits/metadata_clusterings.csv --out results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2/clustering --size 1 --alpha 1 --coord-fixed 0'"
+          ],
+          [
+            "plot_pca_diagnostics_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9/diagnostics'\\''\nRscript scripts/plot_pca.R --data results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv --var results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv --axes results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv --loadings results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_loadings_small.csv --metadata test/fixtures/digits_labels.csv --out-variance results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9/diagnostics/variance.png --out-pairs results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9/diagnostics/pairs.png --out-loadings results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9/diagnostics/loadings.png --out-lollipop results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9/diagnostics/loadings_lollipop.png --metadata-of-interest target --size 1 --alpha 1'"
+          ],
+          [
+            "plot_umap_diagnostics_umap_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2/diagnostics'\\''\npython scripts/plot_umap_diagnostics.py --object results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_object.pickle --out results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2/diagnostics/diagnostics.png'"
+          ],
+          [
+            "plot_umap_diagnostics_densmap_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2/diagnostics'\\''\npython scripts/plot_umap_diagnostics.py --object results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_object.pickle --out results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2/diagnostics/diagnostics.png'"
+          ],
+          [
+            "plot_umap_connectivity_umap_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2/diagnostics'\\''\npython scripts/plot_umap_connectivity.py --object results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_object.pickle --out results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2/diagnostics/connectivity.png'"
+          ],
+          [
+            "plot_umap_connectivity_densmap_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2/diagnostics'\\''\npython scripts/plot_umap_connectivity.py --object results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_object.pickle --out results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2/diagnostics/connectivity.png'"
+          ],
+          [
+            "plot_dimred_interactive_pca_2d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n plotly-33218e19 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_2'\\''\npython scripts/plot_interactive.py --data results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv --metadata test/fixtures/digits_labels.csv --features results/unsupervised_analysis/digits/metadata_features.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --out results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_2/interactive.html --n-components 2 --size 1 --alpha 1'"
+          ],
+          [
+            "plot_dimred_interactive_pca_3d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n plotly-33218e19 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_3'\\''\npython scripts/plot_interactive.py --data results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv --metadata test/fixtures/digits_labels.csv --features results/unsupervised_analysis/digits/metadata_features.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --out results/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_3/interactive.html --n-components 3 --size 1 --alpha 1'"
+          ],
+          [
+            "plot_dimred_interactive_umap_2d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n plotly-33218e19 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2'\\''\npython scripts/plot_interactive.py --data results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv --metadata test/fixtures/digits_labels.csv --features results/unsupervised_analysis/digits/metadata_features.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --out results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_2/interactive.html --n-components 2 --size 1 --alpha 1'"
+          ],
+          [
+            "plot_dimred_interactive_umap_3d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n plotly-33218e19 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_3'\\''\npython scripts/plot_interactive.py --data results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_3_data.csv --metadata test/fixtures/digits_labels.csv --features results/unsupervised_analysis/digits/metadata_features.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --out results/unsupervised_analysis/digits/UMAP/plots/UMAP_euclidean_15_0.1_3/interactive.html --n-components 3 --size 1 --alpha 1'"
+          ],
+          [
+            "plot_dimred_interactive_densmap_2d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n plotly-33218e19 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2'\\''\npython scripts/plot_interactive.py --data results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv --metadata test/fixtures/digits_labels.csv --features results/unsupervised_analysis/digits/metadata_features.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --out results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_2/interactive.html --n-components 2 --size 1 --alpha 1'"
+          ],
+          [
+            "plot_dimred_interactive_densmap_3d_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n plotly-33218e19 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_3'\\''\npython scripts/plot_interactive.py --data results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_3_data.csv --metadata test/fixtures/digits_labels.csv --features results/unsupervised_analysis/digits/metadata_features.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --out results/unsupervised_analysis/digits/densMAP/plots/densMAP_euclidean_15_0.1_3/interactive.html --n-components 3 --size 1 --alpha 1'"
+          ],
+          [
+            "plot_heatmap_correlation_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ComplexHeatmap-285e9efc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Heatmap/plots'\\''\nRscript scripts/plot_heatmap.R --data test/fixtures/digits_data.csv --metadata test/fixtures/digits_labels.csv --obs-dist results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_correlation_observations.csv --feat-dist results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_correlation_features.csv --out results/unsupervised_analysis/digits/Heatmap/plots/Heatmap_correlation_complete.png --metric correlation --hclust-method complete --samples-by-features 1 --metadata-of-interest target'"
+          ],
+          [
+            "plot_heatmap_cosine_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ComplexHeatmap-285e9efc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/Heatmap/plots'\\''\nRscript scripts/plot_heatmap.R --data test/fixtures/digits_data.csv --metadata test/fixtures/digits_labels.csv --obs-dist results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_cosine_observations.csv --feat-dist results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_cosine_features.csv --out results/unsupervised_analysis/digits/Heatmap/plots/Heatmap_cosine_complete.png --metric cosine --hclust-method complete --samples-by-features 1 --metadata-of-interest target'"
+          ],
+          [
+            "clustree_analysis_default_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clustree-517abe2b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/clustree'\\''\nRscript scripts/clustree.R --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --metadata test/fixtures/digits_labels.csv --out results/unsupervised_analysis/digits/clustree/default.png --content default --count-filter 0 --prop-filter 0.1 --layout tree --cat-label majority --num-aggr mean --custom-metadata target'"
+          ],
+          [
+            "clustree_analysis_custom_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clustree-517abe2b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/clustree'\\''\nRscript scripts/clustree.R --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --metadata test/fixtures/digits_labels.csv --out results/unsupervised_analysis/digits/clustree/custom.png --content custom --count-filter 0 --prop-filter 0.1 --layout tree --cat-label majority --num-aggr mean --custom-metadata target'"
+          ],
+          [
+            "clustree_analysis_metadata_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clustree-517abe2b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/clustree'\\''\nRscript scripts/clustree.R --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --metadata test/fixtures/digits_labels.csv --out results/unsupervised_analysis/digits/clustree/metadata --content metadata --count-filter 0 --prop-filter 0.1 --layout tree --cat-label majority --num-aggr mean --custom-metadata target'"
+          ],
+          [
+            "validation_external_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation'\\''\npython scripts/validation_external.py --metadata test/fixtures/digits_labels.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --outputs results/unsupervised_analysis/digits/cluster_validation/external_index_AMI.csv results/unsupervised_analysis/digits/cluster_validation/external_index_ARI.csv results/unsupervised_analysis/digits/cluster_validation/external_index_FMI.csv results/unsupervised_analysis/digits/cluster_validation/external_index_Homogeneity.csv results/unsupervised_analysis/digits/cluster_validation/external_index_Completeness.csv results/unsupervised_analysis/digits/cluster_validation/external_index_V.csv'"
+          ],
+          [
+            "validation_internal_Silhouette_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clusterCrit-9ed63771 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation'\\''\nRscript scripts/validation_internal.R --metadata test/fixtures/digits_labels.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --pca results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv --pca-var results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv --out results/unsupervised_analysis/digits/cluster_validation/internal_index_Silhouette.csv --internal-index Silhouette --sample-proportion 1 --metadata-of-interest target'"
+          ],
+          [
+            "validation_internal_Calinski_Harabasz_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clusterCrit-9ed63771 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation'\\''\nRscript scripts/validation_internal.R --metadata test/fixtures/digits_labels.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --pca results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv --pca-var results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv --out results/unsupervised_analysis/digits/cluster_validation/internal_index_Calinski_Harabasz.csv --internal-index Calinski_Harabasz --sample-proportion 1 --metadata-of-interest target'"
+          ],
+          [
+            "validation_internal_Dunn_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clusterCrit-9ed63771 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation'\\''\nRscript scripts/validation_internal.R --metadata test/fixtures/digits_labels.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --pca results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv --pca-var results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv --out results/unsupervised_analysis/digits/cluster_validation/internal_index_Dunn.csv --internal-index Dunn --sample-proportion 1 --metadata-of-interest target'"
+          ],
+          [
+            "validation_internal_C_index_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clusterCrit-9ed63771 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation'\\''\nRscript scripts/validation_internal.R --metadata test/fixtures/digits_labels.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --pca results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv --pca-var results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv --out results/unsupervised_analysis/digits/cluster_validation/internal_index_C_index.csv --internal-index C_index --sample-proportion 1 --metadata-of-interest target'"
+          ],
+          [
+            "validation_internal_Davies_Bouldin_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clusterCrit-9ed63771 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation'\\''\nRscript scripts/validation_internal.R --metadata test/fixtures/digits_labels.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --pca results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv --pca-var results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv --out results/unsupervised_analysis/digits/cluster_validation/internal_index_Davies_Bouldin.csv --internal-index Davies_Bouldin --sample-proportion 1 --metadata-of-interest target'"
+          ],
+          [
+            "validation_internal_BIC_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clusterCrit-9ed63771 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation'\\''\nRscript scripts/validation_internal.R --metadata test/fixtures/digits_labels.csv --clusterings results/unsupervised_analysis/digits/metadata_clusterings.csv --pca results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv --pca-var results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv --out results/unsupervised_analysis/digits/cluster_validation/internal_index_BIC.csv --internal-index BIC --sample-proportion 1 --metadata-of-interest target'"
+          ],
+          [
+            "aggregate_rank_internal_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n pymcdm-0e7c088b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation'\\''\npython scripts/mcdm_topsis.py --inputs results/unsupervised_analysis/digits/cluster_validation/internal_index_Silhouette.csv results/unsupervised_analysis/digits/cluster_validation/internal_index_Calinski_Harabasz.csv results/unsupervised_analysis/digits/cluster_validation/internal_index_Dunn.csv results/unsupervised_analysis/digits/cluster_validation/internal_index_C_index.csv results/unsupervised_analysis/digits/cluster_validation/internal_index_Davies_Bouldin.csv results/unsupervised_analysis/digits/cluster_validation/internal_index_BIC.csv --out results/unsupervised_analysis/digits/cluster_validation/internal_indices_ranked.csv'"
+          ],
+          [
+            "plot_indices_external_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation/plots'\\''\nRscript scripts/plot_indices.R --type external --paths results/unsupervised_analysis/digits/cluster_validation/external_index_AMI.csv results/unsupervised_analysis/digits/cluster_validation/external_index_ARI.csv results/unsupervised_analysis/digits/cluster_validation/external_index_FMI.csv results/unsupervised_analysis/digits/cluster_validation/external_index_Homogeneity.csv results/unsupervised_analysis/digits/cluster_validation/external_index_Completeness.csv results/unsupervised_analysis/digits/cluster_validation/external_index_V.csv --out results/unsupervised_analysis/digits/cluster_validation/plots/external'"
+          ],
+          [
+            "plot_indices_internal_cohort_digits",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/digits/cluster_validation/plots'\\''\nRscript scripts/plot_indices.R --type internal --paths results/unsupervised_analysis/digits/cluster_validation/internal_indices_ranked.csv --out results/unsupervised_analysis/digits/cluster_validation/plots/internal'"
+          ],
+          [
+            "env_export_umap_leiden",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n umap_leiden-324b31f7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/envs'\\''\nconda env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/umap_leiden.yaml || mamba env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/umap_leiden.yaml'"
+          ],
+          [
+            "env_export_clusterCrit",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clusterCrit-9ed63771 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/envs'\\''\nconda env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/clusterCrit.yaml || mamba env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/clusterCrit.yaml'"
+          ],
+          [
+            "env_export_clustree",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n clustree-517abe2b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/envs'\\''\nconda env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/clustree.yaml || mamba env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/clustree.yaml'"
+          ],
+          [
+            "env_export_ComplexHeatmap",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ComplexHeatmap-285e9efc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/envs'\\''\nconda env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/ComplexHeatmap.yaml || mamba env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/ComplexHeatmap.yaml'"
+          ],
+          [
+            "env_export_ggplot",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n ggplot-bc697186 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/envs'\\''\nconda env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/ggplot.yaml || mamba env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/ggplot.yaml'"
+          ],
+          [
+            "env_export_plotly",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n plotly-33218e19 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/envs'\\''\nconda env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/plotly.yaml || mamba env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/plotly.yaml'"
+          ],
+          [
+            "env_export_pymcdm",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && conda run --no-capture-output -n pymcdm-0e7c088b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/unsupervised_analysis/envs'\\''\nconda env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/pymcdm.yaml || mamba env export -p \"$CONDA_PREFIX\" > results/unsupervised_analysis/envs/pymcdm.yaml'"
+          ],
+          [
+            "annot_export",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised' && mkdir -p 'results/unsupervised_analysis/configs'\ncp config/annotation.csv results/unsupervised_analysis/configs/digits_annot.csv"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "aggregate_all_clustering_results_cohort_digits",
+                "results/unsupervised_analysis/digits/Leiden/Leiden_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:16Z"
+              ],
+              [
+                "aggregate_clustering_results_cohort_digits",
+                "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_ModularityVertexPartition_NA_clustering.csv",
+                "11.4 KiB",
+                "2026-12-14T16:21:01Z"
+              ],
+              [
+                "aggregate_clustering_results_cohort_digits",
+                "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_0.5_clustering.csv",
+                "11.3 KiB",
+                "2026-12-14T16:21:01Z"
+              ],
+              [
+                "aggregate_clustering_results_cohort_digits",
+                "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_1.5_clustering.csv",
+                "11.5 KiB",
+                "2026-12-14T16:21:01Z"
+              ],
+              [
+                "aggregate_clustering_results_cohort_digits",
+                "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_1_clustering.csv",
+                "11.4 KiB",
+                "2026-12-14T16:21:01Z"
+              ],
+              [
+                "aggregate_clustering_results_cohort_digits",
+                "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_2_clustering.csv",
+                "11.7 KiB",
+                "2026-12-14T16:21:01Z"
+              ],
+              [
+                "aggregate_clustering_results_cohort_digits",
+                "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_4_clustering.csv",
+                "12.0 KiB",
+                "2026-12-14T16:21:01Z"
+              ],
+              [
+                "aggregate_clustering_results_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "aggregate_rank_internal_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/internal_index_BIC.csv",
+                "525 B",
+                "2026-12-14T16:21:57Z"
+              ],
+              [
+                "aggregate_rank_internal_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/internal_index_C_index.csv",
+                "538 B",
+                "2026-12-14T16:22:00Z"
+              ],
+              [
+                "aggregate_rank_internal_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/internal_index_Calinski_Harabasz.csv",
+                "540 B",
+                "2026-12-14T16:21:57Z"
+              ],
+              [
+                "aggregate_rank_internal_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/internal_index_Davies_Bouldin.csv",
+                "537 B",
+                "2026-12-14T16:21:57Z"
+              ],
+              [
+                "aggregate_rank_internal_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/internal_index_Dunn.csv",
+                "539 B",
+                "2026-12-14T16:21:57Z"
+              ],
+              [
+                "aggregate_rank_internal_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/internal_index_Silhouette.csv",
+                "539 B",
+                "2026-12-14T16:21:57Z"
+              ],
+              [
+                "annot_export",
+                "config/annotation.csv",
+                "104 B",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "clustree_analysis_custom_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "clustree_analysis_custom_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "clustree_analysis_default_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "clustree_analysis_default_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "clustree_analysis_metadata_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "clustree_analysis_metadata_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "densmap_embed_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "densmap_embed_2d_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "densmap_embed_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "densmap_embed_3d_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "distance_matrix_features_correlation_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "distance_matrix_features_correlation_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "distance_matrix_features_cosine_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "distance_matrix_features_cosine_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "distance_matrix_observations_correlation_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "distance_matrix_observations_correlation_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "distance_matrix_observations_cosine_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "distance_matrix_observations_cosine_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "leiden_ModularityVertexPartition_NA_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "leiden_ModularityVertexPartition_NA_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_1_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_1_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_2_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_2_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_4_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "leiden_RBConfigurationVertexPartition_4_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "pca_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "pca_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_dimred_clustering_densmap_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_axes.csv",
+                "29 B",
+                "2026-12-14T16:21:08Z"
+              ],
+              [
+                "plot_dimred_clustering_densmap_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv",
+                "42.7 KiB",
+                "2026-12-14T16:21:08Z"
+              ],
+              [
+                "plot_dimred_clustering_densmap_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "plot_dimred_clustering_pca_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
+                "481 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_dimred_clustering_pca_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
+                "349.3 KiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_dimred_clustering_pca_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "plot_dimred_clustering_umap_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_axes.csv",
+                "23 B",
+                "2026-12-14T16:21:09Z"
+              ],
+              [
+                "plot_dimred_clustering_umap_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv",
+                "43.0 KiB",
+                "2026-12-14T16:21:09Z"
+              ],
+              [
+                "plot_dimred_clustering_umap_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_axes.csv",
+                "29 B",
+                "2026-12-14T16:21:08Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv",
+                "42.7 KiB",
+                "2026-12-14T16:21:08Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_features.csv",
+                "81.8 KiB",
+                "2026-12-14T16:20:19Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_2d_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_3_axes.csv",
+                "40 B",
+                "2026-12-14T16:21:10Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_3_data.csv",
+                "59.4 KiB",
+                "2026-12-14T16:21:10Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_features.csv",
+                "81.8 KiB",
+                "2026-12-14T16:20:19Z"
+              ],
+              [
+                "plot_dimred_interactive_densmap_3d_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
+                "481 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
+                "349.3 KiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_features.csv",
+                "81.8 KiB",
+                "2026-12-14T16:20:19Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_2d_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
+                "481 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
+                "349.3 KiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_features.csv",
+                "81.8 KiB",
+                "2026-12-14T16:20:19Z"
+              ],
+              [
+                "plot_dimred_interactive_pca_3d_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_axes.csv",
+                "23 B",
+                "2026-12-14T16:21:09Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv",
+                "43.0 KiB",
+                "2026-12-14T16:21:09Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_features.csv",
+                "81.8 KiB",
+                "2026-12-14T16:20:19Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_2d_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_3_axes.csv",
+                "31 B",
+                "2026-12-14T16:21:15Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_3_data.csv",
+                "59.6 KiB",
+                "2026-12-14T16:21:15Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_features.csv",
+                "81.8 KiB",
+                "2026-12-14T16:20:19Z"
+              ],
+              [
+                "plot_dimred_interactive_umap_3d_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_dimred_metadata_densmap_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_axes.csv",
+                "29 B",
+                "2026-12-14T16:21:08Z"
+              ],
+              [
+                "plot_dimred_metadata_densmap_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv",
+                "42.7 KiB",
+                "2026-12-14T16:21:08Z"
+              ],
+              [
+                "plot_dimred_metadata_densmap_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_dimred_metadata_pca_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
+                "481 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_dimred_metadata_pca_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
+                "349.3 KiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_dimred_metadata_pca_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_dimred_metadata_umap_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_axes.csv",
+                "23 B",
+                "2026-12-14T16:21:09Z"
+              ],
+              [
+                "plot_dimred_metadata_umap_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv",
+                "43.0 KiB",
+                "2026-12-14T16:21:09Z"
+              ],
+              [
+                "plot_dimred_metadata_umap_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_heatmap_correlation_cohort_digits",
+                "results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_correlation_features.csv",
+                "19.0 KiB",
+                "2026-12-14T16:20:07Z"
+              ],
+              [
+                "plot_heatmap_correlation_cohort_digits",
+                "results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_correlation_observations.csv",
+                "58.9 MiB",
+                "2026-12-14T16:20:09Z"
+              ],
+              [
+                "plot_heatmap_correlation_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_heatmap_correlation_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_heatmap_cosine_cohort_digits",
+                "results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_cosine_features.csv",
+                "19.5 KiB",
+                "2026-12-14T16:20:07Z"
+              ],
+              [
+                "plot_heatmap_cosine_cohort_digits",
+                "results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_cosine_observations.csv",
+                "59.9 MiB",
+                "2026-12-14T16:20:10Z"
+              ],
+              [
+                "plot_heatmap_cosine_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_heatmap_cosine_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_indices_external_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/external_index_AMI.csv",
+                "505 B",
+                "2026-12-14T16:21:51Z"
+              ],
+              [
+                "plot_indices_external_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/external_index_ARI.csv",
+                "505 B",
+                "2026-12-14T16:21:51Z"
+              ],
+              [
+                "plot_indices_external_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/external_index_Completeness.csv",
+                "506 B",
+                "2026-12-14T16:21:51Z"
+              ],
+              [
+                "plot_indices_external_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/external_index_FMI.csv",
+                "506 B",
+                "2026-12-14T16:21:51Z"
+              ],
+              [
+                "plot_indices_external_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/external_index_Homogeneity.csv",
+                "504 B",
+                "2026-12-14T16:21:51Z"
+              ],
+              [
+                "plot_indices_external_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/external_index_V.csv",
+                "506 B",
+                "2026-12-14T16:21:51Z"
+              ],
+              [
+                "plot_indices_internal_cohort_digits",
+                "results/unsupervised_analysis/digits/cluster_validation/internal_indices_ranked.csv",
+                "1.2 KiB",
+                "2026-12-14T16:22:12Z"
+              ],
+              [
+                "plot_pca_diagnostics_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
+                "481 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_pca_diagnostics_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
+                "349.3 KiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_pca_diagnostics_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_loadings_small.csv",
+                "13.3 KiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_pca_diagnostics_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
+                "723 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "plot_pca_diagnostics_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "plot_umap_connectivity_densmap_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_object.pickle",
+                "4.4 MiB",
+                "2026-12-14T16:21:08Z"
+              ],
+              [
+                "plot_umap_connectivity_umap_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_object.pickle",
+                "2.5 MiB",
+                "2026-12-14T16:21:09Z"
+              ],
+              [
+                "plot_umap_diagnostics_densmap_cohort_digits",
+                "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_object.pickle",
+                "4.4 MiB",
+                "2026-12-14T16:21:08Z"
+              ],
+              [
+                "plot_umap_diagnostics_umap_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_object.pickle",
+                "2.5 MiB",
+                "2026-12-14T16:21:09Z"
+              ],
+              [
+                "prep_feature_plot_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "umap_embed_2d_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "umap_embed_2d_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "umap_embed_3d_cohort_digits",
+                "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
+                "1.7 MiB",
+                "2026-12-14T16:20:41Z"
+              ],
+              [
+                "umap_embed_3d_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "umap_graph_cohort_digits",
+                "test/fixtures/digits_data.csv",
+                "487.9 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "umap_graph_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "validation_external_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "validation_external_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "validation_internal_BIC_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
+                "1.1 MiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_BIC_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
+                "723 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_BIC_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "validation_internal_BIC_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "validation_internal_C_index_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
+                "1.1 MiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_C_index_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
+                "723 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_C_index_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "validation_internal_C_index_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "validation_internal_Calinski_Harabasz_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
+                "1.1 MiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_Calinski_Harabasz_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
+                "723 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_Calinski_Harabasz_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "validation_internal_Calinski_Harabasz_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "validation_internal_Davies_Bouldin_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
+                "1.1 MiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_Davies_Bouldin_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
+                "723 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_Davies_Bouldin_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "validation_internal_Davies_Bouldin_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "validation_internal_Dunn_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
+                "1.1 MiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_Dunn_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
+                "723 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_Dunn_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "validation_internal_Dunn_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ],
+              [
+                "validation_internal_Silhouette_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
+                "1.1 MiB",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_Silhouette_cohort_digits",
+                "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
+                "723 B",
+                "2026-12-14T16:20:20Z"
+              ],
+              [
+                "validation_internal_Silhouette_cohort_digits",
+                "results/unsupervised_analysis/digits/metadata_clusterings.csv",
+                "30.8 KiB",
+                "2026-12-14T16:21:29Z"
+              ],
+              [
+                "validation_internal_Silhouette_cohort_digits",
+                "test/fixtures/digits_labels.csv",
+                "11.2 KiB",
+                "2026-12-12T17:07:28Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.35.1"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (60 rules), system (1 rule)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "digits"
+        ],
+        "rows": [
+          [
+            "aggregate_all_clustering_results",
+            "success"
+          ],
+          [
+            "aggregate_clustering_results",
+            "success"
+          ],
+          [
+            "aggregate_rank_internal",
+            "success"
+          ],
+          [
+            "annot_export",
+            "-"
+          ],
+          [
+            "clustree_analysis_custom",
+            "success"
+          ],
+          [
+            "clustree_analysis_default",
+            "success"
+          ],
+          [
+            "clustree_analysis_metadata",
+            "success"
+          ],
+          [
+            "densmap_embed_2d",
+            "success"
+          ],
+          [
+            "densmap_embed_3d",
+            "success"
+          ],
+          [
+            "distance_matrix_features_correlation",
+            "success"
+          ],
+          [
+            "distance_matrix_features_cosine",
+            "success"
+          ],
+          [
+            "distance_matrix_observations_correlation",
+            "success"
+          ],
+          [
+            "distance_matrix_observations_cosine",
+            "success"
+          ],
+          [
+            "env_export_ComplexHeatmap",
+            "-"
+          ],
+          [
+            "env_export_clusterCrit",
+            "-"
+          ],
+          [
+            "env_export_clustree",
+            "-"
+          ],
+          [
+            "env_export_ggplot",
+            "-"
+          ],
+          [
+            "env_export_plotly",
+            "-"
+          ],
+          [
+            "env_export_pymcdm",
+            "-"
+          ],
+          [
+            "env_export_umap_leiden",
+            "-"
+          ],
+          [
+            "leiden_ModularityVertexPartition_NA",
+            "success"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_0p5",
+            "success"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1",
+            "success"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1p5",
+            "success"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_2",
+            "success"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_4",
+            "success"
+          ],
+          [
+            "pca",
+            "success"
+          ],
+          [
+            "plot_dimred_clustering_densmap",
+            "success"
+          ],
+          [
+            "plot_dimred_clustering_pca",
+            "success"
+          ],
+          [
+            "plot_dimred_clustering_umap",
+            "success"
+          ],
+          [
+            "plot_dimred_features_pca",
+            "-"
+          ],
+          [
+            "plot_dimred_features_umap",
+            "-"
+          ],
+          [
+            "plot_dimred_interactive_densmap_2d",
+            "success"
+          ],
+          [
+            "plot_dimred_interactive_densmap_3d",
+            "success"
+          ],
+          [
+            "plot_dimred_interactive_pca_2d",
+            "success"
+          ],
+          [
+            "plot_dimred_interactive_pca_3d",
+            "success"
+          ],
+          [
+            "plot_dimred_interactive_umap_2d",
+            "success"
+          ],
+          [
+            "plot_dimred_interactive_umap_3d",
+            "success"
+          ],
+          [
+            "plot_dimred_metadata_densmap",
+            "success"
+          ],
+          [
+            "plot_dimred_metadata_pca",
+            "success"
+          ],
+          [
+            "plot_dimred_metadata_umap",
+            "success"
+          ],
+          [
+            "plot_heatmap_correlation",
+            "success"
+          ],
+          [
+            "plot_heatmap_cosine",
+            "success"
+          ],
+          [
+            "plot_indices_external",
+            "success"
+          ],
+          [
+            "plot_indices_internal",
+            "success"
+          ],
+          [
+            "plot_pca_diagnostics",
+            "success"
+          ],
+          [
+            "plot_umap_connectivity_densmap",
+            "success"
+          ],
+          [
+            "plot_umap_connectivity_umap",
+            "success"
+          ],
+          [
+            "plot_umap_diagnostics_densmap",
+            "success"
+          ],
+          [
+            "plot_umap_diagnostics_umap",
+            "success"
+          ],
+          [
+            "prep_feature_plot",
+            "success"
+          ],
+          [
+            "umap_embed_2d",
+            "success"
+          ],
+          [
+            "umap_embed_3d",
+            "success"
+          ],
+          [
+            "umap_graph",
+            "success"
+          ],
+          [
+            "validation_external",
+            "success"
+          ],
+          [
+            "validation_internal_BIC",
+            "success"
+          ],
+          [
+            "validation_internal_C_index",
+            "success"
+          ],
+          [
+            "validation_internal_Calinski_Harabasz",
+            "success"
+          ],
+          [
+            "validation_internal_Davies_Bouldin",
+            "success"
+          ],
+          [
+            "validation_internal_Dunn",
+            "success"
+          ],
+          [
+            "validation_internal_Silhouette",
+            "success"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.35.1"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:1dd0bce68fbd6d131e876142bf92b26c2f730c8b195a73bb4ad1c277b9b7816e"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "9cd6e8a9768b4a91ff6a554c0a61ce5ff29099a7"
+          ],
+          [
+            "Host",
+            "cu02"
+          ],
+          [
+            "Env lock aggregate_all_clustering_results_cohort_digits",
+            "conda|sha256:b1bf7872959efe55b0f92ee7647b95b17d5320f4fe92b6dc2aa2f6b7f8987d22"
+          ],
+          [
+            "Env lock aggregate_clustering_results_cohort_digits",
+            "conda|sha256:b1bf7872959efe55b0f92ee7647b95b17d5320f4fe92b6dc2aa2f6b7f8987d22"
+          ],
+          [
+            "Env lock aggregate_rank_internal_cohort_digits",
+            "conda|sha256:cc7af89809ed4e433ae85e34dd161ffc65764950f22757ebbd8d648ce9866068"
+          ],
+          [
+            "Env lock annot_export",
+            "system|unavailable"
+          ],
+          [
+            "Env lock clustree_analysis_custom_cohort_digits",
+            "conda|sha256:c6653babcc6f38da2718a5601a66f4e90b0ec344922d2446c71b4e8f8e4bccfa"
+          ],
+          [
+            "Env lock clustree_analysis_default_cohort_digits",
+            "conda|sha256:c6653babcc6f38da2718a5601a66f4e90b0ec344922d2446c71b4e8f8e4bccfa"
+          ],
+          [
+            "Env lock clustree_analysis_metadata_cohort_digits",
+            "conda|sha256:c6653babcc6f38da2718a5601a66f4e90b0ec344922d2446c71b4e8f8e4bccfa"
+          ],
+          [
+            "Env lock densmap_embed_2d_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock densmap_embed_3d_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock distance_matrix_features_correlation_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock distance_matrix_features_cosine_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock distance_matrix_observations_correlation_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock distance_matrix_observations_cosine_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock env_export_ComplexHeatmap",
+            "conda|sha256:bcd710cd04b933f8263a30a2a4dbbab5123b1f534f0d26a00e752202fc793f0e"
+          ],
+          [
+            "Env lock env_export_clusterCrit",
+            "conda|sha256:15545782ba817ca121a64911309ba55adf8db0d5478989e4619719ca0f774c96"
+          ],
+          [
+            "Env lock env_export_clustree",
+            "conda|sha256:c6653babcc6f38da2718a5601a66f4e90b0ec344922d2446c71b4e8f8e4bccfa"
+          ],
+          [
+            "Env lock env_export_ggplot",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock env_export_plotly",
+            "conda|sha256:b1bf7872959efe55b0f92ee7647b95b17d5320f4fe92b6dc2aa2f6b7f8987d22"
+          ],
+          [
+            "Env lock env_export_pymcdm",
+            "conda|sha256:cc7af89809ed4e433ae85e34dd161ffc65764950f22757ebbd8d648ce9866068"
+          ],
+          [
+            "Env lock env_export_umap_leiden",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock leiden_ModularityVertexPartition_NA_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock leiden_RBConfigurationVertexPartition_1_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock leiden_RBConfigurationVertexPartition_2_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock leiden_RBConfigurationVertexPartition_4_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock pca_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock plot_dimred_clustering_densmap_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_dimred_clustering_pca_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_dimred_clustering_umap_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_dimred_features_pca_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_dimred_features_umap_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_dimred_interactive_densmap_2d_cohort_digits",
+            "conda|sha256:b1bf7872959efe55b0f92ee7647b95b17d5320f4fe92b6dc2aa2f6b7f8987d22"
+          ],
+          [
+            "Env lock plot_dimred_interactive_densmap_3d_cohort_digits",
+            "conda|sha256:b1bf7872959efe55b0f92ee7647b95b17d5320f4fe92b6dc2aa2f6b7f8987d22"
+          ],
+          [
+            "Env lock plot_dimred_interactive_pca_2d_cohort_digits",
+            "conda|sha256:b1bf7872959efe55b0f92ee7647b95b17d5320f4fe92b6dc2aa2f6b7f8987d22"
+          ],
+          [
+            "Env lock plot_dimred_interactive_pca_3d_cohort_digits",
+            "conda|sha256:b1bf7872959efe55b0f92ee7647b95b17d5320f4fe92b6dc2aa2f6b7f8987d22"
+          ],
+          [
+            "Env lock plot_dimred_interactive_umap_2d_cohort_digits",
+            "conda|sha256:b1bf7872959efe55b0f92ee7647b95b17d5320f4fe92b6dc2aa2f6b7f8987d22"
+          ],
+          [
+            "Env lock plot_dimred_interactive_umap_3d_cohort_digits",
+            "conda|sha256:b1bf7872959efe55b0f92ee7647b95b17d5320f4fe92b6dc2aa2f6b7f8987d22"
+          ],
+          [
+            "Env lock plot_dimred_metadata_densmap_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_dimred_metadata_pca_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_dimred_metadata_umap_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_heatmap_correlation_cohort_digits",
+            "conda|sha256:bcd710cd04b933f8263a30a2a4dbbab5123b1f534f0d26a00e752202fc793f0e"
+          ],
+          [
+            "Env lock plot_heatmap_cosine_cohort_digits",
+            "conda|sha256:bcd710cd04b933f8263a30a2a4dbbab5123b1f534f0d26a00e752202fc793f0e"
+          ],
+          [
+            "Env lock plot_indices_external_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_indices_internal_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_pca_diagnostics_cohort_digits",
+            "conda|sha256:3d2b772390418104f5e5d218142f1d519e272458f40a80077110a0becbebcfeb"
+          ],
+          [
+            "Env lock plot_umap_connectivity_densmap_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock plot_umap_connectivity_umap_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock plot_umap_diagnostics_densmap_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock plot_umap_diagnostics_umap_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock prep_feature_plot_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock umap_embed_2d_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock umap_embed_3d_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock umap_graph_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock validation_external_cohort_digits",
+            "conda|sha256:b112736e4b8eba1f8e104085a5cf968434f68c60eb6e85522cd1682cfa211b43"
+          ],
+          [
+            "Env lock validation_internal_BIC_cohort_digits",
+            "conda|sha256:15545782ba817ca121a64911309ba55adf8db0d5478989e4619719ca0f774c96"
+          ],
+          [
+            "Env lock validation_internal_C_index_cohort_digits",
+            "conda|sha256:15545782ba817ca121a64911309ba55adf8db0d5478989e4619719ca0f774c96"
+          ],
+          [
+            "Env lock validation_internal_Calinski_Harabasz_cohort_digits",
+            "conda|sha256:15545782ba817ca121a64911309ba55adf8db0d5478989e4619719ca0f774c96"
+          ],
+          [
+            "Env lock validation_internal_Davies_Bouldin_cohort_digits",
+            "conda|sha256:15545782ba817ca121a64911309ba55adf8db0d5478989e4619719ca0f774c96"
+          ],
+          [
+            "Env lock validation_internal_Dunn_cohort_digits",
+            "conda|sha256:15545782ba817ca121a64911309ba55adf8db0d5478989e4619719ca0f774c96"
+          ],
+          [
+            "Env lock validation_internal_Silhouette_cohort_digits",
+            "conda|sha256:15545782ba817ca121a64911309ba55adf8db0d5478989e4619719ca0f774c96"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "pca",
+            "script",
+            "2",
+            "7",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "umap_graph",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "umap_embed_2d",
+            "script",
+            "2",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "umap_embed_3d",
+            "script",
+            "2",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "densmap_embed_2d",
+            "script",
+            "2",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "densmap_embed_3d",
+            "script",
+            "2",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "distance_matrix_observations_correlation",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "distance_matrix_observations_cosine",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "distance_matrix_features_correlation",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "distance_matrix_features_cosine",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prep_feature_plot",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_0p5",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1p5",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_2",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_4",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "leiden_ModularityVertexPartition_NA",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "aggregate_clustering_results",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "aggregate_all_clustering_results",
+            "script",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "plot_dimred_features_pca",
+            "script",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "plot_dimred_features_umap",
+            "script",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "plot_dimred_metadata_pca",
+            "script",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "plot_dimred_metadata_umap",
+            "script",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "plot_dimred_metadata_densmap",
+            "script",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "plot_dimred_clustering_pca",
+            "script",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "plot_dimred_clustering_umap",
+            "script",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "plot_dimred_clustering_densmap",
+            "script",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "plot_pca_diagnostics",
+            "script",
+            "5",
+            "4",
+            "conda",
+            "t=1 m=8000M"
+          ],
+          [
+            "plot_umap_diagnostics_umap",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "plot_umap_diagnostics_densmap",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "plot_umap_connectivity_umap",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "plot_umap_connectivity_densmap",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "plot_dimred_interactive_pca_2d",
+            "script",
+            "5",
+            "1",
+            "conda",
+            "t=1 m=8000M"
+          ],
+          [
+            "plot_dimred_interactive_pca_3d",
+            "script",
+            "5",
+            "1",
+            "conda",
+            "t=1 m=8000M"
+          ],
+          [
+            "plot_dimred_interactive_umap_2d",
+            "script",
+            "5",
+            "1",
+            "conda",
+            "t=1 m=8000M"
+          ],
+          [
+            "plot_dimred_interactive_umap_3d",
+            "script",
+            "5",
+            "1",
+            "conda",
+            "t=1 m=8000M"
+          ],
+          [
+            "plot_dimred_interactive_densmap_2d",
+            "script",
+            "5",
+            "1",
+            "conda",
+            "t=1 m=8000M"
+          ],
+          [
+            "plot_dimred_interactive_densmap_3d",
+            "script",
+            "5",
+            "1",
+            "conda",
+            "t=1 m=8000M"
+          ],
+          [
+            "plot_heatmap_correlation",
+            "script",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "plot_heatmap_cosine",
+            "script",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "clustree_analysis_default",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "clustree_analysis_custom",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "clustree_analysis_metadata",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "validation_external",
+            "script",
+            "2",
+            "6",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "validation_internal_Silhouette",
+            "script",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "validation_internal_Calinski_Harabasz",
+            "script",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "validation_internal_Dunn",
+            "script",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "validation_internal_C_index",
+            "script",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "validation_internal_Davies_Bouldin",
+            "script",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "validation_internal_BIC",
+            "script",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "aggregate_rank_internal",
+            "script",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "plot_indices_external",
+            "script",
+            "6",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "plot_indices_internal",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "env_export_umap_leiden",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "env_export_clusterCrit",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "env_export_clustree",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "env_export_ComplexHeatmap",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "env_export_ggplot",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "env_export_plotly",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "env_export_pymcdm",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "annot_export",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "pca",
+            "oxo-flow-unsupervised:pca",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "umap_graph",
+            "oxo-flow-unsupervised:umap_graph",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "umap_embed_2d",
+            "oxo-flow-unsupervised:umap_embed_2d",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "umap_embed_3d",
+            "oxo-flow-unsupervised:umap_embed_3d",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "densmap_embed_2d",
+            "oxo-flow-unsupervised:densmap_embed_2d",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "densmap_embed_3d",
+            "oxo-flow-unsupervised:densmap_embed_3d",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "distance_matrix_observations_correlation",
+            "oxo-flow-unsupervised:distance_matrix_observations_correlation",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "distance_matrix_observations_cosine",
+            "oxo-flow-unsupervised:distance_matrix_observations_cosine",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "distance_matrix_features_correlation",
+            "oxo-flow-unsupervised:distance_matrix_features_correlation",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "distance_matrix_features_cosine",
+            "oxo-flow-unsupervised:distance_matrix_features_cosine",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "prep_feature_plot",
+            "oxo-flow-unsupervised:prep_feature_plot",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_0p5",
+            "oxo-flow-unsupervised:leiden_RBConfigurationVertexPartition_0p5",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1",
+            "oxo-flow-unsupervised:leiden_RBConfigurationVertexPartition_1",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_1p5",
+            "oxo-flow-unsupervised:leiden_RBConfigurationVertexPartition_1p5",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_2",
+            "oxo-flow-unsupervised:leiden_RBConfigurationVertexPartition_2",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "leiden_RBConfigurationVertexPartition_4",
+            "oxo-flow-unsupervised:leiden_RBConfigurationVertexPartition_4",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "leiden_ModularityVertexPartition_NA",
+            "oxo-flow-unsupervised:leiden_ModularityVertexPartition_NA",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "aggregate_clustering_results",
+            "oxo-flow-unsupervised:aggregate_clustering_results",
+            "conda",
+            "conda_file=envs/plotly.yaml, conda_file_sha256=sha256:33218e195afb3887a08f4e765ca34cbb077029673a7e766a40fb6ad9e5caebb5, conda_env=plotly",
+            "-"
+          ],
+          [
+            "aggregate_all_clustering_results",
+            "oxo-flow-unsupervised:aggregate_all_clustering_results",
+            "conda",
+            "conda_file=envs/plotly.yaml, conda_file_sha256=sha256:33218e195afb3887a08f4e765ca34cbb077029673a7e766a40fb6ad9e5caebb5, conda_env=plotly",
+            "-"
+          ],
+          [
+            "plot_dimred_features_pca",
+            "oxo-flow-unsupervised:plot_dimred_features_pca",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_dimred_features_umap",
+            "oxo-flow-unsupervised:plot_dimred_features_umap",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_dimred_metadata_pca",
+            "oxo-flow-unsupervised:plot_dimred_metadata_pca",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_dimred_metadata_umap",
+            "oxo-flow-unsupervised:plot_dimred_metadata_umap",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_dimred_metadata_densmap",
+            "oxo-flow-unsupervised:plot_dimred_metadata_densmap",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_dimred_clustering_pca",
+            "oxo-flow-unsupervised:plot_dimred_clustering_pca",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_dimred_clustering_umap",
+            "oxo-flow-unsupervised:plot_dimred_clustering_umap",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_dimred_clustering_densmap",
+            "oxo-flow-unsupervised:plot_dimred_clustering_densmap",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_pca_diagnostics",
+            "oxo-flow-unsupervised:plot_pca_diagnostics",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_umap_diagnostics_umap",
+            "oxo-flow-unsupervised:plot_umap_diagnostics_umap",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "plot_umap_diagnostics_densmap",
+            "oxo-flow-unsupervised:plot_umap_diagnostics_densmap",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "plot_umap_connectivity_umap",
+            "oxo-flow-unsupervised:plot_umap_connectivity_umap",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "plot_umap_connectivity_densmap",
+            "oxo-flow-unsupervised:plot_umap_connectivity_densmap",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "plot_dimred_interactive_pca_2d",
+            "oxo-flow-unsupervised:plot_dimred_interactive_pca_2d",
+            "conda",
+            "conda_file=envs/plotly.yaml, conda_file_sha256=sha256:33218e195afb3887a08f4e765ca34cbb077029673a7e766a40fb6ad9e5caebb5, conda_env=plotly",
+            "-"
+          ],
+          [
+            "plot_dimred_interactive_pca_3d",
+            "oxo-flow-unsupervised:plot_dimred_interactive_pca_3d",
+            "conda",
+            "conda_file=envs/plotly.yaml, conda_file_sha256=sha256:33218e195afb3887a08f4e765ca34cbb077029673a7e766a40fb6ad9e5caebb5, conda_env=plotly",
+            "-"
+          ],
+          [
+            "plot_dimred_interactive_umap_2d",
+            "oxo-flow-unsupervised:plot_dimred_interactive_umap_2d",
+            "conda",
+            "conda_file=envs/plotly.yaml, conda_file_sha256=sha256:33218e195afb3887a08f4e765ca34cbb077029673a7e766a40fb6ad9e5caebb5, conda_env=plotly",
+            "-"
+          ],
+          [
+            "plot_dimred_interactive_umap_3d",
+            "oxo-flow-unsupervised:plot_dimred_interactive_umap_3d",
+            "conda",
+            "conda_file=envs/plotly.yaml, conda_file_sha256=sha256:33218e195afb3887a08f4e765ca34cbb077029673a7e766a40fb6ad9e5caebb5, conda_env=plotly",
+            "-"
+          ],
+          [
+            "plot_dimred_interactive_densmap_2d",
+            "oxo-flow-unsupervised:plot_dimred_interactive_densmap_2d",
+            "conda",
+            "conda_file=envs/plotly.yaml, conda_file_sha256=sha256:33218e195afb3887a08f4e765ca34cbb077029673a7e766a40fb6ad9e5caebb5, conda_env=plotly",
+            "-"
+          ],
+          [
+            "plot_dimred_interactive_densmap_3d",
+            "oxo-flow-unsupervised:plot_dimred_interactive_densmap_3d",
+            "conda",
+            "conda_file=envs/plotly.yaml, conda_file_sha256=sha256:33218e195afb3887a08f4e765ca34cbb077029673a7e766a40fb6ad9e5caebb5, conda_env=plotly",
+            "-"
+          ],
+          [
+            "plot_heatmap_correlation",
+            "oxo-flow-unsupervised:plot_heatmap_correlation",
+            "conda",
+            "conda_file=envs/ComplexHeatmap.yaml, conda_file_sha256=sha256:285e9efc1eb6c4474ddd59b9ba82f20d60b293ff10ee557d40e21ed50bdc19d6, conda_env=ComplexHeatmap",
+            "-"
+          ],
+          [
+            "plot_heatmap_cosine",
+            "oxo-flow-unsupervised:plot_heatmap_cosine",
+            "conda",
+            "conda_file=envs/ComplexHeatmap.yaml, conda_file_sha256=sha256:285e9efc1eb6c4474ddd59b9ba82f20d60b293ff10ee557d40e21ed50bdc19d6, conda_env=ComplexHeatmap",
+            "-"
+          ],
+          [
+            "clustree_analysis_default",
+            "oxo-flow-unsupervised:clustree_analysis_default",
+            "conda",
+            "conda_file=envs/clustree.yaml, conda_file_sha256=sha256:517abe2b6bc184ff9f8d88f11dbf6b39a8c84ec1bdb0c9850642bc0819dc29ee, conda_env=clustree",
+            "-"
+          ],
+          [
+            "clustree_analysis_custom",
+            "oxo-flow-unsupervised:clustree_analysis_custom",
+            "conda",
+            "conda_file=envs/clustree.yaml, conda_file_sha256=sha256:517abe2b6bc184ff9f8d88f11dbf6b39a8c84ec1bdb0c9850642bc0819dc29ee, conda_env=clustree",
+            "-"
+          ],
+          [
+            "clustree_analysis_metadata",
+            "oxo-flow-unsupervised:clustree_analysis_metadata",
+            "conda",
+            "conda_file=envs/clustree.yaml, conda_file_sha256=sha256:517abe2b6bc184ff9f8d88f11dbf6b39a8c84ec1bdb0c9850642bc0819dc29ee, conda_env=clustree",
+            "-"
+          ],
+          [
+            "validation_external",
+            "oxo-flow-unsupervised:validation_external",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "validation_internal_Silhouette",
+            "oxo-flow-unsupervised:validation_internal_Silhouette",
+            "conda",
+            "conda_file=envs/clusterCrit.yaml, conda_file_sha256=sha256:9ed637713f56d0f4beb1a0120047eb0e73572141ffac0a6cdf194bece395ee44, conda_env=clusterCrit",
+            "-"
+          ],
+          [
+            "validation_internal_Calinski_Harabasz",
+            "oxo-flow-unsupervised:validation_internal_Calinski_Harabasz",
+            "conda",
+            "conda_file=envs/clusterCrit.yaml, conda_file_sha256=sha256:9ed637713f56d0f4beb1a0120047eb0e73572141ffac0a6cdf194bece395ee44, conda_env=clusterCrit",
+            "-"
+          ],
+          [
+            "validation_internal_Dunn",
+            "oxo-flow-unsupervised:validation_internal_Dunn",
+            "conda",
+            "conda_file=envs/clusterCrit.yaml, conda_file_sha256=sha256:9ed637713f56d0f4beb1a0120047eb0e73572141ffac0a6cdf194bece395ee44, conda_env=clusterCrit",
+            "-"
+          ],
+          [
+            "validation_internal_C_index",
+            "oxo-flow-unsupervised:validation_internal_C_index",
+            "conda",
+            "conda_file=envs/clusterCrit.yaml, conda_file_sha256=sha256:9ed637713f56d0f4beb1a0120047eb0e73572141ffac0a6cdf194bece395ee44, conda_env=clusterCrit",
+            "-"
+          ],
+          [
+            "validation_internal_Davies_Bouldin",
+            "oxo-flow-unsupervised:validation_internal_Davies_Bouldin",
+            "conda",
+            "conda_file=envs/clusterCrit.yaml, conda_file_sha256=sha256:9ed637713f56d0f4beb1a0120047eb0e73572141ffac0a6cdf194bece395ee44, conda_env=clusterCrit",
+            "-"
+          ],
+          [
+            "validation_internal_BIC",
+            "oxo-flow-unsupervised:validation_internal_BIC",
+            "conda",
+            "conda_file=envs/clusterCrit.yaml, conda_file_sha256=sha256:9ed637713f56d0f4beb1a0120047eb0e73572141ffac0a6cdf194bece395ee44, conda_env=clusterCrit",
+            "-"
+          ],
+          [
+            "aggregate_rank_internal",
+            "oxo-flow-unsupervised:aggregate_rank_internal",
+            "conda",
+            "conda_file=envs/pymcdm.yaml, conda_file_sha256=sha256:0e7c088b2dd1ef9ad1a0dc822ef62e532c86440f8e5dacd5c88711d585cd81f5, conda_env=pymcdm",
+            "-"
+          ],
+          [
+            "plot_indices_external",
+            "oxo-flow-unsupervised:plot_indices_external",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "plot_indices_internal",
+            "oxo-flow-unsupervised:plot_indices_internal",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "env_export_umap_leiden",
+            "oxo-flow-unsupervised:env_export_umap_leiden",
+            "conda",
+            "conda_file=envs/umap_leiden.yaml, conda_file_sha256=sha256:324b31f7ebef2d2b05dc25386f06799a7436c697a4c8ef8a780f71dd0c1b708f, conda_env=umap_leiden",
+            "-"
+          ],
+          [
+            "env_export_clusterCrit",
+            "oxo-flow-unsupervised:env_export_clusterCrit",
+            "conda",
+            "conda_file=envs/clusterCrit.yaml, conda_file_sha256=sha256:9ed637713f56d0f4beb1a0120047eb0e73572141ffac0a6cdf194bece395ee44, conda_env=clusterCrit",
+            "-"
+          ],
+          [
+            "env_export_clustree",
+            "oxo-flow-unsupervised:env_export_clustree",
+            "conda",
+            "conda_file=envs/clustree.yaml, conda_file_sha256=sha256:517abe2b6bc184ff9f8d88f11dbf6b39a8c84ec1bdb0c9850642bc0819dc29ee, conda_env=clustree",
+            "-"
+          ],
+          [
+            "env_export_ComplexHeatmap",
+            "oxo-flow-unsupervised:env_export_ComplexHeatmap",
+            "conda",
+            "conda_file=envs/ComplexHeatmap.yaml, conda_file_sha256=sha256:285e9efc1eb6c4474ddd59b9ba82f20d60b293ff10ee557d40e21ed50bdc19d6, conda_env=ComplexHeatmap",
+            "-"
+          ],
+          [
+            "env_export_ggplot",
+            "oxo-flow-unsupervised:env_export_ggplot",
+            "conda",
+            "conda_file=envs/ggplot.yaml, conda_file_sha256=sha256:bc697186555fbe2d3bf2851d1a768fcb68b16c4e95723cb45f8cdca6362a5609, conda_env=ggplot",
+            "-"
+          ],
+          [
+            "env_export_plotly",
+            "oxo-flow-unsupervised:env_export_plotly",
+            "conda",
+            "conda_file=envs/plotly.yaml, conda_file_sha256=sha256:33218e195afb3887a08f4e765ca34cbb077029673a7e766a40fb6ad9e5caebb5, conda_env=plotly",
+            "-"
+          ],
+          [
+            "env_export_pymcdm",
+            "oxo-flow-unsupervised:env_export_pymcdm",
+            "conda",
+            "conda_file=envs/pymcdm.yaml, conda_file_sha256=sha256:0e7c088b2dd1ef9ad1a0dc822ef62e532c86440f8e5dacd5c88711d585cd81f5, conda_env=pymcdm",
+            "-"
+          ],
+          [
+            "annot_export",
+            "oxo-flow-unsupervised:annot_export",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Rule Captions",
+      "id": "rule-captions",
+      "content": {
+        "type": "Text",
+        "text": "Per-rule report annotations captured from the workflow (markdown)."
+      },
+      "subsections": [
+        {
+          "title": "plot_dimred_features_pca",
+          "id": "rule-captions-plot-dimred-features-pca",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Visualization after dimensionality reduction to two components with the method/parameters encoded in the output path, colored by selected features (upstream workflow/report/dimred_2d_features.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_dimred_features_umap",
+          "id": "rule-captions-plot-dimred-features-umap",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Visualization after dimensionality reduction to two components with the method/parameters encoded in the output path, colored by selected features (upstream workflow/report/dimred_2d_features.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_dimred_metadata_pca_cohort_digits",
+          "id": "rule-captions-plot-dimred-metadata-pca-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Visualization after dimensionality reduction to two components with the method/parameters encoded in the output path, colored by metadata (upstream workflow/report/dimred_2d_metadata.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_dimred_metadata_umap_cohort_digits",
+          "id": "rule-captions-plot-dimred-metadata-umap-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Visualization after dimensionality reduction to two components with the method/parameters encoded in the output path, colored by metadata (upstream workflow/report/dimred_2d_metadata.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_dimred_metadata_densmap_cohort_digits",
+          "id": "rule-captions-plot-dimred-metadata-densmap-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Visualization after dimensionality reduction to two components with the method/parameters encoded in the output path, colored by metadata (upstream workflow/report/dimred_2d_metadata.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_dimred_clustering_pca_cohort_digits",
+          "id": "rule-captions-plot-dimred-clustering-pca-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Visualization after dimensionality reduction to two components with the method/parameters encoded in the output path, colored by determined clustering results (upstream workflow/report/dimred_2d_clusterings.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_dimred_clustering_umap_cohort_digits",
+          "id": "rule-captions-plot-dimred-clustering-umap-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Visualization after dimensionality reduction to two components with the method/parameters encoded in the output path, colored by determined clustering results (upstream workflow/report/dimred_2d_clusterings.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_dimred_clustering_densmap_cohort_digits",
+          "id": "rule-captions-plot-dimred-clustering-densmap-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Visualization after dimensionality reduction to two components with the method/parameters encoded in the output path, colored by determined clustering results (upstream workflow/report/dimred_2d_clusterings.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_pca_diagnostics_cohort_digits",
+          "id": "rule-captions-plot-pca-diagnostics-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "PCA variance-explained plots (scree/elbow and cumulative explained variance) of all and top 10% Principal Components; pairwise plots of the first 10 PCs colored by the configured metadata of interest; top-10 loading plots per PC combination and top loadings as lollipop plot (upstream workflow/report/pca_diagnostics.rst, four report() outputs in one rule)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_umap_diagnostics_umap_cohort_digits",
+          "id": "rule-captions-plot-umap-diagnostics-umap-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "UMAP diagnostics plots with the metric/neighbor/dist parameters encoded in the output path (upstream workflow/report/umap_diagnostics.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_umap_diagnostics_densmap_cohort_digits",
+          "id": "rule-captions-plot-umap-diagnostics-densmap-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "densMAP diagnostics plots with the metric/neighbor/dist parameters encoded in the output path (upstream workflow/report/umap_diagnostics.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_umap_connectivity_umap_cohort_digits",
+          "id": "rule-captions-plot-umap-connectivity-umap-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "UMAP network-connectivity plot with edge-bundling (hammer algorithm variant) and the metric/neighbor/dist parameters encoded in the output path (upstream workflow/report/umap_connectivity.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_umap_connectivity_densmap_cohort_digits",
+          "id": "rule-captions-plot-umap-connectivity-densmap-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "densMAP network-connectivity plot with edge-bundling (hammer algorithm variant) and the metric/neighbor/dist parameters encoded in the output path (upstream workflow/report/umap_connectivity.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_heatmap_correlation_cohort_digits",
+          "id": "rule-captions-plot-heatmap-correlation-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "ComplexHeatmap of the sample matrix scaled by features (z-scores), hierarchically clustered (hclust method in the output path, correlation distance), annotated by the configured metadata of interest, value-colorscape limited to the top percentiles (upstream workflow/report/heatmap.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_heatmap_cosine_cohort_digits",
+          "id": "rule-captions-plot-heatmap-cosine-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "ComplexHeatmap of the sample matrix scaled by features (z-scores), hierarchically clustered (hclust method in the output path, cosine distance), annotated by the configured metadata of interest, value-colorscape limited to the top percentiles (upstream workflow/report/heatmap.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "clustree_analysis_default_cohort_digits",
+          "id": "rule-captions-clustree-analysis-default-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Cluster analysis and visualization using clustree (highlighted content: default) (upstream workflow/report/clustree.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "clustree_analysis_custom_cohort_digits",
+          "id": "rule-captions-clustree-analysis-custom-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Cluster analysis and visualization using clustree (highlighted content: custom metadata/features) (upstream workflow/report/clustree.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "clustree_analysis_metadata_cohort_digits",
+          "id": "rule-captions-clustree-analysis-metadata-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Cluster analysis and visualization using clustree (highlighted content: per-metadata PNGs in the output directory) (upstream workflow/report/clustree.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_indices_external_cohort_digits",
+          "id": "rule-captions-plot-indices-external-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Hierarchically clustered heatmap of external cluster indices (upstream workflow/report/cluster_validation.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "plot_indices_internal_cohort_digits",
+          "id": "rule-captions-plot-indices-internal-cohort-digits",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Hierarchically clustered heatmap of internal cluster indices (upstream workflow/report/cluster_validation.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "env_export_umap_leiden",
+          "id": "rule-captions-env-export-umap-leiden",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Conda environment export documenting the installed software with versions and builds (upstream workflow/report/software.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "env_export_clusterCrit",
+          "id": "rule-captions-env-export-clusterCrit",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Conda environment export documenting the installed software with versions and builds (upstream workflow/report/software.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "env_export_clustree",
+          "id": "rule-captions-env-export-clustree",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Conda environment export documenting the installed software with versions and builds (upstream workflow/report/software.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "env_export_ComplexHeatmap",
+          "id": "rule-captions-env-export-ComplexHeatmap",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Conda environment export documenting the installed software with versions and builds (upstream workflow/report/software.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "env_export_ggplot",
+          "id": "rule-captions-env-export-ggplot",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Conda environment export documenting the installed software with versions and builds (upstream workflow/report/software.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "env_export_plotly",
+          "id": "rule-captions-env-export-plotly",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Conda environment export documenting the installed software with versions and builds (upstream workflow/report/software.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "env_export_pymcdm",
+          "id": "rule-captions-env-export-pymcdm",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Conda environment export documenting the installed software with versions and builds (upstream workflow/report/software.rst)."
+          },
+          "subsections": []
+        },
+        {
+          "title": "annot_export",
+          "id": "rule-captions-annot-export",
+          "content": {
+            "type": "Markdown",
+            "markdown": "Configuration and annotation files for documentation (upstream workflow/report/configs.rst)."
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-unsupervised/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "9cd6e8a9768b4a91ff6a554c0a61ce5ff29099a7"
+}
