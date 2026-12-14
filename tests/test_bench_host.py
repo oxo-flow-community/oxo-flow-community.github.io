@@ -859,6 +859,17 @@ def test_ensure_slurm_profile_materialized():
         assert key in text
 
 
+def test_ensure_slurm_profile_supports_default_memory():
+    """host.env BENCH_SLURM_DEFAULT_MEM caps rules that declare no memory.
+
+    Such rules emit no --mem line and Slurm then reserves the whole node,
+    deadlocking co-scheduled polling rules (observed on cu02).
+    """
+    text = (BENCH_HOST / "autolaunch.sh").read_text()
+    assert "BENCH_SLURM_DEFAULT_MEM" in text
+    assert "--mem=" in text
+
+
 def test_autolaunch_env_gate(tmp_path):
     """--skip-env-setup is appended only when the engine reports every
     environment ready; a not-ready repo is skipped this tick (the hourly
