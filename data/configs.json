@@ -12290,9 +12290,9 @@
   ],
   "graph": {
    "tier": "module-stage",
-   "stations": 6,
+   "stations": 7,
    "is_rule_level": false,
-   "aspect": 1.29
+   "aspect": 1.84
   }
  },
  "oxo-flow-enrichment": {
