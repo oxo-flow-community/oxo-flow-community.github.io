@@ -1146,3 +1146,32 @@ def test_autolaunch_cadence_skip_never_probes_engine(tmp_path):
     calls_text = calls.read_text()
     assert calls_text.count("env check") == 1    # the skipped repo was not probed
     assert "fresh.oxoflow" in calls_text
+
+@pytest.mark.skipif(shutil.which("flock") is None, reason="needs flock(1)")
+def test_wf_run_forces_full_computation_with_rerun(tmp_path):
+    """A live test is a complete run: wf-run.sh must pass --rerun so an
+    engine upgrade or leftover partial outputs cannot turn the verdict into
+    a cached 'everything is up to date' no-op (AGENTS.md directive 2)."""
+    runs = tmp_path / "runs"
+    repo = runs / "repos" / "oxo-flow-thing"
+    repo.mkdir(parents=True)
+    args_file = tmp_path / "argv.txt"
+    fake = tmp_path / "fake-oxo"
+    fake.write_text(
+        "#!/bin/bash\n"
+        f"printf '%s\\n' \"$@\" > '{args_file}'\n"
+        "exit 0\n"
+    )
+    fake.chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(tmp_path), RUNS_ROOT=str(runs),
+               OXO_BIN=str(fake), OXO_PATH_PREPEND="")
+    proc = subprocess.run(
+        ["bash", str(REPO / "scripts" / "live-test" / "wf-run.sh"),
+         "main.oxoflow", "-j", "4", "--profile", "bench-slurm"],
+        cwd=repo, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    argv = args_file.read_text().splitlines()
+    assert argv[0] == "run" and argv[1] == "main.oxoflow"
+    assert "--rerun" in argv
+    assert argv[argv.index("--profile") + 1] == "bench-slurm"

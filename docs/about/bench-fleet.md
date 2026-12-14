@@ -18,7 +18,9 @@ charter: what it must do, the rules it operates under, and how to run it.
    computation on real (simulated, tiny) data. A verdict is operational: it
    becomes a ✔ Live-tested rating only when the surface-bound evidence pair is
    committed to the workflow repository and accepted by the fleet. Cached "up-to-date" greens do
-   not count as verification; full re-runs use `--rerun`.
+   not count as verification; `scripts/live-test/wf-run.sh` passes `--rerun`
+   on every launch so the engine re-executes the full graph (a stale
+   checkpoint or partial outputs cannot yield a cached green).
 3. **Cadence**: a repo or engine change triggers a run immediately; with no
    changes, a full re-verification at most once per month (configurable).
    The drainer (`scripts/bench-host/autolaunch.sh`) enforces this: a repo is
