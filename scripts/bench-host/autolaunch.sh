@@ -86,13 +86,23 @@ ensure_slurm_profile() {  # <repo_dir>
   local prof="$1/profiles/$SLURM_PROFILE.toml"
   [ -f "$prof" ] && return 0
   mkdir -p "$1/profiles"
+  # Rules without [rules.resources] memory get no --mem line, and Slurm
+  # then reserves the whole node (1 TB on cu02) — deadlocking polling rules
+  # waiting on upstream jobs. The LAST #SBATCH --mem wins (verified on
+  # cu02), and extra_args are emitted after the rule's directives, so this
+  # default also overrides declared per-rule memory: choose the catalog max
+  # (host.env BENCH_SLURM_DEFAULT_MEM).
+  local mem_arg=""
+  if [ -n "${BENCH_SLURM_DEFAULT_MEM:-}" ]; then
+    mem_arg=", \"--mem=${BENCH_SLURM_DEFAULT_MEM}\""
+  fi
   cat >"$prof" <<EOF
 [cluster]
 backend = "slurm"
 partition = "${BENCH_SLURM_PARTITION:-cu}"
 walltime = "${BENCH_SLURM_WALLTIME:-12h}"
 max_submitted = ${BENCH_SLURM_MAX_SUBMITTED:-4}
-extra_args = ["--nodelist=${BENCH_SLURM_NODELIST:-cu02}"]
+extra_args = ["--nodelist=${BENCH_SLURM_NODELIST:-cu02}"${mem_arg}]
 EOF
 }
 # The engine must see conda for `env check` (compute nodes often cannot
