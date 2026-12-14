@@ -30,26 +30,70 @@ def _git(args: list[str], cwd: pathlib.Path, *, check: bool = True,
         return subprocess.CompletedProcess(cmd, 124, raw_out, "git timed out")
 
 
+_ISO_RE = re.compile(
+    r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})"
+    r"(?:\.(\d+))?\s*(Z|[+-]\d{2}:?\d{2})?$"
+)
+
+
+def _parse_iso(value: str | None) -> datetime | None:
+    """Parse ISO-8601 timestamps test/engine logs actually emit.
+
+    Accepts `Z`, compact offsets (`+0800`), and nanosecond fractions (engine
+    logs carry
+    `2026-12-15T00:50:02.102483579+08:00`), all truncated safely to µs.
+    """
+    if not value:
+        return None
+    match = _ISO_RE.match(value.strip())
+    if not match:
+        return None
+    day, clock, fraction, offset = match.groups()
+    micro = int((fraction or "")[:6].ljust(6, "0"))
+    if offset == "Z":
+        offset = "+00:00"
+    elif offset and ":" not in offset:
+        offset = f"{offset[:3]}:{offset[3:]}"
+    try:
+        parsed = datetime.fromisoformat(
+            f"{day}T{clock}.{micro:06d}{offset or ''}")
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
+
+
+def _window_stamp(line: str, marker: str) -> tuple[str, datetime] | None:
+    match = re.search(re.escape(marker), line)
+    before = line[:match.start()].strip() if match else ""
+    tokens = before.split()
+    if tokens and tokens[-1] == "===":
+        tokens.pop()
+    if not tokens:
+        return None
+    stamp = tokens[-1].rstrip("=")
+    parsed = _parse_iso(stamp)
+    return (stamp, parsed) if parsed else None
+
+
 def _parse_run_start(window: str) -> tuple[str, datetime] | None:
     for line in window.splitlines():
-        if "run start:" not in line:
-            continue
-        match = re.search(r"run start:", line)
-        before = line[:match.start()].strip() if match else ""
-        tokens = before.split()
-        if tokens and tokens[-1] == "===":
-            tokens.pop()
-        if not tokens:
-            continue
-        stamp = tokens[-1].rstrip("=")
-        try:
-            parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-        except ValueError:
-            continue
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=timezone.utc)
-        return stamp, parsed
+        if "run start:" in line:
+            parsed = _window_stamp(line, "run start:")
+            if parsed:
+                return parsed
     return None
+
+
+def _parse_run_end(window: str) -> tuple[str, datetime] | None:
+    found = None
+    for line in window.splitlines():
+        if "run end: exit=" in line:
+            parsed = _window_stamp(line, "run end:")
+            if parsed:
+                found = parsed
+    return found
 
 
 def last_run_info(log_path: pathlib.Path) -> dict | None:
@@ -65,6 +109,7 @@ def last_run_info(log_path: pathlib.Path) -> dict | None:
         return None
     window = last_run_window(log_path)
     parsed = _parse_run_start(window)
+    ended = _parse_run_end(window)
     started_iso = parsed[0] if parsed else ""
     started_at = parsed[1].timestamp() if parsed else None
     started_date = parsed[1].date().isoformat() if parsed else ""
@@ -74,13 +119,18 @@ def last_run_info(log_path: pathlib.Path) -> dict | None:
         "started_at": started_at,
         "started_iso": started_iso,
         "started_date": started_date,
+        "ended_at": ended[1].timestamp() if ended else None,
+        "ended_iso": ended[0] if ended else "",
     }
 
 
 def select_run_report(repo_dir: pathlib.Path,
-                      started_at: float | None) -> tuple[pathlib.Path | None, str]:
+                      started_at: float | None,
+                      ended_at: float | None = None
+                      ) -> tuple[pathlib.Path | None, str]:
     """Pick the single report JSON produced by the last run, or explain why
-    we cannot (absent, ambiguous, or not JSON)."""
+    we cannot (absent, ambiguous, or not JSON). Bounded to the run window so
+    a report from an earlier run cannot be reused."""
     if started_at is None:
         return None, "no run start timestamp"
     reports_dir = pathlib.Path(repo_dir) / ".oxo-flow" / "reports"
@@ -88,7 +138,10 @@ def select_run_report(repo_dir: pathlib.Path,
         candidates = [
             (path.stat().st_mtime, path)
             for path in reports_dir.glob("report-*.json")
-            if path.is_file() and path.stat().st_mtime >= started_at
+            if path.is_file()
+            and path.stat().st_mtime >= started_at
+            and (ended_at is None
+                 or path.stat().st_mtime <= ended_at + 5.0)
         ]
     except OSError:
         return None, "no report from last run"
@@ -105,6 +158,118 @@ def select_run_report(repo_dir: pathlib.Path,
     if not isinstance(payload, dict):
         return None, "report is not a JSON object"
     return report, "ok"
+
+
+def _engine_log_files(repo_dir: pathlib.Path) -> list[pathlib.Path]:
+    logs_dir = pathlib.Path(repo_dir) / ".oxo-flow" / "logs"
+    if not logs_dir.is_dir():
+        return []
+    found: list[tuple[int, pathlib.Path]] = []
+    for path in logs_dir.iterdir():
+        if not path.is_file():
+            continue
+        name = path.name
+        if name == "oxo-flow.log":
+            rotation = 0
+        elif name.startswith("oxo-flow.log."):
+            suffix = name.rsplit(".", 1)[1]
+            if not suffix.isdigit():
+                continue
+            rotation = int(suffix)
+        else:
+            continue
+        found.append((rotation, path))
+    found.sort(key=lambda item: item[0])
+    return [path for _, path in found]
+
+
+def _engine_log_header(path: pathlib.Path) -> dict | None:
+    try:
+        with path.open(errors="replace") as handle:
+            text = handle.read(8192)
+    except OSError:
+        return None
+    fields: dict[str, str] = {}
+    for line in text.splitlines()[:80]:
+        key, sep, value = line.partition(":")
+        if not sep:
+            continue
+        key = key.strip().lower()
+        if key in ("started_at", "git_sha", "oxo-flow",
+                   "workflow_git_dirty"):
+            fields[key] = value.strip()
+    if not fields:
+        return None
+    fields["path"] = str(path)  # type: ignore[assignment]
+    return fields
+
+
+def find_engine_run(repo_dir: pathlib.Path, *, run_start: float,
+                    run_end: float | None, head: str, engine: str
+                    ) -> tuple[dict | None, str]:
+    """Bind the last-run window's pass to the checkout commit.
+
+    The engine log header records `started_at` and `git_sha`; rotations
+    (`oxo-flow.log.1`, `.2`, ...) are included so a newer log or a rollover
+    does not hide the run. The matching run must have started inside the
+    last-run window and run at the clone's current HEAD and engine version.
+    """
+    if run_end is None:
+        return None, "no run end timestamp"
+    candidates: list[dict] = []
+    for path in _engine_log_files(repo_dir):
+        header = _engine_log_header(path)
+        if not header:
+            continue
+        started = _parse_iso(header.get("started_at"))
+        if not started:
+            continue
+        started_ts = started.timestamp()
+        if not (run_start - 1.0 <= started_ts <= run_end + 2.0):
+            continue
+        header["_started_ts"] = started_ts
+        candidates.append(header)
+    if not candidates:
+        return None, "no engine log from last run"
+    if len(candidates) > 1:
+        return None, "multiple engine logs in last run"
+    header = candidates[0]
+    git_sha = (header.get("git_sha") or "").strip()
+    if not git_sha:
+        return None, "engine log missing git_sha"
+    if git_sha != head:
+        return None, (f"engine log git_sha {git_sha[:12]} != clone HEAD "
+                      f"{head[:12]} (HEAD changed after run)")
+    dirty = (header.get("workflow_git_dirty") or "").lower()
+    if dirty in ("true", "1", "yes"):
+        return None, "engine ran with a dirty workflow tree"
+    engine_line = (header.get("oxo-flow") or "").strip()
+    logged = engine_line[1:] if engine_line.startswith("v") else engine_line
+    if logged and engine and logged != engine:
+        return None, (f"engine log version {logged} != "
+                      f"BENCH_ENGINE_VERSION {engine}")
+    return header, "ok"
+
+
+def _launch_record(state_file: pathlib.Path | None,
+                   repo: str) -> dict | None:
+    if state_file is None:
+        return None
+    path = pathlib.Path(state_file)
+    if not path.is_file():
+        return None
+    try:
+        lines = path.read_text(errors="replace").splitlines()
+    except OSError:
+        return None
+    for line in lines:
+        fields = line.split("\t")
+        if fields and fields[0] == repo:
+            return {
+                "head": fields[1].strip() if len(fields) > 1 else "",
+                "engine": fields[2].strip() if len(fields) > 2 else "",
+            }
+    return None
 
 
 def _extract_tar(data: bytes, dest: pathlib.Path) -> None:
@@ -208,7 +373,8 @@ def _dirty_tracked(repo_dir: pathlib.Path) -> bool:
 
 def decide_repo(*, repo: str, repo_dir: pathlib.Path,
                 log_path: pathlib.Path, store_root: pathlib.Path | None,
-                engine: str, parked: bool = False) -> dict:
+                engine: str, parked: bool = False,
+                state_file: pathlib.Path | None = None) -> dict:
     """Decision for one bench clone. Pure filesystem/git; no network, no
     mutation of the clone."""
     base = {"repo": repo, "warn": False, "head": None, "surface": None,
@@ -239,8 +405,23 @@ def decide_repo(*, repo: str, repo_dir: pathlib.Path,
     # outputs under .oxo-flow/ are untracked and therefore ignored here.
     if _dirty_tracked(pathlib.Path(repo_dir)):
         return skip("dirty tracked working tree", warn=True)
-    report, reason = select_run_report(pathlib.Path(repo_dir),
-                                      info["started_at"])
+    engine_run, engine_reason = find_engine_run(
+        pathlib.Path(repo_dir), run_start=info["started_at"],
+        run_end=info["ended_at"], head=head, engine=engine)
+    if engine_run is None:
+        return skip(engine_reason, warn=True)
+    record = _launch_record(state_file, repo)
+    if record is not None:
+        rec_head = record.get("head", "")
+        if rec_head and rec_head != "-" and rec_head != head:
+            return skip(f"recorded launch HEAD {rec_head[:12]} != clone HEAD "
+                        f"{head[:12]} (HEAD changed after launch)", warn=True)
+        rec_engine = record.get("engine", "")
+        if rec_engine and rec_engine != "unknown" and rec_engine != engine:
+            return skip(f"recorded launch engine {rec_engine} != "
+                        f"BENCH_ENGINE_VERSION {engine}", warn=True)
+    report, reason = select_run_report(
+        pathlib.Path(repo_dir), engine_run["_started_ts"], info["ended_at"])
     if report is None:
         return skip(reason, warn=True)
     try:
@@ -278,6 +459,7 @@ def run_auto_evidence(*, runs_root: pathlib.Path, park_file: pathlib.Path,
     runs_root = pathlib.Path(runs_root)
     site_checkout = pathlib.Path(site_checkout)
     parked = _parked(pathlib.Path(park_file))
+    state_file = runs_root.parent / "var" / "test-state.tsv"
     repos_root = runs_root / "repos"
     repos = sorted(p.name for p in repos_root.iterdir() if p.is_dir()) \
         if repos_root.is_dir() else []
@@ -296,7 +478,7 @@ def run_auto_evidence(*, runs_root: pathlib.Path, park_file: pathlib.Path,
                 repo=repo, repo_dir=repo_dir,
                 log_path=runs_root / "logs" / f"{repo}.log",
                 store_root=store_root, engine=engine,
-                parked=repo in parked)
+                parked=repo in parked, state_file=state_file)
             if decision["action"] == "skip":
                 prefix = "WARN " if decision["warn"] else ""
                 log(f"{prefix}{repo}: skip: {decision['reason']}")

@@ -230,6 +230,8 @@ evidence/<repo>/evidence/live/<surface-version>-<surface-hash>.json
 evidence/<repo>/evidence/live/<surface-version>-<surface-hash>.report.json
 ```
 
-The fleet validates the surface hash, `exit`, engine/commit/date fields, and the report
-SHA-256 before the evidence can back the live-tested rung. A material workflow change
-invalidates it; the status page then shows `stale <date>` until the bench re-runs.
+The fleet validates the schema, surface hash, `exit`, engine/date fields, and the report
+SHA-256 before the evidence can back the live-tested rung; the publisher additionally
+binds each pair to the clone's checked-out commit and host engine version. A material
+workflow change invalidates it; the status page then shows `stale <date>` until the
+bench re-runs.

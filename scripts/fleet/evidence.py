@@ -64,7 +64,8 @@ def load_live_store(store_dir: pathlib.Path, repo: str,
         if not data:
             continue
         report = file.with_name(file.stem + ".report.json")
-        ok = (data.get("surface_version") == surface.version
+        ok = (data.get("schema_version") == 1
+              and data.get("surface_version") == surface.version
               and data.get("surface_hash") == surface.hash
               and data.get("exit") == 0
               and bool(data.get("engine")) and bool(data.get("date"))
@@ -86,9 +87,10 @@ def store_has_current(store_root: pathlib.Path, repo: str, surface: Surface,
                       commit: str, engine: str) -> bool:
     """True when the fleet store already holds a current pair for `repo`.
 
-    Stricter than load_live_store's validity check: the pair must also be
-    bound to the bench clone's checked-out commit and to the host's current
-    engine version, and its report copy's sha256 must verify.
+    Mirrors every acceptance criterion of load_live_store (schema, surface
+    version/hash, exit 0, non-empty engine and date, report copy hash), and
+    additionally requires the pair to be bound to the bench clone's
+    checked-out commit and the host's current engine version.
     """
     if not commit or not engine:
         return False
@@ -98,11 +100,15 @@ def store_has_current(store_root: pathlib.Path, repo: str, surface: Surface,
     data = _read(evidence_path)
     if not data:
         return False
+    if data.get("schema_version") != 1:
+        return False
     if data.get("surface_version") != surface.version:
         return False
     if data.get("surface_hash") != surface.hash:
         return False
     if data.get("exit") != 0:
+        return False
+    if not data.get("engine") or not data.get("date"):
         return False
     if data.get("commit") != commit or data.get("engine") != engine:
         return False

@@ -270,7 +270,9 @@ def _publish_file_tree_locked(staging: pathlib.Path,
                 raise RuntimeError(proc.stderr.strip() or "git push failed")
             _git(["fetch", "origin", branch], repo_root, check=False)
             if _remote_sha(repo_root, branch):
-                rebase = _git(["rebase", f"origin/{branch}"], worktree,
+                rebase = _git(["-c", "user.name=oxo-flow-bench",
+                               "-c", "user.email=bench@oxo-flow-community.invalid",
+                               "rebase", f"origin/{branch}"], worktree,
                               check=False)
                 if rebase.returncode != 0:
                     _git(["rebase", "--abort"], worktree, check=False)

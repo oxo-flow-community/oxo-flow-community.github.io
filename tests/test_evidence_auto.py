@@ -40,7 +40,23 @@ def _git_repo(tmp_path, name="oxo-flow-mini", runs=None):
     return target, head
 
 
-def _stage_pass_log(runs, name, *, exit_code=0, when=None):
+def _stage_engine_log(repo_dir, head, *, started_at, engine="0.35.1",
+                      name="oxo-flow.log", dirty=False):
+    log = pathlib.Path(repo_dir) / ".oxo-flow" / "logs" / name
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(
+        "oxo-flow run log\n"
+        f"started_at: {started_at.isoformat()}\n"
+        f"oxo-flow: v{engine}\n"
+        f"workflow_name: {pathlib.Path(repo_dir).name}\n"
+        f"git_sha: {head}\n"
+        f"workflow_git_dirty: {'true' if dirty else 'false'}\n"
+    )
+    return log
+
+
+def _stage_pass_log(runs, name, *, exit_code=0, when=None, head=None,
+                    engine="0.35.1"):
     when = when or datetime.now(timezone.utc)
     start = when - timedelta(seconds=30)
     log = pathlib.Path(runs) / "logs" / f"{name}.log"
@@ -50,7 +66,13 @@ def _stage_pass_log(runs, name, *, exit_code=0, when=None):
         "progress\n"
         f"=== {when.isoformat()} run end: exit={exit_code} ===\n"
     )
-    reports = pathlib.Path(runs) / "repos" / name / ".oxo-flow" / "reports"
+    repo_dir = pathlib.Path(runs) / "repos" / name
+    if head is None:
+        head = _git(repo_dir, "rev-parse", "HEAD").stdout.strip()
+    _stage_engine_log(repo_dir, head,
+                      started_at=start + timedelta(seconds=1),
+                      engine=engine)
+    reports = repo_dir / ".oxo-flow" / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     report = reports / "report-1.json"
     report.write_text(json.dumps({"rules": [], "ok": True}) + "\n")
@@ -147,6 +169,9 @@ def test_decide_skips_missing_or_ambiguous_report(tmp_path):
     log.write_text(
         f"=== {start.isoformat()} run start: main.oxoflow ===\n"
         f"=== {when.isoformat()} run end: exit=0 ===\n")
+    head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+    _stage_engine_log(repo, head,
+                      started_at=start + timedelta(seconds=1))
     kwargs = dict(repo=repo.name, repo_dir=repo, log_path=log,
                   store_root=None, engine="0.35.1")
     missing = decide_repo(**kwargs)
@@ -270,3 +295,102 @@ def test_run_auto_evidence_publishes_pristine_and_skips_current(tmp_path):
         ["git", "-C", str(bare), "rev-list", "--count", "evidence"],
         capture_output=True, text=True, check=True).stdout.strip()
     assert revs == "1"
+
+
+def test_decide_skips_stale_run_when_head_advanced_after_pass(tmp_path):
+    """Regression (review #172): sync-repos fast-forwarding HEAD after a
+    passing run must not label the old report as evidence for the new HEAD."""
+    runs = tmp_path / "runs"
+    repo, old_head = _git_repo(tmp_path, runs=runs)
+    report, start, when = _stage_pass_log(runs, repo.name, head=old_head)
+    (repo / "main.oxoflow").write_text(
+        '[workflow]\nname = "advanced"\n')
+    _git(repo, "add", "-A")
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@t",
+         "commit", "-qm", "advance HEAD after pass")
+    new_head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+    assert new_head != old_head
+    decision = decide_repo(
+        repo=repo.name, repo_dir=repo,
+        log_path=runs / "logs" / f"{repo.name}.log",
+        store_root=None, engine="0.35.1")
+    assert decision["action"] == "skip"
+    assert decision["warn"]
+    assert "git_sha" in decision["reason"] or "HEAD changed" in decision["reason"]
+
+
+def test_decide_accepts_rotated_engine_log_and_requires_matching_binding(tmp_path):
+    runs = tmp_path / "runs"
+    repo, head = _git_repo(tmp_path, runs=runs)
+    _, start, when = _stage_pass_log(runs, repo.name, head=head)
+    kwargs = dict(repo=repo.name, repo_dir=repo,
+                  log_path=runs / "logs" / f"{repo.name}.log",
+                  store_root=None, engine="0.35.1")
+    logs = repo / ".oxo-flow" / "logs"
+    current = logs / "oxo-flow.log"
+    current.rename(logs / "oxo-flow.log.2")  # rotation still finds the run
+    assert decide_repo(**kwargs)["action"] == "publish"
+    # A newer current log from an unrelated point must not hide the run.
+    (logs / "oxo-flow.log").write_text(
+        "oxo-flow run log\nstarted_at: 2020-01-01T00:00:00+00:00\n"
+        f"git_sha: {head}\n")
+    assert decide_repo(**kwargs)["action"] == "publish"
+    # Engine ran dirty: never bind a report to the HEAD surface.
+    for path in logs.glob("oxo-flow.log*"):
+        path.unlink()
+    _stage_engine_log(repo, head, started_at=start + timedelta(seconds=1),
+                      dirty=True)
+    dirty = decide_repo(**kwargs)
+    assert dirty["action"] == "skip" and "dirty" in dirty["reason"]
+    # Missing engine log → no proof of the commit, so skip with a warning.
+    for path in logs.glob("oxo-flow.log*"):
+        path.unlink()
+    missing = decide_repo(**kwargs)
+    assert missing["action"] == "skip"
+    assert "no engine log" in missing["reason"] and missing["warn"]
+
+
+def test_decide_skips_when_recorded_launch_state_mismatches(tmp_path):
+    runs = tmp_path / "runs"
+    repo, head = _git_repo(tmp_path, runs=runs)
+    _stage_pass_log(runs, repo.name, head=head)
+    state = tmp_path / "test-state.tsv"
+    state.write_text(
+        f"{repo.name}\t{'a' * 40}\t0.35.1\t2026-12-15T00:00:00+0800\n")
+    decision = decide_repo(
+        repo=repo.name, repo_dir=repo,
+        log_path=runs / "logs" / f"{repo.name}.log",
+        store_root=None, engine="0.35.1", state_file=state)
+    assert decision["action"] == "skip"
+    assert "recorded launch HEAD" in decision["reason"]
+
+
+def test_store_has_current_rejects_pairs_the_fleet_reader_stales(tmp_path):
+    from scripts.fleet.evidence import load_live_store
+
+    runs = tmp_path / "runs"
+    repo, head = _git_repo(tmp_path, runs=runs)
+    report, _, _ = _stage_pass_log(runs, repo.name, head=head)
+    surface = compute_surface(repo)
+    store = tmp_path / "store"
+    evidence_path = _write_store_pair(
+        store, repo.name, surface, head, report)
+    kwargs = dict(repo=repo.name, repo_dir=repo,
+                  log_path=runs / "logs" / f"{repo.name}.log",
+                  store_root=store, engine="0.35.1")
+    assert store_has_current(store, repo.name, surface, head, "0.35.1")
+    assert decide_repo(**kwargs)["action"] == "skip"
+    data = json.loads(evidence_path.read_text())
+    for field, value in (("date", ""), ("schema_version", None)):
+        broken = dict(data)
+        if value is None:
+            broken.pop(field)
+        else:
+            broken[field] = value
+        evidence_path.write_text(json.dumps(broken))
+        assert load_live_store(store / "evidence", repo.name,
+                               surface)["state"] == "stale"
+        assert not store_has_current(store, repo.name, surface, head,
+                                     "0.35.1")
+        decision = decide_repo(**kwargs)
+        assert decision["action"] == "publish"

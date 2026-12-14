@@ -276,20 +276,24 @@ evidence/<repo>/evidence/live/<surface-version>-<surface-hash>.report.json
 The bench host automates this. `scripts/bench-host/publish-evidence.sh` runs from
 cron every 15 minutes (installed by `bootstrap.sh`). For each non-parked clone in
 `runs/repos`, it reads the last-run window the same way the heartbeat does; only a
-pass (`exit=0`) with a report from that run qualifies (newest
-`.oxo-flow/reports/report-*.json` with mtime at or after the run start; absent or
-ambiguous reports are skipped with a logged warning). It computes the surface hash
-from the checked-out commit `HEAD` in a temporary export — the host clone is never
-left dirty — and checks the store read-only for an entry with `exit == 0`, the same
-commit, the host's `BENCH_ENGINE_VERSION`, and a verifying report SHA-256; when
-current, it skips. Otherwise it builds and publishes the pair idempotently, using
-the same `$BENCH_HOME/etc/bench-token`, non-blocking `flock`, per-branch publisher
-lock, and bounded git timeouts as the heartbeat publisher.
+pass (`exit=0`) with a report from that run qualifies. The run is bound to the
+checked-out commit by the engine log header (`.oxo-flow/logs/oxo-flow.log`, plus
+rotated `.1`, `.2`, …): its `started_at` must fall inside the last-run window, its
+`git_sha` must equal the clone's `HEAD`, and a recorded launch state mismatch in
+`var/test-state.tsv` skips until a fresh run exists at that HEAD. The newest
+`.oxo-flow/reports/report-*.json` must have mtime inside the engine run window;
+absent or ambiguous reports are skipped with a logged warning. The surface hash
+comes from `HEAD` in a temporary export — the host clone is never left dirty — and
+the store is checked read-only for an entry with `exit == 0`, the same commit, the
+host's `BENCH_ENGINE_VERSION`, and a verifying report SHA-256; when current, it
+skips. Otherwise it builds and publishes the pair idempotently, using the same
+`$BENCH_HOME/etc/bench-token`, non-blocking `flock`, per-branch publisher lock,
+and bounded git timeouts as the heartbeat publisher.
 
-The fleet accepts the evidence only when the surface hash matches the current
-workflow, `exit == 0`, and the report hash verifies. A stale entry shows
-`stale <date>`, not a green badge. Manual publication into the same store is still
-available:
+The fleet accepts the evidence only when the schema and surface hash match the
+current workflow, `exit == 0`, the engine/date fields are present, and the report
+hash verifies. A stale entry shows `stale <date>`, not a green badge. Manual
+publication into the same store is still available:
 
 ```bash
 python scripts/live-test/publish-evidence.py --repo-dir <clone> \

@@ -103,9 +103,11 @@ End-to-end evidence is optional for listing but required for the live-tested
 rung. On the bench host, `scripts/bench-host/publish-evidence.sh` publishes a
 passing run's pair automatically to the fleet store (the site repository's
 `evidence` branch, `evidence/<repo>/evidence/live/`); see
-[Live testing](live-testing.md). The fleet accepts a pair only when the surface
-hash matches the checked-out commit's workflow, `exit == 0`, the engine version
-matches, and the report SHA-256 verifies.
+[Live testing](live-testing.md). The fleet accepts a pair when its schema and
+surface hash match the current workflow, `exit == 0`, the engine/date fields are
+present, and the report SHA-256 verifies; the bench publisher additionally
+requires the pair to be current for the clone's checked-out commit and the
+host's `BENCH_ENGINE_VERSION`.
 
 ### 6. Merge and verify
 
