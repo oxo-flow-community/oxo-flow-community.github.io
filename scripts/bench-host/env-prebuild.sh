@@ -86,7 +86,27 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
     stem=$(basename "$spec"); stem=${stem%.*}
     hash8=$(sha256sum "$spec" | cut -c1-8)
     marker="$repo/$rel $hash8"
-    grep -qxF "$marker" "$STAGED_FILE" && continue
+    case "$spec" in
+      *.toml) target="" ;;
+      *)
+        # The engine derives <env>-<hash8> from the spec's `name:` field,
+        # NOT the filename. Build under the same name or the run cannot
+        # find it (observed: erv fastp built as fastp-<hash8> while the
+        # engine asked for erv-fastp-<hash8> -> EnvironmentLocationNotFound).
+        spec_name=$(python3 "$BENCH_HOME/site/scripts/bench-host/check_env_pins.py" --env-name "$spec" 2>/dev/null || true)
+        [ -n "$spec_name" ] && stem="$spec_name"
+        target="$CONDA_ENVS/$stem-$hash8"
+        ;;
+    esac
+    if grep -qxF "$marker" "$STAGED_FILE"; then
+      # A marker alone is not proof of readiness: earlier passes keyed the
+      # env name on the filename, so a marked spec can have no env at the
+      # engine's name. Only skip when the env actually exists there.
+      case "$spec" in
+        *.toml) continue ;;
+        *) [ -d "$target" ] && verify_env_pins "$target" "$spec" && continue ;;
+      esac
+    fi
     case "$spec" in
       *.toml)
         # pixi manifest: materialize in the repo via pixi (the engine's

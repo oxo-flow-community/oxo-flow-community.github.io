@@ -51,6 +51,27 @@ def parse_pins(spec_text: str) -> dict[str, str]:
     return pins
 
 
+def spec_env_name(spec: pathlib.Path) -> str:
+    """The env-name stem the engine derives from a spec (mirrors
+    conda_env_name_from_spec): the top-level `name:` field, trimmed,
+    quotes stripped, `name :` accepted, indented keys ignored; fall back
+    to the file stem when absent or not [A-Za-z0-9_-]."""
+    name = ""
+    for raw in spec.read_text().splitlines():
+        if not raw or raw[0].isspace() or raw.lstrip().startswith("#"):
+            continue
+        m = re.match(r"name\s*:\s*(.*)$", raw.strip())
+        if m:
+            v = m.group(1).strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in ("'", '"'):
+                v = v[1:-1].strip()
+            name = v
+            break
+    if not name or not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        return spec.stem
+    return name
+
+
 def verify(env_dir: pathlib.Path, spec: pathlib.Path) -> bool:
     meta = env_dir / "conda-meta"
     if not meta.is_dir():
@@ -77,6 +98,9 @@ def verify(env_dir: pathlib.Path, spec: pathlib.Path) -> bool:
 
 
 def main(argv: list[str]) -> int:
+    if len(argv) == 3 and argv[1] == "--env-name":
+        print(spec_env_name(pathlib.Path(argv[2])))
+        return 0
     if len(argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2
