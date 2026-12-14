@@ -403,16 +403,16 @@
       "approved_rating": "verified",
       "maintainer": "community-team",
       "review": "fidelity",
-      "reviewed_at": "2026-12-11",
-      "reviewed_commit": "4ae3984af70e4711e83b072e6b34cb3182351e6e",
+      "reviewed_at": "2026-12-14",
+      "reviewed_commit": "ecb64a13fdd74186655e2474267654344bba758c",
       "source": {
         "license": "MIT",
         "repo": "harvardinformatics/snparcher",
-        "sha": "445797b54273f1feb28556e134bea3e616bc321d",
-        "tag": "v2.3.0",
+        "sha": "f05b766591731551dce6053a1674e8d76ad566c0",
+        "tag": "v2.3.1",
         "url": "https://github.com/harvardinformatics/snparcher"
       },
-      "surface_hash": "sha256:49ee4498d0b63fde1b2cef0d05c3acbb646a305a2a6ef1e4af3ebb96745e3bf5",
+      "surface_hash": "sha256:170553a6a0327ba679d7ddfcf11b49c83d4e57596981b3d4752d5f94ec30748c",
       "surface_version": 1
     },
     "oxo-flow-tcasia": {

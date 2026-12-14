@@ -22,8 +22,8 @@ description: "Variant calling for non-model organisms: trimming, alignment, per-
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">genomics</span></div>
 <div class="ox-kv"><span class="k">Source</span><span class="v"><a href="https://github.com/harvardinformatics/snparcher">harvardinformatics/snparcher</a></span></div>
-<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>v2.3.0</code></span></div>
-<div class="ox-kv"><span class="k">Last verified</span><span class="v">2026-11-19</span></div>
+<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>v2.3.1</code></span></div>
+<div class="ox-kv"><span class="k">Last verified</span><span class="v">2026-12-14</span></div>
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2292.1"><code>10.48546/workflowhub.workflow.2292.1</code></a></span></div>
@@ -68,9 +68,9 @@ Set your reference genome as shown; preview with `oxo-flow dry-run oxo-flow-snpa
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.12.0 (interval-scatter and bcftools branches need output_pattern: >= 0.17)
+**Engine.** oxo-flow >= 0.12.0 (use >= 0.29.0 for fastp/genmap temporary-output parity; older sweeps delete fastp's JSON. GenomicsDB archives stay gated by the short/long twins, README deviation 18. Interval-scatter/bcftools branches need output_pattern >= 0.17)
 
-**Toolchain.** conda envs — pinned versions (fastp 1.3.6, bwa 0.7.19, samtools 1.24, gatk4 4.6.2.0, sambamba 1.0.1, sra-tools 3.2.1, mosdepth 0.3.3, vcftools 0.1.16, bcftools 1.23, plink2; conda-forge + bioconda); deepvariant branch needs a docker backend
+**Toolchain.** conda envs — pinned versions (fastp 1.3.6, bwa 0.7.19, samtools 1.24, gatk4 4.6.2.0, sambamba 1.0.1, sra-tools 3.2.1, mosdepth 0.3.3, vcftools 0.1.16, bcftools 1.23, plink2 >=2.0.0b1; conda-forge + bioconda); deepvariant branch needs a docker backend
 
 **Requirements.**
 
@@ -105,241 +105,259 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-snparcher
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy bcftools_max_depth = value" aria-label="Copy bcftools_max_depth = 250 to clipboard" data-copy="bcftools_max_depth = 250">bcftools_max_depth</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>250</code></td>
-<td class="ox-p-desc">bcftools tool parameter (upstream --bcftools_max_depth) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">bcftools mpileup maximum per-site depth (-d).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy bcftools_min_baseq = value" aria-label="Copy bcftools_min_baseq = 20 to clipboard" data-copy="bcftools_min_baseq = 20">bcftools_min_baseq</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>20</code></td>
-<td class="ox-p-desc">bcftools tool parameter (upstream --bcftools_min_baseq) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">bcftools mpileup minimum base quality (-Q).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy bcftools_min_mapq = value" aria-label="Copy bcftools_min_mapq = 20 to clipboard" data-copy="bcftools_min_mapq = 20">bcftools_min_mapq</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>20</code></td>
-<td class="ox-p-desc">bcftools tool parameter (upstream --bcftools_min_mapq) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">bcftools mpileup minimum mapping quality (-q).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_enabled = value" aria-label="Copy callable_sites_enabled = false to clipboard" data-copy="callable_sites_enabled = false">callable_sites_enabled</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">callable tool parameter (upstream --callable_sites_enabled) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>18</code> rules</span></td>
+<td class="ox-p-desc">Enable callable-sites BED generation (mosdepth/clam coverage + GenMap mappability).<br><span class="ox-param-usedby">used by <code>23</code> rules</span></td>
 </tr>
 <tr>
-<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_fraction = value" aria-label="Copy callable_sites_fraction = 1.0 to clipboard" data-copy="callable_sites_fraction = 1.0">callable_sites_fraction</button></td>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_fraction = value" aria-label="Copy callable_sites_fraction = 0.25 to clipboard" data-copy="callable_sites_fraction = 0.25">callable_sites_fraction</button></td>
 <td class="ox-p-t"><code>float</code></td>
-<td class="ox-p-d"><code>1.0</code></td>
-<td class="ox-p-desc">callable tool parameter (upstream --callable_sites_fraction) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-d"><code>0.25</code></td>
+<td class="ox-p-desc">Fraction of samples that must have data at a site.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_kmer = value" aria-label="Copy callable_sites_kmer = 150 to clipboard" data-copy="callable_sites_kmer = 150">callable_sites_kmer</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>150</code></td>
-<td class="ox-p-desc">callable tool parameter (upstream --callable_sites_kmer) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">GenMap k-mer length used for mappability.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
-<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_max_coverage = value" aria-label="Copy callable_sites_max_coverage = auto to clipboard" data-copy="callable_sites_max_coverage = auto">callable_sites_max_coverage</button></td>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_max_depth = value" aria-label="Copy callable_sites_max_depth = auto to clipboard" data-copy="callable_sites_max_depth = auto">callable_sites_max_depth</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>auto</code></td>
-<td class="ox-p-desc">callable tool parameter (upstream --callable_sites_max_coverage) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Summed-depth cutoff: &quot;auto&quot; (outlier test) or a multiple of the cohort median.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_max_depth_k = value" aria-label="Copy callable_sites_max_depth_k = 4 to clipboard" data-copy="callable_sites_max_depth_k = 4">callable_sites_max_depth_k</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>4</code></td>
+<td class="ox-p-desc">Robust SDs above the median when callable_sites_max_depth is &quot;auto&quot;.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_merge_distance = value" aria-label="Copy callable_sites_merge_distance = 100 to clipboard" data-copy="callable_sites_merge_distance = 100">callable_sites_merge_distance</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>100</code></td>
-<td class="ox-p-desc">callable tool parameter (upstream --callable_sites_merge_distance) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">Merge callable intervals separated by at most this many bases.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
-<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_min_coverage = value" aria-label="Copy callable_sites_min_coverage = auto to clipboard" data-copy="callable_sites_min_coverage = auto">callable_sites_min_coverage</button></td>
-<td class="ox-p-t"><code>string</code></td>
-<td class="ox-p-d"><code>auto</code></td>
-<td class="ox-p-desc">callable tool parameter (upstream --callable_sites_min_coverage) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_min_sample_depth = value" aria-label="Copy callable_sites_min_sample_depth = 1 to clipboard" data-copy="callable_sites_min_sample_depth = 1">callable_sites_min_sample_depth</button></td>
+<td class="ox-p-t"><code>int</code></td>
+<td class="ox-p-d"><code>1</code></td>
+<td class="ox-p-desc">Minimum reads a sample needs at a site to count as having data.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy callable_sites_min_score = value" aria-label="Copy callable_sites_min_score = 1 to clipboard" data-copy="callable_sites_min_score = 1">callable_sites_min_score</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>1</code></td>
-<td class="ox-p-desc">callable tool parameter (upstream --callable_sites_min_score) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Minimum GenMap mappability score retained.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy deepvariant_model_type = value" aria-label="Copy deepvariant_model_type = WGS to clipboard" data-copy="deepvariant_model_type = WGS">deepvariant_model_type</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>WGS</code></td>
-<td class="ox-p-desc">deepvariant tool parameter (upstream --deepvariant_model_type) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
+<td class="ox-p-desc">DeepVariant --model_type (e.g. WGS, WES, PACBIO, ONT).<br><span class="ox-param-usedby">used by <code>6</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy expected_coverage = value" aria-label="Copy expected_coverage = low to clipboard" data-copy="expected_coverage = low">expected_coverage</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>low</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-unused">not referenced by any rule (ported for upstream compatibility — overriding has no effect here)</span></td>
+<td class="ox-p-desc">Expected coverage: &quot;low&quot; sets GATK min-pruning/min-dangling to 1/1, otherwise 2/4.<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy gatk_het_prior = value" aria-label="Copy gatk_het_prior = 0.005 to clipboard" data-copy="gatk_het_prior = 0.005">gatk_het_prior</button></td>
 <td class="ox-p-t"><code>float</code></td>
 <td class="ox-p-d"><code>0.005</code></td>
-<td class="ox-p-desc">gatk tool parameter (upstream --gatk_het_prior) <span class="ox-param-inferred">inferred</span><br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">GATK GenotypeGVCFs heterozygosity prior for joint genotyping (--heterozygosity).<br><span class="ox-param-usedby">used by <code>4</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy generate_filtered_vcf = value" aria-label="Copy generate_filtered_vcf = false to clipboard" data-copy="generate_filtered_vcf = false">generate_filtered_vcf</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Emit the GATK hard-filtered VCF as the final call set (GATK-family callers).<br><span class="ox-param-usedby">used by <code>3</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy intervals_db_max_contigs_per_shard = value" aria-label="Copy intervals_db_max_contigs_per_shard = 200 to clipboard" data-copy="intervals_db_max_contigs_per_shard = 200">intervals_db_max_contigs_per_shard</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>200</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Maximum number of contigs per split-db shard.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy intervals_db_max_intervals_per_shard = value" aria-label="Copy intervals_db_max_intervals_per_shard = 200 to clipboard" data-copy="intervals_db_max_intervals_per_shard = 200">intervals_db_max_intervals_per_shard</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>200</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Maximum number of intervals per split-db shard.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy intervals_db_scatter_factor = value" aria-label="Copy intervals_db_scatter_factor = 0.15 to clipboard" data-copy="intervals_db_scatter_factor = 0.15">intervals_db_scatter_factor</button></td>
 <td class="ox-p-t"><code>float</code></td>
 <td class="ox-p-d"><code>0.15</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">DB shard count = this factor x samples x intervals (upstream db_scatter_factor).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy intervals_enabled = value" aria-label="Copy intervals_enabled = false to clipboard" data-copy="intervals_enabled = false">intervals_enabled</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>16</code> rules</span></td>
+<td class="ox-p-desc">Enable GATK interval scatter: per-interval calling and per-shard joint genotyping.<br><span class="ox-param-usedby">used by <code>30</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy intervals_min_contig_length = value" aria-label="Copy intervals_min_contig_length = 0 to clipboard" data-copy="intervals_min_contig_length = 0">intervals_min_contig_length</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>0</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Drop contigs shorter than this many bases from the interval list (0 disables).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy intervals_min_nmer = value" aria-label="Copy intervals_min_nmer = 500 to clipboard" data-copy="intervals_min_nmer = 500">intervals_min_nmer</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>500</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">picard ScatterIntervalsByNs MAX_TO_MERGE (upstream intervals.min_nmer).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy intervals_scatter_count = value" aria-label="Copy intervals_scatter_count = 50 to clipboard" data-copy="intervals_scatter_count = 50">intervals_scatter_count</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>50</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">SplitIntervals --scatter-count (upstream num_gvcf_intervals).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy joint_genotyping_enabled = value" aria-label="Copy joint_genotyping_enabled = false to clipboard" data-copy="joint_genotyping_enabled = false">joint_genotyping_enabled</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>9</code> rules</span></td>
+<td class="ox-p-desc">Run joint genotyping: GATK GenomicsDBImport + GenotypeGVCFs, or GLnexus for DeepVariant.<br><span class="ox-param-usedby">used by <code>20</code> rules</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy library_ids = value" aria-label="Copy library_ids = u1 to clipboard" data-copy="library_ids = u1">library_ids</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>u1</code></td>
+<td class="ox-p-desc">Library fan-out dimension (issue #18): comma-separated library/unit ids,<br>consumed by the {library} [[values]]-keyed paths and the merge gathers.<br>Default &quot;u1&quot; matches the single-library port exactly; multi-library<br>cohorts: --arg library_ids=u1,u2 (see [[values]] comment above).<br><span class="ox-param-unused">not referenced by any rule (ported for upstream compatibility — overriding has no effect here)</span></td>
+</tr>
+<tr>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy long_contig_mode = value" aria-label="Copy long_contig_mode = auto to clipboard" data-copy="long_contig_mode = auto">long_contig_mode</button></td>
+<td class="ox-p-t"><code>string</code></td>
+<td class="ox-p-d"><code>auto</code></td>
+<td class="ox-p-desc">Long-contig (CSI) indexing mode: &quot;auto&quot; (default) decides from the reference<br>.fai whether any contig exceeds the TBI limit of 2**29 - 1 (536,870,911) bp<br>(upstream common.smk TBI_MAX_CONTIG_LENGTH / _resolve_long_contig_mode);<br>true forces long-contig (CSI) mode, false forces short-contig (TBI) mode.<br>Long-contig mode emits .csi indexes and keeps GATK consumers on plain VCFs<br>(.idx); short mode is byte-identical to a run without this key.<br><span class="ox-param-usedby">used by <code>59</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy mark_duplicates = value" aria-label="Copy mark_duplicates = false to clipboard" data-copy="mark_duplicates = false">mark_duplicates</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>15</code> rules</span></td>
+<td class="ox-p-desc">Mark PCR duplicates per library with sambamba before merging (upstream default true).<br><span class="ox-param-usedby">used by <code>23</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy modules_postprocess_enabled = value" aria-label="Copy modules_postprocess_enabled = false to clipboard" data-copy="modules_postprocess_enabled = false">modules_postprocess_enabled</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>7</code> rules</span></td>
+<td class="ox-p-desc">Enable the postprocess module (filter and clean SNP/indel call sets).<br><span class="ox-param-usedby">used by <code>12</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy modules_qc_enabled = value" aria-label="Copy modules_qc_enabled = false to clipboard" data-copy="modules_qc_enabled = false">modules_qc_enabled</button></td>
 <td class="ox-p-t"><code>bool</code></td>
 <td class="ox-p-d"><code>false</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>10</code> rules</span></td>
+<td class="ox-p-desc">Enable the QC module (PLINK PCA/relatedness, ADMIXTURE, dashboard).<br><span class="ox-param-usedby">used by <code>10</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ploidy = value" aria-label="Copy ploidy = 2 to clipboard" data-copy="ploidy = 2">ploidy</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>2</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>7</code> rules</span></td>
+<td class="ox-p-desc">Ploidy passed to GATK HaplotypeCaller and bcftools (DeepVariant is diploid-only).<br><span class="ox-param-usedby">used by <code>14</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy postprocess_contig_size = value" aria-label="Copy postprocess_contig_size = 10000 to clipboard" data-copy="postprocess_contig_size = 10000">postprocess_contig_size</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>10000</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Exclude postprocess contigs shorter than this many bases (0 disables).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy postprocess_exclude_scaffolds = value" aria-label="Copy postprocess_exclude_scaffolds = mtDNA,Y to clipboard" data-copy="postprocess_exclude_scaffolds = mtDNA,Y">postprocess_exclude_scaffolds</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>mtDNA,Y</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Comma-separated scaffolds excluded by postprocess (&quot;&quot; disables).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy postprocess_maf = value" aria-label="Copy postprocess_maf = 0.01 to clipboard" data-copy="postprocess_maf = 0.01">postprocess_maf</button></td>
 <td class="ox-p-t"><code>float</code></td>
 <td class="ox-p-d"><code>0.01</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Remove postprocess SNPs with MAF below this value (0 disables).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy postprocess_missingness = value" aria-label="Copy postprocess_missingness = 0.75 to clipboard" data-copy="postprocess_missingness = 0.75">postprocess_missingness</button></td>
 <td class="ox-p-t"><code>float</code></td>
 <td class="ox-p-d"><code>0.75</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Remove postprocess SNPs with missingness above this value (1 disables).<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy qc_clusters = value" aria-label="Copy qc_clusters = 3 to clipboard" data-copy="qc_clusters = 3">qc_clusters</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>3</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">QC: number of k-means clusters for the PCA plot.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy qc_exclude_scaffolds = value" aria-label="Copy qc_exclude_scaffolds =  to clipboard" data-copy="qc_exclude_scaffolds = ">qc_exclude_scaffolds</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">QC: comma-separated scaffolds to exclude (&quot;&quot; disables).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy qc_google_api_key = value" aria-label="Copy qc_google_api_key =  to clipboard" data-copy="qc_google_api_key = ">qc_google_api_key</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">The Maps/terrain panel of the upstream qc dashboard needs a Google API<br>key. Declared sensitive (engine &gt;= 0.17): the value is masked on disk in<br>command records, logs, and the checkpoint instead of landing in plaintext<br>(lint W032). Provide it at runtime without touching this file:<br>oxo-flow run main.oxoflow modules_qc_enabled=true \<br>--qc_google_api_key &quot;$GOOGLE_MAPS_API_KEY&quot;<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy qc_max_sample_missingness = value" aria-label="Copy qc_max_sample_missingness = 0.49 to clipboard" data-copy="qc_max_sample_missingness = 0.49">qc_max_sample_missingness</button></td>
 <td class="ox-p-t"><code>float</code></td>
 <td class="ox-p-d"><code>0.49</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">QC: drop samples missing more than this fraction of sites before PLINK PCA/GRM.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy qc_min_depth = value" aria-label="Copy qc_min_depth = 2 to clipboard" data-copy="qc_min_depth = 2">qc_min_depth</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>2</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">QC: minimum depth to include a sample.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy qc_pca_dims = value" aria-label="Copy qc_pca_dims = 10 to clipboard" data-copy="qc_pca_dims = 10">qc_pca_dims</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>10</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">QC: maximum PCA dimensions, capped at samples - 1 (upstream hardcodes 10).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy reference_name = value" aria-label="Copy reference_name = my_organism to clipboard" data-copy="reference_name = my_organism">reference_name</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>my_organism</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>27</code> rules</span></td>
+<td class="ox-p-desc">Reference genome name, used in results/reference/ output paths.<br><span class="ox-param-usedby">used by <code>43</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy reference_source = value" aria-label="Copy reference_source = test/fixtures/ref/genome.fa to clipboard" data-copy="reference_source = test/fixtures/ref/genome.fa">reference_source</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>test/fixtures/ref/genome.fa</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Reference FASTA path (the port takes a local path; upstream also accepts URL/accession).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy sample_metadata = value" aria-label="Copy sample_metadata =  to clipboard" data-copy="sample_metadata = ">sample_metadata</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code></code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Optional per-sample metadata CSV (lat/long columns feed the QC dashboard terrain map).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy variant_tool = value" aria-label="Copy variant_tool = gatk to clipboard" data-copy="variant_tool = gatk">variant_tool</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>gatk</code></td>
-<td class="ox-p-desc">—<br><span class="ox-param-usedby">used by <code>25</code> rules</span></td>
+<td class="ox-p-desc">Variant caller: &quot;gatk&quot;, &quot;bcftools&quot;, or &quot;deepvariant&quot; (sentieon/parabricks are not portable).<br><span class="ox-param-usedby">used by <code>52</code> rules</span></td>
 </tr>
 </tbody>
 </table>
@@ -494,6 +512,20 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 > **Port-side renames of upstream rules** (for upstream claim tracing): `concat_interval_gvcfs_stage` → `concat_interval_gvcfs` / `concat_interval_gvcfs_long`; `concat_interval_vcfs_stage` → `concat_interval_vcfs` / `concat_interval_vcfs_long`; `drop_indel_SNPs` → `postprocess_drop_indel_snps` / `postprocess_drop_indel_snps_long`. The commercial families (see Excluded) cover: `parabricks_haplotypecaller`, `parse_sentieon_stats`, `sentieon_combine_gvcf`, `sentieon_haplotyper` (plus the `sentieon_dedup`/`sentieon_*` gate rules).
 
 
+### v2.3.1 refresh (2026-12-14)
+
+Delta from `v2.3.0 @ 445797b` (`compare v2.3.0...v2.3.1`, tag commit `f05b766`), adopted or declined per area with upstream-file evidence:
+
+| Area (upstream file) | Verdict | Evidence |
+|---|---|---|
+| QC `plink` rule (`workflow/modules/qc/Snakefile`) | adopted | second plink2 call passes `--pca $PCS --grm-maf $GRM_MAF`; `GRM_MAF` is the rounded-up `0.25/sqrt(N)` floor (`awk 'BEGIN { printf "%.6f", int(0.25 / sqrt(n) * 1e6 + 1) / 1e6 }'`), needed because plink2 2.0.0b1 refuses a PCA containing variants below it while QC keeps SNPs down to MAF 0.01; `PCS = min(qc_pca_dims, N-1)` reproduces upstream's `min(N-1, 10)` at the default `qc_pca_dims = 10` (deviation 16). The N<3 failure text is upstream's v2.3.0–v2.3.1 text (`modules.qc.*` keys), correcting a pre-existing port divergence rather than a v2.3.1 delta. The shell runs under `set -euo pipefail` (upstream's strict Snakemake shell) and computes `GRM_MAF` under `LC_ALL=C`, so a failed plink2 cannot be masked and a comma-decimal host locale cannot produce an invalid `--grm-maf` |
+| QC plink env (`workflow/modules/qc/envs/plink.yml`) | adopted | `plink2 >=2.0.0b1` (the release that added `--grm-maf`), `plink` unchanged |
+| `fastp` temp trimmed reads (`workflow/rules/fastq.smk`) | adopted | `results/filtered_fastqs/..._1/2.fastq.gz` are temp; the JSON is kept. Ported as rule-level `temporary = true` + `protected_output = [JSON]` (deviation 15) |
+| `genmap_index` temp index (`workflow/rules/callable_sites.smk`) | adopted | `temporary = true`; only `genmap_mappability` reads the index, and the mappability bedgraph is retained |
+| GenomicsDB archives temporary (`joint_gvcf.smk`, `joint_gvcf_intervals.smk`) | adopted, gated | cohort `results/gatk_genomics_db/` + `.tar` and per-shard `L{db_interval}.tar` are declared `temporary = true`; the source gVCFs are kept. The engine's sweep requires every DAG dependent to complete, and the when-false short/long genotyper twin never does, so these archives are currently retained (deviation 18; fastp/genmap_index prune normally) |
+| EXIT-trap `\|\| true` hardening (`#366`, 9 upstream files) | not ported | upstream guards NFS `rm -rf` cleanup failures so a finished job is not failed by its trap; the port's traps remove job-private `mktemp` directories and this refresh is limited to the QC fix and temp markers (deviation 17) |
+| Tests / changelog / website docs (`tests/*`, `website/*`, `pyproject.toml`) | not-applicable | upstream test-suite, packaging and docs surfaces; the port's equivalents are `test/run.sh`, `metadata.json` and this README. The `contigs4admixture.py` delta is `open()` mode/style only — behavior is already identical. The `callable_coverage_thresholds.py` `zip(..., strict=True)` hardening is adopted, so the verbatim script stays byte-identical to v2.3.1 |
+
 ### v2.3.0 re-port (2026-11-19)
 
 Delta from the `v2.2 @ e0e7a947` baseline (`compare v2.2...v2.3.0`, 7 commits), adopted or declined per area with upstream-file evidence:
@@ -515,7 +547,8 @@ Delta from the `v2.2 @ e0e7a947` baseline (`compare v2.2...v2.3.0`, 7 commits), 
 | Sentieon / Parabricks deltas (`sentieon.smk`, `parabricks.smk` touched by 2.3.0) | declined | commercial families stay `not_applicable` (see Excluded and `metadata.excluded`) |
 | Packaging/docs surfaces (`pixi.lock`, `pyproject.toml`, `run-*.sh`, `tests/*`, `website/*`) | not-applicable | upstream packaging/CI/docs; the port's equivalents are `envs/*.yaml`, `test/run.sh` and this README |
 
-108 rules ported from upstream v2.3.0 (up from 89 at v2.2), covering every branch that
+108 rules ported from upstream v2.3.1 (up from 89 at v2.2; v2.3.1 changes no
+rule set), covering every branch that
 can be expressed in oxo-flow's DAG. Commands are ported verbatim
 (same flags, same output paths); upstream's snakemake `{{...}}` shell escaping
 is unwrapped to literal braces, and snakemake `{params.*}`/`{resources.*}`
@@ -574,7 +607,7 @@ plan unchanged.
 | `mappability_bed` | `mappability_bed` | awk, bedtools | identical score filter + `-d 100` merge |
 | `callable_sites_bed` | `callable_sites_bed` | bedtools | identical sort/merge of coverage + mappability BEDs |
 | postprocess module (`filter_individuals`, `basic_filter`, `update_bed`, `strict_filter`, `subset_snps`, `subset_indels`, `drop_indel_SNPs`) | `postprocess_filter_individuals` … `postprocess_drop_indel_snps` | bcftools 1.23, awk, bedtools, tabix | identical commands; `scripts/write_include_samples.py` for the sample list; AF upper bound computed as `1 - maf` (upstream `1-{params.maf}`) |
-| qc module (`contig_map`, `vcftools_individuals`, `subsample_snps`, `prepare_plink_inputs`, `copy_qc_report`, `plink`, `setup_admixture`, `admixture`, `generate_coords_file`, `qc_dashboard`) | `qc_contig_map` … `qc_dashboard` | vcftools 0.1.16, bcftools 1.23, plink2/plink, admixture, R | identical commands; logic ported to `scripts/contig_map.py`, `vcftools_individuals.py`, `prepare_plink_inputs.py`, `contigs4admixture.py`, `generate_coords.py`, `qc_dashboard_render.R`. `generate_coords_file` reads the optional `sample_metadata` CSV (lat/long) into `results/qc/coords.txt`, consumed by the dashboard's terrain-map panel when `qc_google_api_key` is set; without metadata it writes the empty placeholder (upstream's own else branch) so the panel just prints its placeholder text |
+| qc module (`contig_map`, `vcftools_individuals`, `subsample_snps`, `prepare_plink_inputs`, `copy_qc_report`, `plink`, `setup_admixture`, `admixture`, `generate_coords_file`, `qc_dashboard`) | `qc_contig_map` … `qc_dashboard` | vcftools 0.1.16, bcftools 1.23, plink2 ≥2.0.0b1/plink, admixture, R | identical commands; logic ported to `scripts/contig_map.py`, `vcftools_individuals.py`, `prepare_plink_inputs.py`, `contigs4admixture.py`, `generate_coords.py`, `qc_dashboard_render.R`. `qc_plink` includes v2.3.1's `--grm-maf 0.25/sqrt(N)` floor and `min(N-1, qc_pca_dims)` PCA dimensions. `generate_coords_file` reads the optional `sample_metadata` CSV (lat/long) into `results/qc/coords.txt`, consumed by the dashboard's terrain-map panel when `qc_google_api_key` is set; without metadata it writes the empty placeholder (upstream's own else branch) so the panel just prints its placeholder text |
 | `setup` / `download_reads` / `map_samples` / `call_variants` / `qc_report` / `callable_sites` / `gvcfs` (Snakefile aggregation targets) | n/a | — | Snakemake target rules, no commands of their own |
 
 ### Remaining exclusions
@@ -603,23 +636,29 @@ plan unchanged.
 13. **Long-contig mode gates on a side-effect flag file**: `resolve_long_contig_mode` writes a fixed-path flag (`results/reference/.long_contig.flag`) and every `*_long` rule is gated on it (`depends_on = ["resolve_long_contig_mode"]`); the short rules carry the negated gate. Engine gotcha: a `when` containing `wildcard.` is evaluated at PLAN time for DAG morphing, when the flag does not exist yet — a plan-level long rule would be dropped from the plan entirely. Plan-level long rules therefore avoid `wildcard.` in `when`: `concat_interval_gvcfs_long` gates on `{meta.input_type} != 'gvcf'` (baked per instance at expansion time, no `wildcard.` reference), so its `file_exists(...)` gate is evaluated at execution time. Rules instantiated at run time via `output_pattern` (per-interval HC long, db import long, genotype long) are unaffected. The `when` evaluator does not expand `{config.x}` inside `file_exists()`, hence the fixed flag path. Changing the reference or `long_contig_mode` between runs requires a fresh run directory (standard checkpoint semantics).
 14. **GATK cannot read `.csi`-indexed VCFs** (verified with GATK 4.6.2.0: VariantFiltration and GenomicsDBImport reject `.csi`, accepting `.tbi`/`.idx`; GATK also silently writes no index for `-O x.vcf.gz` on long contigs). Upstream's long-mode `variant_filtration` feeds `raw.vcf.gz` + `.csi` to GATK and fails; the port's `variant_filtration_long` converts to plain `.vcf` in-shell (`bcftools view -O v`), filters, and re-indexes with `bcftools index -f -c`. GenomicsDBImport reads the plain work gVCFs via GATK `.idx` (created by `gatk IndexFeatureFile` in `concat_interval_gvcfs_long`); GATK reads plain `.vcf` without any index for streaming tools, but db import strictly requires `.idx`. Memory: the port mirrors upstream's default GATK heap (`-Xmx7000m` = upstream profile `mem_mb_reduced: attempt * 7000`). A fully homozygous-reference interval over a contig at the CSI limit can exhaust this heap at gVCF finalization (GATK materializes the whole hom-ref block's depth array for `getMedianDP`; a 600 Mb hom-ref block peaks around 7.2 GB and dies with `OutOfMemoryError` at the default heap — verified live, upstream-inherited since upstream assigns whole contigs to intervals too, `BALANCING_WITHOUT_INTERVAL_SUBDIVISION`). Raise `-Xmx` in the two interval HaplotypeCaller rules (short and long) for such references. The postprocess module is bcftools-only, so its long mode needs no GATK workaround: the `*_long` twins produce and consume `.csi` directly. Two long-chain fixes on top of PR #17: `concat_interval_gvcfs_long` and `concat_interval_vcfs_long` stage bgzip-compressed, indexed copies of the plain per-interval gVCFs / per-shard VCFs in `results/{gvcfs,vcfs}/work/` before concatenating — `bcftools concat` cannot read the plain `.g.vcf`/`.vcf` files the long HaplotypeCaller and GenotypeGVCFs emit (GATK `.idx` convention). One long-chain fix on top of PR #17: `concat_interval_gvcfs_long` stages bgzip-compressed, indexed copies of the plain per-interval gVCFs in `results/gvcfs/work/` before concatenating — `bcftools concat` cannot read the plain `.g.vcf` files the long HaplotypeCaller emits.
 
+15. **Upstream `temp()` maps to the engine's `temporary = true`, not `temp_output`**: in oxo-flow 0.35.0 `temp_output` removes files only when a rule **fails** (failure-only cleanup), while `temporary = true` is the success-path sweep after every dependent completes. The port therefore uses `temporary = true` for `fastp`/`fastp_srr` trimmed reads, `genmap_index`, and the cohort/per-shard GenomicsDB archives. `temporary` is rule-level, so the fastp JSON — which upstream keeps and `collect_fastp_stats` rereads on a rerun — is declared `protected_output`; the sweep skips protected outputs, and so does `oxo-flow clean`. This needs an engine that honors `protected_output` in the end-of-run sweep (oxo-flow ≥ 0.29.0): on older engines the JSON would be swept, and a later rerun that needs `collect_fastp_stats` would regenerate fastp. Leaf temporary rules keep their outputs; none of the fastp/genmap rules is a leaf when its branch is enabled. With `[engine]` disk thresholds configured the sweep only runs under disk pressure; this workflow declares none, so the sweep runs unconditionally, subject to its all-dependents-completed gate (deviation 18). This refresh converts only the four v2.3.1 markers; the port's earlier `temp_output` declarations (raw BAMs, `bam_stats`, `mosdepth`, …) and upstream's pre-v2.3.1 `temp()` on `download_sra` FASTQs predate it and are not converted — auditing them is a follow-up.
+16. **`qc_pca_dims` knob kept**: upstream hardcodes 10 PCs (`min(N-1, 10)`); the port keeps `qc_pca_dims` (default 10, byte-identical to upstream) and caps it at `N-1`. Setting it above 10 intentionally diverges.
+17. **Upstream's EXIT-trap `|| true` hardening (#366) is not ported**: a failed cleanup can still fail an otherwise finished rule. The fix is mechanical (`trap '... || true' EXIT`) and is tracked as a follow-up; this refresh is limited to the QC `--grm-maf` fix and the temp markers.
+18. **GenomicsDB temp archives are gated by the short/long twins**: `joint_genomics_db_import[_long]` and `gatk_genomics_db_import_interval[_long]` declare their archives `temporary = true` per upstream, but both the short and long genotyper rules declare the same tar as input. Exactly one twin is enabled by its `when` gate; the other is skipped and never checkpoint-completed, and the engine's sweep/reclaim deletes only when every DAG dependent is completed. A synthetic engine-0.35.0 workflow reproduces this (`temporary rule 'producer' kept: dependents not complete yet (consumer_long)`), so these archives are currently retained. They will prune if the engine treats when-false consumers as satisfied or the long branch moves to a distinct archive path. `fastp`/`fastp_srr` were live-verified to prune; `genmap_index` has a single ungated consumer and its directory sweep was verified by DAG inspection and a synthetic rule-level sweep, not a live GenMap run.
+
 Version pinning: upstream envs declare only `>=` ranges with no lockfile;
 exact pins (fastp 1.3.6, samtools 1.24, bwa 0.7.19, gatk4 4.6.2.0, bcftools
-1.23, sra-tools 3.2.1, mosdepth 0.3.3, vcftools 0.1.16, plink2) were resolved
-from bioconda/conda-forge at port time (2026-08-15). Upstream default-profile
-thread overrides (fastp 6, bwa_mem 16) are runtime knobs; the port keeps the
-rules' own declarations (4 and 8).
+1.23, sra-tools 3.2.1, mosdepth 0.3.3, vcftools 0.1.16) were resolved
+from bioconda/conda-forge at port time (2026-08-15); `plink2` follows
+upstream's v2.3.1 floor `>=2.0.0b1` (required for `--grm-maf`). Upstream
+default-profile thread overrides (fastp 6, bwa_mem 16) are runtime knobs;
+the port keeps the rules' own declarations (4 and 8).
 
 <details class="ox-evidence" markdown="1"><summary>Verification evidence</summary>
 
-108 rules (default path + markdup / joint / callable / postprocess / qc branch modules). The 2026-11-19 re-port to upstream v2.3.0 is validate/lint/dry-run green in CI with the deterministic engine pin 1d279b59 (0 errors). The historical live-verified bench runs (on the v2.2-era port, engine 0.15.0) predate this re-port, so the badge rests at Verified per the ratings policy until the community test bench re-confirms end-to-end.
+108 rules. The 2026-12-14 refresh to upstream v2.3.1 (f05b766) is validate/lint/dry-run green with the deterministic engine pin: qc_plink passes --grm-maf (0.25/sqrt(N) floor) and caps PCs at N-1, plink2 is pinned >=2.0.0b1, and fastp/genmap/GenomicsDB outputs follow upstream's temp markers (GenomicsDB archives remain retained by the twin gate; documented). Live N=10/N=3/N=2 plink runs and the temp sweep were reproduced on engine 0.35; the test suite covers the flags, pin and twin gate. The historical live-verified bench runs predate this refresh, so the rating rests at Verified until the community bench re-confirms end-to-end.
 
 </details>
 
 ## Links
 
 - Repository: [oxo-flow-snparcher](https://github.com/oxo-flow-community/oxo-flow-snparcher)
-- Upstream: [harvardinformatics/snparcher](https://github.com/harvardinformatics/snparcher) @ `v2.3.0`
+- Upstream: [harvardinformatics/snparcher](https://github.com/harvardinformatics/snparcher) @ `v2.3.1`
 - License: Apache-2.0 (this workflow) · MIT (upstream)
 
-Created on 2026-08-15 · last catalog sync 2026-11-19. See the repository's NOTICE for full attribution.
+Created on 2026-08-15 · last catalog sync 2026-12-14. See the repository's NOTICE for full attribution.

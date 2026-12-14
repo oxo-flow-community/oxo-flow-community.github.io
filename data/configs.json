@@ -11599,30 +11599,37 @@
   "config": [
    {
     "default": 250,
+    "description": "bcftools mpileup maximum per-site depth (-d).",
     "key": "bcftools_max_depth",
     "used_by": [
-     "bcftools_call"
+     "bcftools_call",
+     "bcftools_call_long"
     ],
     "value_type": "int"
    },
    {
     "default": 20,
+    "description": "bcftools mpileup minimum base quality (-Q).",
     "key": "bcftools_min_baseq",
     "used_by": [
-     "bcftools_call"
+     "bcftools_call",
+     "bcftools_call_long"
     ],
     "value_type": "int"
    },
    {
     "default": 20,
+    "description": "bcftools mpileup minimum mapping quality (-q).",
     "key": "bcftools_min_mapq",
     "used_by": [
-     "bcftools_call"
+     "bcftools_call",
+     "bcftools_call_long"
     ],
     "value_type": "int"
    },
    {
     "default": false,
+    "description": "Enable callable-sites BED generation (mosdepth/clam coverage + GenMap mappability).",
     "key": "callable_sites_enabled",
     "used_by": [
      "callable_coverage_thresholds",
@@ -11637,25 +11644,32 @@
      "mosdepth_external",
      "mosdepth_markdup",
      "postprocess_basic_filter",
+     "postprocess_basic_filter_long",
      "postprocess_drop_indel_snps",
+     "postprocess_drop_indel_snps_long",
      "postprocess_filter_individuals",
      "postprocess_strict_filter",
+     "postprocess_strict_filter_long",
      "postprocess_subset_indels",
+     "postprocess_subset_indels_long",
      "postprocess_subset_snps",
+     "postprocess_subset_snps_long",
      "postprocess_update_bed"
     ],
     "value_type": "bool"
    },
    {
-    "default": 1.0,
+    "default": 0.25,
+    "description": "Fraction of samples that must have data at a site.",
     "key": "callable_sites_fraction",
     "used_by": [
-     "coverage_bed"
+     "callable_coverage_thresholds"
     ],
     "value_type": "float"
    },
    {
     "default": 150,
+    "description": "GenMap k-mer length used for mappability.",
     "key": "callable_sites_kmer",
     "used_by": [
      "genmap_mappability"
@@ -11664,14 +11678,25 @@
    },
    {
     "default": "auto",
-    "key": "callable_sites_max_coverage",
+    "description": "Summed-depth cutoff: \"auto\" (outlier test) or a multiple of the cohort median.",
+    "key": "callable_sites_max_depth",
     "used_by": [
      "callable_coverage_thresholds"
     ],
     "value_type": "string"
    },
    {
+    "default": 4,
+    "description": "Robust SDs above the median when callable_sites_max_depth is \"auto\".",
+    "key": "callable_sites_max_depth_k",
+    "used_by": [
+     "callable_coverage_thresholds"
+    ],
+    "value_type": "int"
+   },
+   {
     "default": 100,
+    "description": "Merge callable intervals separated by at most this many bases.",
     "key": "callable_sites_merge_distance",
     "used_by": [
      "coverage_bed",
@@ -11680,15 +11705,17 @@
     "value_type": "int"
    },
    {
-    "default": "auto",
-    "key": "callable_sites_min_coverage",
+    "default": 1,
+    "description": "Minimum reads a sample needs at a site to count as having data.",
+    "key": "callable_sites_min_sample_depth",
     "used_by": [
      "callable_coverage_thresholds"
     ],
-    "value_type": "string"
+    "value_type": "int"
    },
    {
     "default": 1,
+    "description": "Minimum GenMap mappability score retained.",
     "key": "callable_sites_min_score",
     "used_by": [
      "mappability_bed"
@@ -11697,39 +11724,64 @@
    },
    {
     "default": "WGS",
+    "description": "DeepVariant --model_type (e.g. WGS, WES, PACBIO, ONT).",
     "key": "deepvariant_model_type",
     "used_by": [
      "deepvariant_call",
      "deepvariant_call_external",
-     "deepvariant_call_markdup"
+     "deepvariant_call_external_long",
+     "deepvariant_call_long",
+     "deepvariant_call_markdup",
+     "deepvariant_call_markdup_long"
     ],
     "value_type": "string"
    },
    {
     "default": "low",
+    "description": "Expected coverage: \"low\" sets GATK min-pruning/min-dangling to 1/1, otherwise 2/4.",
     "key": "expected_coverage",
-    "used_by": [],
+    "used_by": [
+     "gatk_haplotypecaller",
+     "gatk_haplotypecaller_external",
+     "gatk_haplotypecaller_external_long",
+     "gatk_haplotypecaller_interval",
+     "gatk_haplotypecaller_interval_external",
+     "gatk_haplotypecaller_interval_external_long",
+     "gatk_haplotypecaller_interval_long",
+     "gatk_haplotypecaller_interval_markdup",
+     "gatk_haplotypecaller_interval_markdup_long",
+     "gatk_haplotypecaller_long",
+     "gatk_haplotypecaller_markdup",
+     "gatk_haplotypecaller_markdup_long"
+    ],
     "value_type": "string"
    },
    {
     "default": 0.005,
+    "description": "GATK GenotypeGVCFs heterozygosity prior for joint genotyping (--heterozygosity).",
     "key": "gatk_het_prior",
     "used_by": [
      "gatk_genotype_gvcfs_interval",
-     "joint_genotype_gvcfs"
+     "gatk_genotype_gvcfs_interval_long",
+     "joint_genotype_gvcfs",
+     "joint_genotype_gvcfs_long"
     ],
     "value_type": "float"
    },
    {
     "default": false,
+    "description": "Emit the GATK hard-filtered VCF as the final call set (GATK-family callers).",
     "key": "generate_filtered_vcf",
     "used_by": [
-     "variant_filtration"
+     "compress_filtered_vcf",
+     "variant_filtration",
+     "variant_filtration_long"
     ],
     "value_type": "bool"
    },
    {
     "default": 200,
+    "description": "Maximum number of contigs per split-db shard.",
     "key": "intervals_db_max_contigs_per_shard",
     "used_by": [
      "create_db_intervals"
@@ -11738,6 +11790,7 @@
    },
    {
     "default": 200,
+    "description": "Maximum number of intervals per split-db shard.",
     "key": "intervals_db_max_intervals_per_shard",
     "used_by": [
      "create_db_intervals"
@@ -11746,6 +11799,7 @@
    },
    {
     "default": 0.15,
+    "description": "DB shard count = this factor x samples x intervals (upstream db_scatter_factor).",
     "key": "intervals_db_scatter_factor",
     "used_by": [
      "create_db_intervals"
@@ -11754,29 +11808,45 @@
    },
    {
     "default": false,
+    "description": "Enable GATK interval scatter: per-interval calling and per-shard joint genotyping.",
     "key": "intervals_enabled",
     "used_by": [
+     "compress_interval_raw_vcf",
+     "compress_joint_raw_vcf",
      "concat_interval_gvcfs",
+     "concat_interval_gvcfs_long",
      "concat_interval_vcfs",
+     "concat_interval_vcfs_long",
      "create_db_intervals",
      "create_gvcf_intervals",
      "filter_picard_intervals",
      "gatk_genomics_db_import_interval",
+     "gatk_genomics_db_import_interval_long",
      "gatk_genotype_gvcfs_interval",
+     "gatk_genotype_gvcfs_interval_long",
      "gatk_haplotypecaller",
      "gatk_haplotypecaller_external",
+     "gatk_haplotypecaller_external_long",
      "gatk_haplotypecaller_interval",
      "gatk_haplotypecaller_interval_external",
+     "gatk_haplotypecaller_interval_external_long",
+     "gatk_haplotypecaller_interval_long",
      "gatk_haplotypecaller_interval_markdup",
+     "gatk_haplotypecaller_interval_markdup_long",
+     "gatk_haplotypecaller_long",
      "gatk_haplotypecaller_markdup",
+     "gatk_haplotypecaller_markdup_long",
      "joint_genomics_db_import",
+     "joint_genomics_db_import_long",
      "joint_genotype_gvcfs",
+     "joint_genotype_gvcfs_long",
      "picard_intervals"
     ],
     "value_type": "bool"
    },
    {
     "default": 0,
+    "description": "Drop contigs shorter than this many bases from the interval list (0 disables).",
     "key": "intervals_min_contig_length",
     "used_by": [
      "filter_picard_intervals"
@@ -11785,6 +11855,7 @@
    },
    {
     "default": 500,
+    "description": "picard ScatterIntervalsByNs MAX_TO_MERGE (upstream intervals.min_nmer).",
     "key": "intervals_min_nmer",
     "used_by": [
      "picard_intervals"
@@ -11793,6 +11864,7 @@
    },
    {
     "default": 50,
+    "description": "SplitIntervals --scatter-count (upstream num_gvcf_intervals).",
     "key": "intervals_scatter_count",
     "used_by": [
      "create_db_intervals",
@@ -11802,32 +11874,127 @@
    },
    {
     "default": false,
+    "description": "Run joint genotyping: GATK GenomicsDBImport + GenotypeGVCFs, or GLnexus for DeepVariant.",
     "key": "joint_genotyping_enabled",
     "used_by": [
+     "compress_filtered_vcf",
+     "compress_interval_raw_vcf",
+     "compress_joint_raw_vcf",
      "concat_interval_vcfs",
+     "concat_interval_vcfs_long",
      "create_db_intervals",
      "create_db_mapfile",
+     "create_db_mapfile_long",
      "gatk_genomics_db_import_interval",
+     "gatk_genomics_db_import_interval_long",
      "gatk_genotype_gvcfs_interval",
+     "gatk_genotype_gvcfs_interval_long",
      "glnexus_joint",
+     "glnexus_joint_long",
      "joint_genomics_db_import",
+     "joint_genomics_db_import_long",
      "joint_genotype_gvcfs",
-     "variant_filtration"
+     "joint_genotype_gvcfs_long",
+     "variant_filtration",
+     "variant_filtration_long"
     ],
     "value_type": "bool"
    },
    {
+    "default": "u1",
+    "description": "Library fan-out dimension (issue #18): comma-separated library/unit ids,\nconsumed by the {library} [[values]]-keyed paths and the merge gathers.\nDefault \"u1\" matches the single-library port exactly; multi-library\ncohorts: --arg library_ids=u1,u2 (see [[values]] comment above).",
+    "key": "library_ids",
+    "used_by": [],
+    "value_type": "string"
+   },
+   {
+    "default": "auto",
+    "description": "Long-contig (CSI) indexing mode: \"auto\" (default) decides from the reference\n.fai whether any contig exceeds the TBI limit of 2**29 - 1 (536,870,911) bp\n(upstream common.smk TBI_MAX_CONTIG_LENGTH / _resolve_long_contig_mode);\ntrue forces long-contig (CSI) mode, false forces short-contig (TBI) mode.\nLong-contig mode emits .csi indexes and keeps GATK consumers on plain VCFs\n(.idx); short mode is byte-identical to a run without this key.",
+    "key": "long_contig_mode",
+    "used_by": [
+     "archive_deepvariant_gvcf",
+     "archive_gatk_gvcf",
+     "archive_gatk_gvcf_external",
+     "archive_gatk_gvcf_markdup",
+     "bcftools_call",
+     "bcftools_call_long",
+     "bcftools_concat_regions",
+     "bcftools_concat_regions_long",
+     "compress_filtered_vcf",
+     "compress_interval_raw_vcf",
+     "compress_joint_raw_vcf",
+     "concat_interval_gvcfs",
+     "concat_interval_gvcfs_long",
+     "concat_interval_vcfs",
+     "concat_interval_vcfs_long",
+     "create_db_mapfile",
+     "create_db_mapfile_long",
+     "deepvariant_call",
+     "deepvariant_call_external",
+     "deepvariant_call_external_long",
+     "deepvariant_call_long",
+     "deepvariant_call_markdup",
+     "deepvariant_call_markdup_long",
+     "gatk_genomics_db_import_interval",
+     "gatk_genomics_db_import_interval_long",
+     "gatk_genotype_gvcfs_interval",
+     "gatk_genotype_gvcfs_interval_long",
+     "gatk_haplotypecaller",
+     "gatk_haplotypecaller_external_long",
+     "gatk_haplotypecaller_interval",
+     "gatk_haplotypecaller_interval_external",
+     "gatk_haplotypecaller_interval_external_long",
+     "gatk_haplotypecaller_interval_long",
+     "gatk_haplotypecaller_interval_markdup",
+     "gatk_haplotypecaller_interval_markdup_long",
+     "gatk_haplotypecaller_long",
+     "gatk_haplotypecaller_markdup",
+     "gatk_haplotypecaller_markdup_long",
+     "glnexus_joint",
+     "glnexus_joint_long",
+     "joint_genomics_db_import",
+     "joint_genomics_db_import_long",
+     "joint_genotype_gvcfs",
+     "joint_genotype_gvcfs_long",
+     "normalize_external_gvcf_for_gatk",
+     "normalize_external_gvcf_for_gatk_long",
+     "postprocess_basic_filter",
+     "postprocess_basic_filter_long",
+     "postprocess_drop_indel_snps",
+     "postprocess_drop_indel_snps_long",
+     "postprocess_strict_filter",
+     "postprocess_strict_filter_long",
+     "postprocess_subset_indels",
+     "postprocess_subset_indels_long",
+     "postprocess_subset_snps",
+     "postprocess_subset_snps_long",
+     "resolve_long_contig_mode",
+     "variant_filtration",
+     "variant_filtration_long"
+    ],
+    "value_type": "string"
+   },
+   {
     "default": false,
+    "description": "Mark PCR duplicates per library with sambamba before merging (upstream default true).",
     "key": "mark_duplicates",
     "used_by": [
+     "archive_gatk_gvcf",
+     "archive_gatk_gvcf_markdup",
      "bam_stats",
      "bam_stats_markdup",
      "deepvariant_call",
+     "deepvariant_call_long",
      "deepvariant_call_markdup",
+     "deepvariant_call_markdup_long",
      "gatk_haplotypecaller",
      "gatk_haplotypecaller_interval",
+     "gatk_haplotypecaller_interval_long",
      "gatk_haplotypecaller_interval_markdup",
+     "gatk_haplotypecaller_interval_markdup_long",
+     "gatk_haplotypecaller_long",
      "gatk_haplotypecaller_markdup",
+     "gatk_haplotypecaller_markdup_long",
      "index_bam_csi",
      "index_bam_csi_markdup",
      "markdup_library",
@@ -11840,20 +12007,27 @@
    },
    {
     "default": false,
+    "description": "Enable the postprocess module (filter and clean SNP/indel call sets).",
     "key": "modules_postprocess_enabled",
     "used_by": [
      "postprocess_basic_filter",
+     "postprocess_basic_filter_long",
      "postprocess_drop_indel_snps",
+     "postprocess_drop_indel_snps_long",
      "postprocess_filter_individuals",
      "postprocess_strict_filter",
+     "postprocess_strict_filter_long",
      "postprocess_subset_indels",
+     "postprocess_subset_indels_long",
      "postprocess_subset_snps",
+     "postprocess_subset_snps_long",
      "postprocess_update_bed"
     ],
     "value_type": "bool"
    },
    {
     "default": false,
+    "description": "Enable the QC module (PLINK PCA/relatedness, ADMIXTURE, dashboard).",
     "key": "modules_qc_enabled",
     "used_by": [
      "generate_coords_file",
@@ -11871,20 +12045,29 @@
    },
    {
     "default": 2,
+    "description": "Ploidy passed to GATK HaplotypeCaller and bcftools (DeepVariant is diploid-only).",
     "key": "ploidy",
     "used_by": [
      "bcftools_call",
+     "bcftools_call_long",
      "gatk_haplotypecaller",
      "gatk_haplotypecaller_external",
+     "gatk_haplotypecaller_external_long",
      "gatk_haplotypecaller_interval",
      "gatk_haplotypecaller_interval_external",
+     "gatk_haplotypecaller_interval_external_long",
+     "gatk_haplotypecaller_interval_long",
      "gatk_haplotypecaller_interval_markdup",
-     "gatk_haplotypecaller_markdup"
+     "gatk_haplotypecaller_interval_markdup_long",
+     "gatk_haplotypecaller_long",
+     "gatk_haplotypecaller_markdup",
+     "gatk_haplotypecaller_markdup_long"
     ],
     "value_type": "int"
    },
    {
     "default": 10000,
+    "description": "Exclude postprocess contigs shorter than this many bases (0 disables).",
     "key": "postprocess_contig_size",
     "used_by": [
      "postprocess_update_bed"
@@ -11893,30 +12076,36 @@
    },
    {
     "default": "mtDNA,Y",
+    "description": "Comma-separated scaffolds excluded by postprocess (\"\" disables).",
     "key": "postprocess_exclude_scaffolds",
     "used_by": [
-     "postprocess_strict_filter"
+     "postprocess_update_bed"
     ],
     "value_type": "string"
    },
    {
     "default": 0.01,
+    "description": "Remove postprocess SNPs with MAF below this value (0 disables).",
     "key": "postprocess_maf",
     "used_by": [
-     "postprocess_strict_filter"
+     "postprocess_strict_filter",
+     "postprocess_strict_filter_long"
     ],
     "value_type": "float"
    },
    {
     "default": 0.75,
+    "description": "Remove postprocess SNPs with missingness above this value (1 disables).",
     "key": "postprocess_missingness",
     "used_by": [
-     "postprocess_strict_filter"
+     "postprocess_strict_filter",
+     "postprocess_strict_filter_long"
     ],
     "value_type": "float"
    },
    {
     "default": 3,
+    "description": "QC: number of k-means clusters for the PCA plot.",
     "key": "qc_clusters",
     "used_by": [
      "qc_dashboard"
@@ -11925,6 +12114,7 @@
    },
    {
     "default": "",
+    "description": "QC: comma-separated scaffolds to exclude (\"\" disables).",
     "key": "qc_exclude_scaffolds",
     "used_by": [
      "qc_subsample_snps"
@@ -11933,6 +12123,7 @@
    },
    {
     "default": "",
+    "description": "The Maps/terrain panel of the upstream qc dashboard needs a Google API\nkey. Declared sensitive (engine >= 0.17): the value is masked on disk in\ncommand records, logs, and the checkpoint instead of landing in plaintext\n(lint W032). Provide it at runtime without touching this file:\noxo-flow run main.oxoflow modules_qc_enabled=true \\\n--qc_google_api_key \"$GOOGLE_MAPS_API_KEY\"",
     "key": "qc_google_api_key",
     "used_by": [
      "qc_dashboard"
@@ -11941,6 +12132,7 @@
    },
    {
     "default": 0.49,
+    "description": "QC: drop samples missing more than this fraction of sites before PLINK PCA/GRM.",
     "key": "qc_max_sample_missingness",
     "used_by": [
      "qc_plink"
@@ -11949,14 +12141,17 @@
    },
    {
     "default": 2,
+    "description": "QC: minimum depth to include a sample.",
     "key": "qc_min_depth",
     "used_by": [
+     "qc_dashboard",
      "qc_vcftools_individuals"
     ],
     "value_type": "int"
    },
    {
     "default": 10,
+    "description": "QC: maximum PCA dimensions, capped at samples - 1 (upstream hardcodes 10).",
     "key": "qc_pca_dims",
     "used_by": [
      "qc_plink"
@@ -11965,40 +12160,58 @@
    },
    {
     "default": "my_organism",
+    "description": "Reference genome name, used in results/reference/ output paths.",
     "key": "reference_name",
     "used_by": [
      "bcftools_call",
+     "bcftools_call_long",
      "bcftools_regions",
      "bwa_mem",
      "create_db_intervals",
      "create_gvcf_intervals",
      "deepvariant_call",
      "deepvariant_call_external",
+     "deepvariant_call_external_long",
+     "deepvariant_call_long",
      "deepvariant_call_markdup",
+     "deepvariant_call_markdup_long",
      "gatk_genomics_db_import_interval",
+     "gatk_genomics_db_import_interval_long",
      "gatk_genotype_gvcfs_interval",
+     "gatk_genotype_gvcfs_interval_long",
      "gatk_haplotypecaller",
      "gatk_haplotypecaller_external",
+     "gatk_haplotypecaller_external_long",
      "gatk_haplotypecaller_interval",
      "gatk_haplotypecaller_interval_external",
+     "gatk_haplotypecaller_interval_external_long",
+     "gatk_haplotypecaller_interval_long",
      "gatk_haplotypecaller_interval_markdup",
+     "gatk_haplotypecaller_interval_markdup_long",
+     "gatk_haplotypecaller_long",
      "gatk_haplotypecaller_markdup",
+     "gatk_haplotypecaller_markdup_long",
      "genmap_index",
      "index_reference",
      "joint_genomics_db_import",
+     "joint_genomics_db_import_long",
      "joint_genotype_gvcfs",
+     "joint_genotype_gvcfs_long",
      "picard_intervals",
      "postprocess_update_bed",
      "prepare_reference",
      "qc_contig_map",
      "qc_prepare_plink_inputs",
      "qc_subsample_snps",
-     "variant_filtration"
+     "resolve_long_contig_mode",
+     "variant_filtration",
+     "variant_filtration_long"
     ],
     "value_type": "string"
    },
    {
     "default": "test/fixtures/ref/genome.fa",
+    "description": "Reference FASTA path (the port takes a local path; upstream also accepts URL/accession).",
     "key": "reference_source",
     "used_by": [
      "prepare_reference"
@@ -12007,6 +12220,7 @@
    },
    {
     "default": "",
+    "description": "Optional per-sample metadata CSV (lat/long columns feed the QC dashboard terrain map).",
     "key": "sample_metadata",
     "used_by": [
      "generate_coords_file"
@@ -12015,42 +12229,70 @@
    },
    {
     "default": "gatk",
+    "description": "Variant caller: \"gatk\", \"bcftools\", or \"deepvariant\" (sentieon/parabricks are not portable).",
     "key": "variant_tool",
     "used_by": [
+     "archive_deepvariant_gvcf",
+     "archive_gatk_gvcf",
+     "archive_gatk_gvcf_external",
+     "archive_gatk_gvcf_markdup",
      "bcftools_call",
+     "bcftools_call_long",
      "bcftools_concat_regions",
+     "bcftools_concat_regions_long",
      "bcftools_regions",
+     "compress_filtered_vcf",
+     "compress_interval_raw_vcf",
+     "compress_joint_raw_vcf",
      "concat_interval_gvcfs",
+     "concat_interval_gvcfs_long",
      "concat_interval_vcfs",
+     "concat_interval_vcfs_long",
      "create_db_intervals",
      "create_db_mapfile",
+     "create_db_mapfile_long",
      "create_gvcf_intervals",
      "deepvariant_call",
      "deepvariant_call_external",
+     "deepvariant_call_external_long",
+     "deepvariant_call_long",
      "deepvariant_call_markdup",
+     "deepvariant_call_markdup_long",
      "filter_picard_intervals",
      "gatk_genomics_db_import_interval",
+     "gatk_genomics_db_import_interval_long",
      "gatk_genotype_gvcfs_interval",
+     "gatk_genotype_gvcfs_interval_long",
      "gatk_haplotypecaller",
      "gatk_haplotypecaller_external",
+     "gatk_haplotypecaller_external_long",
      "gatk_haplotypecaller_interval",
      "gatk_haplotypecaller_interval_external",
+     "gatk_haplotypecaller_interval_external_long",
+     "gatk_haplotypecaller_interval_long",
      "gatk_haplotypecaller_interval_markdup",
+     "gatk_haplotypecaller_interval_markdup_long",
+     "gatk_haplotypecaller_long",
      "gatk_haplotypecaller_markdup",
+     "gatk_haplotypecaller_markdup_long",
      "glnexus_joint",
+     "glnexus_joint_long",
      "joint_genomics_db_import",
+     "joint_genomics_db_import_long",
      "joint_genotype_gvcfs",
+     "joint_genotype_gvcfs_long",
      "picard_intervals",
-     "variant_filtration"
+     "variant_filtration",
+     "variant_filtration_long"
     ],
     "value_type": "string"
    }
   ],
   "graph": {
    "tier": "module-stage",
-   "stations": 7,
+   "stations": 6,
    "is_rule_level": false,
-   "aspect": 1.84
+   "aspect": 1.29
   }
  },
  "oxo-flow-enrichment": {
