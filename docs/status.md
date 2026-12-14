@@ -35,8 +35,9 @@ state; the checked date links to the per-entry JSON.
 Every catalog workflow is periodically executed end-to-end on the bench
 server; the verdict is published with each heartbeat (every 5 minutes) and
 rendered here. These are **operational** run results. A pass becomes the
-✔ **live-tested** rating only when surface-bound evidence is committed to the
-workflow repository and accepted by the fleet for the current surface — so
+✔ **live-tested** rating only when surface-bound evidence is published to the
+fleet store (the site repository's `evidence` branch) and accepted for the
+current surface — so
 this pass count and the rating count can differ. `fail` rows carry the failing
 rule and the engine's own root cause — the same signal the triage loop
 consumes. Raw snapshot:

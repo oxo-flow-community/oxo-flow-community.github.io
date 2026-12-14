@@ -152,8 +152,9 @@ The mechanism is GitHub's documented per-repository override; see
    see the paradigm files in `scripts/semantic_maps/`.
 5. Pre-merge gate: run `test/run.sh` (`validate` + `lint` + `dry-run`) locally;
    PR CI checks the catalog schema, and the post-merge fleet runs the engine
-   checks. For the live-tested rung, commit the evidence pair in the repo (see
-   [live-testing.md](live-testing.md)).
+   checks. For the live-tested rung, the passing run's evidence pair is
+   published to the fleet store (the site repository's `evidence` branch);
+   see [live-testing.md](live-testing.md).
 6. **Updates**: bump `metadata.json` (tag/sha, created, scope) and the
    README fidelity notes together; the semantic overview must be updated
    when rules change — the site gate refuses staged rule-name drift.

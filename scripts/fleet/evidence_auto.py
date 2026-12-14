@@ -5,6 +5,7 @@ import io
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import tarfile
 import tempfile
@@ -290,25 +291,32 @@ def _extract_tar(data: bytes, dest: pathlib.Path) -> None:
                     target.write_bytes(source.read())
 
 
-def export_head(repo_dir: pathlib.Path, dest: pathlib.Path) -> None:
-    """Extract the checked-out commit's tree into dest (a pristine surface)."""
-    cmd = ["git", "archive", "--format=tar", "HEAD"]
+def export_head(repo_dir: pathlib.Path, dest: pathlib.Path,
+                rev: str = "HEAD") -> None:
+    """Extract exactly `rev`'s tree into dest (a pristine surface).
+
+    Callers pass an explicit commit sha so a concurrent HEAD fast-forward
+    cannot swap the surface out from under a run bound to an older commit.
+    """
+    if not rev or rev.startswith("-"):
+        raise ValueError(f"unsafe revision: {rev!r}")
+    cmd = ["git", "archive", "--format=tar", rev]
     try:
         proc = subprocess.run(cmd, cwd=pathlib.Path(repo_dir),
                               capture_output=True, check=False,
                               timeout=GIT_TIMEOUT)
     except subprocess.TimeoutExpired as exc:
-        raise RuntimeError("git archive HEAD timed out") from exc
+        raise RuntimeError(f"git archive {rev} timed out") from exc
     if proc.returncode != 0:
         message = proc.stderr.decode("utf-8", "replace").strip()
-        raise RuntimeError(message or "git archive HEAD failed")
+        raise RuntimeError(message or f"git archive {rev} failed")
     _extract_tar(proc.stdout, dest)
 
 
-def surface_at_head(repo_dir: pathlib.Path):
+def surface_at_head(repo_dir: pathlib.Path, rev: str):
     with tempfile.TemporaryDirectory(prefix="evidence-head-") as temp:
         stage = pathlib.Path(temp)
-        export_head(repo_dir, stage)
+        export_head(repo_dir, stage, rev)
         return compute_surface(stage)
 
 
@@ -425,9 +433,11 @@ def decide_repo(*, repo: str, repo_dir: pathlib.Path,
     if report is None:
         return skip(reason, warn=True)
     try:
-        surface = surface_at_head(pathlib.Path(repo_dir))
+        surface = surface_at_head(pathlib.Path(repo_dir), head)
     except (RuntimeError, OSError, ValueError) as exc:
         return skip(f"surface failed: {exc}", warn=True)
+    if _head_sha(pathlib.Path(repo_dir)) != head:
+        return skip("HEAD changed during decision", warn=True)
     if store_root is not None and store_has_current(
             store_root, repo, surface, head, engine):
         return dict(base, action="skip", reason="evidence current in store",
@@ -491,28 +501,54 @@ def run_auto_evidence(*, runs_root: pathlib.Path, park_file: pathlib.Path,
                     f" from {decision['report'].name}")
                 counts["would_publish"] += 1
                 continue
+            head = decision["head"]
+            if _head_sha(repo_dir) != head:
+                log(f"WARN {repo}: skip: HEAD changed after decision")
+                counts["skipped"] += 1
+                continue
             try:
                 with tempfile.TemporaryDirectory(
                         prefix="evidence-stage-") as stage_tmp:
-                    stage = pathlib.Path(stage_tmp)
-                    export_head(repo_dir, stage)
-                    build_evidence(
+                    stage = pathlib.Path(stage_tmp) / "repo"
+                    stage.mkdir(parents=True)
+                    export_head(repo_dir, stage, head)
+                    data, _ = build_evidence(
                         repo_dir=stage, surface=surface,
-                        commit=decision["head"], engine=engine,
+                        commit=head, engine=engine,
                         date=decision["date"], fixture="test/fixtures",
                         report_path=decision["report"], operator=operator)
+                    if _head_sha(repo_dir) != head:
+                        log(f"WARN {repo}: skip: HEAD changed before publish "
+                            f"(expected {head[:12]})")
+                        counts["skipped"] += 1
+                        continue
+                    pair_dir = stage / "evidence" / "live"
+                    expected = {
+                        f"{surface.version}-{hex_hash}.json",
+                        pathlib.Path(data["report_path"]).name,
+                    }
+                    for entry in pair_dir.iterdir():
+                        if entry.name in expected:
+                            continue
+                        if entry.is_dir():
+                            shutil.rmtree(entry)
+                        else:
+                            entry.unlink()
                     changed = publish_file_tree(
-                        stage / "evidence" / "live",
+                        pair_dir,
                         f"evidence/{repo}/evidence/live", branch,
                         f"evidence: {repo} for {hex_hash[:19]}",
                         token=token, cwd=site_checkout)
                 if changed:
                     log(f"{repo}: published {surface.version}-{hex_hash[:19]}"
-                        f" (commit {decision['head'][:12]})")
+                        f" (commit {head[:12]})")
                     counts["published"] += 1
                 else:
                     log(f"{repo}: already current in store (no change)")
                     counts["unchanged"] += 1
+                if _head_sha(repo_dir) != head:
+                    log(f"WARN {repo}: HEAD changed after publish; evidence "
+                        f"remains bound to {head[:12]}")
             except Exception as exc:  # noqa: BLE001 - one repo must not stop tick
                 log(f"WARN {repo}: publish failed: "
                     f"{_redact(str(exc), token)}")

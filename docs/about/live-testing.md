@@ -283,10 +283,12 @@ rotated `.1`, `.2`, …): its `started_at` must fall inside the last-run window,
 `var/test-state.tsv` skips until a fresh run exists at that HEAD. The newest
 `.oxo-flow/reports/report-*.json` must have mtime inside the engine run window;
 absent or ambiguous reports are skipped with a logged warning. The surface hash
-comes from `HEAD` in a temporary export — the host clone is never left dirty — and
-the store is checked read-only for an entry with `exit == 0`, the same commit, the
-host's `BENCH_ENGINE_VERSION`, and a verifying report SHA-256; when current, it
-skips. Otherwise it builds and publishes the pair idempotently, using the same
+comes from the recorded commit sha (`git archive <sha>`) in a temporary export —
+the host clone is never left dirty — and `HEAD` is re-read before publishing,
+skipping if it moved. The store is checked read-only for an entry with
+`exit == 0`, the same commit, the host's `BENCH_ENGINE_VERSION`, and a verifying
+report SHA-256; when current, it skips. Otherwise it builds and publishes the
+pair idempotently, using the same
 `$BENCH_HOME/etc/bench-token`, non-blocking `flock`, per-branch publisher lock,
 and bounded git timeouts as the heartbeat publisher.
 

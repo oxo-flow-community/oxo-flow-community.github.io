@@ -1280,4 +1280,3 @@ def test_publish_evidence_wrapper_skips_when_lock_held(tmp_path):
     log = (bench / "var" / "log" / "publish-evidence.log").read_text()
     assert "another evidence publisher holds the lock; skipping" in log
     assert not calls.exists()
-

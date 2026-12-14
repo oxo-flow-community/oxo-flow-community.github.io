@@ -138,7 +138,8 @@ def load_live(repo_dir: pathlib.Path, surface: Surface,
         data = _read(file)
         if not data:
             continue
-        if (data.get("surface_version") == surface.version
+        if (data.get("schema_version") == 1
+                and data.get("surface_version") == surface.version
                 and data.get("surface_hash") == surface.hash
                 and _verified(data, repo_dir, surface)):
             return {"state": "valid", "evidence": _summary(data)}

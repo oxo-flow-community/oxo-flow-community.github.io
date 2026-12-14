@@ -125,7 +125,7 @@ def test_decide_skips_when_store_current(tmp_path):
     repo, head = _git_repo(tmp_path, runs=runs)
     report, _, _ = _stage_pass_log(runs, repo.name)
     surface = compute_surface(repo)
-    assert surface == surface_at_head(repo)
+    assert surface == surface_at_head(repo, head)
     store = tmp_path / "store"
     _write_store_pair(store, repo.name, surface, head, report)
     decision = decide_repo(
@@ -394,3 +394,116 @@ def test_store_has_current_rejects_pairs_the_fleet_reader_stales(tmp_path):
                                      "0.35.1")
         decision = decide_repo(**kwargs)
         assert decision["action"] == "publish"
+
+
+def test_surface_at_head_archives_exact_sha_not_current_head(tmp_path):
+    repo, old_head = _git_repo(tmp_path)
+    old_surface = compute_surface(repo)
+    (repo / "main.oxoflow").write_text('[workflow]\nname = "new"\n')
+    _git(repo, "add", "-A")
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@t",
+         "commit", "-qm", "advance")
+    new_head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+    assert new_head != old_head
+    assert surface_at_head(repo, old_head) == old_surface
+    assert surface_at_head(repo, new_head) != old_surface
+
+
+def test_run_auto_evidence_aborts_when_head_moves_during_archive(
+        tmp_path, monkeypatch):
+    import scripts.fleet.evidence_auto as evidence_auto
+
+    bench = tmp_path / "bench"
+    runs = bench / "runs"
+    bare, site = _bare_and_site(tmp_path)
+    repo, old_head = _git_repo(tmp_path, runs=runs)
+    _stage_pass_log(runs, repo.name, head=old_head)
+    park = bench / "etc" / "parked.txt"
+    park.parent.mkdir(parents=True)
+    park.write_text("")
+    real_export = evidence_auto.export_head
+    moved = {"done": False}
+
+    def racing_export(repo_dir, dest, rev="HEAD"):
+        if not moved["done"]:
+            moved["done"] = True
+            (repo / "main.oxoflow").write_text(
+                '[workflow]\nname = "raced"\n')
+            _git(repo, "add", "-A")
+            _git(repo, "-c", "user.name=t", "-c", "user.email=t@t",
+                 "commit", "-qm", "race during archive")
+        real_export(repo_dir, dest, rev)
+
+    monkeypatch.setattr(evidence_auto, "export_head", racing_export)
+    logs: list[str] = []
+    counts = evidence_auto.run_auto_evidence(
+        runs_root=runs, park_file=park, site_checkout=site,
+        engine="0.35.1", token="dummy-token", log=logs.append)
+    assert counts["published"] == 0 and counts["skipped"] == 1, logs
+    assert any("HEAD changed" in line for line in logs), logs
+    assert subprocess.run(
+        ["git", "-C", str(bare), "rev-parse", "--verify", "--quiet",
+         "evidence"], capture_output=True).returncode != 0
+
+
+def test_run_auto_evidence_aborts_when_head_advances_after_decision(
+        tmp_path, monkeypatch):
+    import scripts.fleet.evidence_auto as evidence_auto
+
+    bench = tmp_path / "bench"
+    runs = bench / "runs"
+    bare, site = _bare_and_site(tmp_path)
+    repo, old_head = _git_repo(tmp_path, runs=runs)
+    _stage_pass_log(runs, repo.name, head=old_head)
+    park = bench / "etc" / "parked.txt"
+    park.parent.mkdir(parents=True)
+    park.write_text("")
+    real_decide = evidence_auto.decide_repo
+
+    def racing_decide(**kwargs):
+        decision = real_decide(**kwargs)
+        (repo / "main.oxoflow").write_text('[workflow]\nname = "moved"\n')
+        _git(repo, "add", "-A")
+        _git(repo, "-c", "user.name=t", "-c", "user.email=t@t",
+             "commit", "-qm", "advance after decision")
+        return decision
+
+    monkeypatch.setattr(evidence_auto, "decide_repo", racing_decide)
+    logs: list[str] = []
+    counts = evidence_auto.run_auto_evidence(
+        runs_root=runs, park_file=park, site_checkout=site,
+        engine="0.35.1", token="dummy-token", log=logs.append)
+    assert counts["published"] == 0 and counts["skipped"] == 1, logs
+    assert any("HEAD changed after decision" in line for line in logs), logs
+    assert subprocess.run(
+        ["git", "-C", str(bare), "rev-parse", "--verify", "--quiet",
+         "evidence"], capture_output=True).returncode != 0
+
+
+def test_run_auto_evidence_publishes_only_current_pair_files(tmp_path):
+    bench = tmp_path / "bench"
+    runs = bench / "runs"
+    bare, site = _bare_and_site(tmp_path)
+    repo, _ = _git_repo(tmp_path, runs=runs)
+    legacy = repo / "evidence" / "live"
+    legacy.mkdir(parents=True)
+    (legacy / "1-stale.json").write_text("{}\n")
+    (legacy / "1-stale.report.json").write_text("old\n")
+    _git(repo, "add", "-A")
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@t",
+         "commit", "-qm", "commit legacy evidence")
+    head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+    _stage_pass_log(runs, repo.name, head=head)
+    park = bench / "etc" / "parked.txt"
+    park.parent.mkdir(parents=True)
+    park.write_text("")
+    counts = run_auto_evidence(
+        runs_root=runs, park_file=park, site_checkout=site,
+        engine="0.35.1", token="dummy-token", log=lambda _line: None)
+    assert counts["published"] == 1
+    listed = subprocess.run(
+        ["git", "-C", str(bare), "ls-tree", "-r", "--name-only", "evidence"],
+        capture_output=True, text=True, check=True).stdout.splitlines()
+    prefix = f"evidence/{repo.name}/evidence/live/"
+    assert not any("stale" in path for path in listed), listed
+    assert len([path for path in listed if path.startswith(prefix)]) == 2, listed
