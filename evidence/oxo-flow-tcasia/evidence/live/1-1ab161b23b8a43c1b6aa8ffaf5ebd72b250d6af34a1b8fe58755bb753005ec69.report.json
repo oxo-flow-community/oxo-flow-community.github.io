@@ -1,0 +1,1643 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "tcasia Report",
+  "generated_at": "2026-12-14T16:06:09.636230962Z",
+  "workflow_name": "tcasia",
+  "workflow_version": "1.0.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "24 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "17",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "134.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "alignment::fastp_qc_cohort_sample_01",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "alignment::fastp_qc_cohort_sample_02",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "alignment::featurecounts_cohort_sample_01",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::featurecounts_cohort_sample_02",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::index_bam_cohort_sample_01",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::index_bam_cohort_sample_02",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::sort_bam_cohort_sample_01",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::sort_bam_cohort_sample_02",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::star_align_cohort_sample_01",
+            "success",
+            "12.0s",
+            "0"
+          ],
+          [
+            "alignment::star_align_cohort_sample_02",
+            "success",
+            "16.0s",
+            "0"
+          ],
+          [
+            "as_calling::format_suppa_fields_cohort_sample_01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "as_calling::format_suppa_fields_cohort_sample_02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "as_calling::rmats_create_input_cohort_sample_01",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "as_calling::rmats_create_input_cohort_sample_02",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "as_calling::rmats_run_cohort_sample_01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "as_calling::rmats_run_cohort_sample_02",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "as_calling::salmon_quant_cohort_sample_01",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "as_calling::salmon_quant_cohort_sample_02",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "as_calling::select_suppa_fields_cohort_sample_01",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "as_calling::select_suppa_fields_cohort_sample_02",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "as_calling::spladder_run_cohort_sample_01",
+            "success",
+            "17.0s",
+            "0"
+          ],
+          [
+            "as_calling::spladder_run_cohort_sample_02",
+            "success",
+            "16.0s",
+            "0"
+          ],
+          [
+            "as_calling::suppa_run_cohort_sample_01",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "as_calling::suppa_run_cohort_sample_02",
+            "success",
+            "4.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "alignment::fastp_qc_cohort_sample_01",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::fastp_qc_cohort_sample_02",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::featurecounts_cohort_sample_01",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::featurecounts_cohort_sample_02",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::index_bam_cohort_sample_01",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::index_bam_cohort_sample_02",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::sort_bam_cohort_sample_01",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::sort_bam_cohort_sample_02",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::star_align_cohort_sample_01",
+            "12.00s",
+            "1MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "alignment::star_align_cohort_sample_02",
+            "16.00s",
+            "1MB",
+            "13.0s",
+            "0"
+          ],
+          [
+            "as_calling::format_suppa_fields_cohort_sample_01",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "as_calling::format_suppa_fields_cohort_sample_02",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "as_calling::rmats_create_input_cohort_sample_01",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "as_calling::rmats_create_input_cohort_sample_02",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "as_calling::rmats_run_cohort_sample_01",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "as_calling::rmats_run_cohort_sample_02",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "as_calling::salmon_quant_cohort_sample_01",
+            "10.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "as_calling::salmon_quant_cohort_sample_02",
+            "10.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "as_calling::select_suppa_fields_cohort_sample_01",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "as_calling::select_suppa_fields_cohort_sample_02",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "as_calling::spladder_run_cohort_sample_01",
+            "17.00s",
+            "1MB",
+            "30.0s",
+            "0"
+          ],
+          [
+            "as_calling::spladder_run_cohort_sample_02",
+            "16.00s",
+            "1MB",
+            "29.0s",
+            "0"
+          ],
+          [
+            "as_calling::suppa_run_cohort_sample_01",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "as_calling::suppa_run_cohort_sample_02",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "tcasia"
+          ],
+          [
+            "Version",
+            "1.0.0"
+          ],
+          [
+            "Total Rules",
+            "17"
+          ],
+          [
+            "Detected Domain",
+            "RnaSequencing"
+          ],
+          [
+            "Description",
+            "Paired-end RNA-seq alignment and four-caller alternative-splicing analysis (rMATS, MAJIQ, SUPPA2, SplAdder). oxo-flow port of OncoHarmony-Network/TCASIA_pipeline @ 06564ff1."
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "align_out_dir, aligned_dir, as_out_dir, fastp_min_length, fastp_n_base_limit, fastp_qualified_quality_phred, fastp_unqualified_percent_limit, gff, majiq_genome, majiq_license, majiq_minreads, majiq_strandness, paired_pairs_count, paired_pairs_list, read_len, reads_dir, ref, rmats_cstat, rmats_extra, run_majiq, salmon_index, salmon_library_type, samples_cohort, samples_list, spladder_confidence, spladder_event_types, spladder_merge_strategy, star_index_dir, star_limit_bam_sort_ram, star_out_filter_mismatch_nmax, strandness, suppa2_events, suppa2_min_tpm"
+          ],
+          [
+            "Samples",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "alignment::fastp_qc_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-fastp-fedc52fb bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/clean_fastq'\\'' '\\''results/alignment/qc'\\''\nmkdir -p \"$(dirname results/alignment/clean_fastq/sample_01_1.clean.fastq.gz)\" \"$(dirname results/alignment/qc/sample_01_fastp.html)\" \"$(dirname results/alignment/logs/fastp/sample_01.log)\"\nfastp -i test/fixtures/raw/sample_01_1.fastq.gz -I test/fixtures/raw/sample_01_2.fastq.gz -o results/alignment/clean_fastq/sample_01_1.clean.fastq.gz -O results/alignment/clean_fastq/sample_01_2.clean.fastq.gz --html results/alignment/qc/sample_01_fastp.html --json results/alignment/qc/sample_01_fastp.json --length_required 36 --qualified_quality_phred 20 --unqualified_percent_limit 40 --n_base_limit 5 --thread 8 --detect_adapter_for_pe > results/alignment/logs/fastp/sample_01.log 2>&1\n'"
+          ],
+          [
+            "alignment::fastp_qc_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-fastp-fedc52fb bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/clean_fastq'\\'' '\\''results/alignment/qc'\\''\nmkdir -p \"$(dirname results/alignment/clean_fastq/sample_02_1.clean.fastq.gz)\" \"$(dirname results/alignment/qc/sample_02_fastp.html)\" \"$(dirname results/alignment/logs/fastp/sample_02.log)\"\nfastp -i test/fixtures/raw/sample_02_1.fastq.gz -I test/fixtures/raw/sample_02_2.fastq.gz -o results/alignment/clean_fastq/sample_02_1.clean.fastq.gz -O results/alignment/clean_fastq/sample_02_2.clean.fastq.gz --html results/alignment/qc/sample_02_fastp.html --json results/alignment/qc/sample_02_fastp.json --length_required 36 --qualified_quality_phred 20 --unqualified_percent_limit 40 --n_base_limit 5 --thread 8 --detect_adapter_for_pe > results/alignment/logs/fastp/sample_02.log 2>&1\n'"
+          ],
+          [
+            "alignment::star_align_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-star-fad4c294 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/aligned/sample_01'\\''\nmkdir -p \"$(dirname results/alignment/aligned/sample_01/sample_01_Aligned.out.bam)\" \"$(dirname results/alignment/logs/star/sample_01.log)\"\nLIMIT=0; [ \"$LIMIT\" -gt 0 ] 2>/dev/null || LIMIT=$(( 128548 * 1000000 ))\nSTAR --runThreadN 10 --genomeDir /hpc/home/wangsx/oxo-bench/refdata/tcasia/STAR_index --readFilesIn results/alignment/clean_fastq/sample_01_1.clean.fastq.gz results/alignment/clean_fastq/sample_01_2.clean.fastq.gz --outFileNamePrefix results/alignment/aligned/sample_01/sample_01_ --outSAMunmapped Within --readFilesCommand zcat --outFilterMismatchNmax 15 --outSAMattributes All --outStd Log --limitBAMsortRAM $LIMIT --outSAMtype BAM Unsorted --outFilterIntronMotifs RemoveNoncanonical --outSAMstrandField intronMotif --twopassMode Basic --quantMode GeneCounts > results/alignment/logs/star/sample_01.log 2>&1\n'"
+          ],
+          [
+            "alignment::star_align_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-star-fad4c294 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/aligned/sample_02'\\''\nmkdir -p \"$(dirname results/alignment/aligned/sample_02/sample_02_Aligned.out.bam)\" \"$(dirname results/alignment/logs/star/sample_02.log)\"\nLIMIT=0; [ \"$LIMIT\" -gt 0 ] 2>/dev/null || LIMIT=$(( 128548 * 1000000 ))\nSTAR --runThreadN 10 --genomeDir /hpc/home/wangsx/oxo-bench/refdata/tcasia/STAR_index --readFilesIn results/alignment/clean_fastq/sample_02_1.clean.fastq.gz results/alignment/clean_fastq/sample_02_2.clean.fastq.gz --outFileNamePrefix results/alignment/aligned/sample_02/sample_02_ --outSAMunmapped Within --readFilesCommand zcat --outFilterMismatchNmax 15 --outSAMattributes All --outStd Log --limitBAMsortRAM $LIMIT --outSAMtype BAM Unsorted --outFilterIntronMotifs RemoveNoncanonical --outSAMstrandField intronMotif --twopassMode Basic --quantMode GeneCounts > results/alignment/logs/star/sample_02.log 2>&1\n'"
+          ],
+          [
+            "alignment::sort_bam_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-samtools-b24727ab bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/aligned/sample_01'\\''\nmkdir -p \"$(dirname results/alignment/logs/samtools/sample_01.sort.log)\"\n# -@ effective_threads + capped per-thread buffer: sort'\\''s default 768MB\n# per thread over-allocated the box (live: '\\''couldn'\\''t allocate memory for\n# bam_mem'\\'' with -@ 8 = ~6GB on a 3.7GB machine)\nsamtools sort -@ 8 -m 512M -o results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam results/alignment/aligned/sample_01/sample_01_Aligned.out.bam > results/alignment/logs/samtools/sample_01.sort.log 2>&1\n'"
+          ],
+          [
+            "alignment::sort_bam_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-samtools-b24727ab bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/aligned/sample_02'\\''\nmkdir -p \"$(dirname results/alignment/logs/samtools/sample_02.sort.log)\"\n# -@ effective_threads + capped per-thread buffer: sort'\\''s default 768MB\n# per thread over-allocated the box (live: '\\''couldn'\\''t allocate memory for\n# bam_mem'\\'' with -@ 8 = ~6GB on a 3.7GB machine)\nsamtools sort -@ 8 -m 512M -o results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam results/alignment/aligned/sample_02/sample_02_Aligned.out.bam > results/alignment/logs/samtools/sample_02.sort.log 2>&1\n'"
+          ],
+          [
+            "alignment::index_bam_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-samtools-b24727ab bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/aligned/sample_01'\\''\nmkdir -p \"$(dirname results/alignment/logs/samtools/sample_01.index.log)\"\nsamtools index -@ 2 results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam.bai > results/alignment/logs/samtools/sample_01.index.log 2>&1\n'"
+          ],
+          [
+            "alignment::index_bam_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-samtools-b24727ab bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/aligned/sample_02'\\''\nmkdir -p \"$(dirname results/alignment/logs/samtools/sample_02.index.log)\"\nsamtools index -@ 2 results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam.bai > results/alignment/logs/samtools/sample_02.index.log 2>&1\n'"
+          ],
+          [
+            "alignment::featurecounts_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-subread-d7edadcf bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/aligned/sample_01'\\''\nmkdir -p \"$(dirname results/alignment/logs/featurecounts/sample_01.log)\"\nfeatureCounts -T 8 -p -t exon -g gene_id -a test/fixtures/reference/genes.gtf -o results/alignment/aligned/sample_01/sample_01_featureCounts.txt results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam > results/alignment/logs/featurecounts/sample_01.log 2>&1\n'"
+          ],
+          [
+            "alignment::featurecounts_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-subread-d7edadcf bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/alignment/aligned/sample_02'\\''\nmkdir -p \"$(dirname results/alignment/logs/featurecounts/sample_02.log)\"\nfeatureCounts -T 8 -p -t exon -g gene_id -a test/fixtures/reference/genes.gtf -o results/alignment/aligned/sample_02/sample_02_featureCounts.txt results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam > results/alignment/logs/featurecounts/sample_02.log 2>&1\n'"
+          ],
+          [
+            "as_calling::salmon_quant_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-suppa2-6ce71213 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/work/suppa2/sample_01'\\''\nmkdir -p \"$(dirname results/as_calling/logs/suppa2/sample_01.salmon.log)\"\nsalmon quant -i /hpc/home/wangsx/oxo-bench/refdata/tcasia/salmon_index -l ISR --gcBias --validateMappings -1 test/fixtures/raw/sample_01_1.fastq.gz -2 test/fixtures/raw/sample_01_2.fastq.gz -p 8 -o results/as_calling/work/suppa2/sample_01 > results/as_calling/logs/suppa2/sample_01.salmon.log 2>&1\n'"
+          ],
+          [
+            "as_calling::salmon_quant_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-suppa2-6ce71213 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/work/suppa2/sample_02'\\''\nmkdir -p \"$(dirname results/as_calling/logs/suppa2/sample_02.salmon.log)\"\nsalmon quant -i /hpc/home/wangsx/oxo-bench/refdata/tcasia/salmon_index -l ISR --gcBias --validateMappings -1 test/fixtures/raw/sample_02_1.fastq.gz -2 test/fixtures/raw/sample_02_2.fastq.gz -p 8 -o results/as_calling/work/suppa2/sample_02 > results/as_calling/logs/suppa2/sample_02.salmon.log 2>&1\n'"
+          ],
+          [
+            "as_calling::select_suppa_fields_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-suppa2-6ce71213 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/work/suppa2/sample_01'\\''\nmultipleFieldSelection.py -i results/as_calling/work/suppa2/sample_01/quant.sf -k 1 -f 4 -o results/as_calling/work/suppa2/sample_01/iso_tpm.txt > results/as_calling/logs/suppa2/sample_01.select_fields.log 2>&1'"
+          ],
+          [
+            "as_calling::select_suppa_fields_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-suppa2-6ce71213 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/work/suppa2/sample_02'\\''\nmultipleFieldSelection.py -i results/as_calling/work/suppa2/sample_02/quant.sf -k 1 -f 4 -o results/as_calling/work/suppa2/sample_02/iso_tpm.txt > results/as_calling/logs/suppa2/sample_02.select_fields.log 2>&1'"
+          ],
+          [
+            "as_calling::format_suppa_fields_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-suppa2-6ce71213 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/work/suppa2/sample_01'\\''\nperl -alne '\\''{ s/^\\|.*?\\|\\t//; s/\\|//g; print }'\\'' results/as_calling/work/suppa2/sample_01/iso_tpm.txt > results/as_calling/work/suppa2/sample_01/iso_tpm_formatted.txt 2> results/as_calling/logs/suppa2/sample_01.format_fields.log'"
+          ],
+          [
+            "as_calling::format_suppa_fields_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-suppa2-6ce71213 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/work/suppa2/sample_02'\\''\nperl -alne '\\''{ s/^\\|.*?\\|\\t//; s/\\|//g; print }'\\'' results/as_calling/work/suppa2/sample_02/iso_tpm.txt > results/as_calling/work/suppa2/sample_02/iso_tpm_formatted.txt 2> results/as_calling/logs/suppa2/sample_02.format_fields.log'"
+          ],
+          [
+            "as_calling::suppa_run_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-suppa2-6ce71213 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/sample_01/suppa2'\\''\nmkdir -p \"$(dirname results/as_calling/sample_01/suppa2/sample_01_event.psi)\" \"$(dirname results/as_calling/logs/suppa2/sample_01.psi.log)\"\nsuppa.py psiPerEvent -i /hpc/home/wangsx/oxo-bench/refdata/tcasia/events.ioe -f 1 -e results/as_calling/work/suppa2/sample_01/iso_tpm_formatted.txt -o results/as_calling/sample_01/suppa2/sample_01_event > results/as_calling/logs/suppa2/sample_01.psi.log 2>&1\n'"
+          ],
+          [
+            "as_calling::suppa_run_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-suppa2-6ce71213 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/sample_02/suppa2'\\''\nmkdir -p \"$(dirname results/as_calling/sample_02/suppa2/sample_02_event.psi)\" \"$(dirname results/as_calling/logs/suppa2/sample_02.psi.log)\"\nsuppa.py psiPerEvent -i /hpc/home/wangsx/oxo-bench/refdata/tcasia/events.ioe -f 1 -e results/as_calling/work/suppa2/sample_02/iso_tpm_formatted.txt -o results/as_calling/sample_02/suppa2/sample_02_event > results/as_calling/logs/suppa2/sample_02.psi.log 2>&1\n'"
+          ],
+          [
+            "as_calling::rmats_create_input_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-rmats-17d02e29 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/work/rmats'\\''\nmkdir -p \"$(dirname results/as_calling/work/rmats/sample_01.txt)\" \"$(dirname results/as_calling/logs/rmats/sample_01.input.log)\"\nprintf '\\''%s\\n'\\'' results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam > results/as_calling/work/rmats/sample_01.txt 2> results/as_calling/logs/rmats/sample_01.input.log\n'"
+          ],
+          [
+            "as_calling::rmats_create_input_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-rmats-17d02e29 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/work/rmats'\\''\nmkdir -p \"$(dirname results/as_calling/work/rmats/sample_02.txt)\" \"$(dirname results/as_calling/logs/rmats/sample_02.input.log)\"\nprintf '\\''%s\\n'\\'' results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam > results/as_calling/work/rmats/sample_02.txt 2> results/as_calling/logs/rmats/sample_02.input.log\n'"
+          ],
+          [
+            "as_calling::rmats_run_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-rmats-17d02e29 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/sample_01'\\''\nmkdir -p results/as_calling/work/rmats/sample_01.tmp \"$(dirname results/as_calling/logs/rmats/sample_01.log)\"\nrmats.py --b1 results/as_calling/work/rmats/sample_01.txt --gtf test/fixtures/reference/genes.gtf --readLength 150 --nthread 10 --od results/as_calling/sample_01/rmats --tmp results/as_calling/work/rmats/sample_01.tmp --libType fr-firststrand --cstat 0.0001 --statoff --variable-read-length -t paired  > results/as_calling/logs/rmats/sample_01.log 2>&1\n'"
+          ],
+          [
+            "as_calling::rmats_run_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-rmats-17d02e29 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/sample_02'\\''\nmkdir -p results/as_calling/work/rmats/sample_02.tmp \"$(dirname results/as_calling/logs/rmats/sample_02.log)\"\nrmats.py --b1 results/as_calling/work/rmats/sample_02.txt --gtf test/fixtures/reference/genes.gtf --readLength 150 --nthread 10 --od results/as_calling/sample_02/rmats --tmp results/as_calling/work/rmats/sample_02.tmp --libType fr-firststrand --cstat 0.0001 --statoff --variable-read-length -t paired  > results/as_calling/logs/rmats/sample_02.log 2>&1\n'"
+          ],
+          [
+            "as_calling::majiq_create_ini",
+            "mkdir -p \"$(dirname {output[0]})\" \"$(dirname {config.as_out_dir}/logs/majiq/{sample}.config.log)\"\nprintf '[info]\\nreadlen=%s\\nbamdirs=%s\\ngenome=%s\\nstrandness=%s\\n[experiments]\\n%s=%s\\n' {config.read_len} {config.aligned_dir}/{sample} {config.majiq_genome} {config.majiq_strandness} {sample} {sample}_Aligned.sortedByCoord.out > {output[0]} 2> {config.as_out_dir}/logs/majiq/{sample}.config.log\n (declared template — no execution record)"
+          ],
+          [
+            "as_calling::majiq_build",
+            "mkdir -p {config.as_out_dir}/{sample}/majiq \"$(dirname {config.as_out_dir}/logs/majiq/{sample}.build.log)\"\nmajiq --license {config.majiq_license} build {config.gff} -c {input[0]} -j {threads} -o {config.as_out_dir}/{sample}/majiq --minreads {config.majiq_minreads} > {config.as_out_dir}/logs/majiq/{sample}.build.log 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "as_calling::majiq_psi",
+            "majiq --license {config.majiq_license} psi {input[0]} -n {sample} -j {threads} -o {config.as_out_dir}/{sample}/majiq > {config.as_out_dir}/logs/majiq/{sample}.psi.log 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "as_calling::voila_modulize",
+            "voila --license {config.majiq_license} modulize -d {output[0]} {input[0]} {input[1]} -j {threads} > {config.as_out_dir}/logs/majiq/{sample}.modulize.log 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "as_calling::voila_tsv",
+            "voila --license {config.majiq_license} tsv -f {output[0]} {input[0]} {input[1]} -j {threads} > {config.as_out_dir}/logs/majiq/{sample}.tsv.log 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "as_calling::spladder_run_cohort_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-spladder-02d306a5 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/sample_01'\\''\nmkdir -p results/as_calling/sample_01/spladder \"$(dirname results/as_calling/logs/spladder/sample_01.log)\"\nspladder build --bams results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam --annotation test/fixtures/reference/genes.gtf --outdir results/as_calling/sample_01/spladder --parallel 8 --merge-strat single --event-types exon_skip,intron_retention,alt_3prime,alt_5prime,mutex_exons --confidence 3 -v > results/as_calling/logs/spladder/sample_01.log 2>&1\n'"
+          ],
+          [
+            "as_calling::spladder_run_cohort_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia' && conda run --no-capture-output -n tcasia-spladder-02d306a5 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/as_calling/sample_02'\\''\nmkdir -p results/as_calling/sample_02/spladder \"$(dirname results/as_calling/logs/spladder/sample_02.log)\"\nspladder build --bams results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam --annotation test/fixtures/reference/genes.gtf --outdir results/as_calling/sample_02/spladder --parallel 8 --merge-strat single --event-types exon_skip,intron_retention,alt_3prime,alt_5prime,mutex_exons --confidence 3 -v > results/as_calling/logs/spladder/sample_02.log 2>&1\n'"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "alignment::fastp_qc_cohort_sample_01",
+                "test/fixtures/raw/sample_01_1.fastq.gz",
+                "2.6 KiB",
+                "2026-12-12T17:18:33Z"
+              ],
+              [
+                "alignment::fastp_qc_cohort_sample_01",
+                "test/fixtures/raw/sample_01_2.fastq.gz",
+                "2.6 KiB",
+                "2026-12-12T17:18:33Z"
+              ],
+              [
+                "alignment::fastp_qc_cohort_sample_02",
+                "test/fixtures/raw/sample_02_1.fastq.gz",
+                "2.6 KiB",
+                "2026-12-12T17:18:33Z"
+              ],
+              [
+                "alignment::fastp_qc_cohort_sample_02",
+                "test/fixtures/raw/sample_02_2.fastq.gz",
+                "2.6 KiB",
+                "2026-12-12T17:18:33Z"
+              ],
+              [
+                "alignment::featurecounts_cohort_sample_01",
+                "results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam",
+                "9.2 KiB",
+                "2026-12-14T16:05:35Z"
+              ],
+              [
+                "alignment::featurecounts_cohort_sample_02",
+                "results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam",
+                "9.4 KiB",
+                "2026-12-14T16:05:41Z"
+              ],
+              [
+                "alignment::index_bam_cohort_sample_01",
+                "results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam",
+                "9.2 KiB",
+                "2026-12-14T16:05:35Z"
+              ],
+              [
+                "alignment::index_bam_cohort_sample_02",
+                "results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam",
+                "9.4 KiB",
+                "2026-12-14T16:05:41Z"
+              ],
+              [
+                "alignment::sort_bam_cohort_sample_01",
+                "results/alignment/aligned/sample_01/sample_01_Aligned.out.bam",
+                "13.9 KiB",
+                "2026-12-14T16:05:25Z"
+              ],
+              [
+                "alignment::sort_bam_cohort_sample_02",
+                "results/alignment/aligned/sample_02/sample_02_Aligned.out.bam",
+                "14.1 KiB",
+                "2026-12-14T16:05:30Z"
+              ],
+              [
+                "alignment::star_align_cohort_sample_01",
+                "results/alignment/clean_fastq/sample_01_1.clean.fastq.gz",
+                "3.0 KiB",
+                "2026-12-14T16:05:06Z"
+              ],
+              [
+                "alignment::star_align_cohort_sample_01",
+                "results/alignment/clean_fastq/sample_01_2.clean.fastq.gz",
+                "3.0 KiB",
+                "2026-12-14T16:05:06Z"
+              ],
+              [
+                "alignment::star_align_cohort_sample_02",
+                "results/alignment/clean_fastq/sample_02_1.clean.fastq.gz",
+                "3.0 KiB",
+                "2026-12-14T16:05:06Z"
+              ],
+              [
+                "alignment::star_align_cohort_sample_02",
+                "results/alignment/clean_fastq/sample_02_2.clean.fastq.gz",
+                "3.0 KiB",
+                "2026-12-14T16:05:06Z"
+              ],
+              [
+                "as_calling::format_suppa_fields_cohort_sample_01",
+                "results/as_calling/work/suppa2/sample_01/iso_tpm.txt",
+                "140 B",
+                "2026-12-14T16:05:26Z"
+              ],
+              [
+                "as_calling::format_suppa_fields_cohort_sample_02",
+                "results/as_calling/work/suppa2/sample_02/iso_tpm.txt",
+                "140 B",
+                "2026-12-14T16:05:26Z"
+              ],
+              [
+                "as_calling::rmats_create_input_cohort_sample_01",
+                "results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam",
+                "9.2 KiB",
+                "2026-12-14T16:05:35Z"
+              ],
+              [
+                "as_calling::rmats_create_input_cohort_sample_02",
+                "results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam",
+                "9.4 KiB",
+                "2026-12-14T16:05:41Z"
+              ],
+              [
+                "as_calling::rmats_run_cohort_sample_01",
+                "results/as_calling/work/rmats/sample_01.txt",
+                "76 B",
+                "2026-12-14T16:05:47Z"
+              ],
+              [
+                "as_calling::rmats_run_cohort_sample_02",
+                "results/as_calling/work/rmats/sample_02.txt",
+                "76 B",
+                "2026-12-14T16:05:53Z"
+              ],
+              [
+                "as_calling::salmon_quant_cohort_sample_01",
+                "test/fixtures/raw/sample_01_1.fastq.gz",
+                "2.6 KiB",
+                "2026-12-12T17:18:33Z"
+              ],
+              [
+                "as_calling::salmon_quant_cohort_sample_01",
+                "test/fixtures/raw/sample_01_2.fastq.gz",
+                "2.6 KiB",
+                "2026-12-12T17:18:33Z"
+              ],
+              [
+                "as_calling::salmon_quant_cohort_sample_02",
+                "test/fixtures/raw/sample_02_1.fastq.gz",
+                "2.6 KiB",
+                "2026-12-12T17:18:33Z"
+              ],
+              [
+                "as_calling::salmon_quant_cohort_sample_02",
+                "test/fixtures/raw/sample_02_2.fastq.gz",
+                "2.6 KiB",
+                "2026-12-12T17:18:33Z"
+              ],
+              [
+                "as_calling::select_suppa_fields_cohort_sample_01",
+                "results/as_calling/work/suppa2/sample_01/quant.sf",
+                "317 B",
+                "2026-12-14T16:05:13Z"
+              ],
+              [
+                "as_calling::select_suppa_fields_cohort_sample_02",
+                "results/as_calling/work/suppa2/sample_02/quant.sf",
+                "317 B",
+                "2026-12-14T16:05:13Z"
+              ],
+              [
+                "as_calling::spladder_run_cohort_sample_01",
+                "results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam",
+                "9.2 KiB",
+                "2026-12-14T16:05:35Z"
+              ],
+              [
+                "as_calling::spladder_run_cohort_sample_02",
+                "results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam",
+                "9.4 KiB",
+                "2026-12-14T16:05:41Z"
+              ],
+              [
+                "as_calling::suppa_run_cohort_sample_01",
+                "results/as_calling/work/suppa2/sample_01/iso_tpm_formatted.txt",
+                "140 B",
+                "2026-12-14T16:05:36Z"
+              ],
+              [
+                "as_calling::suppa_run_cohort_sample_02",
+                "results/as_calling/work/suppa2/sample_02/iso_tpm_formatted.txt",
+                "140 B",
+                "2026-12-14T16:05:36Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.35.1"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (17 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Metrics",
+      "id": "metrics",
+      "content": {
+        "type": "Text",
+        "text": "QC metrics parsed from tool output files in the working directory."
+      },
+      "subsections": [
+        {
+          "title": "fastp — sample_01",
+          "id": "metrics-fastp-sample-01",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "gc_content",
+                "0.52",
+                "—"
+              ],
+              [
+                "q30_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "total_reads",
+                "600",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "fastp — sample_02",
+          "id": "metrics-fastp-sample-02",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "gc_content",
+                "0.50",
+                "—"
+              ],
+              [
+                "q30_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "total_reads",
+                "600",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "featurecounts — sample_01_featureCounts.txt",
+          "id": "metrics-featurecounts-sample-01-featureCounts-txt",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "assigned_rate",
+                "0.34",
+                "❌ Fail"
+              ],
+              [
+                "total_count",
+                "300",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "featurecounts — sample_02_featureCounts.txt",
+          "id": "metrics-featurecounts-sample-02-featureCounts-txt",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "assigned_rate",
+                "0.73",
+                "✅ Pass"
+              ],
+              [
+                "total_count",
+                "300",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star",
+          "id": "metrics-star-",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "multimapping_pct",
+                "0.67",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "74.67",
+                "✅ Pass"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "72",
+                "✅ Pass"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — sample_01",
+          "id": "metrics-star-sample-01",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "74.67",
+                "✅ Pass"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — sample_02",
+          "id": "metrics-star-sample-02",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "72.67",
+                "✅ Pass"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "sample_01",
+          "sample_02"
+        ],
+        "rows": [
+          [
+            "alignment::fastp_qc",
+            "success",
+            "success"
+          ],
+          [
+            "alignment::featurecounts",
+            "success",
+            "success"
+          ],
+          [
+            "alignment::index_bam",
+            "success",
+            "success"
+          ],
+          [
+            "alignment::sort_bam",
+            "success",
+            "success"
+          ],
+          [
+            "alignment::star_align",
+            "success",
+            "success"
+          ],
+          [
+            "as_calling::format_suppa_fields",
+            "success",
+            "success"
+          ],
+          [
+            "as_calling::majiq_build",
+            "-",
+            "-"
+          ],
+          [
+            "as_calling::majiq_create_ini",
+            "-",
+            "-"
+          ],
+          [
+            "as_calling::majiq_psi",
+            "-",
+            "-"
+          ],
+          [
+            "as_calling::rmats_create_input",
+            "success",
+            "success"
+          ],
+          [
+            "as_calling::rmats_run",
+            "success",
+            "success"
+          ],
+          [
+            "as_calling::salmon_quant",
+            "success",
+            "success"
+          ],
+          [
+            "as_calling::select_suppa_fields",
+            "success",
+            "success"
+          ],
+          [
+            "as_calling::spladder_run",
+            "success",
+            "success"
+          ],
+          [
+            "as_calling::suppa_run",
+            "success",
+            "success"
+          ],
+          [
+            "as_calling::voila_modulize",
+            "-",
+            "-"
+          ],
+          [
+            "as_calling::voila_tsv",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.35.1"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:4f413890f7cf34ae09ea089fd9e4f3953f2b20420f6130be71aca1804eb9ca72"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "7ee5d6cf1096e0bf67456d2e5fa1d6136de6bb53"
+          ],
+          [
+            "Env lock alignment::fastp_qc_cohort_sample_01",
+            "conda|sha256:2bd901927af4a611798e16e3094ce6fe64315a147a1b0cf720af8ed2972e55a0"
+          ],
+          [
+            "Env lock alignment::fastp_qc_cohort_sample_02",
+            "conda|sha256:2bd901927af4a611798e16e3094ce6fe64315a147a1b0cf720af8ed2972e55a0"
+          ],
+          [
+            "Env lock alignment::featurecounts_cohort_sample_01",
+            "conda|sha256:d048ba159039c80d1bf4e36bd8aad3a01d6601aa21ac43f55cc27197b9a0499f"
+          ],
+          [
+            "Env lock alignment::featurecounts_cohort_sample_02",
+            "conda|sha256:d048ba159039c80d1bf4e36bd8aad3a01d6601aa21ac43f55cc27197b9a0499f"
+          ],
+          [
+            "Env lock alignment::index_bam_cohort_sample_01",
+            "conda|sha256:8d429df714a7a191916fb2133664d9a59a311d7a0673b42ff3adc96f2275e525"
+          ],
+          [
+            "Env lock alignment::index_bam_cohort_sample_02",
+            "conda|sha256:8d429df714a7a191916fb2133664d9a59a311d7a0673b42ff3adc96f2275e525"
+          ],
+          [
+            "Env lock alignment::sort_bam_cohort_sample_01",
+            "conda|sha256:8d429df714a7a191916fb2133664d9a59a311d7a0673b42ff3adc96f2275e525"
+          ],
+          [
+            "Env lock alignment::sort_bam_cohort_sample_02",
+            "conda|sha256:8d429df714a7a191916fb2133664d9a59a311d7a0673b42ff3adc96f2275e525"
+          ],
+          [
+            "Env lock alignment::star_align_cohort_sample_01",
+            "conda|sha256:9fc04c2ce147e83fb4190e2e9e7a024c86a5178bc46d52b25811938ad19823fc"
+          ],
+          [
+            "Env lock alignment::star_align_cohort_sample_02",
+            "conda|sha256:9fc04c2ce147e83fb4190e2e9e7a024c86a5178bc46d52b25811938ad19823fc"
+          ],
+          [
+            "Env lock as_calling::format_suppa_fields_cohort_sample_01",
+            "conda|sha256:77440042e84e0db058d2bf7e1af2ad20e1a094c2ef9b941de32887a1609350ce"
+          ],
+          [
+            "Env lock as_calling::format_suppa_fields_cohort_sample_02",
+            "conda|sha256:77440042e84e0db058d2bf7e1af2ad20e1a094c2ef9b941de32887a1609350ce"
+          ],
+          [
+            "Env lock as_calling::majiq_build_cohort_sample_01",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ],
+          [
+            "Env lock as_calling::majiq_build_cohort_sample_02",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ],
+          [
+            "Env lock as_calling::majiq_create_ini_cohort_sample_01",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ],
+          [
+            "Env lock as_calling::majiq_create_ini_cohort_sample_02",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ],
+          [
+            "Env lock as_calling::majiq_psi_cohort_sample_01",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ],
+          [
+            "Env lock as_calling::majiq_psi_cohort_sample_02",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ],
+          [
+            "Env lock as_calling::rmats_create_input_cohort_sample_01",
+            "conda|sha256:da007f3fa6054cff1a818e4be4b48fe35cbb0fcd42f11dc05efb7e0b887189ab"
+          ],
+          [
+            "Env lock as_calling::rmats_create_input_cohort_sample_02",
+            "conda|sha256:da007f3fa6054cff1a818e4be4b48fe35cbb0fcd42f11dc05efb7e0b887189ab"
+          ],
+          [
+            "Env lock as_calling::rmats_run_cohort_sample_01",
+            "conda|sha256:da007f3fa6054cff1a818e4be4b48fe35cbb0fcd42f11dc05efb7e0b887189ab"
+          ],
+          [
+            "Env lock as_calling::rmats_run_cohort_sample_02",
+            "conda|sha256:da007f3fa6054cff1a818e4be4b48fe35cbb0fcd42f11dc05efb7e0b887189ab"
+          ],
+          [
+            "Env lock as_calling::salmon_quant_cohort_sample_01",
+            "conda|sha256:77440042e84e0db058d2bf7e1af2ad20e1a094c2ef9b941de32887a1609350ce"
+          ],
+          [
+            "Env lock as_calling::salmon_quant_cohort_sample_02",
+            "conda|sha256:77440042e84e0db058d2bf7e1af2ad20e1a094c2ef9b941de32887a1609350ce"
+          ],
+          [
+            "Env lock as_calling::select_suppa_fields_cohort_sample_01",
+            "conda|sha256:77440042e84e0db058d2bf7e1af2ad20e1a094c2ef9b941de32887a1609350ce"
+          ],
+          [
+            "Env lock as_calling::select_suppa_fields_cohort_sample_02",
+            "conda|sha256:77440042e84e0db058d2bf7e1af2ad20e1a094c2ef9b941de32887a1609350ce"
+          ],
+          [
+            "Env lock as_calling::spladder_run_cohort_sample_01",
+            "conda|sha256:90ebb8a3c0fe05fd9f62a78391f50c7471794ea0757cd1d3eeec6edd729005fe"
+          ],
+          [
+            "Env lock as_calling::spladder_run_cohort_sample_02",
+            "conda|sha256:90ebb8a3c0fe05fd9f62a78391f50c7471794ea0757cd1d3eeec6edd729005fe"
+          ],
+          [
+            "Env lock as_calling::suppa_run_cohort_sample_01",
+            "conda|sha256:77440042e84e0db058d2bf7e1af2ad20e1a094c2ef9b941de32887a1609350ce"
+          ],
+          [
+            "Env lock as_calling::suppa_run_cohort_sample_02",
+            "conda|sha256:77440042e84e0db058d2bf7e1af2ad20e1a094c2ef9b941de32887a1609350ce"
+          ],
+          [
+            "Env lock as_calling::voila_modulize_cohort_sample_01",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ],
+          [
+            "Env lock as_calling::voila_modulize_cohort_sample_02",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ],
+          [
+            "Env lock as_calling::voila_tsv_cohort_sample_01",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ],
+          [
+            "Env lock as_calling::voila_tsv_cohort_sample_02",
+            "conda|sha256:34836a816eb6bfa36179a20619102ecf7646305c92f604cad46accb5e0a018b3"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "alignment::fastp_qc",
+            "shell",
+            "2",
+            "4",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "alignment::star_align",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=10 m=-"
+          ],
+          [
+            "alignment::sort_bam",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "alignment::index_bam",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=2 m=-"
+          ],
+          [
+            "alignment::featurecounts",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "as_calling::salmon_quant",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "as_calling::select_suppa_fields",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "as_calling::format_suppa_fields",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "as_calling::suppa_run",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "as_calling::rmats_create_input",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "as_calling::rmats_run",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=10 m=-"
+          ],
+          [
+            "as_calling::majiq_create_ini",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "as_calling::majiq_build",
+            "shell",
+            "1",
+            "3",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "as_calling::majiq_psi",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "as_calling::voila_modulize",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "as_calling::voila_tsv",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "as_calling::spladder_run",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "alignment::fastp_qc",
+            "tcasia:alignment::fastp_qc",
+            "conda",
+            "conda_file=envs/fastp.yaml, conda_file_sha256=sha256:fedc52fb6bb3089ee825b9ae14213c9efae0c7689eac86bbaeeabacddc83a17f, conda_env=tcasia-fastp",
+            "-"
+          ],
+          [
+            "alignment::star_align",
+            "tcasia:alignment::star_align",
+            "conda",
+            "conda_file=envs/ega.yaml, conda_file_sha256=sha256:fad4c294f1be5845985f4a063d3a0d33bd0c27a0ac14f169507ecd2a299f79e3, conda_env=tcasia-star",
+            "-"
+          ],
+          [
+            "alignment::sort_bam",
+            "tcasia:alignment::sort_bam",
+            "conda",
+            "conda_file=envs/samtools1.yaml, conda_file_sha256=sha256:b24727abf457ab9f76307eb990946f9583752239f5c6998f3c29cbc423e79725, conda_env=tcasia-samtools",
+            "-"
+          ],
+          [
+            "alignment::index_bam",
+            "tcasia:alignment::index_bam",
+            "conda",
+            "conda_file=envs/samtools1.yaml, conda_file_sha256=sha256:b24727abf457ab9f76307eb990946f9583752239f5c6998f3c29cbc423e79725, conda_env=tcasia-samtools",
+            "-"
+          ],
+          [
+            "alignment::featurecounts",
+            "tcasia:alignment::featurecounts",
+            "conda",
+            "conda_file=envs/subread.yaml, conda_file_sha256=sha256:d7edadcf3246effa2724c6e76d6dd271115c989c05814f9c88a525bcaaa6b64f, conda_env=tcasia-subread",
+            "-"
+          ],
+          [
+            "as_calling::salmon_quant",
+            "tcasia:as_calling::salmon_quant",
+            "conda",
+            "conda_file=envs/SUPPA2.yaml, conda_file_sha256=sha256:6ce712130109c6b02c849906b6ee0260c3fda8afcd37b6bf9b323b7173c7d0e3, conda_env=tcasia-suppa2",
+            "-"
+          ],
+          [
+            "as_calling::select_suppa_fields",
+            "tcasia:as_calling::select_suppa_fields",
+            "conda",
+            "conda_file=envs/SUPPA2.yaml, conda_file_sha256=sha256:6ce712130109c6b02c849906b6ee0260c3fda8afcd37b6bf9b323b7173c7d0e3, conda_env=tcasia-suppa2",
+            "-"
+          ],
+          [
+            "as_calling::format_suppa_fields",
+            "tcasia:as_calling::format_suppa_fields",
+            "conda",
+            "conda_file=envs/SUPPA2.yaml, conda_file_sha256=sha256:6ce712130109c6b02c849906b6ee0260c3fda8afcd37b6bf9b323b7173c7d0e3, conda_env=tcasia-suppa2",
+            "-"
+          ],
+          [
+            "as_calling::suppa_run",
+            "tcasia:as_calling::suppa_run",
+            "conda",
+            "conda_file=envs/SUPPA2.yaml, conda_file_sha256=sha256:6ce712130109c6b02c849906b6ee0260c3fda8afcd37b6bf9b323b7173c7d0e3, conda_env=tcasia-suppa2",
+            "-"
+          ],
+          [
+            "as_calling::rmats_create_input",
+            "tcasia:as_calling::rmats_create_input",
+            "conda",
+            "conda_file=envs/rmats.yaml, conda_file_sha256=sha256:17d02e292b787285ef163a2e612e476057499838847aadffeaf00f898b06a69e, conda_env=tcasia-rmats",
+            "-"
+          ],
+          [
+            "as_calling::rmats_run",
+            "tcasia:as_calling::rmats_run",
+            "conda",
+            "conda_file=envs/rmats.yaml, conda_file_sha256=sha256:17d02e292b787285ef163a2e612e476057499838847aadffeaf00f898b06a69e, conda_env=tcasia-rmats",
+            "-"
+          ],
+          [
+            "as_calling::majiq_create_ini",
+            "tcasia:as_calling::majiq_create_ini",
+            "conda",
+            "conda_file=envs/MAJIQ.yaml, conda_file_sha256=sha256:300c62e68c6bc3746d9954aadaed97fdd55b9394ced2514e0af8953799557d38, conda_env=tcasia-majiq",
+            "-"
+          ],
+          [
+            "as_calling::majiq_build",
+            "tcasia:as_calling::majiq_build",
+            "conda",
+            "conda_file=envs/MAJIQ.yaml, conda_file_sha256=sha256:300c62e68c6bc3746d9954aadaed97fdd55b9394ced2514e0af8953799557d38, conda_env=tcasia-majiq",
+            "-"
+          ],
+          [
+            "as_calling::majiq_psi",
+            "tcasia:as_calling::majiq_psi",
+            "conda",
+            "conda_file=envs/MAJIQ.yaml, conda_file_sha256=sha256:300c62e68c6bc3746d9954aadaed97fdd55b9394ced2514e0af8953799557d38, conda_env=tcasia-majiq",
+            "-"
+          ],
+          [
+            "as_calling::voila_modulize",
+            "tcasia:as_calling::voila_modulize",
+            "conda",
+            "conda_file=envs/MAJIQ.yaml, conda_file_sha256=sha256:300c62e68c6bc3746d9954aadaed97fdd55b9394ced2514e0af8953799557d38, conda_env=tcasia-majiq",
+            "-"
+          ],
+          [
+            "as_calling::voila_tsv",
+            "tcasia:as_calling::voila_tsv",
+            "conda",
+            "conda_file=envs/MAJIQ.yaml, conda_file_sha256=sha256:300c62e68c6bc3746d9954aadaed97fdd55b9394ced2514e0af8953799557d38, conda_env=tcasia-majiq",
+            "-"
+          ],
+          [
+            "as_calling::spladder_run",
+            "tcasia:as_calling::spladder_run",
+            "conda",
+            "conda_file=envs/spladder.yaml, conda_file_sha256=sha256:02d306a58d23a5d5900aa9ffdfcb41943a41dbeff4843448f591ff283f1724f4, conda_env=tcasia-spladder",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Aggregate Metrics",
+      "id": "aggregate-metrics",
+      "content": {
+        "type": "Text",
+        "text": "Cross-tool sample matrix and custom content from the working directory."
+      },
+      "subsections": [
+        {
+          "title": "Sample Matrix",
+          "id": "aggregate-sample-matrix",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Sample",
+              "star.uniquely_mapped_pct",
+              "star.multimapping_pct",
+              "fastp.total_reads",
+              "fastp.q30_rate",
+              "fastp.gc_content",
+              "featurecounts.total_count",
+              "featurecounts.assigned_rate"
+            ],
+            "rows": [
+              [
+                "sample_01",
+                "74.67",
+                "0",
+                "600",
+                "1",
+                "0.52",
+                "-",
+                "-"
+              ],
+              [
+                "sample_01_featureCounts.txt",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "300",
+                "0.34"
+              ],
+              [
+                "sample_02",
+                "72.67",
+                "0",
+                "600",
+                "1",
+                "0.50",
+                "-",
+                "-"
+              ],
+              [
+                "sample_02_featureCounts.txt",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "300",
+                "0.73"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-tcasia/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "7ee5d6cf1096e0bf67456d2e5fa1d6136de6bb53"
+}
