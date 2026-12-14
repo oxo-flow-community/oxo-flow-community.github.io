@@ -17,7 +17,8 @@ charter: what it must do, the rules it operates under, and how to run it.
 2. **Honest verdicts**: a live test is a complete run of the workflow's full
    computation on real (simulated, tiny) data. A verdict is operational: it
    becomes a ✔ Live-tested rating only when the surface-bound evidence pair is
-   committed to the workflow repository and accepted by the fleet. Cached "up-to-date" greens do
+   published in the fleet store (the site repository's `evidence` branch) and
+   accepted by the fleet. Cached "up-to-date" greens do
    not count as verification; `scripts/live-test/wf-run.sh` passes `--rerun`
    on every launch so the engine re-executes the full graph (a stale
    checkpoint or partial outputs cannot yield a cached green).
@@ -59,8 +60,8 @@ autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
 compute                  wf-run → oxo-node → scheduler step (cu02)
 lane-supervisor (5 min)  parks stalled / 3×same-signature failures
 publish-bench (5 min)    heartbeat: lanes, queue, and the tests table
-on pass                  evidence pair published to a PR (operator-run
-                         today; fleet automation queued) → badge
+publish-evidence (15 min) passing run → surface-bound pair in the site
+                         `evidence` branch → valid Live-tested badge
 ```
 
 Container-dependent repos (rules declaring docker/singularity where those

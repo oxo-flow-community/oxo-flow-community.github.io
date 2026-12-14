@@ -131,6 +131,16 @@ def _repo_test(log_path: pathlib.Path) -> dict | None:
     return entry
 
 
+def last_run_window(log_path: pathlib.Path) -> str:
+    """Public alias for the last-run window used by the heartbeat."""
+    return _last_run(log_path)
+
+
+def repo_test(log_path: pathlib.Path) -> dict | None:
+    """Public alias for the per-repo verdict parsed from the last-run window."""
+    return _repo_test(log_path)
+
+
 def collect_tests(runs_root: pathlib.Path, parked: set[str]) -> dict:
     """Per-repo live-test status for the public heartbeat: verdict, when,
     and the engine's own root cause for the latest failure."""

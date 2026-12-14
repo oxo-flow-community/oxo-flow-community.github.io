@@ -187,3 +187,98 @@ def _publish_locked(status_dir: pathlib.Path, branch: str, message: str, *,
         _git(["worktree", "remove", "--force", str(worktree)], repo_root,
              check=False)
         shutil.rmtree(temp, ignore_errors=True)
+
+
+def publish_file_tree(staging_dir: pathlib.Path, dest_prefix: str, branch: str,
+                      message: str, token: str | None = None,
+                      cwd: pathlib.Path | None = None) -> bool:
+    """Merge staging_dir into dest_prefix on `branch`; return True if pushed.
+
+    Unlike publish_status_tree (which replaces the whole orphan branch), the
+    evidence branch accumulates per-repo pairs: existing files are kept and
+    only dest_prefix is written. Idempotent (no commit when the resulting
+    tree already matches origin) and serialized by the same per-branch flock
+    discipline as the status publisher. Every git call is bounded by
+    GIT_TIMEOUT, and the push is never forced.
+    """
+    repo_root = pathlib.Path(cwd or pathlib.Path.cwd())
+    staging = pathlib.Path(staging_dir)
+    if not staging.is_dir():
+        raise FileNotFoundError(staging)
+    prefix = pathlib.PurePosixPath(dest_prefix)
+    if prefix.is_absolute() or ".." in prefix.parts or not prefix.parts:
+        raise ValueError(f"unsafe dest_prefix: {dest_prefix!r}")
+    with _locked(_publish_lock(repo_root, branch)):
+        return _publish_file_tree_locked(
+            staging, prefix, branch, message, token=token,
+            repo_root=repo_root)
+
+
+def _publish_file_tree_locked(staging: pathlib.Path,
+                              prefix: pathlib.PurePosixPath, branch: str,
+                              message: str, *, token: str | None,
+                              repo_root: pathlib.Path) -> bool:
+    temp = pathlib.Path(tempfile.mkdtemp(prefix="oxo-evidence-"))
+    worktree = temp / "worktree"
+    _git(["fetch", "origin", branch], repo_root, check=False)
+    remote_sha = _remote_sha(repo_root, branch)
+    _git(["worktree", "add", "--detach", str(worktree), "HEAD"], repo_root)
+    try:
+        _release_stale_worktrees(repo_root, branch, worktree)
+        if remote_sha:
+            _git(["checkout", "-B", branch, f"origin/{branch}"], worktree)
+        else:
+            _git(["branch", "-D", branch], worktree, check=False)
+            _git(["checkout", "--orphan", branch], worktree)
+            for child in worktree.iterdir():
+                if child.name == ".git":
+                    continue
+                if child.is_dir():
+                    shutil.rmtree(child)
+                else:
+                    child.unlink()
+        dest = worktree / prefix
+        dest.mkdir(parents=True, exist_ok=True)
+        for src in sorted(staging.rglob("*")):
+            if not src.is_file():
+                continue
+            target = dest / src.relative_to(staging)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, target)
+        if remote_sha:
+            _git(["add", "-A", "--", prefix.as_posix()], worktree)
+        else:
+            _git(["add", "-A"], worktree)
+        tree = _git(["write-tree"], worktree).stdout.strip()
+        if remote_sha:
+            remote_tree = _git(["rev-parse", f"origin/{branch}^{{tree}}"],
+                               repo_root, check=False).stdout.strip()
+            if remote_tree == tree:
+                return False
+        _git(["-c", "user.name=oxo-flow-bench",
+              "-c", "user.email=bench@oxo-flow-community.invalid",
+              "commit", "-q", "-m", message], worktree)
+        push = (["-c",
+                 f"http.https://github.com/.extraheader={auth_header(token)}"]
+                if token else [])
+        push += ["push", "origin", f"HEAD:{branch}"]
+        for attempt in range(3):
+            proc = _git(push, worktree, check=False)
+            if proc.returncode == 0:
+                return True
+            if attempt == 2:
+                raise RuntimeError(proc.stderr.strip() or "git push failed")
+            _git(["fetch", "origin", branch], repo_root, check=False)
+            if _remote_sha(repo_root, branch):
+                rebase = _git(["-c", "user.name=oxo-flow-bench",
+                               "-c", "user.email=bench@oxo-flow-community.invalid",
+                               "rebase", f"origin/{branch}"], worktree,
+                              check=False)
+                if rebase.returncode != 0:
+                    _git(["rebase", "--abort"], worktree, check=False)
+                    raise RuntimeError(rebase.stderr.strip()
+                                       or "git rebase failed")
+    finally:
+        _git(["worktree", "remove", "--force", str(worktree)], repo_root,
+             check=False)
+        shutil.rmtree(temp, ignore_errors=True)

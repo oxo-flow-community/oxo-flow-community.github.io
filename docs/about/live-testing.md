@@ -232,9 +232,10 @@ repository only, and lives in `$BENCH_HOME/etc/bench-token` on the host — neve
 chat, commit, or workflow file.
 The `/status/` page shows `bench online/offline`, the running lanes, queue length, and
 free disk. The heartbeat is operational state, not evidence: a stale heartbeat is
-displayed as offline, and live evidence still comes from the committed per-workflow
-evidence pair. A bench pass is an operational verdict until that evidence pair
-exists; it does not by itself change the catalog rating.
+displayed as offline, and live evidence comes from the fleet store — the
+surface-bound pair on the site repository's `evidence` branch. A bench pass is an
+operational verdict until `publish-evidence.sh` has published that pair; the rating
+then follows the store on the next fleet run.
 
 Exactly one publisher per host (§5) — but the guarantee has two layers, because a
 second publisher corrupts the first: each reclaims worktrees it judges stale and
@@ -263,18 +264,42 @@ server's five-minute cron is alive — only a fresh `bench` heartbeat proves tha
 
 ## Live evidence
 
-A passing run becomes machine-checkable evidence only when the operator commits the
-pair under the workflow repository:
+A passing run becomes machine-checkable evidence when a surface-bound pair is
+published to the fleet store — the site repository's `evidence` branch — under the
+workflow's name:
 
 ```
-evidence/live/<surface-version>-<surface-hash>.json
-evidence/live/<surface-version>-<surface-hash>.report.json
+evidence/<repo>/evidence/live/<surface-version>-<surface-hash>.json
+evidence/<repo>/evidence/live/<surface-version>-<surface-hash>.report.json
 ```
 
-`python scripts/live-test/publish-evidence.py --repo-dir <clone> \
-  --commit <sha> --engine-version <version> --report .oxo-flow/reports/report-*.json \
-  --operator <handle> [--push]` computes the surface hash, copies the report, writes the
-evidence JSON with its SHA-256, commits on an `evidence/<hash>` branch, and (with
-`--push`) opens the PR. The fleet accepts the evidence only when the surface hash
-matches the current workflow, `exit == 0`, and the report hash verifies. A stale entry
-shows `stale <date>`, not a green badge.
+The bench host automates this. `scripts/bench-host/publish-evidence.sh` runs from
+cron every 15 minutes (installed by `bootstrap.sh`). For each non-parked clone in
+`runs/repos`, it reads the last-run window the same way the heartbeat does; only a
+pass (`exit=0`) with a report from that run qualifies. The run is bound to the
+checked-out commit by the engine log header (`.oxo-flow/logs/oxo-flow.log`, plus
+rotated `.1`, `.2`, …): its `started_at` must fall inside the last-run window, its
+`git_sha` must equal the clone's `HEAD`, and a recorded launch state mismatch in
+`var/test-state.tsv` skips until a fresh run exists at that HEAD. The newest
+`.oxo-flow/reports/report-*.json` must have mtime inside the engine run window;
+absent or ambiguous reports are skipped with a logged warning. The surface hash
+comes from the recorded commit sha (`git archive <sha>`) in a temporary export —
+the host clone is never left dirty — and `HEAD` is re-read before publishing,
+skipping if it moved. The store is checked read-only for an entry with
+`exit == 0`, the same commit, the host's `BENCH_ENGINE_VERSION`, and a verifying
+report SHA-256; when current, it skips. Otherwise it builds and publishes the
+pair idempotently, using the same
+`$BENCH_HOME/etc/bench-token`, non-blocking `flock`, per-branch publisher lock,
+and bounded git timeouts as the heartbeat publisher.
+
+The fleet accepts the evidence only when the schema and surface hash match the
+current workflow, `exit == 0`, the engine/date fields are present, and the report
+hash verifies. A stale entry shows `stale <date>`, not a green badge. Manual
+publication into the same store is still available:
+
+```bash
+python scripts/live-test/publish-evidence.py --repo-dir <clone> \
+  --commit <sha> --engine-version <version> \
+  --report .oxo-flow/reports/report-*.json \
+  --operator <handle> --store --site-checkout <site checkout>
+```

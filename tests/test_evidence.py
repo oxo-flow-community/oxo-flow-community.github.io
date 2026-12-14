@@ -51,6 +51,16 @@ def test_missing_engine_or_date_is_stale(tmp_path):
     assert load_live(repo, compute_surface(repo), None)["state"] == "stale"
 
 
+def test_missing_schema_version_is_stale(tmp_path):
+    repo = make_repo_with_evidence(tmp_path)
+    evidence = next(path for path in (repo / "evidence" / "live").glob("*.json")
+                    if not path.name.endswith(".report.json"))
+    data = json.loads(evidence.read_text())
+    data.pop("schema_version")
+    evidence.write_text(json.dumps(data))
+    assert load_live(repo, compute_surface(repo), None)["state"] == "stale"
+
+
 def test_publish_evidence_script_runs_directly():
     subprocess.run(
         [sys.executable, "scripts/live-test/publish-evidence.py", "--help"],

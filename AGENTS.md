@@ -86,8 +86,8 @@ bench host (BENCH_HOME):
 **Cron block** (installed/updated by `bootstrap.sh`; one tagged block):
 `publish-bench` and `lane-supervisor` and `autolaunch` every 5 min,
 `ff-site` every 15 min (merged site code reaches the host without a
-re-bootstrap), `sync-repos` hourly at :50, `env-prebuild` hourly at :10,
-`disk-watchdog` every 10 min.
+re-bootstrap), `publish-evidence` every 15 min, `sync-repos` hourly at :50,
+`env-prebuild` hourly at :10, `disk-watchdog` every 10 min.
 
 ## 4. The fully automated live-test loop
 
@@ -110,7 +110,8 @@ compute                  LAUNCH MODES (host.env BENCH_LAUNCH_MODE):
 supervisor (5 min)       parks 30-min-stalled / 3×same-signature-failing
 publisher (5 min)        heartbeat v2: lanes, queue, disk, per-repo tests
                          (verdict/exit/failing rule/root cause) → /status/
-on pass                  surface-bound evidence pair → evidence store →
+publish-evidence (15 min) passing run → surface-bound evidence pair in the
+                         site evidence branch (idempotent, flocked) →
                          badge flips legacy/stale → valid
 ```
 

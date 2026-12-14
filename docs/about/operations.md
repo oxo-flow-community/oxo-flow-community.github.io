@@ -100,10 +100,14 @@ attestation.
 ### 5. Add live evidence when available
 
 End-to-end evidence is optional for listing but required for the live-tested
-rung. The operator commits the evidence pair under the workflow repository's
-`evidence/live/` directory; see [Live testing](live-testing.md). The fleet
-accepts it only when the surface hash matches, `exit == 0`, and the report
-SHA-256 verifies.
+rung. On the bench host, `scripts/bench-host/publish-evidence.sh` publishes a
+passing run's pair automatically to the fleet store (the site repository's
+`evidence` branch, `evidence/<repo>/evidence/live/`); see
+[Live testing](live-testing.md). The fleet accepts a pair when its schema and
+surface hash match the current workflow, `exit == 0`, the engine/date fields are
+present, and the report SHA-256 verifies; the bench publisher additionally
+requires the pair to be current for the clone's checked-out commit and the
+host's `BENCH_ENGINE_VERSION`.
 
 ### 6. Merge and verify
 
@@ -197,6 +201,8 @@ The installed block calls the scripts from the checkout, so fast-forwarding
 */5 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/autolaunch.sh
 */15 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/ff-site.sh
 50 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/sync-repos.sh
+10 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/env-prebuild.sh
+*/15 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/publish-evidence.sh
 # END oxo-bench
 ```
 
@@ -210,7 +216,10 @@ deleted — a failed clone removes only its own partial copy, and a directory
 without `.git` is left untouched for manual inspection); `env-prebuild.sh`
 (hourly) pre-builds each workflow's conda environments on the login node,
 because bench compute nodes usually have no outbound network — the engine's
-shared environment store makes them visible to every node; and `autolaunch.sh`
+shared environment store makes them visible to every node; `publish-evidence.sh`
+(every 15 minutes) publishes surface-bound evidence pairs for passing runs to the
+site's `evidence` branch (idempotent, flocked, bounded git calls; the workflow
+clones stay pristine); and `autolaunch.sh`
 drains the queue every five minutes:
 never-run repos first, then last-failed, then longest-since-green, at most
 two concurrent runs (the two-lane `flock` is the hard bound), never touching

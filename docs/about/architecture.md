@@ -55,7 +55,7 @@ upstream source repos                     oxo-flow engine releases
 | Curation | `data/pipelines.json` | domain, tags, created date, quickstart, coverage, review notes | Human-maintained; the registry is the catalog's editorial surface |
 | Attestation | `data/attestations.json` | maintainer/author role, review type, approved rating, reviewed commit, **surface hash** | Human evidence, valid only for the surface it reviewed |
 | Engine pin | `data/engine-compat.json` | the deterministic engine version a workflow is verified against | Ops override; the fleet uses the latest release otherwise |
-| Live evidence | each workflow repo's `evidence/live/` | end-to-end run result, engine, date, report SHA-256 | Machine evidence, valid only for the matching surface |
+| Live evidence | site `evidence` branch, `evidence/<repo>/evidence/live/` | end-to-end run result, engine, commit, date, report SHA-256 | Machine evidence, valid only for the matching surface |
 | Fleet snapshot | `status` branch | checks, health, derived rating, engine, upstream, live state | **Effective truth** shown to users |
 | Bench heartbeat | `bench` branch | host, lanes, queue, disk, load, timestamp | Operational state only, not evidence |
 
@@ -135,7 +135,7 @@ green.
 | `main` | maintainers / squash-merged PRs | site source, registry, generated pages, docs |
 | `status` | fleet `publish` step (`GITHUB_TOKEN`) | one-commit snapshot of fleet evidence; no history growth |
 | `bench` | bench server (`BENCH_TOKEN`) | one-commit operational heartbeat |
-| `evidence/<hash>` | live-test operator | evidence PR in the workflow repository, not the site repo |
+| `evidence` | bench `publish-evidence.sh` (`BENCH_TOKEN`) | surface-bound live-evidence pairs per repo (accumulates pairs; never replaces the branch) |
 
 Daily jobs:
 
