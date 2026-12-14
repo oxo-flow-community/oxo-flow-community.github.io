@@ -63,10 +63,15 @@ def verify(env_dir: pathlib.Path, spec: pathlib.Path) -> bool:
         except Exception:
             continue
         have[str(d.get("name", "")).lower()] = str(d.get("version") or "").lower()
+    def norm(v: str) -> str:
+        # R packages record versions with underscores (r-ashr 2.2_63) while
+        # specs pin dots (2.2.63); normalise both sides before the check.
+        return v.replace("_", ".")
+
     for name, ver in pins.items():
         if name not in have:
             return False
-        if ver and ver not in have[name]:
+        if ver and norm(ver) not in norm(have[name]):
             return False
     return True
 

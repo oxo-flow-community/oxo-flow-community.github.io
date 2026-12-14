@@ -98,6 +98,27 @@ def test_verify_rejects_wrong_version(tmp_path):
     assert check_env_pins.verify(env, sp) is False
 
 
+def test_verify_accepts_r_underscore_version(tmp_path):
+    """R packages normalise dots to underscores in conda-meta (2.2_63);
+    a spec pin of 2.2.63 must still resolve."""
+    env = tmp_path / "deseq2-abc12345"
+    (env / "conda-meta").mkdir(parents=True)
+    (env / "conda-meta" / "r-ashr-2.2_63-0.json").write_text(
+        '{"name": "r-ashr", "version": "2.2_63"}'
+    )
+    sp = tmp_path / "spec.yaml"
+    sp.write_text(
+        "name: deseq2\n"
+        "dependencies:\n"
+        "  - r-ashr =2.2.63\n"
+        "  - python =3.11\n"
+    )
+    (env / "conda-meta" / "python-3.11.9-0.json").write_text(
+        '{"name": "python", "version": "3.11.9"}'
+    )
+    assert check_env_pins.verify(env, sp) is True
+
+
 def test_build_string_pins_audit_by_version_only():
     # conda's name=version=build form: the audit must compare the VERSION
     # only (ignoring the build string), else 5 catalog specs fail forever.
