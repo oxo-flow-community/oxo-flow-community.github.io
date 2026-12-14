@@ -8,7 +8,7 @@ description: ERV / transposable-element quantification with four tools on one an
 <h1>ERV / transposable-element quantification with four tools on one annotation</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-erv">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">erv</span><span class="ox-tag">transposable-elements</span><span class="ox-tag">rna-seq</span><span class="ox-tag">ervmap</span><span class="ox-tag">telescope</span><span class="ox-tag">squire</span><span class="ox-tag ox-more-item">tetranscripts</span><span class="ox-tag ox-more-item">star</span><span class="ox-tag ox-more-item">featurecounts</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-erv" data-fleet-mode="full"></div>
-<p class="ox-desc">RNA-seq from FASTQ to a comparable ERV expression table. fastp trims and STAR aligns; four published tools quantify endogenous retroviruses on one RepeatMasker-derived annotation (ERVmap at provirus level from the official 3,220-provirus BED, Telescope and TEtranscripts at locus level, SQuIRE at locus and subfamily level); featureCounts gives gene counts from the same BAMs; the aggregation layer writes a unified long table, per-sample QC and per-subfamily cross-tool evidence. Sample groups (cohorts) are a first-class directory level, and ERVmap is computed here instead of imported, with guards for the BED chromosome-name and contig-order pitfalls. ERVmap is quantified here instead of imported, using the official wrapper&#x27;s STAR parameters and bedtools coverage step. Paired- and single-end layouts are both supported.</p>
+<p class="ox-desc">RNA-seq from FASTQ to a comparable ERV expression table. fastp trims and STAR aligns; four published tools quantify endogenous retroviruses on one RepeatMasker-derived annotation (ERVmap at provirus level from the official 3,220-provirus BED, Telescope and TEtranscripts at locus level, SQuIRE at locus and subfamily level). The ERV definition passes the four certain RepeatMasker ERV families plus the uncertain ERV1?/ERVL? families, reproducing the source dictionary&#x27;s 693,078 primary-assembly loci / 550 subfamilies; featureCounts gives gene counts from the same BAMs; the aggregation layer writes a unified long table, per-sample QC and per-subfamily cross-tool evidence. Sample groups (cohorts) are a first-class directory level, and ERVmap is computed here instead of imported, with guards for the BED chromosome-name and contig-order pitfalls. ERVmap is quantified here instead of imported, using the official wrapper&#x27;s STAR parameters and bedtools coverage step. Paired- and single-end layouts are both supported.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-erv" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-erv</code></div>
 </div>
@@ -22,7 +22,8 @@ description: ERV / transposable-element quantification with four tools on one an
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">transcriptomics</span></div>
 <div class="ox-kv"><span class="k">Source</span><span class="v"><a href="https://github.com/SunPast/ERV-pipeline">SunPast/ERV-pipeline</a></span></div>
-<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@77cf1ec</code></span></div>
+<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@9075e96</code></span></div>
+<div class="ox-kv"><span class="k">Last verified</span><span class="v">2026-12-14</span></div>
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-11-05</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="star">star</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="subread">subread</span><span class="tchip ox-more-item" title="bedtools">bedtools</span><span class="tchip ox-more-item" title="ervmap">ervmap</span><span class="tchip ox-more-item" title="telescope">telescope</span><span class="tchip ox-more-item" title="tetranscripts">tetranscripts</span><span class="tchip ox-more-item" title="squire">squire</span><span class="tchip ox-more-item" title="python">python</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+8</button></div></div>
@@ -88,13 +89,13 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-erv
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy chroms = value" aria-label="Copy chroms = ^chr([0-9]+|X|Y)$ to clipboard" data-copy="chroms = ^chr([0-9]+|X|Y)$">chroms</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>^chr([0-9]+|X|Y)$</code></td>
-<td class="ox-p-desc">ERV definition: the four repFamily values of the RepeatMasker table.  These<br>are exactly the families of the source project&#x27;s 550-subfamily dictionary<br>(ERV1 300, ERVL 124, ERVL-MaLR 84, ERVK 42), so no dictionary file is needed.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
+<td class="ox-p-desc">Chromosome regex for the RepeatMasker annotation builds: keep the primary<br>assembly (chr1-22,X,Y) and drop alt/fix/random/chrUn fragments. The ERVmap<br>BED has its own contig guard in annotation::ervmap_bed_sorted.<br><span class="ox-param-usedby">used by <code>2</code> rules</span></td>
 </tr>
 <tr>
-<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy erv_families = value" aria-label="Copy erv_families = ERV1,ERVK,ERVL,ERVL-MaLR to clipboard" data-copy="erv_families = ERV1,ERVK,ERVL,ERVL-MaLR">erv_families</button></td>
+<td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy erv_families = value" aria-label="Copy erv_families = ERV1,ERVK,ERVL,ERVL-MaLR,ERV1?,ERVL? to clipboard" data-copy="erv_families = ERV1,ERVK,ERVL,ERVL-MaLR,ERV1?,ERVL?">erv_families</button></td>
 <td class="ox-p-t"><code>string</code></td>
-<td class="ox-p-d"><code>ERV1,ERVK,ERVL,ERVL-MaLR</code></td>
-<td class="ox-p-desc">ERV definition: the four repFamily values of the RepeatMasker table.  These<br>are exactly the families of the source project&#x27;s 550-subfamily dictionary<br>(ERV1 300, ERVL 124, ERVL-MaLR 84, ERVK 42), so no dictionary file is needed.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-d"><code>ERV1,ERVK,ERVL,ERVL-MaLR,ERV1?,ERVL?</code></td>
+<td class="ox-p-desc">ERV definition: the source project&#x27;s 550-subfamily dictionary includes five<br>names whose RepeatMasker repFamily is uncertain: LTR103_Mam/LTR103b_Mam<br>(ERV1?) and LTR55/LTR87/LTR89 (ERVL?).  The four certain families alone give<br>545 subfamilies / 689,691 loci; adding the two <code>?</code> families reproduces the<br>canonical 550 / 693,078 loci on chr1-22,X,Y (ltr 594,425 + internal 98,653).<br>The non-dictionary ERV1?/ERVL? names (EUTREP15, Eutr10, LTR89B) have no<br>primary-assembly copies, so the default <code>chroms</code> regex keeps this exact.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy ervmap_align_intron_max = value" aria-label="Copy ervmap_align_intron_max = 1000000 to clipboard" data-copy="ervmap_align_intron_max = 1000000">ervmap_align_intron_max</button></td>
@@ -208,7 +209,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-erv
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy squire_build = value" aria-label="Copy squire_build = hg38 to clipboard" data-copy="squire_build = hg38">squire_build</button></td>
 <td class="ox-p-t"><code>string</code></td>
 <td class="ox-p-d"><code>hg38</code></td>
-<td class="ox-p-desc">36 is the source default and the value hard-coded in the rerun scripts<br>(<code>squire Count --read_length 36</code>); set it to your actual read length otherwise.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">Genome build label passed to <code>squire Count --build</code>; hg38 for this workflow.<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy squire_patch = value" aria-label="Copy squire_patch = on to clipboard" data-copy="squire_patch = on">squire_patch</button></td>
@@ -250,7 +251,7 @@ oxo-flow pull gh:oxo-flow-community/oxo-flow-erv
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy telescope_ncpu = value" aria-label="Copy telescope_ncpu = 1 to clipboard" data-copy="telescope_ncpu = 1">telescope_ncpu</button></td>
 <td class="ox-p-t"><code>int</code></td>
 <td class="ox-p-d"><code>1</code></td>
-<td class="ox-p-desc">source value; telescope 1.0.3 takes an integer (&quot;equivalent to adding n<br>non-unique reads&quot;)<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
+<td class="ox-p-desc">1 on purpose: &gt;1 uses telescope&#x27;s parallel loader, which needs an indexed<br>BAM; the workflow passes a name-collated BAM (see modules/telescope.oxoflow).<br><span class="ox-param-usedby">used by <code>1</code> rules</span></td>
 </tr>
 <tr>
 <td class="ox-p-k"><button class="ox-p-copy" type="button" title="Copy telescope_theta_prior = value" aria-label="Copy telescope_theta_prior = 200000 to clipboard" data-copy="telescope_theta_prior = 200000">telescope_theta_prior</button></td>
@@ -326,39 +327,53 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Fidelity
 
-Ported at upstream `main@77cf1ec` (12 commits after the original `main@02ae748`
-pin). The audit found no ported command that needed changing: `-O`, the SQuIRE
-runtime patch and the four-tool long/QC/subfamily products were already present.
-The one output-schema gap — the aggregation column was named `group` — is fixed
-here to match upstream's `cohort`.
+Ported at upstream `main@9075e96` (15 commits after the original `main@02ae748`
+pin). The three commits after the previous pin — `8c313db` (config/preflight),
+`9dee9fb` (excluded external-counts import) and `9075e96` (docs) — changed no
+ported rule. `-O` (upstream `44a6673`), the SQuIRE runtime patch and the
+four-tool long/QC/subfamily products were already present. The one
+output-schema gap — the aggregation column was named `group` — is fixed here to
+match upstream's `cohort`.
+
+The 2026-12 review also corrected the ERV family default: five names in the
+source dictionary have an uncertain RepeatMasker family (`ERV1?` or `ERVL?`),
+so filtering only the four certain families produced 545 subfamilies / 689,691
+loci instead of the canonical 550 / 693,078. The default now passes all six
+families (see Tools table).
 
 | Upstream rule (Snakemake) | oxo-flow rule | Tool (version) | Notes |
 |---|---|---|---|
 | `fastp` | `alignment::fastp_pe` / `fastp_se` | fastp 0.23.4 | same flags; the port splits paired/single-end and gates on `layout` (upstream branches on `fq2`) |
 | `star_align` | `alignment::star_align_pe` / `star_align_se` | STAR 2.7.7a | same flags; upstream pins `--limitBAMsortRAM` (~39 GB), the port passes it only when `star_limit_bam_sort_ram > 0` |
 | `samtools_sort` | `alignment::samtools_sort` | samtools 1.15 | same `sort -m 2G` + index in one rule |
-| `gene_counts` | `alignment::featurecounts_pe` / `featurecounts_se` | subread 2.0.1 | same flags incl. `-O` (upstream `44a6673`); `-p` only for paired-end, `-s 0` explicit |
-| `build_locus_gtf` | `annotation::build_locus_gtf` | python 3.10 | family filter instead of the 550-name dictionary (see Deviations); one rmsk fragment = one locus |
+| `gene_counts` | `alignment::featurecounts_pe` / `featurecounts_se` | subread 2.0.1 | same flags incl. `-O` (upstream `44a6673`; a read counts for every gene it overlaps); `-p` only for paired-end, `-s 0` explicit |
+| `build_locus_gtf` | `annotation::build_locus_gtf` | python 3.10 | six-family filter instead of the 550-name dictionary (see Deviations); one rmsk fragment = one locus |
 | `build_full_locus_map` | `annotation::build_full_locus_map` | python 3.10 | identical |
-| `squire_clean_folder` | `annotation::squire_clean_folder` | python 3.10 | identical |
+| `squire_clean_folder` | `annotation::squire_clean_folder` | python 3.10 | identical clean_folder written from the unfiltered repeat map, not SQuIRE's native `Build` output |
 | `annotation_check` | — | — | diagnostic overlap report over the private provirus GTF; not ported (the port does not depend on that GTF) |
 | `ervmap_import` | `ervmap::ervmap_normalize` | python 3.10 | port computes ERVmap instead of importing; same normalized provirus table with subfamily |
 | `ervmap_provirus_map` | `annotation::ervmap_annotate` | python 3.10 | max-overlap assignment to rmsk fragments instead of the private `int_model` catalog |
 | — (new) | `annotation::ervmap_bed_sorted` | bedtools 2.31.1 | contig-name guard + BED sort into BAM order |
-| `telescope_assign` | `telescope::telescope_assign` | telescope 1.0.3 + samtools 1.18 | identical command |
+| `telescope_assign` | `telescope::telescope_assign` | telescope 1.0.3 + samtools 1.18 | identical command; `--attribute` is not passed (its default `locus` equals `gene_id`) |
 | `tetranscripts_locus` | `tetranscripts::tetranscripts_count` | TEtranscripts 2.2.3 | identical command |
-| `squire_count` | `squire::squire_count` | SQuIRE 0.9.9.92 | same `Count` call on the same clean_folder; conda instead of the container; `squire_patch` mirrors the shipped upstream patch (`6adb30e`) |
+| `squire_count` | `squire::squire_count` | SQuIRE 0.9.9.92 | same `Count` call on `annotation/squire_clean`; conda instead of the container; `squire_patch` mirrors the shipped upstream patch (`6adb30e`) |
 | `aggregate_shard` + `aggregate_expression` | `aggregate::aggregate_sample` + `merge_aggregate` | python 3.10 | port shards per sample (finer than the upstream per-cohort shard), then merges; both write the upstream `cohort` column |
-| `export_standard` | — | — | excluded; the unified long table is the deliverable. Upstream's Telescope subfamily CSV (`73fbced`) matches the telescope subfamily rows already present in that long table |
+| `export_standard` | — | — | excluded; upstream writes seven standard CSVs (including `telescope_subf_standard.csv`, `73fbced`), while the unified long table is the deliverable here; its telescope subfamily rows already carry the same sums |
 | `merge_gene_counts` / `compute_gene_factors` | — | — | excluded; gene counts stay per sample. Upstream's per-cohort median-ratio factors (`3a153c2`) belong to this excluded layer |
-| `import_external_gene_counts` | — | — | excluded (needs precomputed cohort matrices) |
+| `import_external_gene_counts` | — | — | excluded (precomputed cohort matrices are out of scope). Upstream `9dee9fb` makes the importer fail on an unparseable cell; that hardening is not ported because this workflow ships no importer and never reads an external matrix |
 | `squire_map` | — | — | excluded (would rebuild a STAR index per sample) |
 | `rule all` | — (DAG targets) | — | every output above is a default target of the chained DAG |
+
+<details class="ox-evidence" markdown="1"><summary>Verification evidence</summary>
+
+Refreshed to upstream main@9075e96: the three commits since the previous pin changed no ported rule (config/preflight, the excluded external-counts importer, and docs). The audit also corrected the ERV family default so the canonical 693,078 loci / 550 subfamilies are reproduced (the four certain families alone give 689,691/545; the five ERV1?/ERVL? dictionary subfamilies are now included). 22 rules; validate/lint/dry-run green and the test suite passes, including a family-filter regression test. Rating remains Dry-run verified: no fidelity attestation or surface-bound live evidence exists for this port yet.
+
+</details>
 
 ## Links
 
 - Repository: [oxo-flow-erv](https://github.com/oxo-flow-community/oxo-flow-erv)
-- Upstream: [SunPast/ERV-pipeline](https://github.com/SunPast/ERV-pipeline) @ `main@77cf1ec`
+- Upstream: [SunPast/ERV-pipeline](https://github.com/SunPast/ERV-pipeline) @ `main@9075e96`
 - License: Apache-2.0 (this workflow) · MIT (upstream)
 
-Created on 2026-11-05 — this entry may lag behind upstream releases. See the repository's NOTICE for full attribution.
+Created on 2026-11-05 · last catalog sync 2026-12-14. See the repository's NOTICE for full attribution.

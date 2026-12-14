@@ -16430,7 +16430,7 @@
   "config": [
    {
     "default": "^chr([0-9]+|X|Y)$",
-    "description": "ERV definition: the four repFamily values of the RepeatMasker table.  These\nare exactly the families of the source project's 550-subfamily dictionary\n(ERV1 300, ERVL 124, ERVL-MaLR 84, ERVK 42), so no dictionary file is needed.",
+    "description": "Chromosome regex for the RepeatMasker annotation builds: keep the primary\nassembly (chr1-22,X,Y) and drop alt/fix/random/chrUn fragments. The ERVmap\nBED has its own contig guard in annotation::ervmap_bed_sorted.",
     "key": "chroms",
     "used_by": [
      "annotation::build_full_locus_map",
@@ -16439,8 +16439,8 @@
     "value_type": "string"
    },
    {
-    "default": "ERV1,ERVK,ERVL,ERVL-MaLR",
-    "description": "ERV definition: the four repFamily values of the RepeatMasker table.  These\nare exactly the families of the source project's 550-subfamily dictionary\n(ERV1 300, ERVL 124, ERVL-MaLR 84, ERVK 42), so no dictionary file is needed.",
+    "default": "ERV1,ERVK,ERVL,ERVL-MaLR,ERV1?,ERVL?",
+    "description": "ERV definition: the source project's 550-subfamily dictionary includes five\nnames whose RepeatMasker repFamily is uncertain: LTR103_Mam/LTR103b_Mam\n(ERV1?) and LTR55/LTR87/LTR89 (ERVL?).  The four certain families alone give\n545 subfamilies / 689,691 loci; adding the two `?` families reproduces the\ncanonical 550 / 693,078 loci on chr1-22,X,Y (ltr 594,425 + internal 98,653).\nThe non-dictionary ERV1?/ERVL? names (EUTREP15, Eutr10, LTR89B) have no\nprimary-assembly copies, so the default `chroms` regex keeps this exact.",
     "key": "erv_families",
     "used_by": [
      "annotation::build_locus_gtf"
@@ -16655,7 +16655,7 @@
    },
    {
     "default": "hg38",
-    "description": "36 is the source default and the value hard-coded in the rerun scripts\n(`squire Count --read_length 36`); set it to your actual read length otherwise.",
+    "description": "Genome build label passed to `squire Count --build`; hg38 for this workflow.",
     "key": "squire_build",
     "used_by": [
      "squire::squire_count"
@@ -16723,7 +16723,7 @@
    },
    {
     "default": 1,
-    "description": "source value; telescope 1.0.3 takes an integer (\"equivalent to adding n\nnon-unique reads\")",
+    "description": "1 on purpose: >1 uses telescope's parallel loader, which needs an indexed\nBAM; the workflow passes a name-collated BAM (see modules/telescope.oxoflow).",
     "key": "telescope_ncpu",
     "used_by": [
      "telescope::telescope_assign"
