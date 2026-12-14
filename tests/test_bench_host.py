@@ -1280,3 +1280,52 @@ def test_publish_evidence_wrapper_skips_when_lock_held(tmp_path):
     log = (bench / "var" / "log" / "publish-evidence.log").read_text()
     assert "another evidence publisher holds the lock; skipping" in log
     assert not calls.exists()
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
+def test_supervisor_stall_ignores_activity_before_last_run(tmp_path):
+    """Stall detection must judge activity from the last-run window only.
+
+    The log accumulates history: an old activity line (here from the
+    previous run) made the age arithmetic land in the stall range and
+    killed a healthy slurm run whose ref jobs were still in flight.
+    """
+    gnu = subprocess.run(["date", "-d", "2020-01-01", "+%s"],
+                         capture_output=True)
+    if gnu.returncode != 0:
+        pytest.skip("needs GNU date -d")
+    bench = tmp_path / "bench"
+    repo = bench / "runs" / "repos" / "oxo-flow-thing"
+    repo.mkdir(parents=True)
+    (bench / "runs" / "logs").mkdir(parents=True)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    old = (datetime.now(timezone.utc)
+           - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    (bench / "runs" / "logs" / "oxo-flow-thing.log").write_text(
+        "=== 2026-12-14T01:00:00Z run start: main.oxoflow ===\n"
+        f"  Running: old_rule {old}\n"
+        "=== 2026-12-14T02:00:00Z run end: exit=0 ===\n"
+        "=== 2026-12-15T03:00:00Z run start: main.oxoflow ===\n"
+        "Cluster: submitting 2 jobs\n"
+    )
+    stop = tmp_path / "stop"
+    wf = tmp_path / "wf-run.sh"
+    wf.write_text(
+        "#!/bin/bash\n"
+        f"for _ in $(seq 1 200); do [ -e '{stop}' ] && break; sleep 0.1; done\n"
+    )
+    child = subprocess.Popen(["bash", str(wf)], cwd=repo)
+    try:
+        time.sleep(0.3)
+        env = dict(os.environ, BENCH_HOME=str(bench))
+        subprocess.run(
+            ["bash", str(REPO / "scripts" / "live-test" / "lane-supervisor.sh")],
+            env=env, capture_output=True, text=True, check=True,
+        )
+        assert "oxo-flow-thing" not in (bench / "etc" / "parked.txt").read_text()
+        sup = bench / "runs" / "supervisor.log"
+        assert not (sup.exists()
+                    and "PARK oxo-flow-thing" in sup.read_text())
+    finally:
+        stop.write_text("")
+        child.wait(timeout=30)
