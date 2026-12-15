@@ -213,8 +213,9 @@ Message text carries an evidence date or an explicit state (`stale`, `legacy`,
 `metadata.json` owns repository facts (`title`, `description`, `origin`, `engine`,
 `source`, `scope`, `excluded`, `tools`, `rule_count`, `installation`, `license`,
 `upstream_license`, `repo_url`, optional `entry`). The site registry owns curation
-(`domain`, `tags`, `created`, `coverage`, `quickstart`, `quickstart_note`, review
-notes). A daily sync opens one bot PR when repo facts differ; it never deletes a
+(`domain`, `tags`, `created`, `coverage`, `quickstart`, `quickstart_note`,
+`live_profile` — the pipeline page's **Live-test profile** — review notes).
+A daily sync opens one bot PR when repo facts differ; it never deletes a
 registry field, never copies `rating` from metadata, and preserves a field that is
 missing from `metadata.json` with a warning. `rating` is derived by the fleet, not
 declared by the repository.

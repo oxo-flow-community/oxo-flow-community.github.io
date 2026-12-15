@@ -33,7 +33,7 @@ description: "SRA-powered RNA-seq: .sra archives to differential expression — 
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -236,6 +236,16 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **Excluded**
 
 - none
+
+## Live-test profile
+
+Live verification on the bench covered the paired default path and the single-end branch end-to-end through DESeq2 (single-end with a real-SRR 2v2 run). The ENCODE entry point (main_encode.oxoflow) is validate + dry-run verified only; a live run needs pre-downloaded ENCODE FASTQs. Real runs need a STAR index and GTF matching the metadata organism.
+
+**Not exercised by the live run**
+
+- main_encode.oxoflow (validate + dry-run only; live run requires pre-downloaded ENCODE FASTQs)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/blob/6469c08b5f54f327c4802809a36ed71e81f523c0/README.md#test).
 
 ## Fidelity
 

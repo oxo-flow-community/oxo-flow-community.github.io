@@ -33,7 +33,7 @@ description: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMA
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -413,6 +413,17 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - report rules (copy_readme, copy_template_notebook, mkdocs_py_report, mkdocs_rpy_report, copy_template_rnotebook) — upstream `report.smk` has no entrypoint include at all (the advertised `bgcflow build report` CLI is unimplemented upstream); no pipeline gate to mirror
 - Upstream subworkflow entrypoints with no oxo-flow coverage: PPanGGOLiN (`workflow/ppanggolin`, 26 rules incl. ppanggolin_roary), LsABGC (`workflow/lsabgc`, 5), Alleleome (`workflow/Alleleome`, 3), BGC comparison (`workflow/BGC`, 19: clinker / interproscan / mmseqs2 / getphylo / downstream_bgc_prep_selection), Database extras (6: antismash_json_extract / build_dna_sequences_table / build_regions_table / build_cdss_table / get_dbt_template / build_database) + antismash_db_duckdb — none reachable from the main Snakefile entrypoint, none ported
 - Upstream rules acknowledged group-wise in the README fidelity table without ported counterparts: checkm_out, gtdbtk_fna_fail + evaluate_gtdbtk_input, prokka_db_setup, bigscape_no_mibig + bigscape_to_cytoscape + copy_bigscape (install_bigscape group), arts_extract + 7 arts_* combine/final rules (install pydude... group), roary_reassign_pangene_categories + eggnog_roary + eggnog_roary_result_copy + deeptfactor_roary + diamond_roary, cblaster_bgc_db, antismash_sideload_gecco + gecco_aggregate — see the README fidelity table for the full list
+
+## Live-test profile
+
+Live verification (engine 0.14.1, conda envs) covered the S1/S2 mini-fixture default path and tier-1/tier-2 branches (run_seqfu + run_mash + run_fastani + run_roary; run_checkm and run_amrfinderplus with DB install). roary uses a header-only summary fallback on the tiny synthetic genomes; resource-gated branches were not live-run here, and the metabase/warehouse chain stays excluded from the workflow.
+
+**Not exercised by the live run**
+
+- resource-gated branches not live-run: gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo
+- metabase/warehouse chain (excluded from the main workflow; separate upstream entrypoints, toolchain verified separately)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/83d5b662ae761a20ecebd69b1b0e2ef880a19baa/README.md).
 
 ## Fidelity
 

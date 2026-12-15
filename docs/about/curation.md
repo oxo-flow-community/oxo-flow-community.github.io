@@ -26,7 +26,7 @@ tags. Domains and tags are searchable on the [catalog page](../pipelines/index.m
 
 | Rating | Badge | Requirements |
 |---|---|---|
-| **Live-tested** | ✔ | Everything **Verified** requires, PLUS a real end-to-end execution on reference data with the released or pinned engine: exit 0, every rule completed, report snapshot written. Live evidence is the strongest proof a workflow actually runs. |
+| **Live-tested** | ✔ | Everything **Verified** requires, PLUS a real end-to-end execution on reference data with the released or pinned engine: exit 0, every scheduled rule completed, report snapshot written. Live evidence is the strongest proof a workflow actually runs; the entry's **Live-test profile** on its page records the configuration exercised (fixture/profile overrides and branches not covered by that run). |
 | **Verified** | ★ | Official or community-team maintained; every rule pinned to a tool version; `validate` and `dry-run` green in the daily fleet (released or pinned engine); ports additionally carry a complete fidelity table and have passed rule-by-rule review against the source. |
 | **Dry-run verified** | ◆ | Maintained like Verified, `validate` and `dry-run` green in the daily fleet, but no full end-to-end run yet on reference data; the middle rung between ★ and ☆. |
 | **Community** | ☆ | Public repository; the workflow validates with the fleet engine; installation and usage documented; maintained by its author. |
@@ -40,7 +40,9 @@ maintenance and a surface-bound attestation. Check health and per-check results
 are shown on `/status/` and the fleet line. Bench-test verdicts are published on
 `/status/` as **operational** run results; the live-tested rating requires
 surface-bound evidence in the fleet store (the site repository's `evidence`
-branch) accepted for the current surface. A material change invalidates the surface-bound
+branch) accepted for the current surface. The live-tested rating applies to the
+configuration recorded in the page's **Live-test profile**; gated branches and
+opt-in modes outside that configuration are not implied. A material change invalidates the surface-bound
 attestation **and** live evidence;
 the derived rating falls back to **Community** until the new surface is
 reviewed/re-attested (or live-tested again).

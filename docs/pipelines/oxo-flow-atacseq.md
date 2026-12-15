@@ -8,7 +8,7 @@ description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomi
 <h1>ATAC-seq: peak calling and QC</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-atacseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">atac-seq</span><span class="ox-tag">peaks</span><span class="ox-tag">epigenomics</span><span class="ox-tag">single-end</span><span class="ox-tag">paired-end</span><span class="ox-tag">qc</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-atacseq" data-fleet-mode="full"></div>
-<p class="ox-desc">ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report. Default plan is the upstream single-end aligner=bwa main path (15 rules); when-gated branches port the paired-end path, Bowtie2/Chromap/STAR aligners, reference preparation, khmer genome-size auto-estimation (config.macs_gsize = &quot;&quot;), mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV and R QC plots (28 further rules), and the merged-replicate analysis over _REP\d+ sample groups (49 total).</p>
+<p class="ox-desc">ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report. The default plan is the upstream single-end aligner=bwa main path (15 rules, 29 rule instances for the fixture cohort) — the scope of the fleet&#x27;s live-verified run. The 34 further when-gated rule names — paired-end, Bowtie2/Chromap/STAR aligners, prepare_genome convenience rules (gffread/gunzip/untar), reference preparation, khmer genome-size auto-estimation (config.macs_gsize = &quot;&quot;), mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV, R QC plots, and the merged-replicate analysis over _REP\d+ sample groups (49 total) — run only when their config keys are enabled and are covered offline by validate/lint/dry-run and CI.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-atacseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-atacseq</code></div>
 </div>
@@ -33,7 +33,7 @@ description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomi
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -461,6 +461,11 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - bwa_index
 - custom_getchromsizes
 - khmer_uniquekmers
+- gunzip_gtf
+- gffread
+- untar_bwa_index
+- gunzip_gene_bed
+- gunzip_tss_bed
 
 **Excluded**
 
@@ -472,6 +477,21 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - DUMP_SOFTWARE_VERSIONS — pipeline plumbing; oxo-flow has native version/audit mechanisms
 - UMITOOLS_EXTRACT (umi branch) — dead code at 2.1.2: the workflow hardcodes with_umi=false so the branch can never fire
 - nucleosome_analysis / genrich — not present at tag 2.1.2 (checked workflows/, conf/, subworkflows/)
+
+## Live-test profile
+
+Live evidence covers the default single-end aligner=bwa main path only: 15 rules, 29 rule instances on the shipped fixture cohort. The 34 further when-gated rule names are covered offline by validate/lint/dry-run and CI, not by the live run. Several branches that run by default upstream (ataqv, Picard metrics, IGV, consensus peaks/DESeq2, R QC plots) ship gated off so the default plan stays minimal.
+
+**Not exercised by the live run**
+
+- paired-end path (paired=true)
+- alternative aligners (aligner=bowtie2|chromap|star)
+- prepare_genome convenience and reference-preparation rules (prepare_reference=true; gtf/gff/gene_bed/tss_bed/bwa_index sources)
+- mitochondrial filtering (mito_name / raw_blacklist)
+- preseq, Picard metrics, ataqv, peak-QC plots, IGV, consensus peaks/DESeq2 and R QC plots
+- merged-replicate analysis over _REP replicate sample groups (merge_replicates)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-atacseq/blob/156bb93f6d324d2a0544b87c239d5c09fddc52bc/README.md#gated-branches).
 
 ## Fidelity
 

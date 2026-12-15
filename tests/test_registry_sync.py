@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from scripts.fleet.security import validate_name, validate_repo_url
-from scripts.sync_registry import apply_fleet_rating, merge_metadata, sync_registry
+from scripts.sync_registry import (EDITORIAL_FIELDS, apply_fleet_rating,
+                                  merge_metadata, sync_registry)
 from tests.helpers import write_json
 
 
@@ -40,6 +41,15 @@ def test_rating_is_not_copied_from_metadata():
     entry = {"name": "x", "rating": "verified"}
     merged, _ = merge_metadata(entry, {"name": "x", "rating": "community"})
     assert merged["rating"] == "verified"
+
+
+def test_live_profile_is_editorial_and_preserved():
+    assert "live_profile" in EDITORIAL_FIELDS
+    entry = {"name": "x", "live_profile": {"summary": "live run used fixture args"}}
+    merged, warnings = merge_metadata(
+        entry, {"name": "x", "live_profile": {"summary": "metadata value"}})
+    assert merged["live_profile"] == {"summary": "live run used fixture args"}
+    assert warnings == []
 
 
 def test_security_validators_reject_injection():

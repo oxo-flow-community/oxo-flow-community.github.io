@@ -34,7 +34,7 @@ description: "Single-cell RNA-seq: alignment, quantification and QC — a nextfl
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -510,6 +510,17 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 
 - nf-core/gffread + gffread_transcriptome module is present in the upstream tree but unreachable: no include anywhere in workflows/ or subworkflows/ at 4.2.0 (only the modules.json dependency listing)
+
+## Live-test profile
+
+Live verification (2026-08-26/27, engine 0.15.0 + apptainer) covered five configurations end-to-end: aligner=cellranger, simpleaf, kallisto, star (10X) and star with protocol=dropseq on the bundled synthetic fixtures. cellrangerarc is validate/lint-clean but not live-run; cellranger_multi is validate/lint/dry-run/shell-level verified only (live run queued for the cellranger container wave).
+
+**Not exercised by the live run**
+
+- aligner=cellrangerarc (validate/lint only)
+- cellranger_multi mode (validate/lint/dry-run/shell-level only; live run queued)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-scrnaseq/blob/f4821210bbdbb4da48765f8e9d3b807034f06ac5/README.md#fidelity).
 
 ## Fidelity
 

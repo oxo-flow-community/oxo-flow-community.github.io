@@ -21,7 +21,10 @@ charter: what it must do, the rules it operates under, and how to run it.
    accepted by the fleet. Cached "up-to-date" greens do
    not count as verification; `scripts/live-test/wf-run.sh` passes `--rerun`
    on every launch so the engine re-executes the full graph (a stale
-   checkpoint or partial outputs cannot yield a cached green).
+   checkpoint or partial outputs cannot yield a cached green). Each workflow
+   page's **Live-test profile** discloses the configuration that run exercised
+   — fixture/profile overrides and branches gated off — so the badge never
+   claims more than the evidence covered.
 3. **Cadence**: a repo or engine change triggers a run immediately; with no
    changes, a full re-verification at most once per month (configurable).
    The drainer (`scripts/bench-host/autolaunch.sh`) enforces this: a repo is

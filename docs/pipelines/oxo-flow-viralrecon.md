@@ -34,7 +34,7 @@ description: Viral assembly and intrahost variant calling for Illumina and Oxfor
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -636,6 +636,23 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 - nanopore platform, partially ported — the ARTIC chain IS ported as gated `platform='nanopore'` rules with a dedicated samplesheet (test/fixtures/samplesheet_nanopore.tsv: sample→barcode) and fixture reads (raw_nanopore/barcode*/reads.fastq.gz): barcode_qc_manifest, pycoqc (gated on sequencing_summary), artic_guppyplex, kraken2_nanopore, nanoplot, artic_minion, vcfuniq_nanopore, bcftools_stats_nanopore, filter_bam_samtools_nanopore, mosdepth_genome_nanopore, mosdepth_amplicon_nanopore, freyja_variants_nanopore, plus the nanopore multiqc pass (scripts/multiqc_config_nanopore.yml — upstream config ported verbatim minus the kraken module). Deviations: ARTIC_MINION's optional artic JSON report emit is not declared (inert to MultiQC); guppy_basecaller/guppy_barcoder remain excluded — commercial ONT GPU tools (structural)
 - channel-level runtime filters, adopted — the fastp empty-after-filtering drop IS ported as `reads_count('fastp/{sample}_1.fastp.fastq.gz') > 0` gates on the trimmed-reads consumers (kraken2, align_bowtie2, assembly_fastq); the min_mapped_reads flagstat gate IS ported as a strict `>` `regex_extract` on the flagstat mapped count (engine 0.17.2) on the consumers of the mapped BAM (mosdepth, markduplicates, picard, freyja, call/consensus chains, plus the nanopore mosdepth/freyja rules); the zero-variant-sample filters ARE ported as platform-conditional `regex_extract` gates over the ivar bcftools-stats record count on the annotated/consensus/long-table consumers (snpeff_ann, snpsift_extract, consensus_filter*, consensus_call*, variants_long_table*) — platform-conditional because nanopore has no upstream zero-variant filter, and the `config.platform == 'nanopore'` disjunct short-circuits the file read. Residuals (ungated variant-chain rules, mirroring upstream's unfiltered fasta/vcf paths): consensus_ivar, quast_consensus, pangolin, nextclade, plot_base_density, nextclade_clade_mqc. The reporting half (fail_mapped_reads_mqc.tsv / fail_mapped_samples_mqc.tsv) is ported inside the multiqc rule
+
+## Live-test profile
+
+Live evidence covers the default amplicon path on the shipped fixtures. Because the bench node is offline, the operator profile stages a local Nextclade dataset (nextclade_dataset) instead of the default network download, and the bundled Pangolin database plus Freyja fixture barcodes/lineages are used as fixture references. The 49 when-gated branch rules are dry-run-verified per branch and are not part of the default live evidence.
+
+**Profile overrides**
+
+- --arg nextclade_dataset=… (staged local dataset directory)
+- pango_database=test/fixtures/refs/pangolin_db (shipped fixture database)
+- freyja_barcodes / freyja_lineages = shipped fixture CSVs/JSON
+
+**Not exercised by the live run**
+
+- default Nextclade dataset download (get_nextclade_dataset with empty nextclade_dataset)
+- gated branches: bcftools caller, ivar consensus, metagenomic (wgs) protocol, alternative assemblers, MarkDuplicates, plasmidID, kraken2/freyja/pangolin DB downloads, additional annotation, gz-reference gunzip steps, nanopore ARTIC chain
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/736cdab4a410ce74731e1b1c17a0596bf979b06f/README.md#3-requirements).
 
 ## Fidelity
 

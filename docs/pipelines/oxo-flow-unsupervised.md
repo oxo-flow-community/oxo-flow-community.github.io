@@ -33,7 +33,7 @@ description: "Unsupervised analysis of omics matrices: PCA, UMAP, clustering and
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -73,7 +73,7 @@ Real sklearn `digits` data is committed under `test/fixtures/` — fully runnabl
 
 **Requirements.**
 
-- per-sample omics matrix CSV and optional labels CSV ({config.data_dir}/{sample}_data.csv / _labels.csv), registered in config/annotation.csv; no reference genomes or index files needed (default fixtures: sklearn digits, 1797 samples x 64 features)
+- per-sample omics matrix CSV and optional labels CSV ({config.data_dir}/{sample}_data.csv / _labels.csv), listed in [[sample_groups]] (the upstream-style config/annotation.csv holds the default fixture paths and is copied by annot_export as provenance); no reference genomes or index files needed (default fixtures: sklearn digits, 1797 samples x 64 features)
 - compute: up to 2 CPUs / 32 GB RAM per rule (defaults threads=2, mem_mb=32000; 7 plotting rules use 8 GB)
 - conda or mamba installed to build the 7 pinned environments on first run
 
@@ -384,6 +384,16 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **Excluded**
 
 - none
+
+## Live-test profile
+
+Live evidence covers the default-parameters path (61 ported rules) on the bundled sklearn digits fixture set. plot_dimred_features_{pca,umap} are when-gated on config.plot_dimred_features (default false, matching upstream's empty features_to_plot), so that branch is skipped by default.
+
+**Not exercised by the live run**
+
+- plot_dimred_features_{pca,umap} (when-gated off by default; enable config.plot_dimred_features and supply features_to_plot)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-unsupervised/blob/ae03e024780b5e6a23f45a72505394990de821c3/README.md#test).
 
 ## Fidelity
 

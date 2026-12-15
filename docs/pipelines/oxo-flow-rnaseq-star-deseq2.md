@@ -33,7 +33,7 @@ description: "RNA-seq: STAR alignment, DESeq2 differential expression and QC —
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -365,6 +365,25 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 
 - Snakemake report artifacts — the per-rule caption half IS ported: fastp_pe/fastp_se/pca_*/deseq2 carry `report = "…"` annotations (engine 0.17.0+, rendered by the engine's rule-captions report section), translating the StaticText content of upstream workflow/report/fastp.rst, pca.rst, diffexp.rst. The remaining machinery (workflow-level `report:` directive, snakemake --report sphinx HTML book with figures embedded) is Snakemake-specific reporting infrastructure, not analysis logic — covered by the engine-native report (`oxo-flow report`, html/md/pdf) which renders execution state and rule captions natively.
+
+## Live-test profile
+
+The live run executes the default path on the synthetic fixture kit with operator profile overrides for the fixture genome, annotation, raw reads and offline gene-symbol map, instead of the default Ensembl GRCh38 download and biomaRt annotation. The fixture symbol map is synthetic test data (g1-g400 to SYN1-SYN400), not real gene symbols.
+
+**Profile overrides**
+
+- genome_fasta=test/fixtures/reference/genome.fa
+- annotation_gtf=test/fixtures/reference/genes.gtf
+- raw_dir=test/fixtures/raw (shipped default)
+- gene_symbol_map=test/fixtures/reference/gene_symbol_map.tsv
+
+**Not exercised by the live run**
+
+- default Ensembl GRCh38 genome/annotation download (get_genome, get_annotation)
+- online biomaRt gene-symbol annotation (gene_symbol_map empty by default)
+- gated branches off by default: bwa_index, genome_faidx, fastp_se, get_sra
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2/blob/b566c29d87903cfedb6b3e71c20ca4b743154bbb/README.md#fidelity).
 
 ## Fidelity
 

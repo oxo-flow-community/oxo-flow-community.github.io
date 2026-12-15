@@ -32,7 +32,7 @@ description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping 
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -1166,6 +1166,18 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 - output_documentation: nf-core boilerplate docs process (markdown_to_html.py of static run docs); upstream runs it unconditionally, so porting it would change the default plan for zero analytical value
 - get_software_versions: nf-core boilerplate versions process (scrapes $workflow/$nextflow native variables into a versions.yml, which has no oxo-flow equivalent)
+
+## Live-test profile
+
+Live verification (engine 0.14.1, eager 2.5.3 Docker image) passed all 14 branch smoke steps on the mini fixture, in addition to a default-path regression; separate live runs verified the metagenomic kraken branch and the MALT/MaltExtract chain. The port runs one library per sample and is paired-end only; lanemerge and other gated modes are not part of the default live run.
+
+**Not exercised by the live run**
+
+- single-end input (unsupported; paired-end only) and multi-library samples (one library per sample)
+- full container run of run_lanemerge=true (merged-content E2E passed locally; full container run queued)
+- metagenomic chain as a single full-config run (kraken and MALT/MaltExtract live-verified separately with synthetic DB recipes)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-eager/blob/390875dbe799260c2ce33fd1d3f159f9415bc888/README.md).
 
 ## Fidelity
 

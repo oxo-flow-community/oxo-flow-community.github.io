@@ -33,7 +33,7 @@ description: Metagenome assembly, binning and taxonomic classification — a nex
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -954,6 +954,21 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - kaiju — taxonomic profiling with kaiju; not portable: the process is absent from upstream nf-core/mag 5.5.0 entirely (removed upstream), so there is no module script to translate
 - diamond — taxonomic profiling with diamond; upstream 5.5.0 has no standalone diamond profiling process — the only diamond reference is an optional `diamond_table` input the CAT/BAT modules accept but the upstream workflow never supplies, so there is no user-facing diamond feature to port
 - nf-core boilerplate files (pipeline_summary/methods_description) — not part of the analysis; the versions.yml half is covered by the engine-native `oxo-flow report --versions-yml` export
+
+## Live-test profile
+
+Live verification ran on real metagenome reference data with run_gtdbtk=false, plus a full run_gtdbtk=true end-to-end run on 30 KB mock bins with the verified GTDB r232 tarball (146 rules succeeded, 0 failed). The live queue also passed clip_tool=trimmomatic, bbnorm, refine_bins_dastool, run_checkm, bin_domain_classification, run_checkm2, run_gunc, cat_db, run_virus_identification and metaeuk_mmseqs_db. Remaining when-gated branches are statically verified only (validate/lint/dry-run per gate).
+
+**Profile overrides**
+
+- run_gtdbtk=false on the real-reference run; run_gtdbtk=true on 30 KB mock bins
+
+**Not exercised by the live run**
+
+- remaining when-gated branches beyond the live queue (validate/lint/dry-run only)
+- default run on real metagenome data with run_gtdbtk=true at production scale
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/0f18290de47504e1f140f9980ee78f77df534000/README.md#test).
 
 ## Fidelity
 
