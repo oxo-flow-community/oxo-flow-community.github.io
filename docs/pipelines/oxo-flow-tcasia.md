@@ -337,7 +337,7 @@ The live run uses the shipped 75 bp synthetic fixture kit with the fixture read-
 - upstream PE150 read length (read_len=150 default)
 - real GRCh38 + GENCODE v34 reference kit beyond the shipped fixture paths
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-tcasia/blob/0e6e54308ea8ed93e572baf885df4063589b010c/README.md#3-requirements).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-tcasia/blob/ea3fcb3bc324ab06ba0c29a3a903c3351fd482f7/README.md#3-requirements).
 
 ## Fidelity
 

@@ -3106,7 +3106,7 @@
   },
   "updated": "2026-12-12",
   "repo_head": {
-   "sha": "f3b271766803ad53438d616492cedc238487fe8c",
+   "sha": "feb9e051460e2dc8f5e2ee41a41b3e1dd75add6f",
    "ref": "main"
   },
   "synced_at": "2026-12-16"
@@ -4617,7 +4617,7 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2301.1"
   },
   "repo_head": {
-   "sha": "0e6e54308ea8ed93e572baf885df4063589b010c",
+   "sha": "ea3fcb3bc324ab06ba0c29a3a903c3351fd482f7",
    "ref": "main"
   },
   "synced_at": "2026-12-16"
