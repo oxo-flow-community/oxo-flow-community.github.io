@@ -1,0 +1,2825 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "oxo-flow-nanoseq Report",
+  "generated_at": "2026-12-15T18:26:50.275062225Z",
+  "workflow_name": "oxo-flow-nanoseq",
+  "workflow_version": "1.0.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "29 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "54",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "185.1s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "bedtools_genomecov_cohort_barcode01",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bedtools_genomecov_cohort_barcode02",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "dumpsoftwareversions",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_barcode01",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_barcode02",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "get_chrom_sizes",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "minimap2_align_cohort_barcode01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "minimap2_align_cohort_barcode02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "minimap2_index",
+            "success",
+            "5.1s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "success",
+            "15.0s",
+            "0"
+          ],
+          [
+            "nanoplot_cohort_barcode01",
+            "success",
+            "44.0s",
+            "0"
+          ],
+          [
+            "nanoplot_cohort_barcode02",
+            "success",
+            "46.0s",
+            "0"
+          ],
+          [
+            "qcat",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "samplesheet_check",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_faidx",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_flagstat_cohort_barcode01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_flagstat_cohort_barcode02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_idxstats_cohort_barcode01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_idxstats_cohort_barcode02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_index_cohort_barcode01",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_index_cohort_barcode02",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_sort_cohort_barcode01",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "samtools_sort_cohort_barcode02",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "samtools_stats_cohort_barcode01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_stats_cohort_barcode02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_view_cohort_barcode01",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_view_cohort_barcode02",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_cohort_barcode01",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_cohort_barcode02",
+            "success",
+            "2.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "bedtools_genomecov_cohort_barcode01",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bedtools_genomecov_cohort_barcode02",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "dumpsoftwareversions",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_barcode01",
+            "5.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_barcode02",
+            "5.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "get_chrom_sizes",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "minimap2_align_cohort_barcode01",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "minimap2_align_cohort_barcode02",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "minimap2_index",
+            "5.10s",
+            "-",
+            "-",
+            "0"
+          ],
+          [
+            "multiqc",
+            "15.00s",
+            "1MB",
+            "7.0s",
+            "0"
+          ],
+          [
+            "nanoplot_cohort_barcode01",
+            "44.00s",
+            "1235MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "nanoplot_cohort_barcode02",
+            "46.01s",
+            "-",
+            "-",
+            "0"
+          ],
+          [
+            "qcat",
+            "5.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samplesheet_check",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_faidx",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_flagstat_cohort_barcode01",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_flagstat_cohort_barcode02",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_idxstats_cohort_barcode01",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_idxstats_cohort_barcode02",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_index_cohort_barcode01",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_index_cohort_barcode02",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_sort_cohort_barcode01",
+            "5.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_sort_cohort_barcode02",
+            "5.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_stats_cohort_barcode01",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_stats_cohort_barcode02",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "samtools_view_cohort_barcode01",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_view_cohort_barcode02",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_cohort_barcode01",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_cohort_barcode02",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "oxo-flow-nanoseq"
+          ],
+          [
+            "Version",
+            "1.0.0"
+          ],
+          [
+            "Total Rules",
+            "54"
+          ],
+          [
+            "Detected Domain",
+            "RnaSequencing"
+          ],
+          [
+            "Description",
+            "Nanopore demultiplexing (qcat), QC (NanoPlot + FastQC), minimap2 alignment and MultiQC — oxo-flow port of nf-core/nanoseq"
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "aligner, bam_suffix, barcode_kit, call_variants, deepvariant_gpu, gtf, gtf_base, input, input_path, jaffal_ref_dir, multiqc_config, multiqc_title, nanolyse_fasta, nanopolish_fast5, out_dir, paired_pairs_count, paired_pairs_list, phase_vcf, protocol, qcat_detect_middle, qcat_min_score, qcat_simple, quantification_method, reference, reference_name, run_nanolyse, sample_bams, samples_cohort, samples_list, skip_alignment, skip_bigbed, skip_bigwig, skip_demultiplexing, skip_differential_analysis, skip_fastqc, skip_fusion_analysis, skip_m6anet, skip_modification_analysis, skip_multiqc, skip_nanoplot, skip_qc, skip_quantification, skip_sv, skip_vc, skip_xpore, split_mnps, stranded, structural_variant_caller, variant_caller"
+          ],
+          [
+            "Samples",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "samplesheet_check",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n python-57816de0 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/pipeline_info'\\''\npython3 scripts/check_samplesheet.py \\\n    test/fixtures/samplesheet.csv \\\n    not_changed \\\n    results/pipeline_info/samplesheet.valid.csv\n'"
+          ],
+          [
+            "qcat",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n qcat-46d39ec4 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/qcat/fastq'\\''\n## Abort on the first failing command: the previous revision ended in\n## `true`, so a qcat crash (live: missing pkg_resources) was reported\n## COMPLETED and every downstream rule consumed the empty output.\nset -e\n## Unzip fastq file (qcat does not support zipped files)\nFILE=test/fixtures/raw/sample.fastq.gz\ncase \"$FILE\" in\n  *.gz)\nzcat test/fixtures/raw/sample.fastq.gz > unzipped.fastq\nFILE=unzipped.fastq\n    ;;\nesac\n## --simple only for barcode-only fixture reads (qcat_simple=true; upstream\n## has no such flag and uses the adapter-aware EPI2ME model)\n## --detect-middle only when requested (upstream: params.qcat_detect_middle)\nSIMPLE=\"\"\n[ \"true\" = \"true\" ] && SIMPLE=\"--simple\"\nDETECT_MIDDLE=\"\"\n[ \"false\" = \"true\" ] && DETECT_MIDDLE=\"--detect-middle true\"\nmkdir -p results/qcat/fastq\nqcat \\\n    -f $FILE \\\n    -b results/qcat/fastq \\\n    --kit RBK001 \\\n    --min-score 60 \\\n    $SIMPLE \\\n    $DETECT_MIDDLE\n\n## Zip fastq files (gzip, as upstream) — qcat 1.1.0 writes .fastq.gz\n## itself, so only still-uncompressed outputs are gzipped (idempotent).\n## -f: with --rerun a stale .fastq.gz from a previous run is still on\n## disk; plain gzip then exits 1 (\"already exists; not overwritten\") and\n## set -e fails the rule before the new output is written.\nfor f in results/qcat/fastq/*.fastq; do\n  [ -e \"$f\" ] && gzip -f \"$f\"\ndone\n'"
+          ],
+          [
+            "nanoplot_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n nanoplot-23703de7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/nanoplot/barcode01'\\''\nset -euo pipefail\nmkdir -p results/nanoplot/barcode01\nNanoPlot \\\n    -t 2 \\\n    --fastq results/qcat/fastq/barcode01.fastq.gz \\\n    -o results/nanoplot/barcode01\n\n## upstream publishes *.html/*.txt/*.log per sample into results/nanoplot/\n## (fixed output names); the port isolates each sample in its own subdir.\n## The -o outdir is required: parallel rule instances share the workdir\n## CWD and NanoPlot'\\''s fixed file names would race each other there\n## (live evidence: mv '\\''No such file'\\'' as the sibling instance'\\''s mv moved\n## the shared files first). -o writes the report straight to output[0],\n## so the old self-mv there was a no-op that failed (\"same file\").\n# NanoPlot 1.41 writes a dated log (NanoPlot_<ts>.log), not NanoPlot.log,\n# and no NanoPlot-data.tsv.gz for small inputs (verified in the pinned\n# container) — the data tsv is not a declared output. Guard the move:\n# a bare glob made a failed NanoPlot (broken env import) surface as a\n# puzzling `mv: cannot stat ... NanoPlot_*.log`. Resolve the glob with a\n# shell loop (no `ls | head` pipeline whose SIGPIPE/exit status was\n# masked).\nnp_log=\"\"\nfor f in results/nanoplot/barcode01/NanoPlot_*.log; do\n    if [ -e \"$f\" ]; then np_log=\"$f\"; break; fi\ndone\n[ -n \"$np_log\" ] || { echo \"NanoPlot wrote no NanoPlot_*.log in results/nanoplot/barcode01\" >&2; exit 1; }\nmv \"$np_log\" results/nanoplot/barcode01/NanoPlot.log\n'"
+          ],
+          [
+            "nanoplot_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n nanoplot-23703de7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/nanoplot/barcode02'\\''\nset -euo pipefail\nmkdir -p results/nanoplot/barcode02\nNanoPlot \\\n    -t 2 \\\n    --fastq results/qcat/fastq/barcode02.fastq.gz \\\n    -o results/nanoplot/barcode02\n\n## upstream publishes *.html/*.txt/*.log per sample into results/nanoplot/\n## (fixed output names); the port isolates each sample in its own subdir.\n## The -o outdir is required: parallel rule instances share the workdir\n## CWD and NanoPlot'\\''s fixed file names would race each other there\n## (live evidence: mv '\\''No such file'\\'' as the sibling instance'\\''s mv moved\n## the shared files first). -o writes the report straight to output[0],\n## so the old self-mv there was a no-op that failed (\"same file\").\n# NanoPlot 1.41 writes a dated log (NanoPlot_<ts>.log), not NanoPlot.log,\n# and no NanoPlot-data.tsv.gz for small inputs (verified in the pinned\n# container) — the data tsv is not a declared output. Guard the move:\n# a bare glob made a failed NanoPlot (broken env import) surface as a\n# puzzling `mv: cannot stat ... NanoPlot_*.log`. Resolve the glob with a\n# shell loop (no `ls | head` pipeline whose SIGPIPE/exit status was\n# masked).\nnp_log=\"\"\nfor f in results/nanoplot/barcode02/NanoPlot_*.log; do\n    if [ -e \"$f\" ]; then np_log=\"$f\"; break; fi\ndone\n[ -n \"$np_log\" ] || { echo \"NanoPlot wrote no NanoPlot_*.log in results/nanoplot/barcode02\" >&2; exit 1; }\nmv \"$np_log\" results/nanoplot/barcode02/NanoPlot.log\n'"
+          ],
+          [
+            "fastqc_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n fastqc-81f0ecc3 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc'\\''\nset -euo pipefail\n## Upstream renames the read to <prefix>.fastq.gz before QC so MultiQC\n## sees per-sample names\nprintf \"%s %s\\n\" results/qcat/fastq/barcode01.fastq.gz barcode01.fastq.gz | while read old_name new_name; do\n    [ -f \"${new_name}\" ] || ln -s $old_name $new_name\ndone\nfastqc --threads 6 barcode01.fastq.gz\n\nmv barcode01_fastqc.html results/fastqc/barcode01_fastqc.html\nmv barcode01_fastqc.zip results/fastqc/barcode01_fastqc.zip\n'"
+          ],
+          [
+            "fastqc_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n fastqc-81f0ecc3 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc'\\''\nset -euo pipefail\n## Upstream renames the read to <prefix>.fastq.gz before QC so MultiQC\n## sees per-sample names\nprintf \"%s %s\\n\" results/qcat/fastq/barcode02.fastq.gz barcode02.fastq.gz | while read old_name new_name; do\n    [ -f \"${new_name}\" ] || ln -s $old_name $new_name\ndone\nfastqc --threads 6 barcode02.fastq.gz\n\nmv barcode02_fastqc.html results/fastqc/barcode02_fastqc.html\nmv barcode02_fastqc.zip results/fastqc/barcode02_fastqc.zip\n'"
+          ],
+          [
+            "get_chrom_sizes",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome'\\''\ncut -f 1,2 results/genome/genome.fa.fai > results/genome/genome.fa.sizes\n'"
+          ],
+          [
+            "samtools_faidx",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome'\\''\nln -sf test/fixtures/refs/genome.fa genome.fa\nsamtools \\\n    faidx \\\n    genome.fa\nmv genome.fa.fai results/genome/genome.fa.fai\n'"
+          ],
+          [
+            "gtf2bed",
+            "perl scripts/gtf2bed {config.gtf} > {config.out_dir}/genome/{config.gtf_base}.bed\n (declared template — no execution record)"
+          ],
+          [
+            "minimap2_index",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n minimap2-cebcf841 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2'\\''\n## Upstream: preset = (protocol == '\\''DNA'\\'' || is_transcripts) ? \"-ax map-ont\" : \"-ax splice\"\nPRESET=\"-ax map-ont\"\n[ \"DNA\" != \"DNA\" ] && PRESET=\"-ax splice\"\n## kmer = (protocol == '\\''directRNA'\\'') ? \"-k14\" : \"\"\nKMER=\"\"\n[ \"DNA\" = \"directRNA\" ] && KMER=\"-k14\"\n## stranded = (stranded || protocol == '\\''directRNA'\\'') ? \"-uf\" : \"\"\nSTRANDED=\"\"\nif [ \"false\" = \"true\" ] || [ \"DNA\" = \"directRNA\" ]; then STRANDED=\"-uf\"; fi\n## junctions = (protocol != '\\''DNA'\\'' && bed) ? \"--junc-bed <bed>\" : \"\"\nJUNCTIONS=\"\"\nif [ \"DNA\" != \"DNA\" ] && [ -n \"\" ]; then JUNCTIONS=\"--junc-bed results/genome/.bed\"; fi\n\nminimap2 \\\n    $PRESET \\\n    $KMER \\\n    $STRANDED \\\n    $JUNCTIONS \\\n    -t 12 \\\n    -d results/minimap2/genome.fa.mmi \\\n    test/fixtures/refs/genome.fa\n'"
+          ],
+          [
+            "minimap2_align_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n minimap2-cebcf841 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2'\\''\n## Same preset/kmer/stranded/junctions logic as MINIMAP2_INDEX\nPRESET=\"-ax map-ont\"\n[ \"DNA\" != \"DNA\" ] && PRESET=\"-ax splice\"\nKMER=\"\"\n[ \"DNA\" = \"directRNA\" ] && KMER=\"-k14\"\nSTRANDED=\"\"\nif [ \"false\" = \"true\" ] || [ \"DNA\" = \"directRNA\" ]; then STRANDED=\"-uf\"; fi\nJUNCTIONS=\"\"\nif [ \"DNA\" != \"DNA\" ] && [ -n \"\" ]; then JUNCTIONS=\"--junc-bed results/genome/.bed\"; fi\n## md = (call_variants && protocol == '\\''DNA'\\'') ? \"--MD\" : \"\"\nMD=\"\"\nif [ \"false\" = \"true\" ] && [ \"DNA\" = \"DNA\" ]; then MD=\"--MD\"; fi\n\nminimap2 \\\n    $PRESET \\\n    $KMER \\\n    $STRANDED \\\n    $JUNCTIONS \\\n    $MD \\\n    -t 6 \\\n    results/minimap2/genome.fa.mmi \\\n    results/qcat/fastq/barcode01.fastq.gz > results/minimap2/barcode01.sam\n'"
+          ],
+          [
+            "minimap2_align_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n minimap2-cebcf841 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2'\\''\n## Same preset/kmer/stranded/junctions logic as MINIMAP2_INDEX\nPRESET=\"-ax map-ont\"\n[ \"DNA\" != \"DNA\" ] && PRESET=\"-ax splice\"\nKMER=\"\"\n[ \"DNA\" = \"directRNA\" ] && KMER=\"-k14\"\nSTRANDED=\"\"\nif [ \"false\" = \"true\" ] || [ \"DNA\" = \"directRNA\" ]; then STRANDED=\"-uf\"; fi\nJUNCTIONS=\"\"\nif [ \"DNA\" != \"DNA\" ] && [ -n \"\" ]; then JUNCTIONS=\"--junc-bed results/genome/.bed\"; fi\n## md = (call_variants && protocol == '\\''DNA'\\'') ? \"--MD\" : \"\"\nMD=\"\"\nif [ \"false\" = \"true\" ] && [ \"DNA\" = \"DNA\" ]; then MD=\"--MD\"; fi\n\nminimap2 \\\n    $PRESET \\\n    $KMER \\\n    $STRANDED \\\n    $JUNCTIONS \\\n    $MD \\\n    -t 6 \\\n    results/minimap2/genome.fa.mmi \\\n    results/qcat/fastq/barcode02.fastq.gz > results/minimap2/barcode02.sam\n'"
+          ],
+          [
+            "samtools_view_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2'\\''\nsamtools view -b -h -O BAM -@ 6 -o results/minimap2/barcode01.bam results/minimap2/barcode01.sam\n'"
+          ],
+          [
+            "samtools_view_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2'\\''\nsamtools view -b -h -O BAM -@ 6 -o results/minimap2/barcode02.bam results/minimap2/barcode02.sam\n'"
+          ],
+          [
+            "samtools_sort_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2'\\''\n# capped per-thread buffer + effective threads: sort'\\''s default 768MB\n# per thread over-allocates small machines (live: bam_mem allocation\n# failure in the same class as tcasia'\\''s)\nsamtools sort -@ 6 -m 512M -o results/minimap2/barcode01.sorted.bam -T barcode01.sorted results/minimap2/barcode01.bam\n'"
+          ],
+          [
+            "samtools_sort_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2'\\''\n# capped per-thread buffer + effective threads: sort'\\''s default 768MB\n# per thread over-allocates small machines (live: bam_mem allocation\n# failure in the same class as tcasia'\\''s)\nsamtools sort -@ 6 -m 512M -o results/minimap2/barcode02.sorted.bam -T barcode02.sorted results/minimap2/barcode02.bam\n'"
+          ],
+          [
+            "samtools_index_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2'\\''\nsamtools \\\n    index \\\n    -@ $((2 - 1)) \\\n    results/minimap2/barcode01.sorted.bam\n'"
+          ],
+          [
+            "samtools_index_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2'\\''\nsamtools \\\n    index \\\n    -@ $((2 - 1)) \\\n    results/minimap2/barcode02.sorted.bam\n'"
+          ],
+          [
+            "samtools_stats_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/samtools_stats'\\''\nsamtools \\\n    stats \\\n    --threads 1 \\\n    --reference test/fixtures/refs/genome.fa \\\n    results/minimap2/barcode01.sorted.bam \\\n    > results/minimap2/samtools_stats/barcode01.stats\n'"
+          ],
+          [
+            "samtools_stats_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/samtools_stats'\\''\nsamtools \\\n    stats \\\n    --threads 1 \\\n    --reference test/fixtures/refs/genome.fa \\\n    results/minimap2/barcode02.sorted.bam \\\n    > results/minimap2/samtools_stats/barcode02.stats\n'"
+          ],
+          [
+            "samtools_idxstats_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/samtools_stats'\\''\nsamtools \\\n    idxstats \\\n    --threads $((1 - 1)) \\\n    results/minimap2/barcode01.sorted.bam \\\n    > results/minimap2/samtools_stats/barcode01.idxstats\n'"
+          ],
+          [
+            "samtools_idxstats_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/samtools_stats'\\''\nsamtools \\\n    idxstats \\\n    --threads $((1 - 1)) \\\n    results/minimap2/barcode02.sorted.bam \\\n    > results/minimap2/samtools_stats/barcode02.idxstats\n'"
+          ],
+          [
+            "samtools_flagstat_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/samtools_stats'\\''\nsamtools \\\n    flagstat \\\n    --threads 1 \\\n    results/minimap2/barcode01.sorted.bam \\\n    > results/minimap2/samtools_stats/barcode01.flagstat\n'"
+          ],
+          [
+            "samtools_flagstat_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n samtools-6484caf8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/samtools_stats'\\''\nsamtools \\\n    flagstat \\\n    --threads 1 \\\n    results/minimap2/barcode02.sorted.bam \\\n    > results/minimap2/samtools_stats/barcode02.flagstat\n'"
+          ],
+          [
+            "bedtools_genomecov_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n bedtools-2b8a5eb6 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/bigwig'\\''\n## Fail closed on both sides of the upstream pipeline (bedtools genomecov\n## | bedtools sort): without pipefail a failing genomecov still let sort\n## exit 0 and leave a 0-byte bedGraph that satisfied the output check (the\n## downstream bedGraphToBigWig then aborted with '\\''needLargeMem: trying to\n## allocate 0 bytes'\\''). Stage to a temp file in the output directory, check\n## it is non-empty, then publish atomically.\nset -euo pipefail\nout=results/minimap2/bigwig/barcode01.bedGraph\ntmp=\"${out}.tmp.$$\"\ntrap '\\''rm -f \"$tmp\"'\\'' EXIT\nbedtools \\\n    genomecov \\\n    -split \\\n    -ibam results/minimap2/barcode01.sorted.bam \\\n    -bg \\\n    | bedtools sort > \"$tmp\"\n[ -s \"$tmp\" ] || { echo \"bedtools genomecov produced an empty bedGraph for barcode01\" >&2; exit 1; }\nmv -f \"$tmp\" \"$out\"\ntrap - EXIT\n'"
+          ],
+          [
+            "bedtools_genomecov_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n bedtools-2b8a5eb6 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/bigwig'\\''\n## Fail closed on both sides of the upstream pipeline (bedtools genomecov\n## | bedtools sort): without pipefail a failing genomecov still let sort\n## exit 0 and leave a 0-byte bedGraph that satisfied the output check (the\n## downstream bedGraphToBigWig then aborted with '\\''needLargeMem: trying to\n## allocate 0 bytes'\\''). Stage to a temp file in the output directory, check\n## it is non-empty, then publish atomically.\nset -euo pipefail\nout=results/minimap2/bigwig/barcode02.bedGraph\ntmp=\"${out}.tmp.$$\"\ntrap '\\''rm -f \"$tmp\"'\\'' EXIT\nbedtools \\\n    genomecov \\\n    -split \\\n    -ibam results/minimap2/barcode02.sorted.bam \\\n    -bg \\\n    | bedtools sort > \"$tmp\"\n[ -s \"$tmp\" ] || { echo \"bedtools genomecov produced an empty bedGraph for barcode02\" >&2; exit 1; }\nmv -f \"$tmp\" \"$out\"\ntrap - EXIT\n'"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_cohort_barcode01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n ucsc-bedgraphtobigwig-2a5d6f1f bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/bigwig'\\''\nbedGraphToBigWig results/minimap2/bigwig/barcode01.bedGraph results/genome/genome.fa.sizes results/minimap2/bigwig/barcode01.bigWig\n'"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_cohort_barcode02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n ucsc-bedgraphtobigwig-2a5d6f1f bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/minimap2/bigwig'\\''\nbedGraphToBigWig results/minimap2/bigwig/barcode02.bedGraph results/genome/genome.fa.sizes results/minimap2/bigwig/barcode02.bigWig\n'"
+          ],
+          [
+            "dumpsoftwareversions",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n multiqc-27950483 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/pipeline_info'\\''\npython3 scripts/dumpsoftwareversions.py assets/versions.yml results/pipeline_info\n'"
+          ],
+          [
+            "multiqc",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq' && conda run --no-capture-output -n multiqc-27950483 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/multiqc/minimap2'\\''\n## Upstream stages all report inputs into one dir and runs `multiqc -f .`\nOUT=results/multiqc/minimap2\nmkdir -p \"$OUT\"\nfor f in assets/multiqc_config.yml assets/workflow_summary_mqc.yaml results/pipeline_info/software_versions_mqc.yml results/fastqc/barcode01_fastqc.zip results/fastqc/barcode02_fastqc.zip results/fastqc/barcode01_fastqc.html results/fastqc/barcode02_fastqc.html results/minimap2/samtools_stats/barcode01.stats results/minimap2/samtools_stats/barcode02.stats results/minimap2/samtools_stats/barcode01.flagstat results/minimap2/samtools_stats/barcode02.flagstat results/minimap2/samtools_stats/barcode01.idxstats results/minimap2/samtools_stats/barcode02.idxstats; do\n    # absolute target: the link lives in $OUT, so a relative target\n    # would resolve against $OUT and dangle (live: MultiQC found\n    # nothing but broken links — '\\''No analysis results found'\\'')\n    ln -sf \"$PWD/$f\" \"$OUT/\"\ndone\ncd \"$OUT\"\nARGS=\"\"\n[ -n \"\" ] && ARGS=\"--title \\\"\\\"\"\nCUSTOM_CONFIG=\"\"\n[ -n \"\" ] && CUSTOM_CONFIG=\"--config \"\nmultiqc \\\n    -f \\\n    $ARGS \\\n    $CUSTOM_CONFIG \\\n    .\n'"
+          ],
+          [
+            "nanolyse",
+            "## Upstream pipeline (gunzip -c | NanoLyse | gzip): strict pipefail plus\n## staged non-empty output so an upstream tool failure cannot leave a\n## valid-looking empty/partial fastq.gz (gated branch).\nset -euo pipefail\nout={config.out_dir}/nanolyse/{sample}.fastq.gz\ntmp=\"${out}.tmp.$$\"\ntrap 'rm -f \"$tmp\"' EXIT\ngunzip -c {input[0]} | NanoLyse -r {input[1]} | gzip > \"$tmp\"\n[ -s \"$tmp\" ] || { echo \"NanoLyse produced an empty fastq for {sample}\" >&2; exit 1; }\nmv -f \"$tmp\" \"$out\"\ntrap - EXIT\nmv NanoLyse.log {config.out_dir}/nanolyse/{sample}.nanolyse.log\n (declared template — no execution record)"
+          ],
+          [
+            "graphmap2_index",
+            "## Stage the reference under its basename so the index keeps the upstream\n## naming (<fasta>.gmidx); graphmap2 index mode = `align -I`\nln -sf {config.reference} {config.reference_name}\n## preset = (protocol == 'DNA' || is_transcripts) ? \"\" : \"-x rnaseq\"\n## (the port does not model the per-sample is_transcripts column — the\n## non-DNA default, same convention as the minimap2 rules)\nPRESET=\"-x rnaseq\"\n[ \"{config.protocol}\" = \"DNA\" ] && PRESET=\"\"\n## junctions = (protocol != 'DNA' && !is_transcripts && gtf) ? \"--gtf <gtf>\" : \"\"\nJUNCTIONS=\"\"\nif [ \"{config.protocol}\" != \"DNA\" ] && [ -n \"{config.gtf}\" ]; then JUNCTIONS=\"--gtf {config.gtf}\"; fi\n\ngraphmap2 \\\n    align \\\n    $PRESET \\\n    $JUNCTIONS \\\n    -t {threads} \\\n    -I \\\n    -r {config.reference_name}\n\nmv {config.reference_name}.gmidx {config.out_dir}/minimap2/{config.reference_name}.gmidx\n (declared template — no execution record)"
+          ],
+          [
+            "graphmap2_align",
+            "PRESET=\"-x rnaseq\"\n[ \"{config.protocol}\" = \"DNA\" ] && PRESET=\"\"\nJUNCTIONS=\"\"\nif [ \"{config.protocol}\" != \"DNA\" ] && [ -n \"{config.gtf}\" ]; then JUNCTIONS=\"--gtf {config.gtf}\"; fi\n\ngraphmap2 \\\n    align \\\n    $PRESET \\\n    $JUNCTIONS \\\n    -t {threads} \\\n    -r {config.reference} \\\n    -i {config.out_dir}/minimap2/{config.reference_name}.gmidx \\\n    -d {input[0]} \\\n    -o {config.out_dir}/minimap2/{sample}.sam \\\n    --extcigar\n (declared template — no execution record)"
+          ],
+          [
+            "samtools_sort_index",
+            "samtools sort -@ {effective_threads} -m 512M -o {config.out_dir}/minimap2/{sample}.sorted.bam -T {sample}.sorted {input[0]}\nsamtools index {config.out_dir}/minimap2/{sample}.sorted.bam\n (declared template — no execution record)"
+          ],
+          [
+            "bam_rename",
+            "IFS=' ' read -ra BAMS <<< \"{input}\"\n[ ! -f {config.out_dir}/minimap2/barcode01.bam ] && ln -s \"${BAMS[0]}\" {config.out_dir}/minimap2/barcode01.bam\n[ ! -f {config.out_dir}/minimap2/barcode02.bam ] && ln -s \"${BAMS[1]}\" {config.out_dir}/minimap2/barcode02.bam\n (declared template — no execution record)"
+          ],
+          [
+            "bedtools_bamtobed",
+            "## Same masking class as bedtools_genomecov: strict pipeline + staged\n## non-empty output published atomically (gated branch; fixed together).\nset -euo pipefail\nout={config.out_dir}/minimap2/bigbed/{sample}.bed12\ntmp=\"${out}.tmp.$$\"\ntrap 'rm -f \"$tmp\"' EXIT\nbedtools \\\n    bamtobed \\\n    -bed12 \\\n    -cigar \\\n    -i {input[0]} \\\n    | bedtools sort > \"$tmp\"\n[ -s \"$tmp\" ] || { echo \"bedtools bamtobed produced an empty BED12 for {sample}\" >&2; exit 1; }\nmv -f \"$tmp\" \"$out\"\ntrap - EXIT\n (declared template — no execution record)"
+          ],
+          [
+            "ucsc_bed12tobigbed",
+            "bedToBigBed {input[0]} {input[1]} {config.out_dir}/minimap2/bigbed/{sample}.bigBed\n (declared template — no execution record)"
+          ],
+          [
+            "medaka_variant",
+            "## split_mnps = params.split_mnps ? \"-l\" : \"\" (upstream)\nSPLIT_MNPS=\"\"\n[ \"{config.split_mnps}\" = \"true\" ] && SPLIT_MNPS=\"-l\"\n## phase_vcf = params.phase_vcf ? \"-p\" : \"\" (upstream)\nPHASE_VCF=\"\"\n[ \"{config.phase_vcf}\" = \"true\" ] && PHASE_VCF=\"-p\"\n\nmedaka_variant \\\n    -d \\\n    -f {config.reference} \\\n    -i {input[0]} \\\n    -o {config.out_dir}/variant_calling/medaka_variant/{sample} \\\n    -t {threads} \\\n    $SPLIT_MNPS \\\n    $PHASE_VCF\n\n## medaka 1.4.4 writes round_0_hap_mixed_unphased.vcf (+ .hdf); the\n## declared output keeps the upstream round_1.vcf contract.\nmv {config.out_dir}/variant_calling/medaka_variant/{sample}/round_0_hap_mixed_unphased.vcf \\\n   {config.out_dir}/variant_calling/medaka_variant/{sample}/round_1.vcf\n (declared template — no execution record)"
+          ],
+          [
+            "medaka_bgzip_vcf",
+            "bgzip -c -@ {threads} {input[0]} > {config.out_dir}/variant_calling/medaka_variant/{sample}.vcf.gz\n (declared template — no execution record)"
+          ],
+          [
+            "medaka_tabix_vcf",
+            "tabix {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "deepvariant",
+            "## ext.args = \"--model_type WGS\" (upstream modules.config)\n/opt/deepvariant/bin/run_deepvariant \\\n    --ref={config.reference} \\\n    --reads={input[0]} \\\n    --output_vcf={config.out_dir}/variant_calling/deepvariant/{sample}.vcf.gz \\\n    --output_gvcf={config.out_dir}/variant_calling/deepvariant/{sample}.g.vcf.gz \\\n    --model_type WGS \\\n    --num_shards={threads}\n (declared template — no execution record)"
+          ],
+          [
+            "deepvariant_tabix_vcf",
+            "tabix {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "deepvariant_tabix_gvcf",
+            "tabix {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "pepper_margin_deepvariant",
+            "## gpu = params.deepvariant_gpu ? \"-g\" : \"\" (upstream); the CPU container is\n## pinned here — set deepvariant_gpu = true only after swapping the image to\n## docker.io/kishwars/pepper_deepvariant:r0.8-gpu\nGPU=\"\"\n[ \"{config.deepvariant_gpu}\" = \"true\" ] && GPU=\"-g\"\n## ext.args = \"--ont_r9_guppy5_sup\" (upstream modules.config)\nrun_pepper_margin_deepvariant call_variant \\\n    -b \"{input[0]}\" \\\n    -f \"{config.reference}\" \\\n    -o \"{config.out_dir}/variant_calling/margin_pepper_deepvariant\" \\\n    -p \"{sample}\" \\\n    -t {threads} \\\n    $GPU \\\n    --ont_r9_guppy5_sup\n (declared template — no execution record)"
+          ],
+          [
+            "sniffles",
+            "sniffles \\\n    -m {input[0]} \\\n    -v {config.out_dir}/variant_calling/sniffles/{sample}_sniffles.vcf \\\n    -t {threads}\n (declared template — no execution record)"
+          ],
+          [
+            "sniffles_sort_vcf",
+            "bcftools \\\n    sort \\\n    --output {config.out_dir}/variant_calling/sniffles/{sample}.vcf.gz \\\n    {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "sniffles_tabix_vcf",
+            "tabix {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "cutesv",
+            "cuteSV \\\n    {input[0]} \\\n    {config.reference} \\\n    {config.out_dir}/variant_calling/cutesv/{sample}_cuteSV.vcf \\\n    . \\\n    --threads {threads} \\\n    --sample {sample} \\\n    --genotype\n (declared template — no execution record)"
+          ],
+          [
+            "cutesv_sort_vcf",
+            "bcftools \\\n    sort \\\n    --output {config.out_dir}/variant_calling/cutesv/{sample}.vcf.gz \\\n    {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "cutesv_tabix_vcf",
+            "tabix {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "bambu",
+            "IFS=' ' read -ra IN <<< \"{input}\"\nRscript scripts/run_bambu.r \\\n    --tag=. \\\n    --ncore={threads} \\\n    --annotation={input[1]} \\\n    --fasta={input[0]} \\\n    \"${IN[@]:2}\"\nmv counts_gene.txt counts_transcript.txt extended_annotations.gtf {config.out_dir}/bambu/\n (declared template — no execution record)"
+          ],
+          [
+            "stringtie2",
+            "stringtie \\\n    -L \\\n    -G {config.gtf} \\\n    -o {config.out_dir}/stringtie2/{sample}.stringtie.gtf \\\n    {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "stringtie_merge",
+            "IFS=' ' read -ra IN <<< \"{input}\"\n## reference = annotation_gtf ? \"-G <gtf>\" : \"\" (upstream)\nREFERENCE=\"\"\n[ -n \"{config.gtf}\" ] && REFERENCE=\"-G {config.gtf}\"\nstringtie \\\n    --merge \"${IN[@]}\" \\\n    $REFERENCE \\\n    -o {config.out_dir}/stringtie2/stringtie.merged.gtf\n (declared template — no execution record)"
+          ],
+          [
+            "subread_featurecounts",
+            "IFS=' ' read -ra IN <<< \"{input}\"\nfeatureCounts \\\n    -L \\\n    -O \\\n    -f \\\n    -g gene_id \\\n    -t exon \\\n    -T {threads} \\\n    -a ${IN[0]} \\\n    -o {config.out_dir}/stringtie2/featureCounts/counts_gene.txt \\\n    \"${IN[@]:1}\"\n\nfeatureCounts \\\n    -L \\\n    -O \\\n    -f \\\n    --primary \\\n    --fraction \\\n    -F GTF \\\n    -g transcript_id \\\n    -t transcript \\\n    --extraAttributes gene_id \\\n    -T {threads} \\\n    -a ${IN[0]} \\\n    -o {config.out_dir}/stringtie2/featureCounts/counts_transcript.txt \\\n    \"${IN[@]:1}\"\n (declared template — no execution record)"
+          ],
+          [
+            "deseq2",
+            "Rscript scripts/run_deseq2.r bambu {input[0]}\nmv deseq2.results.txt {config.out_dir}/bambu/deseq2/deseq2.results.txt\n (declared template — no execution record)"
+          ],
+          [
+            "deseq2_featurecounts",
+            "Rscript scripts/run_deseq2.r stringtie2 {input[0]}\nmv deseq2.results.txt {config.out_dir}/bambu/deseq2/deseq2.results.txt\n (declared template — no execution record)"
+          ],
+          [
+            "dexseq",
+            "Rscript scripts/run_dexseq.r bambu {input[0]}\nmv dexseq.results.txt {config.out_dir}/bambu/dexseq/dexseq.results.txt\n (declared template — no execution record)"
+          ],
+          [
+            "dexseq_featurecounts",
+            "Rscript scripts/run_dexseq.r stringtie2 {input[0]}\nmv dexseq.results.txt {config.out_dir}/bambu/dexseq/dexseq.results.txt\n (declared template — no execution record)"
+          ],
+          [
+            "nanopolish_index_eventalign",
+            "nanopolish index -d {config.nanopolish_fast5} {input[0]}\nnanopolish eventalign \\\n    --reads {input[0]} \\\n    --bam {input[1]} \\\n    --genome {config.reference} \\\n    --scale-events \\\n    --signal-index \\\n    --summary {config.out_dir}/rna_modifications/nanopolish/{sample}_summary.txt \\\n    --threads {threads} \\\n    > {config.out_dir}/rna_modifications/nanopolish/{sample}_eventalign.txt\n (declared template — no execution record)"
+          ],
+          [
+            "xpore_dataprep",
+            "xpore dataprep \\\n    --eventalign {input[0]} \\\n    --out_dir {config.out_dir}/rna_modifications/xpore/dataprep/{sample} \\\n    --n_processes {threads} \\\n    --genome --gtf_or_gff {input[2]} --transcript_fasta {input[1]}\n (declared template — no execution record)"
+          ],
+          [
+            "xpore_diffmod",
+            "IFS=' ' read -ra DIRS <<< \"{input}\"\nARGS=\"\"\nfor d in \"${DIRS[@]}\"; do\n    ARGS=\"$ARGS $d,$(basename \"$d\")\"\ndone\n## upstream: `xpore diffmod --config $workflow.workDir/*/*/diffmod_config.yml`;\n## the port runs create_yml.py and xpore diffmod in the same workdir, so the\n## config path is the local file (the upstream glob is a workdir workaround)\npython3 scripts/create_yml.py diffmod_config.yml $ARGS\nxpore diffmod --config diffmod_config.yml --n_processes {threads}\nmv diffmod_outputs {config.out_dir}/rna_modifications/xpore/diffmod/\n (declared template — no execution record)"
+          ],
+          [
+            "m6anet_dataprep",
+            "m6anet-dataprep \\\n    --eventalign {input[0]} \\\n    --out_dir {config.out_dir}/rna_modifications/m6anet/dataprep/{sample} \\\n    --n_processes {threads}\n (declared template — no execution record)"
+          ],
+          [
+            "m6anet_inference",
+            "m6anet-run_inference \\\n    --input_dir {input[0]} \\\n    --out_dir {config.out_dir}/rna_modifications/m6anet/inference/{sample}_results \\\n    --batch_size 512 \\\n    --n_processes {threads} \\\n    --num_iterations 5 \\\n    --device cpu\n (declared template — no execution record)"
+          ],
+          [
+            "get_jaffal_ref",
+            "## Bounded, fail-closed download: figshare redirects to a short-lived signed\n## S3 URL, so retry transient failures with explicit connect/max timeouts;\n## -f turns HTTP errors into nonzero exits. Download to a temp file and\n## publish atomically only after a non-empty check so a truncated/empty\n## bundle never becomes the declared output.\nset -euo pipefail\nout={output[0]}\ntmp=\"${out}.tmp.$$\"\ntrap 'rm -f \"$tmp\"' EXIT\ncurl \\\n    -fL \\\n    --retry 3 \\\n    --retry-delay 5 \\\n    --retry-connrefused \\\n    --connect-timeout 30 \\\n    --max-time 3600 \\\n    --output \"$tmp\" \\\n    https://ndownloader.figshare.com/files/28168755\n[ -s \"$tmp\" ] || { echo \"JAFFAL reference download produced an empty file\" >&2; exit 1; }\nmv -f \"$tmp\" \"$out\"\ntrap - EXIT\n (declared template — no execution record)"
+          ],
+          [
+            "jaffal_ref",
+            "REF=\"\"\nif [ -n \"{config.jaffal_ref_dir}\" ]; then\n    case \"{config.jaffal_ref_dir}\" in\n    *.tar.gz|*.tgz|*.tar)\n        # Extraction is idempotent: with multiple parallel samples the\n        # first writer wins, the rest reuse the same extracted dir (the\n        # bundle is 4.5G unpacked — re-extracting per sample would\n        # multiply both disk and wall-clock).\n        if [ ! -f {config.out_dir}/jaffal/for_jaffal/JAFFAL.groovy ]; then\n            rm -rf {config.out_dir}/jaffal/for_jaffal\n            mkdir -p {config.out_dir}/jaffal/for_jaffal\n            tar -xzf \"{config.jaffal_ref_dir}\" -C {config.out_dir}/jaffal/for_jaffal 2>/dev/null \\\n                || tar -xf \"{config.jaffal_ref_dir}\" -C {config.out_dir}/jaffal/for_jaffal\n        fi\n        REF={config.out_dir}/jaffal/for_jaffal/for_jaffal\n        ;;\n    *)\n        REF={config.jaffal_ref_dir}\n        ;;\n    esac\nelse\n    # Same idempotent extraction guard on the auto-download branch.\n    if [ ! -f {config.out_dir}/jaffal/for_jaffal/JAFFAL.groovy ]; then\n        rm -rf {config.out_dir}/jaffal/for_jaffal\n        mkdir -p {config.out_dir}/jaffal/for_jaffal\n        tar -xzf {input[1]} -C {config.out_dir}/jaffal/for_jaffal\n    fi\n    REF={config.out_dir}/jaffal/for_jaffal/for_jaffal\nfi\n\nbpipe run -p refBase=$REF $REF/JAFFAL.groovy {input[0]}\nmv *.fasta *.csv {config.out_dir}/jaffal/\n (declared template — no execution record)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "bedtools_genomecov_cohort_barcode01",
+                "results/minimap2/barcode01.sorted.bam",
+                "12.3 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "bedtools_genomecov_cohort_barcode01",
+                "results/minimap2/barcode01.sorted.bam.bai",
+                "768 B",
+                "2026-12-15T18:26:12Z"
+              ],
+              [
+                "bedtools_genomecov_cohort_barcode02",
+                "results/minimap2/barcode02.sorted.bam",
+                "12.5 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "bedtools_genomecov_cohort_barcode02",
+                "results/minimap2/barcode02.sorted.bam.bai",
+                "1.0 KiB",
+                "2026-12-15T18:26:12Z"
+              ],
+              [
+                "dumpsoftwareversions",
+                "assets/versions.yml",
+                "1.3 KiB",
+                "2026-12-12T16:57:06Z"
+              ],
+              [
+                "fastqc_cohort_barcode01",
+                "results/qcat/fastq/barcode01.fastq.gz",
+                "21.6 KiB",
+                "2026-12-15T18:25:06Z"
+              ],
+              [
+                "fastqc_cohort_barcode02",
+                "results/qcat/fastq/barcode02.fastq.gz",
+                "19.8 KiB",
+                "2026-12-15T18:25:06Z"
+              ],
+              [
+                "get_chrom_sizes",
+                "results/genome/genome.fa.fai",
+                "723 B",
+                "2026-12-15T18:25:05Z"
+              ],
+              [
+                "get_chrom_sizes",
+                "test/fixtures/refs/genome.fa",
+                "128.0 KiB",
+                "2026-12-12T16:57:06Z"
+              ],
+              [
+                "minimap2_align_cohort_barcode01",
+                "results/minimap2/genome.fa.mmi",
+                "386.2 KiB",
+                "2026-12-15T18:25:32Z"
+              ],
+              [
+                "minimap2_align_cohort_barcode01",
+                "results/qcat/fastq/barcode01.fastq.gz",
+                "21.6 KiB",
+                "2026-12-15T18:25:06Z"
+              ],
+              [
+                "minimap2_align_cohort_barcode02",
+                "results/minimap2/genome.fa.mmi",
+                "386.2 KiB",
+                "2026-12-15T18:25:32Z"
+              ],
+              [
+                "minimap2_align_cohort_barcode02",
+                "results/qcat/fastq/barcode02.fastq.gz",
+                "19.8 KiB",
+                "2026-12-15T18:25:06Z"
+              ],
+              [
+                "minimap2_index",
+                "results/genome/genome.fa.sizes",
+                "377 B",
+                "2026-12-15T18:25:17Z"
+              ],
+              [
+                "minimap2_index",
+                "test/fixtures/refs/genome.fa",
+                "128.0 KiB",
+                "2026-12-12T16:57:06Z"
+              ],
+              [
+                "multiqc",
+                "assets/multiqc_config.yml",
+                "485 B",
+                "2026-12-12T16:57:06Z"
+              ],
+              [
+                "multiqc",
+                "assets/workflow_summary_mqc.yaml",
+                "968 B",
+                "2026-12-15T18:22:34Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/barcode01_fastqc.html",
+                "726.5 KiB",
+                "2026-12-15T18:25:19Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/barcode01_fastqc.zip",
+                "451.2 KiB",
+                "2026-12-15T18:25:19Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/barcode02_fastqc.html",
+                "772.4 KiB",
+                "2026-12-15T18:25:19Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/barcode02_fastqc.zip",
+                "515.5 KiB",
+                "2026-12-15T18:25:19Z"
+              ],
+              [
+                "multiqc",
+                "results/minimap2/samtools_stats/barcode01.flagstat",
+                "453 B",
+                "2026-12-15T18:26:25Z"
+              ],
+              [
+                "multiqc",
+                "results/minimap2/samtools_stats/barcode01.idxstats",
+                "474 B",
+                "2026-12-15T18:26:25Z"
+              ],
+              [
+                "multiqc",
+                "results/minimap2/samtools_stats/barcode01.stats",
+                "587.3 KiB",
+                "2026-12-15T18:26:25Z"
+              ],
+              [
+                "multiqc",
+                "results/minimap2/samtools_stats/barcode02.flagstat",
+                "453 B",
+                "2026-12-15T18:26:25Z"
+              ],
+              [
+                "multiqc",
+                "results/minimap2/samtools_stats/barcode02.idxstats",
+                "474 B",
+                "2026-12-15T18:26:25Z"
+              ],
+              [
+                "multiqc",
+                "results/minimap2/samtools_stats/barcode02.stats",
+                "583.6 KiB",
+                "2026-12-15T18:26:25Z"
+              ],
+              [
+                "multiqc",
+                "results/pipeline_info/software_versions_mqc.yml",
+                "4.1 KiB",
+                "2026-12-15T18:25:05Z"
+              ],
+              [
+                "nanoplot_cohort_barcode01",
+                "results/qcat/fastq/barcode01.fastq.gz",
+                "21.6 KiB",
+                "2026-12-15T18:25:06Z"
+              ],
+              [
+                "nanoplot_cohort_barcode02",
+                "results/qcat/fastq/barcode02.fastq.gz",
+                "19.8 KiB",
+                "2026-12-15T18:25:06Z"
+              ],
+              [
+                "qcat",
+                "test/fixtures/raw/sample.fastq.gz",
+                "39.7 KiB",
+                "2026-12-12T16:57:06Z"
+              ],
+              [
+                "samplesheet_check",
+                "test/fixtures/samplesheet.csv",
+                "131 B",
+                "2026-12-12T16:57:06Z"
+              ],
+              [
+                "samtools_faidx",
+                "test/fixtures/refs/genome.fa",
+                "128.0 KiB",
+                "2026-12-12T16:57:06Z"
+              ],
+              [
+                "samtools_flagstat_cohort_barcode01",
+                "results/minimap2/barcode01.sorted.bam",
+                "12.3 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "samtools_flagstat_cohort_barcode01",
+                "results/minimap2/barcode01.sorted.bam.bai",
+                "768 B",
+                "2026-12-15T18:26:12Z"
+              ],
+              [
+                "samtools_flagstat_cohort_barcode02",
+                "results/minimap2/barcode02.sorted.bam",
+                "12.5 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "samtools_flagstat_cohort_barcode02",
+                "results/minimap2/barcode02.sorted.bam.bai",
+                "1.0 KiB",
+                "2026-12-15T18:26:12Z"
+              ],
+              [
+                "samtools_idxstats_cohort_barcode01",
+                "results/minimap2/barcode01.sorted.bam",
+                "12.3 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "samtools_idxstats_cohort_barcode01",
+                "results/minimap2/barcode01.sorted.bam.bai",
+                "768 B",
+                "2026-12-15T18:26:12Z"
+              ],
+              [
+                "samtools_idxstats_cohort_barcode02",
+                "results/minimap2/barcode02.sorted.bam",
+                "12.5 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "samtools_idxstats_cohort_barcode02",
+                "results/minimap2/barcode02.sorted.bam.bai",
+                "1.0 KiB",
+                "2026-12-15T18:26:12Z"
+              ],
+              [
+                "samtools_index_cohort_barcode01",
+                "results/minimap2/barcode01.sorted.bam",
+                "12.3 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "samtools_index_cohort_barcode02",
+                "results/minimap2/barcode02.sorted.bam",
+                "12.5 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "samtools_sort_cohort_barcode01",
+                "results/minimap2/barcode01.bam",
+                "12.7 KiB",
+                "2026-12-15T18:25:52Z"
+              ],
+              [
+                "samtools_sort_cohort_barcode02",
+                "results/minimap2/barcode02.bam",
+                "13.2 KiB",
+                "2026-12-15T18:25:52Z"
+              ],
+              [
+                "samtools_stats_cohort_barcode01",
+                "results/minimap2/barcode01.sorted.bam",
+                "12.3 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "samtools_stats_cohort_barcode01",
+                "results/minimap2/barcode01.sorted.bam.bai",
+                "768 B",
+                "2026-12-15T18:26:12Z"
+              ],
+              [
+                "samtools_stats_cohort_barcode01",
+                "test/fixtures/refs/genome.fa",
+                "128.0 KiB",
+                "2026-12-12T16:57:06Z"
+              ],
+              [
+                "samtools_stats_cohort_barcode02",
+                "results/minimap2/barcode02.sorted.bam",
+                "12.5 KiB",
+                "2026-12-15T18:26:02Z"
+              ],
+              [
+                "samtools_stats_cohort_barcode02",
+                "results/minimap2/barcode02.sorted.bam.bai",
+                "1.0 KiB",
+                "2026-12-15T18:26:12Z"
+              ],
+              [
+                "samtools_stats_cohort_barcode02",
+                "test/fixtures/refs/genome.fa",
+                "128.0 KiB",
+                "2026-12-12T16:57:06Z"
+              ],
+              [
+                "samtools_view_cohort_barcode01",
+                "results/minimap2/barcode01.sam",
+                "92.0 KiB",
+                "2026-12-15T18:25:41Z"
+              ],
+              [
+                "samtools_view_cohort_barcode02",
+                "results/minimap2/barcode02.sam",
+                "93.0 KiB",
+                "2026-12-15T18:25:41Z"
+              ],
+              [
+                "ucsc_bedgraphtobigwig_cohort_barcode01",
+                "results/genome/genome.fa.sizes",
+                "377 B",
+                "2026-12-15T18:25:17Z"
+              ],
+              [
+                "ucsc_bedgraphtobigwig_cohort_barcode01",
+                "results/minimap2/bigwig/barcode01.bedGraph",
+                "534 B",
+                "2026-12-15T18:26:24Z"
+              ],
+              [
+                "ucsc_bedgraphtobigwig_cohort_barcode02",
+                "results/genome/genome.fa.sizes",
+                "377 B",
+                "2026-12-15T18:25:17Z"
+              ],
+              [
+                "ucsc_bedgraphtobigwig_cohort_barcode02",
+                "results/minimap2/bigwig/barcode02.bedGraph",
+                "623 B",
+                "2026-12-15T18:26:24Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.35.1"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (51 rules), docker (3 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Metrics",
+      "id": "metrics",
+      "content": {
+        "type": "Text",
+        "text": "QC metrics parsed from tool output files in the working directory."
+      },
+      "subsections": [
+        {
+          "title": "flagstat — barcode01",
+          "id": "metrics-flagstat-barcode01",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "mapped_rate",
+                "0.63",
+                "❌ Fail"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "total_reads",
+                "30",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "flagstat — barcode02",
+          "id": "metrics-flagstat-barcode02",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "mapped_rate",
+                "0.67",
+                "❌ Fail"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "total_reads",
+                "33",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Scan Notes",
+          "id": "metrics-scan-notes",
+          "content": {
+            "type": "Text",
+            "text": "2 files matched known tool patterns but failed to parse"
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "barcode01",
+          "barcode02"
+        ],
+        "rows": [
+          [
+            "bam_rename",
+            "-",
+            "-"
+          ],
+          [
+            "bambu",
+            "-",
+            "-"
+          ],
+          [
+            "bedtools_bamtobed",
+            "-",
+            "-"
+          ],
+          [
+            "bedtools_genomecov",
+            "success",
+            "success"
+          ],
+          [
+            "cutesv",
+            "-",
+            "-"
+          ],
+          [
+            "cutesv_sort_vcf",
+            "-",
+            "-"
+          ],
+          [
+            "cutesv_tabix_vcf",
+            "-",
+            "-"
+          ],
+          [
+            "deepvariant",
+            "-",
+            "-"
+          ],
+          [
+            "deepvariant_tabix_gvcf",
+            "-",
+            "-"
+          ],
+          [
+            "deepvariant_tabix_vcf",
+            "-",
+            "-"
+          ],
+          [
+            "deseq2",
+            "-",
+            "-"
+          ],
+          [
+            "deseq2_featurecounts",
+            "-",
+            "-"
+          ],
+          [
+            "dexseq",
+            "-",
+            "-"
+          ],
+          [
+            "dexseq_featurecounts",
+            "-",
+            "-"
+          ],
+          [
+            "dumpsoftwareversions",
+            "-",
+            "-"
+          ],
+          [
+            "fastqc",
+            "success",
+            "success"
+          ],
+          [
+            "get_chrom_sizes",
+            "-",
+            "-"
+          ],
+          [
+            "get_jaffal_ref",
+            "-",
+            "-"
+          ],
+          [
+            "graphmap2_align",
+            "-",
+            "-"
+          ],
+          [
+            "graphmap2_index",
+            "-",
+            "-"
+          ],
+          [
+            "gtf2bed",
+            "-",
+            "-"
+          ],
+          [
+            "jaffal_ref",
+            "-",
+            "-"
+          ],
+          [
+            "m6anet_dataprep",
+            "-",
+            "-"
+          ],
+          [
+            "m6anet_inference",
+            "-",
+            "-"
+          ],
+          [
+            "medaka_bgzip_vcf",
+            "-",
+            "-"
+          ],
+          [
+            "medaka_tabix_vcf",
+            "-",
+            "-"
+          ],
+          [
+            "medaka_variant",
+            "-",
+            "-"
+          ],
+          [
+            "minimap2_align",
+            "success",
+            "success"
+          ],
+          [
+            "minimap2_index",
+            "-",
+            "-"
+          ],
+          [
+            "multiqc",
+            "-",
+            "-"
+          ],
+          [
+            "nanolyse",
+            "-",
+            "-"
+          ],
+          [
+            "nanoplot",
+            "success",
+            "success"
+          ],
+          [
+            "nanopolish_index_eventalign",
+            "-",
+            "-"
+          ],
+          [
+            "pepper_margin_deepvariant",
+            "-",
+            "-"
+          ],
+          [
+            "qcat",
+            "-",
+            "-"
+          ],
+          [
+            "samplesheet_check",
+            "-",
+            "-"
+          ],
+          [
+            "samtools_faidx",
+            "-",
+            "-"
+          ],
+          [
+            "samtools_flagstat",
+            "success",
+            "success"
+          ],
+          [
+            "samtools_idxstats",
+            "success",
+            "success"
+          ],
+          [
+            "samtools_index",
+            "success",
+            "success"
+          ],
+          [
+            "samtools_sort",
+            "success",
+            "success"
+          ],
+          [
+            "samtools_sort_index",
+            "-",
+            "-"
+          ],
+          [
+            "samtools_stats",
+            "success",
+            "success"
+          ],
+          [
+            "samtools_view",
+            "success",
+            "success"
+          ],
+          [
+            "sniffles",
+            "-",
+            "-"
+          ],
+          [
+            "sniffles_sort_vcf",
+            "-",
+            "-"
+          ],
+          [
+            "sniffles_tabix_vcf",
+            "-",
+            "-"
+          ],
+          [
+            "stringtie2",
+            "-",
+            "-"
+          ],
+          [
+            "stringtie_merge",
+            "-",
+            "-"
+          ],
+          [
+            "subread_featurecounts",
+            "-",
+            "-"
+          ],
+          [
+            "ucsc_bed12tobigbed",
+            "-",
+            "-"
+          ],
+          [
+            "ucsc_bedgraphtobigwig",
+            "success",
+            "success"
+          ],
+          [
+            "xpore_dataprep",
+            "-",
+            "-"
+          ],
+          [
+            "xpore_diffmod",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.35.1"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:a97bc806533a872cf40c218d2b79f6de486d1e429d7654f347e83c6941288838"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "ec5dbce423fe2eaee1eebe3dd62af6ad09f60b4b"
+          ],
+          [
+            "Env lock bam_rename",
+            "conda|sha256:a90b473b22572de6c4d0234cb6f60213929a20b4681ddc5c5f657653c62316da"
+          ],
+          [
+            "Env lock bambu",
+            "conda|sha256:7703dc3a0802004b5e008951aa0dbf94159abe65c6a6e7df08a98d275889b75b"
+          ],
+          [
+            "Env lock bedtools_bamtobed_cohort_barcode01",
+            "conda|sha256:ad9bddad51872011c9a8c229301dc2f623d0b62932e2f37500b1d0e4d84f0366"
+          ],
+          [
+            "Env lock bedtools_bamtobed_cohort_barcode02",
+            "conda|sha256:ad9bddad51872011c9a8c229301dc2f623d0b62932e2f37500b1d0e4d84f0366"
+          ],
+          [
+            "Env lock bedtools_genomecov_cohort_barcode01",
+            "conda|sha256:ad9bddad51872011c9a8c229301dc2f623d0b62932e2f37500b1d0e4d84f0366"
+          ],
+          [
+            "Env lock bedtools_genomecov_cohort_barcode02",
+            "conda|sha256:ad9bddad51872011c9a8c229301dc2f623d0b62932e2f37500b1d0e4d84f0366"
+          ],
+          [
+            "Env lock cutesv_cohort_barcode01",
+            "conda|sha256:a7de9c369b5b7289225e5c65239fef48e40e8209699e058a03c2ba2b25b3d0e4"
+          ],
+          [
+            "Env lock cutesv_cohort_barcode02",
+            "conda|sha256:a7de9c369b5b7289225e5c65239fef48e40e8209699e058a03c2ba2b25b3d0e4"
+          ],
+          [
+            "Env lock cutesv_sort_vcf_cohort_barcode01",
+            "conda|sha256:d47c98ad9691292766116423cdecf19c6a111c94d113f8c88c0ea9d55863d318"
+          ],
+          [
+            "Env lock cutesv_sort_vcf_cohort_barcode02",
+            "conda|sha256:d47c98ad9691292766116423cdecf19c6a111c94d113f8c88c0ea9d55863d318"
+          ],
+          [
+            "Env lock cutesv_tabix_vcf_cohort_barcode01",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock cutesv_tabix_vcf_cohort_barcode02",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock deepvariant_cohort_barcode01",
+            "docker|unresolved"
+          ],
+          [
+            "Env lock deepvariant_cohort_barcode02",
+            "docker|unresolved"
+          ],
+          [
+            "Env lock deepvariant_tabix_gvcf_cohort_barcode01",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock deepvariant_tabix_gvcf_cohort_barcode02",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock deepvariant_tabix_vcf_cohort_barcode01",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock deepvariant_tabix_vcf_cohort_barcode02",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock deseq2",
+            "conda|sha256:f577323637a643b7d7d525ab244deebc0a3cfb10a2a12add0adb7d4d22a5c1a9"
+          ],
+          [
+            "Env lock deseq2_featurecounts",
+            "conda|sha256:f577323637a643b7d7d525ab244deebc0a3cfb10a2a12add0adb7d4d22a5c1a9"
+          ],
+          [
+            "Env lock dexseq",
+            "conda|sha256:54bb321911729281a12c5ba897712bb6abed143d05e5bc7a45ac7f489ec151af"
+          ],
+          [
+            "Env lock dexseq_featurecounts",
+            "conda|sha256:54bb321911729281a12c5ba897712bb6abed143d05e5bc7a45ac7f489ec151af"
+          ],
+          [
+            "Env lock dumpsoftwareversions",
+            "conda|sha256:0134a08900d5c1295cb4c422010b1d2b70720ed26a2e001b404cfdc6e959cdca"
+          ],
+          [
+            "Env lock fastqc_cohort_barcode01",
+            "conda|sha256:2a4f1831cb55e6c2eff3e0b1c0375f5c1ba1370d743fb19c465ca61a7c26ecc3"
+          ],
+          [
+            "Env lock fastqc_cohort_barcode02",
+            "conda|sha256:2a4f1831cb55e6c2eff3e0b1c0375f5c1ba1370d743fb19c465ca61a7c26ecc3"
+          ],
+          [
+            "Env lock get_chrom_sizes",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock get_jaffal_ref",
+            "conda|sha256:c3f286a17332f2ad08c94ab2dbbad4729b5e51d78199702d38934735f2aac4e0"
+          ],
+          [
+            "Env lock graphmap2_align_cohort_barcode01",
+            "conda|sha256:5b41a96a1c4d0f4b1632cf675ed66255f5517d66f68e27f2c8785b4ab4685800"
+          ],
+          [
+            "Env lock graphmap2_align_cohort_barcode02",
+            "conda|sha256:5b41a96a1c4d0f4b1632cf675ed66255f5517d66f68e27f2c8785b4ab4685800"
+          ],
+          [
+            "Env lock graphmap2_index",
+            "conda|sha256:5b41a96a1c4d0f4b1632cf675ed66255f5517d66f68e27f2c8785b4ab4685800"
+          ],
+          [
+            "Env lock gtf2bed",
+            "conda|sha256:5f891463d0757f7d93d365ec148f4d150b7243b5beeba347c554e410bb94cb5b"
+          ],
+          [
+            "Env lock jaffal_ref_cohort_barcode01",
+            "conda|sha256:08ee913a1fba72436891b99ebc220056b8a0f52928841cca303b72f28e6b63f6"
+          ],
+          [
+            "Env lock jaffal_ref_cohort_barcode02",
+            "conda|sha256:08ee913a1fba72436891b99ebc220056b8a0f52928841cca303b72f28e6b63f6"
+          ],
+          [
+            "Env lock m6anet_dataprep_cohort_barcode01",
+            "conda|sha256:4798008f959e3b3819323292a3a77f44dbfb1d45b04f36bcee6d56baa68eec8f"
+          ],
+          [
+            "Env lock m6anet_dataprep_cohort_barcode02",
+            "conda|sha256:4798008f959e3b3819323292a3a77f44dbfb1d45b04f36bcee6d56baa68eec8f"
+          ],
+          [
+            "Env lock m6anet_inference_cohort_barcode01",
+            "conda|sha256:4798008f959e3b3819323292a3a77f44dbfb1d45b04f36bcee6d56baa68eec8f"
+          ],
+          [
+            "Env lock m6anet_inference_cohort_barcode02",
+            "conda|sha256:4798008f959e3b3819323292a3a77f44dbfb1d45b04f36bcee6d56baa68eec8f"
+          ],
+          [
+            "Env lock medaka_bgzip_vcf_cohort_barcode01",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock medaka_bgzip_vcf_cohort_barcode02",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock medaka_tabix_vcf_cohort_barcode01",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock medaka_tabix_vcf_cohort_barcode02",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock medaka_variant_cohort_barcode01",
+            "docker|unresolved"
+          ],
+          [
+            "Env lock medaka_variant_cohort_barcode02",
+            "docker|unresolved"
+          ],
+          [
+            "Env lock minimap2_align_cohort_barcode01",
+            "conda|sha256:820d50e7e213486da935024ac47ffc63e05eceafef3bcf5abaa0b8508e7bb082"
+          ],
+          [
+            "Env lock minimap2_align_cohort_barcode02",
+            "conda|sha256:820d50e7e213486da935024ac47ffc63e05eceafef3bcf5abaa0b8508e7bb082"
+          ],
+          [
+            "Env lock minimap2_index",
+            "conda|sha256:820d50e7e213486da935024ac47ffc63e05eceafef3bcf5abaa0b8508e7bb082"
+          ],
+          [
+            "Env lock multiqc",
+            "conda|sha256:0134a08900d5c1295cb4c422010b1d2b70720ed26a2e001b404cfdc6e959cdca"
+          ],
+          [
+            "Env lock nanolyse_cohort_barcode01",
+            "conda|sha256:7b2e89f1d8a662784a8d4333615591b01089aac38775b76278edac62b13a9389"
+          ],
+          [
+            "Env lock nanolyse_cohort_barcode02",
+            "conda|sha256:7b2e89f1d8a662784a8d4333615591b01089aac38775b76278edac62b13a9389"
+          ],
+          [
+            "Env lock nanoplot_cohort_barcode01",
+            "conda|sha256:900f6a0574f580d7e20fdae09b771ed3193143b64bba1fd0ed3999f915abbb32"
+          ],
+          [
+            "Env lock nanoplot_cohort_barcode02",
+            "conda|sha256:900f6a0574f580d7e20fdae09b771ed3193143b64bba1fd0ed3999f915abbb32"
+          ],
+          [
+            "Env lock nanopolish_index_eventalign_cohort_barcode01",
+            "conda|sha256:ab867f96ab102153929abddda6bc728ba2fe66f4a203bddc6d96c77bea0f8f67"
+          ],
+          [
+            "Env lock nanopolish_index_eventalign_cohort_barcode02",
+            "conda|sha256:ab867f96ab102153929abddda6bc728ba2fe66f4a203bddc6d96c77bea0f8f67"
+          ],
+          [
+            "Env lock pepper_margin_deepvariant_cohort_barcode01",
+            "docker|unresolved"
+          ],
+          [
+            "Env lock pepper_margin_deepvariant_cohort_barcode02",
+            "docker|unresolved"
+          ],
+          [
+            "Env lock qcat",
+            "conda|sha256:7dd5bebe81b1abeb6e5e32a6f13b6a8d689556e72c973b8ea4027293968845cb"
+          ],
+          [
+            "Env lock samplesheet_check",
+            "conda|sha256:fd5813a016db047ec8b1388422d4d94020c742fb7b6b1e1f165343798832d151"
+          ],
+          [
+            "Env lock samtools_faidx",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_flagstat_cohort_barcode01",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_flagstat_cohort_barcode02",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_idxstats_cohort_barcode01",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_idxstats_cohort_barcode02",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_index_cohort_barcode01",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_index_cohort_barcode02",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_sort_cohort_barcode01",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_sort_cohort_barcode02",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_sort_index_cohort_barcode01",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_sort_index_cohort_barcode02",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_stats_cohort_barcode01",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_stats_cohort_barcode02",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_view_cohort_barcode01",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock samtools_view_cohort_barcode02",
+            "conda|sha256:7c6380015446235d0fc4ab89a28b0c6d94a1eccbef10455b0a1f01285fce07df"
+          ],
+          [
+            "Env lock sniffles_cohort_barcode01",
+            "conda|sha256:a95a03bf938d9a4f8567f06ef02f3d8da41f7f60b44a3e080c214cee8ffd6589"
+          ],
+          [
+            "Env lock sniffles_cohort_barcode02",
+            "conda|sha256:a95a03bf938d9a4f8567f06ef02f3d8da41f7f60b44a3e080c214cee8ffd6589"
+          ],
+          [
+            "Env lock sniffles_sort_vcf_cohort_barcode01",
+            "conda|sha256:d47c98ad9691292766116423cdecf19c6a111c94d113f8c88c0ea9d55863d318"
+          ],
+          [
+            "Env lock sniffles_sort_vcf_cohort_barcode02",
+            "conda|sha256:d47c98ad9691292766116423cdecf19c6a111c94d113f8c88c0ea9d55863d318"
+          ],
+          [
+            "Env lock sniffles_tabix_vcf_cohort_barcode01",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock sniffles_tabix_vcf_cohort_barcode02",
+            "conda|sha256:ace729829076b1da30743c853bec2cf494feb7605e00a133aa99aee13d98e7f8"
+          ],
+          [
+            "Env lock stringtie2_cohort_barcode01",
+            "conda|sha256:ddd4f2710f06a2411c528bb399c666ebcfe18f868c156e41aaf8a9899272448f"
+          ],
+          [
+            "Env lock stringtie2_cohort_barcode02",
+            "conda|sha256:ddd4f2710f06a2411c528bb399c666ebcfe18f868c156e41aaf8a9899272448f"
+          ],
+          [
+            "Env lock stringtie_merge",
+            "conda|sha256:716297412fc2ca48e42566b18ed1aa8b8f62db3746fe98836ce3940abd20bc7a"
+          ],
+          [
+            "Env lock subread_featurecounts",
+            "conda|sha256:51fe8b2d5f591125d10c05f7b3a6e2cb795be1ca681591ba720f408212f022d8"
+          ],
+          [
+            "Env lock ucsc_bed12tobigbed_cohort_barcode01",
+            "conda|sha256:20a2b847fee69233d1e02adab711cff66a3b973089323d379a820c96c9e4f914"
+          ],
+          [
+            "Env lock ucsc_bed12tobigbed_cohort_barcode02",
+            "conda|sha256:20a2b847fee69233d1e02adab711cff66a3b973089323d379a820c96c9e4f914"
+          ],
+          [
+            "Env lock ucsc_bedgraphtobigwig_cohort_barcode01",
+            "conda|sha256:4add4f3e32e34f4f23362ff6b71b84d14ab94824108f47ed453146b2ca5d04d2"
+          ],
+          [
+            "Env lock ucsc_bedgraphtobigwig_cohort_barcode02",
+            "conda|sha256:4add4f3e32e34f4f23362ff6b71b84d14ab94824108f47ed453146b2ca5d04d2"
+          ],
+          [
+            "Env lock xpore_dataprep_cohort_barcode01",
+            "conda|sha256:f519559b5d8559795f50176a07d674b7e0ae0abd56ee8711361713703a389e3c"
+          ],
+          [
+            "Env lock xpore_dataprep_cohort_barcode02",
+            "conda|sha256:f519559b5d8559795f50176a07d674b7e0ae0abd56ee8711361713703a389e3c"
+          ],
+          [
+            "Env lock xpore_diffmod",
+            "conda|sha256:f519559b5d8559795f50176a07d674b7e0ae0abd56ee8711361713703a389e3c"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "samplesheet_check",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "qcat",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "nanoplot",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "fastqc",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "get_chrom_sizes",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "samtools_faidx",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "gtf2bed",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "minimap2_index",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=12 m=84G"
+          ],
+          [
+            "minimap2_align",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "samtools_view",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "samtools_sort",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "samtools_index",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "samtools_stats",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "samtools_idxstats",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "samtools_flagstat",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "bedtools_genomecov",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "ucsc_bedgraphtobigwig",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "dumpsoftwareversions",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "multiqc",
+            "shell",
+            "3",
+            "3",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "nanolyse",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "graphmap2_index",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=12 m=84G"
+          ],
+          [
+            "graphmap2_align",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=12 m=84G"
+          ],
+          [
+            "samtools_sort_index",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "bam_rename",
+            "shell",
+            "0",
+            "2",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "bedtools_bamtobed",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "ucsc_bed12tobigbed",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "medaka_variant",
+            "shell",
+            "3",
+            "1",
+            "docker",
+            "t=12 m=84G"
+          ],
+          [
+            "medaka_bgzip_vcf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "medaka_tabix_vcf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "deepvariant",
+            "shell",
+            "4",
+            "2",
+            "docker",
+            "t=6 m=42G"
+          ],
+          [
+            "deepvariant_tabix_vcf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "deepvariant_tabix_gvcf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "pepper_margin_deepvariant",
+            "shell",
+            "4",
+            "2",
+            "docker",
+            "t=12 m=84G"
+          ],
+          [
+            "sniffles",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=12 m=84G"
+          ],
+          [
+            "sniffles_sort_vcf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "sniffles_tabix_vcf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "cutesv",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=12 m=84G"
+          ],
+          [
+            "cutesv_sort_vcf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "cutesv_tabix_vcf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "bambu",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "stringtie2",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "stringtie_merge",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "subread_featurecounts",
+            "shell",
+            "1",
+            "4",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "deseq2",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "deseq2_featurecounts",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "dexseq",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "dexseq_featurecounts",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "nanopolish_index_eventalign",
+            "shell",
+            "4",
+            "2",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "xpore_dataprep",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "xpore_diffmod",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "m6anet_dataprep",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "m6anet_inference",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=42G"
+          ],
+          [
+            "get_jaffal_ref",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "jaffal_ref",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=6 m=42G"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "samplesheet_check",
+            "oxo-flow-nanoseq:samplesheet_check",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:57816de01af736fe87ab6fcad379f400279001ab41c7e793417b9f4a5a476a65, conda_env=python",
+            "-"
+          ],
+          [
+            "qcat",
+            "oxo-flow-nanoseq:qcat",
+            "conda",
+            "conda_file=envs/qcat.yaml, conda_file_sha256=sha256:46d39ec4c6e1c6eb5d1c7e1586ccab4775c4d2ff89d9e6622144072df5f830af, conda_env=qcat",
+            "-"
+          ],
+          [
+            "nanoplot",
+            "oxo-flow-nanoseq:nanoplot",
+            "conda",
+            "conda_file=envs/nanoplot.yaml, conda_file_sha256=sha256:23703de7f0b74c00e07d7d85a7e043dd4ef1d8d43f6ae39694a8ee63e348340d, conda_env=nanoplot",
+            "-"
+          ],
+          [
+            "fastqc",
+            "oxo-flow-nanoseq:fastqc",
+            "conda",
+            "conda_file=envs/fastqc.yaml, conda_file_sha256=sha256:81f0ecc33af4cf3576f6d3e68d1a57f460027bef74a3470c5c7143e7063d2853, conda_env=fastqc",
+            "-"
+          ],
+          [
+            "get_chrom_sizes",
+            "oxo-flow-nanoseq:get_chrom_sizes",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:6484caf8826bd4b7fc79a24078c6c7707962c77de4841e2a54155e06bc5f3f1e, conda_env=samtools",
+            "-"
+          ],
+          [
+            "samtools_faidx",
+            "oxo-flow-nanoseq:samtools_faidx",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:6484caf8826bd4b7fc79a24078c6c7707962c77de4841e2a54155e06bc5f3f1e, conda_env=samtools",
+            "-"
+          ],
+          [
+            "gtf2bed",
+            "oxo-flow-nanoseq:gtf2bed",
+            "conda",
+            "conda_file=envs/perl.yaml, conda_file_sha256=sha256:63fbaf25af83b8c8db475dcb2729bf283a3121291b67d04998a409e0c6f0b059, conda_env=perl",
+            "-"
+          ],
+          [
+            "minimap2_index",
+            "oxo-flow-nanoseq:minimap2_index",
+            "conda",
+            "conda_file=envs/minimap2.yaml, conda_file_sha256=sha256:cebcf8410a09f2de5bfc2c99e8995991884a53b1bce12a66adf3b2498e07a92b, conda_env=minimap2",
+            "-"
+          ],
+          [
+            "minimap2_align",
+            "oxo-flow-nanoseq:minimap2_align",
+            "conda",
+            "conda_file=envs/minimap2.yaml, conda_file_sha256=sha256:cebcf8410a09f2de5bfc2c99e8995991884a53b1bce12a66adf3b2498e07a92b, conda_env=minimap2",
+            "-"
+          ],
+          [
+            "samtools_view",
+            "oxo-flow-nanoseq:samtools_view",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:6484caf8826bd4b7fc79a24078c6c7707962c77de4841e2a54155e06bc5f3f1e, conda_env=samtools",
+            "-"
+          ],
+          [
+            "samtools_sort",
+            "oxo-flow-nanoseq:samtools_sort",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:6484caf8826bd4b7fc79a24078c6c7707962c77de4841e2a54155e06bc5f3f1e, conda_env=samtools",
+            "-"
+          ],
+          [
+            "samtools_index",
+            "oxo-flow-nanoseq:samtools_index",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:6484caf8826bd4b7fc79a24078c6c7707962c77de4841e2a54155e06bc5f3f1e, conda_env=samtools",
+            "-"
+          ],
+          [
+            "samtools_stats",
+            "oxo-flow-nanoseq:samtools_stats",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:6484caf8826bd4b7fc79a24078c6c7707962c77de4841e2a54155e06bc5f3f1e, conda_env=samtools",
+            "-"
+          ],
+          [
+            "samtools_idxstats",
+            "oxo-flow-nanoseq:samtools_idxstats",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:6484caf8826bd4b7fc79a24078c6c7707962c77de4841e2a54155e06bc5f3f1e, conda_env=samtools",
+            "-"
+          ],
+          [
+            "samtools_flagstat",
+            "oxo-flow-nanoseq:samtools_flagstat",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:6484caf8826bd4b7fc79a24078c6c7707962c77de4841e2a54155e06bc5f3f1e, conda_env=samtools",
+            "-"
+          ],
+          [
+            "bedtools_genomecov",
+            "oxo-flow-nanoseq:bedtools_genomecov",
+            "conda",
+            "conda_file=envs/bedtools.yaml, conda_file_sha256=sha256:2b8a5eb63c380914a6d286ebfb3eadeeb553cec31b0c72110af59990a1e8995d, conda_env=bedtools",
+            "-"
+          ],
+          [
+            "ucsc_bedgraphtobigwig",
+            "oxo-flow-nanoseq:ucsc_bedgraphtobigwig",
+            "conda",
+            "conda_file=envs/ucsc-bedgraphtobigwig.yaml, conda_file_sha256=sha256:2a5d6f1f888d2320952d7d113f911d729b5e4cf6e9cacef4b270680f59dd3f2c, conda_env=ucsc-bedgraphtobigwig",
+            "-"
+          ],
+          [
+            "dumpsoftwareversions",
+            "oxo-flow-nanoseq:dumpsoftwareversions",
+            "conda",
+            "conda_file=envs/multiqc.yaml, conda_file_sha256=sha256:27950483d3222277c484f33722213a2f5a606691893c4807e09a5088f249890b, conda_env=multiqc",
+            "-"
+          ],
+          [
+            "multiqc",
+            "oxo-flow-nanoseq:multiqc",
+            "conda",
+            "conda_file=envs/multiqc.yaml, conda_file_sha256=sha256:27950483d3222277c484f33722213a2f5a606691893c4807e09a5088f249890b, conda_env=multiqc",
+            "-"
+          ],
+          [
+            "nanolyse",
+            "oxo-flow-nanoseq:nanolyse",
+            "conda",
+            "conda_file=envs/nanolyse.yaml, conda_file_sha256=sha256:1cd6e1954b146db4cab8690e40fdff9a8046078fc151780cd976d031538f7c5e, conda_env=nanolyse",
+            "-"
+          ],
+          [
+            "graphmap2_index",
+            "oxo-flow-nanoseq:graphmap2_index",
+            "conda",
+            "conda_file=envs/graphmap.yaml, conda_file_sha256=sha256:ebda3b78af3e871b4349b523c0bf9d36ead029731631ddc97483cbb16ac8d3a4, conda_env=graphmap",
+            "-"
+          ],
+          [
+            "graphmap2_align",
+            "oxo-flow-nanoseq:graphmap2_align",
+            "conda",
+            "conda_file=envs/graphmap.yaml, conda_file_sha256=sha256:ebda3b78af3e871b4349b523c0bf9d36ead029731631ddc97483cbb16ac8d3a4, conda_env=graphmap",
+            "-"
+          ],
+          [
+            "samtools_sort_index",
+            "oxo-flow-nanoseq:samtools_sort_index",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:6484caf8826bd4b7fc79a24078c6c7707962c77de4841e2a54155e06bc5f3f1e, conda_env=samtools",
+            "-"
+          ],
+          [
+            "bam_rename",
+            "oxo-flow-nanoseq:bam_rename",
+            "conda",
+            "conda_file=envs/sed.yaml, conda_file_sha256=sha256:fafc5a3425aebd68332a9ee8a5a8b2369efa8772f2c777e696cd452b3dfd006d, conda_env=sed",
+            "-"
+          ],
+          [
+            "bedtools_bamtobed",
+            "oxo-flow-nanoseq:bedtools_bamtobed",
+            "conda",
+            "conda_file=envs/bedtools.yaml, conda_file_sha256=sha256:2b8a5eb63c380914a6d286ebfb3eadeeb553cec31b0c72110af59990a1e8995d, conda_env=bedtools",
+            "-"
+          ],
+          [
+            "ucsc_bed12tobigbed",
+            "oxo-flow-nanoseq:ucsc_bed12tobigbed",
+            "conda",
+            "conda_file=envs/ucsc-bedtobigbed.yaml, conda_file_sha256=sha256:66aa4b6e02505bdb1dd27dacdc1dda3a8d51f1277835cd642f74694bbbe8e481, conda_env=ucsc-bedtobigbed",
+            "-"
+          ],
+          [
+            "medaka_variant",
+            "oxo-flow-nanoseq:medaka_variant",
+            "docker",
+            "docker_registry=quay.io, docker=biocontainers/medaka:1.4.4--py38h130def0_0",
+            "-"
+          ],
+          [
+            "medaka_bgzip_vcf",
+            "oxo-flow-nanoseq:medaka_bgzip_vcf",
+            "conda",
+            "conda_file=envs/tabix.yaml, conda_file_sha256=sha256:4801bf4e9c2ee2ef2a6ab39b2245e6a550a2acd0577662a4b0fc75b0c533475f, conda_env=tabix",
+            "-"
+          ],
+          [
+            "medaka_tabix_vcf",
+            "oxo-flow-nanoseq:medaka_tabix_vcf",
+            "conda",
+            "conda_file=envs/tabix.yaml, conda_file_sha256=sha256:4801bf4e9c2ee2ef2a6ab39b2245e6a550a2acd0577662a4b0fc75b0c533475f, conda_env=tabix",
+            "-"
+          ],
+          [
+            "deepvariant",
+            "oxo-flow-nanoseq:deepvariant",
+            "docker",
+            "docker=google/deepvariant:1.4.0",
+            "-"
+          ],
+          [
+            "deepvariant_tabix_vcf",
+            "oxo-flow-nanoseq:deepvariant_tabix_vcf",
+            "conda",
+            "conda_file=envs/tabix.yaml, conda_file_sha256=sha256:4801bf4e9c2ee2ef2a6ab39b2245e6a550a2acd0577662a4b0fc75b0c533475f, conda_env=tabix",
+            "-"
+          ],
+          [
+            "deepvariant_tabix_gvcf",
+            "oxo-flow-nanoseq:deepvariant_tabix_gvcf",
+            "conda",
+            "conda_file=envs/tabix.yaml, conda_file_sha256=sha256:4801bf4e9c2ee2ef2a6ab39b2245e6a550a2acd0577662a4b0fc75b0c533475f, conda_env=tabix",
+            "-"
+          ],
+          [
+            "pepper_margin_deepvariant",
+            "oxo-flow-nanoseq:pepper_margin_deepvariant",
+            "docker",
+            "docker_registry=docker.io, docker=kishwars/pepper_deepvariant:r0.8",
+            "-"
+          ],
+          [
+            "sniffles",
+            "oxo-flow-nanoseq:sniffles",
+            "conda",
+            "conda_file=envs/sniffles.yaml, conda_file_sha256=sha256:8a314edbea96c556daea4eec2ba49cf1972e64bf96d6a7ef73c19ef79b620701, conda_env=sniffles",
+            "-"
+          ],
+          [
+            "sniffles_sort_vcf",
+            "oxo-flow-nanoseq:sniffles_sort_vcf",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:4a25fe95fbf5e9b9d9280325496f69456154338f0b2b0ded20aafe61325e6d2f, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "sniffles_tabix_vcf",
+            "oxo-flow-nanoseq:sniffles_tabix_vcf",
+            "conda",
+            "conda_file=envs/tabix.yaml, conda_file_sha256=sha256:4801bf4e9c2ee2ef2a6ab39b2245e6a550a2acd0577662a4b0fc75b0c533475f, conda_env=tabix",
+            "-"
+          ],
+          [
+            "cutesv",
+            "oxo-flow-nanoseq:cutesv",
+            "conda",
+            "conda_file=envs/cutesv.yaml, conda_file_sha256=sha256:0a92836a7f692969db068f01c889dda9988a4a2a3e42a0627a4ddc10b299826f, conda_env=cutesv",
+            "-"
+          ],
+          [
+            "cutesv_sort_vcf",
+            "oxo-flow-nanoseq:cutesv_sort_vcf",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:4a25fe95fbf5e9b9d9280325496f69456154338f0b2b0ded20aafe61325e6d2f, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "cutesv_tabix_vcf",
+            "oxo-flow-nanoseq:cutesv_tabix_vcf",
+            "conda",
+            "conda_file=envs/tabix.yaml, conda_file_sha256=sha256:4801bf4e9c2ee2ef2a6ab39b2245e6a550a2acd0577662a4b0fc75b0c533475f, conda_env=tabix",
+            "-"
+          ],
+          [
+            "bambu",
+            "oxo-flow-nanoseq:bambu",
+            "conda",
+            "conda_file=envs/bambu.yaml, conda_file_sha256=sha256:744614ac2f0a1ddbb3020f5b36b4450ac600e5bb0724bbd633cf51e4535c087c, conda_env=bambu",
+            "-"
+          ],
+          [
+            "stringtie2",
+            "oxo-flow-nanoseq:stringtie2",
+            "conda",
+            "conda_file=envs/stringtie-2_1_4.yaml, conda_file_sha256=sha256:365ce9c0c699f1e339608fb6977d092849d6be7848593ce21bd04bb7bd4b584b, conda_env=stringtie-2_1_4",
+            "-"
+          ],
+          [
+            "stringtie_merge",
+            "oxo-flow-nanoseq:stringtie_merge",
+            "conda",
+            "conda_file=envs/stringtie-2_2_1.yaml, conda_file_sha256=sha256:6d73bad554929bc46384af72095b1be1eb1c30a5c6882f5beba92f58aeea331e, conda_env=stringtie-2_2_1",
+            "-"
+          ],
+          [
+            "subread_featurecounts",
+            "oxo-flow-nanoseq:subread_featurecounts",
+            "conda",
+            "conda_file=envs/subread.yaml, conda_file_sha256=sha256:2ca4ee819c2a6f96dcf2731eab5c01920279d09e928a146533714d0d6f7018fb, conda_env=subread",
+            "-"
+          ],
+          [
+            "deseq2",
+            "oxo-flow-nanoseq:deseq2",
+            "conda",
+            "conda_file=envs/deseq2.yaml, conda_file_sha256=sha256:d6df1e5096f2eb1d5b9d08a41839650aef6b5606758f69cabdb0e9d859947e2a, conda_env=deseq2",
+            "-"
+          ],
+          [
+            "deseq2_featurecounts",
+            "oxo-flow-nanoseq:deseq2_featurecounts",
+            "conda",
+            "conda_file=envs/deseq2.yaml, conda_file_sha256=sha256:d6df1e5096f2eb1d5b9d08a41839650aef6b5606758f69cabdb0e9d859947e2a, conda_env=deseq2",
+            "-"
+          ],
+          [
+            "dexseq",
+            "oxo-flow-nanoseq:dexseq",
+            "conda",
+            "conda_file=envs/dexseq.yaml, conda_file_sha256=sha256:860ad036075dea993bd6352181001082be03488d2cbca9a834322dacaa3301af, conda_env=dexseq",
+            "-"
+          ],
+          [
+            "dexseq_featurecounts",
+            "oxo-flow-nanoseq:dexseq_featurecounts",
+            "conda",
+            "conda_file=envs/dexseq.yaml, conda_file_sha256=sha256:860ad036075dea993bd6352181001082be03488d2cbca9a834322dacaa3301af, conda_env=dexseq",
+            "-"
+          ],
+          [
+            "nanopolish_index_eventalign",
+            "oxo-flow-nanoseq:nanopolish_index_eventalign",
+            "conda",
+            "conda_file=envs/nanopolish.yaml, conda_file_sha256=sha256:d2802dcab8839cf897c97875d0f9a07afc3eb6bafd1221a3df20a8fa7e07b782, conda_env=nanopolish",
+            "-"
+          ],
+          [
+            "xpore_dataprep",
+            "oxo-flow-nanoseq:xpore_dataprep",
+            "conda",
+            "conda_file=envs/xpore.yaml, conda_file_sha256=sha256:aac36627dd9bf7b81a7b7a5ee19e22e8224266912d926c72d5377038c2afcf89, conda_env=xpore",
+            "-"
+          ],
+          [
+            "xpore_diffmod",
+            "oxo-flow-nanoseq:xpore_diffmod",
+            "conda",
+            "conda_file=envs/xpore.yaml, conda_file_sha256=sha256:aac36627dd9bf7b81a7b7a5ee19e22e8224266912d926c72d5377038c2afcf89, conda_env=xpore",
+            "-"
+          ],
+          [
+            "m6anet_dataprep",
+            "oxo-flow-nanoseq:m6anet_dataprep",
+            "conda",
+            "conda_file=envs/m6anet.yaml, conda_file_sha256=sha256:188767e3eb7edae84bc0e02552941b6f4e878555b15a1e518b709a5cb2ca766f, conda_env=m6anet",
+            "-"
+          ],
+          [
+            "m6anet_inference",
+            "oxo-flow-nanoseq:m6anet_inference",
+            "conda",
+            "conda_file=envs/m6anet.yaml, conda_file_sha256=sha256:188767e3eb7edae84bc0e02552941b6f4e878555b15a1e518b709a5cb2ca766f, conda_env=m6anet",
+            "-"
+          ],
+          [
+            "get_jaffal_ref",
+            "oxo-flow-nanoseq:get_jaffal_ref",
+            "conda",
+            "conda_file=envs/curl.yaml, conda_file_sha256=sha256:98509529941cd635dd9744e8a121cd5f4ae48a67350d55446db717155f383703, conda_env=curl",
+            "-"
+          ],
+          [
+            "jaffal_ref",
+            "oxo-flow-nanoseq:jaffal_ref",
+            "conda",
+            "conda_file=envs/jaffa.yaml, conda_file_sha256=sha256:c1eb9d65b46a716b04705f1c61fa8dbef3b8bd1139a79b5596fee375712db6ad, conda_env=jaffa",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Aggregate Metrics",
+      "id": "aggregate-metrics",
+      "content": {
+        "type": "Text",
+        "text": "Cross-tool sample matrix and custom content from the working directory."
+      },
+      "subsections": [
+        {
+          "title": "Sample Matrix",
+          "id": "aggregate-sample-matrix",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Sample",
+              "flagstat.total_reads",
+              "flagstat.mapped_rate",
+              "flagstat.properly_paired_rate"
+            ],
+            "rows": [
+              [
+                "barcode01",
+                "30",
+                "0.63",
+                "0"
+              ],
+              [
+                "barcode02",
+                "33",
+                "0.67",
+                "0"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Scan Notes",
+          "id": "aggregate-scan-notes",
+          "content": {
+            "type": "Text",
+            "text": "2 files matched known tool patterns but failed to parse"
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-nanoseq/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "ec5dbce423fe2eaee1eebe3dd62af6ad09f60b4b"
+}
