@@ -265,10 +265,10 @@
   },
   "updated": "2026-11-20",
   "repo_head": {
-   "sha": "82c278c597ebba0bc0e230d82c9407746c55f503",
+   "sha": "e4f341e224b7c7a9bb46b82fe7b2dd50a4c8fe38",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-sarek",
@@ -549,10 +549,10 @@
   },
   "updated": "2026-11-20",
   "repo_head": {
-   "sha": "dc8df4fa71bea06ecaa3dcd6c0f4aaab333e9460",
+   "sha": "30c84cc2c8eff580540dab742762931ecb2677a9",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-scrnaseq",
@@ -689,10 +689,10 @@
    "nf-core/gffread + gffread_transcriptome module is present in the upstream tree but unreachable: no include anywhere in workflows/ or subworkflows/ at 4.2.0 (only the modules.json dependency listing)"
   ],
   "repo_head": {
-   "sha": "53f91a2f47992953551583e6da20f39fb4f45dd2",
+   "sha": "f4821210bbdbb4da48765f8e9d3b807034f06ac5",
    "ref": "main"
   },
-  "synced_at": "2026-12-12"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-mag",
@@ -1350,10 +1350,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2282.1"
   },
   "repo_head": {
-   "sha": "8aa0f44f5023a425fb1228ec2ca88dc655cd532c",
+   "sha": "366a873c6e2743efbf04c6d6ee25aa7776f56e40",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-chipseq",
@@ -1528,10 +1528,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2283.1"
   },
   "repo_head": {
-   "sha": "e8636e68464891124cfdc5354790c10cc66f274b",
+   "sha": "973c29bba6dc79b24a745e5d98161763f8a33c0a",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-atacseq",
@@ -1658,10 +1658,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2284.1"
   },
   "repo_head": {
-   "sha": "5e00293423cd4d2ae0a1367d225e9cbed0ef1dd8",
+   "sha": "4a13569a551c6fbfeb5913bf2b7a139bae809770",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-methylseq",
@@ -2058,10 +2058,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2286.1"
   },
   "repo_head": {
-   "sha": "68f3b2c3c40bd75df84a56c881ff2cf7a1e4c948",
+   "sha": "df25182ab996324d20acb2af92277b5b8332fcc0",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-viralrecon",
@@ -2259,10 +2259,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2287.1"
   },
   "repo_head": {
-   "sha": "9e707e8721353f83798a66a0f7a2f6d034351d8f",
+   "sha": "a8985057192004d67452c0a24a269e023c5554e7",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-eager",
@@ -2632,10 +2632,10 @@
    "Snakemake report artifacts — the per-rule caption half IS ported: fastp_pe/fastp_se/pca_*/deseq2 carry `report = \"…\"` annotations (engine 0.17.0+, rendered by the engine's rule-captions report section), translating the StaticText content of upstream workflow/report/fastp.rst, pca.rst, diffexp.rst. The remaining machinery (workflow-level `report:` directive, snakemake --report sphinx HTML book with figures embedded) is Snakemake-specific reporting infrastructure, not analysis logic — covered by the engine-native report (`oxo-flow report`, html/md/pdf) which renders execution state and rule captions natively."
   ],
   "repo_head": {
-   "sha": "df42025363b81fcdd06aa50e2111117b24a5fa7c",
+   "sha": "29073dd4276590068c9b7c35706aff7650f6d72e",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-varlociraptor",
@@ -2935,10 +2935,10 @@
   },
   "updated": "2026-12-12",
   "repo_head": {
-   "sha": "c63db87982ab120a9cd64c772f92ab04385fbbb6",
+   "sha": "942a6dcdc01344dab45da1543a61bdc9612b5980",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-snparcher",
@@ -3820,10 +3820,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2298.1"
   },
   "repo_head": {
-   "sha": "6fc41519b7771452d90d6af7d8cf9bb0e6845e3f",
+   "sha": "bec6e4b24eaee65ce7dba6491e08f2de97e384a3",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-15"
  },
  {
   "name": "oxo-flow-clindet",
@@ -3871,7 +3871,7 @@
    "isofox",
    "bqsr"
   ],
-  "description": "Port of zyllifeworld/clindet in its upstream single-Snakefile form: one entry file, config run_type (wes|wgs|rna) selects the rule tree, and paired vs tumor-only WES is derived PER PAIR from the sample sheet (a pair without a control runs the tumor-only tree — engine wildcard-scoped when predicates). 188 rules: somatic SNV (Mutect2, VarDict, VarScan2, MuSE, HaplotypeCaller) + germline (Strelka2+Manta, CaVEMan); tumor-only callers (Mutect2/HaplotypeCaller/varscan2/Strelka/vardict/lofreq/freebayes); CNV subset (Control-FREEC, Sequenza, ExomeDepth, ASCAT); WGS SV (delly chain incl. germ, svaba, Manta somaticSV); opt-in BQSR; vcf2maf/VEP MAF annotation, region flagging, cancer report, MultiQC; RNA fusion/expression (arriba/TRUST4/isofox). Live-verified per run type on tx-ubuntu (legacy fleet evidence; re-test pending). RNA alternative splicing is excluded (the RNA path remains draft).",
+  "description": "Port of zyllifeworld/clindet in its upstream single-Snakefile form: one entry file, config run_type (wes|wgs|rna) selects the rule tree, and paired vs tumor-only WES is derived PER PAIR from the sample sheet (a pair without a control runs the tumor-only tree — engine wildcard-scoped when predicates). 189 rules: somatic SNV (Mutect2, VarDict, VarScan2, MuSE, HaplotypeCaller) + germline (Strelka2+Manta, CaVEMan); tumor-only callers (Mutect2/HaplotypeCaller/varscan2/Strelka/vardict/lofreq/freebayes); CNV subset (Control-FREEC, Sequenza, ExomeDepth, ASCAT); WGS SV (delly chain incl. germ, svaba, Manta somaticSV); opt-in BQSR; vcf2maf/VEP MAF annotation, region flagging, cancer report, MultiQC; RNA fusion/expression (arriba/TRUST4/isofox). Live-verified per run type on tx-ubuntu (legacy fleet evidence; re-test pending). RNA alternative splicing is excluded (the RNA path remains draft).",
   "scope": [
    "wes (run_type=wes, default): paired WES tree for pairs with a control + tumor-only WES tree for pairs without (fastp, bwa+GATK mapping/markdup, opt-in BQSR, 5 somatic SNV callers, Strelka2/Manta/CaVEMan germline, vcf2maf/VEP MAF, region flagging, cancer report, MultiQC)",
    "wgs (run_type=wgs): WGS metrics, the paired callers with WGS config, delly SV chain (call/filter/to_vcf/germ/delly2bnd), svaba, Manta somaticSV",
@@ -3891,7 +3891,7 @@
    "CNV/SV/QC callers not ported: BIC-seq2 (WES bicseq2.smk + WGS bicseq.smk), esvee (WGS SV/esvee.smk), lumpy (WGS SV/lumpy.smk), sentieon WGS paired caller (WGS SNV/sentieon.smk; the RNA-side sentieon chain is already noted in the port), lancet2 (WES SNV/Lancet2.smk — off-default like the others), moalmanac + split_maf_snp_indel (common case_report.smk — downstream of the excluded facets/ASCAT CNV), orange + bamMetrics WGS report (report/orange.smk — downstream of purple/linx), ngs_bit QC (common qc.smk: 145), summary_softwares version grid (common summary_softwares.smk; the port substitutes conda env versions in MultiQC)",
    "Reference-data/setup rule family (upstream setup/* download_* x19, build_b37_ref / build_hg38_ref / build_bwa_index / build_star_index / rsem_star_index etc.) — the README records the concept (reference-data utilities without a mini fixture, not ported); these rule names are not individually listed upstream-side documents — see the README setup note"
   ],
-  "rule_count": 188,
+  "rule_count": 189,
   "tools": [
    "fastp",
    "bwa (>=0.7.18)",
@@ -3976,10 +3976,10 @@
    }
   ],
   "repo_head": {
-   "sha": "1bf8bcbe4aaba023c7bc45856d2add57a53d0327",
+   "sha": "536b8d13a22b8c2729db4bad9097f58dd790f117",
    "ref": "main"
   },
-  "synced_at": "2026-12-13",
+  "synced_at": "2026-12-15",
   "updated": "2026-12-12"
  },
  {
@@ -4254,10 +4254,10 @@
   "quickstart": "oxo-flow run main.oxoflow",
   "quickstart_note": "Rated ◆ — CI proves `validate` + `dry-run` green with the released engine, but this workflow has **not** run end-to-end on reference data yet. Check the plan before spending compute: `oxo-flow dry-run oxo-flow-erv/main.oxoflow` after fetching the repo (see Installation). Expect rough edges — report them via the issue link in the footer.",
   "repo_head": {
-   "sha": "b3470b8597dfd0c9665b85d67762bbd27389078f",
+   "sha": "5f13a5bbfa5cc4cb5630a83d7abf1d70c60d6f77",
    "ref": "main"
   },
-  "synced_at": "2026-12-14",
+  "synced_at": "2026-12-15",
   "fidelity_md": "Ported at upstream `main@9075e96` (15 commits after the original `main@02ae748`\npin). The three commits after the previous pin — `8c313db` (config/preflight),\n`9dee9fb` (excluded external-counts import) and `9075e96` (docs) — changed no\nported rule. `-O` (upstream `44a6673`), the SQuIRE runtime patch and the\nfour-tool long/QC/subfamily products were already present. The one\noutput-schema gap — the aggregation column was named `group` — is fixed here to\nmatch upstream's `cohort`.\n\nThe 2026-12 review also corrected the ERV family default: five names in the\nsource dictionary have an uncertain RepeatMasker family (`ERV1?` or `ERVL?`),\nso filtering only the four certain families produced 545 subfamilies / 689,691\nloci instead of the canonical 550 / 693,078. The default now passes all six\nfamilies (see Tools table).\n\n| Upstream rule (Snakemake) | oxo-flow rule | Tool (version) | Notes |\n|---|---|---|---|\n| `fastp` | `alignment::fastp_pe` / `fastp_se` | fastp 0.23.4 | same flags; the port splits paired/single-end and gates on `layout` (upstream branches on `fq2`) |\n| `star_align` | `alignment::star_align_pe` / `star_align_se` | STAR 2.7.7a | same flags; upstream pins `--limitBAMsortRAM` (~39 GB), the port passes it only when `star_limit_bam_sort_ram > 0` |\n| `samtools_sort` | `alignment::samtools_sort` | samtools 1.15 | same `sort -m 2G` + index in one rule |\n| `gene_counts` | `alignment::featurecounts_pe` / `featurecounts_se` | subread 2.0.1 | same flags incl. `-O` (upstream `44a6673`; a read counts for every gene it overlaps); `-p` only for paired-end, `-s 0` explicit |\n| `build_locus_gtf` | `annotation::build_locus_gtf` | python 3.10 | six-family filter instead of the 550-name dictionary (see Deviations); one rmsk fragment = one locus |\n| `build_full_locus_map` | `annotation::build_full_locus_map` | python 3.10 | identical |\n| `squire_clean_folder` | `annotation::squire_clean_folder` | python 3.10 | identical clean_folder written from the unfiltered repeat map, not SQuIRE's native `Build` output |\n| `annotation_check` | — | — | diagnostic overlap report over the private provirus GTF; not ported (the port does not depend on that GTF) |\n| `ervmap_import` | `ervmap::ervmap_normalize` | python 3.10 | port computes ERVmap instead of importing; same normalized provirus table with subfamily |\n| `ervmap_provirus_map` | `annotation::ervmap_annotate` | python 3.10 | max-overlap assignment to rmsk fragments instead of the private `int_model` catalog |\n| — (new) | `annotation::ervmap_bed_sorted` | bedtools 2.31.1 | contig-name guard + BED sort into BAM order |\n| `telescope_assign` | `telescope::telescope_assign` | telescope 1.0.3 + samtools 1.18 | identical command; `--attribute` is not passed (its default `locus` equals `gene_id`) |\n| `tetranscripts_locus` | `tetranscripts::tetranscripts_count` | TEtranscripts 2.2.3 | identical command |\n| `squire_count` | `squire::squire_count` | SQuIRE 0.9.9.92 | same `Count` call on `annotation/squire_clean`; conda instead of the container; `squire_patch` mirrors the shipped upstream patch (`6adb30e`) |\n| `aggregate_shard` + `aggregate_expression` | `aggregate::aggregate_sample` + `merge_aggregate` | python 3.10 | port shards per sample (finer than the upstream per-cohort shard), then merges; both write the upstream `cohort` column |\n| `export_standard` | — | — | excluded; upstream writes seven standard CSVs (including `telescope_subf_standard.csv`, `73fbced`), while the unified long table is the deliverable here; its telescope subfamily rows already carry the same sums |\n| `merge_gene_counts` / `compute_gene_factors` | — | — | excluded; gene counts stay per sample. Upstream's per-cohort median-ratio factors (`3a153c2`) belong to this excluded layer |\n| `import_external_gene_counts` | — | — | excluded (precomputed cohort matrices are out of scope). Upstream `9dee9fb` makes the importer fail on an unparseable cell; that hardening is not ported because this workflow ships no importer and never reads an external matrix |\n| `squire_map` | — | — | excluded (would rebuild a STAR index per sample) |\n| `rule all` | — (DAG targets) | — | every output above is a default target of the chained DAG |",
   "coverage": "Refreshed to upstream main@9075e96: the three commits since the previous pin changed no ported rule (config/preflight, the excluded external-counts importer, and docs). The audit also corrected the ERV family default so the canonical 693,078 loci / 550 subfamilies are reproduced (the four certain families alone give 689,691/545; the five ERV1?/ERVL? dictionary subfamilies are now included). 22 rules; validate/lint/dry-run green and the test suite passes, including a family-filter regression test. Rating remains Dry-run verified: no fidelity attestation or surface-bound live evidence exists for this port yet.",
   "updated": "2026-12-14"
@@ -4472,9 +4472,9 @@
   "quickstart_note": "Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheets). Dry-run validates the DAG without compute; committed `tests/` parse and cross-check the shipped workflow fragments and pixi environments.",
   "compute": "up to 22 threads / 64 GB per rule (ascat_paired); 16 threads / 64 GB for bwa_mem2, star_align, scrna_count and ampliconsuite; whole-cohort runs need the full WGS/WES + RNA FASTQ set and GB-to-TB scratch under .oxo-flow/",
   "repo_head": {
-   "sha": "76198da2463c51bb2e00ff29656dbffe07319238",
+   "sha": "24532e0595dd153d2d3483fbbe2c8f7448ed51b2",
    "ref": "main"
   },
-  "synced_at": "2026-12-13"
+  "synced_at": "2026-12-15"
  }
 ]
