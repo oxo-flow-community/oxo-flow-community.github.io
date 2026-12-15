@@ -8,7 +8,7 @@ description: "circRNA detection: four callers with ensemble aggregation — a ox
 <h1>circRNA detection: four callers with ensemble aggregation</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-circrna" data-rating-coverage="full-line">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">circrna</span><span class="ox-tag">ciriquant</span><span class="ox-tag">circexplorer2</span><span class="ox-tag">find-circ</span><span class="ox-tag">circrna-finder</span><span class="ox-tag">ensemble</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-circrna" data-fleet-mode="full"></div>
-<p class="ox-desc">Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of calls supported by at least two methods. Indexes and conda environments are built automatically on first run from a single reference_dir; samples are auto-discovered from raw/ with no CSV.</p>
+<p class="ox-desc">Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of calls supported by at least two distinct methods. Indexes and conda environments are built automatically on first run from a single reference_dir; samples are auto-discovered from raw/ with no CSV.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-circrna" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:WangLabCSU/oxo-flow-circrna -j 16</code></div>
 </div>
@@ -21,7 +21,7 @@ description: "circRNA detection: four callers with ensemble aggregation — a ox
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Original</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">transcriptomics</span></div>
-<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@13660b0</code></span></div>
+<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@bec6e4b</code></span></div>
 <div class="ox-kv"><span class="k">Added</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2298.1"><code>10.48546/workflowhub.workflow.2298.1</code></a></span></div>
@@ -31,7 +31,7 @@ description: "circRNA detection: four callers with ensemble aggregation — a ox
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -64,7 +64,7 @@ Set `reference_dir` in `circrna.oxoflow` and place FASTQ pairs in `raw/`; indexe
 
 **Engine.** oxo-flow >= 0.12.0
 
-**Toolchain.** conda envs — one per tool (envs/*.yaml, most tools version-pinned)
+**Toolchain.** conda envs — one per tool (envs/*.yaml, tool versions pinned)
 
 **Requirements.**
 
@@ -120,7 +120,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-circrna.svg?v=f2a8884590" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-circrna.svg?v=f2a8884590" alt="oxo-flow-circrna pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-circrna — Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of calls supported by at least two methods.</p>
+<p class="ox-dag-caption">figure · oxo-flow-circrna — Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of calls supported by at least two distinct methods.</p>
 
 </div>
 </details>
@@ -148,6 +148,16 @@ Native oxo-flow design — no upstream port: steps implemented by this workflow 
 **Excluded**
 
 - none
+
+## Live-test profile
+
+Live evidence covers the default-parameters path on the shipped synthetic fixtures. On this minimal kit CIRIquant's CIRI2 statistical filters report zero junctions (completed step, empty BED) and find_circ detects the synthetic circle while the other callers report zero; the 2-method ensemble therefore writes an empty dataset matrix rather than failing, mirroring upstream channel semantics. A crashed caller still fails its rule.
+
+**Not exercised by the live run**
+
+- full-scale RNA-seq caller behaviour (CIRIquant statistical filters are designed for full-scale data)
+
+Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-circrna/blob/e7d72bd0cd288fd284ca983c73a92cf51535d447/README.md#test).
 
 ## Links
 

@@ -38,7 +38,10 @@ rendered here. These are **operational** run results. A pass becomes the
 ✔ **live-tested** rating only when surface-bound evidence is published to the
 fleet store (the site repository's `evidence` branch) and accepted for the
 current surface — so
-this pass count and the rating count can differ. `fail` rows carry the failing
+this pass count and the rating count can differ. What a live-tested rating
+covered — fixture/profile overrides and branches the live run did not exercise
+— is recorded in each pipeline entry's **Live-test profile** on its catalog
+page. `fail` rows carry the failing
 rule and the engine's own root cause — the same signal the triage loop
 consumes. Raw snapshot:
 <a href="https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/bench/bench.json">bench/bench.json</a>.

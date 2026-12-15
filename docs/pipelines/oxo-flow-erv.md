@@ -32,7 +32,7 @@ description: ERV / transposable-element quantification with four tools on one an
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 
 ## Run it
@@ -324,6 +324,18 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - export_standard
 - squire_map
 - annotation_check
+
+## Live-test profile
+
+A full default-config paired-end live run on 2026-12-15 (engine 0.35.1, bench-slurm cluster profile) succeeded: 37 rules resolved, 29 Slurm jobs, exit 0; both fixture cohorts passed all four quantification tools (ERVmap, Telescope, TEtranscripts, SQuIRE with squire_patch=on), featureCounts and aggregation. The run predates the squire_read_length=100 fixture read-length change, so the bench will re-test the new surface once merged.
+
+**Not exercised by the live run**
+
+- single-end branch (layout=se; validate/lint/dry-run verified, not live-run)
+- hg38-scale resources (synthetic fixture only; QC flags are LOW_COUNTS)
+- current surface re-verification after the fixture read-length change (the 2026-12-15 run predates it)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/84d86df067bcb283aa880910e29039a1d0d74132/README.md#verification).
 
 ## Fidelity
 

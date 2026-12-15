@@ -27,7 +27,8 @@ DERIVED_FIELDS = (
 )
 EDITORIAL_FIELDS = (
     "domain", "tags", "created", "coverage", "quickstart", "quickstart_note",
-    "fidelity_md", "compute", "flow_views", "workflowhub", "not_applicable",
+    "live_profile", "fidelity_md", "compute", "flow_views", "workflowhub",
+    "not_applicable",
 )
 IDENTITY_FIELDS = ("name", "title", "description", "origin", "repo_url")
 

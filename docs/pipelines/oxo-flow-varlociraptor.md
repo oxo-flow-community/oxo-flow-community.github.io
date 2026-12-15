@@ -34,7 +34,7 @@ description: Small and structural variant calling with Varlociraptor — a snake
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -74,11 +74,11 @@ Needs reference data — see Requirements; preview with `oxo-flow dry-run oxo-fl
 
 **Requirements.**
 
-- paired-end FASTQ reads at reads_dir/<sample>_1.fastq.gz / _2.fastq.gz; sample cohort declared in [[sample_groups]] (one group = one tumor sample); fixtures bundled for dry-run
-- reference data: downloaded automatically into resources/ — GRCh38 primary assembly FASTA (Ensembl release 111) + .fai/.dict, Ensembl release 111 GTF, VEP cache and plugins (release 111), REVEL scores, Ensembl known-variants VCFs, HPRC v1.1 human pangenome graph
-- compute: up to 64 CPUs / 32 GB per rule (freebayes candidates 48 threads — upstream 96, scaled; vg giraffe 64 threads; samtools sort 16 threads/32G; Varlociraptor call 8G; consensus/bam-name sorting 16 threads/64G when the gated branches are on)
-- tools: conda envs with pinned versions (envs/*.yaml, one env per tool pin set); conda/mamba required at runtime
-- disk: multi-GB reference downloads under resources/ (pangenome graph, VEP cache, known-variants VCFs) plus results/ for BAMs, BCFs, tables and reports
+- paired-end FASTQ reads at reads_dir/SRR702070_1.fastq.gz / reads_dir/SRR702070_2.fastq.gz — the current port freezes sample id SRR702070 and group name SRR702070_group in rule paths (see README for the rename sweep); [[sample_groups]] declares that one tumor sample group and its calling metadata; fixtures bundled for dry-run
+- reference data: downloaded automatically into resources/ by default — GRCh38 primary assembly FASTA (Ensembl release 111) + .fai/.dict, Ensembl release 111 GTF, VEP cache and plugins (release 111), REVEL scores, Ensembl known-variants VCFs, HPRC v1.1 human pangenome graph; offline/air-gapped hosts can stage them under BENCH_HOME/refdata/ and pass skip_ref_downloads=true, skip_pangenome_autoindex=true (pre-built Giraffe indexes), delly_excluded_regions and datavzrd_spells_dir — see README
+- compute: up to 24 threads / 32 GB per rule on the default path (freebayes candidate calling 24 threads — upstream 96 parallel jobs stay literal; vg giraffe mapping and pangenome autoindex 24 threads; samtools sort 16 threads/32G; Varlociraptor calling 8G; consensus/bam-name sorting 16 threads/64G when the gated branches are on)
+- tools: conda envs with pinned versions (envs/*.yaml, one env per tool pin set); conda/mamba required at runtime; envs/vep.yaml pins ensembl-vep 115.2 with the Ensembl release 111 cache/plugins (upstream v6.13.1 wrapper pairing)
+- disk: tens of GB of reference downloads under resources/ (~44 GB compressed / ~50 GB unpacked: pangenome graph, VEP cache, known-variants VCFs; plus ~46 GB for pre-built pangenome Giraffe indexes) and results/ for BAMs, BCFs, tables and reports
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -487,6 +487,24 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - annotate_umis (upstream mapping.smk:77, UMI branch via umi_tools group) and splitncigarreads (upstream mapping.smk:173, RNA-datatype branch in get_recalibrate_quality_input) — now ported as gated rules (mapping.oxoflow): config.umi_read (empty default = UMI flow off, mirroring an empty upstream samples.tsv column) and config.datatype = "rna" (default "dna" keeps the DNA path). The remaining datatype branches of the upstream samples.tsv columns (e.g. long-read datatypes) stay unported — the port models DNA/RNA short-read data only.
 - upstream testcase.smk debug module (`gather_observations` + `testcase`: varlociraptor call --testcase-prefix/--testcase-locus mode, results/testcases/) — now ported as the gated testcase.oxoflow module (config.testcase_activate + config.testcase_locus; opt-in like upstream, no rule-all consumer). (The upstream `bcf_to_vcf_gz`, `vg2svg` and `only_alignment` tools have no consumers/producers in the upstream tree at the pinned tag — dead tools, intentionally not ported)
 - taxonomic profiling with ganon2 (upstream v6.13.0: workflow/rules/taxonomic_profiling.smk, the ganon 2.4.4 env, plot/postprocess scripts and the taxonomy schema section) — not ported; this optional branch is deferred. The same upstream commit also changed the gated trimming rules from Snakemake temp() to pipe() outputs and added vegafusion/vl-convert-python to envs/pystats.yaml for the ganon plot. oxo-flow has no Snakemake pipe() output equivalent (its `pipe = true` stages remote inputs), so the trimmed-FASTQ pipe optimization is engine-inapplicable and the port's gated fastp rules keep regular outputs; the pystats additions ride with the deferred ganon plot.
+
+## Live-test profile
+
+The published live bench run (2026-12-15, oxo-flow 0.35.1, exit 0) covered the default path with offline-staged references supplied through operator profile overrides: 80/80 scheduled rules (88 default-path rules minus the reference-download and pangenome-autoindex rules gated off by the profile). No gated branch module or non-default caller mode was active, so no live-parity claim is made for those branches.
+
+**Profile overrides**
+
+- --arg skip_ref_downloads=true
+- --arg skip_pangenome_autoindex=true
+- --arg delly_excluded_regions=… (staged local TSV)
+- --arg datavzrd_spells_dir=… (staged local spells tree)
+
+**Not exercised by the live run**
+
+- reference downloads and pangenome autoindex (gated off by the offline profile; index outputs pre-staged)
+- gated branch modules and opt-in modes (fusions, target_regions, umi_read, datatype=rna, consensus_activate, sample_swaps_activate, calling_atomize, non-default caller flags)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-varlociraptor/blob/f3b271766803ad53438d616492cedc238487fe8c/README.md#offline--air-gapped-deployment-bench-profile).
 
 ## Fidelity
 

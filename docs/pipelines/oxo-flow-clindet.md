@@ -1,6 +1,6 @@
 ---
 title: "Cancer genome & transcriptome analysis (WES/WGS/RNA, single entry): somatic+germline+CNV+SV calling, MAF annotation, case report"
-description: "Cancer genome & transcriptome analysis (WES/WGS/RNA, single entry): somatic+germline+CNV+SV calling, MAF annotation, case report — a snakemake workflow in cancer genomics, 188 rules, 18 tools; run notes and fleet evidence included."
+description: "Cancer genome & transcriptome analysis (WES/WGS/RNA, single entry): somatic+germline+CNV+SV calling, MAF annotation, case report — a snakemake workflow in cancer genomics, 189 rules, 20 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-clindet</span></div>
 <div class="ox-detail-cols">
@@ -8,7 +8,7 @@ description: "Cancer genome & transcriptome analysis (WES/WGS/RNA, single entry)
 <h1>Cancer genome &amp; transcriptome analysis (WES/WGS/RNA, single entry): somatic+germline+CNV+SV calling, MAF annotation, case report</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-clindet">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">wes</span><span class="ox-tag">wgs</span><span class="ox-tag">rna</span><span class="ox-tag">somatic</span><span class="ox-tag">germline</span><span class="ox-tag">cnv</span><span class="ox-tag ox-more-item">sv</span><span class="ox-tag ox-more-item">unpaired</span><span class="ox-tag ox-more-item">tumor-only</span><span class="ox-tag ox-more-item">maf</span><span class="ox-tag ox-more-item">vep</span><span class="ox-tag ox-more-item">vcf2maf</span><span class="ox-tag ox-more-item">mutect2</span><span class="ox-tag ox-more-item">vardict</span><span class="ox-tag ox-more-item">varscan2</span><span class="ox-tag ox-more-item">muse</span><span class="ox-tag ox-more-item">strelka2</span><span class="ox-tag ox-more-item">caveman</span><span class="ox-tag ox-more-item">delly</span><span class="ox-tag ox-more-item">svaba</span><span class="ox-tag ox-more-item">manta</span><span class="ox-tag ox-more-item">control-freec</span><span class="ox-tag ox-more-item">sequenza</span><span class="ox-tag ox-more-item">exomedepth</span><span class="ox-tag ox-more-item">ascat</span><span class="ox-tag ox-more-item">arriba</span><span class="ox-tag ox-more-item">trust4</span><span class="ox-tag ox-more-item">isofox</span><span class="ox-tag ox-more-item">bqsr</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+23</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-clindet" data-fleet-mode="full"></div>
-<p class="ox-desc">Port of zyllifeworld/clindet in its upstream single-Snakefile form: one entry file, config run_type (wes|wgs|rna) selects the rule tree, and paired vs tumor-only WES is derived PER PAIR from the sample sheet (a pair without a control runs the tumor-only tree — engine wildcard-scoped when predicates). 188 rules: somatic SNV (Mutect2, VarDict, VarScan2, MuSE, HaplotypeCaller) + germline (Strelka2+Manta, CaVEMan); tumor-only callers (Mutect2/HaplotypeCaller/varscan2/Strelka/vardict/lofreq/freebayes); CNV subset (Control-FREEC, Sequenza, ExomeDepth, ASCAT); WGS SV (delly chain incl. germ, svaba, Manta somaticSV); opt-in BQSR; vcf2maf/VEP MAF annotation, region flagging, cancer report, MultiQC; RNA fusion/expression (arriba/TRUST4/isofox). Live-verified per run type on tx-ubuntu (legacy fleet evidence; re-test pending). RNA alternative splicing is excluded (the RNA path remains draft).</p>
+<p class="ox-desc">Port of zyllifeworld/clindet in its upstream single-Snakefile form: one entry file, config run_type (wes|wgs|rna) selects the rule tree, and paired vs tumor-only WES is derived PER PAIR from the sample sheet (a pair without a control runs the tumor-only tree — engine wildcard-scoped when predicates). 189 rules: somatic SNV (Mutect2, VarDict, VarScan2, MuSE, HaplotypeCaller) + germline (Strelka2+Manta, CaVEMan); tumor-only callers (Mutect2/HaplotypeCaller/varscan2/Strelka/vardict/lofreq/freebayes); CNV subset (Control-FREEC, Sequenza, ExomeDepth, ASCAT); WGS SV (delly chain incl. germ, svaba, Manta somaticSV); opt-in BQSR; vcf2maf/VEP MAF annotation, region flagging, cancer report, MultiQC; RNA fusion/expression (arriba/TRUST4/isofox). Default WES paired + tumor-only passed the community bench on 2026-12-15 (oxo-flow 0.35.1, 67 rules, exit 0) with --arg skip_caveman=true and the default vep_cache_ready=false, so CaVEMan and the VEP/MAF/case-report tail are gated off; WGS and RNA paths carry legacy tx-ubuntu live evidence only. RNA alternative splicing is excluded (the RNA path remains draft).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-clindet" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:WangLabCSU/oxo-flow-clindet</code></div>
 </div>
@@ -16,7 +16,7 @@ description: "Cancer genome & transcriptome analysis (WES/WGS/RNA, single entry)
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-clindet" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">188</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">189</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 30 threads / 10 GB per rule">up to 30 threads / 10 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -27,13 +27,13 @@ description: "Cancer genome & transcriptome analysis (WES/WGS/RNA, single entry)
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2299.1"><code>10.48546/workflowhub.workflow.2299.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="bwa (&gt;=0.7.18)">bwa (&gt;=0.7.18)</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="gatk4 4.6.2.0 (container)">gatk4 4.6.2.0 (container)</span><span class="tchip ox-more-item" title="bcftools &gt;=1.22">bcftools &gt;=1.22</span><span class="tchip ox-more-item" title="bgzip">bgzip</span><span class="tchip ox-more-item" title="tabix">tabix</span><span class="tchip ox-more-item" title="varscan 2.4.6">varscan 2.4.6</span><span class="tchip ox-more-item" title="vardict-java 1.8.3 (container)">vardict-java 1.8.3 (container)</span><span class="tchip ox-more-item" title="muse 2.1.2 (container)">muse 2.1.2 (container)</span><span class="tchip ox-more-item" title="strelka2">strelka2</span><span class="tchip ox-more-item" title="manta">manta</span><span class="tchip ox-more-item" title="caveman 1.15.3 (container)">caveman 1.15.3 (container)</span><span class="tchip ox-more-item" title="vcf2maf 1.6.22">vcf2maf 1.6.22</span><span class="tchip ox-more-item" title="ensembl-vep 114.2">ensembl-vep 114.2</span><span class="tchip ox-more-item" title="libboost 1.85.0">libboost 1.85.0</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="R &gt;= 4.4 (knitr, data.table, gpgr via post-deploy)">R &gt;= 4.4 (knitr, data.table, gpgr via post-deploy)</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+16</button></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastp">fastp</span><span class="tchip" title="bwa (&gt;=0.7.18)">bwa (&gt;=0.7.18)</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="gatk4 4.6.2.0 (envs/gatk4.yaml; Singularity for opt-in BQSR and WGS/RNA rules)">gatk4 4.6.2.0 (envs/gatk4.yaml; Singularity for opt-in BQSR and WGS/RNA rules)</span><span class="tchip ox-more-item" title="bcftools &gt;=1.22">bcftools &gt;=1.22</span><span class="tchip ox-more-item" title="bgzip">bgzip</span><span class="tchip ox-more-item" title="tabix">tabix</span><span class="tchip ox-more-item" title="varscan 2.4.6">varscan 2.4.6</span><span class="tchip ox-more-item" title="vardict-java 1.8.3 (envs/vardict.yaml; Singularity for WGS/RNA rules)">vardict-java 1.8.3 (envs/vardict.yaml; Singularity for WGS/RNA rules)</span><span class="tchip ox-more-item" title="muse 2.1.2 (envs/muse.yaml; Singularity for WGS rules)">muse 2.1.2 (envs/muse.yaml; Singularity for WGS rules)</span><span class="tchip ox-more-item" title="lofreq 2.1.5 (envs/lofreq.yaml)">lofreq 2.1.5 (envs/lofreq.yaml)</span><span class="tchip ox-more-item" title="freebayes 1.3.9 (envs/freebayes.yaml)">freebayes 1.3.9 (envs/freebayes.yaml)</span><span class="tchip ox-more-item" title="strelka2">strelka2</span><span class="tchip ox-more-item" title="manta">manta</span><span class="tchip ox-more-item" title="caveman 1.15.3 (Singularity/Docker image)">caveman 1.15.3 (Singularity/Docker image)</span><span class="tchip ox-more-item" title="vcf2maf 1.6.22">vcf2maf 1.6.22</span><span class="tchip ox-more-item" title="ensembl-vep 114.2">ensembl-vep 114.2</span><span class="tchip ox-more-item" title="libboost 1.85.0">libboost 1.85.0</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="R &gt;= 4.4 (knitr, data.table, gpgr via post-deploy)">R &gt;= 4.4 (knitr, data.table, gpgr via post-deploy)</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+18</button></div></div>
 <p class="cmd">$ oxo-flow pull gh:WangLabCSU/oxo-flow-clindet</p>
 </div>
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -73,14 +73,16 @@ Needs clinical sequencing inputs — see Requirements.
 
 **Engine.** oxo-flow >= 0.16.0
 
-**Toolchain.** conda envs (envs/*.yaml) + pinned Singularity/Docker containers for GATK, VarDict, MuSE, CaVEMan; VEP cache installed via the clindet_vep env post-deploy
+**Toolchain.** conda envs (envs/*.yaml) for default WES paths (gatk4, vardict, muse, lofreq, freebayes, varscan, strelka2, manta, clindet_vep); pinned Singularity/Docker images for CaVEMan and off-path/opt-in rules (BQSR, WGS/RNA caller rules, arriba, delly, svaba); VEP cache installed via the clindet_vep env post-deploy
 
 **Requirements.**
 
 - Reference data: genome FASTA + .fai + .dict, target BED, dbSNP / Mills indels / gnomAD VCFs (paths in [config])
 - BWA index of the reference FASTA and tabix indexes for the annotation VCFs
 - VEP cache (GRCh38, version 110) at the configured vep_data path
-- Compute: up to 30 threads / 10 GB per rule
+- Compute: up to 24 threads / 10 GB per rule; GATK/Picard rules create per-rule scratch dirs under ${TMPDIR:-/tmp}, so point TMPDIR at a large local disk for production runs
+- Network only for the optional TRUST4 reference bootstrap (pinned v1.1.5 commit 54967e39; pre-stage trust4 refs offline) and initial conda/container downloads
+- Community bench boundary: default WES runs with --arg skip_caveman=true and vep_cache_ready=false (67 rules; CaVEMan and the VEP/MAF/case-report tail are gated off)
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -554,16 +556,200 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **In scope**
 
-- wes (run_type=wes, default): paired WES tree for pairs with a control + tumor-only WES tree for pairs without (fastp, bwa+GATK mapping/markdup, opt-in BQSR, 5 somatic SNV callers, Strelka2/Manta/CaVEMan germline, vcf2maf/VEP MAF, region flagging, cancer report, MultiQC)
-- wgs (run_type=wgs): WGS metrics, the paired callers with WGS config, delly SV chain (call/filter/to_vcf/germ/delly2bnd), svaba, Manta somaticSV
-- rna (run_type=rna): arriba/TRUST4/isofox fusion + expression default stages (quant rules targetable)
-- CNV (paired, cnv_enabled gate): freec_config/call/plot (Control-FREEC), sequenza bam2seqz/binning/call, ExomeDepth, ASCAT + purity/ploidy extraction
-- Non-human reference parity: GRCh37/38 + non-human config keys
+- ASCAT_EXTRACT_PURITYPLOIDY
+- CM_call
+- CM_cnv
+- CM_flag
+- CM_germ_flag
+- CNA_ASCAT
+- CNA_exomedepth
+- M2_SNC
+- M2_SNC_wgs
+- M2_ST
+- M2_ST_wgs
+- M2_contam
+- M2_contam_wgs
+- M2_filter
+- M2_filter_unpaired
+- M2_filter_unpaired_rna
+- M2_filter_wgs
+- RSEM_sort_genome
+- STAR_1_pass
+- STAR_arriba_map
+- STAR_isofox_map
+- STAR_mut_map
+- SV_delly
+- SV_delly_filter_somatic
+- SV_delly_germ
+- SV_delly_sample_tsv
+- SV_delly_to_vcf
+- SV_sansa_anno_svaba
+- SV_sansa_annodelly
+- SV_svaba
+- SV_svanno_svaba
+- SplitNCigarReads
+- TRUST4_TBCR
+- all
+- all_cnv
+- all_sv
+- all_unpaired
+- all_unpaired_maf
+- all_vcf
+- apply_base_quality_recalibration_normal
+- apply_base_quality_recalibration_tumor
+- apply_base_quality_recalibration_tumor_unpaired
+- arriba_draw
+- arriba_fusion
+- bam_flagstat_normal
+- bam_flagstat_tumor
+- bed_to_interval_list
+- cal_exp_RSEM
+- call_config_strelka
+- call_config_strelka_wgs
+- call_strelka_manta_germline
+- call_strelka_manta_wgs
+- call_strelka_somatic_manta
+- call_strelka_somatic_manta_wgs
+- call_variants_HaplotypeCaller
+- call_variants_HaplotypeCaller_rna
+- call_variants_HaplotypeCaller_wgs
+- combined_multiqc
+- combined_multiqc_prep_multiqc_data
+- delly2bnd
+- delly_filter
+- fastp_normal_sample
+- fastp_trim
+- fastp_tumor_sample
+- fastp_tumor_sample_unpaired
+- flag_mutation_pairead_maf
+- freec_call_paired
+- freec_config
+- isofox_call
+- kallisto
+- link_bam
+- lofreq_call_up
+- lofreq_norm_filter
+- lofreq_somatic_unpaired
+- make_region_bed_list
+- map_reads_normal
+- map_reads_tumor
+- map_reads_tumor_unpaired
+- mark_duplicates_normal
+- mark_duplicates_tumor
+- mark_duplicates_tumor_unpaired
+- merge_paired_germ_maf
+- merge_paired_germ_maf_no_caveman
+- merge_paired_maf
+- merge_paired_vcf
+- merge_rna_maf
+- merge_strelka_manta
+- merge_strelka_manta_wgs
+- merge_strelka_somatic_manta
+- merge_strelka_somatic_manta_wgs
+- merge_unpaired_maf
+- merge_unpaired_vcf
+- muse_call
+- muse_call_wgs
+- muse_sump
+- muse_sump_wgs
+- mutect2
+- mutect2_call
+- mutect2_wgs
+- norm_filter_HaplotypeCaller
+- norm_filter_freebayes
+- picard_collect_wes_normal
+- picard_collect_wes_tumor
+- picard_collect_wgs_normal
+- picard_collect_wgs_tumor
+- picard_flength_wgs_normal
+- picard_flength_wgs_tumor
+- plot_freec
+- prep_multiqc_data
+- prep_multiqc_data_tumor_only
+- prep_multiqc_data_wgs
+- recal_link_normal
+- recal_link_tumor
+- recal_link_tumor_unpaired
+- recalibrate_base_qualities_normal
+- recalibrate_base_qualities_tumor
+- recalibrate_base_qualities_tumor_unpaired
+- run_cancer_report
+- salmon
+- sequenza_bam2seqz
+- sequenza_call
+- sequenza_seqz_binning
+- unpair_lofreq_filter
+- unpaired_call_config_strelka
+- unpaired_call_config_strelka_rna
+- unpaired_call_strelka_manta
+- unpaired_call_strelka_manta_rna
+- unpaired_call_variants_HaplotypeCaller
+- unpaired_filter_vardict
+- unpaired_filter_vardict_rna
+- unpaired_freebayes
+- unpaired_freebayes_rna
+- unpaired_mutect2_call
+- unpaired_strelka_filter
+- unpaired_strelka_filter_rna
+- unpaired_vardict_single_mode
+- unpaired_vardict_single_mode_rna
+- vardict_filter_somatic
+- vardict_filter_somatic_wgs
+- vardict_paired_mode
+- vardict_paired_mode_wgs
+- vardict_wgs_bed_wgs
+- varscan2_call
+- varscan2_call_unpaired_indel
+- varscan2_call_unpaired_indel_rna
+- varscan2_call_unpaired_snp
+- varscan2_call_unpaired_snp_rna
+- varscan2_call_wgs
+- varscan2_filter_indel
+- varscan2_filter_snp
+- varscan2_merge_somatic
+- varscan2_merge_somatic_wgs
+- varscan2_merge_unpaired
+- varscan2_merge_unpaired_rna
+- varscan2_mpileup
+- varscan2_mpileup_unpaired
+- varscan2_mpileup_unpaired_rna
+- varscan2_mpileup_wgs
+- varscan2_processSomatic
+- varscan2_processSomatic_wgs
+- varscan2_som_filter
+- varscan2_som_filter_wgs
+- vcf2maf_HaplotypeCaller
+- vcf2maf_Mutect2
+- vcf2maf_germ_caveman
+- vcf2maf_germ_strelkamanta
+- vcf2maf_muse
+- vcf2maf_rna_HaplotypeCaller
+- vcf2maf_rna_Mutect2
+- vcf2maf_rna_freebayes
+- vcf2maf_rna_lofreq
+- vcf2maf_rna_vardict
+- vcf2maf_rna_varscan2
+- vcf2maf_unpaired_HaplotypeCaller
+- vcf2maf_unpaired_Mutect2
+- vcf2maf_unpaired_freebayes
+- vcf2maf_unpaired_lofreq
+- vcf2maf_unpaired_strelka
+- vcf2maf_unpaired_vardict
+- vcf2maf_unpaired_varscan2
+- vcf2maf_vardict
+- vcf2maf_varscan2
+- vcf_norm_HaplotypeCaller
+- vcf_norm_Mutect2
+- vcf_norm_germline_caveman
+- vcf_norm_germline_strelkamanta
+- vcf_norm_muse
+- vcf_norm_vardict
+- vcf_norm_varscan2
 
 **Excluded**
 
 - RNA alternative splicing (upstream 360c81d6: workflow/RNA/rules/splicing.smk + envs/spladder.yaml + scripts/detect_strandness.py and select_suppa_fields.py + the RNA mapping single-end/layout refactor): STAR_splice_map, splicing_salmon_quant, splicing_detect_strandness, splicing_read_length, splicing_rmats (rMATS), splicing_majiq_ini/build/psi + splicing_voila_modulize/tsv (MAJIQ/Voila), splicing_suppa2_events/tpm/suppa2, splicing_spladder — MAJIQ needs an academic license and a custom Singularity image, the other callers need splicing transcriptome/event references not shipped in the mini fixture, and live RNA testing is out of scope; the ported RNA path stays draft
-- CNV: purple/amber/cobalt/FACETS — HMF/Sanger custom containers (hmftools.sif, facets-suite image) + multi-GB hmf_pipeline_resources / snp-pileup PoN trees built via the upstream pull_zenodo run type; unpaired CNV (freec/purple) also not ported — the ported CNV gate is paired-only; the conda-portable subset freec/sequenza/exomedepth/ASCAT IS ported and was live-verified (legacy evidence)
+- CNV: purple/amber/cobalt/FACETS — HMF/Sanger custom containers (hmftools.sif, facets-suite image) + multi-GB hmf_pipeline_resources / snp-pileup PoN trees built via the upstream pull_zenodo run type; unpaired CNV (freec/purple) also not ported — the ported CNV gate is paired-only; the conda-portable subset freec/sequenza/exomedepth/ASCAT IS ported and was live-verified in the legacy tx-ubuntu campaign (not re-tested on the current bench)
 - CNV: SM_check / CNA_ABSOLUTE_GISTIC / CNA_Battenberg — marked 'for future development' upstream (workflow/WES/rules/rtm/paired/CNV.smk comment); ABSOLUTE/GISTIC2 are Broad tools without conda packages (same family: WGS ASCAT_GISTIC), Battenberg needs the cgpbattenberg sif + 1000G impute reference data
 - SV: gridss/BRASS/linx/igcaller/jasmine — upstream custom sifs (gridss 2.13.2, brass634, linx, jasminesv) or hardcoded local software paths (/public/ClinicalExam/...) plus Sanger/HMF reference trees (the merge chain continues into SV_merge_final — bcftools filter SUPP>=2); delly/svaba/Manta ARE ported
 - unpaired-mode callers beyond the seven portable ones (note: some of these tools do have paired variants upstream — pindel cgppindel PI_ggz, deepvariant WES/WGS SNV/DeepVariant.smk, sage — the exclusion covers their custom containers either way) (sage/deepvariant/pindel/octopus/UnifiedGeniTyper — custom containers) + WGS Battenberg/ecDNA/VirusScan (custom containers + resource trees)
@@ -578,6 +764,27 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - sansa-annotation (SV_sansa_*) + svaba svanno — gated on an upstream sansa config absent from the mini test (svanno additionally needs the GTF, empty in the mini test)
 - telomerecat — marked 'departed' upstream (workflow/WGS/rules/mapping.smk)
 - WES rules/filtering.smk select_calls / hard_filter_calls / recalibrate_calls / merge_calls — upstream dead chain (the `results/genotyped/all.vcf.gz` input has no producer in the tree), so nothing to port
+
+## Live-test profile
+
+Published bench evidence (2026-12-15, oxo-flow 0.35.1, exit 0) covers the default WES paired + tumor-only tree only: 67 rules with skip_caveman=true and the shipped default vep_cache_ready=false. CaVEMan (CM_*), the VEP/vcf2maf/MAF/case-report tail, opt-in BQSR/CNV and the WGS/RNA trees are not exercised by that run; the WGS/RNA trees carry legacy evidence only.
+
+**Profile overrides**
+
+- --arg skip_caveman=true
+- vep_cache_ready=false (shipped default)
+- recal_bqsr=false (default; opt-in off)
+- cnv_enabled=false (default; opt-in off)
+
+**Not exercised by the live run**
+
+- CaVEMan branch (CM_*; default skip_caveman=false needs Docker/Singularity)
+- VEP / vcf2maf / MAF merge / region flagging / cancer-report tail (gated off at vep_cache_ready=false)
+- opt-in BQSR (recal_bqsr=true)
+- opt-in CNV (cnv_enabled=true)
+- WGS tree (run_type=wgs) and RNA tree (run_type=rna); legacy evidence only
+
+Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-clindet/blob/1890a5e3ef3de22d537e70750059ebd038627a03/README.md#live-verification).
 
 ## Fidelity
 

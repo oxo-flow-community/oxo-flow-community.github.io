@@ -8,7 +8,7 @@ description: "Region set and gene set enrichment: LOLA, GREAT, pycisTarget and G
 <h1>Region set and gene set enrichment: LOLA, GREAT, pycisTarget and GSEA</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-enrichment" data-rating-coverage="default-path">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">region-enrichment</span><span class="ox-tag">gene-set-enrichment</span><span class="ox-tag">LOLA</span><span class="ox-tag">GREAT</span><span class="ox-tag">pycisTarget</span><span class="ox-tag">RcisTarget</span><span class="ox-tag ox-more-item">GSEApy</span><span class="ox-tag ox-more-item">GSEA</span><span class="ox-tag ox-more-item">ORA</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-enrichment" data-fleet-mode="full"></div>
-<p class="ox-desc">Run a complete region set and gene set enrichment analysis on your own data: region overlap enrichment (LOLA), genomic region enrichment of annotated terms (rGREAT), region TFBS motif enrichment (pycisTarget), gene TFBS motif enrichment (RcisTarget), and gene over-representation analysis (ORA) and preranked GSEA (GSEApy). Every tool applies its own multiple-test correction; the workflow produces per-set enrichment plots, per-group summary plots, and reproducibility exports (configs/ and envs/). Official port of epigen/enrichment_analysis v3.0.1 with tool versions and commands pinned to the source.</p>
+<p class="ox-desc">Run the region set and gene set enrichment analysis (LOLA, rGREAT, pycisTarget, RcisTarget, GSEApy ORA and preranked GSEA) on the bundled Corces demo dataset. The default rule graph is static blocks for the demo&#x27;s two feature-set groups (ATAC, RNA) and databases (Azimuth_2023, Reactome, LOLACore): feature-set paths inside those group slots come from [config] in main.oxoflow, while different groups or additional databases require editing the module blocks; config/annotation.csv is exported for reproducibility but is not read to build the DAG. Every tool applies its own multiple-test correction; the workflow produces per-set enrichment plots, per-group summary plots, and reproducibility exports (configs/ and envs/). Official port of epigen/enrichment_analysis v3.0.1 with tool versions and commands pinned to the source.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-enrichment" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-enrichment</code></div>
 </div>
@@ -33,7 +33,7 @@ description: "Region set and gene set enrichment: LOLA, GREAT, pycisTarget and G
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -68,17 +68,18 @@ Needs ATAC peak / BAM inputs — see Requirements.
 
 **Engine.** oxo-flow >= 0.17.0 (report annotations; older engines ignore them; main.oxoflow declares min_version 0.11.0)
 
-**Toolchain.** conda envs — pinned (conda/mamba at runtime; five environments declared in main.oxoflow, exact pins from upstream)
+**Toolchain.** conda envs — pinned (conda/mamba at runtime; five environments declared in main.oxoflow, exact version pins: upstream pins plus pinned live-path additions)
 
 **Requirements.**
 
-- annotation.csv declaring each feature set (region set or ranked gene set), its path, background, and group
-- region BED files, one per region set, plus a background BED (hg38)
-- ranked gene list CSVs, one per gene set (gene, score columns)
-- gene-set databases for GSEApy ORA: Azimuth_2023.json and ReactomePathways.gmt
-- LOLA region database for the genome of interest (e.g. LOLACore hg38)
-- pycisTarget cisTarget rankings (.feather) and motif annotation table
-- RcisTarget gene-motif rankings (.feather) and motif-to-TF annotation table (optional; both empty by default)
+- static-block scope: groups ATAC/RNA and databases Azimuth_2023/Reactome/LOLACore are baked into modules/*.oxoflow rule names, paths and commands; [config] keys in main.oxoflow drive feature-set paths/lists within those slots; changing groups or adding databases requires editing the module blocks (see README Adapting to your own data)
+- config/annotation.csv is exported for reproducibility (annot_export) but is not read to build the DAG; update it alongside [config] for a faithful export
+- region BED files, one per region set, plus a background BED (hg38), declared by [config] region_beds/region_sets/all_region_sets/background_name
+- ranked gene list CSVs, one per gene set (gene, score columns), declared by [config] rnk_dir/rnk_sets
+- gene-set databases for GSEApy ORA: Azimuth_2023.json and ReactomePathways.gmt (db_Azimuth_2023, db_Reactome)
+- LOLA region database for the genome of interest (e.g. LOLACore hg38; lola_db_LOLACore; label LOLACore is fixed)
+- pycisTarget cisTarget rankings (.feather) and motif annotation table (optional; both empty by default; output label hg38_screen_v10clust is fixed)
+- RcisTarget gene-motif rankings (.feather) and motif-to-TF annotation table (optional; both empty by default; output label hg38_500bp_up_100bp_down_v10clust is fixed)
 - compute: up to 10 CPUs and 32 GB RAM per rule (defaults: 1 thread / 32 GB per rule; pycisTarget uses 10 threads as upstream)
 - disk: modest — enrichment tables, per-set plots, and pycisTarget HDF5 outputs (a few GB)
 
@@ -639,7 +640,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-enrichment.svg?v=ea393d6ef1" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-enrichment.svg?v=ea393d6ef1" alt="oxo-flow-enrichment pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-enrichment — Run a complete region set and gene set enrichment analysis on your own data: region overlap enrichment (LOLA), genomic region enrichment of annotated terms (rGREAT), region TFBS motif enrichment (pycisTarget), gene TFBS motif enrichment (RcisTarget), and gene over-representation analysis (ORA) and preranked GSEA (GSEApy).</p>
+<p class="ox-dag-caption">figure · oxo-flow-enrichment — Run the region set and gene set enrichment analysis (LOLA, rGREAT, pycisTarget, RcisTarget, GSEApy ORA and preranked GSEA) on the bundled Corces demo dataset.</p>
 
 </div>
 </details>
@@ -705,6 +706,18 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 
 - note: the anticipated names liftover/enrichr/gost/single_region_mode do not exist in v3.0.1 (Enrichr appears only as a commented-out reference in gene_ORA_GSEApy.py and a database-source comment in config.yaml)
+
+## Live-test profile
+
+Live evidence covers the default-path configuration on the bundled Corces demo data: static rule blocks for the ATAC/RNA groups and Azimuth_2023/Reactome/LOLACore databases. pycisTarget and RcisTarget rules are skipped by default because their user-provided databases are empty; they run only when those config keys are set.
+
+**Not exercised by the live run**
+
+- pycisTarget rules (user-provided DBs empty by default)
+- RcisTarget rules (rankings/motif annotation empty by default)
+- data beyond the static ATAC/RNA demo groups and databases (requires module edits)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-enrichment/blob/64338e74a6369da0109cdfd1d6b5a6977e2b1261/README.md).
 
 ## Fidelity
 

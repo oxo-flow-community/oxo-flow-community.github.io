@@ -34,7 +34,7 @@ description: "RNA-seq: alignment, quantification and QC — a nextflow workflow 
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -659,7 +659,26 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- none
+- chain-wide per-sample min_trimmed_reads drop (alignment, quantification and downstream steps remain scheduled for samples below the threshold; only the fastqc_filtered_* QC rules gate on reads_count >= config.min_trimmed_reads, see README fidelity row 5)
+- auto strandedness inference without a metadata_file column (no Salmon --libType A inference run; auto/empty cells fall back to config.strandedness, see README fidelity row 1)
+- --use_gpu_ribodetector flag (the port always runs ribodetector_cpu, see README fidelity row 29)
+- contaminant_screening_input = unmapped (upstream STAR Unmapped.out reads; the port reads post-trim reads via contaminant_screening_input = trimmed, see README fidelity row 30)
+
+## Live-test profile
+
+The live bench profile supplies a pre-built STAR index through the star_index config key (the workflow's [[references]] STAR builder only builds from the shipped fixture paths; real-data runs pre-build the index). The shipped default strandedness is unstranded, unlike upstream nf-core/rnaseq's automatic inference (auto): strand-specific libraries need strandedness=forward|reverse or a metadata_file strandedness column. The 2026-11-20/21 re-port to upstream 3.28.0 is validate/lint/dry-run green; historical live-verified runs (2026-08-27, engine 0.15.0) predate that re-port and the badge rests at Verified until the bench re-confirms.
+
+**Profile overrides**
+
+- star_index=… (pre-built STAR index directory supplied by the bench profile)
+
+**Not exercised by the live run**
+
+- upstream auto strandedness inference without a metadata_file column (auto/empty falls back to config.strandedness)
+- gated branches off by default: UMI, pseudo-alignment (salmon/kallisto), RSEM/HISAT2/bowtie2_salmon, rRNA-removal variants, contaminant screening
+- current 3.28.0 surface live re-verification (historical live runs predate the re-port)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/bfa76cb48533042a12f925f2da792e24b3571973/README.md#running-on-your-own-data).
 
 ## Fidelity
 

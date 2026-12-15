@@ -33,7 +33,7 @@ description: Paired-end RNA-seq alignment and four-caller alternative-splicing a
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -322,6 +322,22 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **Excluded**
 
 - none
+
+## Live-test profile
+
+The live run uses the shipped 75 bp synthetic fixture kit with the fixture read-length override; the operator profile supplies staged local reference paths for the run. read_len keeps the upstream default 150 for PE150 real data, and real-data runs need GRCh38 + GENCODE v34 references in [config] (STAR/Salmon indexes, GTF/GFF3, SUPPA2 events).
+
+**Profile overrides**
+
+- --arg read_len=75
+- staged local reference paths supplied via the operator profile
+
+**Not exercised by the live run**
+
+- upstream PE150 read length (read_len=150 default)
+- real GRCh38 + GENCODE v34 reference kit beyond the shipped fixture paths
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-tcasia/blob/0e6e54308ea8ed93e572baf885df4063589b010c/README.md#3-requirements).
 
 ## Fidelity
 

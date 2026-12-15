@@ -298,3 +298,64 @@ def test_bench_accessibility_and_noscript_copy():
     assert "Live test results table" not in js
     assert "catalog status table needs JavaScript" in status
     assert "bench/bench.json" in status
+
+
+def test_live_profile_discloses_verified_configuration():
+    import json
+    registry = {entry["name"]: entry for entry in json.loads(
+        pathlib.Path("data/pipelines.json").read_text())}
+    affected = {
+        "oxo-flow-ampliseq", "oxo-flow-atacseq", "oxo-flow-clindet",
+        "oxo-flow-sarek", "oxo-flow-nanoseq", "oxo-flow-tcasia",
+        "oxo-flow-varlociraptor", "oxo-flow-viralrecon", "oxo-flow-rnaseq",
+        "oxo-flow-rnaseq-star-deseq2", "oxo-flow-genome-tracks",
+        "oxo-flow-snparcher", "oxo-flow-erv",
+    }
+    assert affected <= set(registry)
+    for name in sorted(affected):
+        lp = registry[name].get("live_profile")
+        assert isinstance(lp, dict), name
+        assert lp.get("summary"), name
+        page = pathlib.Path(f"docs/pipelines/{name}.md").read_text()
+        assert "## Live-test profile" in page, name
+        assert '<a href="#live-test-profile">Live profile</a>' in page, name
+        assert ("**Profile overrides**" in page
+                or "**Not exercised by the live run**" in page), name
+        assert "workflow repository README" in page, name
+    # Pages without a profile must not advertise the tab.
+    plain = pathlib.Path("docs/pipelines/oxo-flow-immune-repertoire.md").read_text()
+    assert "## Live-test profile" not in plain
+    assert "#live-test-profile" not in plain
+
+
+def test_live_profile_validator_rejects_bad_shapes():
+    from scripts.generate import _validate_live_profile
+    bad = [
+        "text",
+        {},
+        {"summary": ""},
+        {"summary": "ok", "overrides": "not-a-list"},
+        {"summary": "ok", "not_verified": [""]},
+        {"summary": "ok", "source": ""},
+        {"summary": "ok", "unknown": []},
+    ]
+    for value in bad:
+        try:
+            _validate_live_profile({"name": "x", "live_profile": value})
+        except SystemExit:
+            pass
+        else:
+            raise AssertionError(f"accepted bad live_profile: {value!r}")
+    _validate_live_profile({"name": "x", "live_profile": {
+        "summary": "ok", "overrides": ["a"], "not_verified": ["b"],
+        "source": "README.md#test"}})
+
+
+def test_live_profile_is_documented_with_the_rating():
+    live = pathlib.Path("docs/about/live-testing.md").read_text()
+    assert "What a live verdict covers" in live
+    assert "Live-test profile" in live and "live_profile" in live
+    for path in ("docs/about/curation.md", "docs/about/bench-fleet.md",
+                 "docs/about/workflow-repo-spec.md", "docs/about/architecture.md",
+                 "docs/status.md"):
+        assert "Live-test profile" in pathlib.Path(path).read_text(), path

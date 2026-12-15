@@ -1,6 +1,6 @@
 ---
 title: "Genome browser tracks: coverage, gene plots and UCSC hub"
-description: "Genome browser tracks: coverage, gene plots and UCSC hub — a snakemake workflow in genomics, 16 rules, 6 tools; run notes and fleet evidence included."
+description: "Genome browser tracks: coverage, gene plots and UCSC hub — a snakemake workflow in genomics, 17 rules, 6 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-genome-tracks</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "Genome browser tracks: coverage, gene plots and UCSC hub — a sna
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-genome-tracks" data-rating-style="text" data-rating-coverage="default-path">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">16</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">17</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 4 CPUs / 4 GB per rule (opt-in igv_report: 8 GB)">up to 4 CPUs / 4 GB per rule (opt-in igv_report: 8 GB)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -33,7 +33,7 @@ description: "Genome browser tracks: coverage, gene plots and UCSC hub — a sna
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -77,9 +77,9 @@ Lightweight; `--samples first:1` keeps the first run small.
 - gene list CSV with gene_region,ymax columns (gene_list; gene symbols or chr:start-end regions)
 - 12-column genome BED for gene annotation (genome_bed, e.g. ref.bed.gz); no genome FASTA or annotation GTF required
 - single-cell samples (optional): one CB-tagged BAM per sc sample at <sc_bam_dir>/<sc_id>.bam + a 2-column barcode TSV (barcode<TAB>group, no header) at <sc_metadata>/<sc_id>.tsv; group values of TSV col 2 must be declared in config.sc_groups and [[values]] sc_group
-- compute: up to 4 CPUs / 4 GB per rule (samtools merge, bamCoverage and sinto filterbarcodes at threads=4/4000M); helper rules need 1 CPU / 1 GB; igv_report is fixed at the upstream 8000 MB minimum
+- compute: up to 4 CPUs / 4 GB per rule (samtools merge, bamCoverage and sinto filterbarcodes at threads=4/4000M); helper rules and the per-group split_sc_bam publisher need 1 CPU / 1 GB; igv_report is fixed at the upstream 8000 MB minimum
 - conda/mamba to build the pinned environments (samtools 1.19.2, deepTools 3.5.5, pyGenomeTracks 3.8, python 3.10.13, gtracks 1.12.6, sinto 0.10.0; igv-reports 1.14.1 / python 3.8 / pysam 0.22.0 for the opt-in IGV report); helper rules need only a system python3
-- disk: results/ for merged BAMs, bigWigs, track plots, the UCSC hub and the IGV report
+- disk: results/ for merged BAMs, bigWigs, track plots, the UCSC hub, single-cell split staging (sc_sinto/) and the IGV report
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -268,6 +268,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - annotate_genes
 - plot_tracks
 - ucsc_hub
+- split_sc_bam_sinto
 - split_sc_bam
 - merge_sc_bams
 - coverage_sc
@@ -283,6 +284,18 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **Excluded**
 
 - none
+
+## Live-test profile
+
+Live evidence covers the shipped-fixture default path and the original single-stage single-cell chain (split_sc_bam -> merge_sc_bams -> coverage_sc) live-run on 2026-08-23. The race-fix two-stage split now in the workflow (split_sc_bam_sinto -> split_sc_bam) is validate/lint/dry-run/debug verified on oxo-flow 0.35.1 (2026-12-16) but has not been live-run yet. plot_tracks, igv_report and env_export are gated off by default and not live-covered.
+
+**Not exercised by the live run**
+
+- current two-stage single-cell split (split_sc_bam_sinto -> split_sc_bam); pending a live run
+- plot_tracks (gated off by default; needs gene-named bigWigs)
+- igv_report (opt-in off by default) and env_export rules (opt-in off by default)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-genome-tracks/blob/7df183ac3523bd79871361abf45f85b1dffaa89f/README.md#test).
 
 ## Fidelity
 

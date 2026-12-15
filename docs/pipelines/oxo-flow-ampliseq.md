@@ -34,7 +34,7 @@ description: "Amplicon sequencing (16S/ITS): DADA2 denoising, taxonomy assignmen
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -589,6 +589,25 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - nanopore: nanopore sequencing branch — absent from the 2.18.0 baseline (grep-verified; only docs/usage.md mentioned Nanopore re ITSxRust long reads); upstream introduced a nanopore/Savont branch in 3.0.0 (#1026), not ported (README: Declined 3.x deltas)
 - syncom: synthetic community controls branch (params.syncom) — absent from the 2.18.0 codebase (grep-verified)
 - PIGZ_UNCOMPRESS / UNTAR — internal decompression details of the ported `qiime2_preptax` (qza download path); not user-facing gaps
+
+## Live-test profile
+
+The offline bench profile gates off the taxonomy and QIIME2 layers; the live run exercises the default path through DADA2 denoising, the ASV table, the read-tracking summary and MultiQC. The historical live-verified run (default path, 25/25 rules) predates the 2026-11-18 re-port to upstream 3.1.0, so the badge rests at Verified until the bench re-confirms the current surface.
+
+**Profile overrides**
+
+- --arg skip_taxonomy=true
+- --arg skip_dada_taxonomy=true
+- run_qiime2=false (shipped default)
+
+**Not exercised by the live run**
+
+- download_taxonomy_db (figshare reference download; requires network)
+- format_taxonomy (reference database reformatting)
+- dada2_taxonomy and dada2_taxonomy_its (assignTaxonomy + addSpecies, including chunked taxonomy)
+- all QIIME2 rules (qiime2_inasv, qiime2_intax, qiime2_barplot, ...)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-ampliseq/blob/9b95ea5cabd18e635e27a218363d93f7cdf7e338/README.md#live-test-scope-and-offline-profile).
 
 ## Fidelity
 

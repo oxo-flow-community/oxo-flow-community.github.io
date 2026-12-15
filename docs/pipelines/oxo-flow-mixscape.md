@@ -33,7 +33,7 @@ description: Pooled CRISPR perturbation analysis with Seurat Mixscape — a snak
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -282,6 +282,21 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - scdna — verified at v2.0.3 (sha bcf72d5): zero references anywhere in the repo; single-cell DNA is a different MrBiomics recipe domain, not a mixscape_seurat module
 - normalization — verified at v2.0.3 (sha bcf72d5): no QC/normalization/integration rule; the input contract is a processed Seurat object (upstream delegates processing to epigen/scrnaseq_processing_seurat). The in-script NormalizeData fallbacks inside mixscape.R/visualize.R ARE ported
 - differential_test — verified at v2.0.3 (sha bcf72d5): no DE rule; per-gene DE runs inside Seurat::RunMixscape (config min_de_genes/lfc_th, both ported); separate downstream DE module is epigen/dea_seurat
+
+## Live-test profile
+
+Live evidence covers the default-parameters main execution path on the bundled Seurat fixture objects. The fixtures are tiny genuine Seurat objects generated with Seurat 5.4.0 while the workflow rules pin r-seurat 4.4.0; the port default antibody_capture is empty (disabled) because the fixtures carry no CITE-seq assay, whereas the upstream default is AB.
+
+**Profile overrides**
+
+- antibody_capture="" (shipped default; upstream default is AB)
+
+**Not exercised by the live run**
+
+- antibody-expression violin plots (need a CITE-seq AB assay and antibody_capture=AB)
+- upstream r-seurat 4.4.0 fixture generation (bundled fixtures were generated with Seurat 5.4.0)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mixscape/blob/bf47e85fab69d6b66321935276e840483158e324/README.md#fidelity).
 
 ## Fidelity
 

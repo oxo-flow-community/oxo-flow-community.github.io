@@ -33,7 +33,7 @@ description: "Nanopore long-read: demultiplexing, QC and alignment — a nextflo
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -453,6 +453,24 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 
 - note: committee scope mentions Dorado demultiplex + pycoQC QC; nanoseq 3.1.0 actually uses qcat + NanoPlot/FastQC — port follows the real source
+
+## Live-test profile
+
+The live bench runs the default protocol=DNA path on the shipped 60-read barcoded fixture with fixture-profile overrides. The fusion branch (JAFFAL, cDNA/directRNA only) is gated off on the DNA path and not live-covered; the upstream-faithful qcat Auto + EPI2ME path is not exercised by the barcode-only fixture (no nanopore adapter). Earlier live evidence covered call_variants (medaka), SV callers and NanoLyse; cDNA/directRNA quantification is tool-execution verified only because the fixture reads lie off the annotated region.
+
+**Profile overrides**
+
+- --arg barcode_kit=RBK001
+- --arg qcat_simple=true
+- --arg skip_fusion_analysis=true
+
+**Not exercised by the live run**
+
+- fusion branch (JAFFAL; cDNA/directRNA path)
+- upstream-faithful qcat Auto + EPI2ME adapter path
+- cDNA/directRNA quantification (bambu/stringtie2) full pass; tool-execution verified only
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-nanoseq/blob/ec5dbce423fe2eaee1eebe3dd62af6ad09f60b4b/README.md#test).
 
 ## Fidelity
 

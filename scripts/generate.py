@@ -142,6 +142,7 @@ def validate(pipelines: list[dict]) -> None:
         if missing:
             raise SystemExit(f"registry entry '{p.get('name', '?')}' missing: {', '.join(missing)}")
         _validate_quickstart(p)
+        _validate_live_profile(p)
         # Copyable commands derive the gh: owner from repo_url (gh_slug) —
         # fail at validate time, not as a 404 in the reader's shell.
         gh_slug(p)
@@ -211,6 +212,48 @@ def _validate_quickstart(p: dict) -> None:
                 f"registry entry '{name}': quickstart references '{wf}' but the "
                 f"staging repo has none (present: {present or 'none'})"
             )
+
+
+LIVE_PROFILE_KEYS = {"summary", "overrides", "not_verified", "source"}
+
+
+def _validate_live_profile(p: dict) -> None:
+    """Optional live-profile disclosure: what the live run actually covered.
+
+    Kept structured so the page can render profile overrides and branches
+    not exercised by the live run separately from the free-form coverage
+    evidence. Shape-only validation keeps prose grounded in the workflow
+    repository README while rejecting typos and non-list values.
+    """
+    name = p.get("name", "?")
+    lp = p.get("live_profile")
+    if lp is None:
+        return
+    if not isinstance(lp, dict):
+        raise SystemExit(f"registry entry '{name}': live_profile must be an object")
+    unknown = sorted(set(lp) - LIVE_PROFILE_KEYS)
+    if unknown:
+        raise SystemExit(
+            f"registry entry '{name}': live_profile has unknown keys: {unknown}"
+        )
+    if not isinstance(lp.get("summary"), str) or not lp["summary"].strip():
+        raise SystemExit(
+            f"registry entry '{name}': live_profile.summary must be a non-empty string"
+        )
+    for field in ("overrides", "not_verified"):
+        value = lp.get(field, [])
+        if not isinstance(value, list) or not all(
+            isinstance(item, str) and item.strip() for item in value
+        ):
+            raise SystemExit(
+                f"registry entry '{name}': live_profile.{field} must be a list "
+                "of non-empty strings"
+            )
+    source = lp.get("source")
+    if source is not None and not (isinstance(source, str) and source.strip()):
+        raise SystemExit(
+            f"registry entry '{name}': live_profile.source must be a non-empty string"
+        )
 
 
 def emit_js(pipelines: list[dict]) -> None:
@@ -741,6 +784,36 @@ def fidelity_links(markdown: str | None, repo_url: str | None) -> str:
                   lambda m: f"]({repo_url}#{m.group(1)})", markdown)
 
 
+def live_profile_section(p: dict) -> list[str]:
+    """Render the optional live-test profile block: what the live run
+    actually covered, which profile/fixture overrides it used, and what it
+    did not exercise. Keeps a live-verified badge honest about the
+    configuration behind it."""
+    lp = p.get("live_profile")
+    if not lp:
+        return []
+    parts = ["", "## Live-test profile", "", (lp.get("summary") or "").strip()]
+    overrides = lp.get("overrides") or []
+    if overrides:
+        parts += ["", "**Profile overrides**", ""]
+        parts += [f"- {item}" for item in overrides]
+    not_verified = lp.get("not_verified") or []
+    if not_verified:
+        parts += ["", "**Not exercised by the live run**", ""]
+        parts += [f"- {item}" for item in not_verified]
+    source = (lp.get("source") or "").strip()
+    repo = (p.get("repo_url") or "").rstrip("/")
+    if source and repo:
+        sha = (p.get("repo_head") or {}).get("sha")
+        path, _, anchor = source.partition("#")
+        base = f"{repo}/blob/{sha}/{path}" if sha else f"{repo}/blob/main/{path}"
+        url = f"{base}#{anchor}" if anchor else base
+        parts += ["", f"Source: [workflow repository README]({url})."]
+    elif repo:
+        parts += ["", f"Source: [workflow repository]({repo})."]
+    return parts
+
+
 def make_page(p: dict, configs: dict) -> str:
     src = p.get("source") or {}
     scope = "\n".join(f"- {s}" for s in p.get("scope", []))
@@ -755,6 +828,7 @@ def make_page(p: dict, configs: dict) -> str:
     # semantic card, so no tab ever links to an unrendered heading.
     cfg = configs.get(p["name"], {})
     has_scope = bool(p.get("scope") or p.get("excluded"))
+    has_live_profile = bool(p.get("live_profile"))
     self_sourced = p.get("origin") == "original" and (
         not src or src.get("url") == p.get("repo_url"))
     has_semantic = (
@@ -787,7 +861,7 @@ def make_page(p: dict, configs: dict) -> str:
         "</div>",
         "</div>",
         "",
-        section_tabs(p, has_scope, bool(fidelity), has_semantic,
+        section_tabs(p, has_scope, has_live_profile, bool(fidelity), has_semantic,
                      bool(cfg.get("config")), has_graph),
         "",
         *semantic_card(p),
@@ -840,6 +914,7 @@ def make_page(p: dict, configs: dict) -> str:
             "",
             not_applicable,
         ]
+    parts += live_profile_section(p)
     if fidelity:
         parts += ["", "## Fidelity", "", fidelity]
     cov = (p.get("coverage") or "").strip()
@@ -974,8 +1049,9 @@ def semantic_card(p: dict) -> list[str]:
     ]
 
 
-def section_tabs(p: dict, has_scope: bool, has_fidelity: bool,
-                 has_semantic: bool, has_params: bool, has_graph: bool) -> str:
+def section_tabs(p: dict, has_scope: bool, has_live_profile: bool,
+                 has_fidelity: bool, has_semantic: bool, has_params: bool,
+                 has_graph: bool) -> str:
     """genomeqc-style pipeline sub-navigation: sticky anchor tabs for the
     page's own sections (Introduction → Usage → Parameters → …).
 
@@ -998,6 +1074,8 @@ def section_tabs(p: dict, has_scope: bool, has_fidelity: bool,
         anchors.append(("#workflow-graph", "Workflow graph"))
     if has_scope:
         anchors.append(("#scope", "Scope"))
+    if has_live_profile:
+        anchors.append(("#live-test-profile", "Live profile"))
     if has_fidelity:
         anchors.append(("#fidelity", "Fidelity"))
     items = "".join(f'<a href="{h}">{t}</a>' for h, t in anchors)

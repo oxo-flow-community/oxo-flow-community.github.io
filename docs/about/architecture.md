@@ -52,7 +52,7 @@ upstream source repos                     oxo-flow engine releases
 | Layer | Lives in | Owns | Is it authoritative? |
 |---|---|---|---|
 | Repository facts | each workflow repo's `metadata.json` | title, description, origin, source pin, scope, tools, rule count, installation, license | Facts only; synced into the registry under an allowlist |
-| Curation | `data/pipelines.json` | domain, tags, created date, quickstart, coverage, review notes | Human-maintained; the registry is the catalog's editorial surface |
+| Curation | `data/pipelines.json` | domain, tags, created date, quickstart, coverage, Live-test profile, review notes | Human-maintained; the registry is the catalog's editorial surface |
 | Attestation | `data/attestations.json` | maintainer/author role, review type, approved rating, reviewed commit, **surface hash** | Human evidence, valid only for the surface it reviewed |
 | Engine pin | `data/engine-compat.json` | the deterministic engine version a workflow is verified against | Ops override; the fleet uses the latest release otherwise |
 | Live evidence | site `evidence` branch, `evidence/<repo>/evidence/live/` | end-to-end run result, engine, commit, date, report SHA-256 | Machine evidence, valid only for the matching surface |

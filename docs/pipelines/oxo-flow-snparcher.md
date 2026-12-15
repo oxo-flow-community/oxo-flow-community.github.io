@@ -34,7 +34,7 @@ description: "Variant calling for non-model organisms: trimming, alignment, per-
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -506,6 +506,18 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - structural_variants — no such step in upstream v2.2
 - parabricks — every rule runs with --nv GPU passthrough (workflow/rules/parabricks.smk); not portable: NVIDIA Parabricks is a commercial GPU-licensed accelerator (EULA cannot be enforced in an open distribution) and the oxo-flow docker backend has no --nv support
 - sentieon — not portable: Sentieon is proprietary software gated on a SENTIEON_LICENSE server (config/config.yaml sentieon section); it cannot be distributed or license-verified in an open conda-portable toolchain
+
+## Live-test profile
+
+The README Live verification section records focused live runs on gated branches and QC gates (external-gVCF cohort, bcftools caller, interval scatter, v2.3.1 qc_plink --grm-maf floor, temp-sweep gate). The default plan runs the same 12 rules the port has always run: mark_duplicates and joint_genotyping default off (upstream defaults true), and the remaining optional branches are gated off. Historical full live-verified bench runs predate the 2026-12-14 v2.3.1 refresh, so the badge rests at Verified.
+
+**Not exercised by the live run**
+
+- default-off branches: mark_duplicates, joint_genotyping_enabled, generate_filtered_vcf, callable_sites_enabled, modules_postprocess_enabled, modules_qc_enabled, intervals_enabled
+- DeepVariant branch (variant_tool=deepvariant; needs a docker backend)
+- current v2.3.1 surface full live re-verification (historical live bench runs predate the refresh)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-snparcher/blob/ecb64a13fdd74186655e2474267654344bba758c/README.md#live-verification).
 
 ## Fidelity
 

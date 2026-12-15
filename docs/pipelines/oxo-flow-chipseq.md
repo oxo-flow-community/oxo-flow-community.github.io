@@ -34,7 +34,7 @@ description: "ChIP-seq: peak calling, QC and differential analysis — a nextflo
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -587,6 +587,19 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - UMITOOLS_EXTRACT / umi_extract — with_umi is hardcoded to false in chipseq.nf (dead branch at 2.1.0; the parameter does not exist in nextflow.config)
 - prepare_genome / samplesheet_check — compressed-reference GUNZIP + UNTAR/UNTARFILES convenience (bwa/bowtie2/star index tarballs + chromap index tarball), GFFREAD (GFF3 -> GTF) and samplesheet validation/staging (Nextflow plumbing; the port consumes pre-built plain reference files). The index/chrom-sizes generation steps are ported as gated rules: GTF2BED (make_gene_bed), GENOME_BLACKLIST_REGIONS (make_blacklist_regions), CUSTOM_GETCHROMSIZES (make_chrom_sizes), BWA_INDEX (make_bwa_index), BOWTIE2_BUILD (make_bowtie2_index), CHROMAP_INDEX (make_chromap_index) and STAR_GENOMEGENERATE (make_star_index)
 - save_reference / save_trimmed / save_unaligned publish branches — the port always keeps intermediates (behaves as save_align_intermeds=true); upstream 2.1.0 has no save_mapped / save_tracks params. save_macs_pileup is ported (conditional pileup .bdg publication in both macs3 rules)
+
+## Live-test profile
+
+Live evidence covers the default configuration (aligner=bwa, paired-end, narrow_peak=false broad peaks, single-antibody) on the shipped fixtures. Alternative aligners (bowtie2/chromap/star), narrow-peak mode, the gated reference/QC/consensus branches and the optional multi-antibody mode (profiles/multi_antibody.toml) are not part of the default live evidence.
+
+**Not exercised by the live run**
+
+- alternative aligners (aligner=bowtie2|chromap|star)
+- narrow_peak=true branch
+- gated branches off by default
+- multi-antibody mode (profiles/multi_antibody.toml)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/0ead9ec1547f5b11f4904194c1c2460ba8c17bb2/README.md#fidelity).
 
 ## Fidelity
 

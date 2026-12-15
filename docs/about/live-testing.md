@@ -124,6 +124,30 @@ Gated steps are verified separately (command construction, environment
 resolution) and rated below live-verified — see the
 [curation ladder](curation.md).
 
+## What a live verdict covers
+
+A live test proves the workflow runs end to end in the configuration that was
+executed: the shipped tiny fixtures plus any profile or fixture overrides the
+operator supplied, with branches gated off by that configuration skipped. It
+does not silently generalize to gated branches, network downloads, or
+fixture-specific overrides.
+
+Each workflow page therefore carries a **Live-test profile** section (rendered
+from the registry's optional `live_profile` field) that records:
+
+- what the live run exercised and in which configuration;
+- **Profile overrides** — fixture, reference, or config overrides supplied by
+  the operator profile or shipped as fixture defaults;
+- **Not exercised by the live run** — branches, downloads and opt-in modes
+  outside that configuration, with a link to the workflow repository README
+  for the full boundary.
+
+A live-tested verdict means every scheduled rule in that configuration
+completed; it is not a claim about paths the profile gated off. Where a run
+used overrides or has off-path branches, the entry's Live-test profile lists
+them; the workflow repository README remains the authoritative source for the
+complete fidelity and verification boundary.
+
 ## Execution & monitoring
 
 The `scripts/live-test/` harness (documented in the [skill
