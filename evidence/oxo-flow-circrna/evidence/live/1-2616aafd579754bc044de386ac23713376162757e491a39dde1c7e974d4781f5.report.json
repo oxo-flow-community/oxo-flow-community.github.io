@@ -1,0 +1,914 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "circrna Report",
+  "generated_at": "2026-12-15T17:40:53.683375801Z",
+  "workflow_name": "circrna",
+  "workflow_version": "1.0.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "9/9 succeeded",
+            "status": "pass",
+            "description": "All tasks completed"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "9",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "52.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "aggregate_auto-discovered_SAMPLE01",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "aggregate_dataset",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "circexplorer2_auto-discovered_SAMPLE01",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "circrna_finder_auto-discovered_SAMPLE01",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "ciriquant_auto-discovered_SAMPLE01",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "fastp_auto-discovered_SAMPLE01",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "find_circ_auto-discovered_SAMPLE01",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "success",
+            "12.0s",
+            "0"
+          ],
+          [
+            "report",
+            "success",
+            "4.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "aggregate_auto-discovered_SAMPLE01",
+            "7.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "aggregate_dataset",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "circexplorer2_auto-discovered_SAMPLE01",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "circrna_finder_auto-discovered_SAMPLE01",
+            "6.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "ciriquant_auto-discovered_SAMPLE01",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "fastp_auto-discovered_SAMPLE01",
+            "5.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "find_circ_auto-discovered_SAMPLE01",
+            "6.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "12.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "report",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "circrna"
+          ],
+          [
+            "Version",
+            "1.0.0"
+          ],
+          [
+            "Total Rules",
+            "9"
+          ],
+          [
+            "Detected Domain",
+            "DnaSequencing"
+          ],
+          [
+            "Description",
+            "circRNA detection and analysis pipeline"
+          ],
+          [
+            "Author",
+            "oxo-flow-circrna"
+          ],
+          [
+            "Config Variables",
+            "bowtie2_index, bwa_index, bwamem2_index, gatk_dict, gene_annotation, hisat2_index, minimap2_index, paired_pairs_count, paired_pairs_list, reference_dir, reference_fasta, samples_auto-discovered, samples_list, samtools_faidx, star_index"
+          ],
+          [
+            "Samples",
+            "1"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "fastp_auto-discovered_SAMPLE01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n fastp-0581b609 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''trimmed'\\'' '\\''qc'\\''\nset -euo pipefail\nmkdir -p trimmed qc\nrm -f trimmed/SAMPLE01_1.fastq.gz trimmed/SAMPLE01_2.fastq.gz qc/SAMPLE01_fastp.json qc/SAMPLE01_fastp.html\nfastp -i raw/SAMPLE01_1.fastq.gz -I raw/SAMPLE01_2.fastq.gz -o trimmed/SAMPLE01_1.fastq.gz -O trimmed/SAMPLE01_2.fastq.gz --json qc/SAMPLE01_fastp.json --html qc/SAMPLE01_fastp.html --thread 8 --qualified_quality_phred 20 --length_required 50 --detect_adapter_for_pe --cut_front --cut_tail --cut_window_size 4 --cut_mean_quality 20\nfor f in trimmed/SAMPLE01_1.fastq.gz trimmed/SAMPLE01_2.fastq.gz qc/SAMPLE01_fastp.json qc/SAMPLE01_fastp.html; do\n    if [ ! -s \"$f\" ]; then\n        echo \"ERROR: fastp did not produce expected output: $f\" >&2\n        exit 1\n    fi\ndone\n'"
+          ],
+          [
+            "multiqc",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n multiqc-13a5077d bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results'\\''\nset -euo pipefail\nmkdir -p results\nrm -f results/multiqc_report.html\nmultiqc qc/ -o results/ --force\nif [ ! -s results/multiqc_report.html ]; then\n    echo \"ERROR: multiqc did not produce expected output: results/multiqc_report.html\" >&2\n    exit 1\nfi\n'"
+          ],
+          [
+            "ciriquant_auto-discovered_SAMPLE01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n ciriquant-bdd38945 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results'\\''\nset -euo pipefail\nrm -f results/SAMPLE01.CIRI.bed\nrm -rf results/SAMPLE01.CIRI\nmkdir -p results/SAMPLE01.CIRI\n\nBWA=$(command -v bwa) || exit 1\nHISAT2=$(command -v hisat2) || exit 1\nSTRINGTIE=$(command -v stringtie) || exit 1\nSAMTOOLS=$(command -v samtools) || exit 1\ncat > results/SAMPLE01.CIRI/ciriquant.yml <<EOF\nname: hg38\n\ntools:\n  bwa: $BWA\n  hisat2: $HISAT2\n  stringtie: $STRINGTIE\n  samtools: $SAMTOOLS\n\nreference:\n  fasta: ./reference/genome.fa\n  gtf: ./reference/genes.gtf\n  bwa_index: ./reference/bwa/genome.fa\n  hisat_index: ./reference/hisat2/genome.fa\nEOF\n\n# Run CIRI2 first — the exact prediction CIRIquant runs internally.\n# When it predicts zero junctions, CIRIquant'\\''s de-novo stage would\n# build an empty index and hang forever on orphaned hisat2 processes\n# (live: '\\''index does not exist'\\'', two hisat2 perls parked in\n# wait_for_partner for 40+ min). Zero junctions means there is\n# nothing for CIRIquant to quantify, so the empty bed IS its result.\nbwa mem -t 8 -T 19 ./reference/bwa/genome.fa trimmed/SAMPLE01_1.fastq.gz trimmed/SAMPLE01_2.fastq.gz > results/SAMPLE01.CIRI/unmapped.sam 2> results/SAMPLE01.CIRI/bwa.log\nif [ ! -s results/SAMPLE01.CIRI/unmapped.sam ]; then\n    echo \"ERROR: bwa mem produced no SAM output for SAMPLE01\" >&2\n    exit 1\nfi\n# CIRI2.pl is not on the env PATH — CIRIquant adds libs/ at runtime.\nCIRI2=\"$CONDA_PREFIX/lib/python2.7/site-packages/libs/CIRI2.pl\"\nif [ ! -x \"$CIRI2\" ]; then\n    echo \"ERROR: CIRI2.pl not found or not executable: $CIRI2\" >&2\n    exit 1\nfi\n\"$CIRI2\" -I results/SAMPLE01.CIRI/unmapped.sam -O results/SAMPLE01.CIRI/SAMPLE01.ciri -F ./reference/genome.fa -A ./reference/genes.gtf -0 -T 8 -G results/SAMPLE01.CIRI/SAMPLE01.ciri2.log\nif [ ! -f results/SAMPLE01.CIRI/SAMPLE01.ciri ]; then\n    echo \"ERROR: CIRI2 exited 0 but did not create results/SAMPLE01.CIRI/SAMPLE01.ciri\" >&2\n    exit 1\nfi\n# count data rows only — CIRI2'\\''s header does NOT start with '\\''#'\\''\n# (live: grep -vc \"^#\" counted the header as one junction and\n# CIRIquant ran anyway, straight back into the de-novo hang).\nJUNCS=$(awk '\\''NR > 1 && NF > 0 { n++ } END { print n + 0 }'\\'' results/SAMPLE01.CIRI/SAMPLE01.ciri)\nRESULT_TMP=results/SAMPLE01.CIRI/SAMPLE01.bed.tmp\nif [ \"$JUNCS\" -eq 0 ]; then\n    echo \"CIRI2 predicted zero junctions — legitimate empty result; skipping CIRIquant (upstream de-novo hang on empty prediction)\" >&2\n    : > \"$RESULT_TMP\"\nelse\n    # stdin is /dev/null so CIRIquant'\\''s subprocesses cannot hang on\n    # the engine'\\''s open stdin pipe (belt and braces; the zero-junction\n    # path above is the common case).\n    CIRIquant -t 8 -1 trimmed/SAMPLE01_1.fastq.gz -2 trimmed/SAMPLE01_2.fastq.gz --config results/SAMPLE01.CIRI/ciriquant.yml --no-gene -o results/SAMPLE01.CIRI -p SAMPLE01 -v < /dev/null\n    if [ ! -f results/SAMPLE01.CIRI/SAMPLE01.gtf ]; then\n        echo \"ERROR: CIRIquant exited 0 but did not create results/SAMPLE01.CIRI/SAMPLE01.gtf\" >&2\n        exit 1\n    fi\n    awk '\\''!/#/ && NF > 0'\\'' results/SAMPLE01.CIRI/SAMPLE01.gtf > results/SAMPLE01.CIRI/SAMPLE01.gtf.body\n    if [ ! -s results/SAMPLE01.CIRI/SAMPLE01.gtf.body ]; then\n        echo \"CIRIquant produced zero circRNAs — legitimate empty result\" >&2\n        : > \"$RESULT_TMP\"\n    else\n        awk '\\''{print $14}'\\'' results/SAMPLE01.CIRI/SAMPLE01.gtf.body | cut -d '\\''.'\\'' -f1 > results/SAMPLE01.CIRI/SAMPLE01.counts\n        awk -v OFS=\"\\t\" '\\''{gsub(/[\";]/, \"\", $20); gsub(/[\";]/, \"\", $22); print $1,$4-1,$5,$7,$20,$22}'\\'' results/SAMPLE01.CIRI/SAMPLE01.gtf.body > results/SAMPLE01.CIRI/SAMPLE01.tmp\n        paste results/SAMPLE01.CIRI/SAMPLE01.tmp results/SAMPLE01.CIRI/SAMPLE01.counts > \"$RESULT_TMP\"\n    fi\nfi\nif [ ! -f \"$RESULT_TMP\" ]; then\n    echo \"ERROR: failed to build CIRI BED result for SAMPLE01\" >&2\n    exit 1\nfi\nmv \"$RESULT_TMP\" results/SAMPLE01.CIRI.bed\nrm -rf results/SAMPLE01.CIRI/align results/SAMPLE01.CIRI/circ\n'"
+          ],
+          [
+            "circexplorer2_auto-discovered_SAMPLE01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n circexplorer2-f1d65b8b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results'\\''\nset -euo pipefail\nrm -f results/SAMPLE01.circexplorer2.bed\nrm -rf results/SAMPLE01.circexplorer2\nmkdir -p results/SAMPLE01.circexplorer2\n\nbwa mem -t 8 -T 19 ./reference/bwa/genome.fa trimmed/SAMPLE01_1.fastq.gz trimmed/SAMPLE01_2.fastq.gz > results/SAMPLE01.circexplorer2/SAMPLE01_unmapped_bwa.sam 2> results/SAMPLE01.circexplorer2/SAMPLE01_bwa.log\nif [ ! -s results/SAMPLE01.circexplorer2/SAMPLE01_unmapped_bwa.sam ]; then\n    echo \"ERROR: bwa mem produced no SAM output for SAMPLE01\" >&2\n    exit 1\nfi\n\nCIRCexplorer2 parse -t BWA -b results/SAMPLE01.circexplorer2/SAMPLE01_circ2_result.txt results/SAMPLE01.circexplorer2/SAMPLE01_unmapped_bwa.sam > results/SAMPLE01.circexplorer2/SAMPLE01_parse.log 2>&1\nif [ ! -f results/SAMPLE01.circexplorer2/SAMPLE01_circ2_result.txt ]; then\n    echo \"ERROR: CIRCexplorer2 parse exited 0 but did not create results/SAMPLE01.circexplorer2/SAMPLE01_circ2_result.txt\" >&2\n    exit 1\nfi\n\nPARSED=$(awk '\\''NF > 0 { n++ } END { print n + 0 }'\\'' results/SAMPLE01.circexplorer2/SAMPLE01_circ2_result.txt)\nRESULT_TMP=results/SAMPLE01.circexplorer2/SAMPLE01.bed.tmp\nif [ \"$PARSED\" -eq 0 ]; then\n    echo \"CIRCexplorer2 parse reported zero fusion junctions — legitimate empty result\" >&2\n    : > \"$RESULT_TMP\"\nelse\n    CIRCexplorer2 annotate -r ./reference/hg38_ref.txt -g ./reference/genome.fa -b results/SAMPLE01.circexplorer2/SAMPLE01_circ2_result.txt -o results/SAMPLE01.circexplorer2/SAMPLE01_circ2_result_ann.txt\n    if [ ! -f results/SAMPLE01.circexplorer2/SAMPLE01_circ2_result_ann.txt ]; then\n        echo \"ERROR: CIRCexplorer2 annotate exited 0 but did not create results/SAMPLE01.circexplorer2/SAMPLE01_circ2_result_ann.txt\" >&2\n        exit 1\n    fi\n    awk -v OFS=\"\\t\" '\\''NR>1 {print $1,$2,$3,$6,$13}'\\'' results/SAMPLE01.circexplorer2/SAMPLE01_circ2_result_ann.txt > \"$RESULT_TMP\"\nfi\nif [ ! -f \"$RESULT_TMP\" ]; then\n    echo \"ERROR: failed to build CIRCexplorer2 BED result for SAMPLE01\" >&2\n    exit 1\nfi\nmv \"$RESULT_TMP\" results/SAMPLE01.circexplorer2.bed\nrm -f results/SAMPLE01.circexplorer2/*.sam\n'"
+          ],
+          [
+            "find_circ_auto-discovered_SAMPLE01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n findcirc-a0232109 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results'\\''\nset -euo pipefail\nrm -f results/SAMPLE01.find_circ.bed\nrm -rf results/SAMPLE01.find_circ\nmkdir -p results/SAMPLE01.find_circ\n\nbowtie2 -x ./reference/bowtie2/genome.fa -1 trimmed/SAMPLE01_1.fastq.gz -2 trimmed/SAMPLE01_2.fastq.gz --threads 8 --very-sensitive --score-min=C,-15,0 --reorder --mm 2> results/SAMPLE01.find_circ/SAMPLE01.bowtie2.log | samtools sort -@ 8 -o results/SAMPLE01.find_circ/SAMPLE01.bam -\nif [ ! -s results/SAMPLE01.find_circ/SAMPLE01.bam ]; then\n    echo \"ERROR: bowtie2/samtools sort produced no BAM output for SAMPLE01\" >&2\n    exit 1\nfi\nsamtools index -@ 8 results/SAMPLE01.find_circ/SAMPLE01.bam\n\nsamtools view -@ 8 -hbf 4 results/SAMPLE01.find_circ/SAMPLE01.bam > results/SAMPLE01.find_circ/SAMPLE01.unmapped.bam\nsamtools index -@ 8 results/SAMPLE01.find_circ/SAMPLE01.unmapped.bam\n\nunmapped2anchors.py results/SAMPLE01.find_circ/SAMPLE01.unmapped.bam > results/SAMPLE01.find_circ/SAMPLE01.unmapped.fastq\n\nRESULT_TMP=results/SAMPLE01.find_circ/SAMPLE01.bed.tmp\nif [ ! -s results/SAMPLE01.find_circ/SAMPLE01.unmapped.fastq ]; then\n    echo \"No unmapped reads — legitimate empty result for SAMPLE01\" >&2\n    : > \"$RESULT_TMP\"\nelse\n    bowtie2 -q -U results/SAMPLE01.find_circ/SAMPLE01.unmapped.fastq -x ./reference/bowtie2/genome.fa --threads 8 --reorder --mm --very-sensitive --score-min=C,-15,0 2> results/SAMPLE01.find_circ/SAMPLE01.bowtie2.2nd.log | find_circ.py -G ./reference/genome.fa -n SAMPLE01 --stats results/SAMPLE01.find_circ/SAMPLE01.sites.log --reads results/SAMPLE01.find_circ/SAMPLE01.spliced_reads.fa > results/SAMPLE01.find_circ/SAMPLE01.splice_sites.bed\n    if [ ! -f results/SAMPLE01.find_circ/SAMPLE01.splice_sites.bed ]; then\n        echo \"ERROR: find_circ.py exited 0 but did not create results/SAMPLE01.find_circ/SAMPLE01.splice_sites.bed\" >&2\n        exit 1\n    fi\n    # Filter with awk so a legitimate zero-match result is exit 0, unlike\n    # grep'\\''s no-match exit 1 under pipefail.\n    awk '\\''/CIRCULAR/ && !/chrM/ && /UNAMBIGUOUS_BP/ && /ANCHOR_UNIQUE/'\\'' results/SAMPLE01.find_circ/SAMPLE01.splice_sites.bed > results/SAMPLE01.find_circ/SAMPLE01.filtered.pre.txt\n    if [ -s results/SAMPLE01.find_circ/SAMPLE01.filtered.pre.txt ]; then\n        maxlength.py 100000 < results/SAMPLE01.find_circ/SAMPLE01.filtered.pre.txt > results/SAMPLE01.find_circ/SAMPLE01.filtered.txt\n    else\n        : > results/SAMPLE01.find_circ/SAMPLE01.filtered.txt\n    fi\n    if [ -s results/SAMPLE01.find_circ/SAMPLE01.filtered.txt ]; then\n        awk -v OFS=\"\\t\" '\\''{print $1,$2,$3,$6,$5,$4}'\\'' results/SAMPLE01.find_circ/SAMPLE01.filtered.txt > \"$RESULT_TMP\"\n    else\n        echo \"No filtered circular splice sites — legitimate empty result for SAMPLE01\" >&2\n        : > \"$RESULT_TMP\"\n    fi\nfi\nif [ ! -f \"$RESULT_TMP\" ]; then\n    echo \"ERROR: failed to build find_circ BED result for SAMPLE01\" >&2\n    exit 1\nfi\nmv \"$RESULT_TMP\" results/SAMPLE01.find_circ.bed\nrm -f results/SAMPLE01.find_circ/*.bam results/SAMPLE01.find_circ/*.bai results/SAMPLE01.find_circ/*.fastq results/SAMPLE01.find_circ/*.fa\n'"
+          ],
+          [
+            "circrna_finder_auto-discovered_SAMPLE01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n circrna_finder-671be299 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results'\\''\nset -euo pipefail\nrm -f results/SAMPLE01.circRNA_finder.bed\nrm -rf results/SAMPLE01.circRNA_finder\nmkdir -p results/SAMPLE01.circRNA_finder\n\nSTAR --readFilesIn trimmed/SAMPLE01_1.fastq.gz trimmed/SAMPLE01_2.fastq.gz --runThreadN 8 --genomeDir ./reference/star --chimSegmentMin 20 --chimScoreMin 1 --alignIntronMax 100000 --chimOutType Junctions SeparateSAMold --outFilterMismatchNmax 4 --alignTranscriptsPerReadNmax 100000 --outFilterMultimapNmax 2 --outFileNamePrefix results/SAMPLE01.circRNA_finder/SAMPLE01. --readFilesCommand zcat --outStd Log --outSAMtype BAM Unsorted\nif [ ! -f results/SAMPLE01.circRNA_finder/SAMPLE01.Log.final.out ]; then\n    echo \"ERROR: STAR exited 0 but did not create results/SAMPLE01.circRNA_finder/SAMPLE01.Log.final.out\" >&2\n    exit 1\nfi\n\nJUNCTION_FILE=results/SAMPLE01.circRNA_finder/SAMPLE01.Chimeric.out.junction\nRESULT_TMP=results/SAMPLE01.circRNA_finder/SAMPLE01.bed.tmp\nif [ ! -s \"$JUNCTION_FILE\" ]; then\n    echo \"STAR produced no chimeric junctions — legitimate empty result for SAMPLE01\" >&2\n    : > \"$RESULT_TMP\"\nelse\n    postProcessStarAlignment.pl --starDir results/SAMPLE01.circRNA_finder/ --outDir results/SAMPLE01.circRNA_finder/\n    if [ ! -f results/SAMPLE01.circRNA_finder/SAMPLE01.filteredJunctions.bed ]; then\n        echo \"ERROR: postProcessStarAlignment.pl exited 0 but did not create results/SAMPLE01.circRNA_finder/SAMPLE01.filteredJunctions.bed\" >&2\n        exit 1\n    fi\n    awk -v OFS=\"\\t\" -F\"\\t\" '\\''{print $1,$2,$3,$6,$5}'\\'' results/SAMPLE01.circRNA_finder/SAMPLE01.filteredJunctions.bed > \"$RESULT_TMP\"\nfi\nif [ ! -f \"$RESULT_TMP\" ]; then\n    echo \"ERROR: failed to build circRNA_finder BED result for SAMPLE01\" >&2\n    exit 1\nfi\nmv \"$RESULT_TMP\" results/SAMPLE01.circRNA_finder.bed\nrm -f results/SAMPLE01.circRNA_finder/*.sam results/SAMPLE01.circRNA_finder/*.bam results/SAMPLE01.circRNA_finder/*.bai\n'"
+          ],
+          [
+            "aggregate_auto-discovered_SAMPLE01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n annotation-9c4c4aec bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results'\\''\nset -euo pipefail\nrm -f results/SAMPLE01.aggr.txt results/SAMPLE01_aggregate.log\nRscript scripts/aggregate_beds.R results results ./reference/genes.gtf scripts/common.py SAMPLE01 2>&1 | tee results/SAMPLE01_aggregate.log\nif [ ! -s results/SAMPLE01.aggr.txt ]; then\n    echo \"ERROR: aggregate_beds.R did not produce expected output: results/SAMPLE01.aggr.txt\" >&2\n    exit 1\nfi\n'"
+          ],
+          [
+            "aggregate_dataset",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n annotation-9c4c4aec bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results'\\''\nset -euo pipefail\nrm -f results/results_circRNA.tsv.gz results/dataset_aggregate.log\nRscript scripts/aggregate_dataset.R results results \"SAMPLE01\" 2>&1 | tee results/dataset_aggregate.log\nif [ ! -s results/results_circRNA.tsv.gz ]; then\n    echo \"ERROR: aggregate_dataset.R did not produce expected output: results/results_circRNA.tsv.gz\" >&2\n    exit 1\nfi\n'"
+          ],
+          [
+            "aggregate_dataset",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n annotation-9c4c4aec bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results'\\''\nset -euo pipefail\nrm -f results/results_circRNA.tsv.gz results/dataset_aggregate.log\nRscript scripts/aggregate_dataset.R results results \"SAMPLE01\" 2>&1 | tee results/dataset_aggregate.log\nif [ ! -s results/results_circRNA.tsv.gz ]; then\n    echo \"ERROR: aggregate_dataset.R did not produce expected output: results/results_circRNA.tsv.gz\" >&2\n    exit 1\nfi\n'"
+          ],
+          [
+            "report",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna' && conda run --no-capture-output -n report-a555b87e bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results'\\''\nset -euo pipefail\nmkdir -p results\nrm -f results/circrna_report.html results/report.log\nRscript scripts/generate_report.R results results/circrna_report.html 2>&1 | tee results/report.log\nif [ ! -s results/circrna_report.html ]; then\n    echo \"ERROR: generate_report.R did not produce expected output: results/circrna_report.html\" >&2\n    exit 1\nfi\necho \"Report generated: results/circrna_report.html\"\n'"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "aggregate_auto-discovered_SAMPLE01",
+                "reference/genes.gtf",
+                "353 B",
+                "2026-12-12T07:10:23Z"
+              ],
+              [
+                "aggregate_auto-discovered_SAMPLE01",
+                "results/SAMPLE01.CIRI.bed",
+                "0 B",
+                "2026-12-15T17:40:21Z"
+              ],
+              [
+                "aggregate_auto-discovered_SAMPLE01",
+                "results/SAMPLE01.circRNA_finder.bed",
+                "0 B",
+                "2026-12-15T17:40:23Z"
+              ],
+              [
+                "aggregate_auto-discovered_SAMPLE01",
+                "results/SAMPLE01.circexplorer2.bed",
+                "0 B",
+                "2026-12-15T17:40:21Z"
+              ],
+              [
+                "aggregate_auto-discovered_SAMPLE01",
+                "results/SAMPLE01.find_circ.bed",
+                "30 B",
+                "2026-12-15T17:40:23Z"
+              ],
+              [
+                "aggregate_auto-discovered_SAMPLE01",
+                "scripts/aggregate_beds.R",
+                "8.3 KiB",
+                "2026-12-15T15:50:36Z"
+              ],
+              [
+                "aggregate_auto-discovered_SAMPLE01",
+                "scripts/common.py",
+                "5.3 KiB",
+                "2026-12-15T15:50:36Z"
+              ],
+              [
+                "aggregate_dataset",
+                "results/SAMPLE01.aggr.txt",
+                "44 B",
+                "2026-12-15T17:40:41Z"
+              ],
+              [
+                "aggregate_dataset",
+                "scripts/aggregate_dataset.R",
+                "5.1 KiB",
+                "2026-12-15T15:50:36Z"
+              ],
+              [
+                "circexplorer2_auto-discovered_SAMPLE01",
+                "reference/genome.fa",
+                "1.2 KiB",
+                "2026-12-12T07:10:23Z"
+              ],
+              [
+                "circexplorer2_auto-discovered_SAMPLE01",
+                "reference/hg38_ref.txt",
+                "60 B",
+                "2026-12-12T07:10:23Z"
+              ],
+              [
+                "circexplorer2_auto-discovered_SAMPLE01",
+                "trimmed/SAMPLE01_1.fastq.gz",
+                "1.4 KiB",
+                "2026-12-15T17:40:09Z"
+              ],
+              [
+                "circexplorer2_auto-discovered_SAMPLE01",
+                "trimmed/SAMPLE01_2.fastq.gz",
+                "1.4 KiB",
+                "2026-12-15T17:40:09Z"
+              ],
+              [
+                "circrna_finder_auto-discovered_SAMPLE01",
+                "trimmed/SAMPLE01_1.fastq.gz",
+                "1.4 KiB",
+                "2026-12-15T17:40:09Z"
+              ],
+              [
+                "circrna_finder_auto-discovered_SAMPLE01",
+                "trimmed/SAMPLE01_2.fastq.gz",
+                "1.4 KiB",
+                "2026-12-15T17:40:09Z"
+              ],
+              [
+                "ciriquant_auto-discovered_SAMPLE01",
+                "reference/genes.gtf",
+                "353 B",
+                "2026-12-12T07:10:23Z"
+              ],
+              [
+                "ciriquant_auto-discovered_SAMPLE01",
+                "reference/genome.fa",
+                "1.2 KiB",
+                "2026-12-12T07:10:23Z"
+              ],
+              [
+                "ciriquant_auto-discovered_SAMPLE01",
+                "trimmed/SAMPLE01_1.fastq.gz",
+                "1.4 KiB",
+                "2026-12-15T17:40:09Z"
+              ],
+              [
+                "ciriquant_auto-discovered_SAMPLE01",
+                "trimmed/SAMPLE01_2.fastq.gz",
+                "1.4 KiB",
+                "2026-12-15T17:40:09Z"
+              ],
+              [
+                "fastp_auto-discovered_SAMPLE01",
+                "raw/SAMPLE01_1.fastq.gz",
+                "1.3 KiB",
+                "2026-12-12T07:10:16Z"
+              ],
+              [
+                "fastp_auto-discovered_SAMPLE01",
+                "raw/SAMPLE01_2.fastq.gz",
+                "1.3 KiB",
+                "2026-12-12T07:10:16Z"
+              ],
+              [
+                "find_circ_auto-discovered_SAMPLE01",
+                "reference/genome.fa",
+                "1.2 KiB",
+                "2026-12-12T07:10:23Z"
+              ],
+              [
+                "find_circ_auto-discovered_SAMPLE01",
+                "trimmed/SAMPLE01_1.fastq.gz",
+                "1.4 KiB",
+                "2026-12-15T17:40:09Z"
+              ],
+              [
+                "find_circ_auto-discovered_SAMPLE01",
+                "trimmed/SAMPLE01_2.fastq.gz",
+                "1.4 KiB",
+                "2026-12-15T17:40:09Z"
+              ],
+              [
+                "multiqc",
+                "qc/SAMPLE01_fastp.json",
+                "65.8 KiB",
+                "2026-12-15T17:40:09Z"
+              ],
+              [
+                "report",
+                "results/SAMPLE01.aggr.txt",
+                "44 B",
+                "2026-12-15T17:40:41Z"
+              ],
+              [
+                "report",
+                "scripts/generate_report.R",
+                "4.0 KiB",
+                "2026-12-15T15:50:36Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.35.1"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (9 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Metrics",
+      "id": "metrics",
+      "content": {
+        "type": "Text",
+        "text": "QC metrics parsed from tool output files in the working directory."
+      },
+      "subsections": [
+        {
+          "title": "fastp — SAMPLE01",
+          "id": "metrics-fastp-SAMPLE01",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "gc_content",
+                "0.46",
+                "—"
+              ],
+              [
+                "q30_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "total_reads",
+                "400",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — SAMPLE01",
+          "id": "metrics-star-SAMPLE01",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "0",
+                "❌ Fail"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "SAMPLE01"
+        ],
+        "rows": [
+          [
+            "aggregate",
+            "success"
+          ],
+          [
+            "aggregate_dataset",
+            "-"
+          ],
+          [
+            "circexplorer2",
+            "success"
+          ],
+          [
+            "circrna_finder",
+            "success"
+          ],
+          [
+            "ciriquant",
+            "success"
+          ],
+          [
+            "fastp",
+            "success"
+          ],
+          [
+            "find_circ",
+            "success"
+          ],
+          [
+            "multiqc",
+            "-"
+          ],
+          [
+            "report",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.35.1"
+          ],
+          [
+            "Workflow File",
+            "circrna.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:b7c42d9331150688a5585f9ad5b65d010570d761455ab1c10bb41b6689c5761f"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "e7d72bd0cd288fd284ca983c73a92cf51535d447"
+          ],
+          [
+            "Host",
+            "cu02"
+          ],
+          [
+            "Env lock aggregate_auto-discovered_SAMPLE01",
+            "conda|sha256:f50c246cb4a372ef35d9187a7206db95fb04ee9de762c5fc41a4f4f87bd02e6b"
+          ],
+          [
+            "Env lock aggregate_dataset",
+            "conda|sha256:f50c246cb4a372ef35d9187a7206db95fb04ee9de762c5fc41a4f4f87bd02e6b"
+          ],
+          [
+            "Env lock circexplorer2_auto-discovered_SAMPLE01",
+            "conda|sha256:b3c514d63baef6105a4679737a411fddda918ed9c8868a5dc532fac0c54098bc"
+          ],
+          [
+            "Env lock circrna_finder_auto-discovered_SAMPLE01",
+            "conda|sha256:4b172d0bfb0da6da340e73a75b9de2bff3c4f560af3b0edd88f0f0e15b6bbc7e"
+          ],
+          [
+            "Env lock ciriquant_auto-discovered_SAMPLE01",
+            "conda|sha256:e703b6faf3c8b240ac19cc2710c8848471e522c44d770871e2d968b309821088"
+          ],
+          [
+            "Env lock fastp_auto-discovered_SAMPLE01",
+            "conda|sha256:a9306e4297a23e82875971bb34524d40ff54a17e7f3ed766bb6027b141db8a2d"
+          ],
+          [
+            "Env lock find_circ_auto-discovered_SAMPLE01",
+            "conda|sha256:0f1d895039a5c54990aa01f41e15daf5d0183e13155f544a4e153d91af039900"
+          ],
+          [
+            "Env lock multiqc",
+            "conda|sha256:43e098900c819800f1d76ae6838c22eee8d4665db5490f36f66fba8c912fdc23"
+          ],
+          [
+            "Env lock report",
+            "conda|sha256:4b282084b84cee39820e455d95dc1e78249331e3deaa8ad389a53e639bfb9158"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "fastp",
+            "shell",
+            "2",
+            "4",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "multiqc",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ciriquant",
+            "shell",
+            "4",
+            "1",
+            "conda",
+            "t=8 m=32G"
+          ],
+          [
+            "circexplorer2",
+            "shell",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "find_circ",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "circrna_finder",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "aggregate",
+            "shell",
+            "7",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "aggregate_dataset",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "report",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "fastp",
+            "circrna:fastp",
+            "conda",
+            "conda_file=envs/fastp.yaml, conda_file_sha256=sha256:0581b60994946dddc5db8226b0ae7f00d31dc32af339b3a8d822f770f4e66ac2, conda_env=fastp",
+            "-"
+          ],
+          [
+            "multiqc",
+            "circrna:multiqc",
+            "conda",
+            "conda_file=envs/multiqc.yaml, conda_file_sha256=sha256:13a5077d1536416cd0254601ea252e98039b96c552593b1976749190990eb000, conda_env=multiqc",
+            "-"
+          ],
+          [
+            "ciriquant",
+            "circrna:ciriquant",
+            "conda",
+            "conda_file=envs/ciriquant.yaml, conda_file_sha256=sha256:bdd38945cd64766042a7ab8ab81b00f7e227360406ca3e7c9a0e7ea1a3ab3fbf, conda_env=ciriquant",
+            "-"
+          ],
+          [
+            "circexplorer2",
+            "circrna:circexplorer2",
+            "conda",
+            "conda_file=envs/circexplorer2.yaml, conda_file_sha256=sha256:f1d65b8bcdbe0e1ccb79d2bafa10fcdb70caba94dcbeb7ada17ac444ba963999, conda_env=circexplorer2",
+            "-"
+          ],
+          [
+            "find_circ",
+            "circrna:find_circ",
+            "conda",
+            "conda_file=envs/findcirc.yaml, conda_file_sha256=sha256:a0232109c3b45984247f86ef43fb5e7ab7415283220f16c164f07559452e02c8, conda_env=findcirc",
+            "-"
+          ],
+          [
+            "circrna_finder",
+            "circrna:circrna_finder",
+            "conda",
+            "conda_file=envs/circrna_finder.yaml, conda_file_sha256=sha256:671be299c9b095b5d0639665f1638368faa89c0975470c79e3d7fe7aa756bc5b, conda_env=circrna_finder",
+            "-"
+          ],
+          [
+            "aggregate",
+            "circrna:aggregate",
+            "conda",
+            "conda_file=envs/annotation.yaml, conda_file_sha256=sha256:9c4c4aec427ad8e4829f254ff5d156ca0e2ebebacccbdf8c2e1d34017999fcd2, conda_env=annotation",
+            "-"
+          ],
+          [
+            "aggregate_dataset",
+            "circrna:aggregate_dataset",
+            "conda",
+            "conda_file=envs/annotation.yaml, conda_file_sha256=sha256:9c4c4aec427ad8e4829f254ff5d156ca0e2ebebacccbdf8c2e1d34017999fcd2, conda_env=annotation",
+            "-"
+          ],
+          [
+            "report",
+            "circrna:report",
+            "conda",
+            "conda_file=envs/report.yaml, conda_file_sha256=sha256:a555b87ecc3f317e0bb4e45edea908379eee18247a0d19c24522b2b3ce5368d8, conda_env=report",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Aggregate Metrics",
+      "id": "aggregate-metrics",
+      "content": {
+        "type": "Text",
+        "text": "Cross-tool sample matrix and custom content from the working directory."
+      },
+      "subsections": [
+        {
+          "title": "Sample Matrix",
+          "id": "aggregate-sample-matrix",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Sample",
+              "fastp.total_reads",
+              "fastp.q30_rate",
+              "fastp.gc_content",
+              "star.uniquely_mapped_pct",
+              "star.multimapping_pct"
+            ],
+            "rows": [
+              [
+                "SAMPLE01",
+                "400",
+                "1",
+                "0.46",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-circrna/.oxo-flow/checkpoint.json",
+  "workflow_path": "circrna.oxoflow",
+  "workflow_git_sha": "e7d72bd0cd288fd284ca983c73a92cf51535d447"
+}
