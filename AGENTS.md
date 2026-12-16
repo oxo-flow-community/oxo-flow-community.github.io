@@ -136,8 +136,8 @@ Diagnose from the **last-run window only** (logs accumulate history and lie):
 | Reference data | large downloads / air-gapped node | stage under `refdata/<repo>/`, wire via etc/profiles/<repo>.args |
 | Engine lazy setup | env setup attempted despite `--skip-env-setup` on reference paths | stage that env too; report engine behavior |
 | Rerun-only overwrite failure | tool refuses existing output / stale dir nesting under `--rerun` (VEP stats, Manta runDir, rMATS tmp, MultiQC/data dirs) | clear rule-scoped outputs at start + overwrite flags; guard tests (varlociraptor #29, tcasia #6, clindet #28, rnaseq #39) |
-| Masked shell failure | tool works by hand but the rule fails opaquely; `touch`/`tee`/`\|\| true` hides the status | strict `set -euo pipefail` + fail-closed validation; real tool probe before/after (sarek #30/#31, atacseq #14/#15) |
-| Shared scratch race | intermittent wrong/missing output across parallel instances | per-rule/per-sample `mktemp -d` under `${TMPDIR:-/tmp}` + trap; never write beside inputs (chipseq #19, methylseq #19, circrna #16) |
+| Masked shell failure | tool works by hand but the rule fails opaquely; `touch`/`tee`/`\|\| true` hides the status | strict `set -euo pipefail` + fail-closed validation; real tool probe before/after (sarek #30/#31, atacseq #14/#15, circrna #16) |
+| Shared scratch race | intermittent wrong/missing output across parallel instances | per-rule/per-sample `mktemp -d` under `${TMPDIR:-/tmp}` + trap; never write beside inputs (chipseq #19, methylseq #19, rnaseq #37) |
 | Scheduler contention | jobs pending `(Priority)` with the old default memory | lower default mem + update per-repo `profiles/bench-slurm.toml`; cancel own pending jobs; drainer retries no-verdict runs |
 
 Every fix PR: quote the bench error, state the root cause, show

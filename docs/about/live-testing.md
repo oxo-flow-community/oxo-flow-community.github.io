@@ -345,8 +345,9 @@ current: the evidence publisher logs `engine log version <old> !=
 BENCH_ENGINE_VERSION <new>` and skips those repos until a fresh pass publishes
 a new pair. Environments are keyed by environment-spec content, not by engine
 version, so an engine upgrade alone rebuilds no environment. A site-side
-`data/engine-compat.json` pin remains the deliberate exception for a known
-engine-side incompatibility.
+`data/engine-compat.json` pin constrains site/CI verification for a known
+engine-side incompatibility; the bench host does not consult that file and
+still re-runs the repo on an engine change.
 The `/status/` page shows `bench online/offline`, the running lanes, queue length, and
 free disk. The heartbeat is operational state, not evidence: a stale heartbeat is
 displayed as offline, and live evidence comes from the fleet store — the

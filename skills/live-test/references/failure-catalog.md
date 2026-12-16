@@ -880,19 +880,30 @@ previous run.
 **Fix**: clear the pair-scoped runDir before every config rule.
 *Example*: oxo-flow-clindet #28.
 
-**Symptom**: rMATS post step uses read length 150 while prep now says 75.
-**Root cause**: sample-scoped temp dir plus output dir survive a rerun and are
-reused; changing fixture length does not invalidate them.
+**Symptom**: rMATS aborts on a rerun: `WARNING: The post step should use the
+same read length as the prep step. The prep step's read length: 150 / The post
+step's read length: 75`.
+**Root cause**: sample-scoped `work/rmats/{sample}.tmp` plus output dir
+survive a rerun; the rMATS post step reads every timestamped `.rmats` artifact
+under `--tmp`, so a stale prep artifact from the earlier `read_len=150` run
+aborts the current `read_len=75` config.
 **Fix**: clear sample-scoped tmp + output dirs before rMATS (same for
 SPLAdder, voila, MAJIQ outputs).
 *Example*: oxo-flow-tcasia #6.
 
-**Symptom**: publish step nests new output inside the old directory
-(`mv .../multiqc_report_data .../publish/multiqc_report_data/data`), or
-MultiQC crashes on stale report files.
-**Root cause**: rule-scoped publish directory not cleared on rerun.
-**Fix**: idempotent publish — clear stale html/data/plots (including nested
-debris) before regenerating; guard zero-denominator branches.
+**Symptom**: publish step fails on a rerun: `mv: cannot move
+'mqc_stage/multiqc_report_data' to
+'results/multiqc/star_salmon/multiqc_report_data/multiqc_report_data': File
+exists`.
+**Root cause**: stale declared outputs from a prior run (including nested
+`multiqc_report_data/multiqc_report_data` debris left by an earlier failed
+publish) make the move non-idempotent.
+**Fix**: idempotent publish — pre-remove stale declared report outputs
+(`multiqc_report.html`, `multiqc_report_data`, `multiqc_report_plots`,
+including nested debris) before moving fresh staged outputs. In the same
+run, guard RSeQC `junctionSaturation_plot.r` against its all-zero
+novel-junction column (`ZeroDivisionError`) by skipping only zero-denominator
+scripts with a warning.
 *Example*: oxo-flow-rnaseq #39.
 
 **Symptom**: intermittent missing/wrong output when parallel rules share
@@ -902,7 +913,7 @@ symlinked shared input directory and races.
 **Fix**: per-rule/per-instance `mktemp -d "${TMPDIR:-/tmp}/<rule>.XXXXXX"` +
 `EXIT` trap; explicit tool output dirs (`--outdir`, `-T`), validate and `mv`
 into the declared path; never write beside inputs.
-*Example*: oxo-flow-chipseq #19, oxo-flow-methylseq #19, oxo-flow-circrna #16.
+*Example*: oxo-flow-chipseq #19, oxo-flow-methylseq #19, oxo-flow-rnaseq #37.
 
 **Symptom**: under `set -euo pipefail`, a previously fine rule fails with
 `ln: failed to create symbolic link ... File exists`.
@@ -914,21 +925,27 @@ then a fail-closed `[ -f link ] || exit 1` check.
 
 **Symptom**: strictness turns a silent pass into a real tool failure, e.g.
 GATK FilterVariantTranches `Neither SNP nor indel resource contains variants
-overlapping input`, or MultiQC deeptools `could not convert string to float`.
+overlapping input`, or MultiQC deeptools `could not convert string to float`;
+or an upstream shell returns 0 after a crashed caller/aggregation (`touch`
+placeholder BED, "no calls" placeholder text, `| tee` hiding Rscript).
 **Root cause**: `touch`/`tee`/`|| true` had been masking the tool's non-zero
 exit; the fixture/config also disagreed with the tool's real requirement.
 **Fix**: fix the fixture/config (overlapping VQSR resource VCF; narrow a raw
 glob to `*plotFingerprint.raw.txt`) and remove the mask, validating with a
 real tool probe.
-*Example*: oxo-flow-sarek #31, oxo-flow-atacseq #15.
+*Example*: oxo-flow-sarek #31, oxo-flow-atacseq #15, oxo-flow-circrna #16.
 
-**Symptom**: unpinned `pip install git+https://...@branch` changes behavior
-between environment builds.
-**Root cause**: a moving ref; the env content hash stays the same only if the
-spec string stays the same.
-**Fix**: pin commits/tags; the spec hash changes and env-prebuild builds the
-new content-addressed env.
-*Example*: oxo-flow-tcasia #5, oxo-flow-enrichment #16.
+**Symptom**: an unpinned environment dependency drifts between environment
+builds: a `pip install git+https://...@branch` ref moves, or a conda package
+is left at an unconstrained version picked by the solver.
+**Root cause**: a moving ref or unconstrained solve; the spec text stays
+identical, so the content hash does not change even though the installed
+environment did.
+**Fix**: pin git refs to commits/tags and conda packages to versions read
+from the passing run's `conda-meta`; the spec hash changes and env-prebuild
+builds the new content-addressed env.
+*Example*: oxo-flow-tcasia #5 (git refs), oxo-flow-enrichment #16 (conda pin:
+`r-r.utils=2.13.0`).
 
 **Symptom**: on a shared cluster, all bench jobs sit `PD (Priority)` with
 `MIN_MEMORY 84G` while the nodes show little free memory.
