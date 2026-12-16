@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "erv Report",
-  "generated_at": "2026-12-15T18:16:10.027118097Z",
+  "generated_at": "2026-12-16T10:44:13.225917328Z",
   "workflow_name": "erv",
   "workflow_version": "1.0.0",
   "sections": [
@@ -55,37 +55,37 @@
           [
             "aggregate::aggregate_sample_cohort_b_sample_02",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "aggregate::merge_aggregate",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::fastp_pe_cohort_a_sample_01",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::fastp_pe_cohort_b_sample_02",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::featurecounts_pe_cohort_a_sample_01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "alignment::featurecounts_pe_cohort_b_sample_02",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -97,25 +97,25 @@
           [
             "alignment::samtools_sort_cohort_b_sample_02",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::star_align_pe_cohort_a_sample_01",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::star_align_pe_cohort_b_sample_02",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "annotation::build_full_locus_map",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -133,31 +133,31 @@
           [
             "annotation::ervmap_bed_sorted",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "annotation::genome_fai",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "annotation::squire_clean_folder",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "ervmap::ervmap_count_cohort_a_sample_01",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "ervmap::ervmap_count_cohort_b_sample_02",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -175,7 +175,7 @@
           [
             "ervmap::ervmap_star_pe_cohort_a_sample_01",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -187,31 +187,31 @@
           [
             "squire::squire_count_cohort_a_sample_01",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "squire::squire_count_cohort_b_sample_02",
             "success",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
             "telescope::telescope_assign_cohort_a_sample_01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "telescope::telescope_assign_cohort_b_sample_02",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "tetranscripts::tetranscripts_count_cohort_a_sample_01",
             "success",
-            "6.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -246,42 +246,42 @@
           ],
           [
             "aggregate::aggregate_sample_cohort_b_sample_02",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "aggregate::merge_aggregate",
             "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
-            "aggregate::merge_aggregate",
-            "2.00s",
-            "1MB",
-            "2.0s",
-            "0"
-          ],
-          [
             "alignment::fastp_pe_cohort_a_sample_01",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "alignment::fastp_pe_cohort_b_sample_02",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "alignment::featurecounts_pe_cohort_a_sample_01",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "alignment::featurecounts_pe_cohort_b_sample_02",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -295,30 +295,30 @@
           ],
           [
             "alignment::samtools_sort_cohort_b_sample_02",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "alignment::star_align_pe_cohort_a_sample_01",
-            "5.00s",
+            "4.00s",
             "1MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::star_align_pe_cohort_b_sample_02",
-            "5.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "annotation::build_full_locus_map",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -332,42 +332,42 @@
             "annotation::ervmap_annotate",
             "3.00s",
             "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "annotation::ervmap_bed_sorted",
-            "3.00s",
-            "1MB",
             "2.0s",
             "0"
           ],
           [
-            "annotation::genome_fai",
+            "annotation::ervmap_bed_sorted",
             "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
-            "annotation::squire_clean_folder",
-            "2.00s",
+            "annotation::genome_fai",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
+            "annotation::squire_clean_folder",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
             "ervmap::ervmap_count_cohort_a_sample_01",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "ervmap::ervmap_count_cohort_b_sample_02",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -386,51 +386,51 @@
           ],
           [
             "ervmap::ervmap_star_pe_cohort_a_sample_01",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "ervmap::ervmap_star_pe_cohort_b_sample_02",
             "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "squire::squire_count_cohort_a_sample_01",
-            "5.00s",
+            "4.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "squire::squire_count_cohort_b_sample_02",
-            "5.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "telescope::telescope_assign_cohort_a_sample_01",
-            "4.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "telescope::telescope_assign_cohort_b_sample_02",
-            "4.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "tetranscripts::tetranscripts_count_cohort_a_sample_01",
-            "6.00s",
+            "4.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -660,85 +660,85 @@
                 "aggregate::aggregate_sample_cohort_a_sample_01",
                 "results/annotation/ervmap_annotation.tsv",
                 "291 B",
-                "2026-12-15T18:15:32Z"
+                "2026-12-16T10:35:06Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_a_sample_01",
                 "results/annotation/te_locus_map.tsv",
                 "768 B",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:30:38Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_a_sample_01",
                 "results/ervmap/cohort_a/sample_01/sample_01.locus.tsv",
                 "245 B",
-                "2026-12-15T18:15:42Z"
+                "2026-12-16T10:38:38Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_a_sample_01",
                 "results/squire/cohort_a/sample_01/sample_01_TEcounts.txt",
                 "1.8 KiB",
-                "2026-12-15T18:15:42Z"
+                "2026-12-16T10:37:08Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_a_sample_01",
                 "results/squire/cohort_a/sample_01/sample_01_subFcounts.txt",
                 "826 B",
-                "2026-12-15T18:15:42Z"
+                "2026-12-16T10:37:08Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_a_sample_01",
                 "results/telescope/cohort_a/sample_01/sample_01.report.tsv",
                 "1.0 KiB",
-                "2026-12-15T18:15:42Z"
+                "2026-12-16T10:37:07Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_a_sample_01",
                 "results/tetranscripts/cohort_a/sample_01/sample_01.cntTable",
                 "516 B",
-                "2026-12-15T18:15:43Z"
+                "2026-12-16T10:37:38Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_b_sample_02",
                 "results/annotation/ervmap_annotation.tsv",
                 "291 B",
-                "2026-12-15T18:15:32Z"
+                "2026-12-16T10:35:06Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_b_sample_02",
                 "results/annotation/te_locus_map.tsv",
                 "768 B",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:30:38Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_b_sample_02",
                 "results/ervmap/cohort_b/sample_02/sample_02.locus.tsv",
                 "245 B",
-                "2026-12-15T18:15:42Z"
+                "2026-12-16T10:39:08Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_b_sample_02",
                 "results/squire/cohort_b/sample_02/sample_02_TEcounts.txt",
                 "1.9 KiB",
-                "2026-12-15T18:15:42Z"
+                "2026-12-16T10:38:07Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_b_sample_02",
                 "results/squire/cohort_b/sample_02/sample_02_subFcounts.txt",
                 "829 B",
-                "2026-12-15T18:15:42Z"
+                "2026-12-16T10:38:07Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_b_sample_02",
                 "results/telescope/cohort_b/sample_02/sample_02.report.tsv",
                 "1.0 KiB",
-                "2026-12-15T18:15:42Z"
+                "2026-12-16T10:38:07Z"
               ],
               [
                 "aggregate::aggregate_sample_cohort_b_sample_02",
                 "results/tetranscripts/cohort_b/sample_02/sample_02.cntTable",
                 "518 B",
-                "2026-12-15T18:15:43Z"
+                "2026-12-16T10:38:38Z"
               ],
               [
                 "alignment::fastp_pe_cohort_a_sample_01",
@@ -768,7 +768,7 @@
                 "alignment::featurecounts_pe_cohort_a_sample_01",
                 "results/bam/cohort_a/sample_01/sample_01.sorted.bam",
                 "26.8 KiB",
-                "2026-12-15T18:15:31Z"
+                "2026-12-16T10:34:37Z"
               ],
               [
                 "alignment::featurecounts_pe_cohort_a_sample_01",
@@ -780,7 +780,7 @@
                 "alignment::featurecounts_pe_cohort_b_sample_02",
                 "results/bam/cohort_b/sample_02/sample_02.sorted.bam",
                 "34.5 KiB",
-                "2026-12-15T18:15:31Z"
+                "2026-12-16T10:35:07Z"
               ],
               [
                 "alignment::featurecounts_pe_cohort_b_sample_02",
@@ -792,25 +792,25 @@
                 "alignment::samtools_sort_cohort_a_sample_01",
                 "results/star/cohort_a/sample_01/Aligned.out.bam",
                 "39.1 KiB",
-                "2026-12-15T18:15:18Z"
+                "2026-12-16T10:33:08Z"
               ],
               [
                 "alignment::samtools_sort_cohort_b_sample_02",
                 "results/star/cohort_b/sample_02/Aligned.out.bam",
                 "58.1 KiB",
-                "2026-12-15T18:15:18Z"
+                "2026-12-16T10:33:08Z"
               ],
               [
                 "alignment::star_align_pe_cohort_a_sample_01",
                 "results/fastp/cohort_a/sample_01/sample_01.trim.R1.fastq.gz",
                 "12.7 KiB",
-                "2026-12-15T18:15:05Z"
+                "2026-12-16T10:30:07Z"
               ],
               [
                 "alignment::star_align_pe_cohort_a_sample_01",
                 "results/fastp/cohort_a/sample_01/sample_01.trim.R2.fastq.gz",
                 "12.7 KiB",
-                "2026-12-15T18:15:05Z"
+                "2026-12-16T10:30:07Z"
               ],
               [
                 "alignment::star_align_pe_cohort_a_sample_01",
@@ -822,13 +822,13 @@
                 "alignment::star_align_pe_cohort_b_sample_02",
                 "results/fastp/cohort_b/sample_02/sample_02.trim.R1.fastq.gz",
                 "18.6 KiB",
-                "2026-12-15T18:15:05Z"
+                "2026-12-16T10:30:07Z"
               ],
               [
                 "alignment::star_align_pe_cohort_b_sample_02",
                 "results/fastp/cohort_b/sample_02/sample_02.trim.R2.fastq.gz",
                 "18.4 KiB",
-                "2026-12-15T18:15:05Z"
+                "2026-12-16T10:30:07Z"
               ],
               [
                 "alignment::star_align_pe_cohort_b_sample_02",
@@ -852,19 +852,19 @@
                 "annotation::ervmap_annotate",
                 "results/annotation/te_locus_map.tsv",
                 "768 B",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:30:38Z"
               ],
               [
                 "annotation::ervmap_annotate",
                 "results/reference/ERVmap.sorted.bed",
                 "103 B",
-                "2026-12-15T18:15:21Z"
+                "2026-12-16T10:33:38Z"
               ],
               [
                 "annotation::ervmap_bed_sorted",
                 "results/reference/genome.fa.fai",
                 "41 B",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:31:07Z"
               ],
               [
                 "annotation::ervmap_bed_sorted",
@@ -882,55 +882,55 @@
                 "annotation::squire_clean_folder",
                 "results/annotation/te_locus_map_full.tsv",
                 "962 B",
-                "2026-12-15T18:15:04Z"
+                "2026-12-16T10:30:38Z"
               ],
               [
                 "ervmap::ervmap_count_cohort_a_sample_01",
                 "results/ervmap/cohort_a/sample_01/sample_01.Aligned.sortedByCoord.out.bam",
                 "35.8 KiB",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:31:07Z"
               ],
               [
                 "ervmap::ervmap_count_cohort_a_sample_01",
                 "results/reference/ERVmap.sorted.bed",
                 "103 B",
-                "2026-12-15T18:15:21Z"
+                "2026-12-16T10:33:38Z"
               ],
               [
                 "ervmap::ervmap_count_cohort_b_sample_02",
                 "results/ervmap/cohort_b/sample_02/sample_02.Aligned.sortedByCoord.out.bam",
                 "45.7 KiB",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:31:37Z"
               ],
               [
                 "ervmap::ervmap_count_cohort_b_sample_02",
                 "results/reference/ERVmap.sorted.bed",
                 "103 B",
-                "2026-12-15T18:15:21Z"
+                "2026-12-16T10:33:38Z"
               ],
               [
                 "ervmap::ervmap_normalize_cohort_a_sample_01",
                 "results/annotation/ervmap_annotation.tsv",
                 "291 B",
-                "2026-12-15T18:15:32Z"
+                "2026-12-16T10:35:06Z"
               ],
               [
                 "ervmap::ervmap_normalize_cohort_a_sample_01",
                 "results/ervmap/cohort_a/sample_01/sample_01ERVresults.txt",
                 "118 B",
-                "2026-12-15T18:15:32Z"
+                "2026-12-16T10:35:38Z"
               ],
               [
                 "ervmap::ervmap_normalize_cohort_b_sample_02",
                 "results/annotation/ervmap_annotation.tsv",
                 "291 B",
-                "2026-12-15T18:15:32Z"
+                "2026-12-16T10:35:06Z"
               ],
               [
                 "ervmap::ervmap_normalize_cohort_b_sample_02",
                 "results/ervmap/cohort_b/sample_02/sample_02ERVresults.txt",
                 "118 B",
-                "2026-12-15T18:15:31Z"
+                "2026-12-16T10:35:38Z"
               ],
               [
                 "ervmap::ervmap_star_pe_cohort_a_sample_01",
@@ -972,19 +972,19 @@
                 "squire::squire_count_cohort_a_sample_01",
                 "results/annotation/squire_clean/hg38_all.bed",
                 "1020 B",
-                "2026-12-15T18:15:17Z"
+                "2026-12-16T10:33:38Z"
               ],
               [
                 "squire::squire_count_cohort_a_sample_01",
                 "results/annotation/squire_clean/hg38_all_copies.txt",
                 "397 B",
-                "2026-12-15T18:15:17Z"
+                "2026-12-16T10:33:38Z"
               ],
               [
                 "squire::squire_count_cohort_a_sample_01",
                 "results/bam/cohort_a/sample_01/sample_01.sorted.bam",
                 "26.8 KiB",
-                "2026-12-15T18:15:31Z"
+                "2026-12-16T10:34:37Z"
               ],
               [
                 "squire::squire_count_cohort_a_sample_01",
@@ -996,19 +996,19 @@
                 "squire::squire_count_cohort_b_sample_02",
                 "results/annotation/squire_clean/hg38_all.bed",
                 "1020 B",
-                "2026-12-15T18:15:17Z"
+                "2026-12-16T10:33:38Z"
               ],
               [
                 "squire::squire_count_cohort_b_sample_02",
                 "results/annotation/squire_clean/hg38_all_copies.txt",
                 "397 B",
-                "2026-12-15T18:15:17Z"
+                "2026-12-16T10:33:38Z"
               ],
               [
                 "squire::squire_count_cohort_b_sample_02",
                 "results/bam/cohort_b/sample_02/sample_02.sorted.bam",
                 "34.5 KiB",
-                "2026-12-15T18:15:31Z"
+                "2026-12-16T10:35:07Z"
               ],
               [
                 "squire::squire_count_cohort_b_sample_02",
@@ -1020,37 +1020,37 @@
                 "telescope::telescope_assign_cohort_a_sample_01",
                 "results/annotation/te_locus.gtf",
                 "2.8 KiB",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:30:38Z"
               ],
               [
                 "telescope::telescope_assign_cohort_a_sample_01",
                 "results/bam/cohort_a/sample_01/sample_01.sorted.bam",
                 "26.8 KiB",
-                "2026-12-15T18:15:31Z"
+                "2026-12-16T10:34:37Z"
               ],
               [
                 "telescope::telescope_assign_cohort_b_sample_02",
                 "results/annotation/te_locus.gtf",
                 "2.8 KiB",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:30:38Z"
               ],
               [
                 "telescope::telescope_assign_cohort_b_sample_02",
                 "results/bam/cohort_b/sample_02/sample_02.sorted.bam",
                 "34.5 KiB",
-                "2026-12-15T18:15:31Z"
+                "2026-12-16T10:35:07Z"
               ],
               [
                 "tetranscripts::tetranscripts_count_cohort_a_sample_01",
                 "results/annotation/te_locus.exon.gtf",
                 "2.8 KiB",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:30:38Z"
               ],
               [
                 "tetranscripts::tetranscripts_count_cohort_a_sample_01",
                 "results/bam/cohort_a/sample_01/sample_01.sorted.bam",
                 "26.8 KiB",
-                "2026-12-15T18:15:31Z"
+                "2026-12-16T10:34:37Z"
               ],
               [
                 "tetranscripts::tetranscripts_count_cohort_a_sample_01",
@@ -1062,13 +1062,13 @@
                 "tetranscripts::tetranscripts_count_cohort_b_sample_02",
                 "results/annotation/te_locus.exon.gtf",
                 "2.8 KiB",
-                "2026-12-15T18:15:09Z"
+                "2026-12-16T10:30:38Z"
               ],
               [
                 "tetranscripts::tetranscripts_count_cohort_b_sample_02",
                 "results/bam/cohort_b/sample_02/sample_02.sorted.bam",
                 "34.5 KiB",
-                "2026-12-15T18:15:31Z"
+                "2026-12-16T10:35:07Z"
               ],
               [
                 "tetranscripts::tetranscripts_count_cohort_b_sample_02",
@@ -1105,7 +1105,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Platform",
@@ -1477,7 +1477,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Workflow File",
