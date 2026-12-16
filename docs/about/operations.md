@@ -340,15 +340,18 @@ without editing its checkout:
   launch (`--arg name=value ...`), typically staging references under
   `refdata/<repo>/` (never commit references to the workflow repo).
 - `<repo>.envs` — repo-relative env spec paths, one per line (blank lines
-  and `#` comments ignored; only `envs/*.yaml`, `envs/*.yml`, or
-  `pixi.toml`). When present, `autolaunch.sh` readiness and
-  `env-prebuild.sh` builds consider only the listed specs; when absent,
-  every shallow spec is required as before. Use it when a workflow ships
-  off-path specs behind `when`-gated rules that cannot build on the host:
-  the default live path stays gated on the specs it actually uses. A
-  malformed allowlist (empty, missing file, absolute/traversal path) fails
-  closed — the repo is treated as not staged, `env-prebuild` logs
-  `WARN invalid env allowlist`, and nothing is probed or built.
+  and `#` comments ignored; only `envs/*.yaml`, `envs/*.yml`, `pixi.toml`,
+  or per-module `envs/*/pixi.toml`). When present, `autolaunch.sh`
+  readiness and `env-prebuild.sh` builds consider only the listed specs;
+  when absent, every shallow spec plus per-module pixi manifests is
+  required as before (`pixi install --manifest-path <spec>`, the same
+  manifest-file contract the engine's pixi backend uses). Use an allowlist
+  when a workflow ships off-path specs behind `when`-gated rules that
+  cannot build on the host: the default live path stays gated on the specs
+  it actually uses. A malformed allowlist (empty, missing file,
+  absolute/traversal path) fails closed — the repo is treated as not
+  staged, `env-prebuild` logs `WARN invalid env allowlist`, and nothing is
+  probed or built.
 
 `autolaunch.sh` also plans lanes, not just slots: it skips a candidate whose
 lane (`cksum % 2` of the repo name, the same hash `wf-run.sh` uses) is
