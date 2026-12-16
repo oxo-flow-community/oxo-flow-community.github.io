@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-methylseq Report",
-  "generated_at": "2026-12-15T18:21:55.605990773Z",
+  "generated_at": "2026-12-16T06:16:09.642531914Z",
   "workflow_name": "oxo-flow-methylseq",
   "workflow_version": "1.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "119.0s",
+            "value": "88.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,31 +49,31 @@
           [
             "bismark_align_cohort_S1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bismark_align_cohort_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bismark_deduplicate_cohort_S1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "bismark_deduplicate_cohort_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "bismark_genomepreparation",
             "success",
-            "13.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -109,13 +109,13 @@
           [
             "config_guard",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "multiqc",
             "success",
-            "38.0s",
+            "33.0s",
             "0"
           ],
           [
@@ -151,13 +151,13 @@
           [
             "trimgalore_cohort_S1",
             "success",
-            "12.0s",
+            "5.0s",
             "0"
           ],
           [
             "trimgalore_cohort_S2",
             "success",
-            "12.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -185,35 +185,35 @@
         "rows": [
           [
             "bismark_align_cohort_S1",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bismark_align_cohort_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bismark_deduplicate_cohort_S1",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bismark_deduplicate_cohort_S2",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bismark_genomepreparation",
-            "13.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -228,7 +228,7 @@
           [
             "bismark_methylationextractor_cohort_S2",
             "3.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -249,7 +249,7 @@
           [
             "bismark_summary",
             "3.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -262,16 +262,16 @@
           ],
           [
             "config_guard",
-            "1.00s",
+            "0.00s",
             "1MB",
             "0.0s",
             "0"
           ],
           [
             "multiqc",
-            "38.00s",
-            "852MB",
-            "8.0s",
+            "33.00s",
+            "874MB",
+            "11.0s",
             "0"
           ],
           [
@@ -291,7 +291,7 @@
           [
             "samtools_index_cohort_S2",
             "3.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -311,14 +311,14 @@
           ],
           [
             "trimgalore_cohort_S1",
-            "12.00s",
+            "5.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "trimgalore_cohort_S2",
-            "12.00s",
+            "4.00s",
             "1MB",
             "5.0s",
             "0"
@@ -995,127 +995,127 @@
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.2.bt2",
                 "508 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.3.bt2",
                 "17 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.4.bt2",
                 "500 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.rev.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.rev.2.bt2",
                 "508 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/genome_mfa.CT_conversion.fa",
                 "2.0 KiB",
-                "2026-12-15T18:20:23Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.2.bt2",
                 "1008 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.3.bt2",
                 "26 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.4.bt2",
                 "1000 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.rev.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:28Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.rev.2.bt2",
                 "1008 B",
-                "2026-12-15T18:20:28Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/genome_mfa.combined.fa",
                 "3.9 KiB",
-                "2026-12-15T18:20:23Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.2.bt2",
                 "508 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.3.bt2",
                 "17 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.4.bt2",
                 "500 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.rev.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.rev.2.bt2",
                 "508 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/genome_mfa.GA_conversion.fa",
                 "2.0 KiB",
-                "2026-12-15T18:20:23Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S1",
@@ -1127,13 +1127,13 @@
                 "bismark_align_cohort_S1",
                 "results/trimgalore/S1_1_val_1.fq.gz",
                 "6.9 KiB",
-                "2026-12-15T18:20:24Z"
+                "2026-12-16T06:07:07Z"
               ],
               [
                 "bismark_align_cohort_S1",
                 "results/trimgalore/S1_2_val_2.fq.gz",
                 "7.2 KiB",
-                "2026-12-15T18:20:24Z"
+                "2026-12-16T06:07:07Z"
               ],
               [
                 "bismark_align_cohort_S1",
@@ -1151,127 +1151,127 @@
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.2.bt2",
                 "508 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.3.bt2",
                 "17 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.4.bt2",
                 "500 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.rev.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/BS_CT.rev.2.bt2",
                 "508 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/CT_conversion/genome_mfa.CT_conversion.fa",
                 "2.0 KiB",
-                "2026-12-15T18:20:23Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.2.bt2",
                 "1008 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.3.bt2",
                 "26 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.4.bt2",
                 "1000 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.rev.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:28Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/BS_combined.rev.2.bt2",
                 "1008 B",
-                "2026-12-15T18:20:28Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/Combined/genome_mfa.combined.fa",
                 "3.9 KiB",
-                "2026-12-15T18:20:23Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.2.bt2",
                 "508 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.3.bt2",
                 "17 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.4.bt2",
                 "500 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.rev.1.bt2",
                 "4.0 MiB",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/BS_GA.rev.2.bt2",
                 "508 B",
-                "2026-12-15T18:20:27Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "refs/BismarkIndex/Bisulfite_Genome/GA_conversion/genome_mfa.GA_conversion.fa",
                 "2.0 KiB",
-                "2026-12-15T18:20:23Z"
+                "2026-12-16T06:06:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
@@ -1283,13 +1283,13 @@
                 "bismark_align_cohort_S2",
                 "results/trimgalore/S2_1_val_1.fq.gz",
                 "7.1 KiB",
-                "2026-12-15T18:20:24Z"
+                "2026-12-16T06:07:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
                 "results/trimgalore/S2_2_val_2.fq.gz",
                 "7.0 KiB",
-                "2026-12-15T18:20:24Z"
+                "2026-12-16T06:07:36Z"
               ],
               [
                 "bismark_align_cohort_S2",
@@ -1307,13 +1307,13 @@
                 "bismark_deduplicate_cohort_S1",
                 "results/bismark/alignments/S1_1_val_1_bismark_bt2_pe.bam",
                 "30.2 KiB",
-                "2026-12-15T18:20:36Z"
+                "2026-12-16T06:08:36Z"
               ],
               [
                 "bismark_deduplicate_cohort_S2",
                 "results/bismark/alignments/S2_1_val_1_bismark_bt2_pe.bam",
                 "30.0 KiB",
-                "2026-12-15T18:20:36Z"
+                "2026-12-16T06:09:06Z"
               ],
               [
                 "bismark_genomepreparation",
@@ -1325,109 +1325,109 @@
                 "bismark_methylationextractor_cohort_S1",
                 "results/bismark/deduplicated/S1_1_val_1_bismark_bt2_pe.deduplicated.bam",
                 "30.0 KiB",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:06Z"
               ],
               [
                 "bismark_methylationextractor_cohort_S2",
                 "results/bismark/deduplicated/S2_1_val_1_bismark_bt2_pe.deduplicated.bam",
                 "30.0 KiB",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:36Z"
               ],
               [
                 "bismark_report_cohort_S1",
                 "results/bismark/alignments/logs/S1_1_val_1_bismark_bt2_PE_report.txt",
                 "2.1 KiB",
-                "2026-12-15T18:20:36Z"
+                "2026-12-16T06:08:36Z"
               ],
               [
                 "bismark_report_cohort_S1",
                 "results/bismark/deduplicated/logs/S1_1_val_1_bismark_bt2_pe.deduplication_report.txt",
                 "289 B",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:06Z"
               ],
               [
                 "bismark_report_cohort_S1",
                 "results/bismark/methylation_calls/mbias/S1_1_val_1_bismark_bt2_pe.deduplicated.M-bias.txt",
                 "9.7 KiB",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:11:06Z"
               ],
               [
                 "bismark_report_cohort_S1",
                 "results/bismark/methylation_calls/splitting_report/S1_1_val_1_bismark_bt2_pe.deduplicated_splitting_report.txt",
                 "875 B",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:11:06Z"
               ],
               [
                 "bismark_report_cohort_S2",
                 "results/bismark/alignments/logs/S2_1_val_1_bismark_bt2_PE_report.txt",
                 "2.1 KiB",
-                "2026-12-15T18:20:36Z"
+                "2026-12-16T06:09:06Z"
               ],
               [
                 "bismark_report_cohort_S2",
                 "results/bismark/deduplicated/logs/S2_1_val_1_bismark_bt2_pe.deduplication_report.txt",
                 "290 B",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:36Z"
               ],
               [
                 "bismark_report_cohort_S2",
                 "results/bismark/methylation_calls/mbias/S2_1_val_1_bismark_bt2_pe.deduplicated.M-bias.txt",
                 "9.7 KiB",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:12:06Z"
               ],
               [
                 "bismark_report_cohort_S2",
                 "results/bismark/methylation_calls/splitting_report/S2_1_val_1_bismark_bt2_pe.deduplicated_splitting_report.txt",
                 "875 B",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:12:06Z"
               ],
               [
                 "bismark_summary",
                 "results/bismark/alignments/logs/S1_1_val_1_bismark_bt2_PE_report.txt",
                 "2.1 KiB",
-                "2026-12-15T18:20:36Z"
+                "2026-12-16T06:08:36Z"
               ],
               [
                 "bismark_summary",
                 "results/bismark/alignments/logs/S2_1_val_1_bismark_bt2_PE_report.txt",
                 "2.1 KiB",
-                "2026-12-15T18:20:36Z"
+                "2026-12-16T06:09:06Z"
               ],
               [
                 "bismark_summary",
                 "results/bismark/deduplicated/logs/S1_1_val_1_bismark_bt2_pe.deduplication_report.txt",
                 "289 B",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:06Z"
               ],
               [
                 "bismark_summary",
                 "results/bismark/deduplicated/logs/S2_1_val_1_bismark_bt2_pe.deduplication_report.txt",
                 "290 B",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:36Z"
               ],
               [
                 "bismark_summary",
                 "results/bismark/methylation_calls/mbias/S1_1_val_1_bismark_bt2_pe.deduplicated.M-bias.txt",
                 "9.7 KiB",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:11:06Z"
               ],
               [
                 "bismark_summary",
                 "results/bismark/methylation_calls/mbias/S2_1_val_1_bismark_bt2_pe.deduplicated.M-bias.txt",
                 "9.7 KiB",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:12:06Z"
               ],
               [
                 "bismark_summary",
                 "results/bismark/methylation_calls/splitting_report/S1_1_val_1_bismark_bt2_pe.deduplicated_splitting_report.txt",
                 "875 B",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:11:06Z"
               ],
               [
                 "bismark_summary",
                 "results/bismark/methylation_calls/splitting_report/S2_1_val_1_bismark_bt2_pe.deduplicated_splitting_report.txt",
                 "875 B",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:12:06Z"
               ],
               [
                 "bwamem3_index",
@@ -1439,175 +1439,175 @@
                 "multiqc",
                 "results/bismark/alignments/logs/S1_1_val_1_bismark_bt2_PE_report.txt",
                 "2.1 KiB",
-                "2026-12-15T18:20:36Z"
+                "2026-12-16T06:08:36Z"
               ],
               [
                 "multiqc",
                 "results/bismark/alignments/logs/S2_1_val_1_bismark_bt2_PE_report.txt",
                 "2.1 KiB",
-                "2026-12-15T18:20:36Z"
+                "2026-12-16T06:09:06Z"
               ],
               [
                 "multiqc",
                 "results/bismark/deduplicated/logs/S1_1_val_1_bismark_bt2_pe.deduplication_report.txt",
                 "289 B",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:06Z"
               ],
               [
                 "multiqc",
                 "results/bismark/deduplicated/logs/S2_1_val_1_bismark_bt2_pe.deduplication_report.txt",
                 "290 B",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:36Z"
               ],
               [
                 "multiqc",
                 "results/bismark/methylation_calls/mbias/S1_1_val_1_bismark_bt2_pe.deduplicated.M-bias.txt",
                 "9.7 KiB",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:11:06Z"
               ],
               [
                 "multiqc",
                 "results/bismark/methylation_calls/mbias/S2_1_val_1_bismark_bt2_pe.deduplicated.M-bias.txt",
                 "9.7 KiB",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:12:06Z"
               ],
               [
                 "multiqc",
                 "results/bismark/methylation_calls/splitting_report/S1_1_val_1_bismark_bt2_pe.deduplicated_splitting_report.txt",
                 "875 B",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:11:06Z"
               ],
               [
                 "multiqc",
                 "results/bismark/methylation_calls/splitting_report/S2_1_val_1_bismark_bt2_pe.deduplicated_splitting_report.txt",
                 "875 B",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:12:06Z"
               ],
               [
                 "multiqc",
                 "results/bismark/reports/S1_1_val_1_bismark_bt2_PE_report.html",
                 "3.0 MiB",
-                "2026-12-15T18:21:08Z"
+                "2026-12-16T06:12:37Z"
               ],
               [
                 "multiqc",
                 "results/bismark/reports/S2_1_val_1_bismark_bt2_PE_report.html",
                 "3.0 MiB",
-                "2026-12-15T18:21:08Z"
+                "2026-12-16T06:14:07Z"
               ],
               [
                 "multiqc",
                 "results/bismark/summary/bismark_summary_report.html",
                 "3.0 MiB",
-                "2026-12-15T18:21:07Z"
+                "2026-12-16T06:14:06Z"
               ],
               [
                 "multiqc",
                 "results/bismark/summary/bismark_summary_report.txt",
                 "409 B",
-                "2026-12-15T18:21:07Z"
+                "2026-12-16T06:14:06Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/zips/S1_1_raw_fastqc.zip",
                 "202.1 KiB",
-                "2026-12-15T18:20:24Z"
+                "2026-12-16T06:07:07Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/zips/S1_2_raw_fastqc.zip",
                 "200.8 KiB",
-                "2026-12-15T18:20:24Z"
+                "2026-12-16T06:07:07Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/zips/S2_1_raw_fastqc.zip",
                 "202.6 KiB",
-                "2026-12-15T18:20:24Z"
+                "2026-12-16T06:07:36Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/zips/S2_2_raw_fastqc.zip",
                 "204.0 KiB",
-                "2026-12-15T18:20:24Z"
+                "2026-12-16T06:07:36Z"
               ],
               [
                 "multiqc",
                 "results/pipeline_info/nf_core_methylseq_software_mqc_versions.yml",
                 "2.0 KiB",
-                "2026-12-15T18:20:15Z"
+                "2026-12-16T06:07:03Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/fastqc/zips/S1_1_val_1_fastqc.zip",
                 "206.3 KiB",
-                "2026-12-15T18:20:26Z"
+                "2026-12-16T06:07:08Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/fastqc/zips/S1_2_val_2_fastqc.zip",
                 "208.1 KiB",
-                "2026-12-15T18:20:26Z"
+                "2026-12-16T06:07:07Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/fastqc/zips/S2_1_val_1_fastqc.zip",
                 "209.2 KiB",
-                "2026-12-15T18:20:26Z"
+                "2026-12-16T06:07:37Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/fastqc/zips/S2_2_val_2_fastqc.zip",
                 "211.2 KiB",
-                "2026-12-15T18:20:26Z"
+                "2026-12-16T06:07:37Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/logs/S1_1.fastq.gz_trimming_report.json",
                 "2.0 KiB",
-                "2026-12-15T18:20:24Z"
+                "2026-12-16T06:07:07Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/logs/S1_2.fastq.gz_trimming_report.json",
                 "2.0 KiB",
-                "2026-12-15T18:20:25Z"
+                "2026-12-16T06:07:07Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/logs/S2_1.fastq.gz_trimming_report.json",
                 "2.0 KiB",
-                "2026-12-15T18:20:25Z"
+                "2026-12-16T06:07:36Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/logs/S2_2.fastq.gz_trimming_report.json",
                 "2.0 KiB",
-                "2026-12-15T18:20:25Z"
+                "2026-12-16T06:07:36Z"
               ],
               [
                 "samtools_index_cohort_S1",
                 "results/bismark/deduplicated/S1.deduplicated.sorted.bam",
                 "20.6 KiB",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:11:36Z"
               ],
               [
                 "samtools_index_cohort_S2",
                 "results/bismark/deduplicated/S2.deduplicated.sorted.bam",
                 "20.7 KiB",
-                "2026-12-15T18:20:59Z"
+                "2026-12-16T06:12:06Z"
               ],
               [
                 "samtools_sort_cohort_S1",
                 "results/bismark/deduplicated/S1_1_val_1_bismark_bt2_pe.deduplicated.bam",
                 "30.0 KiB",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:06Z"
               ],
               [
                 "samtools_sort_cohort_S2",
                 "results/bismark/deduplicated/S2_1_val_1_bismark_bt2_pe.deduplicated.bam",
                 "30.0 KiB",
-                "2026-12-15T18:20:47Z"
+                "2026-12-16T06:10:36Z"
               ],
               [
                 "trimgalore_cohort_S1",
@@ -1662,7 +1662,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Platform",
@@ -2389,7 +2389,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Workflow File",
