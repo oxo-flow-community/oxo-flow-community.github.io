@@ -113,12 +113,14 @@ per-rule resources instead of clamping threads. Keep fixture jobs small in
 memory and walltime so they backfill around production workloads: a job
 asking for more memory than the busy nodes have free, or for a walltime
 longer than the backfill window, sits pending while smaller jobs start.
-Know which layer sets the job limit: a scheduler profile's default memory
-passed as an extra argument can be appended after per-rule directives (last
-flag wins) and override declarations, and per-checkout profile files
-generated "when absent" do not pick up host configuration changes — update
-them with the configuration. Under contention, stop your own pending runs
-and cancel your own jobs cleanly; never disturb other users' work.
+Know which layer sets the job limit: a scheduler profile's default memory and
+walltime passed as extra arguments can be appended after per-rule directives
+(last flag wins) and override declarations — a rule-declared production-scale
+walltime (e.g. 20h) otherwise keeps a tiny fixture pending under backfill —
+and per-checkout profile files generated "when absent" do not pick up host
+configuration changes — update them with the configuration. Under contention,
+stop your own pending runs and cancel your own jobs cleanly; never disturb
+other users' work.
 
 ## Gated contracts
 
