@@ -13,7 +13,21 @@ WF="${1:-main.oxoflow}"; shift || true
 BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
 REPOS_ROOT="${REPOS_ROOT:-$BENCH_HOME/runs/repos}"
 RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
+PARK="${PARK_FILE:-$BENCH_HOME/etc/parked.txt}"
+SIGS="$RUNS_ROOT/parked-sig.txt"
 cd "$REPOS_ROOT/$REPO" || exit 1
+
+# Requeueing is the documented way to clear a fix's parking: drop the repo
+# from the parked list and its stale failure signature so the supervisor
+# does not immediately re-park the fresh attempt or the publisher skip it.
+if [ -f "$PARK" ]; then
+  grep -vxF "$REPO" "$PARK" > "$PARK.tmp.$$" || true
+  mv -f "$PARK.tmp.$$" "$PARK"
+fi
+if [ -f "$SIGS" ]; then
+  grep -v "^$REPO " "$SIGS" > "$SIGS.tmp.$$" || true
+  mv -f "$SIGS.tmp.$$" "$SIGS"
+fi
 
 for p in $(pgrep -f "^bash .*wf-run.sh"); do
   cwd=$(readlink "/proc/$p/cwd" 2>/dev/null)

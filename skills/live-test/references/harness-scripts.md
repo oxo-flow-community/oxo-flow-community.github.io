@@ -14,7 +14,7 @@ No mirror or proxy configuration lives here.
 | Script | Role | Invocation |
 |---|---|---|
 | `wf-run.sh` | one workflow through the CLI under a 2-lane `flock`; appends `run start` / `run end: exit=N` verdicts to `$RUNS_ROOT/logs/<repo>.log` | launched by requeue-one; or `bash wf-run.sh main.oxoflow -j 2 [overrides…]` from the repo dir |
-| `requeue-one.sh` | kill the repo's runners, relaunch one; resume-aware via `.oxo-flow/workflow_hash` | `bash requeue-one.sh <repo> [wf] [overrides…]` |
+| `requeue-one.sh` | clear the repo from `parked.txt` and its stale `parked-sig.txt` entry, kill its runners, relaunch one; resume-aware via `.oxo-flow/workflow_hash` | `bash requeue-one.sh <repo> [wf] [overrides…]` |
 | `lane-supervisor.sh` | parks stalled (30 min silent) or 3×same-signature-failing repos | cron every 5 min |
 | `disk-watchdog.sh` | prunes dangling docker images only; reports fullness | cron every 10 min |
 | `queue-report.sh` | one-screen queue snapshot | manual / cron |

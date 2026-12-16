@@ -37,11 +37,21 @@ for repo in $(ls "$RUNS_ROOT/repos/" | sort -u); do
       SIG=$(grep -B12 "run end: exit=1" "$LOG" | grep -oE "Error: [^[:cntrl:]]{1,100}" | tail -1 | tr -s ' ' | cut -c1-120)
     fi
     PREV=$(grep "^$repo " "$RUNS_ROOT/parked-sig.txt" 2>/dev/null | tail -1 | cut -d' ' -f2-)
-    # A failed run has already exited, so RUNNING is normally 0 here; the
-    # signature comparison alone decides parking (requiring RUNNING > 0 let
-    # genome-tracks fail seven times on the same engine signature without
-    # ever being parked).
-    if [ -n "$SIG" ] && [ "$SIG" = "$PREV" ]; then
+    # Park only when no run is active (a live retry must be allowed to
+    # finish; observed 21:25: immune-repertoire's new 0.36.0 run was parked
+    # one second before it started and then succeeded, yet the publisher kept
+    # skipping it as parked) and the most recent failure is recent. Stale
+    # day-old failures must not re-park a repo that was just unparked for a
+    # fixed tree; a genuine failure loop produces fresh failures every few
+    # minutes. date parse failure (LAST_END_EPOCH=0) never parks.
+    LAST_END_TS=$(grep "run end: exit=1" "$LOG" | tail -1 | awk '{print $2}')
+    LAST_END_COMPACT=$(printf '%s' "$LAST_END_TS" \
+      | sed 's/\([+-][0-9][0-9]\):\([0-9][0-9]\)$/\1\2/')
+    LAST_END_EPOCH=$(date -d "$LAST_END_COMPACT" +%s 2>/dev/null || echo 0)
+    NOW_EPOCH=$(date +%s)
+    AGE=$((NOW_EPOCH - LAST_END_EPOCH))
+    if [ "$RUNNING" -eq 0 ] && [ "$LAST_END_EPOCH" -gt 0 ] \
+       && [ "$AGE" -le 21600 ] && [ -n "$SIG" ] && [ "$SIG" = "$PREV" ]; then
       log "PARK $repo — 3 consecutive failures, same signature: $SIG"
       echo "$repo" >> "$PARK"
       for p in $(pgrep -f "^bash .*wf-run.sh"); do

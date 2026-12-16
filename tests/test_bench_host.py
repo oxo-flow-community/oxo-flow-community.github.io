@@ -1436,13 +1436,14 @@ def test_supervisor_parks_repeated_same_signature_failures(tmp_path):
     (bench / "runs" / "logs").mkdir(parents=True)
     (bench / "etc").mkdir(parents=True)
     (bench / "etc" / "parked.txt").write_text("")
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     failure = (
-        "=== 2026-12-16T13:25:02+08:00 run start: main.oxoflow ===\n"
+        f"=== {now} run start: main.oxoflow ===\n"
         "WARN job left the queue but no terminal state is available — "
         "settling as FAILED with exit code unknown; blind_rounds=36\n"
         "Cluster: 0 succeeded, 4 failed, 15 skipped\n"
         "Error: workflow execution failed\n"
-        "=== 2026-12-16T13:29:47+08:00 run end: exit=1 ===\n"
+        f"=== {now} run end: exit=1 ===\n"
     )
     (bench / "runs" / "logs" / "oxo-flow-thing.log").write_text(failure * 3)
     # Older differing signatures precede the latest one; comparison must use
@@ -1471,11 +1472,12 @@ def test_supervisor_parks_generic_error_fallback(tmp_path):
     (bench / "etc").mkdir(parents=True)
     (bench / "etc" / "parked.txt").write_text("")
     filler = "".join(f"output line {i}\n" for i in range(8))
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     failure = (
-        "=== 2026-12-16T13:25:02+08:00 run start: main.oxoflow ===\n"
+        f"=== {now} run start: main.oxoflow ===\n"
         "Error: workflow execution failed\n"
         + filler +
-        "=== 2026-12-16T13:29:47+08:00 run end: exit=1 ===\n"
+        f"=== {now} run end: exit=1 ===\n"
     )
     (bench / "runs" / "logs" / "oxo-flow-thing.log").write_text(failure * 3)
     env = dict(os.environ, BENCH_HOME=str(bench), TZ="UTC")
@@ -1488,6 +1490,118 @@ def test_supervisor_parks_generic_error_fallback(tmp_path):
     assert "oxo-flow-thing" in parked
     sigs = (bench / "runs" / "parked-sig.txt").read_text()
     assert "Error: workflow execution failed" in sigs
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
+def test_supervisor_does_not_park_stale_failures(tmp_path):
+    """Old failures must not re-park a just-unparked repo: even with a
+    matching signature and no live run, a failure older than 6h is stale."""
+    bench = tmp_path / "bench"
+    repo = bench / "runs" / "repos" / "oxo-flow-thing"
+    repo.mkdir(parents=True)
+    (bench / "runs" / "logs").mkdir(parents=True)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    old = (datetime.now(timezone.utc)
+           - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    failure = (
+        f"=== {old} run start: main.oxoflow ===\n"
+        "WARN job left the queue but no terminal state is available — "
+        "settling as FAILED with exit code unknown; blind_rounds=36\n"
+        f"=== {old} run end: exit=1 ===\n"
+    )
+    (bench / "runs" / "logs" / "oxo-flow-thing.log").write_text(failure * 3)
+    (bench / "runs" / "parked-sig.txt").write_text(
+        "oxo-flow-thing blind_rounds=36|\n")
+    env = dict(os.environ, BENCH_HOME=str(bench), TZ="UTC")
+    subprocess.run(
+        ["bash", str(REPO / "scripts" / "live-test" / "lane-supervisor.sh")],
+        env=env, capture_output=True, text=True, check=True,
+    )
+    assert "oxo-flow-thing" not in (
+        bench / "etc" / "parked.txt").read_text().splitlines()
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
+def test_supervisor_does_not_park_running_retry(tmp_path):
+    """A live retry (wf-run present) must not be parked/killed even when the
+    last three verdicts failed with a matching signature."""
+    bench = tmp_path / "bench"
+    repo = bench / "runs" / "repos" / "oxo-flow-thing"
+    repo.mkdir(parents=True)
+    (bench / "runs" / "logs").mkdir(parents=True)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    failure = (
+        f"=== {now} run start: main.oxoflow ===\n"
+        "WARN job left the queue but no terminal state is available — "
+        "settling as FAILED with exit code unknown; blind_rounds=36\n"
+        f"=== {now} run end: exit=1 ===\n"
+    )
+    (bench / "runs" / "logs" / "oxo-flow-thing.log").write_text(failure * 3)
+    (bench / "runs" / "parked-sig.txt").write_text(
+        "oxo-flow-thing blind_rounds=36|\n")
+    stop = tmp_path / "stop"
+    wf = tmp_path / "wf-run.sh"
+    wf.write_text(
+        "#!/bin/bash\n"
+        f"for _ in $(seq 1 200); do [ -e '{stop}' ] && break; sleep 0.1; done\n"
+    )
+    child = subprocess.Popen(["bash", str(wf)], cwd=repo)
+    try:
+        time.sleep(0.3)
+        env = dict(os.environ, BENCH_HOME=str(bench), TZ="UTC")
+        subprocess.run(
+            ["bash", str(REPO / "scripts" / "live-test" / "lane-supervisor.sh")],
+            env=env, capture_output=True, text=True, check=True,
+        )
+        assert "oxo-flow-thing" not in (
+            bench / "etc" / "parked.txt").read_text().splitlines()
+        assert child.poll() is None  # live retry not killed
+    finally:
+        stop.write_text("")
+        child.wait(timeout=30)
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
+def test_requeue_one_clears_parking_and_signature(tmp_path):
+    """requeue-one is the documented way to clear a fix's parking: it must
+    drop the repo from parked.txt and parked-sig.txt, leaving other entries."""
+    bench = tmp_path / "bench"
+    repo = bench / "runs" / "repos" / "oxo-flow-thing"
+    lt = repo / "scripts" / "live-test"
+    lt.mkdir(parents=True)
+    (repo / "main.oxoflow").write_text("# wf\n")
+    (bench / "runs" / "logs").mkdir(parents=True)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text(
+        "oxo-flow-thing\noxo-flow-other\n")
+    (bench / "runs" / "parked-sig.txt").write_text(
+        "oxo-flow-thing sigA\noxo-flow-other sigB\n")
+    shutil.copy(REPO / "scripts" / "live-test" / "requeue-one.sh",
+                lt / "requeue-one.sh")
+    marker = tmp_path / "started"
+    (lt / "wf-run.sh").write_text(
+        "#!/bin/bash\n"
+        f'printf "%s\\n" "$@" > "{marker}"\n'
+    )
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    subprocess.run(
+        ["bash", str(lt / "requeue-one.sh"), "oxo-flow-thing"],
+        env=env, capture_output=True, text=True, check=True,
+    )
+    time.sleep(1)
+    assert marker.exists()
+    assert (bench / "etc" / "parked.txt").read_text().splitlines() == [
+        "oxo-flow-other"]
+    assert (bench / "runs" / "parked-sig.txt").read_text().splitlines() == [
+        "oxo-flow-other sigB"]
 
 
 @pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
