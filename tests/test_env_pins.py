@@ -129,6 +129,23 @@ def test_build_string_pins_audit_by_version_only():
     assert pins == {"bowtie2": "2.5.1", "rastair": "1.0"}
 
 
+def test_single_equals_version_build_shorthand(tmp_path):
+    # conda shorthand name=version-build (metabinner=1.4.4-0): the audit
+    # compares the VERSION (1.4.4), not "1.4.4-0", against conda-meta.
+    spec = ("name: metabinner\n"
+            "dependencies:\n"
+            "  - bioconda::metabinner=1.4.4-0\n")
+    assert check_env_pins.parse_pins(spec) == {"metabinner": "1.4.4"}
+    env = tmp_path / "metabinner-12345678"
+    (env / "conda-meta").mkdir(parents=True)
+    (env / "conda-meta" / "metabinner-1.4.4-hdfd78af_1.json").write_text(
+        '{"name": "metabinner", "version": "1.4.4"}')
+    sp = tmp_path / "envs" / "metabinner.yaml"
+    sp.parent.mkdir(parents=True)
+    sp.write_text(spec)
+    assert check_env_pins.verify(env, sp) is True
+
+
 def test_spec_env_name_mirrors_engine_rules(tmp_path):
     """The stem must match the engine's conda_env_name_from_spec rules."""
     def nm(text):

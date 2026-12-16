@@ -47,7 +47,14 @@ def parse_pins(spec_text: str) -> dict[str, str]:
             item,
         )
         if m and m.group(1) and m.group(1).lower() != "pip":
-            pins[m.group(1).lower()] = (m.group(2) or "").lower()
+            ver = (m.group(2) or "").lower()
+            # conda also accepts the single-'=' shorthand
+            # name=version-build (e.g. metabinner=1.4.4-0); conda versions
+            # never contain '-', so strip the build suffix before matching
+            # against conda-meta's version field.
+            if "-" in ver:
+                ver = ver.split("-", 1)[0]
+            pins[m.group(1).lower()] = ver
     return pins
 
 
