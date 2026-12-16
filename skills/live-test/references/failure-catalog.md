@@ -860,3 +860,110 @@ preceded the wildcard-when support the port documents (README: >= 0.15.0).
 **Fix**: engine #199 (unbound -> false + per-instance metadata injection);
 ports must state the engine floor.
 *Example*: auto-sra single_live round 1-3 (0.13.1/0.14.1) vs round 4+ (0.15.0).
+
+## 2026-12-16 rerun-safety and cluster sweep (engine 0.35.1→0.36.0)
+
+These classes surfaced while re-verifying the green catalog under `--rerun`.
+They generalize beyond the example repos.
+
+**Symptom**: VEP fails `Stats file ... already exists` on a re-run.
+**Root cause**: VEP refuses an existing `--stats_file`; the rule shell also
+lacked strict cleanup, so the failed command's status was masked.
+**Fix**: remove stale VEP outputs at rule start + `--force_overwrite` +
+`set -euo pipefail`; add argv/AST guard tests.
+*Example*: oxo-flow-varlociraptor #29.
+
+**Symptom**: Manta config fails `Run directory already contains workflow
+script file .../runWorkflow.py`.
+**Root cause**: config-only rules reuse a pair-scoped `runDir` left from the
+previous run.
+**Fix**: clear the pair-scoped runDir before every config rule.
+*Example*: oxo-flow-clindet #28.
+
+**Symptom**: rMATS aborts on a rerun: `WARNING: The post step should use the
+same read length as the prep step. The prep step's read length: 150 / The post
+step's read length: 75`.
+**Root cause**: sample-scoped `work/rmats/{sample}.tmp` plus output dir
+survive a rerun; the rMATS post step reads every timestamped `.rmats` artifact
+under `--tmp`, so a stale prep artifact from the earlier `read_len=150` run
+aborts the current `read_len=75` config.
+**Fix**: clear sample-scoped tmp + output dirs before rMATS (same for
+SPLAdder, voila, MAJIQ outputs).
+*Example*: oxo-flow-tcasia #6.
+
+**Symptom**: publish step fails on a rerun: `mv: cannot move
+'mqc_stage/multiqc_report_data' to
+'results/multiqc/star_salmon/multiqc_report_data/multiqc_report_data': File
+exists`.
+**Root cause**: stale declared outputs from a prior run (including nested
+`multiqc_report_data/multiqc_report_data` debris left by an earlier failed
+publish) make the move non-idempotent.
+**Fix**: idempotent publish — pre-remove stale declared report outputs
+(`multiqc_report.html`, `multiqc_report_data`, `multiqc_report_plots`,
+including nested debris) before moving fresh staged outputs. In the same
+run, guard RSeQC `junctionSaturation_plot.r` against its all-zero
+novel-junction column (`ZeroDivisionError`) by skipping only zero-denominator
+scripts with a warning.
+*Example*: oxo-flow-rnaseq #39.
+
+**Symptom**: intermittent missing/wrong output when parallel rules share
+`tmp.txt`, `--TMP_DIR`, or the repo working directory.
+**Root cause**: shared scratch path; a tool's implicit sidecar lands in a
+symlinked shared input directory and races.
+**Fix**: per-rule/per-instance `mktemp -d "${TMPDIR:-/tmp}/<rule>.XXXXXX"` +
+`EXIT` trap; explicit tool output dirs (`--outdir`, `-T`), validate and `mv`
+into the declared path; never write beside inputs.
+*Example*: oxo-flow-chipseq #19, oxo-flow-methylseq #19, oxo-flow-rnaseq #37.
+
+**Symptom**: under `set -euo pipefail`, a previously fine rule fails with
+`ln: failed to create symbolic link ... File exists`.
+**Root cause**: `[ ! -f link ] && ln -s src link` is a race under `set -e`
+when two instances create the same link concurrently.
+**Fix**: `if [ ! -e link ]; then ln -s src link 2>/dev/null || true; fi`
+then a fail-closed `[ -f link ] || exit 1` check.
+*Example*: oxo-flow-atacseq #14.
+
+**Symptom**: strictness turns a silent pass into a real tool failure, e.g.
+GATK FilterVariantTranches `Neither SNP nor indel resource contains variants
+overlapping input`, or MultiQC deeptools `could not convert string to float`;
+or an upstream shell returns 0 after a crashed caller/aggregation (`touch`
+placeholder BED, "no calls" placeholder text, `| tee` hiding Rscript).
+**Root cause**: `touch`/`tee`/`|| true` had been masking the tool's non-zero
+exit; the fixture/config also disagreed with the tool's real requirement.
+**Fix**: fix the fixture/config (overlapping VQSR resource VCF; narrow a raw
+glob to `*plotFingerprint.raw.txt`) and remove the mask, validating with a
+real tool probe.
+*Example*: oxo-flow-sarek #31, oxo-flow-atacseq #15, oxo-flow-circrna #16.
+
+**Symptom**: an unpinned environment dependency drifts between environment
+builds: a `pip install git+https://...@branch` ref moves, or a conda package
+is left at an unconstrained version picked by the solver.
+**Root cause**: a moving ref or unconstrained solve; the spec text stays
+identical, so the content hash does not change even though the installed
+environment did.
+**Fix**: pin git refs to commits/tags and conda packages to versions read
+from the passing run's `conda-meta`; the spec hash changes and env-prebuild
+builds the new content-addressed env.
+*Example*: oxo-flow-tcasia #5 (git refs), oxo-flow-enrichment #16 (conda pin:
+`r-r.utils=2.13.0`).
+
+**Symptom**: on a shared cluster, all bench jobs sit `PD (Priority)` with
+`MIN_MEMORY 84G` while the nodes show little free memory.
+**Root cause**: the scheduler profile's `--mem` default is appended after
+per-rule directives (last flag wins), and existing per-checkout profile files
+are generated only when absent, so lowering the host default alone does not
+change already-materialized profiles.
+**Fix**: lower `BENCH_SLURM_DEFAULT_MEM`, update existing
+`runs/repos/*/profiles/bench-slurm.toml`, keep walltime modest, cancel only
+own pending jobs and let autolaunch retry (launch record has no newer
+verdict).
+*Example*: engine 0.36.0 re-verification wave, 2026-12-16.
+
+**Symptom**: after a host engine upgrade, `publish-evidence` skips every repo
+with `engine log version 0.35.1 != BENCH_ENGINE_VERSION 0.36.0`.
+**Root cause**: evidence is bound to the engine version; old-engine logs are
+not current for the new host.
+**Fix**: none needed — autolaunch requeues all repos on engine change
+(`launch:engine-changed`) and the fresh passes republish. Environments do not
+rebuild on engine change (prebuild keys on spec content).
+*Example*: engine 0.36.0 upgrade, 2026-12-16.

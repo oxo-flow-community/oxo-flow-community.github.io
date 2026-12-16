@@ -60,7 +60,8 @@ env-prebuild (hourly)    stage every declared env spec login-side
                          pin-audited via check_env_pins.py)
 autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
                          --skip-env-setup gated on env readiness
-compute                  wf-run → oxo-node → scheduler step (cu02)
+compute                  wf-run → engine (slurm: driver on login host, one job
+                         per rule; node: whole engine in one scheduler step)
 lane-supervisor (5 min)  parks stalled / 3×same-signature failures
 publish-bench (5 min)    heartbeat: lanes, queue, and the tests table
 publish-evidence (15 min) passing run → surface-bound pair in the site
@@ -85,6 +86,10 @@ at the layer it belongs to:
 | Backend unavailable | port docker directives to conda env specs | oxo-flow-atacseq #12, oxo-flow-chipseq #17 |
 | Threads over budget | clamp to the node (deviation-commented) | oxo-flow-clindet #22 |
 | Env staging gap | stage the declared specs (store dedupes) | env-prebuild v2 |
+| Rerun-only overwrite failure | clear rule-scoped stale outputs + pass overwrite flags; guard tests | oxo-flow-varlociraptor #29, oxo-flow-tcasia #6, oxo-flow-clindet #28 |
+| Masked shell failure | strict `set -euo pipefail` + fail-closed validation | oxo-flow-sarek #30/#31, oxo-flow-atacseq #14/#15, oxo-flow-circrna #16 |
+| Shared scratch race | per-rule/per-sample `mktemp -d` scratch with staging into declared outputs | oxo-flow-chipseq #19, oxo-flow-methylseq #19, oxo-flow-rnaseq #37 |
+| Scheduler contention | lower default memory + update per-repo scheduler profiles; retry no-verdict runs | engine 0.36.0 wave, 2026-12-16 |
 
 Fix PRs carry the bench error they fix, the root cause, and before/after
 engine validation. After merge, the hourly sync carries the fix into the

@@ -18,6 +18,7 @@ standard is in [Live testing](live-testing.md).
 | Every push to `main` | `deploy.yml` drift gate, engine spot-check, Pages deploy, smoke test | Actions → deploy |
 | Every 5 minutes | bench server publishes `bench.json` | `/status/` bench panel; `bench` branch |
 | Every 15 minutes | bench server fast-forwards its `site/` checkout to `origin/main` | `var/log/ff-site.log` |
+| On an engine release | install + verify the new binary, bump `BENCH_ENGINE_VERSION`; every repo re-runs automatically | `var/log/autolaunch.log`; `/status/`; `var/log/publish-evidence.log` |
 | Manual | `bench-check.yml` probes `BENCH_TOKEN` and the publisher | Actions → bench-check |
 
 A typical maintainer loop is: merge a workflow/registry PR → let `deploy.yml`
@@ -276,6 +277,47 @@ A successful probe proves the token and the publisher. It does **not** prove
 that the bench server's cron is running; only a recent `bench` heartbeat does
 that. `bench-check.yml` never writes to the real `bench` branch.
 
+### Engine upgrades
+
+Upgrading the engine is a host operation, not a site change:
+
+1. Download the release asset for the host architecture, verify its SHA-256
+   against the release's `SHA256SUMS.txt`, and smoke-test `--version`.
+2. Replace `$BENCH_HOME/engine/oxo-flow` atomically (keep the previous binary
+   as a backup) and set `BENCH_ENGINE_VERSION` in `etc/host.env` to the new
+   version.
+3. Watch the next `autolaunch` tick: an engine-version mismatch is a launch
+   reason, so every non-parked repo is requeued with `--rerun` (two lanes at a
+   time). `publish-bench` starts reporting the new version; `publish-evidence`
+   logs `engine log version <old> != BENCH_ENGINE_VERSION <new>` and skips
+   pre-upgrade logs until a fresh pass writes a new pair. No environment
+   rebuild is triggered by an engine change alone (`env-prebuild` keys on the
+   environment spec's content hash).
+4. To revert, restore the backup binary and the previous
+   `BENCH_ENGINE_VERSION` line.
+
+### Scheduler profiles and contended nodes
+
+In `slurm` launch mode, `autolaunch.sh` materializes
+`runs/repos/<repo>/profiles/bench-slurm.toml` from `etc/host.env` **only when
+the file is absent**. Existing per-checkout profile files are operator-side,
+untracked files — a change to `BENCH_SLURM_PARTITION`, `BENCH_SLURM_WALLTIME`,
+`BENCH_SLURM_NODELIST` or `BENCH_SLURM_DEFAULT_MEM` in `host.env` does not
+rewrite them, so edit or delete them (letting the next launch regenerate)
+after changing those values.
+
+The profile appends `--mem=${BENCH_SLURM_DEFAULT_MEM}` through `extra_args`,
+after each rule's own directives; the last Slurm flag wins, so this default
+overrides declared per-rule memory. It is the single knob that bounds job
+size on a shared cluster. When the nodes are full of research jobs, a default
+sized for the largest catalog rule keeps every small fixture job pending;
+lower the default and update the existing profile files, keep walltime modest
+so jobs fit the backfill window, and let the small runs backfill. Cancel only
+your own pending jobs when pausing a stuck run — the drainer re-launches a
+repo whose launch record has no newer verdict, so an interrupted run is
+retried automatically. Restore the larger default and profile files once the
+nodes are free.
+
 ## Local checks before pushing
 
 ```bash
@@ -304,6 +346,10 @@ repositories against the engine; the daily fleet is the full engine gate.
 | `/status/` shows “unavailable” | `status` branch or `fleet.json` missing | run fleet and confirm the publish step |
 | sync PR appears daily | upstream heads/metadata changed | review the diff; do not auto-merge without checking facts |
 | bench panel missing | no `bench` branch/heartbeat | run the bench cron or `bench-check.yml`; absence is intentional |
+| `engine log version X != BENCH_ENGINE_VERSION Y` in `publish-evidence.log` | evidence log predates an engine upgrade | wait for the re-run (`autolaunch` requeues on engine change); the fresh pass republishes |
+| bench jobs all pending `(Priority)` with the old `--mem` | scheduler busy and an oversized default profile | check node free memory; lower `BENCH_SLURM_DEFAULT_MEM` and update existing `runs/repos/*/profiles/bench-slurm.toml`; cancel own pending jobs; the drainer retries |
+| `publish-bench` ticks `exit=1` with a connection timeout, then `exit=0` | intermittent host egress | self-heals next tick; confirm recovery and do not start an overlapping manual sync |
+| `sync-repos` logs `failed=1` | egress flake or partial fetch | the next hourly sync retries; verify with an out-of-band `git ls-remote` before declaring anything stale |
 
 ## Merge and release checklist
 
