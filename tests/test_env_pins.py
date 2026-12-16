@@ -129,51 +129,113 @@ def test_build_string_pins_audit_by_version_only():
     assert pins == {"bowtie2": "2.5.1", "rastair": "1.0"}
 
 
-def test_single_equals_dash_version_semantics(tmp_path):
-    # conda parses name=1.4.4-0 as the fuzzy version 1.4.4-0.*, whose
-    # VersionOrder matches 1.4.4 (metabinner env). Keep the '-' verbatim;
-    # a real dash version (1.0-rc1, 2020-01-01) must not false-green 1.0.5.
+PIN_MATRIX = [
+    ("1.4.4-0", "1.4.4", True),
+    ("1.4.4-0", "1.4.4.1", False),
+    ("1.4.4-0", "1.4.4-01", False),
+    ("1.4.4-0", "1.4.4.0", True),
+    ("1.0-rc1", "1.0-rc1", True),
+    ("1.0-rc1", "1.0-rc2", False),
+    ("1.0-rc1", "1.0.5", False),
+    ("2020-01-01", "2020-01-01", True),
+    ("2020-01-01", "2020.05.05", False),
+    ("1.17", "1.17", True),
+    ("1.17", "1.17.1", True),
+    ("1.17", "1.170", False),
+    ("==1.17", "1.17", True),
+    ("==1.17", "1.17.1", False),
+    ("==1.17", "1.16", False),
+    ("1.0.*", "1.0.5", True),
+    ("1.0.*", "1.4.4", False),
+    ("1.0.0.*", "1.0", True),
+    ("1.0.0.*", "1.0.5", False),
+    ("2.2.63", "2.2_63", True),
+]
+
+
+def test_dash_exact_wildcard_pins_fallback(monkeypatch):
+    monkeypatch.setattr(check_env_pins, "_CONDA_VERSION_SPEC_CLASS", False)
+    for pin, have, want in PIN_MATRIX:
+        assert check_env_pins._version_matches(pin, have) is want, (pin, have)
+
+
+def test_dash_exact_wildcard_pins_conda(monkeypatch):
+    try:
+        from conda.models.version import VersionSpec
+    except Exception:
+        pytest.skip("conda not installed in this test environment")
+    monkeypatch.setattr(check_env_pins, "_CONDA_VERSION_SPEC_CLASS",
+                        VersionSpec)
+    for pin, have, want in PIN_MATRIX:
+        assert check_env_pins._version_matches(pin, have) is want, (pin, have)
+
+
+def test_conda_branch_plumbing_and_invalid_spec(monkeypatch):
+    """Exercise the conda branch even where conda is not installed, and
+    ensure an invalid spec fails closed instead of using the fallback."""
+    seen = []
+
+    class RecVS:
+        def __init__(self, text):
+            seen.append(text)
+            self.text = text
+
+        def match(self, have):
+            return self.text == "1.4.4-0.*" and have == "1.4.4"
+
+    monkeypatch.setattr(check_env_pins, "_CONDA_VERSION_SPEC_CLASS", RecVS)
+    assert check_env_pins._version_matches("1.4.4-0", "1.4.4") is True
+    assert seen == ["1.4.4-0.*"]
+    seen.clear()
+    check_env_pins._version_matches("==1.17", "1.17")
+    check_env_pins._version_matches("1.0.*", "1.0.5")
+    assert seen == ["1.17", "1.0.*"]
+
+    class Boom:
+        def __init__(self, text):
+            raise ValueError("bad spec")
+
+    monkeypatch.setattr(check_env_pins, "_CONDA_VERSION_SPEC_CLASS", Boom)
+    assert check_env_pins._version_matches("1.4.4-0", "1.4.4") is False
+
+
+def test_exact_and_fallback_verify_env(tmp_path, monkeypatch):
     spec = ("name: metabinner\n"
             "dependencies:\n"
-            "  - bioconda::metabinner=1.4.4-0\n")
-    assert check_env_pins.parse_pins(spec) == {"metabinner": "1.4.4-0"}
-    for use_conda in (True, False):
-        orig = check_env_pins._CondaVersionSpec
-        if not use_conda:
-            check_env_pins._CondaVersionSpec = None
-        try:
-            env = tmp_path / f"metabinner-{use_conda}"
-            (env / "conda-meta").mkdir(parents=True)
-            (env / "conda-meta" / "metabinner-1.4.4-hdfd78af_1.json").write_text(
-                '{"name": "metabinner", "version": "1.4.4"}')
-            sp = tmp_path / "envs" / "metabinner.yaml"
-            sp.parent.mkdir(parents=True, exist_ok=True)
-            sp.write_text(spec)
-            assert check_env_pins.verify(env, sp) is True
-            # Real dash-pinned versions must reject an unrelated version.
-            bad = tmp_path / f"envs-{use_conda}"
-            (bad / "conda-meta").mkdir(parents=True)
-            (bad / "conda-meta" / "foo-1.0.5-0.json").write_text(
-                '{"name": "foo", "version": "1.0.5"}')
-            for pin, have, want in (
-                ("foo=1.0-rc1", "1.0-rc1", True),
-                ("foo=1.0-rc1", "1.0.5", False),
-                ("foo=2020-01-01", "2020-05-05", False),
-                ("samtools=1.17", "1.170", False),
-                ("samtools=1.17", "1.17.1", True),
-            ):
-                sp.write_text(f"name: {pin.split('=')[0]}\n"
-                              f"dependencies:\n  - {pin}\n")
-                (bad / "conda-meta").mkdir(exist_ok=True)
-                for f in (bad / "conda-meta").glob("*.json"):
-                    f.unlink()
-                nm = pin.split("=")[0]
-                (bad / "conda-meta" / f"{nm}-{have}-0.json").write_text(
-                    f'{{"name": "{nm}", "version": "{have}"}}')
-                assert check_env_pins.verify(bad, sp) is want, (
-                    use_conda, pin, have, want)
-        finally:
-            check_env_pins._CondaVersionSpec = orig
+            "  - bioconda::metabinner=1.4.4-0\n"
+            "  - python==3.11\n")
+    assert check_env_pins.parse_pins(spec) == {
+        "metabinner": "1.4.4-0", "python": "==3.11"}
+    for mode in ("fallback", "conda"):
+        if mode == "fallback":
+            monkeypatch.setattr(check_env_pins, "_CONDA_VERSION_SPEC_CLASS",
+                                False)
+        else:
+            try:
+                from conda.models.version import VersionSpec
+            except Exception:
+                continue
+            monkeypatch.setattr(check_env_pins, "_CONDA_VERSION_SPEC_CLASS",
+                                VersionSpec)
+        # Good env: metabinner 1.4.4 + python 3.11 matches both pins.
+        env = tmp_path / f"good-{mode}"
+        (env / "conda-meta").mkdir(parents=True)
+        (env / "conda-meta" / "metabinner-1.4.4-0.json").write_text(
+            '{"name": "metabinner", "version": "1.4.4"}')
+        (env / "conda-meta" / "python-3.11-0.json").write_text(
+            '{"name": "python", "version": "3.11"}')
+        sp = tmp_path / "envs" / "metabinner.yaml"
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        sp.write_text(spec)
+        assert check_env_pins.verify(env, sp) is True
+        # Exact python==3.11 must reject unrelated versions (3.10 env was
+        # a presence-only false green before == parsing; 3.11.9 too).
+        for wrong in ("3.10.1", "3.11.9"):
+            for f in (env / "conda-meta").glob("python-*.json"):
+                f.unlink()
+            (env / "conda-meta" / f"python-{wrong}-0.json").write_text(
+                f'{{"name": "python", "version": "{wrong}"}}')
+            assert check_env_pins.verify(env, sp) is False, wrong
 
 
 def test_spec_env_name_mirrors_engine_rules(tmp_path):

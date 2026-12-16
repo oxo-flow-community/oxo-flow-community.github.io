@@ -12,10 +12,21 @@ import pathlib
 import re
 import sys
 
-try:  # conda is present on the bench host; CI may run without it
-    from conda.models.version import VersionSpec as _CondaVersionSpec
-except Exception:  # pragma: no cover - exercised by tests via monkeypatch
-    _CondaVersionSpec = None
+# Lazy conda import: --env-name (called twice per spec by env-prebuild)
+# must stay cheap; only verify() needs VersionSpec. None = not loaded yet,
+# False = conda unavailable.
+_CONDA_VERSION_SPEC_CLASS = None
+
+
+def _conda_version_spec_class():
+    global _CONDA_VERSION_SPEC_CLASS
+    if _CONDA_VERSION_SPEC_CLASS is None:
+        try:
+            from conda.models.version import VersionSpec
+            _CONDA_VERSION_SPEC_CLASS = VersionSpec
+        except Exception:
+            _CONDA_VERSION_SPEC_CLASS = False
+    return _CONDA_VERSION_SPEC_CLASS or None
 
 
 def _norm_version(v: str) -> str:
@@ -24,31 +35,88 @@ def _norm_version(v: str) -> str:
     return v.replace("_", ".").lower()
 
 
-def _version_matches(pin: str, have: str) -> bool:
-    """Does conda-meta's version satisfy a single-'=' fuzzy pin?
+def _vkey(v: str) -> list:
+    """Version components in conda-ish order: digit runs as ints, letter
+    runs as lowercase strings; separators (. _ -) split components."""
+    return [int(t) if t.isdigit() else t
+            for t in re.findall(r"[0-9]+|[a-z]+", _norm_version(v))]
 
-    conda's `name=version` pins are fuzzy (VersionSpec("<version>.*")):
-    1.17 matches 1.17.1 but not 1.170; 1.4.4-0 matches 1.4.4 (VersionOrder
-    treats the trailing -0 equal); 1.0-rc1 does not match 1.0.5. Use
-    conda's own VersionSpec when importable, else a conservative segmented
-    prefix matcher with the same properties for the forms specs use.
+
+def _strip_zeros(k: list) -> list:
+    while k and k[-1] == 0:
+        k.pop()
+    return k
+
+
+def _vkey_eq(a: list, b: list) -> bool:
+    return _strip_zeros(list(a)) == _strip_zeros(list(b))
+
+
+def _fallback_matches(pin: str, have: str) -> bool:
+    """Conservative conda-compatible fallback when conda is not importable.
+
+    Mirrors VersionOrder/VersionSpec semantics for the forms specs use:
+      - exact ==: VersionOrder equality (trailing zeros ignored);
+      - fuzzy = without '-': VersionOrder equality OR component prefix
+        (1.17 matches 1.17.1, not 1.170);
+      - fuzzy = with '-': conda treats it as a local version (1.4.4-0
+        equals 1.4.4 but does NOT prefix-match 1.4.4.1/1.4.4-01);
+      - wildcard version.*: equality or component prefix without the .*
+        (1.0.* matches 1.0.5; 1.0.0.* matches 1.0 but not 1.0.5).
     """
-    p = _norm_version(pin)
-    h = _norm_version(have)
+    p = pin.strip().lower()
+    h = have.strip().lower()
+    exact = p.startswith("==")
+    body = p[2:] if exact else p
+    if not body:
+        return True
+    wildcard = body.endswith("*")
+    if wildcard:
+        body = body[:-1].rstrip(".")
+    pkey = _vkey(body)
+    hkey = _vkey(h)
+    if not pkey or not hkey:
+        return False
+    if wildcard:
+        return _vkey_eq(pkey, hkey) or (
+            len(pkey) <= len(hkey) and pkey == hkey[: len(pkey)]
+        )
+    if exact or "-" in body:
+        return _vkey_eq(pkey, hkey)
+    return _vkey_eq(pkey, hkey) or (
+        len(pkey) <= len(hkey) and pkey == hkey[: len(pkey)]
+    )
+
+
+def _version_matches(pin: str, have: str) -> bool:
+    """Does conda-meta's version satisfy a parsed dependency pin?
+
+    parse_pins stores '==<v>' for exact pins (conda `name==v`) and the
+    bare version for single-'=' pins (`name=v`, fuzzy VersionSpec
+    `<v>.*`; `name=v=b` audits the version part). conda's own VersionSpec
+    decides when importable (host env-prebuild runs conda's python);
+    otherwise the conservative fallback above is used. Invalid specs fail
+    closed rather than falling through to the fallback.
+    """
+    p = pin.strip().lower()
+    h = have.strip().lower()
     if not p:
         return True
-    if _CondaVersionSpec is not None:
+    exact = p.startswith("==")
+    body = p[2:] if exact else p
+    if not body:
+        return True
+    cls = _conda_version_spec_class()
+    if cls is not None:
+        if body.endswith("*"):
+            spec_text = body
+        else:
+            spec_text = body if exact else body + ".*"
         try:
-            return bool(_CondaVersionSpec(p + ".*").match(h))
+            return bool(cls(spec_text).match(h))
         except Exception:
-            pass
-    # Fallback: drop a trailing "-0" (conda VersionOrder equality), then
-    # compare dot/underscore/hyphen separated components as a segment
-    # prefix. Never substring-match (1.0 must not match 1.0.5).
-    p = re.sub(r"-0$", "", p)
-    ps = re.split(r"[._-]", p)
-    hs = re.split(r"[._-]", h)
-    return len(ps) <= len(hs) and ps == hs[: len(ps)]
+            return False
+    return _fallback_matches(p, have)
 
 
 def parse_pins(spec_text: str) -> dict[str, str]:
@@ -78,17 +146,19 @@ def parse_pins(spec_text: str) -> dict[str, str]:
         elif indent != dep_indent:
             continue  # nested pip entry
         m = re.match(
-            # Optional build string after a second '=' (conda's
-            # name=version=build form) is stripped before the audit.
+            # `==` exact pins keep their operator; single `=` (including
+            # name=version=build, where the build after the second '=' is
+            # stripped) is fuzzy. Versions keep '-' verbatim: 1.4.4-0,
+            # 1.0-rc1, 2020-01-01 are valid conda version strings.
             r"-\s*(?:[A-Za-z0-9_.-]+::)?([A-Za-z0-9_.-]+)\s*"
-            r"(?:=\s*([0-9][^= \t#]*))?",
+            r"(?:(==|=)\s*([0-9][^= \t#]*))?",
             item,
         )
         if m and m.group(1) and m.group(1).lower() != "pip":
-            # Keep the version spec exactly as written: a '-' can be a
-            # legitimate conda version character (1.4.4-0, 1.0-rc1,
-            # 2020-01-01) and conda's VersionOrder semantics decide the match.
-            pins[m.group(1).lower()] = (m.group(2) or "").lower()
+            op = m.group(2) or ""
+            ver = (m.group(3) or "").lower()
+            pins[m.group(1).lower()] = (
+                ("==" + ver) if op == "==" and ver else ver)
     return pins
 
 
