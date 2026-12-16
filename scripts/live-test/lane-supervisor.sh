@@ -31,9 +31,17 @@ for repo in $(ls "$RUNS_ROOT/repos/" | sort -u); do
   LAST3=$(grep "run end: exit=" "$LOG" | tail -3 | grep -o "exit=[0-9]*" | tr '\n' ' ')
   FAILS=$(echo "$LAST3" | grep -o "exit=1" | wc -l)
   if [ "$FAILS" -ge 3 ]; then
-    SIG=$(grep -B6 "run end: exit=1" "$LOG" | grep -oE "(Error in [^:]+|syntax error[^:]*|NoSpaceLeft|PackagesNotFound|invalid option[^:]*|Could not create[^:]*|Error matrix is NULL|Cannot find assay [A-Za-z]+)" | tail -3 | sort -u | tr '\n' '|')
-    PREV=$(grep "^$repo " "$RUNS_ROOT/parked-sig.txt" 2>/dev/null | cut -d' ' -f2-)
-    if [ "$RUNNING" -gt 0 ] && [ -n "$SIG" ] && [ "$SIG" = "$PREV" ]; then
+    SIG=$(grep -B12 "run end: exit=1" "$LOG" | grep -oE "(Error in [^:]+|syntax error[^:]*|NoSpaceLeft|PackagesNotFound|invalid option[^:]*|Could not create[^:]*|Error matrix is NULL|Cannot find assay [A-Za-z]+|blind_rounds=[0-9]+)" | tail -3 | sort -u | tr '\n' '|')
+    if [ -z "$SIG" ]; then
+      # Generic failure line fallback (e.g. "Error: workflow execution failed").
+      SIG=$(grep -B12 "run end: exit=1" "$LOG" | grep -oE "Error: [^[:cntrl:]]{1,100}" | tail -1 | tr -s ' ' | cut -c1-120)
+    fi
+    PREV=$(grep "^$repo " "$RUNS_ROOT/parked-sig.txt" 2>/dev/null | tail -1 | cut -d' ' -f2-)
+    # A failed run has already exited, so RUNNING is normally 0 here; the
+    # signature comparison alone decides parking (requiring RUNNING > 0 let
+    # genome-tracks fail seven times on the same engine signature without
+    # ever being parked).
+    if [ -n "$SIG" ] && [ "$SIG" = "$PREV" ]; then
       log "PARK $repo — 3 consecutive failures, same signature: $SIG"
       echo "$repo" >> "$PARK"
       for p in $(pgrep -f "^bash .*wf-run.sh"); do

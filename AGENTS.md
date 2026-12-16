@@ -201,8 +201,12 @@ independent review.
     re-runs every repo, and evidence is bound to the engine version.
     `ensure_slurm_profile` only writes absent files, so after changing
     `BENCH_SLURM_*` update existing `runs/repos/*/profiles/bench-slurm.toml`
-    too; under contention lower default memory/walltime and cancel only your
-    own jobs.
+    too; the profile now repeats normalized `--time` in extra_args because
+    rule-declared 20h `#SBATCH --time` values are refused by backfill, and
+    per-repo profiles may keep a larger `--mem` for memory-heavy rules (e.g.
+    varlociraptor's vg giraffe at 12G OOMed). Under contention lower default
+    memory/walltime and cancel only your own jobs; autolaunch plans per lane
+    so a second same-hash candidate never idles the other lane.
 15. **Pins must be immutable**: unpinned VCS pip installs drift between
     environment builds; pin commits/tags, let the content hash change, and
     document every override; never alias a hashed env to a plain name.

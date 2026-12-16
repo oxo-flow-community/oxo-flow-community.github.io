@@ -306,17 +306,35 @@ untracked files — a change to `BENCH_SLURM_PARTITION`, `BENCH_SLURM_WALLTIME`,
 rewrite them, so edit or delete them (letting the next launch regenerate)
 after changing those values.
 
-The profile appends `--mem=${BENCH_SLURM_DEFAULT_MEM}` through `extra_args`,
-after each rule's own directives; the last Slurm flag wins, so this default
-overrides declared per-rule memory. It is the single knob that bounds job
-size on a shared cluster. When the nodes are full of research jobs, a default
-sized for the largest catalog rule keeps every small fixture job pending;
-lower the default and update the existing profile files, keep walltime modest
-so jobs fit the backfill window, and let the small runs backfill. Cancel only
-your own pending jobs when pausing a stuck run — the drainer re-launches a
-repo whose launch record has no newer verdict, so an interrupted run is
-retried automatically. Restore the larger default and profile files once the
-nodes are free.
+The profile appends `--mem=${BENCH_SLURM_DEFAULT_MEM}` and a normalized
+`--time=<HH:MM:SS>` (from `BENCH_SLURM_WALLTIME`; this `sbatch` rejects the
+`4h` suffix) through `extra_args`, after each rule's own directives; the last
+Slurm flag wins, so these defaults override declared per-rule memory *and*
+walltime. The walltime repeat matters because rules often declare
+production-scale `#SBATCH --time` values (e.g. 20h) that backfill refuses
+while higher-priority pending jobs have an earlier estimated start — a tiny
+fixture then sits pending for hours. The memory default is the single knob
+that bounds job size on a shared cluster. When the nodes are full of research
+jobs, a default sized for the largest catalog rule keeps every small fixture
+job pending; lower the default and update the existing profile files, keep
+walltime modest so jobs fit the backfill window, and let the small runs
+backfill. Cancel only your own pending jobs when pausing a stuck run — the
+drainer re-launches a repo whose launch record has no newer verdict, so an
+interrupted run is retried automatically. Restore the larger default and
+profile files once the nodes are free.
+
+Per-repo profile files remain operator-side exceptions: a rule that loads a
+large reference graph into memory can keep a larger `--mem` in its own file
+than the shared `BENCH_SLURM_DEFAULT_MEM`. Because `ensure_slurm_profile`
+only writes absent files, such an exception survives host.env changes and
+must be updated or deleted deliberately.
+
+`autolaunch.sh` also plans lanes, not just slots: it skips a candidate whose
+lane (`cksum % 2` of the repo name, the same hash `wf-run.sh` uses) is
+already occupied by a running repo or already reserved in the same tick.
+Launching two repos that hash to one lane only parks the second behind the
+lane lock while the other lane idles, and the drainer then counts both as
+running.
 
 ## Local checks before pushing
 

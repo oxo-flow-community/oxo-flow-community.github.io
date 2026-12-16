@@ -202,7 +202,7 @@ def test_autolaunch_dry_run_plan(tmp_path):
     repos = bench / "runs" / "repos"
     for name, wf, verdict in (
         ("oxo-flow-never-run", "never-run.oxoflow", None),
-        ("oxo-flow-failed", "main.oxoflow", "run end: exit=1"),
+        ("oxo-flow-broken", "main.oxoflow", "run end: exit=1"),
         ("oxo-flow-green", "green.oxoflow", "run end: exit=0"),
         ("oxo-flow-parked", "main.oxoflow", None),
     ):
@@ -229,9 +229,11 @@ def test_autolaunch_dry_run_plan(tmp_path):
     )
     out = proc.stdout
     assert "+ launch oxo-flow-never-run (never-run.oxoflow)" in out
-    assert "oxo-flow-failed" in out
+    assert "oxo-flow-broken" in out
     assert "oxo-flow-parked" not in out       # parked repos are never launched
-    # Never-run and failed outrank green; at most MAX_LANES launches planned.
+    # Never-run and failed outrank green; at most MAX_LANES launches planned
+    # (the two chosen repos hash to distinct lanes: never-run lane0, broken
+    # lane1).
     planned = [ln for ln in out.splitlines() if "+ launch" in ln]
     assert len(planned) == 2
     assert "oxo-flow-green" not in out
@@ -477,7 +479,7 @@ def test_autolaunch_green_tiebreak_prefers_older(tmp_path):
     repos = bench / "runs" / "repos"
     logs = bench / "runs" / "logs"
     logs.mkdir(parents=True)
-    for name, ts in (("oxo-flow-newer", "2026-12-12T11:00:00+08:00"),
+    for name, ts in (("oxo-flow-newer-b", "2026-12-12T11:00:00+08:00"),
                      ("oxo-flow-older", "2026-12-12T09:00:00+08:00")):
         d = repos / name
         d.mkdir(parents=True)
@@ -494,9 +496,40 @@ def test_autolaunch_green_tiebreak_prefers_older(tmp_path):
         cwd=REPO, env=env, capture_output=True, text=True, check=True,
     )
     planned = [ln for ln in proc.stdout.splitlines() if "+ launch" in ln]
-    assert len(planned) == 2                      # two free lanes
+    assert len(planned) == 2                      # two free lanes (lanes 0/1)
     assert "oxo-flow-older" in planned[0]         # older green outranks newer
-    assert "oxo-flow-newer" in planned[1]
+    assert "oxo-flow-newer-b" in planned[1]
+
+
+def test_autolaunch_skips_occupied_lane_and_picks_other(tmp_path):
+    """Two repos mapping to one lane must not fill both slots while the other
+    lane is free (echo-based cksum lanes: broken 1, failed 1, newer 0)."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    logs = bench / "runs" / "logs"
+    logs.mkdir(parents=True)
+    for name, ts in (("oxo-flow-broken", "2026-12-12T09:00:00+08:00"),
+                     ("oxo-flow-failed", "2026-12-12T09:05:00+08:00"),
+                     ("oxo-flow-newer", "2026-12-12T09:10:00+08:00")):
+        d = repos / name
+        d.mkdir(parents=True)
+        (d / "main.oxoflow").write_text("# wf\n")
+        (logs / f"{name}.log").write_text(
+            f"=== {ts} run end: exit=0 ===\n"
+        )
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+
+    env = dict(os.environ, BENCH_HOME=str(bench))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    planned = [ln for ln in proc.stdout.splitlines() if "+ launch" in ln]
+    assert len(planned) == 2
+    assert "oxo-flow-broken" in planned[0]      # oldest green, lane 1
+    assert "oxo-flow-newer" in planned[1]       # other lane 0
+    assert "oxo-flow-failed" not in proc.stdout  # same lane 1 skipped
 
 
 def test_bootstrap_cron_block_has_all_lines():
@@ -870,6 +903,44 @@ def test_ensure_slurm_profile_supports_default_memory():
     text = (BENCH_HOST / "autolaunch.sh").read_text()
     assert "BENCH_SLURM_DEFAULT_MEM" in text
     assert "--mem=" in text
+    assert "slurm_time_spec" in text
+    assert "--time=" in text
+
+
+def test_autolaunch_slurm_profile_overrides_rule_time(tmp_path):
+    """The materialized profile passes a normalized --time override in
+    extra_args: rule specs declare their own production-scale #SBATCH --time
+    (e.g. 20h), and the last --time wins (this sbatch rejects the 4h suffix)."""
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text("#!/bin/bash\nexit 0\n")
+    engine.chmod(0o755)
+    fake = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+    fake.parent.mkdir(parents=True)
+    fake.write_text("#!/bin/bash\nexit 0\n")
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+    (shim / "timeout").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               BENCH_LAUNCH_MODE="slurm",
+               BENCH_SLURM_WALLTIME="4h", BENCH_SLURM_DEFAULT_MEM="12G",
+               BENCH_SLURM_PARTITION="cu", BENCH_SLURM_NODELIST="cu02",
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    prof = (d / "profiles" / "bench-slurm.toml").read_text()
+    assert 'extra_args = ["--nodelist=cu02", "--mem=12G", "--time=04:00:00"]' in prof
 
 
 def test_autolaunch_env_gate(tmp_path):
@@ -1280,6 +1351,37 @@ def test_publish_evidence_wrapper_skips_when_lock_held(tmp_path):
     log = (bench / "var" / "log" / "publish-evidence.log").read_text()
     assert "another evidence publisher holds the lock; skipping" in log
     assert not calls.exists()
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
+def test_supervisor_parks_repeated_same_signature_failures(tmp_path):
+    """Three exited failures with the same signature must park the repo even
+    though no wf-run process is live (failed runs have already exited)."""
+    bench = tmp_path / "bench"
+    repo = bench / "runs" / "repos" / "oxo-flow-thing"
+    repo.mkdir(parents=True)
+    (bench / "runs" / "logs").mkdir(parents=True)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    failure = (
+        "=== 2026-12-16T13:25:02+08:00 run start: main.oxoflow ===\n"
+        "WARN job left the queue but no terminal state is available — "
+        "settling as FAILED with exit code unknown; blind_rounds=36\n"
+        "Cluster: 0 succeeded, 4 failed, 15 skipped\n"
+        "Error: workflow execution failed\n"
+        "=== 2026-12-16T13:29:47+08:00 run end: exit=1 ===\n"
+    )
+    (bench / "runs" / "logs" / "oxo-flow-thing.log").write_text(failure * 3)
+    env = dict(os.environ, BENCH_HOME=str(bench), TZ="UTC")
+    for _ in range(3):
+        subprocess.run(
+            ["bash", str(REPO / "scripts" / "live-test" / "lane-supervisor.sh")],
+            env=env, capture_output=True, text=True, check=True,
+        )
+    parked = (bench / "etc" / "parked.txt").read_text().splitlines()
+    assert "oxo-flow-thing" in parked
+    assert "PARK oxo-flow-thing" in (
+        bench / "runs" / "supervisor.log").read_text()
+
 
 @pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
 def test_supervisor_stall_ignores_activity_before_last_run(tmp_path):

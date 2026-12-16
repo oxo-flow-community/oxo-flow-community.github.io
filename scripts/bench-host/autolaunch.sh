@@ -82,6 +82,24 @@ fi
 # slurm mode needs the [cluster] profile inside the repo checkout (the engine
 # loads profiles/<name>.toml next to the workflow). Materialize it when
 # absent — operator-side file, never committed upstream.
+slurm_time_spec() {  # normalize host.env walltime for sbatch --time
+  case "$1" in
+    *-*|*:*:*) printf '%s' "$1" ;;
+    *h)
+      local h=${1%h}
+      case "$h" in ''|*[!0-9]*) printf '%s' "$1" ;;
+        *) printf '%02d:00:00' "$h" ;; esac ;;
+    *m)
+      local m=${1%m}
+      case "$m" in ''|*[!0-9]*) printf '%s' "$1" ;;
+        *) printf '00:%02d:00' "$m" ;; esac ;;
+    *s)
+      local s=${1%s}
+      case "$s" in ''|*[!0-9]*) printf '%s' "$1" ;;
+        *) printf '00:00:%02d' "$s" ;; esac ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
 ensure_slurm_profile() {  # <repo_dir>
   local prof="$1/profiles/$SLURM_PROFILE.toml"
   [ -f "$prof" ] && return 0
@@ -92,9 +110,18 @@ ensure_slurm_profile() {  # <repo_dir>
   # cu02), and extra_args are emitted after the rule's directives, so this
   # default also overrides declared per-rule memory: choose the catalog max
   # (host.env BENCH_SLURM_DEFAULT_MEM).
-  local mem_arg=""
+  local mem_arg="" time_arg=""
   if [ -n "${BENCH_SLURM_DEFAULT_MEM:-}" ]; then
     mem_arg=", \"--mem=${BENCH_SLURM_DEFAULT_MEM}\""
+  fi
+  # Rules often declare production-scale #SBATCH --time values (e.g. 20h);
+  # Slurm backfill refuses such jobs while higher-priority pending jobs have
+  # an earlier estimated start, so a tiny fixture can sit pending for hours.
+  # extra_args are emitted after the rule's directives and the last --time
+  # wins, so repeat the operator walltime there (normalized: this sbatch
+  # rejects the "4h" suffix).
+  if [ -n "${BENCH_SLURM_WALLTIME:-}" ]; then
+    time_arg=", \"--time=$(slurm_time_spec "$BENCH_SLURM_WALLTIME")\""
   fi
   cat >"$prof" <<EOF
 [cluster]
@@ -102,7 +129,7 @@ backend = "slurm"
 partition = "${BENCH_SLURM_PARTITION:-cu}"
 walltime = "${BENCH_SLURM_WALLTIME:-12h}"
 max_submitted = ${BENCH_SLURM_MAX_SUBMITTED:-4}
-extra_args = ["--nodelist=${BENCH_SLURM_NODELIST:-cu02}"${mem_arg}]
+extra_args = ["--nodelist=${BENCH_SLURM_NODELIST:-cu02}"${mem_arg}${time_arg}]
 EOF
 }
 # The engine must see conda for `env check` (compute nodes often cannot
@@ -217,6 +244,10 @@ last_verdict_ts() {  # the "run end" line's ISO timestamp (sorts lexically)
 repo_head() {  # <repo>: checkout HEAD, "-" when unavailable (not a git repo)
   git -C "$RUNS_ROOT/repos/$1" rev-parse --verify HEAD 2>/dev/null \
     || printf '%s' "-"
+}
+
+repo_lane() {  # <repo>: same lane hash wf-run.sh uses (cksum % 2)
+  echo "$1" | cksum | awk '{print $1 % 2}'
 }
 
 state_line() {  # <repo>: its test-state line, empty when never launched
@@ -363,9 +394,25 @@ done
 
 N_RUN=$((MAX_LANES - N_RUNNING))
 TAB=$(printf '\t')
-sort -t "$TAB" -k1,1n -k2,2 "$PLAN" | head -n "$N_RUN" | \
+# Reserve the lanes of repos already running. wf-run.sh hashes each repo name
+# to lane 0/1; launching a second repo onto an occupied lane only queues it
+# behind the lane lock while the other lane idles, and the drainer then counts
+# both as running (observed: chipseq+ampliseq, sarek+atacseq collisions).
+OCCUPIED_LANES=""
+for r in $RUNNING; do
+  OCCUPIED_LANES="$OCCUPIED_LANES $(repo_lane "$r")"
+done
+sort -t "$TAB" -k1,1n -k2,2 "$PLAN" | {
+launched=0
 while IFS="$TAB" read -r _prio _ts repo wf args; do
   [ -n "$repo" ] || continue
+  [ "$launched" -ge "$N_RUN" ] && break
+  lane="$(repo_lane "$repo")"
+  case " $OCCUPIED_LANES " in
+    *" $lane "*) continue ;;
+  esac
+  OCCUPIED_LANES="$OCCUPIED_LANES $lane"
+  launched=$((launched + 1))
   if [ "$DRY" = 1 ]; then
     log "+ launch $repo ($wf) $args"
     continue
@@ -386,4 +433,5 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
     setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $args \
     >/dev/null 2>&1 9>&- &
 done
+}
 exit 0
