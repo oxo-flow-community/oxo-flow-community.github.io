@@ -76,7 +76,7 @@ bench host (BENCH_HOME):
   etc/host.env     the ONLY per-host config (labels, python, node exec, launch mode)
   etc/bench-token  publisher token (0600)
   etc/parked.txt   parked repos (supervisor-managed)
-  etc/profiles/    per-repo launch args (e.g. staged reference paths)
+  etc/profiles/    per-repo launch args (<repo>.args) and env-spec allowlists (<repo>.envs)
   var/log/         publisher, sync, env-prebuild, autolaunch logs
   var/env-staged.txt  content-keyed env build marker
   pixi/            userspace pixi (for pixi-spec workflows)

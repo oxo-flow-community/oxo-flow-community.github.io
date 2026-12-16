@@ -210,24 +210,33 @@ running_repos() {
   done | sort -u
 }
 
+# shellcheck source=scripts/bench-host/env-specs.sh
+. "$(dirname "$0")/env-specs.sh"
+
 envs_state() {  # <repo>: ready | building | unknown
   # ready    every declared spec carries its content-keyed marker
   # building at least one marker is missing — env-prebuild owns the build;
-  #          a probe cannot make it ready this tick, so skip it cheaply
+  #          a probe cannot make it ready this tick, so skip it cheaply.
+  #          An invalid etc/profiles/<repo>.envs allowlist also lands here
+  #          (fail closed; env-prebuild logs the warning).
   # unknown  no shallow spec (nested manifests, docker-only rules) — only
   #          the engine probe can judge those
   local repo="$1" dest="$RUNS_ROOT/repos/$1" spec rel h n=0 miss=0
-  for spec in "$dest"/envs/*.yaml "$dest"/envs/*.yml "$dest"/pixi.toml; do
-    [ -f "$spec" ] || continue
+  local spec_list
+  if ! spec_list="$(env_spec_list "$BENCH_HOME" "$repo" "$dest")"; then
+    printf 'building'; return 0
+  fi
+  while IFS= read -r rel; do
+    [ -n "$rel" ] || continue
+    spec="$dest/$rel"
     n=$((n + 1))
-    rel="${spec#"$dest"/}"
     if command -v sha256sum >/dev/null 2>&1; then
       h=$(sha256sum "$spec" | cut -c1-8)
     else
       h=$(shasum -a 256 "$spec" | cut -c1-8)
     fi
     grep -qxF "$repo/$rel $h" "$STAGED" 2>/dev/null || miss=1
-  done
+  done <<<"$spec_list"
   if [ "$n" -eq 0 ]; then printf 'unknown'
   elif [ "$miss" -eq 0 ]; then printf 'ready'
   else printf 'building'; fi

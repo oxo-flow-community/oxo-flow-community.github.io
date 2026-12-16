@@ -892,6 +892,122 @@ def test_autolaunch_skips_unstaged_specs_without_probing(tmp_path):
     assert "skip oxo-flow-thing: envs not staged" in proc.stdout
 
 
+def test_autolaunch_env_allowlist_scopes_specs(tmp_path):
+    """etc/profiles/<repo>.envs limits readiness to listed specs: an unlisted
+    off-path spec without a marker must not block a ready listed spec."""
+    bench, called, shim = _staged_bench(tmp_path, staged=True)
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    (d / "envs" / "b.yaml").write_text("name: b\n")
+    (bench / "etc" / "profiles").mkdir()
+    (bench / "etc" / "profiles" / "oxo-flow-thing.envs").write_text(
+        "# default-path specs only\nenvs/a.yaml\n")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO,
+        env=dict(os.environ, BENCH_HOME=str(bench),
+                 PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
+        capture_output=True, text=True, check=True,
+    )
+    assert not called.exists(), "engine probe ran despite allowlisted staging"
+    assert "+ launch oxo-flow-thing" in proc.stdout
+
+
+def test_autolaunch_env_allowlist_missing_marker_skips(tmp_path):
+    """A listed spec without its marker still counts as building."""
+    bench, called, shim = _staged_bench(tmp_path, staged=True)
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    (d / "envs" / "b.yaml").write_text("name: b\n")
+    (bench / "etc" / "profiles").mkdir()
+    (bench / "etc" / "profiles" / "oxo-flow-thing.envs").write_text(
+        "envs/a.yaml\nenvs/b.yaml\n")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO,
+        env=dict(os.environ, BENCH_HOME=str(bench),
+                 PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
+        capture_output=True, text=True, check=True,
+    )
+    assert not called.exists()
+    assert "skip oxo-flow-thing: envs not staged" in proc.stdout
+
+
+def test_autolaunch_env_allowlist_fails_closed(tmp_path):
+    """Malformed or empty allowlists never widen to all specs or probe."""
+    for i, content in enumerate(("envs/missing.yaml\n", "../thing.oxoflow\n",
+                                 "/abs/envs/a.yaml\n", "# empty\n\n")):
+        sub = tmp_path / f"case{i}"
+        sub.mkdir()
+        bench, called, shim = _staged_bench(sub, staged=True)
+        (bench / "etc" / "profiles").mkdir()
+        (bench / "etc" / "profiles" / "oxo-flow-thing.envs").write_text(
+            content)
+        proc = subprocess.run(
+            ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+            cwd=REPO,
+            env=dict(os.environ, BENCH_HOME=str(bench),
+                     PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
+            capture_output=True, text=True, check=True,
+        )
+        assert not called.exists(), content
+        assert "skip oxo-flow-thing: envs not staged" in proc.stdout, content
+
+
+def test_env_prebuild_env_allowlist_skips_unlisted_specs(tmp_path):
+    """env-prebuild builds only allowlisted specs and fails closed on a bad
+    allowlist (no conda call, warning logged)."""
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-active"
+    (d / "envs").mkdir(parents=True)
+    (d / "active.oxoflow").write_text("# wf\n")
+    for name in ("a", "b"):
+        (d / "envs" / f"{name}.yaml").write_text(
+            f"name: active-{name}\ndependencies:\n  - zlib=1.2.13\n")
+    bad = bench / "runs" / "repos" / "oxo-flow-bad"
+    (bad / "envs").mkdir(parents=True)
+    (bad / "bad.oxoflow").write_text("# wf\n")
+    (bad / "envs" / "a.yaml").write_text(
+        "name: bad-a\ndependencies:\n  - zlib=1.2.13\n")
+    (bench / "etc" / "profiles").mkdir(parents=True)
+    (bench / "etc" / "profiles" / "oxo-flow-active.envs").write_text(
+        "envs/a.yaml\n")
+    (bench / "etc" / "profiles" / "oxo-flow-bad.envs").write_text(
+        "envs/missing.yaml\n")
+    site_scripts = bench / "site" / "scripts" / "bench-host"
+    site_scripts.mkdir(parents=True)
+    shutil.copy(BENCH_HOST / "check_env_pins.py",
+                site_scripts / "check_env_pins.py")
+    calls = tmp_path / "calls.txt"
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "flock").write_text("#!/bin/bash\nexit 0\n")
+    (shim / "conda").write_text(
+        "#!/bin/bash\n" f'echo "$*" >> "{calls}"\n' "exit 1\n")
+    (shim / "timeout").write_text(
+        "#!/bin/bash\n"
+        "while :; do case \"$1\" in -k) shift 2;; [0-9]*) shift;; *) break;; esac; done\n"
+        'exec "$@"\n')
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text("#!/bin/bash\nexit 0\n")
+    for f in ("flock", "conda", "timeout", "oxo-flow"):
+        pth = shim / f if f != "oxo-flow" else engine
+        pth.chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               CONDA_ENVS=str(tmp_path / "conda-envs"),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "env-prebuild.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    calls_text = calls.read_text() if calls.exists() else ""
+    assert "envs/a.yaml" in calls_text
+    assert "envs/b.yaml" not in calls_text
+    assert "oxo-flow-bad" not in calls_text
+    log = (bench / "var" / "log" / "env-prebuild.log").read_text()
+    assert "WARN invalid env allowlist: oxo-flow-bad" in log
+
+
 def test_autolaunch_slurm_mode_wiring(tmp_path):
     """BENCH_LAUNCH_MODE=slurm must launch the engine as the driver with
     --profile <name> and no --skip-env-setup / budget flags, and materialize

@@ -331,6 +331,25 @@ than the shared `BENCH_SLURM_DEFAULT_MEM`. Because `ensure_slurm_profile`
 only writes absent files, such an exception survives host.env changes and
 must be updated or deleted deliberately.
 
+### Per-repo launch args and env allowlists
+
+Two optional operator-side files under `etc/profiles/` customize one repo
+without editing its checkout:
+
+- `<repo>.args` — a single line of extra engine arguments appended to the
+  launch (`--arg name=value ...`), typically staging references under
+  `refdata/<repo>/` (never commit references to the workflow repo).
+- `<repo>.envs` — repo-relative env spec paths, one per line (blank lines
+  and `#` comments ignored; only `envs/*.yaml`, `envs/*.yml`, or
+  `pixi.toml`). When present, `autolaunch.sh` readiness and
+  `env-prebuild.sh` builds consider only the listed specs; when absent,
+  every shallow spec is required as before. Use it when a workflow ships
+  off-path specs behind `when`-gated rules that cannot build on the host:
+  the default live path stays gated on the specs it actually uses. A
+  malformed allowlist (empty, missing file, absolute/traversal path) fails
+  closed — the repo is treated as not staged, `env-prebuild` logs
+  `WARN invalid env allowlist`, and nothing is probed or built.
+
 `autolaunch.sh` also plans lanes, not just slots: it skips a candidate whose
 lane (`cksum % 2` of the repo name, the same hash `wf-run.sh` uses) is
 already occupied by a running repo or already reserved in the same tick.
