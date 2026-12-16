@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-enrichment Report",
-  "generated_at": "2026-12-15T21:12:44.772774352Z",
+  "generated_at": "2026-12-16T11:17:42.688810477Z",
   "workflow_name": "oxo-flow-enrichment",
   "workflow_version": "3.0.1",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "395.0s",
+            "value": "450.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,7 +49,7 @@
           [
             "aggregate_GREAT_Azimuth_2023_ATAC",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -61,19 +61,19 @@
           [
             "aggregate_LOLA_LOLACore_ATAC",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "aggregate_ORA_GSEApy_Azimuth_2023_ATAC",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "aggregate_ORA_GSEApy_Reactome_ATAC",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -103,7 +103,7 @@
           [
             "gene_ORA_GSEApy_Azimuth_2023_Bcell_open_regions",
             "success",
-            "4.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -115,31 +115,31 @@
           [
             "gene_ORA_GSEApy_Reactome_Bcell_open_regions",
             "success",
-            "4.0s",
+            "6.0s",
             "0"
           ],
           [
             "gene_ORA_GSEApy_Reactome_Ery_open_regions",
             "success",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
             "gene_preranked_GSEApy_Azimuth_2023_Bcell_ranked",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "gene_preranked_GSEApy_Azimuth_2023_Ery_ranked",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "gene_preranked_GSEApy_Reactome_Bcell_ranked",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -151,19 +151,19 @@
           [
             "plot_enrichment_result_GREAT_Azimuth_2023_Bcell_open_regions",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_enrichment_result_GREAT_Azimuth_2023_Ery_open_regions",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_enrichment_result_GREAT_Reactome_Bcell_open_regions",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -175,19 +175,19 @@
           [
             "plot_enrichment_result_LOLA_LOLACore_Bcell_open_regions",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "plot_enrichment_result_LOLA_LOLACore_Ery_open_regions",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_enrichment_result_ORA_GSEApy_Azimuth_2023_Bcell_open_regions",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -199,13 +199,13 @@
           [
             "plot_enrichment_result_ORA_GSEApy_Reactome_Bcell_open_regions",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_enrichment_result_ORA_GSEApy_Reactome_Ery_open_regions",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -217,19 +217,19 @@
           [
             "plot_enrichment_result_preranked_GSEApy_Azimuth_2023_Ery_ranked",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_enrichment_result_preranked_GSEApy_Reactome_Bcell_ranked",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_enrichment_result_preranked_GSEApy_Reactome_Ery_ranked",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -241,49 +241,49 @@
           [
             "prepare_databases_Reactome",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "region_enrichment_analysis_GREAT_Azimuth_2023_Bcell_open_regions",
             "success",
-            "23.0s",
+            "32.0s",
             "0"
           ],
           [
             "region_enrichment_analysis_GREAT_Azimuth_2023_Ery_open_regions",
             "success",
-            "28.0s",
+            "32.0s",
             "0"
           ],
           [
             "region_enrichment_analysis_GREAT_Reactome_Bcell_open_regions",
             "success",
-            "28.0s",
+            "24.0s",
             "0"
           ],
           [
             "region_enrichment_analysis_GREAT_Reactome_Ery_open_regions",
             "success",
-            "27.0s",
+            "23.0s",
             "0"
           ],
           [
             "region_enrichment_analysis_LOLA_Bcell_open_regions",
             "success",
-            "8.0s",
+            "9.0s",
             "0"
           ],
           [
             "region_enrichment_analysis_LOLA_Ery_open_regions",
             "success",
-            "8.0s",
+            "7.0s",
             "0"
           ],
           [
             "region_gene_association_GREAT_Bcell_open_regions",
             "success",
-            "31.0s",
+            "37.0s",
             "0"
           ],
           [
@@ -295,31 +295,31 @@
           [
             "region_gene_association_GREAT_all_regions",
             "success",
-            "30.0s",
+            "37.0s",
             "0"
           ],
           [
             "visualize_GREAT_Azimuth_2023_ATAC",
             "success",
-            "4.0s",
+            "7.0s",
             "0"
           ],
           [
             "visualize_GREAT_Reactome_ATAC",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "visualize_LOLA_LOLACore_ATAC",
             "success",
-            "7.0s",
+            "8.0s",
             "0"
           ],
           [
             "visualize_ORA_GSEApy_Azimuth_2023_ATAC",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -331,7 +331,7 @@
           [
             "visualize_preranked_GSEApy_Azimuth_2023_RNA",
             "success",
-            "7.0s",
+            "8.0s",
             "0"
           ],
           [
@@ -359,9 +359,9 @@
         "rows": [
           [
             "aggregate_GREAT_Azimuth_2023_ATAC",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -373,21 +373,21 @@
           ],
           [
             "aggregate_LOLA_LOLACore_ATAC",
-            "4.00s",
+            "5.00s",
             "1MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "aggregate_ORA_GSEApy_Azimuth_2023_ATAC",
-            "4.00s",
+            "5.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "aggregate_ORA_GSEApy_Reactome_ATAC",
-            "4.00s",
+            "5.00s",
             "1MB",
             "3.0s",
             "0"
@@ -422,9 +422,9 @@
           ],
           [
             "gene_ORA_GSEApy_Azimuth_2023_Bcell_open_regions",
-            "4.00s",
+            "6.00s",
             "1MB",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -436,65 +436,65 @@
           ],
           [
             "gene_ORA_GSEApy_Reactome_Bcell_open_regions",
-            "4.00s",
+            "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "gene_ORA_GSEApy_Reactome_Ery_open_regions",
-            "3.00s",
+            "5.00s",
             "1MB",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "gene_preranked_GSEApy_Azimuth_2023_Bcell_ranked",
-            "5.00s",
+            "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "gene_preranked_GSEApy_Azimuth_2023_Ery_ranked",
-            "5.00s",
+            "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "gene_preranked_GSEApy_Reactome_Bcell_ranked",
-            "5.00s",
+            "7.00s",
             "1MB",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "gene_preranked_GSEApy_Reactome_Ery_ranked",
             "5.00s",
             "1MB",
-            "5.0s",
-            "0"
-          ],
-          [
-            "plot_enrichment_result_GREAT_Azimuth_2023_Bcell_open_regions",
-            "5.00s",
-            "1MB",
             "3.0s",
             "0"
           ],
           [
-            "plot_enrichment_result_GREAT_Azimuth_2023_Ery_open_regions",
-            "5.00s",
+            "plot_enrichment_result_GREAT_Azimuth_2023_Bcell_open_regions",
+            "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
+            "0"
+          ],
+          [
+            "plot_enrichment_result_GREAT_Azimuth_2023_Ery_open_regions",
+            "6.00s",
+            "1MB",
+            "5.0s",
             "0"
           ],
           [
             "plot_enrichment_result_GREAT_Reactome_Bcell_open_regions",
-            "5.00s",
+            "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -506,23 +506,23 @@
           ],
           [
             "plot_enrichment_result_LOLA_LOLACore_Bcell_open_regions",
-            "5.00s",
+            "7.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "plot_enrichment_result_LOLA_LOLACore_Ery_open_regions",
-            "5.00s",
+            "6.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "plot_enrichment_result_ORA_GSEApy_Azimuth_2023_Bcell_open_regions",
-            "5.00s",
+            "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -534,42 +534,42 @@
           ],
           [
             "plot_enrichment_result_ORA_GSEApy_Reactome_Bcell_open_regions",
-            "5.00s",
+            "6.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "plot_enrichment_result_ORA_GSEApy_Reactome_Ery_open_regions",
-            "5.00s",
+            "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "plot_enrichment_result_preranked_GSEApy_Azimuth_2023_Bcell_ranked",
             "5.00s",
             "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "plot_enrichment_result_preranked_GSEApy_Azimuth_2023_Ery_ranked",
-            "5.00s",
-            "1MB",
             "4.0s",
             "0"
           ],
           [
+            "plot_enrichment_result_preranked_GSEApy_Azimuth_2023_Ery_ranked",
+            "6.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
             "plot_enrichment_result_preranked_GSEApy_Reactome_Bcell_ranked",
-            "5.00s",
+            "6.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "plot_enrichment_result_preranked_GSEApy_Reactome_Ery_ranked",
-            "5.00s",
+            "6.00s",
             "1MB",
             "5.0s",
             "0"
@@ -578,105 +578,105 @@
             "prepare_databases_Azimuth_2023",
             "5.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "prepare_databases_Reactome",
-            "5.00s",
+            "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "region_enrichment_analysis_GREAT_Azimuth_2023_Bcell_open_regions",
+            "32.00s",
+            "1213MB",
+            "30.0s",
+            "0"
+          ],
+          [
+            "region_enrichment_analysis_GREAT_Azimuth_2023_Ery_open_regions",
+            "32.00s",
+            "1214MB",
+            "30.0s",
+            "0"
+          ],
+          [
+            "region_enrichment_analysis_GREAT_Reactome_Bcell_open_regions",
+            "24.00s",
+            "1MB",
+            "23.0s",
+            "0"
+          ],
+          [
+            "region_enrichment_analysis_GREAT_Reactome_Ery_open_regions",
             "23.00s",
             "1MB",
             "22.0s",
             "0"
           ],
           [
-            "region_enrichment_analysis_GREAT_Azimuth_2023_Ery_open_regions",
-            "28.00s",
-            "1MB",
-            "27.0s",
-            "0"
-          ],
-          [
-            "region_enrichment_analysis_GREAT_Reactome_Bcell_open_regions",
-            "28.00s",
-            "1MB",
-            "27.0s",
-            "0"
-          ],
-          [
-            "region_enrichment_analysis_GREAT_Reactome_Ery_open_regions",
-            "27.00s",
-            "1MB",
-            "27.0s",
-            "0"
-          ],
-          [
             "region_enrichment_analysis_LOLA_Bcell_open_regions",
-            "8.00s",
+            "9.00s",
             "1MB",
             "7.0s",
             "0"
           ],
           [
             "region_enrichment_analysis_LOLA_Ery_open_regions",
-            "8.00s",
+            "7.00s",
             "1MB",
-            "7.0s",
+            "6.0s",
             "0"
           ],
           [
             "region_gene_association_GREAT_Bcell_open_regions",
-            "31.00s",
-            "1302MB",
-            "30.0s",
+            "37.00s",
+            "1192MB",
+            "35.0s",
             "0"
           ],
           [
             "region_gene_association_GREAT_Ery_open_regions",
             "31.00s",
-            "1412MB",
-            "29.0s",
+            "1306MB",
+            "30.0s",
             "0"
           ],
           [
             "region_gene_association_GREAT_all_regions",
-            "30.00s",
-            "1MB",
-            "29.0s",
+            "37.00s",
+            "1192MB",
+            "35.0s",
             "0"
           ],
           [
             "visualize_GREAT_Azimuth_2023_ATAC",
-            "4.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "visualize_GREAT_Reactome_ATAC",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "visualize_LOLA_LOLACore_ATAC",
             "7.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
-            "visualize_ORA_GSEApy_Azimuth_2023_ATAC",
-            "5.00s",
+            "visualize_GREAT_Reactome_ATAC",
+            "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
+            "0"
+          ],
+          [
+            "visualize_LOLA_LOLACore_ATAC",
+            "8.00s",
+            "1MB",
+            "6.0s",
+            "0"
+          ],
+          [
+            "visualize_ORA_GSEApy_Azimuth_2023_ATAC",
+            "7.00s",
+            "1MB",
+            "5.0s",
             "0"
           ],
           [
@@ -688,9 +688,9 @@
           ],
           [
             "visualize_preranked_GSEApy_Azimuth_2023_RNA",
-            "7.00s",
+            "8.00s",
             "1MB",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -1012,37 +1012,37 @@
                 "aggregate_GREAT_Azimuth_2023_ATAC",
                 "test/results/enrichment_analysis/Bcell_open_regions/GREAT/Azimuth_2023/Bcell_open_regions_Azimuth_2023.csv",
                 "336 B",
-                "2026-12-15T21:11:39Z"
+                "2026-12-16T11:04:06Z"
               ],
               [
                 "aggregate_GREAT_Azimuth_2023_ATAC",
                 "test/results/enrichment_analysis/Ery_open_regions/GREAT/Azimuth_2023/Ery_open_regions_Azimuth_2023.csv",
                 "336 B",
-                "2026-12-15T21:11:44Z"
+                "2026-12-16T11:04:06Z"
               ],
               [
                 "aggregate_GREAT_Reactome_ATAC",
                 "test/results/enrichment_analysis/Bcell_open_regions/GREAT/Reactome/Bcell_open_regions_Reactome.csv",
                 "388 B",
-                "2026-12-15T21:11:43Z"
+                "2026-12-16T11:06:58Z"
               ],
               [
                 "aggregate_GREAT_Reactome_ATAC",
                 "test/results/enrichment_analysis/Ery_open_regions/GREAT/Reactome/Ery_open_regions_Reactome.csv",
                 "388 B",
-                "2026-12-15T21:11:49Z"
+                "2026-12-16T11:07:27Z"
               ],
               [
                 "aggregate_LOLA_LOLACore_ATAC",
                 "test/results/enrichment_analysis/Bcell_open_regions/LOLA/LOLACore/Bcell_open_regions_LOLACore.csv",
                 "504 B",
-                "2026-12-15T21:11:08Z"
+                "2026-12-16T11:02:13Z"
               ],
               [
                 "aggregate_LOLA_LOLACore_ATAC",
                 "test/results/enrichment_analysis/Ery_open_regions/LOLA/LOLACore/Ery_open_regions_LOLACore.csv",
                 "504 B",
-                "2026-12-15T21:11:08Z"
+                "2026-12-16T11:02:40Z"
               ],
               [
                 "aggregate_ORA_GSEApy_Azimuth_2023_ATAC",
@@ -1072,25 +1072,25 @@
                 "aggregate_preranked_GSEApy_Azimuth_2023_RNA",
                 "test/results/enrichment_analysis/Bcell_ranked/preranked_GSEApy/Azimuth_2023/Bcell_ranked_Azimuth_2023.csv",
                 "225 B",
-                "2026-12-15T21:11:20Z"
+                "2026-12-16T11:03:10Z"
               ],
               [
                 "aggregate_preranked_GSEApy_Azimuth_2023_RNA",
                 "test/results/enrichment_analysis/Ery_ranked/preranked_GSEApy/Azimuth_2023/Ery_ranked_Azimuth_2023.csv",
                 "235 B",
-                "2026-12-15T21:11:20Z"
+                "2026-12-16T11:03:09Z"
               ],
               [
                 "aggregate_preranked_GSEApy_Reactome_RNA",
                 "test/results/enrichment_analysis/Bcell_ranked/preranked_GSEApy/Reactome/Bcell_ranked_Reactome.csv",
                 "366 B",
-                "2026-12-15T21:11:21Z"
+                "2026-12-16T11:05:41Z"
               ],
               [
                 "aggregate_preranked_GSEApy_Reactome_RNA",
                 "test/results/enrichment_analysis/Ery_ranked/preranked_GSEApy/Reactome/Ery_ranked_Reactome.csv",
                 "206 B",
-                "2026-12-15T21:11:21Z"
+                "2026-12-16T11:06:09Z"
               ],
               [
                 "annot_export",
@@ -1108,79 +1108,79 @@
                 "gene_ORA_GSEApy_Azimuth_2023_Bcell_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Azimuth_2023.gmt",
                 "138 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:01:38Z"
               ],
               [
                 "gene_ORA_GSEApy_Azimuth_2023_Bcell_open_regions",
                 "test/results/enrichment_analysis/Bcell_open_regions/GREAT/genes.txt",
                 "1 B",
-                "2026-12-15T21:11:52Z"
+                "2026-12-16T11:05:11Z"
               ],
               [
                 "gene_ORA_GSEApy_Azimuth_2023_Bcell_open_regions",
                 "test/results/enrichment_analysis/all_regions/GREAT/genes.txt",
                 "1 B",
-                "2026-12-15T21:12:01Z"
+                "2026-12-16T11:05:11Z"
               ],
               [
                 "gene_ORA_GSEApy_Azimuth_2023_Ery_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Azimuth_2023.gmt",
                 "138 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:01:38Z"
               ],
               [
                 "gene_ORA_GSEApy_Azimuth_2023_Ery_open_regions",
                 "test/results/enrichment_analysis/Ery_open_regions/GREAT/genes.txt",
                 "1 B",
-                "2026-12-15T21:11:56Z"
+                "2026-12-16T11:06:05Z"
               ],
               [
                 "gene_ORA_GSEApy_Azimuth_2023_Ery_open_regions",
                 "test/results/enrichment_analysis/all_regions/GREAT/genes.txt",
                 "1 B",
-                "2026-12-15T21:12:01Z"
+                "2026-12-16T11:05:11Z"
               ],
               [
                 "gene_ORA_GSEApy_Reactome_Bcell_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Reactome.gmt",
                 "141 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:02:09Z"
               ],
               [
                 "gene_ORA_GSEApy_Reactome_Bcell_open_regions",
                 "test/results/enrichment_analysis/Bcell_open_regions/GREAT/genes.txt",
                 "1 B",
-                "2026-12-15T21:11:52Z"
+                "2026-12-16T11:05:11Z"
               ],
               [
                 "gene_ORA_GSEApy_Reactome_Bcell_open_regions",
                 "test/results/enrichment_analysis/all_regions/GREAT/genes.txt",
                 "1 B",
-                "2026-12-15T21:12:01Z"
+                "2026-12-16T11:05:11Z"
               ],
               [
                 "gene_ORA_GSEApy_Reactome_Ery_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Reactome.gmt",
                 "141 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:02:09Z"
               ],
               [
                 "gene_ORA_GSEApy_Reactome_Ery_open_regions",
                 "test/results/enrichment_analysis/Ery_open_regions/GREAT/genes.txt",
                 "1 B",
-                "2026-12-15T21:11:56Z"
+                "2026-12-16T11:06:05Z"
               ],
               [
                 "gene_ORA_GSEApy_Reactome_Ery_open_regions",
                 "test/results/enrichment_analysis/all_regions/GREAT/genes.txt",
                 "1 B",
-                "2026-12-15T21:12:01Z"
+                "2026-12-16T11:05:11Z"
               ],
               [
                 "gene_preranked_GSEApy_Azimuth_2023_Bcell_ranked",
                 "resources/Corces_CellTypes/enrichment_analysis/Azimuth_2023.gmt",
                 "138 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:01:38Z"
               ],
               [
                 "gene_preranked_GSEApy_Azimuth_2023_Bcell_ranked",
@@ -1192,7 +1192,7 @@
                 "gene_preranked_GSEApy_Azimuth_2023_Ery_ranked",
                 "resources/Corces_CellTypes/enrichment_analysis/Azimuth_2023.gmt",
                 "138 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:01:38Z"
               ],
               [
                 "gene_preranked_GSEApy_Azimuth_2023_Ery_ranked",
@@ -1204,7 +1204,7 @@
                 "gene_preranked_GSEApy_Reactome_Bcell_ranked",
                 "resources/Corces_CellTypes/enrichment_analysis/Reactome.gmt",
                 "141 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:02:09Z"
               ],
               [
                 "gene_preranked_GSEApy_Reactome_Bcell_ranked",
@@ -1216,7 +1216,7 @@
                 "gene_preranked_GSEApy_Reactome_Ery_ranked",
                 "resources/Corces_CellTypes/enrichment_analysis/Reactome.gmt",
                 "141 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:02:09Z"
               ],
               [
                 "gene_preranked_GSEApy_Reactome_Ery_ranked",
@@ -1228,37 +1228,37 @@
                 "plot_enrichment_result_GREAT_Azimuth_2023_Bcell_open_regions",
                 "test/results/enrichment_analysis/Bcell_open_regions/GREAT/Azimuth_2023/Bcell_open_regions_Azimuth_2023.csv",
                 "336 B",
-                "2026-12-15T21:11:39Z"
+                "2026-12-16T11:04:06Z"
               ],
               [
                 "plot_enrichment_result_GREAT_Azimuth_2023_Ery_open_regions",
                 "test/results/enrichment_analysis/Ery_open_regions/GREAT/Azimuth_2023/Ery_open_regions_Azimuth_2023.csv",
                 "336 B",
-                "2026-12-15T21:11:44Z"
+                "2026-12-16T11:04:06Z"
               ],
               [
                 "plot_enrichment_result_GREAT_Reactome_Bcell_open_regions",
                 "test/results/enrichment_analysis/Bcell_open_regions/GREAT/Reactome/Bcell_open_regions_Reactome.csv",
                 "388 B",
-                "2026-12-15T21:11:43Z"
+                "2026-12-16T11:06:58Z"
               ],
               [
                 "plot_enrichment_result_GREAT_Reactome_Ery_open_regions",
                 "test/results/enrichment_analysis/Ery_open_regions/GREAT/Reactome/Ery_open_regions_Reactome.csv",
                 "388 B",
-                "2026-12-15T21:11:49Z"
+                "2026-12-16T11:07:27Z"
               ],
               [
                 "plot_enrichment_result_LOLA_LOLACore_Bcell_open_regions",
                 "test/results/enrichment_analysis/Bcell_open_regions/LOLA/LOLACore/Bcell_open_regions_LOLACore.csv",
                 "504 B",
-                "2026-12-15T21:11:08Z"
+                "2026-12-16T11:02:13Z"
               ],
               [
                 "plot_enrichment_result_LOLA_LOLACore_Ery_open_regions",
                 "test/results/enrichment_analysis/Ery_open_regions/LOLA/LOLACore/Ery_open_regions_LOLACore.csv",
                 "504 B",
-                "2026-12-15T21:11:08Z"
+                "2026-12-16T11:02:40Z"
               ],
               [
                 "plot_enrichment_result_ORA_GSEApy_Azimuth_2023_Bcell_open_regions",
@@ -1288,25 +1288,25 @@
                 "plot_enrichment_result_preranked_GSEApy_Azimuth_2023_Bcell_ranked",
                 "test/results/enrichment_analysis/Bcell_ranked/preranked_GSEApy/Azimuth_2023/Bcell_ranked_Azimuth_2023.csv",
                 "225 B",
-                "2026-12-15T21:11:20Z"
+                "2026-12-16T11:03:10Z"
               ],
               [
                 "plot_enrichment_result_preranked_GSEApy_Azimuth_2023_Ery_ranked",
                 "test/results/enrichment_analysis/Ery_ranked/preranked_GSEApy/Azimuth_2023/Ery_ranked_Azimuth_2023.csv",
                 "235 B",
-                "2026-12-15T21:11:20Z"
+                "2026-12-16T11:03:09Z"
               ],
               [
                 "plot_enrichment_result_preranked_GSEApy_Reactome_Bcell_ranked",
                 "test/results/enrichment_analysis/Bcell_ranked/preranked_GSEApy/Reactome/Bcell_ranked_Reactome.csv",
                 "366 B",
-                "2026-12-15T21:11:21Z"
+                "2026-12-16T11:05:41Z"
               ],
               [
                 "plot_enrichment_result_preranked_GSEApy_Reactome_Ery_ranked",
                 "test/results/enrichment_analysis/Ery_ranked/preranked_GSEApy/Reactome/Ery_ranked_Reactome.csv",
                 "206 B",
-                "2026-12-15T21:11:21Z"
+                "2026-12-16T11:06:09Z"
               ],
               [
                 "prepare_databases_Azimuth_2023",
@@ -1324,7 +1324,7 @@
                 "region_enrichment_analysis_GREAT_Azimuth_2023_Bcell_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Azimuth_2023.gmt",
                 "138 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:01:38Z"
               ],
               [
                 "region_enrichment_analysis_GREAT_Azimuth_2023_Bcell_open_regions",
@@ -1342,7 +1342,7 @@
                 "region_enrichment_analysis_GREAT_Azimuth_2023_Ery_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Azimuth_2023.gmt",
                 "138 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:01:38Z"
               ],
               [
                 "region_enrichment_analysis_GREAT_Azimuth_2023_Ery_open_regions",
@@ -1360,7 +1360,7 @@
                 "region_enrichment_analysis_GREAT_Reactome_Bcell_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Reactome.gmt",
                 "141 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:02:09Z"
               ],
               [
                 "region_enrichment_analysis_GREAT_Reactome_Bcell_open_regions",
@@ -1378,7 +1378,7 @@
                 "region_enrichment_analysis_GREAT_Reactome_Ery_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Reactome.gmt",
                 "141 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:02:09Z"
               ],
               [
                 "region_enrichment_analysis_GREAT_Reactome_Ery_open_regions",
@@ -1648,7 +1648,7 @@
                 "region_gene_association_GREAT_Bcell_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Azimuth_2023.gmt",
                 "138 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:01:38Z"
               ],
               [
                 "region_gene_association_GREAT_Bcell_open_regions",
@@ -1660,7 +1660,7 @@
                 "region_gene_association_GREAT_Ery_open_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Azimuth_2023.gmt",
                 "138 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:01:38Z"
               ],
               [
                 "region_gene_association_GREAT_Ery_open_regions",
@@ -1672,7 +1672,7 @@
                 "region_gene_association_GREAT_all_regions",
                 "resources/Corces_CellTypes/enrichment_analysis/Azimuth_2023.gmt",
                 "138 B",
-                "2026-12-15T21:11:05Z"
+                "2026-12-16T11:01:38Z"
               ],
               [
                 "region_gene_association_GREAT_all_regions",
@@ -1684,19 +1684,19 @@
                 "visualize_GREAT_Azimuth_2023_ATAC",
                 "test/results/enrichment_analysis/ATAC/GREAT/Azimuth_2023/ATAC_Azimuth_2023_all.csv",
                 "518 B",
-                "2026-12-15T21:11:56Z"
+                "2026-12-16T11:08:38Z"
               ],
               [
                 "visualize_GREAT_Reactome_ATAC",
                 "test/results/enrichment_analysis/ATAC/GREAT/Reactome/ATAC_Reactome_all.csv",
                 "622 B",
-                "2026-12-15T21:12:02Z"
+                "2026-12-16T11:11:38Z"
               ],
               [
                 "visualize_LOLA_LOLACore_ATAC",
                 "test/results/enrichment_analysis/ATAC/LOLA/LOLACore/ATAC_LOLACore_all.csv",
                 "966 B",
-                "2026-12-15T21:11:19Z"
+                "2026-12-16T11:07:38Z"
               ],
               [
                 "visualize_ORA_GSEApy_Azimuth_2023_ATAC",
@@ -1714,13 +1714,13 @@
                 "visualize_preranked_GSEApy_Azimuth_2023_RNA",
                 "test/results/enrichment_analysis/RNA/preranked_GSEApy/Azimuth_2023/RNA_Azimuth_2023_all.csv",
                 "411 B",
-                "2026-12-15T21:11:35Z"
+                "2026-12-16T11:08:08Z"
               ],
               [
                 "visualize_preranked_GSEApy_Reactome_RNA",
                 "test/results/enrichment_analysis/RNA/preranked_GSEApy/Reactome/RNA_Reactome_all.csv",
                 "536 B",
-                "2026-12-15T21:11:35Z"
+                "2026-12-16T11:10:38Z"
               ]
             ]
           },
@@ -1751,7 +1751,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Platform",
@@ -1773,7 +1773,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Workflow File",
