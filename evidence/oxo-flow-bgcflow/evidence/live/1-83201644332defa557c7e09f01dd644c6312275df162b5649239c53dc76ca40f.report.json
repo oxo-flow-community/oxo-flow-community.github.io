@@ -1,0 +1,4656 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "bgcflow Report",
+  "generated_at": "2026-12-16T17:21:41.258972553Z",
+  "workflow_name": "bgcflow",
+  "workflow_version": "1.1.2",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "26 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "125",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "117.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "antismash_genomes_S1",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "antismash_genomes_S2",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "antismash_overview_gather",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "antismash_overview_genomes_S1",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "antismash_overview_genomes_S2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "antismash_summary",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bgc_count_genomes_S1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bgc_count_genomes_S2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "copy_antismash_genomes_S1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "copy_antismash_genomes_S2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "copy_custom_fasta_genomes_S1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "copy_custom_fasta_genomes_S2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "copy_log_changes",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "copy_mibig_table",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "csv_to_parquet",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "downstream_bgc_prep",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "extract_meta_prokka_genomes_S1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "extract_meta_prokka_genomes_S2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "fix_gtdb_taxonomy",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "format_gbk_genomes_S1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "format_gbk_genomes_S2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "get_mibig_table",
+            "success",
+            "11.0s",
+            "0"
+          ],
+          [
+            "gtdb_prep_genomes_S1",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "gtdb_prep_genomes_S2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "prokka_genomes_S1",
+            "success",
+            "9.0s",
+            "0"
+          ],
+          [
+            "prokka_genomes_S2",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "antismash_db_setup",
+            "skipped (when false)",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "antismash_genomes_S1",
+            "6.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "antismash_genomes_S2",
+            "5.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "antismash_overview_gather",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "antismash_overview_genomes_S1",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "antismash_overview_genomes_S2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "antismash_summary",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bgc_count_genomes_S1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bgc_count_genomes_S2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "copy_antismash_genomes_S1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "copy_antismash_genomes_S2",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "copy_custom_fasta_genomes_S1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "copy_custom_fasta_genomes_S2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "copy_log_changes",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "copy_mibig_table",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "csv_to_parquet",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "downstream_bgc_prep",
+            "5.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "extract_meta_prokka_genomes_S1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "extract_meta_prokka_genomes_S2",
+            "4.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "fix_gtdb_taxonomy",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "format_gbk_genomes_S1",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "format_gbk_genomes_S2",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "get_mibig_table",
+            "11.00s",
+            "1MB",
+            "6.0s",
+            "0"
+          ],
+          [
+            "gtdb_prep_genomes_S1",
+            "5.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "gtdb_prep_genomes_S2",
+            "4.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "prokka_genomes_S1",
+            "9.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "prokka_genomes_S2",
+            "8.00s",
+            "3MB",
+            "8.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "bgcflow"
+          ],
+          [
+            "Version",
+            "1.1.2"
+          ],
+          [
+            "Total Rules",
+            "125"
+          ],
+          [
+            "Detected Domain",
+            "Generic"
+          ],
+          [
+            "Description",
+            "Biosynthetic gene cluster analysis across genomes — oxo-flow port of NBChub/bgcflow: genome input, prokka annotation, antiSMASH, BGC comparison prep, summary tables, data warehouse"
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "antismash_db_path, antismash_major, antismash_taxon, antismash_version, bgc_dataset, bgcflow_version, gecco_version, gtdb_api_base, gtdb_offline, gtdb_release, gtdb_release_major, gtdb_release_version, gtdb_tax_paths, input_type, mibig_staged_json, mibig_version, ncbi_genera, paired_pairs_count, paired_pairs_list, project, project_source, raw_dir, run_alleleome, run_amrfinderplus, run_arts, run_automlst, run_bigscape, run_bigslice, run_cblaster, run_checkm, run_clinker, run_deeptfactor, run_diamond, run_eggnog, run_fastani, run_gecco, run_get_project_metadata, run_getphylo, run_gtdbtk, run_interproscan, run_lsabgc, run_mash, run_mlst, run_mmseqs2, run_ppanggolin, run_query_bigslice, run_refseq_masher, run_roary, run_seqfu, samples_csv, samples_genomes, samples_list, skip_antismash_db_setup, write_dependency_versions"
+          ],
+          [
+            "Samples",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "copy_custom_fasta_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/fasta'\\''\nmkdir -p logs/prokka/copy_custom_fasta\nif [[ test/fixtures/raw/fasta/S1.fna == *.fna || test/fixtures/raw/fasta/S1.fna == *.fasta || test/fixtures/raw/fasta/S1.fna == *.fa ]]\nthen\n    cp test/fixtures/raw/fasta/S1.fna data/interim/fasta/S1.fna 2>> logs/prokka/copy_custom_fasta/copy_custom_fasta-S1.log\nelse\n    echo \"ERROR: Wrong Extension:\" test/fixtures/raw/fasta/S1.fna >> logs/prokka/copy_custom_fasta/copy_custom_fasta-S1.log\n    exit 1\nfi\n'"
+          ],
+          [
+            "copy_custom_fasta_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/fasta'\\''\nmkdir -p logs/prokka/copy_custom_fasta\nif [[ test/fixtures/raw/fasta/S2.fna == *.fna || test/fixtures/raw/fasta/S2.fna == *.fasta || test/fixtures/raw/fasta/S2.fna == *.fa ]]\nthen\n    cp test/fixtures/raw/fasta/S2.fna data/interim/fasta/S2.fna 2>> logs/prokka/copy_custom_fasta/copy_custom_fasta-S2.log\nelse\n    echo \"ERROR: Wrong Extension:\" test/fixtures/raw/fasta/S2.fna >> logs/prokka/copy_custom_fasta/copy_custom_fasta-S2.log\n    exit 1\nfi\n'"
+          ],
+          [
+            "gtdb_prep_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/gtdb'\\''\nmkdir -p logs/gtdb/gtdb_prep\nif python scripts/gtdb_prep.py S1 data/interim/gtdb/S1.json '\\''config/samples.csv'\\'' '\\''/hpc/home/wangsx/oxo-bench/refdata/bgcflow/gtdb_taxonomy.tsv'\\'' R220 true https://gtdb-api.ecogenomic.org 2> logs/gtdb/gtdb_prep/gtdb_prep-S1.log; then\n    echo \"gtdb_prep.py executed successfully\" >> logs/gtdb/gtdb_prep/gtdb_prep-S1.log\nelse\n    echo \"gtdb_prep.py failed, getting dataset from table instead...\" >> logs/gtdb/gtdb_prep/gtdb_prep-S1.log\n    if [ ! -f resources/gtdb_download/bac120_metadata_r220.tsv ]; then\n        echo \"Downloading GTDB table from https://data.gtdb.ecogenomic.org/releases/release220/220.0/bac120_metadata_r220.tsv.gz\" >> logs/gtdb/gtdb_prep/gtdb_prep-S1.log\n        mkdir -p resources/gtdb_download/\n        wget -P resources/gtdb_download/ https://data.gtdb.ecogenomic.org/releases/release220/220.0/bac120_metadata_r220.tsv.gz -nc 2>> logs/gtdb/gtdb_prep/gtdb_prep-S1.log\n        gunzip -c resources/gtdb_download/bac120_metadata_r220.tsv.gz > resources/gtdb_download/bac120_metadata_r220.tsv 2>> logs/gtdb/gtdb_prep/gtdb_prep-S1.log\n    fi\n    echo \"Running gtdb_prep_from_table.py\" >> logs/gtdb/gtdb_prep/gtdb_prep-S1.log\n    python scripts/gtdb_prep_from_table.py S1 resources/gtdb_download/bac120_metadata_r220.tsv R220 data/interim/gtdb/S1.json 2>> logs/gtdb/gtdb_prep/gtdb_prep-S1.log\nfi\n'"
+          ],
+          [
+            "gtdb_prep_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/gtdb'\\''\nmkdir -p logs/gtdb/gtdb_prep\nif python scripts/gtdb_prep.py S2 data/interim/gtdb/S2.json '\\''config/samples.csv'\\'' '\\''/hpc/home/wangsx/oxo-bench/refdata/bgcflow/gtdb_taxonomy.tsv'\\'' R220 true https://gtdb-api.ecogenomic.org 2> logs/gtdb/gtdb_prep/gtdb_prep-S2.log; then\n    echo \"gtdb_prep.py executed successfully\" >> logs/gtdb/gtdb_prep/gtdb_prep-S2.log\nelse\n    echo \"gtdb_prep.py failed, getting dataset from table instead...\" >> logs/gtdb/gtdb_prep/gtdb_prep-S2.log\n    if [ ! -f resources/gtdb_download/bac120_metadata_r220.tsv ]; then\n        echo \"Downloading GTDB table from https://data.gtdb.ecogenomic.org/releases/release220/220.0/bac120_metadata_r220.tsv.gz\" >> logs/gtdb/gtdb_prep/gtdb_prep-S2.log\n        mkdir -p resources/gtdb_download/\n        wget -P resources/gtdb_download/ https://data.gtdb.ecogenomic.org/releases/release220/220.0/bac120_metadata_r220.tsv.gz -nc 2>> logs/gtdb/gtdb_prep/gtdb_prep-S2.log\n        gunzip -c resources/gtdb_download/bac120_metadata_r220.tsv.gz > resources/gtdb_download/bac120_metadata_r220.tsv 2>> logs/gtdb/gtdb_prep/gtdb_prep-S2.log\n    fi\n    echo \"Running gtdb_prep_from_table.py\" >> logs/gtdb/gtdb_prep/gtdb_prep-S2.log\n    python scripts/gtdb_prep_from_table.py S2 resources/gtdb_download/bac120_metadata_r220.tsv R220 data/interim/gtdb/S2.json 2>> logs/gtdb/gtdb_prep/gtdb_prep-S2.log\nfi\n'"
+          ],
+          [
+            "extract_meta_prokka_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/prokka/S1'\\''\nmkdir -p logs/prokka/extract_meta_prokka\npython scripts/get_organism_info.py S1 \"config/samples.csv\" data/interim/assembly_report/ data/interim/prokka/ 2>> logs/prokka/extract_meta_prokka/extract_meta_prokka-S1.log\n'"
+          ],
+          [
+            "extract_meta_prokka_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/prokka/S2'\\''\nmkdir -p logs/prokka/extract_meta_prokka\npython scripts/get_organism_info.py S2 \"config/samples.csv\" data/interim/assembly_report/ data/interim/prokka/ 2>> logs/prokka/extract_meta_prokka/extract_meta_prokka-S2.log\n'"
+          ],
+          [
+            "prokka_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n prokka_env-7e0590ec bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/prokka/S1'\\''\nmkdir -p logs/prokka/prokka\nprokka --outdir data/interim/prokka/S1 --force --prefix S1 --genus \"`cut -d \",\" -f 1 data/interim/prokka/S1/organism_info.txt`\" --species \"`cut -d \",\" -f 2 data/interim/prokka/S1/organism_info.txt`\" --strain \"`cut -d \",\" -f 3 data/interim/prokka/S1/organism_info.txt`\" --cdsrnaolap --cpus 4 --increment 10 --evalue 1e-05 data/interim/fasta/S1.fna &> logs/prokka/prokka/prokka-S1.log\n'"
+          ],
+          [
+            "prokka_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n prokka_env-7e0590ec bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/prokka/S2'\\''\nmkdir -p logs/prokka/prokka\nprokka --outdir data/interim/prokka/S2 --force --prefix S2 --genus \"`cut -d \",\" -f 1 data/interim/prokka/S2/organism_info.txt`\" --species \"`cut -d \",\" -f 2 data/interim/prokka/S2/organism_info.txt`\" --strain \"`cut -d \",\" -f 3 data/interim/prokka/S2/organism_info.txt`\" --cdsrnaolap --cpus 4 --increment 10 --evalue 1e-05 data/interim/fasta/S2.fna &> logs/prokka/prokka/prokka-S2.log\n'"
+          ],
+          [
+            "format_gbk_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/processed-genbank'\\''\nmkdir -p logs/prokka/format_gbk\npython scripts/format_genbank_meta.py data/interim/prokka/S1/S1.gbk 1.1.2 data/interim/gtdb/S1.json S1 data/interim/processed-genbank/S1.gbk 2> logs/prokka/format_gbk/format_gbk-S1.log\n'"
+          ],
+          [
+            "format_gbk_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/processed-genbank'\\''\nmkdir -p logs/prokka/format_gbk\npython scripts/format_genbank_meta.py data/interim/prokka/S2/S2.gbk 1.1.2 data/interim/gtdb/S2.json S2 data/interim/processed-genbank/S2.gbk 2> logs/prokka/format_gbk/format_gbk-S2.log\n'"
+          ],
+          [
+            "antismash_db_setup",
+            "conda run --no-capture-output -n antismash_env-15b50098 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''resources/antismash_db/as-js'\\'' '\\''resources/antismash_db'\\'' '\\''resources/antismash_db/clustercompare/mibig'\\'' '\\''resources/antismash_db/comparippson/asdb'\\'' '\\''resources/antismash_db/comparippson/mibig'\\'' '\\''resources/antismash_db/knownclusterblast'\\'' '\\''resources/antismash_db/nrps_pks/stachelhaus'\\'' '\\''resources/antismash_db/nrps_pks/svm'\\'' '\\''resources/antismash_db/nrps_pks/transATor'\\'' '\\''resources/antismash_db/pfam'\\''\nmkdir -p logs/antismash\ndownload-antismash-databases --database-dir resources/antismash_db &>> logs/antismash/antismash_db_setup.log\nantismash --version >> logs/antismash/antismash_db_setup.log\nantismash --database resources/antismash_db --prepare-data &>> logs/antismash/antismash_db_setup.log\n'"
+          ],
+          [
+            "antismash_db_setup",
+            "conda run --no-capture-output -n antismash_env-15b50098 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''resources/antismash_db/as-js'\\'' '\\''resources/antismash_db'\\'' '\\''resources/antismash_db/clustercompare/mibig'\\'' '\\''resources/antismash_db/comparippson/asdb'\\'' '\\''resources/antismash_db/comparippson/mibig'\\'' '\\''resources/antismash_db/knownclusterblast'\\'' '\\''resources/antismash_db/nrps_pks/stachelhaus'\\'' '\\''resources/antismash_db/nrps_pks/svm'\\'' '\\''resources/antismash_db/nrps_pks/transATor'\\'' '\\''resources/antismash_db/pfam'\\''\nmkdir -p logs/antismash\ndownload-antismash-databases --database-dir resources/antismash_db &>> logs/antismash/antismash_db_setup.log\nantismash --version >> logs/antismash/antismash_db_setup.log\nantismash --database resources/antismash_db --prepare-data &>> logs/antismash/antismash_db_setup.log\n'"
+          ],
+          [
+            "antismash_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n antismash_env-15b50098 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/antismash/7.1.0/S1'\\''\nset +e\n\nmkdir -p logs/antismash/antismash/7.1.0\n\n# Find the existing JSON output for this strain in the configured version dir\n# (anchored: a stale JSON from a different antismash_version must never be reused)\nlatest_json=$(find data/interim/antismash/7.1.0/S1 -maxdepth 1 -name \"S1.json\" 2>> logs/antismash/antismash/7.1.0/antismash_7.1.0-S1.log | sort -V | tail -n 1)\nif [ -n \"$latest_json\" ]; then\n    # Use existing JSON result as starting point\n    echo \"Using existing JSON from $latest_json as starting point...\" >> logs/antismash/antismash/7.1.0/antismash_7.1.0-S1.log\n    antismash_input=\"--reuse-result $latest_json\"\nelse\n    # No existing JSON result found, start AntiSMASH from scratch\n    echo \"No existing JSON result found, starting AntiSMASH from scratch...\" >> logs/antismash/antismash/7.1.0/antismash_7.1.0-S1.log\n    antismash_input=\"data/interim/processed-genbank/S1.gbk\"\nfi\n\n# Store common parameters in a variable\nantismash_params=\"--genefinding-tool none --output-dir data/interim/antismash/7.1.0/S1 --database /hpc/home/wangsx/oxo-bench/refdata/bgcflow/antismash_db --taxon bacteria --cb-knownclusters --cb-subclusters --cc-mibig --clusterhmmer --tigrfam --pfam2go --rre --asf --tfbs -c 4 --logfile logs/antismash/antismash/7.1.0/antismash_7.1.0-S1.log\"\n\n# Run AntiSMASH\necho \"Running AntiSMASH bacteria mode...\" >> logs/antismash/antismash/7.1.0/antismash_7.1.0-S1.log\nantismash $antismash_params $antismash_input 2>> logs/antismash/antismash/7.1.0/antismash_7.1.0-S1.log\n\n# Check if the run failed due to changed detection results or changed protocluster types\nif grep -q -e \"ValueError: Detection results have changed. No results can be reused\" -e \"RuntimeError: Protocluster types supported by HMM detection have changed, all results invalid\" logs/antismash/antismash/7.1.0/antismash_7.1.0-S1.log\nthen\n    # Use genbank input instead\n    echo \"Previous JSON result is invalid, starting AntiSMASH from scratch...\" >> logs/antismash/antismash/7.1.0/antismash_7.1.0-S1.log\n    antismash $antismash_params data/interim/processed-genbank/S1.gbk 2>> logs/antismash/antismash/7.1.0/antismash_7.1.0-S1.log\nfi\n'"
+          ],
+          [
+            "antismash_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n antismash_env-15b50098 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/antismash/7.1.0/S2'\\''\nset +e\n\nmkdir -p logs/antismash/antismash/7.1.0\n\n# Find the existing JSON output for this strain in the configured version dir\n# (anchored: a stale JSON from a different antismash_version must never be reused)\nlatest_json=$(find data/interim/antismash/7.1.0/S2 -maxdepth 1 -name \"S2.json\" 2>> logs/antismash/antismash/7.1.0/antismash_7.1.0-S2.log | sort -V | tail -n 1)\nif [ -n \"$latest_json\" ]; then\n    # Use existing JSON result as starting point\n    echo \"Using existing JSON from $latest_json as starting point...\" >> logs/antismash/antismash/7.1.0/antismash_7.1.0-S2.log\n    antismash_input=\"--reuse-result $latest_json\"\nelse\n    # No existing JSON result found, start AntiSMASH from scratch\n    echo \"No existing JSON result found, starting AntiSMASH from scratch...\" >> logs/antismash/antismash/7.1.0/antismash_7.1.0-S2.log\n    antismash_input=\"data/interim/processed-genbank/S2.gbk\"\nfi\n\n# Store common parameters in a variable\nantismash_params=\"--genefinding-tool none --output-dir data/interim/antismash/7.1.0/S2 --database /hpc/home/wangsx/oxo-bench/refdata/bgcflow/antismash_db --taxon bacteria --cb-knownclusters --cb-subclusters --cc-mibig --clusterhmmer --tigrfam --pfam2go --rre --asf --tfbs -c 4 --logfile logs/antismash/antismash/7.1.0/antismash_7.1.0-S2.log\"\n\n# Run AntiSMASH\necho \"Running AntiSMASH bacteria mode...\" >> logs/antismash/antismash/7.1.0/antismash_7.1.0-S2.log\nantismash $antismash_params $antismash_input 2>> logs/antismash/antismash/7.1.0/antismash_7.1.0-S2.log\n\n# Check if the run failed due to changed detection results or changed protocluster types\nif grep -q -e \"ValueError: Detection results have changed. No results can be reused\" -e \"RuntimeError: Protocluster types supported by HMM detection have changed, all results invalid\" logs/antismash/antismash/7.1.0/antismash_7.1.0-S2.log\nthen\n    # Use genbank input instead\n    echo \"Previous JSON result is invalid, starting AntiSMASH from scratch...\" >> logs/antismash/antismash/7.1.0/antismash_7.1.0-S2.log\n    antismash $antismash_params data/interim/processed-genbank/S2.gbk 2>> logs/antismash/antismash/7.1.0/antismash_7.1.0-S2.log\nfi\n'"
+          ],
+          [
+            "antismash_overview_gather",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/tables'\\''\nmkdir -p logs/bgc_analytics\nTMPDIR=\"data/interim/bgcs/genomes/tmp/7.1.0\"\nmkdir -p $TMPDIR\nINPUT_JSON=\"$TMPDIR/df_regions_antismash.txt\"\necho '\\''data/interim/antismash/7.1.0/S1_bgc_overview.json data/interim/antismash/7.1.0/S2_bgc_overview.json'\\'' > $INPUT_JSON\npython scripts/get_antismash_overview_gather.py $INPUT_JSON data/interim/bgcs/genomes/7.1.0 data/processed/genomes/tables/df_regions_antismash_7.1.0.csv 2>> logs/bgc_analytics/antismash_overview_gather-7.1.0-genomes.log\nrm $INPUT_JSON\n'"
+          ],
+          [
+            "antismash_overview_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/antismash/7.1.0'\\''\nmkdir -p logs/bgc_analytics/bgc_overview\npython scripts/get_antismash_overview.py data/interim/antismash/7.1.0/S1/S1.json data/interim/antismash/7.1.0/S1_bgc_overview.json S1 2>> logs/bgc_analytics/bgc_overview/as_7.1.0_S1.log\n'"
+          ],
+          [
+            "antismash_overview_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/antismash/7.1.0'\\''\nmkdir -p logs/bgc_analytics/bgc_overview\npython scripts/get_antismash_overview.py data/interim/antismash/7.1.0/S2/S2.json data/interim/antismash/7.1.0/S2_bgc_overview.json S2 2>> logs/bgc_analytics/bgc_overview/as_7.1.0_S2.log\n'"
+          ],
+          [
+            "antismash_summary",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/tables'\\''\nmkdir -p logs/bgc_analytics\nTMPDIR=\"data/interim/tmp/genomes/7.1.0\"\nmkdir -p $TMPDIR\nINPUT_JSON=\"$TMPDIR/df_bgc_counts.txt\"\necho '\\''data/processed/genomes/log_changes/7.1.0 data/processed/genomes/tables/df_regions_antismash_7.1.0.csv data/interim/antismash/7.1.0/S1_bgc_counts.json data/interim/antismash/7.1.0/S2_bgc_counts.json data/processed/genomes/antismash/7.1.0/S1 data/processed/genomes/antismash/7.1.0/S2'\\'' > $INPUT_JSON\npython scripts/make_genome_dataset.py $INPUT_JSON '\\''config/samples.csv'\\'' data/processed/genomes/tables/df_antismash_7.1.0_summary.csv 2>> logs/bgc_analytics/antismash_summary-7.1.0-genomes.log\nrm $INPUT_JSON\n'"
+          ],
+          [
+            "copy_antismash_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/antismash/7.1.0'\\''\nmkdir -p logs/antismash/copy_antismash\nbase_dir=$PWD\nmkdir data/processed/genomes/antismash/7.1.0/S1\n(cd data/processed/genomes/antismash/7.1.0/S1 && for item in $(ls $base_dir/data/interim/antismash/7.1.0/S1); do ln -s $base_dir/data/interim/antismash/7.1.0/S1/$item $(basename $item); done) 2>> logs/antismash/copy_antismash/copy_antismash_7.1.0-S1-genomes.log\n'"
+          ],
+          [
+            "copy_antismash_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/antismash/7.1.0'\\''\nmkdir -p logs/antismash/copy_antismash\nbase_dir=$PWD\nmkdir data/processed/genomes/antismash/7.1.0/S2\n(cd data/processed/genomes/antismash/7.1.0/S2 && for item in $(ls $base_dir/data/interim/antismash/7.1.0/S2); do ln -s $base_dir/data/interim/antismash/7.1.0/S2/$item $(basename $item); done) 2>> logs/antismash/copy_antismash/copy_antismash_7.1.0-S2-genomes.log\n'"
+          ],
+          [
+            "bgc_count_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/antismash/7.1.0'\\''\nmkdir -p logs/bgc_analytics/bgc_counts\npython scripts/get_bgc_counts.py data/interim/antismash/7.1.0/S1/S1.gbk S1 data/interim/antismash/7.1.0/S1_bgc_counts.json 2>> logs/bgc_analytics/bgc_counts/as_7.1.0_S1.log\n'"
+          ],
+          [
+            "bgc_count_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/antismash/7.1.0'\\''\nmkdir -p logs/bgc_analytics/bgc_counts\npython scripts/get_bgc_counts.py data/interim/antismash/7.1.0/S2/S2.gbk S2 data/interim/antismash/7.1.0/S2_bgc_counts.json 2>> logs/bgc_analytics/bgc_counts/as_7.1.0_S2.log\n'"
+          ],
+          [
+            "antismash_overview_gather",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/tables'\\''\nmkdir -p logs/bgc_analytics\nTMPDIR=\"data/interim/bgcs/genomes/tmp/7.1.0\"\nmkdir -p $TMPDIR\nINPUT_JSON=\"$TMPDIR/df_regions_antismash.txt\"\necho '\\''data/interim/antismash/7.1.0/S1_bgc_overview.json data/interim/antismash/7.1.0/S2_bgc_overview.json'\\'' > $INPUT_JSON\npython scripts/get_antismash_overview_gather.py $INPUT_JSON data/interim/bgcs/genomes/7.1.0 data/processed/genomes/tables/df_regions_antismash_7.1.0.csv 2>> logs/bgc_analytics/antismash_overview_gather-7.1.0-genomes.log\nrm $INPUT_JSON\n'"
+          ],
+          [
+            "antismash_overview_genomes_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/antismash/7.1.0'\\''\nmkdir -p logs/bgc_analytics/bgc_overview\npython scripts/get_antismash_overview.py data/interim/antismash/7.1.0/S1/S1.json data/interim/antismash/7.1.0/S1_bgc_overview.json S1 2>> logs/bgc_analytics/bgc_overview/as_7.1.0_S1.log\n'"
+          ],
+          [
+            "antismash_overview_genomes_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/antismash/7.1.0'\\''\nmkdir -p logs/bgc_analytics/bgc_overview\npython scripts/get_antismash_overview.py data/interim/antismash/7.1.0/S2/S2.json data/interim/antismash/7.1.0/S2_bgc_overview.json S2 2>> logs/bgc_analytics/bgc_overview/as_7.1.0_S2.log\n'"
+          ],
+          [
+            "fix_gtdb_taxonomy",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/tables'\\''\nmkdir -p logs/gtdb/fix_gtdb_taxonomy\nTMPDIR=\"data/interim/tmp/genomes\"\nmkdir -p $TMPDIR\nINPUT_JSON=\"$TMPDIR/df_gtdb.txt\"\necho '\\''data/interim/gtdb/S1.json data/interim/gtdb/S2.json'\\'' > $INPUT_JSON\npython scripts/fix_gtdb_taxonomy.py $INPUT_JSON data/processed/genomes/tables/df_gtdb_meta.csv 2> logs/gtdb/fix_gtdb_taxonomy/fix_gtdb_taxonomy-genomes.log\nrm $INPUT_JSON\n'"
+          ],
+          [
+            "downstream_bgc_prep",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/interim/bgcs/genomes/7.1.0'\\'' '\\''data/interim/bgcs/taxonomy'\\'' '\\''data/interim/bgcs/genomes'\\''\nmkdir -p logs/bgcs/downstream_bgc_prep/genomes\necho \"Preparing BGCs for genomes downstream analysis...\" >> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\n\necho \"Step 1. Generate symlink for each regions in genomes in dataset\" >> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\necho data/interim/antismash/7.1.0/S1/S1.gbk data/interim/antismash/7.1.0/S2/S2.gbk | tr '\\'' '\\'' '\\''\\n'\\'' >> data/interim/bgcs/genomes/7.1.0/input_list.txt 2>> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\nfind data/interim/antismash/7.1.0 -name \"*.region*.gbk\" | sort >> data/interim/bgcs/genomes/7.1.0/input_list.txt 2>> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\npython scripts/bgc_downstream_prep_selection.py data/interim/bgcs/genomes/7.1.0/input_list.txt data/interim/bgcs/genomes/7.1.0 2>> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\n\necho \"Step 2. Generate taxonomic information for dataset\" >> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\npython scripts/bigslice_prep.py data/processed/genomes/tables/df_gtdb_meta.csv data/interim/bgcs/taxonomy/taxonomy_genomes_antismash_7.1.0.tsv 2>> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\n# append new dataset information\n## check if previous dataset exists\nif [[ -s data/interim/bgcs/datasets.tsv ]]\nthen\n    echo \"Previous dataset detected, appending dataset information for genomes...\" >> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\n    printf '\\''%s_antismash_%s\\t%s_antismash_%s\\ttaxonomy/taxonomy_%s_antismash_%s.tsv\\t%s\\n'\\'' \"genomes\" \"7.1.0\" \"genomes\" \"7.1.0\" \"genomes\" \"7.1.0\" \"genomes\" >> data/interim/bgcs/datasets.tsv 2>> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\nelse\n    echo \"No previous dataset detected, generating dataset information for genomes...\" >> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\n    echo -e '\\''# Dataset name\\tPath to folder\\tPath to taxonomy\\tDescription'\\'' > data/interim/bgcs/datasets.tsv 2>> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\n    printf '\\''%s_antismash_%s\\t%s_antismash_%s\\ttaxonomy/taxonomy_%s_antismash_%s.tsv\\t%s\\n'\\'' \"genomes\" \"7.1.0\" \"genomes\" \"7.1.0\" \"genomes\" \"7.1.0\" \"genomes\" >> data/interim/bgcs/datasets.tsv 2>> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\nfi\necho \"Step 3. Generate mapping for visualization\" >> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\npython scripts/get_bigscape_mapping.py data/interim/bgcs/genomes/7.1.0 data/interim/bgcs/genomes/genomes_antismash_7.1.0.csv 2>> logs/bgcs/downstream_bgc_prep/genomes/downstream_bgc_prep-7.1.0.log\n'"
+          ],
+          [
+            "antismash_overview_gather",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/tables'\\''\nmkdir -p logs/bgc_analytics\nTMPDIR=\"data/interim/bgcs/genomes/tmp/7.1.0\"\nmkdir -p $TMPDIR\nINPUT_JSON=\"$TMPDIR/df_regions_antismash.txt\"\necho '\\''data/interim/antismash/7.1.0/S1_bgc_overview.json data/interim/antismash/7.1.0/S2_bgc_overview.json'\\'' > $INPUT_JSON\npython scripts/get_antismash_overview_gather.py $INPUT_JSON data/interim/bgcs/genomes/7.1.0 data/processed/genomes/tables/df_regions_antismash_7.1.0.csv 2>> logs/bgc_analytics/antismash_overview_gather-7.1.0-genomes.log\nrm $INPUT_JSON\n'"
+          ],
+          [
+            "copy_log_changes",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/log_changes'\\''\nmkdir -p logs/bgcs/downstream_bgc_prep/genomes\nmkdir -p data/processed/genomes/log_changes/7.1.0 2>> logs/bgcs/downstream_bgc_prep/genomes/copy_log_changes-7.1.0.log\ncp data/interim/bgcs/genomes/7.1.0/*/*-change_log.json data/processed/genomes/log_changes/7.1.0/. 2>> logs/bgcs/downstream_bgc_prep/genomes/copy_log_changes-7.1.0.log\n'"
+          ],
+          [
+            "antismash_summary",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/tables'\\''\nmkdir -p logs/bgc_analytics\nTMPDIR=\"data/interim/tmp/genomes/7.1.0\"\nmkdir -p $TMPDIR\nINPUT_JSON=\"$TMPDIR/df_bgc_counts.txt\"\necho '\\''data/processed/genomes/log_changes/7.1.0 data/processed/genomes/tables/df_regions_antismash_7.1.0.csv data/interim/antismash/7.1.0/S1_bgc_counts.json data/interim/antismash/7.1.0/S2_bgc_counts.json data/processed/genomes/antismash/7.1.0/S1 data/processed/genomes/antismash/7.1.0/S2'\\'' > $INPUT_JSON\npython scripts/make_genome_dataset.py $INPUT_JSON '\\''config/samples.csv'\\'' data/processed/genomes/tables/df_antismash_7.1.0_summary.csv 2>> logs/bgc_analytics/antismash_summary-7.1.0-genomes.log\nrm $INPUT_JSON\n'"
+          ],
+          [
+            "get_mibig_table",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''resources/mibig'\\''\nmkdir -p logs/bigscape\n\nif [ -n \"/hpc/home/wangsx/oxo-bench/refdata/bgcflow/mibig/json\" ]; then\n    # Pre-staged MIBiG JSON directory: no network access.\n    echo \"Using pre-staged MIBiG JSON directory: /hpc/home/wangsx/oxo-bench/refdata/bgcflow/mibig/json\" &>> logs/bigscape/get_mibig_table.log\n    if [ ! -d \"/hpc/home/wangsx/oxo-bench/refdata/bgcflow/mibig/json\" ]; then\n        echo \"ERROR: mibig_staged_json is not a directory: /hpc/home/wangsx/oxo-bench/refdata/bgcflow/mibig/json\" &>> logs/bigscape/get_mibig_table.log\n        exit 1\n    fi\n    if ! find -L \"/hpc/home/wangsx/oxo-bench/refdata/bgcflow/mibig/json\" -maxdepth 1 -type f -name '\\''*.json'\\'' -print -quit | grep -q .; then\n        echo \"ERROR: mibig_staged_json contains no JSON files: /hpc/home/wangsx/oxo-bench/refdata/bgcflow/mibig/json\" &>> logs/bigscape/get_mibig_table.log\n        exit 1\n    fi\n    # Copy into a fresh staging directory, then replace the declared output\n    # atomically. Clear any previous json directory (stale JSON from an\n    # earlier run must not merge into the new table) and restore write bits\n    # because staged references are often read-only; --rerun must be safe.\n    STAGED_TMP=\"resources/mibig/json.staging.$$\"\n    if [ -e \"$STAGED_TMP\" ]; then\n        chmod -R u+rwX \"$STAGED_TMP\" 2>/dev/null || true\n        rm -r \"$STAGED_TMP\" 2>/dev/null || true\n    fi\n    if ! mkdir -p \"$STAGED_TMP\"; then\n        echo \"ERROR: failed to create staging directory $STAGED_TMP\" &>> logs/bigscape/get_mibig_table.log\n        exit 1\n    fi\n    if ! cp -R \"/hpc/home/wangsx/oxo-bench/refdata/bgcflow/mibig/json\"/. \"$STAGED_TMP\"/ 2>> logs/bigscape/get_mibig_table.log; then\n        chmod -R u+rwX \"$STAGED_TMP\" 2>/dev/null || true\n        rm -r \"$STAGED_TMP\" 2>/dev/null || true\n        echo \"ERROR: failed to copy pre-staged MIBiG JSON from /hpc/home/wangsx/oxo-bench/refdata/bgcflow/mibig/json\" &>> logs/bigscape/get_mibig_table.log\n        exit 1\n    fi\n    if ! chmod -R u+rwX \"$STAGED_TMP\" 2>> logs/bigscape/get_mibig_table.log; then\n        rm -r \"$STAGED_TMP\" 2>/dev/null || true\n        echo \"ERROR: failed to make staged MIBiG copy writable\" &>> logs/bigscape/get_mibig_table.log\n        exit 1\n    fi\n    if [ -e resources/mibig/json ] || [ -L resources/mibig/json ]; then\n        chmod -R u+rwX resources/mibig/json 2>/dev/null || true\n        if ! rm -r resources/mibig/json 2>> logs/bigscape/get_mibig_table.log; then\n            rm -r \"$STAGED_TMP\" 2>/dev/null || true\n            echo \"ERROR: failed to clear previous resources/mibig/json\" &>> logs/bigscape/get_mibig_table.log\n            exit 1\n        fi\n    fi\n    if ! mv \"$STAGED_TMP\" resources/mibig/json 2>> logs/bigscape/get_mibig_table.log; then\n        rm -r \"$STAGED_TMP\" 2>/dev/null || true\n        echo \"ERROR: failed to install staged MIBiG JSON directory\" &>> logs/bigscape/get_mibig_table.log\n        exit 1\n    fi\nelse\n    # Define the MIBiG tar.gz file path\n    TAR_GZ_FILE=\"resources/mibig_json_3.1.tar.gz\"\n\n    # Check if the tar.gz file exists and remove it if it does\n    if [ -f \"$TAR_GZ_FILE\" ]; then\n        rm \"$TAR_GZ_FILE\"\n    fi\n\n    # Download the tar.gz file\n    (cd resources && wget https://dl.secondarymetabolites.org/mibig/mibig_json_3.1.tar.gz -nc) &>> logs/bigscape/get_mibig_table.log\n\n    # Extract the tar.gz file and organize the contents\n    (cd resources && tar -xvf mibig_json_3.1.tar.gz && mkdir -p mibig && mv mibig_json_3.1/ mibig/json && rm mibig_json_3.1.tar.gz) &>> logs/bigscape/get_mibig_table.log\nfi\n\n# Run the Python script to convert into table\npython scripts/get_mibig_data.py resources/mibig/json/ resources/mibig/df_mibig_bgcs.csv 2>> logs/bigscape/get_mibig_table.log\n'"
+          ],
+          [
+            "copy_mibig_table",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/tables'\\''\nmkdir -p logs/data_warehouse/genomes\ncp resources/mibig/df_mibig_bgcs.csv data/processed/genomes/tables/df_mibig_bgcs.csv 2>> logs/data_warehouse/genomes/copy_mibig.log\n'"
+          ],
+          [
+            "csv_to_parquet",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow' && conda run --no-capture-output -n bgc_analytics-950b51b7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''data/processed/genomes/data_warehouse/tables'\\''\nmkdir -p logs/data_warehouse/genomes\npython scripts/csv_to_parquet.py data/processed/genomes 2>> logs/data_warehouse/genomes/convert_to_parquet.log\ntouch data/processed/genomes/data_warehouse/tables/df_mibig_bgcs.parquet\n'"
+          ],
+          [
+            "seqfu_stats",
+            "mkdir -p logs/seqfu/seqfu\nseqfu stats {input[0]} --json -b --gc --precision 3 > {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "seqfu_combine",
+            "mkdir -p logs/seqfu\nTMPDIR=\"data/interim/tmp/{config.project}\"\nmkdir -p \"$TMPDIR\"\nINPUT_JSON=\"$TMPDIR/df_seqfu.txt\"\necho '{input}' > \"$INPUT_JSON\"\npython scripts/make_seqfu_table.py \"$INPUT_JSON\" {output[0]} &>> {log}\nrm \"$INPUT_JSON\"\n (declared template — no execution record)"
+          ],
+          [
+            "mash",
+            "mkdir -p logs/mash data/interim/mash/{config.project}\nfor fna in {input}\ndo\n    echo $fna >> {output[0]}\ndone\n(mash triangle -s 1000 -p {threads} -l {output[0]} >> {output[1]}) 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mash_convert",
+            "mkdir -p logs/mash data/processed/{config.project}/mash\npython scripts/convert_triangular_matrix.py {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "fastani",
+            "mkdir -p logs/fastani data/interim/fastani/{config.project}\nfor fna in {input}\ndo\n    echo $fna >> {output[0]}\ndone\nfastANI --ql {output[0]} --rl {output[0]} -t {threads} --matrix -o {output[1]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "fastani_convert",
+            "mkdir -p logs/fastani data/processed/{config.project}/fastani\npython scripts/convert_triangular_matrix.py {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "install_checkm",
+            "mkdir -p logs/checkm resources\n(cd resources && wget -O checkm_data_2015_01_16.tar.gz https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz) &>> {log}\nmkdir -p resources/checkm\n(cd resources && tar -xvf checkm_data_2015_01_16.tar.gz -C checkm) &>> {log}\ncheckm data setRoot resources/checkm &>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "checkm",
+            "mkdir -p logs/checkm data/interim/checkm/{config.project}_fna\ncp data/interim/fasta/*.fna data/interim/checkm/{config.project}_fna/\ncheckm lineage_wf -t {threads} --reduced_tree -x fna data/interim/checkm/{config.project}_fna data/interim/checkm/{config.project} &>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "install_gtdbtk",
+            "mkdir -p logs/gtdbtk resources\n(cd resources && wget https://data.gtdb.ecogenomic.org/releases/release{config.gtdb_release_major}/{config.gtdb_release}/auxillary_files/gtdbtk_{config.gtdb_release_version}_data.tar.gz -nc) 2>> {log}\n(cd resources && mkdir -p gtdbtk && tar -xvzf gtdbtk_{config.gtdb_release_version}_data.tar.gz -C \"gtdbtk\" --strip 1 && rm gtdbtk_{config.gtdb_release_version}_data.tar.gz) &>> {log}\nls resources/gtdbtk/VERSION\n (declared template — no execution record)"
+          ],
+          [
+            "gtdbtk",
+            "mkdir -p logs/gtdbtk data/interim/gtdbtk/{config.project}/input\nfor f in {input}; do cp $f data/interim/gtdbtk/{config.project}/input/.; done\ngtdbtk classify_wf --genome_dir data/interim/gtdbtk/{config.project}/input --out_dir data/interim/gtdbtk/{config.project}/out -x fna --cpus {threads} --pplacer_cpus 1 --skip_ani_screen &>> {log}\ncp data/interim/gtdbtk/{config.project}/out/gtdbtk.bac120.summary.tsv {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "install_amrfinder",
+            "mkdir -p logs/amrfinderplus/amrfinderplus\namrfinder -u &>> {log}\ntouch {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "amrfinderplus",
+            "mkdir -p logs/amrfinderplus/amrfinderplus\namrfinder -p {input[1]} \\\n    -n {input[0]} \\\n    -g {input[2]} \\\n    -a prokka \\\n    --plus \\\n    --ident_min -1 \\\n    --coverage_min 0.5 \\\n    --translation_table 11 \\\n    --threads {threads} \\\n    --log {log} > {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "amrfinder_gather",
+            "mkdir -p logs/amrfinderplus/gather data/processed/{config.project}/tables\nTMPDIR=\"data/interim/tmp/{config.project}\"\nmkdir -p \"$TMPDIR\"\nINPUT_TSV=\"$TMPDIR/df_amrfinderplus.txt\"\necho '{input}' > \"$INPUT_TSV\"\npython scripts/gather_amrfinder.py \"$INPUT_TSV\" {output[0]} 2>> {log}\nrm \"$INPUT_TSV\"\n (declared template — no execution record)"
+          ],
+          [
+            "roary",
+            "mkdir -p logs/roary data/interim/roary/{config.project}\n# Mini-fixture accommodation (documented): on the two tiny synthetic\n# fixture genomes the core alignment gets empty sequences and roary exits\n# WITHOUT writing summary_statistics.txt (live: \"Got a sequence without\n# letters\", exit 0). The port checks the summary's existence rather than\n# the exit code and writes a header-only summary plus a provenance note —\n# real multi-genome runs take the verbatim path.\nroary -p {threads} -f data/interim/roary/{config.project} -i 80 -g 80000 -e -n -r -v {input} &>> {log} || true\nif [ ! -f data/interim/roary/{config.project}/summary_statistics.txt ]; then\n    mkdir -p data/interim/roary/{config.project}\n    printf 'Gene\\tNon-unique Gene name\\tAnnotation\\tNo. isolates\\tNo. sequences\\tAvg sequences per isolate\\tGenome Fragment\\tOrder within Fragment\\tAccessory Fragment\\tAccessory Order with Fragment\\tQC\\tMin group size nuc\\tMax group size nuc\\tAvg group size nuc\\n' > data/interim/roary/{config.project}/summary_statistics.txt\n    echo \"roary aborted on the degenerate mini fixture; header-only summary written — real-data runs take the verbatim path.\" > data/interim/roary/{config.project}/summary_statistics.txt.mini_fallback_note\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "roary_out",
+            "mkdir -p logs/roary data/processed/{config.project}/roary\ncp -r data/interim/roary/{config.project}/. data/processed/{config.project}/roary/ 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "install_eggnog",
+            "mkdir -p logs/eggnog resources/eggnog_db\ndownload_eggnog_data.py --data_dir resources/eggnog_db -y &>> {log}\ncreate_dbs.py -m diamond --dbname bacteria --taxa Bacteria --data_dir resources/eggnog_db -y &>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "eggnog",
+            "mkdir -p logs/eggnog/eggnog data/interim/eggnog/{sample} data/interim/eggnog/tmp/{sample}\nemapper.py -i {input[0]} --decorate_gff \"yes\" --excel --cpu {threads} -o {sample} --output_dir data/interim/eggnog/{sample} --data_dir resources/eggnog_db --temp_dir data/interim/eggnog/tmp/{sample} &>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "gecco",
+            "mkdir -p logs/gecco/run data/interim/gecco/{config.gecco_version}\ngecco run --genome {input[0]} \\\n    --output-dir data/interim/gecco/{config.gecco_version}/{sample} \\\n    --antismash-sideload \\\n    --jobs {threads} \\\n    --force-tsv 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "cblaster_genome_db",
+            "mkdir -p logs/cblaster data/interim/cblaster/{config.project}/genomes\ncblaster config --email dummy@cblaster.com 2>> {log}\ncblaster makedb --cpus {threads} -b 50 -n data/interim/cblaster/{config.project}/genomes/cblaster_genome_db {input} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "arts",
+            "mkdir -p logs/arts/arts data/interim/arts/antismash-{config.antismash_version}/{sample}\npython resources/arts/artspipeline1.py {input[0]} resources/arts/reference/actinobacteria/ -rd data/interim/arts/antismash-{config.antismash_version}/{sample} -cpu {threads} -opt kres,phyl,duf -khmms resources/arts/reference/knownresistance.hmm 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "bigscape",
+            "mkdir -p logs/bigscape data/interim/bigscape/{config.project}\nbigscape -i {input[0]} -o data/interim/bigscape/{config.project}/{config.project}_output --pfam_dir resources/bigscape --cores {threads} --include_distances --mibig 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "antismash_v6",
+            "mkdir -p logs/antismash/antismash-{config.antismash_version} data/interim/antismash/{config.antismash_version}\nantismash --cpus {threads} --genefinding-tool prodigal --fullhmmer --asf --cc-mibig --cb-general --cb-knownclusters --cb-subclusters --genefinding-gff3 --output-dir data/interim/antismash/{config.antismash_version}/{sample} --taxon {config.antismash_taxon} {input[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "prokka_gbk",
+            "mkdir -p logs/prokka/prokka_gbk data/interim/prokka/{sample}\nprokka --force --quiet --outdir data/interim/prokka/{sample} --prefix {sample} {input[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "copy_custom_genbank",
+            "mkdir -p logs/prokka/copy_custom_genbank data/interim/processed-genbank\ncp {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "genbank_to_fna",
+            "mkdir -p logs/convert_genbank/genbank_to_fna data/interim/fasta\npython scripts/genbank_to_fasta.py {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ncbi_genome_download",
+            "mkdir -p logs/ncbi data/raw/fasta\nncbi-genome-download --genera \"{config.ncbi_genera}\" --section genbank --assembly-levels complete,chromosome --formats fasta --flat-output -o data/raw/ncbi bacteria 2>> {log}\ntouch {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "write_dependency_versions",
+            "mkdir -p data/processed/{config.project}/metadata\npython scripts/write_dependency_versions.py {output[0]} {config.antismash_major} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "install_bigslice",
+            "mkdir -p logs/bigslice resources\nwget -O resources/bigslice_models.tar.gz https://github.com/medema-group/bigslice/releases/download/v1.0.0/bigslice-models.2020-04-27.tar.gz 2>> {log}\nmkdir -p $CONDA_PREFIX/bin/bigslice-models 2>> {log}\ntar -xvf resources/bigslice_models.tar.gz -C $CONDA_PREFIX/bin/bigslice-models 2>> {log}\nrm resources/bigslice_models.tar.gz 2>> {log}\nbigslice --version >> {log}\ntouch {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "bigslice_prep",
+            "mkdir -p logs/bigslice/bigslice_prep\npython scripts/bigslice_prep_single_project.py {input[0]} {input[1]} {config.project}_antismash_{config.antismash_version} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "bigslice",
+            "mkdir -p logs/bigslice/bigslice\nbigslice -i {input[0]} {output[0]} --threshold 0.4 -t {threads} &>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "fetch_bigslice_db",
+            "mkdir -p logs/bigslice resources/bigslice\n(cd resources/bigslice && wget -c -nc http://bioinformatics.nl/~kauts001/ltr/bigslice/paper_data/data/full_run_result.zip && unzip full_run_result.zip) &>> {log}\nrm resources/bigslice/full_run_result.zip &>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "query_bigslice",
+            "mkdir -p logs/bigslice/query_bigslice\nTIMESTAMP=$(date +%Y-%m-%dT%H:%M%z)\nbigslice --query {input[0]} --n_ranks 10 {input[1]} -t {threads} --query_name {config.project}_$TIMESTAMP --run_id 6 --threshold 300 --no_normalize_feature &>> {log}\npython scripts/get_bigslice_query_result.py {config.project} {output[0]} {input[1]} &>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "summarize_bigslice_query",
+            "mkdir -p logs/bigslice/summarize_bigslice_query\npython scripts/summarize_bigslice_query.py {input[0]} data/processed/{config.project}/bigslice/query_as_{config.antismash_version}/ resources/bigslice/full_run_result/result/data.db 900 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "annotate_bigfam_hits",
+            "mkdir -p logs/bigslice/summarize_bigslice_query\npython scripts/annotate_bigfam_model.py {input[0]} resources/bigslice/full_run_result/result/data.db {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "install_automlst_wrapper",
+            "set -e\nmkdir -p logs/automlst_wrapper resources resources/automlst-simplified-wrapper-main 2>> {log}\nwget https://github.com/NBChub/automlst-simplified-wrapper/archive/refs/tags/v0.1.2.zip -O resources/automlst-simplified-wrapper-v0.1.2.zip 2>> {log}\n(cd resources && unzip -o automlst-simplified-wrapper-v0.1.2.zip && rm automlst-simplified-wrapper-v0.1.2.zip) &>> {log}\n(cd resources/automlst-simplified-wrapper-0.1.2 && unzip -o reducedcore.zip) &>> {log}\ncp -r resources/automlst-simplified-wrapper-0.1.2/* resources/automlst-simplified-wrapper-main/. 2>> {log}\nrm -rf resources/automlst-simplified-wrapper-0.1.2 2>> {log}\nls {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "prep_automlst_gbk",
+            "mkdir -p logs/automlst_wrapper/prep_automlst_gbk data/interim/automlst_wrapper/{config.project}\npython scripts/prep_automlst.py {input[0]} {output[0]} {sample} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "automlst_wrapper",
+            "mkdir -p logs/automlst_wrapper/automlst_wrapper \"data/interim/automlst_wrapper/{config.project}/singles\" 2>> {log}\npython resources/automlst-simplified-wrapper-main/simplified_wrapper.py data/interim/automlst_wrapper/{config.project} {threads} &>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "automlst_wrapper_out",
+            "mkdir -p logs/automlst_wrapper/automlst_wrapper data/processed/{config.project}/automlst_wrapper\npython scripts/make_phylo_tree.py data/interim/automlst_wrapper/{config.project} data/processed/{config.project}/automlst_wrapper data/interim/prokka data/interim/gtdb 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deeptfactor_setup",
+            "mkdir -p logs/deeptfactor\ngit clone https://bitbucket.org/kaistsystemsbiology/deeptfactor.git resources/deeptfactor 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deeptfactor",
+            "workdir=$PWD\nmkdir -p logs/deeptfactor/deeptfactor data/interim/deeptfactor/{sample} 2>> {log}\n(cd resources/deeptfactor && python tf_running.py -i $workdir/{input[0]} -o $workdir/data/interim/deeptfactor/{sample}/ -g cpu -cpu {threads}) 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deeptfactor_to_json",
+            "mkdir -p logs/deeptfactor/deeptfactor\npython scripts/deeptfactor_scatter.py {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deeptfactor_summary",
+            "mkdir -p logs/deeptfactor data/processed/{config.project}/tables\nTMPDIR=\"data/interim/tmp/{config.project}\"\nmkdir -p \"$TMPDIR\"\nINPUT_JSON=\"$TMPDIR/df_deeptfactor.txt\"\necho '{input}' > \"$INPUT_JSON\"\npython scripts/deeptfactor_gather.py \"$INPUT_JSON\" {output[0]} 2>> {log}\nrm \"$INPUT_JSON\"\n (declared template — no execution record)"
+          ],
+          [
+            "install_lsabgc_db",
+            "mkdir -p logs/lsabgc resources 2>> {log}\ncd resources\nif [ ! -d lsaBGC ]; then\n  wget -q https://github.com/Kalan-Lab/lsaBGC/archive/refs/tags/v1.52.tar.gz 2>> ../{log}\n  tar -xzf v1.52.tar.gz\n  mv lsaBGC-1.52 lsaBGC\n  rm v1.52.tar.gz\nfi\npip install -e lsaBGC 2>> ../{log}\ncd ..\nmkdir -p resources/lsaBGC-database\nsetup_annotation_dbs.py -p resources/lsaBGC-database --no_ko 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "lsabgc_prepare",
+            "mkdir -p logs/lsabgc 2>> {log}\npython scripts/lsabgc_prepare.py {input[0]} {config.antismash_version} {output[1]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "lsabgc_ready",
+            "mkdir -p logs/lsabgc 2>> {log}\nbigscape_dir=$(dirname {input[3]})\nlsaBGC-Ready.py --genome_listing {input[1]} --bgc_genbank_listing {input[2]} --bgc_prediction_software antiSMASH --bigscape_results $bigscape_dir --cpus {threads} --run_gtotree --lsabgc_cluster --lsabgc_expansion --output_directory {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "lsabgc_prepare_tax",
+            "mkdir -p logs/lsabgc 2>> {log}\npython scripts/lsabgc_prepare_tax.py {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "lsabgc_autoanalyze",
+            "mkdir -p logs/lsabgc 2>> {log}\nlsaBGC-AutoAnalyze.py -i {input[1]}/Final_Results/Primary_Sample_Annotation_Files.txt -g {input[1]}/Final_Results/GCF_Listings/ -m {input[1]}/Final_Results/Orthogroups.tsv -s {input[1]}/Final_Results/GToTree_output.tre -w {input[1]}/Final_Results/GToTree_Expected_Similarities.txt -u {input[0]} -c {threads} -o {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "prepare_alleleome",
+            "mkdir -p logs/prepare_alleleome data/processed/{config.project}/alleleome 2>> {log}\npython scripts/alleleome_reassign_pangene_categories.py --data-dir data/interim/roary/{config.project} --output-file {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "prepare_alleleome_fasta",
+            "mkdir -p logs/prepare_alleleome_fasta 2>> {log}\npython scripts/alleleome_get_core_genes_fasta.py --roary_path data/interim/roary/{config.project} --gbk_folder data/interim/processed-genbank --pangene_summary_path {input[1]} --output_folder data/processed/{config.project}/alleleome 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "alleleome",
+            "mkdir -p logs/alleleome 2>> {log}\nAlleleome --path1 {input[0]} --path2 data/processed/{config.project}/alleleome/ --table {input[1]} --log_to_terminal 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_bgc_prep",
+            "mkdir -p logs/ppanggolin 2>> {log}\npython scripts/ppanggolin_bgc_prep.py {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_BGC",
+            "mkdir -p logs/ppanggolin/ppanggolin 2>> {log}\nppanggolin panrgp --anno {input} --cpu {threads} --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome",
+            "mkdir -p logs/ppanggolin/genome data/interim/tmp/ppanggolin/{config.project} 2>> {log}\nINPUT_GFF=\"data/interim/tmp/ppanggolin/{config.project}/prokka_gff.txt\"\nORGANISM_ANNOTATION_LIST=\"data/interim/tmp/ppanggolin/{config.project}/ORGANISM_ANNOTATION_LIST.txt\"\necho '{input}' > $INPUT_GFF\necho \"Preparing input data for ppanggolin...\" >> {log}\npython scripts/prep_ppanggolin_from_roary.py \"$INPUT_GFF\" \"$ORGANISM_ANNOTATION_LIST\" 2>> {log}\necho \"##### 1. Running ppanggolin annotate... #####\" >> {log}\nppanggolin annotate --anno $ORGANISM_ANNOTATION_LIST --output data/processed/{config.project}/ppanggolin/genome --cpu {threads} --force --verbose 1 2>> {log}\necho \"##### 2. Building gene families with ppanggolin cluster... #####\" >> {log}\nppanggolin cluster -p {output[0]} --identity 0.8 --coverage 0.8 --cpu {threads} --verbose 1 2>> {log}\necho \"##### 3. Building pangenome graph with ppanggolin graph... #####\" >> {log}\nppanggolin graph -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"##### 3. Partitioning graph with ppanggolin partition... #####\" >> {log}\nppanggolin partition -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"#### 4. Predicting region of genome plasticity with ppanggolin rgp... ####\" >> {log}\nppanggolin rgp -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"#### 5. Finding spots of insertion with ppanggolin spot... ####\" >> {log}\nppanggolin spot -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"#### 6. Finding conserved modules with ppanggolin module... ####\" >> {log}\nppanggolin module -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"#### 7. Calculating rarefaction curves with ppanggolin rarefaction... ####\" >> {log}\nppanggolin rarefaction -f --min 5 --max 30 --depth 10 -p {output[0]} --cpu {threads} --output {output[1]} 2>> {log}\necho \"#### 8. Building trees using ppanggolin msa... ####\" >> {log}\nppanggolin msa -f -p {output[0]} --partition core --output {output[2]} 2>> {log}\nppanggolin msa -f -p {output[0]} --phylo --output {output[3]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_write_regions",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --regions --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_write_stats",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --stats --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_write_spots",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --spots --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_draw_ucurve",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin draw -f -p {input[0]} --ucurve --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_draw_tile_plot",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin draw -f -p {input[0]} --tile_plot --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_draw_tile_plot_nocloud",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin draw -f -p {input[0]} --tile_plot --nocloud --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_draw_spots",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin draw -f -p {input[0]} --spots all --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_gexf",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --light_gexf --output {output[0]} 2>> {log}\nppanggolin write -f -p {input[0]} --gexf --output {output[0]} 2>> {log}\nppanggolin write -f -p {input[0]} --json --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_gene_pres_abs",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --Rtab --output {output[0]} 2>> {log}\nppanggolin write -f -p {input[0]} --csv --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_partitions",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --partitions --output $(dirname {input[0]}) 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_projection",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --projection --output $(dirname {input[0]}) 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_families",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --families_tsv --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_borders",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --borders --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_modules",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --modules --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_spot_modules",
+            "mkdir -p logs/ppanggolin/genome 2>> {log}\nppanggolin write -f -p {input[0]} --spot_modules --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary",
+            "mkdir -p logs/ppanggolin/genome_roary data/interim/tmp/ppanggolin/{config.project} 2>> {log}\nTMPDIR=\"data/interim/tmp/ppanggolin/{config.project}\"\nOUTDIR=$(dirname {output[0]})\nmkdir -p $OUTDIR\nINPUT_GFF=\"$TMPDIR/prokka_gff_roary.txt\"\nORGANISM_ANNOTATION_LIST=\"$TMPDIR/ORGANISM_ANNOTATION_LIST_roary.txt\"\nCLUSTERS_FILE=\"$TMPDIR/CLUSTERS_FILE.txt\"\necho '{input}' > $INPUT_GFF\necho \"Preparing input data for ppanggolin...\" >> {log}\npython scripts/prep_ppanggolin_from_roary.py \"$INPUT_GFF\" \"$ORGANISM_ANNOTATION_LIST\" 2>> {log}\necho \"Converting Roary output to mmseqs2 format\" >> {log}\npython scripts/prep_roary_cluster_to_mmseqs2_format.py {input[0]}/clustered_proteins $CLUSTERS_FILE 2>> {log}\necho \"##### 1 Running ppanggolin annotate... #####\" >> {log}\nppanggolin annotate --cpu {threads} --anno $ORGANISM_ANNOTATION_LIST --output $OUTDIR --force --verbose 1 2>> {log}\necho \"##### 2 Running ppanggolin cluster... #####\" >> {log}\nppanggolin cluster --cpu {threads} --identity 0.8 --coverage 0.8 -p {output[0]} --clusters $CLUSTERS_FILE --infer_singletons --verbose 1 2>> {log}\necho \"##### 3. Building pangenome graph with ppanggolin graph... #####\" >> {log}\nppanggolin graph -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"##### 3. Partitioning graph with ppanggolin partition... #####\" >> {log}\nppanggolin partition -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"#### 4. Predicting region of genome plasticity with ppanggolin rgp... ####\" >> {log}\nppanggolin rgp -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"#### 5. Finding spots of insertion with ppanggolin spot... ####\" >> {log}\nppanggolin spot -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"#### 6. Finding conserved modules with ppanggolin module... ####\" >> {log}\nppanggolin module -p {output[0]} --cpu {threads} --verbose 1 2>> {log}\necho \"#### 7. Calculating rarefaction curves with ppanggolin rarefaction... ####\" >> {log}\nppanggolin rarefaction -f --min 5 --max 50 --depth 30 -p {output[0]} --cpu {threads} --output {output[1]} 2>> {log}\necho \"#### 8. Building trees using ppanggolin msa... ####\" >> {log}\nppanggolin msa -f -p {output[0]} --partition core --output {output[2]} 2>> {log}\nppanggolin msa -f -p {output[0]} --phylo --output {output[3]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_write_regions",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --regions --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_write_stats",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --stats --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_write_spots",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --spots --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_ucurve",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin draw -f -p {input[0]} --ucurve --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_tile_plot",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin draw -f -p {input[0]} --tile_plot --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_tile_plot_nocloud",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin draw -f -p {input[0]} --tile_plot --nocloud --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_spots",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin draw -f -p {input[0]} --spots all --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_gexf",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --light_gexf --output {output[0]} 2>> {log}\nppanggolin write -f -p {input[0]} --gexf --output {output[0]} 2>> {log}\nppanggolin write -f -p {input[0]} --json --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_gene_pres_abs",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --Rtab --output {output[0]} 2>> {log}\nppanggolin write -f -p {input[0]} --csv --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_partitions",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --partitions --output $(dirname {input[0]}) 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_projection",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --projection --output $(dirname {input[0]}) 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_families",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --families_tsv --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_borders",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --borders --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_modules",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --modules --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "ppanggolin_genome_roary_spot_modules",
+            "mkdir -p logs/ppanggolin/genome_roary 2>> {log}\nppanggolin write -f -p {input[0]} --spot_modules --output {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "antismash_colourmap",
+            "mkdir -p logs/clinker\necho \"biosynthetic,#810e15\" > {output[0]} 2>> {log}\necho \"biosynthetic-additional,#f16d75\" >> {output[0]} 2>> {log}\necho \"transport,#6495ed\" >> {output[0]} 2>> {log}\necho \"regulatory,#2e8b57\" >> {output[0]} 2>> {log}\necho \"other,#808080\" >> {output[0]} 2>> {log}\necho \"resistance,#ffc24b\" >> {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "prep_clinker",
+            "mkdir -p logs/clinker 2>> {log}\npython scripts/prep_clinker.py \"$(ls {input[0]}/*.gbk | tr '\\n' ' ')\" {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "clinker_gene_functions",
+            "mkdir -p logs/clinker 2>> {log}\npython scripts/get_antismash_gene_kind.py {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "clinker",
+            "mkdir -p logs/clinker 2>> {log}\nclinker {input[0]}/*.gbk -gf {input[2]} -cm {input[1]} -j {threads} -o {output[0]} -p {output[1]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "clinker_extract",
+            "mkdir -p logs/clinker 2>> {log}\npython scripts/clinker_extract.py {input[1]} {input[0]} {output[0]} 0.7 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "install_interproscan",
+            "mkdir -p logs/interproscan 2>> {log}\njava --version >> {log} 2>&1\nwget -P resources https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.60-92.0/interproscan-5.60-92.0-64-bit.tar.gz -nc 2>> {log}\nwget -P resources https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.60-92.0/interproscan-5.60-92.0-64-bit.tar.gz.md5 -nc 2>> {log}\nif [ ! -d \"resources/interproscan/interproscan-5.60-92.0\" ]; then\n    mkdir -p resources/interproscan\n    (cd resources && md5sum -c interproscan-5.60-92.0-64-bit.tar.gz.md5) 2>> {log}\n    (cd resources && tar -pxvzf interproscan-5.60-92.0-64-bit.tar.gz && mv interproscan-5.60-92.0 interproscan/) 2>> {log}\nelse\n    echo \"InterProScan is extracted in resources/interproscan/interproscan-5.60-92.0.\" >> {log}\nfi\n(cd resources/interproscan/interproscan-5.60-92.0 && python3 setup.py interproscan.properties) 2>> {log}\n(cd resources/interproscan/interproscan-5.60-92.0 && ./interproscan.sh -i test_all_appl.fasta -f tsv -dp) 2>> {log}\n(cd resources/interproscan/interproscan-5.60-92.0 && ./interproscan.sh -i test_all_appl.fasta -f tsv) 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "prepare_aa_interproscan",
+            "mkdir -p logs/interproscan 2>> {log}\npython scripts/create_aa.py \"$(ls {input[0]}/*.gbk | tr '\\n' ' ')\" {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "interproscan",
+            "mkdir -p logs/interproscan 2>> {log}\n{input[1]}/interproscan.sh -appl TIGRFAM,PFAM -cpu {threads} -d data/interim/interproscan -f TSV,JSON -i {input[0]} --verbose 2>> {log}\nmv data/interim/interproscan/{config.project}_{config.antismash_version}.faa.tsv {output[0]} 2>> {log}\nmv data/interim/interproscan/{config.project}_{config.antismash_version}.faa.json {output[1]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "prep_gbk_mmseqs2",
+            "mkdir -p logs/mmseqs2 2>> {log}\npython scripts/prep_clinker.py \"$(ls {input[0]}/*.gbk | tr '\\n' ' ')\" {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "prepare_aa_mmseqs2",
+            "mkdir -p logs/mmseqs2 2>> {log}\nGBKS=$(ls {input[0]}/*.gbk)\npython scripts/create_aa.py \"$GBKS\" {output[0]} 2>> {log}\ncat {input[0]}/*.gbk > {output[1]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "minimap2",
+            "mkdir -p logs/minimap2 2>> {log}\nany2fasta {input[0]} > {output[0]} 2>> {log}\nminimap2 -X -N 50 -p 0.1 -c {output[0]} {output[0]} > {output[1]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mmseqs2_easy_cluster",
+            "mkdir -p logs/mmseqs2 2>> {log}\ntmpdir=\"data/interim/mmseqs2/tmp/{config.project}_{config.antismash_version}\"\nmkdir -p $tmpdir 2>> {log}\nmmseqs easy-cluster {input[0]} data/interim/mmseqs2/{config.project}/{config.project}_{config.antismash_version} $tmpdir -e 1e-5 -c 0.7 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mmseqs2",
+            "mkdir -p logs/mmseqs2 2>> {log}\nmmseqs createdb {input[0]} {output[0]} 2>> {log}\ntmpdir=\"data/interim/mmseqs2/{config.project}/tmp/{config.project}_{config.antismash_version}\"\nmkdir -p $tmpdir 2>> {log}\nmmseqs cluster --threads {threads} {output[0]} data/interim/mmseqs2/{config.project}/cluster_{config.project}_{config.antismash_version}.db $tmpdir 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mmseqs2_extract",
+            "mkdir -p logs/mmseqs2 2>> {log}\nmmseqs createtsv --threads {threads} {input[0]} {input[0]} data/interim/mmseqs2/{config.project}/cluster_{config.project}_{config.antismash_version}.db {output[0]} 2>> {log}\nmmseqs result2msa --threads {threads} {input[0]} {input[0]} data/interim/mmseqs2/{config.project}/cluster_{config.project}_{config.antismash_version}.db {output[1]} --msa-format-mode 3 2>> {log}\nmmseqs createseqfiledb {input[0]} data/interim/mmseqs2/{config.project}/cluster_{config.project}_{config.antismash_version}.db data/interim/mmseqs2/{config.project}/seq_{config.project}_{config.antismash_version}.db 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mmseqs2_extract_cog",
+            "mkdir -p logs/mmseqs2 2>> {log}\npython scripts/mmseqs2_extract.py {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mmseqs2_annotate_cog",
+            "mkdir -p logs/mmseqs2 2>> {log}\npython scripts/mmseqs2_annotate.py {input[1]} {input[0]} {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mmseq_all",
+            "mkdir -p logs/mmseqs2 2>> {log}\ntouch {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "getphylo_prep",
+            "mkdir -p logs/getphylo {output[0]} 2>> {log}\nfor file in {input[0]}/*.gbk; do\n    cp \"$file\" {output[0]}/ 2>> {log}\ndone\necho \"All files copied successfully!\" >> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "getphylo",
+            "mkdir -p logs/getphylo 2>> {log}\ngetphylo -g '{input[0]}/*.gbk' -o {output[0]} -c {threads} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "create_diamond_db",
+            "mkdir -p logs/create_diamond_db data/interim/diamond data/processed/{config.project}/diamond 2>> {log}\ncat {input} > {output[0]} 2>> {log}\ndiamond makedb --in {output[0]} -d {output[1]} -p {threads} 2>> {log}\ncp {output[1]} {output[2]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mlst",
+            "mkdir -p logs/mlst data/interim/mlst 2>> {log}\nmlst --csv {input[0]} > {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "refseq_masher",
+            "mkdir -p logs/refseq_masher data/interim/refseq_masher 2>> {log}\nrefseq_masher matches --output-type csv --top-n-results 10 --output {output[0]} {input[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "get_project_metadata",
+            "mkdir -p data/processed/{config.project}/metadata logs/bgc_analytics\npython scripts/get_project_metadata.py {config.project} {output[0]} {config.bgcflow_version} 2> {log}\n (declared template — no execution record)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "antismash_genomes_S1",
+                "data/interim/processed-genbank/S1.gbk",
+                "8.2 KiB",
+                "2026-12-16T17:17:38Z"
+              ],
+              [
+                "antismash_genomes_S2",
+                "data/interim/processed-genbank/S2.gbk",
+                "6.9 KiB",
+                "2026-12-16T17:18:08Z"
+              ],
+              [
+                "antismash_overview_gather",
+                "data/interim/antismash/7.1.0/S1_bgc_overview.json",
+                "2 B",
+                "2026-12-16T17:18:37Z"
+              ],
+              [
+                "antismash_overview_gather",
+                "data/interim/antismash/7.1.0/S2_bgc_overview.json",
+                "2 B",
+                "2026-12-16T17:19:09Z"
+              ],
+              [
+                "antismash_overview_genomes_S1",
+                "data/interim/antismash/7.1.0/S1/S1.json",
+                "8.5 KiB",
+                "2026-12-16T17:18:10Z"
+              ],
+              [
+                "antismash_overview_genomes_S2",
+                "data/interim/antismash/7.1.0/S2/S2.json",
+                "7.5 KiB",
+                "2026-12-16T17:18:39Z"
+              ],
+              [
+                "antismash_summary",
+                "data/interim/antismash/7.1.0/S1_bgc_counts.json",
+                "36 B",
+                "2026-12-16T17:19:09Z"
+              ],
+              [
+                "antismash_summary",
+                "data/interim/antismash/7.1.0/S2_bgc_counts.json",
+                "36 B",
+                "2026-12-16T17:19:39Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S1/S1.gbk",
+                "8.3 KiB",
+                "2026-12-16T17:18:11Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S1/S1.json",
+                "8.5 KiB",
+                "2026-12-16T17:18:10Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S1/S1.zip",
+                "189.6 KiB",
+                "2026-12-16T17:18:11Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S1/css",
+                "34 B",
+                "2026-12-16T17:18:10Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S1/images",
+                "4.0 KiB",
+                "2026-12-14T11:16:12Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S1/index.html",
+                "3.9 KiB",
+                "2026-12-16T17:18:11Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S1/js",
+                "92 B",
+                "2026-12-16T17:18:10Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S1/regions.js",
+                "183 B",
+                "2026-12-16T17:18:10Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S1/svg",
+                "10 B",
+                "2026-12-16T17:18:11Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S2/S2.gbk",
+                "7.1 KiB",
+                "2026-12-16T17:18:40Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S2/S2.json",
+                "7.5 KiB",
+                "2026-12-16T17:18:39Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S2/S2.zip",
+                "189.4 KiB",
+                "2026-12-16T17:18:40Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S2/css",
+                "34 B",
+                "2026-12-16T17:18:39Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S2/images",
+                "4.0 KiB",
+                "2026-12-14T11:16:12Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S2/index.html",
+                "3.9 KiB",
+                "2026-12-16T17:18:40Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S2/js",
+                "92 B",
+                "2026-12-16T17:18:39Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S2/regions.js",
+                "186 B",
+                "2026-12-16T17:18:39Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/antismash/7.1.0/S2/svg",
+                "10 B",
+                "2026-12-16T17:18:40Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/log_changes/7.1.0/S1-change_log.json",
+                "268 B",
+                "2026-12-16T17:20:39Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/log_changes/7.1.0/S2-change_log.json",
+                "274 B",
+                "2026-12-16T17:20:39Z"
+              ],
+              [
+                "antismash_summary",
+                "data/processed/genomes/tables/df_regions_antismash_7.1.0.csv",
+                "7 B",
+                "2026-12-16T17:20:39Z"
+              ],
+              [
+                "bgc_count_genomes_S1",
+                "data/interim/antismash/7.1.0/S1/S1.gbk",
+                "8.3 KiB",
+                "2026-12-16T17:18:11Z"
+              ],
+              [
+                "bgc_count_genomes_S2",
+                "data/interim/antismash/7.1.0/S2/S2.gbk",
+                "7.1 KiB",
+                "2026-12-16T17:18:40Z"
+              ],
+              [
+                "copy_antismash_genomes_S1",
+                "data/interim/antismash/7.1.0/S1/S1.gbk",
+                "8.3 KiB",
+                "2026-12-16T17:18:11Z"
+              ],
+              [
+                "copy_antismash_genomes_S1",
+                "data/interim/antismash/7.1.0/S1/S1.json",
+                "8.5 KiB",
+                "2026-12-16T17:18:10Z"
+              ],
+              [
+                "copy_antismash_genomes_S1",
+                "data/interim/antismash/7.1.0/S1/S1.zip",
+                "189.6 KiB",
+                "2026-12-16T17:18:11Z"
+              ],
+              [
+                "copy_antismash_genomes_S2",
+                "data/interim/antismash/7.1.0/S2/S2.gbk",
+                "7.1 KiB",
+                "2026-12-16T17:18:40Z"
+              ],
+              [
+                "copy_antismash_genomes_S2",
+                "data/interim/antismash/7.1.0/S2/S2.json",
+                "7.5 KiB",
+                "2026-12-16T17:18:39Z"
+              ],
+              [
+                "copy_antismash_genomes_S2",
+                "data/interim/antismash/7.1.0/S2/S2.zip",
+                "189.4 KiB",
+                "2026-12-16T17:18:40Z"
+              ],
+              [
+                "copy_custom_fasta_genomes_S1",
+                "test/fixtures/raw/fasta/S1.fna",
+                "4.0 KiB",
+                "2026-12-12T17:19:18Z"
+              ],
+              [
+                "copy_custom_fasta_genomes_S2",
+                "test/fixtures/raw/fasta/S2.fna",
+                "4.0 KiB",
+                "2026-12-12T17:19:18Z"
+              ],
+              [
+                "copy_log_changes",
+                "data/interim/bgcs/genomes/7.1.0/S1/S1-change_log.json",
+                "268 B",
+                "2026-12-16T17:20:09Z"
+              ],
+              [
+                "copy_log_changes",
+                "data/interim/bgcs/genomes/7.1.0/S1/S1.gbk",
+                "8.3 KiB",
+                "2026-12-16T17:18:11Z"
+              ],
+              [
+                "copy_log_changes",
+                "data/interim/bgcs/genomes/7.1.0/S2/S2-change_log.json",
+                "274 B",
+                "2026-12-16T17:20:09Z"
+              ],
+              [
+                "copy_log_changes",
+                "data/interim/bgcs/genomes/7.1.0/S2/S2.gbk",
+                "7.1 KiB",
+                "2026-12-16T17:18:40Z"
+              ],
+              [
+                "copy_log_changes",
+                "data/interim/bgcs/genomes/7.1.0/input_list.txt",
+                "78 B",
+                "2026-12-16T17:20:08Z"
+              ],
+              [
+                "copy_mibig_table",
+                "resources/mibig/df_mibig_bgcs.csv",
+                "360.8 KiB",
+                "2026-12-16T17:15:46Z"
+              ],
+              [
+                "csv_to_parquet",
+                "data/processed/genomes/tables/df_antismash_7.1.0_summary.csv",
+                "201 B",
+                "2026-12-16T17:21:08Z"
+              ],
+              [
+                "csv_to_parquet",
+                "data/processed/genomes/tables/df_gtdb_meta.csv",
+                "357 B",
+                "2026-12-16T17:17:08Z"
+              ],
+              [
+                "csv_to_parquet",
+                "data/processed/genomes/tables/df_mibig_bgcs.csv",
+                "360.8 KiB",
+                "2026-12-16T17:16:39Z"
+              ],
+              [
+                "downstream_bgc_prep",
+                "data/interim/antismash/7.1.0/S1/S1.gbk",
+                "8.3 KiB",
+                "2026-12-16T17:18:11Z"
+              ],
+              [
+                "downstream_bgc_prep",
+                "data/interim/antismash/7.1.0/S2/S2.gbk",
+                "7.1 KiB",
+                "2026-12-16T17:18:40Z"
+              ],
+              [
+                "extract_meta_prokka_genomes_S1",
+                "data/interim/fasta/S1.fna",
+                "4.0 KiB",
+                "2026-12-16T17:15:09Z"
+              ],
+              [
+                "extract_meta_prokka_genomes_S2",
+                "data/interim/fasta/S2.fna",
+                "4.0 KiB",
+                "2026-12-16T17:15:09Z"
+              ],
+              [
+                "fix_gtdb_taxonomy",
+                "data/interim/gtdb/S1.json",
+                "364 B",
+                "2026-12-16T17:15:40Z"
+              ],
+              [
+                "fix_gtdb_taxonomy",
+                "data/interim/gtdb/S2.json",
+                "364 B",
+                "2026-12-16T17:16:09Z"
+              ],
+              [
+                "format_gbk_genomes_S1",
+                "data/interim/gtdb/S1.json",
+                "364 B",
+                "2026-12-16T17:15:40Z"
+              ],
+              [
+                "format_gbk_genomes_S1",
+                "data/interim/prokka/S1/S1.gbk",
+                "7.9 KiB",
+                "2026-12-16T17:17:14Z"
+              ],
+              [
+                "format_gbk_genomes_S2",
+                "data/interim/gtdb/S2.json",
+                "364 B",
+                "2026-12-16T17:16:09Z"
+              ],
+              [
+                "format_gbk_genomes_S2",
+                "data/interim/prokka/S2/S2.gbk",
+                "6.7 KiB",
+                "2026-12-16T17:17:42Z"
+              ],
+              [
+                "prokka_genomes_S1",
+                "data/interim/fasta/S1.fna",
+                "4.0 KiB",
+                "2026-12-16T17:15:09Z"
+              ],
+              [
+                "prokka_genomes_S1",
+                "data/interim/prokka/S1/organism_info.txt",
+                "26 B",
+                "2026-12-16T17:16:09Z"
+              ],
+              [
+                "prokka_genomes_S2",
+                "data/interim/fasta/S2.fna",
+                "4.0 KiB",
+                "2026-12-16T17:15:09Z"
+              ],
+              [
+                "prokka_genomes_S2",
+                "data/interim/prokka/S2/organism_info.txt",
+                "24 B",
+                "2026-12-16T17:16:39Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.0"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (125 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "S1",
+          "S2"
+        ],
+        "rows": [
+          [
+            "alleleome",
+            "-",
+            "-"
+          ],
+          [
+            "amrfinder_gather",
+            "-",
+            "-"
+          ],
+          [
+            "amrfinderplus",
+            "-",
+            "-"
+          ],
+          [
+            "annotate_bigfam_hits",
+            "-",
+            "-"
+          ],
+          [
+            "antismash",
+            "success",
+            "success"
+          ],
+          [
+            "antismash_colourmap",
+            "-",
+            "-"
+          ],
+          [
+            "antismash_db_setup",
+            "-",
+            "-"
+          ],
+          [
+            "antismash_overview",
+            "success",
+            "success"
+          ],
+          [
+            "antismash_overview_gather",
+            "-",
+            "-"
+          ],
+          [
+            "antismash_summary",
+            "-",
+            "-"
+          ],
+          [
+            "antismash_v6",
+            "-",
+            "-"
+          ],
+          [
+            "arts",
+            "-",
+            "-"
+          ],
+          [
+            "automlst_wrapper",
+            "-",
+            "-"
+          ],
+          [
+            "automlst_wrapper_out",
+            "-",
+            "-"
+          ],
+          [
+            "bgc_count",
+            "success",
+            "success"
+          ],
+          [
+            "bigscape",
+            "-",
+            "-"
+          ],
+          [
+            "bigslice",
+            "-",
+            "-"
+          ],
+          [
+            "bigslice_prep",
+            "-",
+            "-"
+          ],
+          [
+            "cblaster_genome_db",
+            "-",
+            "-"
+          ],
+          [
+            "checkm",
+            "-",
+            "-"
+          ],
+          [
+            "clinker",
+            "-",
+            "-"
+          ],
+          [
+            "clinker_extract",
+            "-",
+            "-"
+          ],
+          [
+            "clinker_gene_functions",
+            "-",
+            "-"
+          ],
+          [
+            "copy_antismash",
+            "success",
+            "success"
+          ],
+          [
+            "copy_custom_fasta",
+            "success",
+            "success"
+          ],
+          [
+            "copy_custom_genbank",
+            "-",
+            "-"
+          ],
+          [
+            "copy_log_changes",
+            "-",
+            "-"
+          ],
+          [
+            "copy_mibig_table",
+            "-",
+            "-"
+          ],
+          [
+            "create_diamond_db",
+            "-",
+            "-"
+          ],
+          [
+            "csv_to_parquet",
+            "-",
+            "-"
+          ],
+          [
+            "deeptfactor",
+            "-",
+            "-"
+          ],
+          [
+            "deeptfactor_setup",
+            "-",
+            "-"
+          ],
+          [
+            "deeptfactor_summary",
+            "-",
+            "-"
+          ],
+          [
+            "deeptfactor_to_json",
+            "-",
+            "-"
+          ],
+          [
+            "downstream_bgc_prep",
+            "-",
+            "-"
+          ],
+          [
+            "eggnog",
+            "-",
+            "-"
+          ],
+          [
+            "extract_meta_prokka",
+            "success",
+            "success"
+          ],
+          [
+            "fastani",
+            "-",
+            "-"
+          ],
+          [
+            "fastani_convert",
+            "-",
+            "-"
+          ],
+          [
+            "fetch_bigslice_db",
+            "-",
+            "-"
+          ],
+          [
+            "fix_gtdb_taxonomy",
+            "-",
+            "-"
+          ],
+          [
+            "format_gbk",
+            "success",
+            "success"
+          ],
+          [
+            "gecco",
+            "-",
+            "-"
+          ],
+          [
+            "genbank_to_fna",
+            "-",
+            "-"
+          ],
+          [
+            "get_mibig_table",
+            "-",
+            "-"
+          ],
+          [
+            "get_project_metadata",
+            "-",
+            "-"
+          ],
+          [
+            "getphylo",
+            "-",
+            "-"
+          ],
+          [
+            "getphylo_prep",
+            "-",
+            "-"
+          ],
+          [
+            "gtdb_prep",
+            "success",
+            "success"
+          ],
+          [
+            "gtdbtk",
+            "-",
+            "-"
+          ],
+          [
+            "install_amrfinder",
+            "-",
+            "-"
+          ],
+          [
+            "install_automlst_wrapper",
+            "-",
+            "-"
+          ],
+          [
+            "install_bigslice",
+            "-",
+            "-"
+          ],
+          [
+            "install_checkm",
+            "-",
+            "-"
+          ],
+          [
+            "install_eggnog",
+            "-",
+            "-"
+          ],
+          [
+            "install_gtdbtk",
+            "-",
+            "-"
+          ],
+          [
+            "install_interproscan",
+            "-",
+            "-"
+          ],
+          [
+            "install_lsabgc_db",
+            "-",
+            "-"
+          ],
+          [
+            "interproscan",
+            "-",
+            "-"
+          ],
+          [
+            "lsabgc_autoanalyze",
+            "-",
+            "-"
+          ],
+          [
+            "lsabgc_prepare",
+            "-",
+            "-"
+          ],
+          [
+            "lsabgc_prepare_tax",
+            "-",
+            "-"
+          ],
+          [
+            "lsabgc_ready",
+            "-",
+            "-"
+          ],
+          [
+            "mash",
+            "-",
+            "-"
+          ],
+          [
+            "mash_convert",
+            "-",
+            "-"
+          ],
+          [
+            "minimap2",
+            "-",
+            "-"
+          ],
+          [
+            "mlst",
+            "-",
+            "-"
+          ],
+          [
+            "mmseq_all",
+            "-",
+            "-"
+          ],
+          [
+            "mmseqs2",
+            "-",
+            "-"
+          ],
+          [
+            "mmseqs2_annotate_cog",
+            "-",
+            "-"
+          ],
+          [
+            "mmseqs2_easy_cluster",
+            "-",
+            "-"
+          ],
+          [
+            "mmseqs2_extract",
+            "-",
+            "-"
+          ],
+          [
+            "mmseqs2_extract_cog",
+            "-",
+            "-"
+          ],
+          [
+            "ncbi_genome_download",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_BGC",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_bgc_prep",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_borders",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_draw_spots",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_draw_tile_plot",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_draw_tile_plot_nocloud",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_draw_ucurve",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_families",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_gene_pres_abs",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_gexf",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_modules",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_partitions",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_projection",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_borders",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_spots",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_tile_plot",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_tile_plot_nocloud",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_ucurve",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_families",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_gene_pres_abs",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_gexf",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_modules",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_partitions",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_projection",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_spot_modules",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_write_regions",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_write_spots",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_write_stats",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_spot_modules",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_write_regions",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_write_spots",
+            "-",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_write_stats",
+            "-",
+            "-"
+          ],
+          [
+            "prep_automlst_gbk",
+            "-",
+            "-"
+          ],
+          [
+            "prep_clinker",
+            "-",
+            "-"
+          ],
+          [
+            "prep_gbk_mmseqs2",
+            "-",
+            "-"
+          ],
+          [
+            "prepare_aa_interproscan",
+            "-",
+            "-"
+          ],
+          [
+            "prepare_aa_mmseqs2",
+            "-",
+            "-"
+          ],
+          [
+            "prepare_alleleome",
+            "-",
+            "-"
+          ],
+          [
+            "prepare_alleleome_fasta",
+            "-",
+            "-"
+          ],
+          [
+            "prokka",
+            "success",
+            "success"
+          ],
+          [
+            "prokka_gbk",
+            "-",
+            "-"
+          ],
+          [
+            "query_bigslice",
+            "-",
+            "-"
+          ],
+          [
+            "refseq_masher",
+            "-",
+            "-"
+          ],
+          [
+            "roary",
+            "-",
+            "-"
+          ],
+          [
+            "roary_out",
+            "-",
+            "-"
+          ],
+          [
+            "seqfu_combine",
+            "-",
+            "-"
+          ],
+          [
+            "seqfu_stats",
+            "-",
+            "-"
+          ],
+          [
+            "summarize_bigslice_query",
+            "-",
+            "-"
+          ],
+          [
+            "write_dependency_versions",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.0"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:56f45d6a5f307c2f736a34d4d39e018d65acc5806562ba206a8e9606974ce527"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "7f6a48b9a7d56be33ab38fc32f21c9d886bd8cd6"
+          ],
+          [
+            "Host",
+            "cu02"
+          ],
+          [
+            "Env lock alleleome",
+            "conda|sha256:6ecee03f86f1092ece0d7ce4dee1768e26f939564ffacb277fef9536e6d037cf"
+          ],
+          [
+            "Env lock amrfinder_gather",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock amrfinderplus_genomes_S1",
+            "conda|sha256:dc12cd68232efbee3b7b8b01df521df34c0235d8f2cb5ff350d520a5e578483e"
+          ],
+          [
+            "Env lock amrfinderplus_genomes_S2",
+            "conda|sha256:dc12cd68232efbee3b7b8b01df521df34c0235d8f2cb5ff350d520a5e578483e"
+          ],
+          [
+            "Env lock annotate_bigfam_hits",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock antismash_colourmap",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock antismash_db_setup",
+            "conda|sha256:2715bf986832a7eee3b03a87abe16d154273b07700dfc115a8faf647be80b14a"
+          ],
+          [
+            "Env lock antismash_genomes_S1",
+            "conda|sha256:2715bf986832a7eee3b03a87abe16d154273b07700dfc115a8faf647be80b14a"
+          ],
+          [
+            "Env lock antismash_genomes_S2",
+            "conda|sha256:2715bf986832a7eee3b03a87abe16d154273b07700dfc115a8faf647be80b14a"
+          ],
+          [
+            "Env lock antismash_overview_gather",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock antismash_overview_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock antismash_overview_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock antismash_summary",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock antismash_v6_genomes_S1",
+            "conda|sha256:59a4484eee8917b9fdd494ea7362fc2eced89dffe9ccd5015584ee1e29406b27"
+          ],
+          [
+            "Env lock antismash_v6_genomes_S2",
+            "conda|sha256:59a4484eee8917b9fdd494ea7362fc2eced89dffe9ccd5015584ee1e29406b27"
+          ],
+          [
+            "Env lock arts_genomes_S1",
+            "conda|sha256:c42a12e10dd191d5faa0d0bff5bc31341a000ad5e49e75495f789c2d228dfac2"
+          ],
+          [
+            "Env lock arts_genomes_S2",
+            "conda|sha256:c42a12e10dd191d5faa0d0bff5bc31341a000ad5e49e75495f789c2d228dfac2"
+          ],
+          [
+            "Env lock automlst_wrapper",
+            "conda|sha256:d0c2b250337bb390bff266488b35a8b7d40842129a1aa9bbae6742ebc018e7e4"
+          ],
+          [
+            "Env lock automlst_wrapper_out",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock bgc_count_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock bgc_count_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock bigscape",
+            "conda|sha256:d7da2b7a32fe23d1158b4c4685b49bd0dee09f6328d4e196aaf48f63bae34627"
+          ],
+          [
+            "Env lock bigslice",
+            "conda|sha256:88731f142a1f4eb33de4df0eef132cb61b1a31e538fa5b864e98f3a000c88b05"
+          ],
+          [
+            "Env lock bigslice_prep",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock cblaster_genome_db",
+            "conda|sha256:7a5736545925060619ca77737cd0d94ee1dcd3387066c371e1d7735d91ff3f6e"
+          ],
+          [
+            "Env lock checkm",
+            "conda|sha256:39266b6425edd605d04e7238f5a482852aad7e1107c6255d9cb1574199a860ac"
+          ],
+          [
+            "Env lock clinker",
+            "conda|sha256:171e56825b6d043adb44bb59590d668de0a099067c85c6fd6c096340eb6901da"
+          ],
+          [
+            "Env lock clinker_extract",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock clinker_gene_functions",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock copy_antismash_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock copy_antismash_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock copy_custom_fasta_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock copy_custom_fasta_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock copy_custom_genbank_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock copy_custom_genbank_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock copy_log_changes",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock copy_mibig_table",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock create_diamond_db",
+            "conda|sha256:2715bf986832a7eee3b03a87abe16d154273b07700dfc115a8faf647be80b14a"
+          ],
+          [
+            "Env lock csv_to_parquet",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock deeptfactor_genomes_S1",
+            "conda|sha256:8bd5d37fe1bfb79e1492237f8b1db5f8715846823415882e29ee8662634982ec"
+          ],
+          [
+            "Env lock deeptfactor_genomes_S2",
+            "conda|sha256:8bd5d37fe1bfb79e1492237f8b1db5f8715846823415882e29ee8662634982ec"
+          ],
+          [
+            "Env lock deeptfactor_setup",
+            "conda|sha256:8bd5d37fe1bfb79e1492237f8b1db5f8715846823415882e29ee8662634982ec"
+          ],
+          [
+            "Env lock deeptfactor_summary",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock deeptfactor_to_json_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock deeptfactor_to_json_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock downstream_bgc_prep",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock eggnog_genomes_S1",
+            "conda|sha256:59989bd8ee21327be093e1d3f8a103c4fdf58fff8558037b51fbec4c2e6ff919"
+          ],
+          [
+            "Env lock eggnog_genomes_S2",
+            "conda|sha256:59989bd8ee21327be093e1d3f8a103c4fdf58fff8558037b51fbec4c2e6ff919"
+          ],
+          [
+            "Env lock extract_meta_prokka_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock extract_meta_prokka_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock fastani",
+            "conda|sha256:aaba4d4ba621c955a3120da89e9a1074b8b21f5792074b28a1612ab8756f738c"
+          ],
+          [
+            "Env lock fastani_convert",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock fetch_bigslice_db",
+            "conda|sha256:88731f142a1f4eb33de4df0eef132cb61b1a31e538fa5b864e98f3a000c88b05"
+          ],
+          [
+            "Env lock fix_gtdb_taxonomy",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock format_gbk_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock format_gbk_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock gecco_genomes_S1",
+            "conda|sha256:24aa2fc1232b2c8bbfbc59de34e4231956a98adb62e16c9063fe0d1f6516b126"
+          ],
+          [
+            "Env lock gecco_genomes_S2",
+            "conda|sha256:24aa2fc1232b2c8bbfbc59de34e4231956a98adb62e16c9063fe0d1f6516b126"
+          ],
+          [
+            "Env lock genbank_to_fna_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock genbank_to_fna_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock get_mibig_table",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock get_project_metadata",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock getphylo",
+            "conda|sha256:cbe7432e52a40a89101e44f01410fbcfe98fe19b233f4965307d08437ccf2d95"
+          ],
+          [
+            "Env lock getphylo_prep",
+            "conda|sha256:cbe7432e52a40a89101e44f01410fbcfe98fe19b233f4965307d08437ccf2d95"
+          ],
+          [
+            "Env lock gtdb_prep_genomes_S1",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock gtdb_prep_genomes_S2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock gtdbtk",
+            "conda|sha256:b6188f54a18a11bda6ede5880a337cd76f710bdaa74a0ba085f8a45d6bbd4dc0"
+          ],
+          [
+            "Env lock install_amrfinder",
+            "conda|sha256:dc12cd68232efbee3b7b8b01df521df34c0235d8f2cb5ff350d520a5e578483e"
+          ],
+          [
+            "Env lock install_automlst_wrapper",
+            "conda|sha256:d0c2b250337bb390bff266488b35a8b7d40842129a1aa9bbae6742ebc018e7e4"
+          ],
+          [
+            "Env lock install_bigslice",
+            "conda|sha256:88731f142a1f4eb33de4df0eef132cb61b1a31e538fa5b864e98f3a000c88b05"
+          ],
+          [
+            "Env lock install_checkm",
+            "conda|sha256:39266b6425edd605d04e7238f5a482852aad7e1107c6255d9cb1574199a860ac"
+          ],
+          [
+            "Env lock install_eggnog",
+            "conda|sha256:59989bd8ee21327be093e1d3f8a103c4fdf58fff8558037b51fbec4c2e6ff919"
+          ],
+          [
+            "Env lock install_gtdbtk",
+            "conda|sha256:b6188f54a18a11bda6ede5880a337cd76f710bdaa74a0ba085f8a45d6bbd4dc0"
+          ],
+          [
+            "Env lock install_interproscan",
+            "conda|sha256:3452f7c5e5adeaa2e40ebae59ffd201d08724c816a4b269110be85e68d8c46d9"
+          ],
+          [
+            "Env lock install_lsabgc_db",
+            "conda|sha256:9a878ecffbb301aebe0f9624718136727ed34b7fadcce24138365b30a89081d9"
+          ],
+          [
+            "Env lock interproscan",
+            "conda|sha256:3452f7c5e5adeaa2e40ebae59ffd201d08724c816a4b269110be85e68d8c46d9"
+          ],
+          [
+            "Env lock lsabgc_autoanalyze",
+            "conda|sha256:9a878ecffbb301aebe0f9624718136727ed34b7fadcce24138365b30a89081d9"
+          ],
+          [
+            "Env lock lsabgc_prepare",
+            "conda|sha256:9a878ecffbb301aebe0f9624718136727ed34b7fadcce24138365b30a89081d9"
+          ],
+          [
+            "Env lock lsabgc_prepare_tax",
+            "conda|sha256:9a878ecffbb301aebe0f9624718136727ed34b7fadcce24138365b30a89081d9"
+          ],
+          [
+            "Env lock lsabgc_ready",
+            "conda|sha256:9a878ecffbb301aebe0f9624718136727ed34b7fadcce24138365b30a89081d9"
+          ],
+          [
+            "Env lock mash",
+            "conda|sha256:363847c0360b1c410231ac860ec5ff5177099da21ddcb19e3fa1e019f61f8258"
+          ],
+          [
+            "Env lock mash_convert",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock minimap2",
+            "conda|sha256:e83babd680d769af791ad8ffd1ea97b32cbf0b16c4629a9bf86911c9b29cebe9"
+          ],
+          [
+            "Env lock mlst_genomes_S1",
+            "conda|sha256:8500281c592d9210d653b13a5ee33a473234f2ee520eed7418ad30f8233bac11"
+          ],
+          [
+            "Env lock mlst_genomes_S2",
+            "conda|sha256:8500281c592d9210d653b13a5ee33a473234f2ee520eed7418ad30f8233bac11"
+          ],
+          [
+            "Env lock mmseq_all",
+            "conda|sha256:e83babd680d769af791ad8ffd1ea97b32cbf0b16c4629a9bf86911c9b29cebe9"
+          ],
+          [
+            "Env lock mmseqs2",
+            "conda|sha256:e83babd680d769af791ad8ffd1ea97b32cbf0b16c4629a9bf86911c9b29cebe9"
+          ],
+          [
+            "Env lock mmseqs2_annotate_cog",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock mmseqs2_easy_cluster",
+            "conda|sha256:e83babd680d769af791ad8ffd1ea97b32cbf0b16c4629a9bf86911c9b29cebe9"
+          ],
+          [
+            "Env lock mmseqs2_extract",
+            "conda|sha256:e83babd680d769af791ad8ffd1ea97b32cbf0b16c4629a9bf86911c9b29cebe9"
+          ],
+          [
+            "Env lock mmseqs2_extract_cog",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock ncbi_genome_download",
+            "conda|sha256:f0e033ede67d2139f955c2d13845af7b02c60d7392eba1acf3defffe3166a7e0"
+          ],
+          [
+            "Env lock ppanggolin_BGC",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_bgc_prep",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock ppanggolin_genome",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_borders",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_draw_spots",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_draw_tile_plot",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_draw_tile_plot_nocloud",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_draw_ucurve",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_families",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_gene_pres_abs",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_gexf",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_modules",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_partitions",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_projection",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_borders",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_draw_spots",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_draw_tile_plot",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_draw_tile_plot_nocloud",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_draw_ucurve",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_families",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_gene_pres_abs",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_gexf",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_modules",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_partitions",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_projection",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_spot_modules",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_write_regions",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_write_spots",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_roary_write_stats",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_spot_modules",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_write_regions",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_write_spots",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock ppanggolin_genome_write_stats",
+            "conda|sha256:454d5aa4261d7027c510051445d2d3df1092b304f5e746c0f33cf9996b52736a"
+          ],
+          [
+            "Env lock prep_automlst_gbk_genomes_S1",
+            "conda|sha256:d0c2b250337bb390bff266488b35a8b7d40842129a1aa9bbae6742ebc018e7e4"
+          ],
+          [
+            "Env lock prep_automlst_gbk_genomes_S2",
+            "conda|sha256:d0c2b250337bb390bff266488b35a8b7d40842129a1aa9bbae6742ebc018e7e4"
+          ],
+          [
+            "Env lock prep_clinker",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock prep_gbk_mmseqs2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock prepare_aa_interproscan",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock prepare_aa_mmseqs2",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock prepare_alleleome",
+            "conda|sha256:6ecee03f86f1092ece0d7ce4dee1768e26f939564ffacb277fef9536e6d037cf"
+          ],
+          [
+            "Env lock prepare_alleleome_fasta",
+            "conda|sha256:6ecee03f86f1092ece0d7ce4dee1768e26f939564ffacb277fef9536e6d037cf"
+          ],
+          [
+            "Env lock prokka_gbk_genomes_S1",
+            "conda|sha256:f17dd45c74a94b52c9ecab33c5b4ddef9ad8ae92d58909e71ac19800747d1cf3"
+          ],
+          [
+            "Env lock prokka_gbk_genomes_S2",
+            "conda|sha256:f17dd45c74a94b52c9ecab33c5b4ddef9ad8ae92d58909e71ac19800747d1cf3"
+          ],
+          [
+            "Env lock prokka_genomes_S1",
+            "conda|sha256:f17dd45c74a94b52c9ecab33c5b4ddef9ad8ae92d58909e71ac19800747d1cf3"
+          ],
+          [
+            "Env lock prokka_genomes_S2",
+            "conda|sha256:f17dd45c74a94b52c9ecab33c5b4ddef9ad8ae92d58909e71ac19800747d1cf3"
+          ],
+          [
+            "Env lock query_bigslice",
+            "conda|sha256:88731f142a1f4eb33de4df0eef132cb61b1a31e538fa5b864e98f3a000c88b05"
+          ],
+          [
+            "Env lock refseq_masher_genomes_S1",
+            "conda|sha256:d63be5b136809eccf0568797769f75b8c191881f8f559a733a74d7be89df6c90"
+          ],
+          [
+            "Env lock refseq_masher_genomes_S2",
+            "conda|sha256:d63be5b136809eccf0568797769f75b8c191881f8f559a733a74d7be89df6c90"
+          ],
+          [
+            "Env lock roary",
+            "conda|sha256:31a33fda45dde6ab8ae723d16f9df4f2cde1b1478d36d67b5619502ef4e978a4"
+          ],
+          [
+            "Env lock roary_out",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock seqfu_combine",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock seqfu_stats_genomes_S1",
+            "conda|sha256:18309eda5bdf4a342e8ff948eb45f33a4e23ce59d6d5fb2a6328df96ffe88ae7"
+          ],
+          [
+            "Env lock seqfu_stats_genomes_S2",
+            "conda|sha256:18309eda5bdf4a342e8ff948eb45f33a4e23ce59d6d5fb2a6328df96ffe88ae7"
+          ],
+          [
+            "Env lock summarize_bigslice_query",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ],
+          [
+            "Env lock write_dependency_versions",
+            "conda|sha256:14806cc352fddba494c4e71fd6660b2f02c1df8af1e954d7c0df9bbf858184f8"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "copy_custom_fasta",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gtdb_prep",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "extract_meta_prokka",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prokka",
+            "shell",
+            "2",
+            "5",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "format_gbk",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "antismash_db_setup",
+            "shell",
+            "0",
+            "12",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "antismash",
+            "shell",
+            "1",
+            "3",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "copy_antismash",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "bgc_count",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "antismash_overview",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "fix_gtdb_taxonomy",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "downstream_bgc_prep",
+            "shell",
+            "0",
+            "4",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "antismash_overview_gather",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "copy_log_changes",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "antismash_summary",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "get_mibig_table",
+            "shell",
+            "0",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "copy_mibig_table",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "csv_to_parquet",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "seqfu_stats",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "seqfu_combine",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "mash",
+            "shell",
+            "0",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "mash_convert",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "fastani",
+            "shell",
+            "0",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "fastani_convert",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "install_checkm",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "checkm",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "install_gtdbtk",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gtdbtk",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "install_amrfinder",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "amrfinderplus",
+            "shell",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "amrfinder_gather",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "roary",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "roary_out",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "install_eggnog",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "eggnog",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gecco",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "cblaster_genome_db",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "arts",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "bigscape",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "antismash_v6",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prokka_gbk",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "copy_custom_genbank",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "genbank_to_fna",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ncbi_genome_download",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "write_dependency_versions",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "install_bigslice",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "bigslice_prep",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "bigslice",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "fetch_bigslice_db",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "query_bigslice",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "summarize_bigslice_query",
+            "shell",
+            "1",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "annotate_bigfam_hits",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "install_automlst_wrapper",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prep_automlst_gbk",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "automlst_wrapper",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "automlst_wrapper_out",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "deeptfactor_setup",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "deeptfactor",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "deeptfactor_to_json",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "deeptfactor_summary",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "install_lsabgc_db",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "lsabgc_prepare",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "lsabgc_ready",
+            "shell",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "lsabgc_prepare_tax",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "lsabgc_autoanalyze",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prepare_alleleome",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prepare_alleleome_fasta",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "alleleome",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_bgc_prep",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_BGC",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome",
+            "shell",
+            "0",
+            "4",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_write_regions",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_write_stats",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_write_spots",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_draw_ucurve",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_draw_tile_plot",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_draw_tile_plot_nocloud",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_draw_spots",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_gexf",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_gene_pres_abs",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_partitions",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_projection",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_families",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_borders",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_modules",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_spot_modules",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary",
+            "shell",
+            "1",
+            "4",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_write_regions",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_write_stats",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_write_spots",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_ucurve",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_tile_plot",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_tile_plot_nocloud",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_spots",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_gexf",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_gene_pres_abs",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_partitions",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_projection",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_families",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_borders",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_modules",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ppanggolin_genome_roary_spot_modules",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "antismash_colourmap",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prep_clinker",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "clinker_gene_functions",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "clinker",
+            "shell",
+            "3",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "clinker_extract",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "install_interproscan",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prepare_aa_interproscan",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "interproscan",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prep_gbk_mmseqs2",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "prepare_aa_mmseqs2",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "minimap2",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "mmseqs2_easy_cluster",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "mmseqs2",
+            "shell",
+            "1",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "mmseqs2_extract",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "mmseqs2_extract_cog",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "mmseqs2_annotate_cog",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "mmseq_all",
+            "shell",
+            "5",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "getphylo_prep",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "getphylo",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "create_diamond_db",
+            "shell",
+            "0",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "mlst",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "refseq_masher",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "get_project_metadata",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "copy_custom_fasta",
+            "bgcflow:copy_custom_fasta",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "gtdb_prep",
+            "bgcflow:gtdb_prep",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "extract_meta_prokka",
+            "bgcflow:extract_meta_prokka",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "prokka",
+            "bgcflow:prokka",
+            "conda",
+            "conda_file=envs/prokka.yaml, conda_file_sha256=sha256:7e0590ecef92b6fb438d6458b364ff674730d2ac0038b1c7ee3b6b84269bddfd, conda_env=prokka_env",
+            "-"
+          ],
+          [
+            "format_gbk",
+            "bgcflow:format_gbk",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "antismash_db_setup",
+            "bgcflow:antismash_db_setup",
+            "conda",
+            "conda_file=envs/antismash.yaml, conda_file_sha256=sha256:15b50098b252adaaf53e06f50b2caabb2ff4b5867cb20246211b32420622c8c4, conda_env=antismash_env",
+            "-"
+          ],
+          [
+            "antismash",
+            "bgcflow:antismash",
+            "conda",
+            "conda_file=envs/antismash.yaml, conda_file_sha256=sha256:15b50098b252adaaf53e06f50b2caabb2ff4b5867cb20246211b32420622c8c4, conda_env=antismash_env",
+            "-"
+          ],
+          [
+            "copy_antismash",
+            "bgcflow:copy_antismash",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "bgc_count",
+            "bgcflow:bgc_count",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "antismash_overview",
+            "bgcflow:antismash_overview",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "fix_gtdb_taxonomy",
+            "bgcflow:fix_gtdb_taxonomy",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "downstream_bgc_prep",
+            "bgcflow:downstream_bgc_prep",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "antismash_overview_gather",
+            "bgcflow:antismash_overview_gather",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "copy_log_changes",
+            "bgcflow:copy_log_changes",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "antismash_summary",
+            "bgcflow:antismash_summary",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "get_mibig_table",
+            "bgcflow:get_mibig_table",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "copy_mibig_table",
+            "bgcflow:copy_mibig_table",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "csv_to_parquet",
+            "bgcflow:csv_to_parquet",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "seqfu_stats",
+            "bgcflow:seqfu_stats",
+            "conda",
+            "conda_file=envs/seqfu.yaml, conda_file_sha256=sha256:85b058293144f8eac613f74f299d7da3085b93d77763b0f3b8b7f166ffab1a74, conda_env=seqfu",
+            "-"
+          ],
+          [
+            "seqfu_combine",
+            "bgcflow:seqfu_combine",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "mash",
+            "bgcflow:mash",
+            "conda",
+            "conda_file=envs/mash.yaml, conda_file_sha256=sha256:b48d6a4c882597df1779320bc59bfd4acad1a0998a903c2af4ecb7960ae74987, conda_env=mash",
+            "-"
+          ],
+          [
+            "mash_convert",
+            "bgcflow:mash_convert",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "fastani",
+            "bgcflow:fastani",
+            "conda",
+            "conda_file=envs/fastani.yaml, conda_file_sha256=sha256:ef9c537632e44df58dd096dad35c56442f55703df89080be0df97209d4f4f9dd, conda_env=fastani",
+            "-"
+          ],
+          [
+            "fastani_convert",
+            "bgcflow:fastani_convert",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "install_checkm",
+            "bgcflow:install_checkm",
+            "conda",
+            "conda_file=envs/checkm.yaml, conda_file_sha256=sha256:631eee7bb85742ac3fda5f3dadd2d698d3251742ff08a7535ba7ebf98a869cce, conda_env=checkm",
+            "-"
+          ],
+          [
+            "checkm",
+            "bgcflow:checkm",
+            "conda",
+            "conda_file=envs/checkm.yaml, conda_file_sha256=sha256:631eee7bb85742ac3fda5f3dadd2d698d3251742ff08a7535ba7ebf98a869cce, conda_env=checkm",
+            "-"
+          ],
+          [
+            "install_gtdbtk",
+            "bgcflow:install_gtdbtk",
+            "conda",
+            "conda_file=envs/gtdbtk.yaml, conda_file_sha256=sha256:d06295bade840cada3397375775eaac5677ad330ff4a7b02b6da969e03ea53a5, conda_env=gtdbtk",
+            "-"
+          ],
+          [
+            "gtdbtk",
+            "bgcflow:gtdbtk",
+            "conda",
+            "conda_file=envs/gtdbtk.yaml, conda_file_sha256=sha256:d06295bade840cada3397375775eaac5677ad330ff4a7b02b6da969e03ea53a5, conda_env=gtdbtk",
+            "-"
+          ],
+          [
+            "install_amrfinder",
+            "bgcflow:install_amrfinder",
+            "conda",
+            "conda_file=envs/amrfinder.yaml, conda_file_sha256=sha256:6977164bd07e96118020bbbf8a012fcd734b197f6bce7b50a5764943f88b03c2, conda_env=amrfinder",
+            "-"
+          ],
+          [
+            "amrfinderplus",
+            "bgcflow:amrfinderplus",
+            "conda",
+            "conda_file=envs/amrfinder.yaml, conda_file_sha256=sha256:6977164bd07e96118020bbbf8a012fcd734b197f6bce7b50a5764943f88b03c2, conda_env=amrfinder",
+            "-"
+          ],
+          [
+            "amrfinder_gather",
+            "bgcflow:amrfinder_gather",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "roary",
+            "bgcflow:roary",
+            "conda",
+            "conda_file=envs/roary.yaml, conda_file_sha256=sha256:6615b8073d8ac7d4b6a3a68ee29a1955da8236ddfbf37f15a902a70e4ea43e40, conda_env=roary_env",
+            "-"
+          ],
+          [
+            "roary_out",
+            "bgcflow:roary_out",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "install_eggnog",
+            "bgcflow:install_eggnog",
+            "conda",
+            "conda_file=envs/eggnog.yaml, conda_file_sha256=sha256:3053d2d098d504de969d5862e3dc3cb5c7cb85f0973a50b0829294c9a9b7a360, conda_env=eggnog",
+            "-"
+          ],
+          [
+            "eggnog",
+            "bgcflow:eggnog",
+            "conda",
+            "conda_file=envs/eggnog.yaml, conda_file_sha256=sha256:3053d2d098d504de969d5862e3dc3cb5c7cb85f0973a50b0829294c9a9b7a360, conda_env=eggnog",
+            "-"
+          ],
+          [
+            "gecco",
+            "bgcflow:gecco",
+            "conda",
+            "conda_file=envs/gecco.yaml, conda_file_sha256=sha256:5f295d78974d5a74f07a3478f368fdeb7d9b732db2507796dc837dd7cdd899d3, conda_env=gecco",
+            "-"
+          ],
+          [
+            "cblaster_genome_db",
+            "bgcflow:cblaster_genome_db",
+            "conda",
+            "conda_file=envs/cblaster.yaml, conda_file_sha256=sha256:a8683827b9fd66ed350f340f8ac0919763378d502800e53c0f532e8d9012abd6, conda_env=cblaster",
+            "-"
+          ],
+          [
+            "arts",
+            "bgcflow:arts",
+            "conda",
+            "conda_file=envs/arts.yaml, conda_file_sha256=sha256:676f750e557523babf04e78198050d2bf877b7268713734725c6cc16f6809ee0, conda_env=arts_env",
+            "-"
+          ],
+          [
+            "bigscape",
+            "bgcflow:bigscape",
+            "conda",
+            "conda_file=envs/bigscape.yaml, conda_file_sha256=sha256:caf322094c93d649eb70bfd2f9971b5ba3a8ebc04bd185d8884ddd48e26b0ca5, conda_env=bigscape",
+            "-"
+          ],
+          [
+            "antismash_v6",
+            "bgcflow:antismash_v6",
+            "conda",
+            "conda_file=envs/antismash6.yaml, conda_file_sha256=sha256:e6287f30f3bc80809274f637b7360def4db4657b0e941feaab28bd68269cf191, conda_env=antismash_6",
+            "-"
+          ],
+          [
+            "prokka_gbk",
+            "bgcflow:prokka_gbk",
+            "conda",
+            "conda_file=envs/prokka.yaml, conda_file_sha256=sha256:7e0590ecef92b6fb438d6458b364ff674730d2ac0038b1c7ee3b6b84269bddfd, conda_env=prokka_env",
+            "-"
+          ],
+          [
+            "copy_custom_genbank",
+            "bgcflow:copy_custom_genbank",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "genbank_to_fna",
+            "bgcflow:genbank_to_fna",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "ncbi_genome_download",
+            "bgcflow:ncbi_genome_download",
+            "conda",
+            "conda_file=envs/ncbi.yaml, conda_file_sha256=sha256:b45ce69b76101c67c026108b167f9c1a79e64d88b43a9e303a6983958a9f8c8e, conda_env=ncbi",
+            "-"
+          ],
+          [
+            "write_dependency_versions",
+            "bgcflow:write_dependency_versions",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "install_bigslice",
+            "bgcflow:install_bigslice",
+            "conda",
+            "conda_file=envs/bigslice.yaml, conda_file_sha256=sha256:348f6b765086b7e825af510b3c28b80b5f5c30cafddf65b00d5ff1bf51343d10, conda_env=bigslice",
+            "-"
+          ],
+          [
+            "bigslice_prep",
+            "bgcflow:bigslice_prep",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "bigslice",
+            "bgcflow:bigslice",
+            "conda",
+            "conda_file=envs/bigslice.yaml, conda_file_sha256=sha256:348f6b765086b7e825af510b3c28b80b5f5c30cafddf65b00d5ff1bf51343d10, conda_env=bigslice",
+            "-"
+          ],
+          [
+            "fetch_bigslice_db",
+            "bgcflow:fetch_bigslice_db",
+            "conda",
+            "conda_file=envs/bigslice.yaml, conda_file_sha256=sha256:348f6b765086b7e825af510b3c28b80b5f5c30cafddf65b00d5ff1bf51343d10, conda_env=bigslice",
+            "-"
+          ],
+          [
+            "query_bigslice",
+            "bgcflow:query_bigslice",
+            "conda",
+            "conda_file=envs/bigslice.yaml, conda_file_sha256=sha256:348f6b765086b7e825af510b3c28b80b5f5c30cafddf65b00d5ff1bf51343d10, conda_env=bigslice",
+            "-"
+          ],
+          [
+            "summarize_bigslice_query",
+            "bgcflow:summarize_bigslice_query",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "annotate_bigfam_hits",
+            "bgcflow:annotate_bigfam_hits",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "install_automlst_wrapper",
+            "bgcflow:install_automlst_wrapper",
+            "conda",
+            "conda_file=envs/automlst_wrapper.yaml, conda_file_sha256=sha256:18e913fa8290725354633f92167aff9bb30212082585ed73e211b7119d37b53f, conda_env=automlst_wrapper",
+            "-"
+          ],
+          [
+            "prep_automlst_gbk",
+            "bgcflow:prep_automlst_gbk",
+            "conda",
+            "conda_file=envs/automlst_wrapper.yaml, conda_file_sha256=sha256:18e913fa8290725354633f92167aff9bb30212082585ed73e211b7119d37b53f, conda_env=automlst_wrapper",
+            "-"
+          ],
+          [
+            "automlst_wrapper",
+            "bgcflow:automlst_wrapper",
+            "conda",
+            "conda_file=envs/automlst_wrapper.yaml, conda_file_sha256=sha256:18e913fa8290725354633f92167aff9bb30212082585ed73e211b7119d37b53f, conda_env=automlst_wrapper",
+            "-"
+          ],
+          [
+            "automlst_wrapper_out",
+            "bgcflow:automlst_wrapper_out",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "deeptfactor_setup",
+            "bgcflow:deeptfactor_setup",
+            "conda",
+            "conda_file=envs/deeptfactor.yaml, conda_file_sha256=sha256:0f05e4619d5f02f9bd00999118e373be6fee2fd683f1c134a7450cbedbafbab7, conda_env=deeptfactor",
+            "-"
+          ],
+          [
+            "deeptfactor",
+            "bgcflow:deeptfactor",
+            "conda",
+            "conda_file=envs/deeptfactor.yaml, conda_file_sha256=sha256:0f05e4619d5f02f9bd00999118e373be6fee2fd683f1c134a7450cbedbafbab7, conda_env=deeptfactor",
+            "-"
+          ],
+          [
+            "deeptfactor_to_json",
+            "bgcflow:deeptfactor_to_json",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "deeptfactor_summary",
+            "bgcflow:deeptfactor_summary",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "install_lsabgc_db",
+            "bgcflow:install_lsabgc_db",
+            "conda",
+            "conda_file=envs/lsabgc.yaml, conda_file_sha256=sha256:4f723d4a2f60cdcc5441ccde7448c8055ac7260c55412fe561f5e73de801ac86, conda_env=lsaBGC",
+            "-"
+          ],
+          [
+            "lsabgc_prepare",
+            "bgcflow:lsabgc_prepare",
+            "conda",
+            "conda_file=envs/lsabgc.yaml, conda_file_sha256=sha256:4f723d4a2f60cdcc5441ccde7448c8055ac7260c55412fe561f5e73de801ac86, conda_env=lsaBGC",
+            "-"
+          ],
+          [
+            "lsabgc_ready",
+            "bgcflow:lsabgc_ready",
+            "conda",
+            "conda_file=envs/lsabgc.yaml, conda_file_sha256=sha256:4f723d4a2f60cdcc5441ccde7448c8055ac7260c55412fe561f5e73de801ac86, conda_env=lsaBGC",
+            "-"
+          ],
+          [
+            "lsabgc_prepare_tax",
+            "bgcflow:lsabgc_prepare_tax",
+            "conda",
+            "conda_file=envs/lsabgc.yaml, conda_file_sha256=sha256:4f723d4a2f60cdcc5441ccde7448c8055ac7260c55412fe561f5e73de801ac86, conda_env=lsaBGC",
+            "-"
+          ],
+          [
+            "lsabgc_autoanalyze",
+            "bgcflow:lsabgc_autoanalyze",
+            "conda",
+            "conda_file=envs/lsabgc.yaml, conda_file_sha256=sha256:4f723d4a2f60cdcc5441ccde7448c8055ac7260c55412fe561f5e73de801ac86, conda_env=lsaBGC",
+            "-"
+          ],
+          [
+            "prepare_alleleome",
+            "bgcflow:prepare_alleleome",
+            "conda",
+            "conda_file=envs/alleleome.yaml, conda_file_sha256=sha256:84a228324154f35c62eee9c49f691e62838ec57c907320d352cae45958b3495f, conda_env=alleleome",
+            "-"
+          ],
+          [
+            "prepare_alleleome_fasta",
+            "bgcflow:prepare_alleleome_fasta",
+            "conda",
+            "conda_file=envs/alleleome.yaml, conda_file_sha256=sha256:84a228324154f35c62eee9c49f691e62838ec57c907320d352cae45958b3495f, conda_env=alleleome",
+            "-"
+          ],
+          [
+            "alleleome",
+            "bgcflow:alleleome",
+            "conda",
+            "conda_file=envs/alleleome.yaml, conda_file_sha256=sha256:84a228324154f35c62eee9c49f691e62838ec57c907320d352cae45958b3495f, conda_env=alleleome",
+            "-"
+          ],
+          [
+            "ppanggolin_bgc_prep",
+            "bgcflow:ppanggolin_bgc_prep",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "ppanggolin_BGC",
+            "bgcflow:ppanggolin_BGC",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome",
+            "bgcflow:ppanggolin_genome",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_write_regions",
+            "bgcflow:ppanggolin_genome_write_regions",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_write_stats",
+            "bgcflow:ppanggolin_genome_write_stats",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_write_spots",
+            "bgcflow:ppanggolin_genome_write_spots",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_draw_ucurve",
+            "bgcflow:ppanggolin_genome_draw_ucurve",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_draw_tile_plot",
+            "bgcflow:ppanggolin_genome_draw_tile_plot",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_draw_tile_plot_nocloud",
+            "bgcflow:ppanggolin_genome_draw_tile_plot_nocloud",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_draw_spots",
+            "bgcflow:ppanggolin_genome_draw_spots",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_gexf",
+            "bgcflow:ppanggolin_genome_gexf",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_gene_pres_abs",
+            "bgcflow:ppanggolin_genome_gene_pres_abs",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_partitions",
+            "bgcflow:ppanggolin_genome_partitions",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_projection",
+            "bgcflow:ppanggolin_genome_projection",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_families",
+            "bgcflow:ppanggolin_genome_families",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_borders",
+            "bgcflow:ppanggolin_genome_borders",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_modules",
+            "bgcflow:ppanggolin_genome_modules",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_spot_modules",
+            "bgcflow:ppanggolin_genome_spot_modules",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary",
+            "bgcflow:ppanggolin_genome_roary",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_write_regions",
+            "bgcflow:ppanggolin_genome_roary_write_regions",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_write_stats",
+            "bgcflow:ppanggolin_genome_roary_write_stats",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_write_spots",
+            "bgcflow:ppanggolin_genome_roary_write_spots",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_ucurve",
+            "bgcflow:ppanggolin_genome_roary_draw_ucurve",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_tile_plot",
+            "bgcflow:ppanggolin_genome_roary_draw_tile_plot",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_tile_plot_nocloud",
+            "bgcflow:ppanggolin_genome_roary_draw_tile_plot_nocloud",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_draw_spots",
+            "bgcflow:ppanggolin_genome_roary_draw_spots",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_gexf",
+            "bgcflow:ppanggolin_genome_roary_gexf",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_gene_pres_abs",
+            "bgcflow:ppanggolin_genome_roary_gene_pres_abs",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_partitions",
+            "bgcflow:ppanggolin_genome_roary_partitions",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_projection",
+            "bgcflow:ppanggolin_genome_roary_projection",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_families",
+            "bgcflow:ppanggolin_genome_roary_families",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_borders",
+            "bgcflow:ppanggolin_genome_roary_borders",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_modules",
+            "bgcflow:ppanggolin_genome_roary_modules",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "ppanggolin_genome_roary_spot_modules",
+            "bgcflow:ppanggolin_genome_roary_spot_modules",
+            "conda",
+            "conda_file=envs/ppanggolin.yaml, conda_file_sha256=sha256:4c7a24f1c9deecf52c30baf72c8bb642b81c67fd79899c2a3ad39b80483ffc91, conda_env=ppanggolin_env",
+            "-"
+          ],
+          [
+            "antismash_colourmap",
+            "bgcflow:antismash_colourmap",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "prep_clinker",
+            "bgcflow:prep_clinker",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "clinker_gene_functions",
+            "bgcflow:clinker_gene_functions",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "clinker",
+            "bgcflow:clinker",
+            "conda",
+            "conda_file=envs/clinker.yaml, conda_file_sha256=sha256:2ac537b3acc794a05f9605d8aae5f8fabaf18fbe74526a489c7aa86b1fe0257e, conda_env=clinker",
+            "-"
+          ],
+          [
+            "clinker_extract",
+            "bgcflow:clinker_extract",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "install_interproscan",
+            "bgcflow:install_interproscan",
+            "conda",
+            "conda_file=envs/utilities.yaml, conda_file_sha256=sha256:24d5015ec97fb56d083b175d897e1dfa460c8280f6b800cb6e75dcad28ba9126, conda_env=utilities",
+            "-"
+          ],
+          [
+            "prepare_aa_interproscan",
+            "bgcflow:prepare_aa_interproscan",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "interproscan",
+            "bgcflow:interproscan",
+            "conda",
+            "conda_file=envs/utilities.yaml, conda_file_sha256=sha256:24d5015ec97fb56d083b175d897e1dfa460c8280f6b800cb6e75dcad28ba9126, conda_env=utilities",
+            "-"
+          ],
+          [
+            "prep_gbk_mmseqs2",
+            "bgcflow:prep_gbk_mmseqs2",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "prepare_aa_mmseqs2",
+            "bgcflow:prepare_aa_mmseqs2",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "minimap2",
+            "bgcflow:minimap2",
+            "conda",
+            "conda_file=envs/mmseqs2.yaml, conda_file_sha256=sha256:6156463785f8b58eca3d44aec3ebcb329a3d22cad4d335b656dda984faad7e76, conda_env=mmseqs2",
+            "-"
+          ],
+          [
+            "mmseqs2_easy_cluster",
+            "bgcflow:mmseqs2_easy_cluster",
+            "conda",
+            "conda_file=envs/mmseqs2.yaml, conda_file_sha256=sha256:6156463785f8b58eca3d44aec3ebcb329a3d22cad4d335b656dda984faad7e76, conda_env=mmseqs2",
+            "-"
+          ],
+          [
+            "mmseqs2",
+            "bgcflow:mmseqs2",
+            "conda",
+            "conda_file=envs/mmseqs2.yaml, conda_file_sha256=sha256:6156463785f8b58eca3d44aec3ebcb329a3d22cad4d335b656dda984faad7e76, conda_env=mmseqs2",
+            "-"
+          ],
+          [
+            "mmseqs2_extract",
+            "bgcflow:mmseqs2_extract",
+            "conda",
+            "conda_file=envs/mmseqs2.yaml, conda_file_sha256=sha256:6156463785f8b58eca3d44aec3ebcb329a3d22cad4d335b656dda984faad7e76, conda_env=mmseqs2",
+            "-"
+          ],
+          [
+            "mmseqs2_extract_cog",
+            "bgcflow:mmseqs2_extract_cog",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "mmseqs2_annotate_cog",
+            "bgcflow:mmseqs2_annotate_cog",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ],
+          [
+            "mmseq_all",
+            "bgcflow:mmseq_all",
+            "conda",
+            "conda_file=envs/mmseqs2.yaml, conda_file_sha256=sha256:6156463785f8b58eca3d44aec3ebcb329a3d22cad4d335b656dda984faad7e76, conda_env=mmseqs2",
+            "-"
+          ],
+          [
+            "getphylo_prep",
+            "bgcflow:getphylo_prep",
+            "conda",
+            "conda_file=envs/getphylo.yaml, conda_file_sha256=sha256:b14ba8a0b062f091f057f4501cbe7ff366ffa6605439213d4653d9293fd51caa, conda_env=getphylo",
+            "-"
+          ],
+          [
+            "getphylo",
+            "bgcflow:getphylo",
+            "conda",
+            "conda_file=envs/getphylo.yaml, conda_file_sha256=sha256:b14ba8a0b062f091f057f4501cbe7ff366ffa6605439213d4653d9293fd51caa, conda_env=getphylo",
+            "-"
+          ],
+          [
+            "create_diamond_db",
+            "bgcflow:create_diamond_db",
+            "conda",
+            "conda_file=envs/antismash.yaml, conda_file_sha256=sha256:15b50098b252adaaf53e06f50b2caabb2ff4b5867cb20246211b32420622c8c4, conda_env=antismash_env",
+            "-"
+          ],
+          [
+            "mlst",
+            "bgcflow:mlst",
+            "conda",
+            "conda_file=envs/mlst.yaml, conda_file_sha256=sha256:12aaa1fbe40afd961e4b7f54027c760954e601bb9d2885afcc9bfb78757c87e4, conda_env=mlst",
+            "-"
+          ],
+          [
+            "refseq_masher",
+            "bgcflow:refseq_masher",
+            "conda",
+            "conda_file=envs/refseq_masher.yaml, conda_file_sha256=sha256:0ffb7f4e8789abde61e3c46781c65af66f92a47edcd3078410a3afac329c0601, conda_env=refseq_masher",
+            "-"
+          ],
+          [
+            "get_project_metadata",
+            "bgcflow:get_project_metadata",
+            "conda",
+            "conda_file=envs/bgc_analytics.yaml, conda_file_sha256=sha256:950b51b7390055abe9fa8bb2b5b3dae21a8c60cb24c5468d00b9276f593359f6, conda_env=bgc_analytics",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-bgcflow/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "7f6a48b9a7d56be33ab38fc32f21c9d886bd8cd6"
+}
