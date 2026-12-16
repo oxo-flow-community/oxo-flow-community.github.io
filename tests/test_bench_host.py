@@ -845,17 +845,19 @@ def test_autolaunch_skips_env_probe_when_all_specs_are_staged(tmp_path):
     assert "+ launch oxo-flow-thing" in proc.stdout
 
 
-def test_autolaunch_probes_env_for_nested_specs(tmp_path):
-    """Zero shallow specs is not readiness.
+def test_autolaunch_requires_nested_pixi_manifest_marker(tmp_path):
+    """Per-module manifests (envs/<module>/pixi.toml) are enumerated as specs.
 
-    venus keeps its manifests at envs/<module>/pixi.toml and fetchngs is
-    docker-only; the engine probe must still run for those.
+    venus keeps its manifests nested; prebuild installs each via
+    --manifest-path and readiness must gate on their content markers instead
+    of falling through to an engine probe with no marker.
     """
     bench = tmp_path / "bench"
     d = bench / "runs" / "repos" / "oxo-flow-nested"
     (d / "envs" / "mod").mkdir(parents=True)
     (d / "nested.oxoflow").write_text("# wf\n")
-    (d / "envs" / "mod" / "pixi.toml").write_text("[project]\n")
+    spec = d / "envs" / "mod" / "pixi.toml"
+    spec.write_text("[project]\n")
     (bench / "etc").mkdir(parents=True)
     (bench / "etc" / "parked.txt").write_text("")
     (bench / "var").mkdir(parents=True)
@@ -868,14 +870,61 @@ def test_autolaunch_probes_env_for_nested_specs(tmp_path):
     shim.mkdir()
     (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
     (shim / "timeout").chmod(0o755)
-    subprocess.run(
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    assert not called.exists(), "unmarked nested manifest should skip, not probe"
+    assert "skip oxo-flow-nested: envs not staged" in proc.stdout
+    h = hashlib.sha256(spec.read_bytes()).hexdigest()[:8]
+    (bench / "var" / "env-staged.txt").write_text(
+        f"oxo-flow-nested/envs/mod/pixi.toml {h}\n")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    assert not called.exists(), "marked nested manifest should skip the probe"
+    assert "+ launch oxo-flow-nested" in proc.stdout
+
+
+def test_autolaunch_nested_pixi_allowlist(tmp_path):
+    """A nested manifest can be allowlisted explicitly."""
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-nested"
+    (d / "envs" / "mod").mkdir(parents=True)
+    (d / "nested.oxoflow").write_text("# wf\n")
+    spec = d / "envs" / "mod" / "pixi.toml"
+    spec.write_text("[project]\n")
+    (d / "envs" / "other").mkdir()
+    (d / "envs" / "other" / "pixi.toml").write_text("[project]\n")
+    (bench / "etc" / "profiles").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    (bench / "etc" / "profiles" / "oxo-flow-nested.envs").write_text(
+        "envs/mod/pixi.toml\n")
+    h = hashlib.sha256(spec.read_bytes()).hexdigest()[:8]
+    (bench / "var" / "env-staged.txt").write_text(
+        f"oxo-flow-nested/envs/mod/pixi.toml {h}\n")
+    called = tmp_path / "engine-called"
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text(f"#!/bin/bash\ntouch '{called}'\nexit 1\n")
+    engine.chmod(0o755)
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+    (shim / "timeout").chmod(0o755)
+    proc = subprocess.run(
         ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
         cwd=REPO,
         env=dict(os.environ, BENCH_HOME=str(bench),
                  PATH=f"{shim}{os.pathsep}{os.environ['PATH']}"),
         capture_output=True, text=True, check=True,
     )
-    assert called.exists(), "nested-only repo skipped the engine probe"
+    assert not called.exists()
+    assert "+ launch oxo-flow-nested" in proc.stdout
 
 
 def test_autolaunch_skips_unstaged_specs_without_probing(tmp_path):
@@ -1006,6 +1055,53 @@ def test_env_prebuild_env_allowlist_skips_unlisted_specs(tmp_path):
     assert "oxo-flow-bad" not in calls_text
     log = (bench / "var" / "log" / "env-prebuild.log").read_text()
     assert "WARN invalid env allowlist: oxo-flow-bad" in log
+
+
+def test_env_prebuild_nested_pixi_manifest_path(tmp_path):
+    """env-prebuild materializes a per-module pixi manifest by manifest path
+    (the engine's pixi backend contract) and writes the nested marker."""
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-venus"
+    (d / "envs" / "mod").mkdir(parents=True)
+    (d / "venus.oxoflow").write_text("# wf\n")
+    spec = d / "envs" / "mod" / "pixi.toml"
+    spec.write_text("[project]\nname = \"mod\"\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    calls = tmp_path / "pixi-calls.txt"
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "flock").write_text("#!/bin/bash\nexit 0\n")
+    (shim / "conda").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "pixi").write_text(
+        "#!/bin/bash\n"
+        f'echo "$PWD|$*" >> "{calls}"\n'
+        "exit 0\n")
+    (shim / "timeout").write_text(
+        "#!/bin/bash\n"
+        "while :; do case \"$1\" in -k) shift 2;; [0-9]*) shift;; *) break;; esac; done\n"
+        'exec "$@"\n')
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text("#!/bin/bash\nexit 0\n")
+    for f in ("flock", "conda", "pixi", "timeout", "oxo-flow"):
+        pth = shim / f if f != "oxo-flow" else engine
+        pth.chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               CONDA_ENVS=str(tmp_path / "conda-envs"),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "env-prebuild.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert calls.exists(), "pixi install did not run for nested manifest"
+    call_lines = calls.read_text().splitlines()
+    assert any(line.startswith(str(d) + "|install --manifest-path envs/mod/pixi.toml")
+               for line in call_lines), call_lines
+    h = hashlib.sha256(spec.read_bytes()).hexdigest()[:8]
+    staged = (bench / "var" / "env-staged.txt").read_text()
+    assert f"oxo-flow-venus/envs/mod/pixi.toml {h}" in staged
 
 
 def test_autolaunch_slurm_mode_wiring(tmp_path):

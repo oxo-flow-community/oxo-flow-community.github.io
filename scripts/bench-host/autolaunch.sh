@@ -219,8 +219,8 @@ envs_state() {  # <repo>: ready | building | unknown
   #          a probe cannot make it ready this tick, so skip it cheaply.
   #          An invalid etc/profiles/<repo>.envs allowlist also lands here
   #          (fail closed; env-prebuild logs the warning).
-  # unknown  no shallow spec (nested manifests, docker-only rules) — only
-  #          the engine probe can judge those
+  # unknown  no declared spec at all (e.g. docker-only rules) — only the
+  #          engine probe can judge those
   local repo="$1" dest="$RUNS_ROOT/repos/$1" spec rel h n=0 miss=0
   local spec_list
   if ! spec_list="$(env_spec_list "$BENCH_HOME" "$repo" "$dest")"; then

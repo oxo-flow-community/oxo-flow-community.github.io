@@ -124,12 +124,13 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
     fi
     case "$spec" in
       *.toml)
-        # pixi manifest: materialize in the repo via pixi (the engine's
-        # pixi backend reads the manifest there); conda cannot read TOML.
+        # pixi manifest: materialize via the manifest FILE path (the engine
+        # runs `pixi run --manifest-path <spec>` for both root and per-module
+        # manifests); conda cannot read TOML.
         # 9>&-: a build must not inherit the prebuild lock fd — flock is
         # bound to the open file description, so an orphaned child would
         # keep the lock after its parent died and wedge every later tick.
-        if (cd "$dest" && timeout -k 30 "$BUILD_TIMEOUT" pixi install >/dev/null 2>&1) 9>&-; then
+        if (cd "$dest" && timeout -k 30 "$BUILD_TIMEOUT" pixi install --manifest-path "$rel" >/dev/null 2>&1) 9>&-; then
           echo "$marker" >>"$STAGED_FILE"
           log "staged pixi env $repo/$rel"
         else
