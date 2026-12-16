@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-ampliseq Report",
-  "generated_at": "2026-12-15T18:13:04.627916704Z",
+  "generated_at": "2026-12-16T06:01:11.912186647Z",
   "workflow_name": "oxo-flow-ampliseq",
   "workflow_version": "0.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "225.0s",
+            "value": "242.4s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -61,37 +61,37 @@
           [
             "cutadapt_summary",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "cutadapt_summary_merge",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "dada2_denoising",
             "success",
-            "13.0s",
+            "11.0s",
             "0"
           ],
           [
             "dada2_err",
             "success",
-            "18.0s",
+            "15.0s",
             "0"
           ],
           [
             "dada2_filtntrim_cohort_S1",
             "success",
-            "11.0s",
+            "13.0s",
             "0"
           ],
           [
             "dada2_filtntrim_cohort_S2",
             "success",
-            "12.0s",
+            "11.0s",
             "0"
           ],
           [
@@ -103,19 +103,19 @@
           [
             "dada2_quality_fw",
             "success",
-            "18.0s",
+            "35.3s",
             "0"
           ],
           [
             "dada2_quality_fw_preprocessed",
             "success",
-            "17.0s",
+            "14.0s",
             "0"
           ],
           [
             "dada2_quality_rv",
             "success",
-            "17.0s",
+            "18.0s",
             "0"
           ],
           [
@@ -127,61 +127,61 @@
           [
             "dada2_rmchimera",
             "success",
-            "12.0s",
+            "10.0s",
             "0"
           ],
           [
             "dada2_stats",
             "success",
-            "12.0s",
+            "10.0s",
             "0"
           ],
           [
             "fastqc_cohort_S1",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "fastqc_cohort_S2",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "merge_stats",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "multiqc",
             "success",
-            "28.0s",
+            "27.0s",
             "0"
           ],
           [
             "rename_raw_data_files_cohort_S1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "rename_raw_data_files_cohort_S2",
             "success",
-            "3.0s",
+            "5.1s",
             "0"
           ],
           [
             "trunclen_fw",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "trunclen_rv",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -277,78 +277,78 @@
           [
             "cutadapt_cohort_S2",
             "3.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
           [
             "cutadapt_summary",
-            "2.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "cutadapt_summary_merge",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "dada2_denoising",
-            "13.00s",
+            "11.00s",
             "1MB",
-            "15.0s",
+            "12.0s",
             "0"
           ],
           [
             "dada2_err",
-            "18.00s",
-            "1MB",
-            "18.0s",
+            "15.00s",
+            "3MB",
+            "15.0s",
             "0"
           ],
           [
             "dada2_filtntrim_cohort_S1",
-            "11.00s",
-            "1MB",
-            "10.0s",
+            "13.00s",
+            "3MB",
+            "12.0s",
             "0"
           ],
           [
             "dada2_filtntrim_cohort_S2",
-            "12.00s",
-            "1MB",
-            "10.0s",
+            "11.00s",
+            "3MB",
+            "9.0s",
             "0"
           ],
           [
             "dada2_merge",
             "13.00s",
             "3MB",
-            "10.0s",
+            "11.0s",
             "0"
           ],
           [
             "dada2_quality_fw",
-            "18.00s",
-            "1MB",
-            "18.0s",
+            "35.34s",
+            "-",
+            "-",
             "0"
           ],
           [
             "dada2_quality_fw_preprocessed",
-            "17.00s",
+            "14.00s",
             "3MB",
-            "16.0s",
+            "13.0s",
             "0"
           ],
           [
             "dada2_quality_rv",
-            "17.00s",
+            "18.00s",
             "3MB",
-            "16.0s",
+            "17.0s",
             "0"
           ],
           [
@@ -360,70 +360,70 @@
           ],
           [
             "dada2_rmchimera",
-            "12.00s",
-            "1MB",
-            "11.0s",
+            "10.00s",
+            "3MB",
+            "9.0s",
             "0"
           ],
           [
             "dada2_stats",
-            "12.00s",
+            "10.00s",
             "3MB",
-            "11.0s",
+            "9.0s",
             "0"
           ],
           [
             "fastqc_cohort_S1",
-            "5.00s",
+            "6.00s",
             "3MB",
             "6.0s",
             "0"
           ],
           [
             "fastqc_cohort_S2",
-            "5.00s",
+            "6.00s",
             "3MB",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "merge_stats",
-            "3.00s",
-            "1MB",
-            "2.0s",
-            "0"
-          ],
-          [
-            "multiqc",
-            "28.00s",
-            "1MB",
-            "5.0s",
-            "0"
-          ],
-          [
-            "rename_raw_data_files_cohort_S1",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "rename_raw_data_files_cohort_S2",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "trunclen_fw",
             "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
+            "multiqc",
+            "27.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "rename_raw_data_files_cohort_S1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "rename_raw_data_files_cohort_S2",
+            "5.11s",
+            "-",
+            "-",
+            "0"
+          ],
+          [
+            "trunclen_fw",
+            "5.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
             "trunclen_rv",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
@@ -972,229 +972,229 @@
                 "cutadapt_summary",
                 "results/cutadapt/S1.trimmed.cutadapt.log",
                 "704 B",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:56:06Z"
               ],
               [
                 "cutadapt_summary",
                 "results/cutadapt/S2.trimmed.cutadapt.log",
                 "704 B",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:55:36Z"
               ],
               [
                 "cutadapt_summary_merge",
                 "intermediates/cutadapt/cutadapt_standard_summary.tsv",
                 "166 B",
-                "2026-12-15T18:10:32Z"
+                "2026-12-16T05:56:37Z"
               ],
               [
                 "dada2_denoising",
                 "intermediates/dada2/1_1.err.rds",
                 "2.1 KiB",
-                "2026-12-15T18:11:47Z"
+                "2026-12-16T05:59:15Z"
               ],
               [
                 "dada2_denoising",
                 "intermediates/dada2/1_2.err.rds",
                 "2.2 KiB",
-                "2026-12-15T18:11:48Z"
+                "2026-12-16T05:59:15Z"
               ],
               [
                 "dada2_denoising",
                 "intermediates/dada2/S1_1.filt.fastq.gz",
                 "18.8 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:46Z"
               ],
               [
                 "dada2_denoising",
                 "intermediates/dada2/S1_2.filt.fastq.gz",
                 "18.4 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:46Z"
               ],
               [
                 "dada2_denoising",
                 "intermediates/dada2/S2_1.filt.fastq.gz",
                 "23.8 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:44Z"
               ],
               [
                 "dada2_denoising",
                 "intermediates/dada2/S2_2.filt.fastq.gz",
                 "24.1 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:44Z"
               ],
               [
                 "dada2_err",
                 "intermediates/dada2/S1_1.filt.fastq.gz",
                 "18.8 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:46Z"
               ],
               [
                 "dada2_err",
                 "intermediates/dada2/S1_2.filt.fastq.gz",
                 "18.4 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:46Z"
               ],
               [
                 "dada2_err",
                 "intermediates/dada2/S2_1.filt.fastq.gz",
                 "23.8 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:44Z"
               ],
               [
                 "dada2_err",
                 "intermediates/dada2/S2_2.filt.fastq.gz",
                 "24.1 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:44Z"
               ],
               [
                 "dada2_filtntrim_cohort_S1",
                 "intermediates/cutadapt/S1.trimmed_1.trim.fastq.gz",
                 "92.8 KiB",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:56:06Z"
               ],
               [
                 "dada2_filtntrim_cohort_S1",
                 "intermediates/cutadapt/S1.trimmed_2.trim.fastq.gz",
                 "91.8 KiB",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:56:06Z"
               ],
               [
                 "dada2_filtntrim_cohort_S1",
                 "intermediates/dada2/trunclenf.txt",
                 "3 B",
-                "2026-12-15T18:11:03Z"
+                "2026-12-16T05:57:37Z"
               ],
               [
                 "dada2_filtntrim_cohort_S1",
                 "intermediates/dada2/trunclenr.txt",
                 "3 B",
-                "2026-12-15T18:10:57Z"
+                "2026-12-16T05:58:07Z"
               ],
               [
                 "dada2_filtntrim_cohort_S2",
                 "intermediates/cutadapt/S2.trimmed_1.trim.fastq.gz",
                 "105.7 KiB",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:55:36Z"
               ],
               [
                 "dada2_filtntrim_cohort_S2",
                 "intermediates/cutadapt/S2.trimmed_2.trim.fastq.gz",
                 "108.8 KiB",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:55:36Z"
               ],
               [
                 "dada2_filtntrim_cohort_S2",
                 "intermediates/dada2/trunclenf.txt",
                 "3 B",
-                "2026-12-15T18:11:03Z"
+                "2026-12-16T05:57:37Z"
               ],
               [
                 "dada2_filtntrim_cohort_S2",
                 "intermediates/dada2/trunclenr.txt",
                 "3 B",
-                "2026-12-15T18:10:57Z"
+                "2026-12-16T05:58:07Z"
               ],
               [
                 "dada2_merge",
                 "intermediates/dada2/1.ASVtable.rds",
                 "834 B",
-                "2026-12-15T18:12:33Z"
+                "2026-12-16T06:00:13Z"
               ],
               [
                 "dada2_merge",
                 "results/dada2/1.stats.tsv",
                 "153 B",
-                "2026-12-15T18:12:33Z"
+                "2026-12-16T06:00:13Z"
               ],
               [
                 "dada2_quality_fw",
                 "intermediates/cutadapt/S1.trimmed_1.trim.fastq.gz",
                 "92.8 KiB",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:56:06Z"
               ],
               [
                 "dada2_quality_fw",
                 "intermediates/cutadapt/S2.trimmed_1.trim.fastq.gz",
                 "105.7 KiB",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:55:36Z"
               ],
               [
                 "dada2_quality_fw_preprocessed",
                 "intermediates/dada2/S1_1.filt.fastq.gz",
                 "18.8 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:46Z"
               ],
               [
                 "dada2_quality_fw_preprocessed",
                 "intermediates/dada2/S2_1.filt.fastq.gz",
                 "23.8 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:44Z"
               ],
               [
                 "dada2_quality_rv",
                 "intermediates/cutadapt/S1.trimmed_2.trim.fastq.gz",
                 "91.8 KiB",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:56:06Z"
               ],
               [
                 "dada2_quality_rv",
                 "intermediates/cutadapt/S2.trimmed_2.trim.fastq.gz",
                 "108.8 KiB",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:55:36Z"
               ],
               [
                 "dada2_quality_rv_preprocessed",
                 "intermediates/dada2/S1_2.filt.fastq.gz",
                 "18.4 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:46Z"
               ],
               [
                 "dada2_quality_rv_preprocessed",
                 "intermediates/dada2/S2_2.filt.fastq.gz",
                 "24.1 KiB",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:44Z"
               ],
               [
                 "dada2_rmchimera",
                 "intermediates/dada2/1.seqtab.rds",
                 "834 B",
-                "2026-12-15T18:12:12Z"
+                "2026-12-16T05:59:44Z"
               ],
               [
                 "dada2_stats",
                 "intermediates/dada2/1.mergers.rds",
                 "1.1 KiB",
-                "2026-12-15T18:12:12Z"
+                "2026-12-16T05:59:44Z"
               ],
               [
                 "dada2_stats",
                 "intermediates/dada2/1.seqtab.rds",
                 "834 B",
-                "2026-12-15T18:12:12Z"
+                "2026-12-16T05:59:44Z"
               ],
               [
                 "dada2_stats",
                 "intermediates/dada2/1_1.dada.rds",
                 "66.1 KiB",
-                "2026-12-15T18:12:12Z"
+                "2026-12-16T05:59:44Z"
               ],
               [
                 "dada2_stats",
                 "intermediates/dada2/1_2.dada.rds",
                 "66.8 KiB",
-                "2026-12-15T18:12:12Z"
+                "2026-12-16T05:59:44Z"
               ],
               [
                 "dada2_stats",
                 "intermediates/dada2/S1.filter_stats.tsv",
                 "59 B",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:46Z"
               ],
               [
                 "dada2_stats",
                 "intermediates/dada2/S2.filter_stats.tsv",
                 "59 B",
-                "2026-12-15T18:11:24Z"
+                "2026-12-16T05:58:44Z"
               ],
               [
                 "fastqc_cohort_S1",
@@ -1224,13 +1224,13 @@
                 "merge_stats",
                 "results/cutadapt/cutadapt_summary.tsv",
                 "166 B",
-                "2026-12-15T18:10:48Z"
+                "2026-12-16T05:57:37Z"
               ],
               [
                 "merge_stats",
                 "results/dada2/DADA2_stats.tsv",
                 "153 B",
-                "2026-12-15T18:12:52Z"
+                "2026-12-16T06:00:46Z"
               ],
               [
                 "multiqc",
@@ -1242,37 +1242,37 @@
                 "multiqc",
                 "results/cutadapt/S1.trimmed.cutadapt.log",
                 "704 B",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:56:06Z"
               ],
               [
                 "multiqc",
                 "results/cutadapt/S2.trimmed.cutadapt.log",
                 "704 B",
-                "2026-12-15T18:10:20Z"
+                "2026-12-16T05:55:36Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S1_1_fastqc.zip",
                 "416.3 KiB",
-                "2026-12-15T18:10:23Z"
+                "2026-12-16T05:56:08Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S1_2_fastqc.zip",
                 "424.4 KiB",
-                "2026-12-15T18:10:23Z"
+                "2026-12-16T05:56:08Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S2_1_fastqc.zip",
                 "426.7 KiB",
-                "2026-12-15T18:10:23Z"
+                "2026-12-16T05:55:39Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S2_2_fastqc.zip",
                 "446.9 KiB",
-                "2026-12-15T18:10:23Z"
+                "2026-12-16T05:55:39Z"
               ],
               [
                 "rename_raw_data_files_cohort_S1",
@@ -1302,13 +1302,13 @@
                 "trunclen_fw",
                 "intermediates/dada2/QC/FW_qual_stats.tsv",
                 "2.8 KiB",
-                "2026-12-15T18:10:47Z"
+                "2026-12-16T05:56:48Z"
               ],
               [
                 "trunclen_rv",
                 "intermediates/dada2/QC/RV_qual_stats.tsv",
                 "2.8 KiB",
-                "2026-12-15T18:10:46Z"
+                "2026-12-16T05:57:20Z"
               ]
             ]
           },
@@ -1339,7 +1339,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Platform",
@@ -1876,7 +1876,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Workflow File",
