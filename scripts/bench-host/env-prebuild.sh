@@ -23,6 +23,8 @@ set -u
 BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
 RUNS_ROOT="${RUNS_ROOT:-$BENCH_HOME/runs}"
 ENGINE="${BENCH_ENGINE_BIN:-$BENCH_HOME/engine/oxo-flow}"
+# shellcheck source=scripts/bench-host/env-specs.sh
+. "$(dirname "$0")/env-specs.sh"
 LOG_DIR="$BENCH_HOME/var/log"
 LOG="$LOG_DIR/env-prebuild.log"
 DRY=0
@@ -88,9 +90,14 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
   else continue; fi
 
   if [ "$DRY" = 1 ]; then log "+ stage envs for $repo ($WF)"; continue; fi
-  for spec in "$dest"/envs/*.yaml "$dest"/envs/*.yml "$dest"/pixi.toml; do
+  if ! spec_list="$(env_spec_list "$BENCH_HOME" "$repo" "$dest")"; then
+    log "WARN invalid env allowlist: $repo (etc/profiles/$repo.envs)"
+    continue
+  fi
+  while IFS= read -r rel; do
+    [ -n "$rel" ] || continue
+    spec="$dest/$rel"
     [ -f "$spec" ] || continue
-    rel="${spec#"$dest"/}"
     stem=$(basename "$spec"); stem=${stem%.*}
     hash8=$(sha256sum "$spec" | cut -c1-8)
     marker="$repo/$rel $hash8"
@@ -151,7 +158,7 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
       conda env remove -n "$stem-$hash8" >/dev/null 2>&1 9>&- || true
       log "WARN env build failed: $repo $rel"
     fi
-  done
+  done <<<"$spec_list"
   if timeout 120 bash -c "cd '$dest' && '$ENGINE' env check '$WF' >/dev/null 2>&1" 9>&-; then
     READY=$((READY + 1))
   else
