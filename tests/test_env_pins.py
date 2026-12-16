@@ -10,6 +10,8 @@ from __future__ import annotations
 import importlib.util
 import pathlib
 
+import pytest
+
 _spec_path = pathlib.Path(__file__).resolve().parents[1] / (
     "scripts/bench-host/check_env_pins.py"
 )
@@ -134,22 +136,37 @@ PIN_MATRIX = [
     ("1.4.4-0", "1.4.4.1", False),
     ("1.4.4-0", "1.4.4-01", False),
     ("1.4.4-0", "1.4.4.0", True),
+    ("1.4.4-0", "1.4.4-0.1", True),
+    ("1.4.4-0", "1.4.4.0.1", True),
     ("1.0-rc1", "1.0-rc1", True),
+    ("1.0-rc1", "1.0rc1", False),
+    ("1.0-rc1", "1.0.rc1", True),
+    ("1.0-rc1", "1.0-rc1.1", True),
     ("1.0-rc1", "1.0-rc2", False),
     ("1.0-rc1", "1.0.5", False),
     ("2020-01-01", "2020-01-01", True),
     ("2020-01-01", "2020.05.05", False),
+    ("1.0+abc", "1.0abc", False),
+    ("1.0+abc", "1.0+abc", True),
     ("1.17", "1.17", True),
     ("1.17", "1.17.1", True),
     ("1.17", "1.170", False),
     ("==1.17", "1.17", True),
     ("==1.17", "1.17.1", False),
     ("==1.17", "1.16", False),
+    ("==abc", "abc", True),
+    ("==abc", "1.0", False),
+    ("==v1.0", "v1.0", True),
+    ("==v1.0", "1.0", False),
     ("1.0.*", "1.0.5", True),
     ("1.0.*", "1.4.4", False),
     ("1.0.0.*", "1.0", True),
     ("1.0.0.*", "1.0.5", False),
     ("2.2.63", "2.2_63", True),
+    # invalid specs must fail closed
+    ("1.**", "1.2", False),
+    ("1.0!!!", "1.0.5", False),
+    ("1.0..2", "1.0.2", False),
 ]
 
 
@@ -236,6 +253,18 @@ def test_exact_and_fallback_verify_env(tmp_path, monkeypatch):
             (env / "conda-meta" / f"python-{wrong}-0.json").write_text(
                 f'{{"name": "python", "version": "{wrong}"}}')
             assert check_env_pins.verify(env, sp) is False, wrong
+
+
+def test_alleleome_and_alpha_exact_pin_parsing():
+    spec = ("name: alleleome\n"
+            "dependencies:\n"
+            "  - python==3.11\n"
+            "  - mafft==7.505\n"
+            "  - blast==2.14.0\n"
+            "  - bioconda::tool==abc\n")
+    assert check_env_pins.parse_pins(spec) == {
+        "python": "==3.11", "mafft": "==7.505",
+        "blast": "==2.14.0", "tool": "==abc"}
 
 
 def test_spec_env_name_mirrors_engine_rules(tmp_path):

@@ -11,6 +11,7 @@ import json
 import pathlib
 import re
 import sys
+from itertools import zip_longest
 
 # Lazy conda import: --env-name (called twice per spec by env-prebuild)
 # must stay cheap; only verify() needs VersionSpec. None = not loaded yet,
@@ -35,57 +36,134 @@ def _norm_version(v: str) -> str:
     return v.replace("_", ".").lower()
 
 
-def _vkey(v: str) -> list:
-    """Version components in conda-ish order: digit runs as ints, letter
-    runs as lowercase strings; separators (. _ -) split components."""
-    return [int(t) if t.isdigit() else t
-            for t in re.findall(r"[0-9]+|[a-z]+", _norm_version(v))]
+_VERSION_CHECK_RE = re.compile(r"^[\*\.\+!_0-9a-z]+$")
+_VERSION_SPLIT_RE = re.compile(r"([0-9]+|[*]+|[^0-9*]+)")
 
 
-def _strip_zeros(k: list) -> list:
-    while k and k[-1] == 0:
-        k.pop()
-    return k
+class _InvalidVersion(ValueError):
+    pass
 
 
-def _vkey_eq(a: list, b: list) -> bool:
-    return _strip_zeros(list(a)) == _strip_zeros(list(b))
+class _VOrder:
+    """Minimal conda VersionOrder-compatible key for the conda-less
+    fallback (component splitting, trailing-zero fill, dash->underscore
+    normalization, startswith semantics; follows conda's BSD version
+    ordering rules)."""
+
+    def __init__(self, vstr: str):
+        version = vstr.strip().lower()
+        if not version:
+            raise _InvalidVersion(vstr)
+        if not _VERSION_CHECK_RE.match(version):
+            if "-" in version and "_" not in version:
+                version = version.replace("-", "_")
+                if not _VERSION_CHECK_RE.match(version):
+                    raise _InvalidVersion(vstr)
+            else:
+                raise _InvalidVersion(vstr)
+        parts = version.split("!")
+        if len(parts) == 1:
+            epoch = ["0"]
+        elif len(parts) == 2:
+            if not parts[0].isdigit():
+                raise _InvalidVersion(vstr)
+            epoch = [parts[0]]
+        else:
+            raise _InvalidVersion(vstr)
+        parts = parts[-1].split("+")
+        if len(parts) == 1:
+            self.local = []
+        elif len(parts) == 2:
+            self.local = parts[1].replace("_", ".").split(".")
+        else:
+            raise _InvalidVersion(vstr)
+        if parts[0] == "":
+            raise _InvalidVersion(vstr)
+        if parts[0][-1] == "_":
+            sv = parts[0][:-1].replace("_", ".").split(".")
+            sv[-1] += "_"
+        else:
+            sv = parts[0].replace("_", ".").split(".")
+        self.version = epoch + sv
+        for v in (self.version, self.local):
+            for k in range(len(v)):
+                c = _VERSION_SPLIT_RE.findall(v[k])
+                if not c:
+                    raise _InvalidVersion(vstr)
+                for j in range(len(c)):
+                    if c[j].isdigit():
+                        c[j] = int(c[j])
+                    elif c[j] == "post":
+                        c[j] = float("inf")
+                    elif c[j] == "dev":
+                        c[j] = "DEV"
+                if v[k][0].isdigit():
+                    v[k] = c
+                else:
+                    v[k] = [0] + c
+
+    @staticmethod
+    def _eq(t1, t2):
+        for v1, v2 in zip_longest(t1, t2, fillvalue=[]):
+            for c1, c2 in zip_longest(v1, v2, fillvalue=0):
+                if c1 != c2:
+                    return False
+        return True
+
+    def __eq__(self, other):
+        return (isinstance(other, _VOrder)
+                and self._eq(self.version, other.version)
+                and self._eq(self.local, other.local))
+
+    def startswith(self, other):
+        if other.local:
+            if not self._eq(self.version, other.version):
+                return False
+            t1, t2 = self.local, other.local
+        else:
+            t1, t2 = self.version, other.version
+        nt = len(t2) - 1
+        if not self._eq(t1[:nt], t2[:nt]):
+            return False
+        v1 = [] if len(t1) <= nt else t1[nt]
+        v2 = t2[nt]
+        nt = len(v2) - 1
+        if not self._eq([v1[:nt]], [v2[:nt]]):
+            return False
+        c1 = 0 if len(v1) <= nt else v1[nt]
+        c2 = v2[nt]
+        if isinstance(c2, str):
+            return isinstance(c1, str) and c1.startswith(c2)
+        return c1 == c2
 
 
 def _fallback_matches(pin: str, have: str) -> bool:
-    """Conservative conda-compatible fallback when conda is not importable.
-
-    Mirrors VersionOrder/VersionSpec semantics for the forms specs use:
-      - exact ==: VersionOrder equality (trailing zeros ignored);
-      - fuzzy = without '-': VersionOrder equality OR component prefix
-        (1.17 matches 1.17.1, not 1.170);
-      - fuzzy = with '-': conda treats it as a local version (1.4.4-0
-        equals 1.4.4 but does NOT prefix-match 1.4.4.1/1.4.4-01);
-      - wildcard version.*: equality or component prefix without the .*
-        (1.0.* matches 1.0.5; 1.0.0.* matches 1.0 but not 1.0.5).
-    """
+    """Conda VersionSpec-compatible matching when conda is not importable:
+    exact == is VersionOrder equality; fuzzy/wildcard is
+    VersionOrder(have).startswith(VersionOrder(pin)) (conda's operator_match
+    direction), with invalid specs and malformed wildcards failing closed."""
     p = pin.strip().lower()
     h = have.strip().lower()
     exact = p.startswith("==")
     body = p[2:] if exact else p
     if not body:
         return True
-    wildcard = body.endswith("*")
-    if wildcard:
-        body = body[:-1].rstrip(".")
-    pkey = _vkey(body)
-    hkey = _vkey(h)
-    if not pkey or not hkey:
+    try:
+        ho = _VOrder(h)
+        if exact:
+            return ho == _VOrder(body)
+        if body == "*":
+            return True
+        if body.endswith("*"):
+            if body.count("*") > 1:
+                return False
+            base = body[:-2] if body.endswith(".*") else body[:-1].rstrip(".")
+            if not base:
+                return False
+            return ho.startswith(_VOrder(base))
+        return ho.startswith(_VOrder(body))
+    except _InvalidVersion:
         return False
-    if wildcard:
-        return _vkey_eq(pkey, hkey) or (
-            len(pkey) <= len(hkey) and pkey == hkey[: len(pkey)]
-        )
-    if exact or "-" in body:
-        return _vkey_eq(pkey, hkey)
-    return _vkey_eq(pkey, hkey) or (
-        len(pkey) <= len(hkey) and pkey == hkey[: len(pkey)]
-    )
 
 
 def _version_matches(pin: str, have: str) -> bool:
@@ -151,7 +229,7 @@ def parse_pins(spec_text: str) -> dict[str, str]:
             # stripped) is fuzzy. Versions keep '-' verbatim: 1.4.4-0,
             # 1.0-rc1, 2020-01-01 are valid conda version strings.
             r"-\s*(?:[A-Za-z0-9_.-]+::)?([A-Za-z0-9_.-]+)\s*"
-            r"(?:(==|=)\s*([0-9][^= \t#]*))?",
+            r"(?:(==|=)\s*([0-9A-Za-z*][^= \t#]*))?",
             item,
         )
         if m and m.group(1) and m.group(1).lower() != "pip":
