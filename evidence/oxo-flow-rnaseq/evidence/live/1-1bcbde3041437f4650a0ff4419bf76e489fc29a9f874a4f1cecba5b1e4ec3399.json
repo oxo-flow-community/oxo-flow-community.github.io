@@ -3,11 +3,11 @@
   "surface_version": 1,
   "surface_hash": "sha256:1bcbde3041437f4650a0ff4419bf76e489fc29a9f874a4f1cecba5b1e4ec3399",
   "commit": "bfa76cb48533042a12f925f2da792e24b3571973",
-  "engine": "0.35.1",
+  "engine": "0.36.0",
   "date": "2026-12-16",
   "fixture": "test/fixtures",
   "exit": 0,
   "report_path": "evidence/live/1-1bcbde3041437f4650a0ff4419bf76e489fc29a9f874a4f1cecba5b1e4ec3399.report.json",
-  "report_sha256": "cce1b9dfdfe2e77fc113cbb60e898c1646e68e92494d5ade74932ef4a67e3176",
+  "report_sha256": "c597b06d0a8956b7f288b2911107f90009bd5ecfba2d32385244bcb5310e5be9",
   "operator": "oxo-bench-fleet"
 }
