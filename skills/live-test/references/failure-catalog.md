@@ -860,3 +860,93 @@ preceded the wildcard-when support the port documents (README: >= 0.15.0).
 **Fix**: engine #199 (unbound -> false + per-instance metadata injection);
 ports must state the engine floor.
 *Example*: auto-sra single_live round 1-3 (0.13.1/0.14.1) vs round 4+ (0.15.0).
+
+## 2026-12-16 rerun-safety and cluster sweep (engine 0.35.1→0.36.0)
+
+These classes surfaced while re-verifying the green catalog under `--rerun`.
+They generalize beyond the example repos.
+
+**Symptom**: VEP fails `Stats file ... already exists` on a re-run.
+**Root cause**: VEP refuses an existing `--stats_file`; the rule shell also
+lacked strict cleanup, so the failed command's status was masked.
+**Fix**: remove stale VEP outputs at rule start + `--force_overwrite` +
+`set -euo pipefail`; add argv/AST guard tests.
+*Example*: oxo-flow-varlociraptor #29.
+
+**Symptom**: Manta config fails `Run directory already contains workflow
+script file .../runWorkflow.py`.
+**Root cause**: config-only rules reuse a pair-scoped `runDir` left from the
+previous run.
+**Fix**: clear the pair-scoped runDir before every config rule.
+*Example*: oxo-flow-clindet #28.
+
+**Symptom**: rMATS post step uses read length 150 while prep now says 75.
+**Root cause**: sample-scoped temp dir plus output dir survive a rerun and are
+reused; changing fixture length does not invalidate them.
+**Fix**: clear sample-scoped tmp + output dirs before rMATS (same for
+SPLAdder, voila, MAJIQ outputs).
+*Example*: oxo-flow-tcasia #6.
+
+**Symptom**: publish step nests new output inside the old directory
+(`mv .../multiqc_report_data .../publish/multiqc_report_data/data`), or
+MultiQC crashes on stale report files.
+**Root cause**: rule-scoped publish directory not cleared on rerun.
+**Fix**: idempotent publish — clear stale html/data/plots (including nested
+debris) before regenerating; guard zero-denominator branches.
+*Example*: oxo-flow-rnaseq #39.
+
+**Symptom**: intermittent missing/wrong output when parallel rules share
+`tmp.txt`, `--TMP_DIR`, or the repo working directory.
+**Root cause**: shared scratch path; a tool's implicit sidecar lands in a
+symlinked shared input directory and races.
+**Fix**: per-rule/per-instance `mktemp -d "${TMPDIR:-/tmp}/<rule>.XXXXXX"` +
+`EXIT` trap; explicit tool output dirs (`--outdir`, `-T`), validate and `mv`
+into the declared path; never write beside inputs.
+*Example*: oxo-flow-chipseq #19, oxo-flow-methylseq #19, oxo-flow-circrna #16.
+
+**Symptom**: under `set -euo pipefail`, a previously fine rule fails with
+`ln: failed to create symbolic link ... File exists`.
+**Root cause**: `[ ! -f link ] && ln -s src link` is a race under `set -e`
+when two instances create the same link concurrently.
+**Fix**: `if [ ! -e link ]; then ln -s src link 2>/dev/null || true; fi`
+then a fail-closed `[ -f link ] || exit 1` check.
+*Example*: oxo-flow-atacseq #14.
+
+**Symptom**: strictness turns a silent pass into a real tool failure, e.g.
+GATK FilterVariantTranches `Neither SNP nor indel resource contains variants
+overlapping input`, or MultiQC deeptools `could not convert string to float`.
+**Root cause**: `touch`/`tee`/`|| true` had been masking the tool's non-zero
+exit; the fixture/config also disagreed with the tool's real requirement.
+**Fix**: fix the fixture/config (overlapping VQSR resource VCF; narrow a raw
+glob to `*plotFingerprint.raw.txt`) and remove the mask, validating with a
+real tool probe.
+*Example*: oxo-flow-sarek #31, oxo-flow-atacseq #15.
+
+**Symptom**: unpinned `pip install git+https://...@branch` changes behavior
+between environment builds.
+**Root cause**: a moving ref; the env content hash stays the same only if the
+spec string stays the same.
+**Fix**: pin commits/tags; the spec hash changes and env-prebuild builds the
+new content-addressed env.
+*Example*: oxo-flow-tcasia #5, oxo-flow-enrichment #16.
+
+**Symptom**: on a shared cluster, all bench jobs sit `PD (Priority)` with
+`MIN_MEMORY 84G` while the nodes show little free memory.
+**Root cause**: the scheduler profile's `--mem` default is appended after
+per-rule directives (last flag wins), and existing per-checkout profile files
+are generated only when absent, so lowering the host default alone does not
+change already-materialized profiles.
+**Fix**: lower `BENCH_SLURM_DEFAULT_MEM`, update existing
+`runs/repos/*/profiles/bench-slurm.toml`, keep walltime modest, cancel only
+own pending jobs and let autolaunch retry (launch record has no newer
+verdict).
+*Example*: engine 0.36.0 re-verification wave, 2026-12-16.
+
+**Symptom**: after a host engine upgrade, `publish-evidence` skips every repo
+with `engine log version 0.35.1 != BENCH_ENGINE_VERSION 0.36.0`.
+**Root cause**: evidence is bound to the engine version; old-engine logs are
+not current for the new host.
+**Fix**: none needed — autolaunch requeues all repos on engine change
+(`launch:engine-changed`) and the fresh passes republish. Environments do not
+rebuild on engine change (prebuild keys on spec content).
+*Example*: engine 0.36.0 upgrade, 2026-12-16.

@@ -107,6 +107,19 @@ embed resource-sized flags use the effective pair:
 These are the semantics-preserving fixes: the workflow still declares
 its upstream labels, only the *tool-facing* numbers adapt.
 
+**Scheduled clusters.** When the engine submits one job per rule to a batch
+scheduler (for example the `slurm` backend), let the scheduler enforce
+per-rule resources instead of clamping threads. Keep fixture jobs small in
+memory and walltime so they backfill around production workloads: a job
+asking for more memory than the busy nodes have free, or for a walltime
+longer than the backfill window, sits pending while smaller jobs start.
+Know which layer sets the job limit: a scheduler profile's default memory
+passed as an extra argument can be appended after per-rule directives (last
+flag wins) and override declarations, and per-checkout profile files
+generated "when absent" do not pick up host configuration changes — update
+them with the configuration. Under contention, stop your own pending runs
+and cancel your own jobs cleanly; never disturb other users' work.
+
 ## Gated contracts
 
 Some pipelines legitimately require data no repository can ship.
@@ -200,6 +213,74 @@ Recurring failure classes, each with its live symptom, root cause and
 fix pattern, live in the [failure catalog](https://github.com/oxo-flow-community/oxo-flow-community.github.io/blob/main/skills/live-test/references/failure-catalog.md)
 — consult it before debugging from scratch.
 
+## Rerun safety
+
+The fleet always runs the full graph with `--rerun` (see
+[Bench heartbeat](#bench-heartbeat)); a live test must therefore survive a
+dirty work directory and give the same verdict twice. A cached "nothing to
+do" green is not a live test. Rerun-only failures recur in four shapes:
+
+- **Tools that refuse to overwrite** — VEP refuses an existing
+  `--stats_file`, Manta/Strelka config rules refuse an existing run
+  directory, rMATS reuses a stale temp prefix from an earlier run,
+  `gzip`/`pigz` refuse an existing `.gz`, `bcftools index` writes only with
+  `-f`, and MultiQC reuses a report directory. Remove the rule's stale
+  output at the start of the rule **and** pass the tool's overwrite flag
+  (`--force_overwrite`, `-f`, `--force`, `--overwrite-output`); either
+  alone is fragile.
+- **Stale publish directories** — a rule that regenerates into a directory
+  which already exists nests the new tree inside the old one
+  (`mv new old` → `old/new`) or leaves inactive files behind for the next
+  consumer. Clear the rule-scoped output directory before publishing, not
+  only the files you expect.
+- **Stale tool scratch** — temp/prep directories keyed only by sample name
+  keep settings from an earlier run (a read-length change in the config is
+  ignored because the temp metadata still says the old value). Clear the
+  tool's scratch before it validates or reuses it.
+- **Stale derived files inside a directory input** — consumers read every
+  file matched by a pattern; old-format files left by earlier runs break
+  them. Constrain the glob or clean the producer's output.
+
+Guard the fixes in `test/` with static checks (shell/AST assertions that
+the cleanup or overwrite flag is present) and include a mutation self-test
+that reverts the fix and expects the check to fail — a check satisfied by a
+docstring or an unrelated line is worse than none.
+
+## Isolation and strict shells
+
+Live runs execute rules in parallel and reruns reuse the work directory;
+both expose shared state.
+
+- **Private scratch per rule instance.** Create a unique directory with
+  `mktemp -d "${TMPDIR:-/tmp}/<rule>.<instance>.XXXXXX"`, trap its removal
+  on `EXIT`, have the tool write there, then validate and `mv` the declared
+  outputs into place. Never use a fixed `tmp.txt`, a shared `--TMP_DIR`, or
+  another rule's working directory for scratch — including per-sample tools
+  invoked in parallel.
+- **Never write beside a tool's inputs.** Inputs are often symlinks to
+  shared staged references or to another rule's output; a tool's implicit
+  sidecar (an index, a report, FastQC's default `<input>_fastqc/`) lands in
+  that shared directory and races with other instances. Give the tool an
+  explicit output directory (`--outdir`, `-o`, `--out`, `-T`) and move the
+  result into the rule's own declared path.
+- **Make failure impossible to mask.** Put `set -euo pipefail` on every
+  shell, then remove the masking patterns that make a broken rule look
+  green: `touch` placeholders before the command, `tee` inside a pipeline
+  without `pipefail`, `cmd || true`, a trailing `mv`/`rm` whose status
+  hides the failed command, and `[ -f x ] && ...` chains used as guards.
+  Replace them with explicit checks that fail closed, and validate outputs
+  are non-empty where the consumer requires it.
+- **Strictness also exposes races.** Under `set -e`, an idempotent-looking
+  guard such as `[ ! -f link ] && ln -s src link` fails with `EEXIST` when
+  two instances create the same link concurrently. Use
+  `if [ ! -e link ]; then ln -s src link 2>/dev/null || true; fi` followed
+  by a fail-closed `[ -f link ] || exit 1` check, and exercise it
+  concurrently.
+- **Every declared output exists on every branch.** A zero-cell or
+  empty-input branch still has to emit the file its consumers declare (an
+  empty-but-valid table); if that is impossible, the branch must be gated
+  off, not silently skipped.
+
 ## Fix discipline
 
 1. One commit per fix, body citing the live evidence
@@ -254,6 +335,18 @@ equivalent to:
 The token (`BENCH_TOKEN`) is a fine-grained token with `contents:write` on the site
 repository only, and lives in `$BENCH_HOME/etc/bench-token` on the host — never in a
 chat, commit, or workflow file.
+
+**Engine upgrades are re-verification events.** When a new engine release lands,
+install the binary and update `BENCH_ENGINE_VERSION` in `host.env`; the next
+drainer tick sees the engine version differs from each repo's launch record
+and re-runs every non-parked repo with `--rerun`. Launch records carry the
+engine version, so an upgraded host never treats old-engine evidence as
+current: the evidence publisher logs `engine log version <old> !=
+BENCH_ENGINE_VERSION <new>` and skips those repos until a fresh pass publishes
+a new pair. Environments are keyed by environment-spec content, not by engine
+version, so an engine upgrade alone rebuilds no environment. A site-side
+`data/engine-compat.json` pin remains the deliberate exception for a known
+engine-side incompatibility.
 The `/status/` page shows `bench online/offline`, the running lanes, queue length, and
 free disk. The heartbeat is operational state, not evidence: a stale heartbeat is
 displayed as offline, and live evidence comes from the fleet store — the

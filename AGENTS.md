@@ -135,6 +135,10 @@ Diagnose from the **last-run window only** (logs accumulate history and lie):
 | Env naming gap | `EnvironmentLocationNotFound: <name>-<hash8>` | build at the hashed name from the owning spec (env-prebuild v3); never plain-name alias |
 | Reference data | large downloads / air-gapped node | stage under `refdata/<repo>/`, wire via etc/profiles/<repo>.args |
 | Engine lazy setup | env setup attempted despite `--skip-env-setup` on reference paths | stage that env too; report engine behavior |
+| Rerun-only overwrite failure | tool refuses existing output / stale dir nesting under `--rerun` (VEP stats, Manta runDir, rMATS tmp, MultiQC/data dirs) | clear rule-scoped outputs at start + overwrite flags; guard tests (varlociraptor #29, tcasia #6, clindet #28, rnaseq #39) |
+| Masked shell failure | tool works by hand but the rule fails opaquely; `touch`/`tee`/`\|\| true` hides the status | strict `set -euo pipefail` + fail-closed validation; real tool probe before/after (sarek #30/#31, atacseq #14/#15) |
+| Shared scratch race | intermittent wrong/missing output across parallel instances | per-rule/per-sample `mktemp -d` under `${TMPDIR:-/tmp}` + trap; never write beside inputs (chipseq #19, methylseq #19, circrna #16) |
+| Scheduler contention | jobs pending `(Priority)` with the old default memory | lower default mem + update per-repo `profiles/bench-slurm.toml`; cancel own pending jobs; drainer retries no-verdict runs |
 
 Every fix PR: quote the bench error, state the root cause, show
 before/after engine validation (validate + dry-run in a UNIQUE staging dir
@@ -178,6 +182,30 @@ independent review.
 10. **Evidence in workflow repos is noise**: machine-generated evidence
     belongs in fleet infrastructure (the site's `evidence` branch), not in
     upstream repos.
+11. **A live test must survive `--rerun`**: a clean work directory is not
+    guaranteed. Every rule clears its own stale outputs or passes the tool's
+    overwrite flag; stale publish directories cause nested `mv` failures and
+    silent reuse of old files. Cover the fix with a static guard test and a
+    mutation self-test that removing the fix makes the check fail.
+12. **Strictness reveals truth but also races**: convert masked failures to
+    `set -euo pipefail` and fail-closed guards, and validate with the real
+    tool rather than by reading the shell. Strict mode also turns
+    `[ ! -f x ] && ln -s` into an intermittent `EEXIST`; use a guarded
+    idempotent link plus a post-check and test concurrency.
+13. **Isolate scratch, never write beside inputs**: shared cwd / `tmp.txt` /
+    `TMP_DIR` races across parallel rules and instances; per-rule `mktemp -d`
+    + `EXIT` trap, explicit tool output directories, validate and move into
+    the declared path. Inputs may be symlinks into shared staged references.
+14. **Engine upgrades are re-verification events; host defaults hide in
+    per-repo profiles**: bump the binary + `BENCH_ENGINE_VERSION`; autolaunch
+    re-runs every repo, and evidence is bound to the engine version.
+    `ensure_slurm_profile` only writes absent files, so after changing
+    `BENCH_SLURM_*` update existing `runs/repos/*/profiles/bench-slurm.toml`
+    too; under contention lower default memory/walltime and cancel only your
+    own jobs.
+15. **Pins must be immutable**: unpinned VCS pip installs drift between
+    environment builds; pin commits/tags, let the content hash change, and
+    document every override; never alias a hashed env to a plain name.
 
 ## 7. Local checks before pushing (site changes)
 
