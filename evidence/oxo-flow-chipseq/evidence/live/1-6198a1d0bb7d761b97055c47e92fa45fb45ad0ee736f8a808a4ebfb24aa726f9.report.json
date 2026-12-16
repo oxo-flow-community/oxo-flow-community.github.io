@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "chipseq Report",
-  "generated_at": "2026-12-15T17:37:40.124413857Z",
+  "generated_at": "2026-12-16T10:24:44.726868727Z",
   "workflow_name": "chipseq",
   "workflow_version": "2.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "797.5s",
+            "value": "725.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,7 +49,7 @@
           [
             "align::bwa_mem_library_Lb_C1_REP1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -97,7 +97,7 @@
           [
             "align::flagstat_markdup_C1_REP1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -115,7 +115,7 @@
           [
             "align::flagstat_markdup_S1_REP2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -133,13 +133,13 @@
           [
             "align::idxstats_align_library_Lb_S1_REP1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "align::idxstats_align_library_Lb_S1_REP2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -151,7 +151,7 @@
           [
             "align::idxstats_markdup_C1_REP2",
             "success",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -169,13 +169,13 @@
           [
             "align::index_align_library_Lb_C1_REP1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "align::index_align_library_Lb_C1_REP2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -199,67 +199,67 @@
           [
             "align::index_markdup_C1_REP2",
             "success",
-            "6.0s",
+            "2.0s",
             "0"
           ],
           [
             "align::index_markdup_S1_REP1",
             "success",
-            "6.0s",
+            "2.0s",
             "0"
           ],
           [
             "align::index_markdup_S1_REP2",
             "success",
-            "6.0s",
+            "2.0s",
             "0"
           ],
           [
             "align::markduplicates_C1_REP1",
             "success",
-            "25.5s",
+            "21.0s",
             "0"
           ],
           [
             "align::markduplicates_C1_REP2",
             "success",
-            "22.0s",
+            "21.0s",
             "0"
           ],
           [
             "align::markduplicates_S1_REP1",
             "success",
-            "23.0s",
+            "21.0s",
             "0"
           ],
           [
             "align::markduplicates_S1_REP2",
             "success",
-            "23.0s",
+            "21.0s",
             "0"
           ],
           [
             "align::mergesamfiles_C1_REP1",
             "success",
-            "8.0s",
+            "9.0s",
             "0"
           ],
           [
             "align::mergesamfiles_C1_REP2",
             "success",
-            "8.0s",
+            "9.0s",
             "0"
           ],
           [
             "align::mergesamfiles_S1_REP1",
             "success",
-            "8.0s",
+            "9.0s",
             "0"
           ],
           [
             "align::mergesamfiles_S1_REP2",
             "success",
-            "7.0s",
+            "9.0s",
             "0"
           ],
           [
@@ -367,19 +367,19 @@
           [
             "consensus::homer_annotate_consensus",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "consensus::macs3_consensus",
             "success",
-            "7.0s",
+            "4.0s",
             "0"
           ],
           [
             "consensus::subread_featurecounts",
             "success",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -391,7 +391,7 @@
           [
             "filter::bam_remove_orphans_C1_REP2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -403,13 +403,13 @@
           [
             "filter::bam_remove_orphans_S1_REP2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "filter::bamtools_filter_C1_REP1",
             "success",
-            "2.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -427,25 +427,25 @@
           [
             "filter::bamtools_filter_S1_REP2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "filter::flagstat_filter_C1_REP1",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "filter::flagstat_filter_C1_REP2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "filter::flagstat_filter_S1_REP1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -457,25 +457,25 @@
           [
             "filter::idxstats_filter_C1_REP1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "filter::idxstats_filter_C1_REP2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "filter::idxstats_filter_S1_REP1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "filter::idxstats_filter_S1_REP2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -505,25 +505,25 @@
           [
             "filter::multiqc_custom_phantompeakqualtools_C1_REP1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "filter::multiqc_custom_phantompeakqualtools_C1_REP2",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "filter::multiqc_custom_phantompeakqualtools_S1_REP1",
             "success",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
             "filter::multiqc_custom_phantompeakqualtools_S1_REP2",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -535,13 +535,13 @@
           [
             "filter::phantompeakqualtools_C1_REP2",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "filter::phantompeakqualtools_S1_REP1",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -553,25 +553,25 @@
           [
             "filter::picard_collectmultiplemetrics_C1_REP1",
             "success",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
             "filter::picard_collectmultiplemetrics_C1_REP2",
             "success",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
             "filter::picard_collectmultiplemetrics_S1_REP1",
             "success",
-            "9.0s",
+            "6.0s",
             "0"
           ],
           [
             "filter::picard_collectmultiplemetrics_S1_REP2",
             "success",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -583,19 +583,19 @@
           [
             "filter::preseq_C1_REP2",
             "success",
-            "6.0s",
+            "2.0s",
             "0"
           ],
           [
             "filter::preseq_S1_REP1",
             "success",
-            "6.0s",
+            "2.0s",
             "0"
           ],
           [
             "filter::preseq_S1_REP2",
             "success",
-            "6.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -619,31 +619,31 @@
           [
             "filter::sort_filter_S1_REP2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "filter::sort_name_C1_REP1",
             "success",
-            "5.0s",
+            "2.0s",
             "0"
           ],
           [
             "filter::sort_name_C1_REP2",
             "success",
-            "5.0s",
+            "2.0s",
             "0"
           ],
           [
             "filter::sort_name_S1_REP1",
             "success",
-            "5.0s",
+            "2.0s",
             "0"
           ],
           [
             "filter::sort_name_S1_REP2",
             "success",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -679,25 +679,25 @@
           [
             "peaks::frip_score_S1_REP2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "peaks::homer_annotatepeaks_S1_REP1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "peaks::homer_annotatepeaks_S1_REP2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "peaks::macs3_callpeak_S1_REP1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -709,13 +709,13 @@
           [
             "peaks::multiqc_custom_peaks_S1_REP1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "peaks::multiqc_custom_peaks_S1_REP2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -727,19 +727,19 @@
           [
             "peaks::plot_macs3_qc",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "qc::fastqc_C1_REP1",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "qc::fastqc_C1_REP2",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -757,31 +757,31 @@
           [
             "qc::trimgalore_C1_REP1",
             "success",
-            "11.0s",
+            "9.0s",
             "0"
           ],
           [
             "qc::trimgalore_C1_REP2",
             "success",
-            "11.0s",
+            "9.0s",
             "0"
           ],
           [
             "qc::trimgalore_S1_REP1",
             "success",
-            "11.0s",
+            "9.0s",
             "0"
           ],
           [
             "qc::trimgalore_S1_REP2",
             "success",
-            "11.0s",
+            "9.0s",
             "0"
           ],
           [
             "report::igv",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -793,25 +793,25 @@
           [
             "report::multiqc_workflow_summary",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "tracks::bedtools_genomecov_C1_REP1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "tracks::bedtools_genomecov_C1_REP2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "tracks::bedtools_genomecov_S1_REP1",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -823,19 +823,19 @@
           [
             "tracks::deeptools_computematrix_C1_REP1",
             "success",
-            "7.0s",
+            "3.0s",
             "0"
           ],
           [
             "tracks::deeptools_computematrix_C1_REP2",
             "success",
-            "7.0s",
+            "3.0s",
             "0"
           ],
           [
             "tracks::deeptools_computematrix_S1_REP1",
             "success",
-            "7.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -847,13 +847,13 @@
           [
             "tracks::deeptools_plotfingerprint_S1_REP1",
             "success",
-            "29.0s",
+            "30.0s",
             "0"
           ],
           [
             "tracks::deeptools_plotfingerprint_S1_REP2",
             "success",
-            "34.0s",
+            "29.0s",
             "0"
           ],
           [
@@ -865,7 +865,7 @@
           [
             "tracks::deeptools_plotheatmap_C1_REP2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -883,7 +883,7 @@
           [
             "tracks::deeptools_plotprofile_C1_REP1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -895,7 +895,7 @@
           [
             "tracks::deeptools_plotprofile_S1_REP1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -907,7 +907,7 @@
           [
             "tracks::khmer",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -925,7 +925,7 @@
           [
             "tracks::ucsc_bedgraphtobigwig_S1_REP1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -1013,7 +1013,7 @@
         "rows": [
           [
             "align::bwa_mem_library_Lb_C1_REP1",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -1022,7 +1022,7 @@
             "align::bwa_mem_library_Lb_C1_REP2",
             "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -1049,7 +1049,7 @@
           [
             "align::flagstat_align_library_Lb_C1_REP2",
             "2.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -1069,28 +1069,28 @@
           ],
           [
             "align::flagstat_markdup_C1_REP1",
-            "3.00s",
-            "3MB",
+            "2.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "align::flagstat_markdup_C1_REP2",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "align::flagstat_markdup_S1_REP1",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "align::flagstat_markdup_S1_REP2",
-            "2.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
@@ -1111,14 +1111,14 @@
           ],
           [
             "align::idxstats_align_library_Lb_S1_REP1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "align::idxstats_align_library_Lb_S1_REP2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1127,12 +1127,12 @@
             "align::idxstats_markdup_C1_REP1",
             "3.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "align::idxstats_markdup_C1_REP2",
-            "3.00s",
+            "5.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1153,14 +1153,14 @@
           ],
           [
             "align::index_align_library_Lb_C1_REP1",
-            "3.00s",
+            "2.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "align::index_align_library_Lb_C1_REP2",
-            "3.00s",
+            "2.00s",
             "3MB",
             "2.0s",
             "0"
@@ -1188,79 +1188,79 @@
           ],
           [
             "align::index_markdup_C1_REP2",
-            "6.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "align::index_markdup_S1_REP1",
-            "6.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "align::index_markdup_S1_REP2",
-            "6.00s",
-            "3MB",
+            "2.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "align::markduplicates_C1_REP1",
-            "25.54s",
-            "-",
-            "-",
+            "21.00s",
+            "1MB",
+            "20.0s",
             "0"
           ],
           [
             "align::markduplicates_C1_REP2",
-            "22.00s",
+            "21.00s",
             "1MB",
             "20.0s",
             "0"
           ],
           [
             "align::markduplicates_S1_REP1",
-            "23.00s",
+            "21.00s",
             "1MB",
-            "20.0s",
+            "21.0s",
             "0"
           ],
           [
             "align::markduplicates_S1_REP2",
-            "23.00s",
+            "21.00s",
             "1MB",
-            "20.0s",
+            "21.0s",
             "0"
           ],
           [
             "align::mergesamfiles_C1_REP1",
-            "8.00s",
+            "9.00s",
             "1MB",
             "8.0s",
             "0"
           ],
           [
             "align::mergesamfiles_C1_REP2",
-            "8.00s",
+            "9.00s",
             "1MB",
-            "7.0s",
+            "8.0s",
             "0"
           ],
           [
             "align::mergesamfiles_S1_REP1",
-            "8.00s",
+            "9.00s",
             "1MB",
-            "7.0s",
+            "8.0s",
             "0"
           ],
           [
             "align::mergesamfiles_S1_REP2",
-            "7.00s",
+            "9.00s",
             "1MB",
-            "5.0s",
+            "8.0s",
             "0"
           ],
           [
@@ -1322,7 +1322,7 @@
           [
             "align::stats_align_library_Lb_C1_REP1",
             "2.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -1357,7 +1357,7 @@
           [
             "align::stats_markdup_C1_REP2",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -1371,14 +1371,14 @@
           [
             "align::stats_markdup_S1_REP2",
             "2.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
           [
             "consensus::annotate_boolean_peaks",
             "3.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -1391,7 +1391,7 @@
           ],
           [
             "consensus::homer_annotate_consensus",
-            "5.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1405,9 +1405,9 @@
           ],
           [
             "consensus::macs3_consensus",
-            "7.00s",
+            "4.00s",
             "1MB",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -1419,8 +1419,8 @@
           ],
           [
             "consensus::subread_featurecounts",
-            "4.00s",
-            "1MB",
+            "2.00s",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -1440,8 +1440,8 @@
           ],
           [
             "filter::bam_remove_orphans_C1_REP2",
-            "3.00s",
-            "1MB",
+            "2.00s",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -1454,14 +1454,14 @@
           ],
           [
             "filter::bam_remove_orphans_S1_REP2",
-            "2.00s",
-            "1MB",
+            "3.00s",
+            "3MB",
             "2.0s",
             "0"
           ],
           [
             "filter::bamtools_filter_C1_REP1",
-            "2.00s",
+            "5.00s",
             "1MB",
             "2.0s",
             "0"
@@ -1482,28 +1482,28 @@
           ],
           [
             "filter::bamtools_filter_S1_REP2",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "filter::flagstat_filter_C1_REP1",
-            "2.00s",
+            "4.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "filter::flagstat_filter_C1_REP2",
-            "2.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "filter::flagstat_filter_S1_REP1",
-            "2.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
@@ -1511,36 +1511,36 @@
           [
             "filter::flagstat_filter_S1_REP2",
             "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "filter::idxstats_filter_C1_REP1",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
-            "filter::idxstats_filter_C1_REP1",
-            "3.00s",
+            "filter::idxstats_filter_C1_REP2",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
-            "filter::idxstats_filter_C1_REP2",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
             "filter::idxstats_filter_S1_REP1",
-            "3.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "filter::idxstats_filter_S1_REP2",
-            "3.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -1573,30 +1573,30 @@
           ],
           [
             "filter::multiqc_custom_phantompeakqualtools_C1_REP1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "filter::multiqc_custom_phantompeakqualtools_C1_REP2",
-            "5.00s",
+            "4.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filter::multiqc_custom_phantompeakqualtools_S1_REP1",
-            "5.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filter::multiqc_custom_phantompeakqualtools_S1_REP2",
-            "4.00s",
+            "5.00s",
             "1MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -1608,15 +1608,15 @@
           ],
           [
             "filter::phantompeakqualtools_C1_REP2",
-            "5.00s",
+            "6.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "filter::phantompeakqualtools_S1_REP1",
-            "5.00s",
-            "1MB",
+            "6.00s",
+            "3MB",
             "4.0s",
             "0"
           ],
@@ -1629,29 +1629,29 @@
           ],
           [
             "filter::picard_collectmultiplemetrics_C1_REP1",
-            "9.00s",
-            "1MB",
-            "13.0s",
+            "7.00s",
+            "3MB",
+            "12.0s",
             "0"
           ],
           [
             "filter::picard_collectmultiplemetrics_C1_REP2",
-            "9.00s",
-            "1MB",
-            "13.0s",
+            "7.00s",
+            "3MB",
+            "12.0s",
             "0"
           ],
           [
             "filter::picard_collectmultiplemetrics_S1_REP1",
-            "9.00s",
+            "6.00s",
             "1MB",
             "12.0s",
             "0"
           ],
           [
             "filter::picard_collectmultiplemetrics_S1_REP2",
-            "9.00s",
-            "1MB",
+            "7.00s",
+            "3MB",
             "12.0s",
             "0"
           ],
@@ -1664,21 +1664,21 @@
           ],
           [
             "filter::preseq_C1_REP2",
-            "6.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "filter::preseq_S1_REP1",
-            "6.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "filter::preseq_S1_REP2",
-            "6.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -1693,7 +1693,7 @@
           [
             "filter::sort_filter_C1_REP2",
             "2.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -1706,36 +1706,36 @@
           ],
           [
             "filter::sort_filter_S1_REP2",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "filter::sort_name_C1_REP1",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "filter::sort_name_C1_REP2",
             "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
-            "filter::sort_name_C1_REP1",
-            "5.00s",
-            "1MB",
-            "2.0s",
-            "0"
-          ],
-          [
-            "filter::sort_name_C1_REP2",
-            "5.00s",
-            "1MB",
-            "2.0s",
-            "0"
-          ],
-          [
             "filter::sort_name_S1_REP1",
-            "5.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "filter::sort_name_S1_REP2",
-            "5.00s",
-            "1MB",
+            "3.00s",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -1756,7 +1756,7 @@
           [
             "filter::stats_filter_S1_REP1",
             "2.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -1776,49 +1776,49 @@
           ],
           [
             "peaks::frip_score_S1_REP2",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "peaks::homer_annotatepeaks_S1_REP1",
-            "4.00s",
-            "3MB",
+            "3.00s",
+            "1MB",
             "3.0s",
             "0"
           ],
           [
             "peaks::homer_annotatepeaks_S1_REP2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "peaks::macs3_callpeak_S1_REP1",
-            "4.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "peaks::macs3_callpeak_S1_REP2",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "peaks::multiqc_custom_peaks_S1_REP1",
             "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
-            "peaks::multiqc_custom_peaks_S1_REP2",
+            "peaks::macs3_callpeak_S1_REP2",
             "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "peaks::multiqc_custom_peaks_S1_REP1",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "peaks::multiqc_custom_peaks_S1_REP2",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1827,27 +1827,27 @@
             "peaks::plot_homer_annotatepeaks",
             "6.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "peaks::plot_macs3_qc",
-            "6.00s",
+            "7.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "qc::fastqc_C1_REP1",
-            "5.00s",
-            "1MB",
+            "4.00s",
+            "3MB",
             "6.0s",
             "0"
           ],
           [
             "qc::fastqc_C1_REP2",
-            "5.00s",
-            "3MB",
+            "4.00s",
+            "1MB",
             "6.0s",
             "0"
           ],
@@ -1862,40 +1862,40 @@
             "qc::fastqc_S1_REP2",
             "5.00s",
             "1MB",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "qc::trimgalore_C1_REP1",
-            "11.00s",
+            "9.00s",
             "1MB",
-            "10.0s",
+            "11.0s",
             "0"
           ],
           [
             "qc::trimgalore_C1_REP2",
-            "11.00s",
+            "9.00s",
             "1MB",
             "11.0s",
             "0"
           ],
           [
             "qc::trimgalore_S1_REP1",
-            "11.00s",
+            "9.00s",
             "1MB",
             "11.0s",
             "0"
           ],
           [
             "qc::trimgalore_S1_REP2",
-            "11.00s",
+            "9.00s",
             "1MB",
-            "9.0s",
+            "11.0s",
             "0"
           ],
           [
             "report::igv",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -1910,36 +1910,36 @@
           [
             "report::multiqc",
             "68.00s",
-            "712MB",
-            "59.0s",
+            "715MB",
+            "58.0s",
             "0"
           ],
           [
             "report::multiqc_workflow_summary",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "tracks::bedtools_genomecov_C1_REP1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "tracks::bedtools_genomecov_C1_REP2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "tracks::bedtools_genomecov_S1_REP1",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -1951,23 +1951,23 @@
           ],
           [
             "tracks::deeptools_computematrix_C1_REP1",
-            "7.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "tracks::deeptools_computematrix_C1_REP2",
-            "7.00s",
-            "1MB",
+            "3.00s",
+            "3MB",
             "3.0s",
             "0"
           ],
           [
             "tracks::deeptools_computematrix_S1_REP1",
-            "7.00s",
-            "1MB",
-            "3.0s",
+            "3.00s",
+            "3MB",
+            "2.0s",
             "0"
           ],
           [
@@ -1979,16 +1979,16 @@
           ],
           [
             "tracks::deeptools_plotfingerprint_S1_REP1",
-            "29.00s",
-            "1MB",
-            "92.0s",
+            "30.00s",
+            "3MB",
+            "98.0s",
             "0"
           ],
           [
             "tracks::deeptools_plotfingerprint_S1_REP2",
-            "34.00s",
-            "805MB",
-            "103.0s",
+            "29.00s",
+            "1MB",
+            "98.0s",
             "0"
           ],
           [
@@ -2000,7 +2000,7 @@
           ],
           [
             "tracks::deeptools_plotheatmap_C1_REP2",
-            "4.00s",
+            "3.00s",
             "3MB",
             "3.0s",
             "0"
@@ -2008,21 +2008,21 @@
           [
             "tracks::deeptools_plotheatmap_S1_REP1",
             "4.00s",
-            "1MB",
+            "3MB",
             "3.0s",
             "0"
           ],
           [
             "tracks::deeptools_plotheatmap_S1_REP2",
             "4.00s",
-            "3MB",
+            "1MB",
             "3.0s",
             "0"
           ],
           [
             "tracks::deeptools_plotprofile_C1_REP1",
-            "4.00s",
-            "3MB",
+            "3.00s",
+            "1MB",
             "3.0s",
             "0"
           ],
@@ -2035,9 +2035,9 @@
           ],
           [
             "tracks::deeptools_plotprofile_S1_REP1",
-            "4.00s",
+            "3.00s",
             "3MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -2049,7 +2049,7 @@
           ],
           [
             "tracks::khmer",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -2058,19 +2058,19 @@
             "tracks::ucsc_bedgraphtobigwig_C1_REP1",
             "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "tracks::ucsc_bedgraphtobigwig_C1_REP2",
             "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "tracks::ucsc_bedgraphtobigwig_S1_REP1",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -3112,13 +3112,13 @@
                 "align::bwa_mem_library_Lb_C1_REP1",
                 "results/trimgalore/C1_REP1_1_val_1.fq.gz",
                 "186.0 KiB",
-                "2026-12-15T17:32:12Z"
+                "2026-12-16T07:42:09Z"
               ],
               [
                 "align::bwa_mem_library_Lb_C1_REP1",
                 "results/trimgalore/C1_REP1_2_val_2.fq.gz",
                 "186.3 KiB",
-                "2026-12-15T17:32:12Z"
+                "2026-12-16T07:42:09Z"
               ],
               [
                 "align::bwa_mem_library_Lb_C1_REP1",
@@ -3160,13 +3160,13 @@
                 "align::bwa_mem_library_Lb_C1_REP2",
                 "results/trimgalore/C1_REP2_1_val_1.fq.gz",
                 "186.0 KiB",
-                "2026-12-15T17:32:18Z"
+                "2026-12-16T07:42:09Z"
               ],
               [
                 "align::bwa_mem_library_Lb_C1_REP2",
                 "results/trimgalore/C1_REP2_2_val_2.fq.gz",
                 "186.3 KiB",
-                "2026-12-15T17:32:18Z"
+                "2026-12-16T07:42:09Z"
               ],
               [
                 "align::bwa_mem_library_Lb_C1_REP2",
@@ -3208,13 +3208,13 @@
                 "align::bwa_mem_library_Lb_S1_REP1",
                 "results/trimgalore/S1_REP1_1_val_1.fq.gz",
                 "122.1 KiB",
-                "2026-12-15T17:32:18Z"
+                "2026-12-16T07:42:38Z"
               ],
               [
                 "align::bwa_mem_library_Lb_S1_REP1",
                 "results/trimgalore/S1_REP1_2_val_2.fq.gz",
                 "122.7 KiB",
-                "2026-12-15T17:32:18Z"
+                "2026-12-16T07:42:38Z"
               ],
               [
                 "align::bwa_mem_library_Lb_S1_REP1",
@@ -3256,13 +3256,13 @@
                 "align::bwa_mem_library_Lb_S1_REP2",
                 "results/trimgalore/S1_REP2_1_val_1.fq.gz",
                 "122.1 KiB",
-                "2026-12-15T17:32:18Z"
+                "2026-12-16T07:42:38Z"
               ],
               [
                 "align::bwa_mem_library_Lb_S1_REP2",
                 "results/trimgalore/S1_REP2_2_val_2.fq.gz",
                 "122.7 KiB",
-                "2026-12-15T17:32:18Z"
+                "2026-12-16T07:42:38Z"
               ],
               [
                 "align::bwa_mem_library_Lb_S1_REP2",
@@ -3304,199 +3304,199 @@
                 "align::flagstat_align_library_Lb_C1_REP1",
                 "results/bwa/library/C1_REP1.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::flagstat_align_library_Lb_C1_REP1",
                 "results/bwa/library/C1_REP1.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:50:06Z"
               ],
               [
                 "align::flagstat_align_library_Lb_C1_REP2",
                 "results/bwa/library/C1_REP2.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::flagstat_align_library_Lb_C1_REP2",
                 "results/bwa/library/C1_REP2.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:50:06Z"
               ],
               [
                 "align::flagstat_align_library_Lb_S1_REP1",
                 "results/bwa/library/S1_REP1.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::flagstat_align_library_Lb_S1_REP1",
                 "results/bwa/library/S1_REP1.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:51:06Z"
               ],
               [
                 "align::flagstat_align_library_Lb_S1_REP2",
                 "results/bwa/library/S1_REP2.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::flagstat_align_library_Lb_S1_REP2",
                 "results/bwa/library/S1_REP2.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:51:06Z"
               ],
               [
                 "align::flagstat_markdup_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "align::flagstat_markdup_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:47Z"
+                "2026-12-16T07:56:36Z"
               ],
               [
                 "align::flagstat_markdup_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "align::flagstat_markdup_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T07:56:36Z"
               ],
               [
                 "align::flagstat_markdup_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "align::flagstat_markdup_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:57:36Z"
               ],
               [
                 "align::flagstat_markdup_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "align::flagstat_markdup_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:58:06Z"
               ],
               [
                 "align::idxstats_align_library_Lb_C1_REP1",
                 "results/bwa/library/C1_REP1.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::idxstats_align_library_Lb_C1_REP1",
                 "results/bwa/library/C1_REP1.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:50:06Z"
               ],
               [
                 "align::idxstats_align_library_Lb_C1_REP2",
                 "results/bwa/library/C1_REP2.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::idxstats_align_library_Lb_C1_REP2",
                 "results/bwa/library/C1_REP2.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:50:06Z"
               ],
               [
                 "align::idxstats_align_library_Lb_S1_REP1",
                 "results/bwa/library/S1_REP1.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::idxstats_align_library_Lb_S1_REP1",
                 "results/bwa/library/S1_REP1.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:51:06Z"
               ],
               [
                 "align::idxstats_align_library_Lb_S1_REP2",
                 "results/bwa/library/S1_REP2.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::idxstats_align_library_Lb_S1_REP2",
                 "results/bwa/library/S1_REP2.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:51:06Z"
               ],
               [
                 "align::idxstats_markdup_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "align::idxstats_markdup_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:47Z"
+                "2026-12-16T07:56:36Z"
               ],
               [
                 "align::idxstats_markdup_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "align::idxstats_markdup_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T07:56:36Z"
               ],
               [
                 "align::idxstats_markdup_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "align::idxstats_markdup_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:57:36Z"
               ],
               [
                 "align::idxstats_markdup_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "align::idxstats_markdup_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:58:06Z"
               ],
               [
                 "align::index_align_library_Lb_C1_REP1",
                 "results/bwa/library/C1_REP1.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::index_align_library_Lb_C1_REP1",
@@ -3508,7 +3508,7 @@
                 "align::index_align_library_Lb_C1_REP2",
                 "results/bwa/library/C1_REP2.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::index_align_library_Lb_C1_REP2",
@@ -3520,7 +3520,7 @@
                 "align::index_align_library_Lb_S1_REP1",
                 "results/bwa/library/S1_REP1.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::index_align_library_Lb_S1_REP1",
@@ -3532,7 +3532,7 @@
                 "align::index_align_library_Lb_S1_REP2",
                 "results/bwa/library/S1_REP2.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::index_align_library_Lb_S1_REP2",
@@ -3544,7 +3544,7 @@
                 "align::index_markdup_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "align::index_markdup_C1_REP1",
@@ -3556,7 +3556,7 @@
                 "align::index_markdup_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "align::index_markdup_C1_REP2",
@@ -3568,7 +3568,7 @@
                 "align::index_markdup_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "align::index_markdup_S1_REP1",
@@ -3580,7 +3580,7 @@
                 "align::index_markdup_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "align::index_markdup_S1_REP2",
@@ -3592,7 +3592,7 @@
                 "align::markduplicates_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.sorted.bam",
                 "360.1 KiB",
-                "2026-12-15T17:33:00Z"
+                "2026-12-16T07:50:43Z"
               ],
               [
                 "align::markduplicates_C1_REP1",
@@ -3610,7 +3610,7 @@
                 "align::markduplicates_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.sorted.bam",
                 "360.1 KiB",
-                "2026-12-15T17:33:00Z"
+                "2026-12-16T07:50:43Z"
               ],
               [
                 "align::markduplicates_C1_REP2",
@@ -3628,7 +3628,7 @@
                 "align::markduplicates_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.sorted.bam",
                 "328.6 KiB",
-                "2026-12-15T17:33:00Z"
+                "2026-12-16T07:51:43Z"
               ],
               [
                 "align::markduplicates_S1_REP1",
@@ -3646,7 +3646,7 @@
                 "align::markduplicates_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.sorted.bam",
                 "328.6 KiB",
-                "2026-12-15T17:32:59Z"
+                "2026-12-16T07:51:43Z"
               ],
               [
                 "align::markduplicates_S1_REP2",
@@ -3664,25 +3664,25 @@
                 "align::mergesamfiles_C1_REP1",
                 "results/bwa/library/C1_REP1.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::mergesamfiles_C1_REP2",
                 "results/bwa/library/C1_REP2.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::mergesamfiles_S1_REP1",
                 "results/bwa/library/S1_REP1.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::mergesamfiles_S1_REP2",
                 "results/bwa/library/S1_REP2.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::mergesamfiles_library_Lb_C1_REP1",
@@ -3712,7 +3712,7 @@
                 "align::sort_align_library_Lb_C1_REP1",
                 "results/bwa/library/C1_REP1.Lb.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:30Z"
+                "2026-12-16T07:44:36Z"
               ],
               [
                 "align::sort_align_library_Lb_C1_REP1",
@@ -3724,7 +3724,7 @@
                 "align::sort_align_library_Lb_C1_REP2",
                 "results/bwa/library/C1_REP2.Lb.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:32Z"
+                "2026-12-16T07:44:36Z"
               ],
               [
                 "align::sort_align_library_Lb_C1_REP2",
@@ -3736,7 +3736,7 @@
                 "align::sort_align_library_Lb_S1_REP1",
                 "results/bwa/library/S1_REP1.Lb.bam",
                 "308.2 KiB",
-                "2026-12-15T17:32:32Z"
+                "2026-12-16T07:45:06Z"
               ],
               [
                 "align::sort_align_library_Lb_S1_REP1",
@@ -3748,7 +3748,7 @@
                 "align::sort_align_library_Lb_S1_REP2",
                 "results/bwa/library/S1_REP2.Lb.bam",
                 "308.2 KiB",
-                "2026-12-15T17:32:32Z"
+                "2026-12-16T07:45:06Z"
               ],
               [
                 "align::sort_align_library_Lb_S1_REP2",
@@ -3760,13 +3760,13 @@
                 "align::stats_align_library_Lb_C1_REP1",
                 "results/bwa/library/C1_REP1.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::stats_align_library_Lb_C1_REP1",
                 "results/bwa/library/C1_REP1.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:50:06Z"
               ],
               [
                 "align::stats_align_library_Lb_C1_REP1",
@@ -3778,13 +3778,13 @@
                 "align::stats_align_library_Lb_C1_REP2",
                 "results/bwa/library/C1_REP2.Lb.sorted.bam",
                 "340.0 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:46:36Z"
               ],
               [
                 "align::stats_align_library_Lb_C1_REP2",
                 "results/bwa/library/C1_REP2.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:50:06Z"
               ],
               [
                 "align::stats_align_library_Lb_C1_REP2",
@@ -3796,13 +3796,13 @@
                 "align::stats_align_library_Lb_S1_REP1",
                 "results/bwa/library/S1_REP1.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::stats_align_library_Lb_S1_REP1",
                 "results/bwa/library/S1_REP1.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:51:06Z"
               ],
               [
                 "align::stats_align_library_Lb_S1_REP1",
@@ -3814,13 +3814,13 @@
                 "align::stats_align_library_Lb_S1_REP2",
                 "results/bwa/library/S1_REP2.Lb.sorted.bam",
                 "308.3 KiB",
-                "2026-12-15T17:32:44Z"
+                "2026-12-16T07:47:06Z"
               ],
               [
                 "align::stats_align_library_Lb_S1_REP2",
                 "results/bwa/library/S1_REP2.Lb.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:32:54Z"
+                "2026-12-16T07:51:06Z"
               ],
               [
                 "align::stats_align_library_Lb_S1_REP2",
@@ -3832,13 +3832,13 @@
                 "align::stats_markdup_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "align::stats_markdup_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:47Z"
+                "2026-12-16T07:56:36Z"
               ],
               [
                 "align::stats_markdup_C1_REP1",
@@ -3850,13 +3850,13 @@
                 "align::stats_markdup_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "align::stats_markdup_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T07:56:36Z"
               ],
               [
                 "align::stats_markdup_C1_REP2",
@@ -3868,13 +3868,13 @@
                 "align::stats_markdup_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "align::stats_markdup_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:57:36Z"
               ],
               [
                 "align::stats_markdup_S1_REP1",
@@ -3886,13 +3886,13 @@
                 "align::stats_markdup_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "align::stats_markdup_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:58:06Z"
               ],
               [
                 "align::stats_markdup_S1_REP2",
@@ -3904,13 +3904,13 @@
                 "consensus::annotate_boolean_peaks",
                 "results/bwa/merged_library/macs3/broad_peak/consensus/H3K4me3/H3K4me3.consensus_peaks.annotatePeaks.txt",
                 "964 B",
-                "2026-12-15T17:36:07Z"
+                "2026-12-16T10:20:07Z"
               ],
               [
                 "consensus::annotate_boolean_peaks",
                 "results/bwa/merged_library/macs3/broad_peak/consensus/H3K4me3/H3K4me3.consensus_peaks.boolean.txt",
                 "848 B",
-                "2026-12-15T17:35:50Z"
+                "2026-12-16T10:17:07Z"
               ],
               [
                 "consensus::annotate_boolean_peaks_multi_H3K4me3",
@@ -3928,7 +3928,7 @@
                 "consensus::homer_annotate_consensus",
                 "results/bwa/merged_library/macs3/broad_peak/consensus/H3K4me3/H3K4me3.consensus_peaks.bed",
                 "182 B",
-                "2026-12-15T17:35:50Z"
+                "2026-12-16T10:17:07Z"
               ],
               [
                 "consensus::homer_annotate_consensus",
@@ -3964,13 +3964,13 @@
                 "consensus::macs3_consensus",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP1_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:33Z"
+                "2026-12-16T10:15:07Z"
               ],
               [
                 "consensus::macs3_consensus",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP2_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:38Z"
+                "2026-12-16T10:15:37Z"
               ],
               [
                 "consensus::macs3_consensus_multi_H3K4me3",
@@ -3988,19 +3988,19 @@
                 "consensus::subread_featurecounts",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "consensus::subread_featurecounts",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "consensus::subread_featurecounts",
                 "results/bwa/merged_library/macs3/broad_peak/consensus/H3K4me3/H3K4me3.consensus_peaks.saf",
                 "198 B",
-                "2026-12-15T17:35:50Z"
+                "2026-12-16T10:17:07Z"
               ],
               [
                 "consensus::subread_featurecounts_multi_H3K4me3",
@@ -4024,175 +4024,175 @@
                 "filter::bam_remove_orphans_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.flT.name_sorted.bam",
                 "580.5 KiB",
-                "2026-12-15T17:34:23Z"
+                "2026-12-16T09:35:36Z"
               ],
               [
                 "filter::bam_remove_orphans_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.flT.name_sorted.bam",
                 "580.5 KiB",
-                "2026-12-15T17:34:23Z"
+                "2026-12-16T09:35:36Z"
               ],
               [
                 "filter::bam_remove_orphans_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.flT.name_sorted.bam",
                 "509.8 KiB",
-                "2026-12-15T17:34:23Z"
+                "2026-12-16T09:36:06Z"
               ],
               [
                 "filter::bam_remove_orphans_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.flT.name_sorted.bam",
                 "509.8 KiB",
-                "2026-12-15T17:34:23Z"
+                "2026-12-16T10:00:07Z"
               ],
               [
                 "filter::bamtools_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "filter::bamtools_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:47Z"
+                "2026-12-16T07:56:36Z"
               ],
               [
                 "filter::bamtools_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "filter::bamtools_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T07:56:36Z"
               ],
               [
                 "filter::bamtools_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "filter::bamtools_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:57:36Z"
               ],
               [
                 "filter::bamtools_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "filter::bamtools_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:58:06Z"
               ],
               [
                 "filter::flagstat_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "filter::flagstat_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:05:36Z"
               ],
               [
                 "filter::flagstat_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::flagstat_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::flagstat_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::flagstat_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:06:37Z"
               ],
               [
                 "filter::flagstat_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::flagstat_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:57Z"
+                "2026-12-16T10:09:36Z"
               ],
               [
                 "filter::idxstats_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "filter::idxstats_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:05:36Z"
               ],
               [
                 "filter::idxstats_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::idxstats_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::idxstats_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::idxstats_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:06:37Z"
               ],
               [
                 "filter::idxstats_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::idxstats_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:57Z"
+                "2026-12-16T10:09:36Z"
               ],
               [
                 "filter::index_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "filter::index_filter_C1_REP1",
@@ -4204,7 +4204,7 @@
                 "filter::index_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::index_filter_C1_REP2",
@@ -4216,7 +4216,7 @@
                 "filter::index_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::index_filter_S1_REP1",
@@ -4228,7 +4228,7 @@
                 "filter::index_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::index_filter_S1_REP2",
@@ -4258,13 +4258,13 @@
                 "filter::multiqc_custom_phantompeakqualtools_C1_REP1",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP1.spp.Rdata",
                 "4.6 KiB",
-                "2026-12-15T17:35:00Z"
+                "2026-12-16T10:05:39Z"
               ],
               [
                 "filter::multiqc_custom_phantompeakqualtools_C1_REP1",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP1.spp.out",
                 "146 B",
-                "2026-12-15T17:35:00Z"
+                "2026-12-16T10:05:39Z"
               ],
               [
                 "filter::multiqc_custom_phantompeakqualtools_C1_REP2",
@@ -4288,13 +4288,13 @@
                 "filter::multiqc_custom_phantompeakqualtools_C1_REP2",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP2.spp.Rdata",
                 "4.6 KiB",
-                "2026-12-15T17:35:00Z"
+                "2026-12-16T10:06:39Z"
               ],
               [
                 "filter::multiqc_custom_phantompeakqualtools_C1_REP2",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP2.spp.out",
                 "146 B",
-                "2026-12-15T17:35:00Z"
+                "2026-12-16T10:06:39Z"
               ],
               [
                 "filter::multiqc_custom_phantompeakqualtools_S1_REP1",
@@ -4318,13 +4318,13 @@
                 "filter::multiqc_custom_phantompeakqualtools_S1_REP1",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP1.spp.Rdata",
                 "4.7 KiB",
-                "2026-12-15T17:35:00Z"
+                "2026-12-16T10:07:10Z"
               ],
               [
                 "filter::multiqc_custom_phantompeakqualtools_S1_REP1",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP1.spp.out",
                 "147 B",
-                "2026-12-15T17:35:00Z"
+                "2026-12-16T10:07:10Z"
               ],
               [
                 "filter::multiqc_custom_phantompeakqualtools_S1_REP2",
@@ -4348,49 +4348,49 @@
                 "filter::multiqc_custom_phantompeakqualtools_S1_REP2",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP2.spp.Rdata",
                 "4.7 KiB",
-                "2026-12-15T17:35:00Z"
+                "2026-12-16T10:09:39Z"
               ],
               [
                 "filter::multiqc_custom_phantompeakqualtools_S1_REP2",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP2.spp.out",
                 "147 B",
-                "2026-12-15T17:35:00Z"
+                "2026-12-16T10:09:39Z"
               ],
               [
                 "filter::phantompeakqualtools_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "filter::phantompeakqualtools_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::phantompeakqualtools_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::phantompeakqualtools_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::picard_collectmultiplemetrics_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "filter::picard_collectmultiplemetrics_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:05:36Z"
               ],
               [
                 "filter::picard_collectmultiplemetrics_C1_REP1",
@@ -4408,13 +4408,13 @@
                 "filter::picard_collectmultiplemetrics_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::picard_collectmultiplemetrics_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::picard_collectmultiplemetrics_C1_REP2",
@@ -4432,13 +4432,13 @@
                 "filter::picard_collectmultiplemetrics_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::picard_collectmultiplemetrics_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:06:37Z"
               ],
               [
                 "filter::picard_collectmultiplemetrics_S1_REP1",
@@ -4456,13 +4456,13 @@
                 "filter::picard_collectmultiplemetrics_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::picard_collectmultiplemetrics_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:57Z"
+                "2026-12-16T10:09:36Z"
               ],
               [
                 "filter::picard_collectmultiplemetrics_S1_REP2",
@@ -4480,31 +4480,31 @@
                 "filter::preseq_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "filter::preseq_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.mkD.sorted.bam",
                 "378.2 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "filter::preseq_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "filter::preseq_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.mkD.sorted.bam",
                 "346.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "filter::sort_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.bam",
                 "578.0 KiB",
-                "2026-12-15T17:34:35Z"
+                "2026-12-16T10:00:07Z"
               ],
               [
                 "filter::sort_filter_C1_REP1",
@@ -4516,7 +4516,7 @@
                 "filter::sort_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.bam",
                 "578.0 KiB",
-                "2026-12-15T17:34:35Z"
+                "2026-12-16T10:00:36Z"
               ],
               [
                 "filter::sort_filter_C1_REP2",
@@ -4528,7 +4528,7 @@
                 "filter::sort_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.bam",
                 "507.6 KiB",
-                "2026-12-15T17:34:35Z"
+                "2026-12-16T10:00:36Z"
               ],
               [
                 "filter::sort_filter_S1_REP1",
@@ -4540,7 +4540,7 @@
                 "filter::sort_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.bam",
                 "507.6 KiB",
-                "2026-12-15T17:34:35Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "filter::sort_filter_S1_REP2",
@@ -4552,7 +4552,7 @@
                 "filter::sort_name_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.flT.sorted.bam",
                 "356.0 KiB",
-                "2026-12-15T17:33:56Z"
+                "2026-12-16T09:02:39Z"
               ],
               [
                 "filter::sort_name_C1_REP1",
@@ -4564,7 +4564,7 @@
                 "filter::sort_name_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.flT.sorted.bam",
                 "356.0 KiB",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:03:06Z"
               ],
               [
                 "filter::sort_name_C1_REP2",
@@ -4576,7 +4576,7 @@
                 "filter::sort_name_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.flT.sorted.bam",
                 "327.0 KiB",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:34:06Z"
               ],
               [
                 "filter::sort_name_S1_REP1",
@@ -4588,7 +4588,7 @@
                 "filter::sort_name_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.flT.sorted.bam",
                 "327.0 KiB",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:35:07Z"
               ],
               [
                 "filter::sort_name_S1_REP2",
@@ -4600,13 +4600,13 @@
                 "filter::stats_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "filter::stats_filter_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:05:36Z"
               ],
               [
                 "filter::stats_filter_C1_REP1",
@@ -4618,13 +4618,13 @@
                 "filter::stats_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::stats_filter_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::stats_filter_C1_REP2",
@@ -4636,13 +4636,13 @@
                 "filter::stats_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "filter::stats_filter_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:58Z"
+                "2026-12-16T10:06:37Z"
               ],
               [
                 "filter::stats_filter_S1_REP1",
@@ -4654,13 +4654,13 @@
                 "filter::stats_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "filter::stats_filter_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam.bai",
                 "208 B",
-                "2026-12-15T17:34:57Z"
+                "2026-12-16T10:09:36Z"
               ],
               [
                 "filter::stats_filter_S1_REP2",
@@ -4672,43 +4672,43 @@
                 "peaks::frip_score_S1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "peaks::frip_score_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "peaks::frip_score_S1_REP1",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP1_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:33Z"
+                "2026-12-16T10:15:07Z"
               ],
               [
                 "peaks::frip_score_S1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "peaks::frip_score_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "peaks::frip_score_S1_REP2",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP2_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:38Z"
+                "2026-12-16T10:15:37Z"
               ],
               [
                 "peaks::homer_annotatepeaks_S1_REP1",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP1_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:33Z"
+                "2026-12-16T10:15:07Z"
               ],
               [
                 "peaks::homer_annotatepeaks_S1_REP1",
@@ -4726,7 +4726,7 @@
                 "peaks::homer_annotatepeaks_S1_REP2",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP2_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:38Z"
+                "2026-12-16T10:15:37Z"
               ],
               [
                 "peaks::homer_annotatepeaks_S1_REP2",
@@ -4744,25 +4744,25 @@
                 "peaks::macs3_callpeak_S1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "peaks::macs3_callpeak_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "peaks::macs3_callpeak_S1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "peaks::macs3_callpeak_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "peaks::multiqc_custom_peaks_S1_REP1",
@@ -4780,13 +4780,13 @@
                 "peaks::multiqc_custom_peaks_S1_REP1",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP1_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:33Z"
+                "2026-12-16T10:15:07Z"
               ],
               [
                 "peaks::multiqc_custom_peaks_S1_REP1",
                 "results/bwa/merged_library/macs3/broad_peak/qc/S1_REP1.FRiP.txt",
                 "17 B",
-                "2026-12-15T17:35:49Z"
+                "2026-12-16T10:17:38Z"
               ],
               [
                 "peaks::multiqc_custom_peaks_S1_REP2",
@@ -4804,13 +4804,13 @@
                 "peaks::multiqc_custom_peaks_S1_REP2",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP2_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:38Z"
+                "2026-12-16T10:15:37Z"
               ],
               [
                 "peaks::multiqc_custom_peaks_S1_REP2",
                 "results/bwa/merged_library/macs3/broad_peak/qc/S1_REP2.FRiP.txt",
                 "17 B",
-                "2026-12-15T17:35:48Z"
+                "2026-12-16T10:17:38Z"
               ],
               [
                 "peaks::plot_homer_annotatepeaks",
@@ -4822,25 +4822,25 @@
                 "peaks::plot_homer_annotatepeaks",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP1_peaks.annotatePeaks.txt",
                 "984 B",
-                "2026-12-15T17:35:49Z"
+                "2026-12-16T10:18:07Z"
               ],
               [
                 "peaks::plot_homer_annotatepeaks",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP2_peaks.annotatePeaks.txt",
                 "984 B",
-                "2026-12-15T17:35:49Z"
+                "2026-12-16T10:18:07Z"
               ],
               [
                 "peaks::plot_macs3_qc",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP1_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:33Z"
+                "2026-12-16T10:15:07Z"
               ],
               [
                 "peaks::plot_macs3_qc",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP2_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:38Z"
+                "2026-12-16T10:15:37Z"
               ],
               [
                 "qc::fastqc_C1_REP1",
@@ -4942,49 +4942,49 @@
                 "report::igv",
                 "results/bwa/merged_library/bigwig/C1_REP1.mLb.clN.bigWig",
                 "90.9 KiB",
-                "2026-12-15T17:35:45Z"
+                "2026-12-16T10:14:37Z"
               ],
               [
                 "report::igv",
                 "results/bwa/merged_library/bigwig/C1_REP2.mLb.clN.bigWig",
                 "90.9 KiB",
-                "2026-12-15T17:35:45Z"
+                "2026-12-16T10:15:07Z"
               ],
               [
                 "report::igv",
                 "results/bwa/merged_library/bigwig/S1_REP1.mLb.clN.bigWig",
                 "63.7 KiB",
-                "2026-12-15T17:35:44Z"
+                "2026-12-16T10:16:36Z"
               ],
               [
                 "report::igv",
                 "results/bwa/merged_library/bigwig/S1_REP2.mLb.clN.bigWig",
                 "63.7 KiB",
-                "2026-12-15T17:35:49Z"
+                "2026-12-16T10:18:38Z"
               ],
               [
                 "report::igv",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP1_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:33Z"
+                "2026-12-16T10:15:07Z"
               ],
               [
                 "report::igv",
                 "results/bwa/merged_library/macs3/broad_peak/S1_REP2_peaks.broadPeak",
                 "365 B",
-                "2026-12-15T17:35:38Z"
+                "2026-12-16T10:15:37Z"
               ],
               [
                 "report::igv",
                 "results/bwa/merged_library/macs3/broad_peak/consensus/H3K4me3/H3K4me3.consensus_peaks.antibody.txt",
                 "118 B",
-                "2026-12-15T17:35:52Z"
+                "2026-12-16T10:17:08Z"
               ],
               [
                 "report::igv",
                 "results/bwa/merged_library/macs3/broad_peak/consensus/H3K4me3/H3K4me3.consensus_peaks.bed",
                 "182 B",
-                "2026-12-15T17:35:50Z"
+                "2026-12-16T10:17:07Z"
               ],
               [
                 "report::igv",
@@ -5038,601 +5038,601 @@
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/C1_REP1.Lb.sorted.bam.flagstat",
                 "491 B",
-                "2026-12-15T17:33:05Z"
+                "2026-12-16T07:52:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/C1_REP1.Lb.sorted.bam.idxstats",
                 "44 B",
-                "2026-12-15T17:33:06Z"
+                "2026-12-16T07:53:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/C1_REP1.Lb.sorted.bam.stats",
                 "46.6 KiB",
-                "2026-12-15T17:33:11Z"
+                "2026-12-16T07:53:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/C1_REP2.Lb.sorted.bam.flagstat",
                 "491 B",
-                "2026-12-15T17:33:05Z"
+                "2026-12-16T07:52:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/C1_REP2.Lb.sorted.bam.idxstats",
                 "44 B",
-                "2026-12-15T17:33:06Z"
+                "2026-12-16T07:53:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/C1_REP2.Lb.sorted.bam.stats",
                 "46.6 KiB",
-                "2026-12-15T17:33:11Z"
+                "2026-12-16T07:53:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/S1_REP1.Lb.sorted.bam.flagstat",
                 "491 B",
-                "2026-12-15T17:33:05Z"
+                "2026-12-16T07:54:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/S1_REP1.Lb.sorted.bam.idxstats",
                 "45 B",
-                "2026-12-15T17:33:06Z"
+                "2026-12-16T07:55:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/S1_REP1.Lb.sorted.bam.stats",
                 "58.7 KiB",
-                "2026-12-15T17:33:11Z"
+                "2026-12-16T07:55:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/S1_REP2.Lb.sorted.bam.flagstat",
                 "491 B",
-                "2026-12-15T17:33:05Z"
+                "2026-12-16T07:54:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/S1_REP2.Lb.sorted.bam.idxstats",
                 "45 B",
-                "2026-12-15T17:33:06Z"
+                "2026-12-16T07:55:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/library/samtools_stats/S1_REP2.Lb.sorted.bam.stats",
                 "58.7 KiB",
-                "2026-12-15T17:33:11Z"
+                "2026-12-16T07:55:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/deepTools/plotFingerprint/S1_REP1.mLb.clN.plotFingerprint.qcmetrics.txt",
                 "378 B",
-                "2026-12-15T17:36:05Z"
+                "2026-12-16T10:16:33Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/deepTools/plotFingerprint/S1_REP1.mLb.clN.plotFingerprint.raw.txt",
                 "123.4 KiB",
-                "2026-12-15T17:35:57Z"
+                "2026-12-16T10:16:26Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/deepTools/plotFingerprint/S1_REP2.mLb.clN.plotFingerprint.qcmetrics.txt",
                 "378 B",
-                "2026-12-15T17:36:10Z"
+                "2026-12-16T10:16:33Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/deepTools/plotFingerprint/S1_REP2.mLb.clN.plotFingerprint.raw.txt",
                 "123.4 KiB",
-                "2026-12-15T17:35:58Z"
+                "2026-12-16T10:16:25Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/deepTools/plotProfile/C1_REP1.mLb.clN.plotProfile.tab",
                 "16.7 KiB",
-                "2026-12-15T17:36:12Z"
+                "2026-12-16T10:19:37Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/deepTools/plotProfile/C1_REP2.mLb.clN.plotProfile.tab",
                 "16.7 KiB",
-                "2026-12-15T17:36:12Z"
+                "2026-12-16T10:20:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/deepTools/plotProfile/S1_REP1.mLb.clN.plotProfile.tab",
                 "16.4 KiB",
-                "2026-12-15T17:36:19Z"
+                "2026-12-16T10:22:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/deepTools/plotProfile/S1_REP2.mLb.clN.plotProfile.tab",
                 "16.4 KiB",
-                "2026-12-15T17:36:19Z"
+                "2026-12-16T10:23:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/macs3/broad_peak/consensus/H3K4me3/H3K4me3.consensus_peaks.featureCounts.txt.summary",
                 "486 B",
-                "2026-12-15T17:36:06Z"
+                "2026-12-16T10:20:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/macs3/broad_peak/qc/S1_REP1.FRiP_mqc.tsv",
                 "540 B",
-                "2026-12-15T17:36:00Z"
+                "2026-12-16T10:20:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/macs3/broad_peak/qc/S1_REP1.peak_count_mqc.tsv",
                 "327 B",
-                "2026-12-15T17:36:00Z"
+                "2026-12-16T10:20:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/macs3/broad_peak/qc/S1_REP2.FRiP_mqc.tsv",
                 "540 B",
-                "2026-12-15T17:36:00Z"
+                "2026-12-16T10:21:08Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/macs3/broad_peak/qc/S1_REP2.peak_count_mqc.tsv",
                 "327 B",
-                "2026-12-15T17:36:00Z"
+                "2026-12-16T10:21:08Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/macs3/broad_peak/qc/macs3_annotatePeaks.summary_mqc.tsv",
                 "559 B",
-                "2026-12-15T17:36:02Z"
+                "2026-12-16T10:21:10Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP1.spp_correlation_mqc.tsv",
                 "9.3 KiB",
-                "2026-12-15T17:35:14Z"
+                "2026-12-16T10:08:08Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP1.spp_nsc_mqc.tsv",
                 "445 B",
-                "2026-12-15T17:35:14Z"
+                "2026-12-16T10:08:08Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP1.spp_rsc_mqc.tsv",
                 "443 B",
-                "2026-12-15T17:35:14Z"
+                "2026-12-16T10:08:08Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP2.spp_correlation_mqc.tsv",
                 "9.3 KiB",
-                "2026-12-15T17:35:14Z"
+                "2026-12-16T10:11:37Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP2.spp_nsc_mqc.tsv",
                 "445 B",
-                "2026-12-15T17:35:14Z"
+                "2026-12-16T10:11:37Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/C1_REP2.spp_rsc_mqc.tsv",
                 "443 B",
-                "2026-12-15T17:35:14Z"
+                "2026-12-16T10:11:37Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP1.spp_correlation_mqc.tsv",
                 "9.3 KiB",
-                "2026-12-15T17:35:14Z"
+                "2026-12-16T10:12:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP1.spp_nsc_mqc.tsv",
                 "444 B",
-                "2026-12-15T17:35:14Z"
+                "2026-12-16T10:12:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP1.spp_rsc_mqc.tsv",
                 "443 B",
-                "2026-12-15T17:35:14Z"
+                "2026-12-16T10:12:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP2.spp_correlation_mqc.tsv",
                 "9.3 KiB",
-                "2026-12-15T17:35:13Z"
+                "2026-12-16T10:14:09Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP2.spp_nsc_mqc.tsv",
                 "444 B",
-                "2026-12-15T17:35:13Z"
+                "2026-12-16T10:14:09Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/phantompeakqualtools/S1_REP2.spp_rsc_mqc.tsv",
                 "443 B",
-                "2026-12-15T17:35:13Z"
+                "2026-12-16T10:14:09Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/picard_metrics/C1_REP1.mLb.clN.sorted.CollectMultipleMetrics.alignment_summary_metrics",
                 "2.2 KiB",
-                "2026-12-15T17:35:25Z"
+                "2026-12-16T10:08:39Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/picard_metrics/C1_REP1.mLb.mkD.sorted.MarkDuplicates.metrics.txt",
                 "3.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/picard_metrics/C1_REP2.mLb.clN.sorted.CollectMultipleMetrics.alignment_summary_metrics",
                 "2.2 KiB",
-                "2026-12-15T17:35:25Z"
+                "2026-12-16T10:10:09Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/picard_metrics/C1_REP2.mLb.mkD.sorted.MarkDuplicates.metrics.txt",
                 "3.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:54:24Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/picard_metrics/S1_REP1.mLb.clN.sorted.CollectMultipleMetrics.alignment_summary_metrics",
                 "2.2 KiB",
-                "2026-12-15T17:35:25Z"
+                "2026-12-16T10:11:39Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/picard_metrics/S1_REP1.mLb.mkD.sorted.MarkDuplicates.metrics.txt",
                 "3.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/picard_metrics/S1_REP2.mLb.clN.sorted.CollectMultipleMetrics.alignment_summary_metrics",
                 "2.2 KiB",
-                "2026-12-15T17:35:25Z"
+                "2026-12-16T10:13:39Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/picard_metrics/S1_REP2.mLb.mkD.sorted.MarkDuplicates.metrics.txt",
                 "3.7 KiB",
-                "2026-12-15T17:33:36Z"
+                "2026-12-16T07:56:24Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/preseq/C1_REP1.mLb.mkD.lc_extrap.txt",
                 "389.6 KiB",
-                "2026-12-15T17:33:47Z"
+                "2026-12-16T07:57:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/preseq/C1_REP2.mLb.mkD.lc_extrap.txt",
                 "389.6 KiB",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T07:57:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/preseq/S1_REP1.mLb.mkD.lc_extrap.txt",
                 "379.8 KiB",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:58:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/preseq/S1_REP2.mLb.mkD.lc_extrap.txt",
                 "379.8 KiB",
-                "2026-12-15T17:33:54Z"
+                "2026-12-16T08:59:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP1.mLb.clN.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:35:12Z"
+                "2026-12-16T10:07:38Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP1.mLb.clN.sorted.bam.idxstats",
                 "44 B",
-                "2026-12-15T17:35:12Z"
+                "2026-12-16T10:08:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP1.mLb.clN.sorted.bam.stats",
                 "46.6 KiB",
-                "2026-12-15T17:35:29Z"
+                "2026-12-16T10:08:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP1.mLb.mkD.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:33:56Z"
+                "2026-12-16T08:59:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP1.mLb.mkD.sorted.bam.idxstats",
                 "44 B",
-                "2026-12-15T17:33:56Z"
+                "2026-12-16T09:00:37Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP1.mLb.mkD.sorted.bam.stats",
                 "46.6 KiB",
-                "2026-12-15T17:33:56Z"
+                "2026-12-16T09:01:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP2.mLb.clN.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:35:12Z"
+                "2026-12-16T10:09:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP2.mLb.clN.sorted.bam.idxstats",
                 "44 B",
-                "2026-12-15T17:35:13Z"
+                "2026-12-16T10:09:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP2.mLb.clN.sorted.bam.stats",
                 "46.6 KiB",
-                "2026-12-15T17:35:29Z"
+                "2026-12-16T10:10:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP2.mLb.mkD.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:00:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP2.mLb.mkD.sorted.bam.idxstats",
                 "44 B",
-                "2026-12-15T17:34:09Z"
+                "2026-12-16T09:01:09Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/C1_REP2.mLb.mkD.sorted.bam.stats",
                 "46.6 KiB",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:02:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP1.mLb.clN.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:35:12Z"
+                "2026-12-16T10:10:37Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP1.mLb.clN.sorted.bam.idxstats",
                 "45 B",
-                "2026-12-15T17:35:13Z"
+                "2026-12-16T10:11:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP1.mLb.clN.sorted.bam.stats",
                 "58.7 KiB",
-                "2026-12-15T17:35:29Z"
+                "2026-12-16T10:12:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP1.mLb.mkD.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:32:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP1.mLb.mkD.sorted.bam.idxstats",
                 "45 B",
-                "2026-12-15T17:34:09Z"
+                "2026-12-16T09:33:07Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP1.mLb.mkD.sorted.bam.stats",
                 "58.7 KiB",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:33:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP2.mLb.clN.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:35:13Z"
+                "2026-12-16T10:13:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP2.mLb.clN.sorted.bam.idxstats",
                 "45 B",
-                "2026-12-15T17:35:13Z"
+                "2026-12-16T10:13:06Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP2.mLb.clN.sorted.bam.stats",
                 "58.7 KiB",
-                "2026-12-15T17:35:32Z"
+                "2026-12-16T10:13:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP2.mLb.mkD.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:34:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP2.mLb.mkD.sorted.bam.idxstats",
                 "45 B",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:34:36Z"
               ],
               [
                 "report::multiqc",
                 "results/bwa/merged_library/samtools_stats/S1_REP2.mLb.mkD.sorted.bam.stats",
                 "58.7 KiB",
-                "2026-12-15T17:34:08Z"
+                "2026-12-16T09:35:06Z"
               ],
               [
                 "report::multiqc",
                 "results/fastqc/zips/C1_REP1_1_fastqc.zip",
                 "265.9 KiB",
-                "2026-12-15T17:32:05Z"
+                "2026-12-16T07:41:07Z"
               ],
               [
                 "report::multiqc",
                 "results/fastqc/zips/C1_REP1_2_fastqc.zip",
                 "259.0 KiB",
-                "2026-12-15T17:32:05Z"
+                "2026-12-16T07:41:07Z"
               ],
               [
                 "report::multiqc",
                 "results/fastqc/zips/C1_REP2_1_fastqc.zip",
                 "265.9 KiB",
-                "2026-12-15T17:32:11Z"
+                "2026-12-16T07:41:07Z"
               ],
               [
                 "report::multiqc",
                 "results/fastqc/zips/C1_REP2_2_fastqc.zip",
                 "259.0 KiB",
-                "2026-12-15T17:32:11Z"
+                "2026-12-16T07:41:07Z"
               ],
               [
                 "report::multiqc",
                 "results/fastqc/zips/S1_REP1_1_fastqc.zip",
                 "280.4 KiB",
-                "2026-12-15T17:32:11Z"
+                "2026-12-16T07:41:38Z"
               ],
               [
                 "report::multiqc",
                 "results/fastqc/zips/S1_REP1_2_fastqc.zip",
                 "280.3 KiB",
-                "2026-12-15T17:32:11Z"
+                "2026-12-16T07:41:38Z"
               ],
               [
                 "report::multiqc",
                 "results/fastqc/zips/S1_REP2_1_fastqc.zip",
                 "280.4 KiB",
-                "2026-12-15T17:32:11Z"
+                "2026-12-16T07:41:38Z"
               ],
               [
                 "report::multiqc",
                 "results/fastqc/zips/S1_REP2_2_fastqc.zip",
                 "280.3 KiB",
-                "2026-12-15T17:32:11Z"
+                "2026-12-16T07:41:38Z"
               ],
               [
                 "report::multiqc",
                 "results/multiqc/workflow_summary_mqc.yaml",
                 "3.2 KiB",
-                "2026-12-15T17:32:21Z"
+                "2026-12-16T07:43:06Z"
               ],
               [
                 "report::multiqc",
                 "results/trimgalore/fastqc/zips/C1_REP1_1_val_1_fastqc.zip",
                 "160.8 KiB",
-                "2026-12-15T17:32:14Z"
+                "2026-12-16T07:42:10Z"
               ],
               [
                 "report::multiqc",
                 "results/trimgalore/fastqc/zips/C1_REP1_2_val_2_fastqc.zip",
                 "154.8 KiB",
-                "2026-12-15T17:32:16Z"
+                "2026-12-16T07:42:12Z"
               ],
               [
                 "report::multiqc",
                 "results/trimgalore/fastqc/zips/C1_REP2_1_val_1_fastqc.zip",
                 "160.8 KiB",
-                "2026-12-15T17:32:20Z"
+                "2026-12-16T07:42:10Z"
               ],
               [
                 "report::multiqc",
                 "results/trimgalore/fastqc/zips/C1_REP2_2_val_2_fastqc.zip",
                 "154.8 KiB",
-                "2026-12-15T17:32:22Z"
+                "2026-12-16T07:42:12Z"
               ],
               [
                 "report::multiqc",
                 "results/trimgalore/fastqc/zips/S1_REP1_1_val_1_fastqc.zip",
                 "173.2 KiB",
-                "2026-12-15T17:32:20Z"
+                "2026-12-16T07:42:40Z"
               ],
               [
                 "report::multiqc",
                 "results/trimgalore/fastqc/zips/S1_REP1_2_val_2_fastqc.zip",
                 "173.1 KiB",
-                "2026-12-15T17:32:22Z"
+                "2026-12-16T07:42:42Z"
               ],
               [
                 "report::multiqc",
                 "results/trimgalore/fastqc/zips/S1_REP2_1_val_1_fastqc.zip",
                 "173.2 KiB",
-                "2026-12-15T17:32:20Z"
+                "2026-12-16T07:42:40Z"
               ],
               [
                 "report::multiqc",
                 "results/trimgalore/fastqc/zips/S1_REP2_2_val_2_fastqc.zip",
                 "173.1 KiB",
-                "2026-12-15T17:32:22Z"
+                "2026-12-16T07:42:42Z"
               ],
               [
                 "tracks::bedtools_genomecov_C1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "tracks::bedtools_genomecov_C1_REP1",
                 "results/bwa/merged_library/samtools_stats/C1_REP1.mLb.clN.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:35:12Z"
+                "2026-12-16T10:07:38Z"
               ],
               [
                 "tracks::bedtools_genomecov_C1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "tracks::bedtools_genomecov_C1_REP2",
                 "results/bwa/merged_library/samtools_stats/C1_REP2.mLb.clN.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:35:12Z"
+                "2026-12-16T10:09:07Z"
               ],
               [
                 "tracks::bedtools_genomecov_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "tracks::bedtools_genomecov_S1_REP1",
                 "results/bwa/merged_library/samtools_stats/S1_REP1.mLb.clN.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:35:12Z"
+                "2026-12-16T10:10:37Z"
               ],
               [
                 "tracks::bedtools_genomecov_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "tracks::bedtools_genomecov_S1_REP2",
                 "results/bwa/merged_library/samtools_stats/S1_REP2.mLb.clN.sorted.bam.flagstat",
                 "497 B",
-                "2026-12-15T17:35:13Z"
+                "2026-12-16T10:13:06Z"
               ],
               [
                 "tracks::deeptools_computematrix_C1_REP1",
                 "results/bwa/merged_library/bigwig/C1_REP1.mLb.clN.bigWig",
                 "90.9 KiB",
-                "2026-12-15T17:35:45Z"
+                "2026-12-16T10:14:37Z"
               ],
               [
                 "tracks::deeptools_computematrix_C1_REP1",
@@ -5644,7 +5644,7 @@
                 "tracks::deeptools_computematrix_C1_REP2",
                 "results/bwa/merged_library/bigwig/C1_REP2.mLb.clN.bigWig",
                 "90.9 KiB",
-                "2026-12-15T17:35:45Z"
+                "2026-12-16T10:15:07Z"
               ],
               [
                 "tracks::deeptools_computematrix_C1_REP2",
@@ -5656,7 +5656,7 @@
                 "tracks::deeptools_computematrix_S1_REP1",
                 "results/bwa/merged_library/bigwig/S1_REP1.mLb.clN.bigWig",
                 "63.7 KiB",
-                "2026-12-15T17:35:44Z"
+                "2026-12-16T10:16:36Z"
               ],
               [
                 "tracks::deeptools_computematrix_S1_REP1",
@@ -5668,7 +5668,7 @@
                 "tracks::deeptools_computematrix_S1_REP2",
                 "results/bwa/merged_library/bigwig/S1_REP2.mLb.clN.bigWig",
                 "63.7 KiB",
-                "2026-12-15T17:35:49Z"
+                "2026-12-16T10:18:38Z"
               ],
               [
                 "tracks::deeptools_computematrix_S1_REP2",
@@ -5680,73 +5680,73 @@
                 "tracks::deeptools_plotfingerprint_S1_REP1",
                 "results/bwa/merged_library/C1_REP1.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:06Z"
               ],
               [
                 "tracks::deeptools_plotfingerprint_S1_REP1",
                 "results/bwa/merged_library/S1_REP1.mLb.clN.sorted.bam",
                 "323.7 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "tracks::deeptools_plotfingerprint_S1_REP2",
                 "results/bwa/merged_library/C1_REP2.mLb.clN.sorted.bam",
                 "353.5 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:03:36Z"
               ],
               [
                 "tracks::deeptools_plotfingerprint_S1_REP2",
                 "results/bwa/merged_library/S1_REP2.mLb.clN.sorted.bam",
                 "323.8 KiB",
-                "2026-12-15T17:34:44Z"
+                "2026-12-16T10:06:07Z"
               ],
               [
                 "tracks::deeptools_plotheatmap_C1_REP1",
                 "results/bwa/merged_library/deepTools/computeMatrix/C1_REP1.mLb.clN.computeMatrix.mat.gz",
                 "14.5 KiB",
-                "2026-12-15T17:35:58Z"
+                "2026-12-16T10:16:37Z"
               ],
               [
                 "tracks::deeptools_plotheatmap_C1_REP2",
                 "results/bwa/merged_library/deepTools/computeMatrix/C1_REP2.mLb.clN.computeMatrix.mat.gz",
                 "14.5 KiB",
-                "2026-12-15T17:35:58Z"
+                "2026-12-16T10:17:07Z"
               ],
               [
                 "tracks::deeptools_plotheatmap_S1_REP1",
                 "results/bwa/merged_library/deepTools/computeMatrix/S1_REP1.mLb.clN.computeMatrix.mat.gz",
                 "10.4 KiB",
-                "2026-12-15T17:35:58Z"
+                "2026-12-16T10:19:07Z"
               ],
               [
                 "tracks::deeptools_plotheatmap_S1_REP2",
                 "results/bwa/merged_library/deepTools/computeMatrix/S1_REP2.mLb.clN.computeMatrix.mat.gz",
                 "10.4 KiB",
-                "2026-12-15T17:36:00Z"
+                "2026-12-16T10:21:37Z"
               ],
               [
                 "tracks::deeptools_plotprofile_C1_REP1",
                 "results/bwa/merged_library/deepTools/computeMatrix/C1_REP1.mLb.clN.computeMatrix.mat.gz",
                 "14.5 KiB",
-                "2026-12-15T17:35:58Z"
+                "2026-12-16T10:16:37Z"
               ],
               [
                 "tracks::deeptools_plotprofile_C1_REP2",
                 "results/bwa/merged_library/deepTools/computeMatrix/C1_REP2.mLb.clN.computeMatrix.mat.gz",
                 "14.5 KiB",
-                "2026-12-15T17:35:58Z"
+                "2026-12-16T10:17:07Z"
               ],
               [
                 "tracks::deeptools_plotprofile_S1_REP1",
                 "results/bwa/merged_library/deepTools/computeMatrix/S1_REP1.mLb.clN.computeMatrix.mat.gz",
                 "10.4 KiB",
-                "2026-12-15T17:35:58Z"
+                "2026-12-16T10:19:07Z"
               ],
               [
                 "tracks::deeptools_plotprofile_S1_REP2",
                 "results/bwa/merged_library/deepTools/computeMatrix/S1_REP2.mLb.clN.computeMatrix.mat.gz",
                 "10.4 KiB",
-                "2026-12-15T17:36:00Z"
+                "2026-12-16T10:21:37Z"
               ],
               [
                 "tracks::khmer",
@@ -5758,7 +5758,7 @@
                 "tracks::ucsc_bedgraphtobigwig_C1_REP1",
                 "results/bwa/merged_library/bigwig/C1_REP1.mLB.clN.bedGraph",
                 "180.3 KiB",
-                "2026-12-15T17:35:33Z"
+                "2026-12-16T10:12:38Z"
               ],
               [
                 "tracks::ucsc_bedgraphtobigwig_C1_REP1",
@@ -5770,7 +5770,7 @@
                 "tracks::ucsc_bedgraphtobigwig_C1_REP2",
                 "results/bwa/merged_library/bigwig/C1_REP2.mLB.clN.bedGraph",
                 "180.3 KiB",
-                "2026-12-15T17:35:33Z"
+                "2026-12-16T10:12:38Z"
               ],
               [
                 "tracks::ucsc_bedgraphtobigwig_C1_REP2",
@@ -5782,7 +5782,7 @@
                 "tracks::ucsc_bedgraphtobigwig_S1_REP1",
                 "results/bwa/merged_library/bigwig/S1_REP1.mLB.clN.bedGraph",
                 "102.5 KiB",
-                "2026-12-15T17:35:32Z"
+                "2026-12-16T10:14:08Z"
               ],
               [
                 "tracks::ucsc_bedgraphtobigwig_S1_REP1",
@@ -5794,7 +5794,7 @@
                 "tracks::ucsc_bedgraphtobigwig_S1_REP2",
                 "results/bwa/merged_library/bigwig/S1_REP2.mLB.clN.bedGraph",
                 "102.5 KiB",
-                "2026-12-15T17:35:38Z"
+                "2026-12-16T10:15:36Z"
               ],
               [
                 "tracks::ucsc_bedgraphtobigwig_S1_REP2",
@@ -5831,7 +5831,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Platform",
@@ -7223,7 +7223,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.35.1"
+            "0.36.0"
           ],
           [
             "Workflow File",
