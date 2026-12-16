@@ -129,21 +129,51 @@ def test_build_string_pins_audit_by_version_only():
     assert pins == {"bowtie2": "2.5.1", "rastair": "1.0"}
 
 
-def test_single_equals_version_build_shorthand(tmp_path):
-    # conda shorthand name=version-build (metabinner=1.4.4-0): the audit
-    # compares the VERSION (1.4.4), not "1.4.4-0", against conda-meta.
+def test_single_equals_dash_version_semantics(tmp_path):
+    # conda parses name=1.4.4-0 as the fuzzy version 1.4.4-0.*, whose
+    # VersionOrder matches 1.4.4 (metabinner env). Keep the '-' verbatim;
+    # a real dash version (1.0-rc1, 2020-01-01) must not false-green 1.0.5.
     spec = ("name: metabinner\n"
             "dependencies:\n"
             "  - bioconda::metabinner=1.4.4-0\n")
-    assert check_env_pins.parse_pins(spec) == {"metabinner": "1.4.4"}
-    env = tmp_path / "metabinner-12345678"
-    (env / "conda-meta").mkdir(parents=True)
-    (env / "conda-meta" / "metabinner-1.4.4-hdfd78af_1.json").write_text(
-        '{"name": "metabinner", "version": "1.4.4"}')
-    sp = tmp_path / "envs" / "metabinner.yaml"
-    sp.parent.mkdir(parents=True)
-    sp.write_text(spec)
-    assert check_env_pins.verify(env, sp) is True
+    assert check_env_pins.parse_pins(spec) == {"metabinner": "1.4.4-0"}
+    for use_conda in (True, False):
+        orig = check_env_pins._CondaVersionSpec
+        if not use_conda:
+            check_env_pins._CondaVersionSpec = None
+        try:
+            env = tmp_path / f"metabinner-{use_conda}"
+            (env / "conda-meta").mkdir(parents=True)
+            (env / "conda-meta" / "metabinner-1.4.4-hdfd78af_1.json").write_text(
+                '{"name": "metabinner", "version": "1.4.4"}')
+            sp = tmp_path / "envs" / "metabinner.yaml"
+            sp.parent.mkdir(parents=True, exist_ok=True)
+            sp.write_text(spec)
+            assert check_env_pins.verify(env, sp) is True
+            # Real dash-pinned versions must reject an unrelated version.
+            bad = tmp_path / f"envs-{use_conda}"
+            (bad / "conda-meta").mkdir(parents=True)
+            (bad / "conda-meta" / "foo-1.0.5-0.json").write_text(
+                '{"name": "foo", "version": "1.0.5"}')
+            for pin, have, want in (
+                ("foo=1.0-rc1", "1.0-rc1", True),
+                ("foo=1.0-rc1", "1.0.5", False),
+                ("foo=2020-01-01", "2020-05-05", False),
+                ("samtools=1.17", "1.170", False),
+                ("samtools=1.17", "1.17.1", True),
+            ):
+                sp.write_text(f"name: {pin.split('=')[0]}\n"
+                              f"dependencies:\n  - {pin}\n")
+                (bad / "conda-meta").mkdir(exist_ok=True)
+                for f in (bad / "conda-meta").glob("*.json"):
+                    f.unlink()
+                nm = pin.split("=")[0]
+                (bad / "conda-meta" / f"{nm}-{have}-0.json").write_text(
+                    f'{{"name": "{nm}", "version": "{have}"}}')
+                assert check_env_pins.verify(bad, sp) is want, (
+                    use_conda, pin, have, want)
+        finally:
+            check_env_pins._CondaVersionSpec = orig
 
 
 def test_spec_env_name_mirrors_engine_rules(tmp_path):

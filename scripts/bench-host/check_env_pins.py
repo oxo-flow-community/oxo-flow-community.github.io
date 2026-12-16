@@ -12,6 +12,44 @@ import pathlib
 import re
 import sys
 
+try:  # conda is present on the bench host; CI may run without it
+    from conda.models.version import VersionSpec as _CondaVersionSpec
+except Exception:  # pragma: no cover - exercised by tests via monkeypatch
+    _CondaVersionSpec = None
+
+
+def _norm_version(v: str) -> str:
+    # R packages record versions with underscores (r-ashr 2.2_63) while
+    # specs pin dots (2.2.63); normalise both sides before the check.
+    return v.replace("_", ".").lower()
+
+
+def _version_matches(pin: str, have: str) -> bool:
+    """Does conda-meta's version satisfy a single-'=' fuzzy pin?
+
+    conda's `name=version` pins are fuzzy (VersionSpec("<version>.*")):
+    1.17 matches 1.17.1 but not 1.170; 1.4.4-0 matches 1.4.4 (VersionOrder
+    treats the trailing -0 equal); 1.0-rc1 does not match 1.0.5. Use
+    conda's own VersionSpec when importable, else a conservative segmented
+    prefix matcher with the same properties for the forms specs use.
+    """
+    p = _norm_version(pin)
+    h = _norm_version(have)
+    if not p:
+        return True
+    if _CondaVersionSpec is not None:
+        try:
+            return bool(_CondaVersionSpec(p + ".*").match(h))
+        except Exception:
+            pass
+    # Fallback: drop a trailing "-0" (conda VersionOrder equality), then
+    # compare dot/underscore/hyphen separated components as a segment
+    # prefix. Never substring-match (1.0 must not match 1.0.5).
+    p = re.sub(r"-0$", "", p)
+    ps = re.split(r"[._-]", p)
+    hs = re.split(r"[._-]", h)
+    return len(ps) <= len(hs) and ps == hs[: len(ps)]
+
 
 def parse_pins(spec_text: str) -> dict[str, str]:
     """Extract top-level dependencies pins; channels and pip subsections
@@ -47,14 +85,10 @@ def parse_pins(spec_text: str) -> dict[str, str]:
             item,
         )
         if m and m.group(1) and m.group(1).lower() != "pip":
-            ver = (m.group(2) or "").lower()
-            # conda also accepts the single-'=' shorthand
-            # name=version-build (e.g. metabinner=1.4.4-0); conda versions
-            # never contain '-', so strip the build suffix before matching
-            # against conda-meta's version field.
-            if "-" in ver:
-                ver = ver.split("-", 1)[0]
-            pins[m.group(1).lower()] = ver
+            # Keep the version spec exactly as written: a '-' can be a
+            # legitimate conda version character (1.4.4-0, 1.0-rc1,
+            # 2020-01-01) and conda's VersionOrder semantics decide the match.
+            pins[m.group(1).lower()] = (m.group(2) or "").lower()
     return pins
 
 
@@ -91,15 +125,10 @@ def verify(env_dir: pathlib.Path, spec: pathlib.Path) -> bool:
         except Exception:
             continue
         have[str(d.get("name", "")).lower()] = str(d.get("version") or "").lower()
-    def norm(v: str) -> str:
-        # R packages record versions with underscores (r-ashr 2.2_63) while
-        # specs pin dots (2.2.63); normalise both sides before the check.
-        return v.replace("_", ".")
-
     for name, ver in pins.items():
         if name not in have:
             return False
-        if ver and norm(ver) not in norm(have[name]):
+        if not _version_matches(ver, have[name]):
             return False
     return True
 
