@@ -532,6 +532,48 @@ def test_autolaunch_skips_occupied_lane_and_picks_other(tmp_path):
     assert "oxo-flow-failed" not in proc.stdout  # same lane 1 skipped
 
 
+def test_autolaunch_skips_lane_held_by_running_repo(tmp_path):
+    """A running repo reserves its lane; the next candidate on that lane is
+    skipped and a candidate on the free lane is planned instead."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    logs = bench / "runs" / "logs"
+    logs.mkdir(parents=True)
+    orphan = repos / "oxo-flow-orphan"        # lane 1 (running)
+    orphan.mkdir(parents=True)
+    (orphan / "main.oxoflow").write_text("# wf\n")
+    for name, ts in (("oxo-flow-broken", "2026-12-12T09:00:00+08:00"),
+                     ("oxo-flow-newer", "2026-12-12T09:10:00+08:00")):
+        d = repos / name
+        d.mkdir(parents=True)
+        (d / "main.oxoflow").write_text("# wf\n")
+        (logs / f"{name}.log").write_text(
+            f"=== {ts} run end: exit=0 ===\n"
+        )
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "pgrep").write_text(
+        "#!/bin/bash\nprintf '%s %s\\n' 123 'bash wf-run.sh main.oxoflow'\n")
+    (shim / "pgrep").chmod(0o755)
+    (shim / "readlink").write_text(
+        "#!/bin/bash\nprintf '%s\\n' \"$fake_cwd\"\n")
+    (shim / "readlink").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
+               fake_cwd=str(orphan))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    planned = [ln for ln in proc.stdout.splitlines() if "+ launch" in ln]
+    assert len(planned) == 1
+    assert "oxo-flow-newer" in planned[0]        # free lane 0
+    assert "oxo-flow-broken" not in proc.stdout  # lane 1 held by orphan
+
+
 def test_bootstrap_cron_block_has_all_lines():
     text = (BENCH_HOST / "bootstrap.sh").read_text()
     for marker in ("bench-host/publish-bench.sh",
@@ -907,40 +949,72 @@ def test_ensure_slurm_profile_supports_default_memory():
     assert "--time=" in text
 
 
+def test_slurm_time_spec_normalization():
+    """slurm_time_spec normalizes walltime forms for sbatch --time without
+    bash octal traps (08h/09h must not become 00:00:00)."""
+    text = (BENCH_HOST / "autolaunch.sh").read_text()
+    start = text.index("slurm_time_spec() {")
+    end = text.index("\n}\n", start) + 3
+    func = text[start:end]
+    cases = (
+        ("4h", "04:00:00"), ("12h", "12:00:00"),
+        ("08h", "08:00:00"), ("09h", "09:00:00"),
+        ("30m", "00:30:00"), ("90m", "01:30:00"), ("08m", "00:08:00"),
+        ("90s", "00:01:30"), ("09s", "00:00:09"),
+        ("04:00:00", "04:00:00"), ("1-12:00:00", "1-12:00:00"),
+        ("weird", "weird"),
+    )
+    for raw, expected in cases:
+        proc = subprocess.run(
+            ["bash", "-c", func + '\nslurm_time_spec "$1"', "bash", raw],
+            capture_output=True, text=True, check=True,
+        )
+        assert proc.stdout == expected, (raw, proc.stdout)
+
+
 def test_autolaunch_slurm_profile_overrides_rule_time(tmp_path):
     """The materialized profile passes a normalized --time override in
     extra_args: rule specs declare their own production-scale #SBATCH --time
-    (e.g. 20h), and the last --time wins (this sbatch rejects the 4h suffix)."""
-    bench = tmp_path / "bench"
-    d = bench / "runs" / "repos" / "oxo-flow-thing"
-    d.mkdir(parents=True)
-    (d / "thing.oxoflow").write_text("# wf\n")
-    (bench / "etc").mkdir(parents=True)
-    (bench / "etc" / "parked.txt").write_text("")
-    engine = bench / "engine" / "oxo-flow"
-    engine.parent.mkdir(parents=True)
-    engine.write_text("#!/bin/bash\nexit 0\n")
-    engine.chmod(0o755)
-    fake = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
-    fake.parent.mkdir(parents=True)
-    fake.write_text("#!/bin/bash\nexit 0\n")
-    shim = tmp_path / "shim"
-    shim.mkdir()
-    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
-    (shim / "setsid").chmod(0o755)
-    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
-    (shim / "timeout").chmod(0o755)
-    env = dict(os.environ, BENCH_HOME=str(bench),
-               BENCH_LAUNCH_MODE="slurm",
-               BENCH_SLURM_WALLTIME="4h", BENCH_SLURM_DEFAULT_MEM="12G",
-               BENCH_SLURM_PARTITION="cu", BENCH_SLURM_NODELIST="cu02",
-               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
-    subprocess.run(
-        ["bash", str(BENCH_HOST / "autolaunch.sh")],
-        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    (e.g. 20h), and the last --time wins (this sbatch rejects the 4h suffix).
+    The override uses the profile's default 12h when the env var is unset."""
+    cases = (
+        ({"BENCH_SLURM_WALLTIME": "4h", "BENCH_SLURM_DEFAULT_MEM": "12G"},
+         'extra_args = ["--nodelist=cu02", "--mem=12G", "--time=04:00:00"]'),
+        ({},
+         'extra_args = ["--nodelist=cu02", "--time=12:00:00"]'),
     )
-    prof = (d / "profiles" / "bench-slurm.toml").read_text()
-    assert 'extra_args = ["--nodelist=cu02", "--mem=12G", "--time=04:00:00"]' in prof
+    for i, (extra_env, expected) in enumerate(cases):
+        bench = tmp_path / f"bench{i}"
+        d = bench / "runs" / "repos" / "oxo-flow-thing"
+        d.mkdir(parents=True)
+        (d / "thing.oxoflow").write_text("# wf\n")
+        (bench / "etc").mkdir(parents=True)
+        (bench / "etc" / "parked.txt").write_text("")
+        engine = bench / "engine" / "oxo-flow"
+        engine.parent.mkdir(parents=True)
+        engine.write_text("#!/bin/bash\nexit 0\n")
+        engine.chmod(0o755)
+        fake = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+        fake.parent.mkdir(parents=True)
+        fake.write_text("#!/bin/bash\nexit 0\n")
+        shim = tmp_path / f"shim{i}"
+        shim.mkdir()
+        (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+        (shim / "setsid").chmod(0o755)
+        (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+        (shim / "timeout").chmod(0o755)
+        env = {k: v for k, v in os.environ.items()
+               if k not in ("BENCH_SLURM_WALLTIME", "BENCH_SLURM_DEFAULT_MEM")}
+        env.update(BENCH_HOME=str(bench), BENCH_LAUNCH_MODE="slurm",
+                   BENCH_SLURM_PARTITION="cu", BENCH_SLURM_NODELIST="cu02",
+                   PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+        env.update(extra_env)
+        subprocess.run(
+            ["bash", str(BENCH_HOST / "autolaunch.sh")],
+            cwd=REPO, env=env, capture_output=True, text=True, check=True,
+        )
+        prof = (d / "profiles" / "bench-slurm.toml").read_text()
+        assert expected in prof, prof
 
 
 def test_autolaunch_env_gate(tmp_path):
@@ -1371,16 +1445,49 @@ def test_supervisor_parks_repeated_same_signature_failures(tmp_path):
         "=== 2026-12-16T13:29:47+08:00 run end: exit=1 ===\n"
     )
     (bench / "runs" / "logs" / "oxo-flow-thing.log").write_text(failure * 3)
+    # Older differing signatures precede the latest one; comparison must use
+    # the latest line only (PREV with all lines never matched).
+    (bench / "runs" / "parked-sig.txt").write_text("oxo-flow-thing stale_sig\n")
     env = dict(os.environ, BENCH_HOME=str(bench), TZ="UTC")
-    for _ in range(3):
+    for _ in range(2):
         subprocess.run(
             ["bash", str(REPO / "scripts" / "live-test" / "lane-supervisor.sh")],
             env=env, capture_output=True, text=True, check=True,
         )
     parked = (bench / "etc" / "parked.txt").read_text().splitlines()
     assert "oxo-flow-thing" in parked
-    assert "PARK oxo-flow-thing" in (
+    assert "PARK oxo-flow-thing — 3 consecutive failures, same signature: blind_rounds=36|" in (
         bench / "runs" / "supervisor.log").read_text()
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
+def test_supervisor_parks_generic_error_fallback(tmp_path):
+    """A generic 'Error: ...' line more than six lines before run end is
+    still picked up (grep -B12) and used as the fallback signature."""
+    bench = tmp_path / "bench"
+    repo = bench / "runs" / "repos" / "oxo-flow-thing"
+    repo.mkdir(parents=True)
+    (bench / "runs" / "logs").mkdir(parents=True)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    filler = "".join(f"output line {i}\n" for i in range(8))
+    failure = (
+        "=== 2026-12-16T13:25:02+08:00 run start: main.oxoflow ===\n"
+        "Error: workflow execution failed\n"
+        + filler +
+        "=== 2026-12-16T13:29:47+08:00 run end: exit=1 ===\n"
+    )
+    (bench / "runs" / "logs" / "oxo-flow-thing.log").write_text(failure * 3)
+    env = dict(os.environ, BENCH_HOME=str(bench), TZ="UTC")
+    for _ in range(2):
+        subprocess.run(
+            ["bash", str(REPO / "scripts" / "live-test" / "lane-supervisor.sh")],
+            env=env, capture_output=True, text=True, check=True,
+        )
+    parked = (bench / "etc" / "parked.txt").read_text().splitlines()
+    assert "oxo-flow-thing" in parked
+    sigs = (bench / "runs" / "parked-sig.txt").read_text()
+    assert "Error: workflow execution failed" in sigs
 
 
 @pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")

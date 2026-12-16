@@ -83,21 +83,28 @@ fi
 # loads profiles/<name>.toml next to the workflow). Materialize it when
 # absent — operator-side file, never committed upstream.
 slurm_time_spec() {  # normalize host.env walltime for sbatch --time
-  case "$1" in
-    *-*|*:*:*) printf '%s' "$1" ;;
+  # Accepted: Slurm [D-]HH:MM:SS (passed through), or Nh / Nm / Ns (converted
+  # to HH:MM:SS; this sbatch rejects the "4h" suffix). Other forms pass
+  # through unchanged for sbatch to judge. Arithmetic forces base 10 so
+  # zero-padded values (08h/09h) are not read as invalid octal.
+  local v="$1" n
+  case "$v" in
+    *-*|*:*:*) printf '%s' "$v" ;;
     *h)
-      local h=${1%h}
-      case "$h" in ''|*[!0-9]*) printf '%s' "$1" ;;
-        *) printf '%02d:00:00' "$h" ;; esac ;;
+      n=${v%h}
+      case "$n" in ''|*[!0-9]*) printf '%s' "$v"; return ;; esac
+      printf '%02d:00:00' "$((10#$n))" ;;
     *m)
-      local m=${1%m}
-      case "$m" in ''|*[!0-9]*) printf '%s' "$1" ;;
-        *) printf '00:%02d:00' "$m" ;; esac ;;
+      n=${v%m}
+      case "$n" in ''|*[!0-9]*) printf '%s' "$v"; return ;; esac
+      n=$((10#$n))
+      printf '%02d:%02d:00' $((n / 60)) $((n % 60)) ;;
     *s)
-      local s=${1%s}
-      case "$s" in ''|*[!0-9]*) printf '%s' "$1" ;;
-        *) printf '00:00:%02d' "$s" ;; esac ;;
-    *) printf '%s' "$1" ;;
+      n=${v%s}
+      case "$n" in ''|*[!0-9]*) printf '%s' "$v"; return ;; esac
+      n=$((10#$n))
+      printf '%02d:%02d:%02d' $((n / 3600)) $(((n % 3600) / 60)) $((n % 60)) ;;
+    *) printf '%s' "$v" ;;
   esac
 }
 ensure_slurm_profile() {  # <repo_dir>
@@ -110,7 +117,7 @@ ensure_slurm_profile() {  # <repo_dir>
   # cu02), and extra_args are emitted after the rule's directives, so this
   # default also overrides declared per-rule memory: choose the catalog max
   # (host.env BENCH_SLURM_DEFAULT_MEM).
-  local mem_arg="" time_arg=""
+  local mem_arg="" time_arg="" walltime="${BENCH_SLURM_WALLTIME:-12h}"
   if [ -n "${BENCH_SLURM_DEFAULT_MEM:-}" ]; then
     mem_arg=", \"--mem=${BENCH_SLURM_DEFAULT_MEM}\""
   fi
@@ -119,15 +126,14 @@ ensure_slurm_profile() {  # <repo_dir>
   # an earlier estimated start, so a tiny fixture can sit pending for hours.
   # extra_args are emitted after the rule's directives and the last --time
   # wins, so repeat the operator walltime there (normalized: this sbatch
-  # rejects the "4h" suffix).
-  if [ -n "${BENCH_SLURM_WALLTIME:-}" ]; then
-    time_arg=", \"--time=$(slurm_time_spec "$BENCH_SLURM_WALLTIME")\""
-  fi
+  # rejects the "4h" suffix). Always emitted, using the same 12h default as
+  # the profile's walltime field.
+  time_arg=", \"--time=$(slurm_time_spec "$walltime")\""
   cat >"$prof" <<EOF
 [cluster]
 backend = "slurm"
 partition = "${BENCH_SLURM_PARTITION:-cu}"
-walltime = "${BENCH_SLURM_WALLTIME:-12h}"
+walltime = "${walltime}"
 max_submitted = ${BENCH_SLURM_MAX_SUBMITTED:-4}
 extra_args = ["--nodelist=${BENCH_SLURM_NODELIST:-cu02}"${mem_arg}${time_arg}]
 EOF

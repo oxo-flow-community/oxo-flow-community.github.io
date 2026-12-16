@@ -307,10 +307,12 @@ rewrite them, so edit or delete them (letting the next launch regenerate)
 after changing those values.
 
 The profile appends `--mem=${BENCH_SLURM_DEFAULT_MEM}` and a normalized
-`--time=<HH:MM:SS>` (from `BENCH_SLURM_WALLTIME`; this `sbatch` rejects the
-`4h` suffix) through `extra_args`, after each rule's own directives; the last
-Slurm flag wins, so these defaults override declared per-rule memory *and*
-walltime. The walltime repeat matters because rules often declare
+`--time=<HH:MM:SS>` (from `BENCH_SLURM_WALLTIME`, default `12h`; accepts
+`Nh`/`Nm`/`Ns` or Slurm `[D-]HH:MM:SS`, other forms pass through unchanged —
+this `sbatch` rejects the `4h` suffix) through `extra_args`, after each
+rule's own directives; the last Slurm flag wins, so these defaults override
+declared per-rule memory *and* walltime. The walltime repeat matters because
+rules often declare
 production-scale `#SBATCH --time` values (e.g. 20h) that backfill refuses
 while higher-priority pending jobs have an earlier estimated start — a tiny
 fixture then sits pending for hours. The memory default is the single knob
