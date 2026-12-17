@@ -345,7 +345,10 @@ without editing its checkout:
   readiness and `env-prebuild.sh` builds consider only the listed specs;
   when absent, every shallow spec plus per-module pixi manifests is
   required as before (`pixi install --manifest-path <spec>`, the same
-  manifest-file contract the engine's pixi backend uses). Use an allowlist
+  manifest-file contract the engine's pixi backend uses). A pixi marker
+  counts as ready only while `.pixi/envs/default` exists beside its
+  manifest; a failed reinstall clears the stale marker so readiness cannot
+  stay green on a deleted env. Use an allowlist
   when a workflow ships off-path specs behind `when`-gated rules that
   cannot build on the host: the default live path stays gated on the specs
   it actually uses. A malformed allowlist (empty, missing file,
