@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "surface_version": 1,
+  "surface_hash": "sha256:392c4472e55c40640fd08648d2ecf7491571efd274195b734b08873eb0ffeb2b",
+  "commit": "0f18290de47504e1f140f9980ee78f77df534000",
+  "engine": "0.36.1",
+  "date": "2026-12-17",
+  "fixture": "test/fixtures",
+  "exit": 0,
+  "report_path": "evidence/live/1-392c4472e55c40640fd08648d2ecf7491571efd274195b734b08873eb0ffeb2b.report.json",
+  "report_sha256": "fc5e12069cfc68c751151589ada3d3915247e5209ec07666f9d35025729ec433",
+  "operator": "oxo-bench-fleet"
+}
