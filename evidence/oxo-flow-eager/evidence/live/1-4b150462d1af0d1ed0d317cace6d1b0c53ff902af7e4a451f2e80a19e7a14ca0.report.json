@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-eager Report",
-  "generated_at": "2026-12-16T17:09:07.340581240Z",
+  "generated_at": "2026-12-17T20:17:40.373986735Z",
   "workflow_name": "oxo-flow-eager",
   "workflow_version": "0.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "162.0s",
+            "value": "163.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -55,7 +55,7 @@
           [
             "adapter_removal_cohort_S2",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -79,7 +79,7 @@
           [
             "damageprofiler_cohort_S2",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -91,7 +91,7 @@
           [
             "fastqc_after_clipping_cohort_S2",
             "success",
-            "7.0s",
+            "8.0s",
             "0"
           ],
           [
@@ -121,7 +121,7 @@
           [
             "make_seq_dict",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -139,7 +139,7 @@
           [
             "multiqc",
             "success",
-            "29.0s",
+            "28.0s",
             "0"
           ],
           [
@@ -169,13 +169,13 @@
           [
             "samtools_flagstat_cohort_S1",
             "success",
-            "7.0s",
+            "6.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_S2",
             "success",
-            "7.0s",
+            "6.0s",
             "0"
           ]
         ]
@@ -204,7 +204,7 @@
           ],
           [
             "adapter_removal_cohort_S2",
-            "4.00s",
+            "5.00s",
             "3MB",
             "4.0s",
             "0"
@@ -232,7 +232,7 @@
           ],
           [
             "damageprofiler_cohort_S2",
-            "6.00s",
+            "7.00s",
             "1MB",
             "6.0s",
             "0"
@@ -240,13 +240,13 @@
           [
             "fastqc_after_clipping_cohort_S1",
             "8.00s",
-            "3MB",
-            "8.0s",
+            "1MB",
+            "9.0s",
             "0"
           ],
           [
             "fastqc_after_clipping_cohort_S2",
-            "7.00s",
+            "8.00s",
             "3MB",
             "9.0s",
             "0"
@@ -281,9 +281,9 @@
           ],
           [
             "make_seq_dict",
-            "6.00s",
+            "7.00s",
             "1MB",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -302,7 +302,7 @@
           ],
           [
             "multiqc",
-            "29.00s",
+            "28.00s",
             "1MB",
             "21.0s",
             "0"
@@ -337,14 +337,14 @@
           ],
           [
             "samtools_flagstat_cohort_S1",
-            "7.00s",
+            "6.00s",
             "1MB",
             "6.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_S2",
-            "7.00s",
+            "6.00s",
             "1MB",
             "6.0s",
             "0"
@@ -752,74 +752,74 @@
               [
                 "bwa_aln_cohort_S1",
                 "results/adapterremoval/output/S1_R1_L0.pe.combined.fq.gz",
-                "51.7 KiB",
-                "2026-12-16T17:03:09Z"
+                "51.8 KiB",
+                "2026-12-17T20:11:44Z"
               ],
               [
                 "bwa_aln_cohort_S1",
                 "results/reference_genome/bwa_index/BWAIndex/reference.fa",
                 "2.5 KiB",
-                "2026-12-16T17:04:11Z"
+                "2026-12-17T20:12:46Z"
               ],
               [
                 "bwa_aln_cohort_S2",
                 "results/adapterremoval/output/S2_R1_L0.pe.combined.fq.gz",
-                "51.6 KiB",
-                "2026-12-16T17:03:09Z"
+                "51.7 KiB",
+                "2026-12-17T20:11:44Z"
               ],
               [
                 "bwa_aln_cohort_S2",
                 "results/reference_genome/bwa_index/BWAIndex/reference.fa",
                 "2.5 KiB",
-                "2026-12-16T17:04:11Z"
+                "2026-12-17T20:12:46Z"
               ],
               [
                 "damageprofiler_cohort_S1",
                 "results/deduplication/S1/S1_rmdup.bam",
                 "13.0 KiB",
-                "2026-12-16T17:05:40Z"
+                "2026-12-17T20:14:15Z"
               ],
               [
                 "damageprofiler_cohort_S1",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-16T17:04:11Z"
+                "2026-12-17T20:12:46Z"
               ],
               [
                 "damageprofiler_cohort_S1",
                 "results/reference_genome/fasta_index/reference.fa.fai",
                 "39 B",
-                "2026-12-16T17:04:11Z"
+                "2026-12-17T20:12:46Z"
               ],
               [
                 "damageprofiler_cohort_S2",
                 "results/deduplication/S2/S2_rmdup.bam",
                 "11.9 KiB",
-                "2026-12-16T17:06:41Z"
+                "2026-12-17T20:15:16Z"
               ],
               [
                 "damageprofiler_cohort_S2",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-16T17:04:11Z"
+                "2026-12-17T20:12:46Z"
               ],
               [
                 "damageprofiler_cohort_S2",
                 "results/reference_genome/fasta_index/reference.fa.fai",
                 "39 B",
-                "2026-12-16T17:04:11Z"
+                "2026-12-17T20:12:46Z"
               ],
               [
                 "fastqc_after_clipping_cohort_S1",
                 "results/adapterremoval/output/S1_R1_L0.pe.combined.fq.gz",
-                "51.7 KiB",
-                "2026-12-16T17:03:09Z"
+                "51.8 KiB",
+                "2026-12-17T20:11:44Z"
               ],
               [
                 "fastqc_after_clipping_cohort_S2",
                 "results/adapterremoval/output/S2_R1_L0.pe.combined.fq.gz",
-                "51.6 KiB",
-                "2026-12-16T17:03:09Z"
+                "51.7 KiB",
+                "2026-12-17T20:11:44Z"
               ],
               [
                 "fastqc_cohort_S1",
@@ -867,49 +867,49 @@
                 "markduplicates_cohort_S1",
                 "results/mapping/bwa/S1_PE.mapped.bam",
                 "71.6 KiB",
-                "2026-12-16T17:05:08Z"
+                "2026-12-17T20:13:44Z"
               ],
               [
                 "markduplicates_cohort_S2",
                 "results/mapping/bwa/S2_PE.mapped.bam",
-                "70.7 KiB",
-                "2026-12-16T17:05:39Z"
+                "70.6 KiB",
+                "2026-12-17T20:14:14Z"
               ],
               [
                 "preseq_cohort_S1",
                 "results/mapping/bwa/S1_PE.mapped.bam",
                 "71.6 KiB",
-                "2026-12-16T17:05:08Z"
+                "2026-12-17T20:13:44Z"
               ],
               [
                 "preseq_cohort_S2",
                 "results/mapping/bwa/S2_PE.mapped.bam",
-                "70.7 KiB",
-                "2026-12-16T17:05:39Z"
+                "70.6 KiB",
+                "2026-12-17T20:14:14Z"
               ],
               [
                 "qualimap_cohort_S1",
                 "results/deduplication/S1/S1_rmdup.bam",
                 "13.0 KiB",
-                "2026-12-16T17:05:40Z"
+                "2026-12-17T20:14:15Z"
               ],
               [
                 "qualimap_cohort_S2",
                 "results/deduplication/S2/S2_rmdup.bam",
                 "11.9 KiB",
-                "2026-12-16T17:06:41Z"
+                "2026-12-17T20:15:16Z"
               ],
               [
                 "samtools_flagstat_cohort_S1",
                 "results/mapping/bwa/S1_PE.mapped.bam",
                 "71.6 KiB",
-                "2026-12-16T17:05:08Z"
+                "2026-12-17T20:13:44Z"
               ],
               [
                 "samtools_flagstat_cohort_S2",
                 "results/mapping/bwa/S2_PE.mapped.bam",
-                "70.7 KiB",
-                "2026-12-16T17:05:39Z"
+                "70.6 KiB",
+                "2026-12-17T20:14:14Z"
               ]
             ]
           },
@@ -940,7 +940,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.0"
+            "0.36.1+b6702d36"
           ],
           [
             "Platform",
@@ -1311,7 +1311,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.0"
+            "0.36.1+b6702d36"
           ],
           [
             "Workflow File",
