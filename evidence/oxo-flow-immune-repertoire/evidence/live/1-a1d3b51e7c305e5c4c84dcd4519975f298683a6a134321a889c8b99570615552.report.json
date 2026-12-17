@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "tcga-mixcr Report",
-  "generated_at": "2026-12-16T13:51:37.674720177Z",
+  "generated_at": "2026-12-17T20:11:11.886963607Z",
   "workflow_name": "tcga-mixcr",
   "workflow_version": "0.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "41.0s",
+            "value": "39.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,7 +49,7 @@
           [
             "cleanup_test_00000000-0000-0000-0000-000000000001",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
@@ -61,7 +61,7 @@
           [
             "standardize_test_00000000-0000-0000-0000-000000000001",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
@@ -185,7 +185,7 @@
         "rows": [
           [
             "cleanup_test_00000000-0000-0000-0000-000000000001",
-            "1.00s",
+            "0.00s",
             "1MB",
             "0.0s",
             "0"
@@ -193,13 +193,13 @@
           [
             "mixcr_test_00000000-0000-0000-0000-000000000001",
             "38.00s",
-            "479MB",
-            "22.0s",
+            "488MB",
+            "21.0s",
             "0"
           ],
           [
             "standardize_test_00000000-0000-0000-0000-000000000001",
-            "1.00s",
+            "0.00s",
             "1MB",
             "0.0s",
             "0"
@@ -897,19 +897,19 @@
                 "cleanup_test_00000000-0000-0000-0000-000000000001",
                 "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.tsv",
                 "9.7 KiB",
-                "2026-12-16T13:51:05Z"
+                "2026-12-17T20:10:40Z"
               ],
               [
                 "standardize_test_00000000-0000-0000-0000-000000000001",
                 "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr.clones.tsv",
                 "8.3 KiB",
-                "2026-12-16T13:50:42Z"
+                "2026-12-17T20:10:18Z"
               ],
               [
                 "standardize_test_00000000-0000-0000-0000-000000000001",
                 "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.trust4_airr.tsv",
                 "38.8 KiB",
-                "2026-12-16T13:50:05Z"
+                "2026-12-17T20:09:41Z"
               ]
             ]
           },
@@ -940,7 +940,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.0"
+            "0.36.1+b6702d36"
           ],
           [
             "Platform",
@@ -992,7 +992,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.0"
+            "0.36.1+b6702d36"
           ],
           [
             "Workflow File",
