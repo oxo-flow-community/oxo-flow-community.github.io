@@ -98,6 +98,7 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
     [ -n "$rel" ] || continue
     spec="$dest/$rel"
     [ -f "$spec" ] || continue
+    pixi_env_dir="$(dirname "$spec")/.pixi/envs/default"
     stem=$(basename "$spec"); stem=${stem%.*}
     hash8=$(sha256sum "$spec" | cut -c1-8)
     marker="$repo/$rel $hash8"
@@ -118,7 +119,7 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
       # env name on the filename, so a marked spec can have no env at the
       # engine's name. Only skip when the env actually exists there.
       case "$spec" in
-        *.toml) continue ;;
+        *.toml) [ -d "$pixi_env_dir" ] && continue ;;
         *) [ -d "$target" ] && verify_env_pins "$target" "$spec" && continue ;;
       esac
     fi
@@ -126,14 +127,22 @@ for repo in $(ls "$RUNS_ROOT/repos" 2>/dev/null | sort); do
       *.toml)
         # pixi manifest: materialize via the manifest FILE path (the engine
         # runs `pixi run --manifest-path <spec>` for both root and per-module
-        # manifests); conda cannot read TOML.
+        # manifests); conda cannot read TOML. The materialized project env
+        # lives next to the manifest (.pixi/envs/default) — mark ready only
+        # when it exists, so a stale marker cannot hide a deleted env.
         # 9>&-: a build must not inherit the prebuild lock fd — flock is
         # bound to the open file description, so an orphaned child would
         # keep the lock after its parent died and wedge every later tick.
-        if (cd "$dest" && timeout -k 30 "$BUILD_TIMEOUT" pixi install --manifest-path "$rel" >/dev/null 2>&1) 9>&-; then
-          echo "$marker" >>"$STAGED_FILE"
+        if (cd "$dest" && timeout -k 30 "$BUILD_TIMEOUT" pixi install --manifest-path "$rel" >/dev/null 2>&1) 9>&- \
+           && [ -d "$pixi_env_dir" ]; then
+          grep -qxF "$marker" "$STAGED_FILE" || echo "$marker" >>"$STAGED_FILE"
           log "staged pixi env $repo/$rel"
         else
+          # A stale marker for a now-missing env must not keep readiness green.
+          if grep -qxF "$marker" "$STAGED_FILE"; then
+            { grep -vxF "$marker" "$STAGED_FILE" || true; } >"$STAGED_FILE.tmp.$$"
+            mv "$STAGED_FILE.tmp.$$" "$STAGED_FILE"
+          fi
           log "WARN pixi install failed: $repo $rel"
         fi
         continue

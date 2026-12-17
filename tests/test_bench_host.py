@@ -1076,6 +1076,9 @@ def test_env_prebuild_nested_pixi_manifest_path(tmp_path):
     (shim / "pixi").write_text(
         "#!/bin/bash\n"
         f'echo "$PWD|$*" >> "{calls}"\n'
+        'man=""\n'
+        'while [ $# -gt 0 ]; do case "$1" in --manifest-path) man="$2"; shift 2;; *) shift;; esac; done\n'
+        '[ -n "$man" ] && mkdir -p "$(dirname "$man")/.pixi/envs/default"\n'
         "exit 0\n")
     (shim / "timeout").write_text(
         "#!/bin/bash\n"
@@ -1102,6 +1105,96 @@ def test_env_prebuild_nested_pixi_manifest_path(tmp_path):
     h = hashlib.sha256(spec.read_bytes()).hexdigest()[:8]
     staged = (bench / "var" / "env-staged.txt").read_text()
     assert f"oxo-flow-venus/envs/mod/pixi.toml {h}" in staged
+
+
+def test_env_prebuild_pixi_requires_materialized_env_dir(tmp_path):
+    """A pixi marker is valid only while .pixi/envs/default exists beside
+    the manifest; a stale marker is cleared when install cannot restore it."""
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-venus"
+    (d / "envs" / "mod").mkdir(parents=True)
+    (d / "venus.oxoflow").write_text("# wf\n")
+    spec = d / "envs" / "mod" / "pixi.toml"
+    spec.write_text("[project]\nname = \"mod\"\n")
+    env_dir = d / "envs" / "mod" / ".pixi" / "envs" / "default"
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    calls = tmp_path / "pixi-calls.txt"
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "flock").write_text("#!/bin/bash\nexit 0\n")
+    (shim / "conda").write_text("#!/bin/bash\nexit 1\n")
+    mode = tmp_path / "pixi-mode"
+    mode.write_text("skip")  # succeed without materializing the env dir
+    (shim / "pixi").write_text(
+        "#!/bin/bash\n"
+        f'echo "$PWD|$*" >> "{calls}"\n'
+        f'mode=$(cat "{mode}")\n'
+        'if [ "$mode" = "create" ]; then\n'
+        '  man=""\n'
+        '  while [ $# -gt 0 ]; do case "$1" in --manifest-path) man="$2"; shift 2;; *) shift;; esac; done\n'
+        '  [ -n "$man" ] && mkdir -p "$(dirname "$man")/.pixi/envs/default"\n'
+        '  exit 0\n'
+        'fi\n'
+        '[ "$mode" = "fail" ] && exit 1\n'
+        "exit 0\n")
+    (shim / "timeout").write_text(
+        "#!/bin/bash\n"
+        "while :; do case \"$1\" in -k) shift 2;; [0-9]*) shift;; *) break;; esac; done\n"
+        'exec "$@"\n')
+    engine = bench / "engine" / "oxo-flow"
+    engine.parent.mkdir(parents=True)
+    engine.write_text("#!/bin/bash\nexit 0\n")
+    for f in ("flock", "conda", "pixi", "timeout", "oxo-flow"):
+        pth = shim / f if f != "oxo-flow" else engine
+        pth.chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               CONDA_ENVS=str(tmp_path / "conda-envs"),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    h = hashlib.sha256(spec.read_bytes()).hexdigest()[:8]
+    marker = f"oxo-flow-venus/envs/mod/pixi.toml {h}"
+    (bench / "var").mkdir(parents=True, exist_ok=True)
+    staged = bench / "var" / "env-staged.txt"
+    # 1. Pre-existing marker without env dir: install must run; success
+    #    without creating .pixi/envs/default must not leave readiness green.
+    staged.write_text(marker + "\n")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "env-prebuild.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert calls.exists(), "missing env dir must trigger pixi install"
+    assert marker not in staged.read_text(), "stale marker survived"
+    log = (bench / "var" / "log" / "env-prebuild.log").read_text()
+    assert "WARN pixi install failed: oxo-flow-venus envs/mod/pixi.toml" in log
+    # 2. Successful install creating the env dir writes the marker; a
+    #    marked+present env skips the next install.
+    mode.write_text("create")
+    calls.unlink()
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "env-prebuild.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert env_dir.is_dir()
+    assert marker in staged.read_text()
+    calls.unlink()
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "env-prebuild.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert not calls.exists(), "present marked pixi env was reinstalled"
+    # 3. Deleting the env dir and failing install clears the stale marker.
+    shutil.rmtree(d / "envs" / "mod" / ".pixi")
+    mode.write_text("fail")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "env-prebuild.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert not env_dir.exists()
+    assert marker not in staged.read_text()
 
 
 def test_autolaunch_slurm_mode_wiring(tmp_path):
