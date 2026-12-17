@@ -76,7 +76,7 @@ bench host (BENCH_HOME):
   etc/host.env     the ONLY per-host config (labels, python, node exec, launch mode)
   etc/bench-token  publisher token (0600)
   etc/parked.txt   parked repos (supervisor-managed)
-  etc/profiles/    per-repo launch args (<repo>.args) and env-spec allowlists (<repo>.envs)
+  etc/profiles/    per-repo launch args (<repo>.args), env-spec allowlists (<repo>.envs), prelaunch hooks (<repo>.pre)
   var/log/         publisher, sync, env-prebuild, autolaunch logs
   var/env-staged.txt  content-keyed env build marker
   pixi/            userspace pixi (for pixi-spec workflows)
@@ -101,7 +101,8 @@ env-prebuild (hourly)    build every declared spec at the HASHED name runs
                          content-keyed marker keeps re-runs cheap
 autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
                          env-check gate (bounded, timeout 120); per-repo
-                         args from etc/profiles/<repo>.args
+                         args from etc/profiles/<repo>.args; optional
+                         <repo>.pre hook before launch
 compute                  LAUNCH MODES (host.env BENCH_LAUNCH_MODE):
                          - node: whole engine inside one srun step (oxo-node)
                          - slurm: engine driver on login node; native

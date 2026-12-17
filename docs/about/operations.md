@@ -331,22 +331,29 @@ than the shared `BENCH_SLURM_DEFAULT_MEM`. Because `ensure_slurm_profile`
 only writes absent files, such an exception survives host.env changes and
 must be updated or deleted deliberately.
 
-### Per-repo launch args and env allowlists
+### Per-repo launch args, env allowlists and prelaunch hook
 
-Two optional operator-side files under `etc/profiles/` customize one repo
+Three optional operator-side files under `etc/profiles/` customize one repo
 without editing its checkout:
 
 - `<repo>.args` — a single line of extra engine arguments appended to the
   launch (`--arg name=value ...`), typically staging references under
   `refdata/<repo>/` (never commit references to the workflow repo).
-- `<repo>.pre` — an optional executable host-side prelaunch hook run
-  synchronously by `autolaunch.sh` immediately before the repo is launched
-  (bounded to 120s, stdout/stderr discarded, lock fd closed, skipped in
-  `--dry-run`). Use it for host-local setup that needs login-node egress or
-  secrets, such as refreshing an offline license cache before compute-node
-  rules run. A nonzero exit is logged as `skip <repo>: prelaunch hook failed
-  (exit=N)` and the launch is deferred to a later tick without writing the
-  launch record.
+- `<repo>.pre` — an optional executable host-side prelaunch hook, run as a
+  `bash` script synchronously by `autolaunch.sh` immediately before the repo
+  is launched, with the working directory set to that repo's checkout
+  (`$BENCH_HOME/runs/repos/<repo>`). It is bounded with `timeout -k 10 120`
+  (120s plus a 10s SIGKILL grace), stdout/stderr are discarded, the lock fd
+  is closed, `BENCH_HOME` is exported, and `--dry-run` names it without
+  executing it. A present non-regular or non-executable `<repo>.pre` is not
+  silently ignored: the repo is skipped and logged. Use the hook for
+  host-local setup that needs login-node egress or host-side secrets, such
+  as refreshing an offline license cache before compute-node rules run.
+  Keep the hook itself and any secret file it sources host-side only
+  (mode `0700` for the hook, `0600` for secrets; never commit either). A
+  nonzero exit is logged as `skip <repo>: prelaunch hook failed (exit=N)`
+  and the launch is deferred to a later tick without writing the launch
+  record.
 - `<repo>.envs` — repo-relative env spec paths, one per line (blank lines
   and `#` comments ignored; only `envs/*.yaml`, `envs/*.yml`, `pixi.toml`,
   or per-module `envs/*/pixi.toml`). When present, `autolaunch.sh`

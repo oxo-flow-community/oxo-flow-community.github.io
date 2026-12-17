@@ -427,12 +427,18 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
     *" $lane "*) continue ;;
   esac
   hook="$BENCH_HOME/etc/profiles/$repo.pre"
+  if [ -e "$hook" ] && ! { [ -f "$hook" ] && [ -x "$hook" ]; }; then
+    log "skip $repo: prelaunch hook not an executable file"
+    continue
+  fi
   if [ -x "$hook" ]; then
     if [ "$DRY" = 1 ]; then
       log "+ prelaunch $repo"
     else
       rc=0
-      timeout 120 bash "$hook" >/dev/null 2>&1 9>&- || rc=$?
+      ( cd "$RUNS_ROOT/repos/$repo" \
+        && BENCH_HOME="$BENCH_HOME" timeout -k 10 120 bash "$hook" ) \
+        >/dev/null 2>&1 9>&- || rc=$?
       if [ "$rc" -ne 0 ]; then
         log "skip $repo: prelaunch hook failed (exit=$rc)"
         continue
