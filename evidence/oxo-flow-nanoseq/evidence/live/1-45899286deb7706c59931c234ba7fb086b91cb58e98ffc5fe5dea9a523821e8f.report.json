@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-nanoseq Report",
-  "generated_at": "2026-12-17T15:17:26.503201643Z",
+  "generated_at": "2026-12-17T19:30:24.892099989Z",
   "workflow_name": "oxo-flow-nanoseq",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "380.4s",
+            "value": "184.2s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -61,7 +61,7 @@
           [
             "dumpsoftwareversions",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -85,7 +85,7 @@
           [
             "minimap2_align_cohort_barcode01",
             "success",
-            "205.4s",
+            "20.2s",
             "0"
           ],
           [
@@ -103,19 +103,19 @@
           [
             "multiqc",
             "success",
-            "15.0s",
+            "13.0s",
             "0"
           ],
           [
             "nanoplot_cohort_barcode01",
             "success",
-            "44.0s",
+            "42.0s",
             "0"
           ],
           [
             "nanoplot_cohort_barcode02",
             "success",
-            "45.0s",
+            "42.0s",
             "0"
           ],
           [
@@ -133,25 +133,25 @@
           [
             "samtools_faidx",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_barcode01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_barcode02",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "samtools_idxstats_cohort_barcode01",
             "success",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -169,7 +169,7 @@
           [
             "samtools_index_cohort_barcode02",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -193,7 +193,7 @@
           [
             "samtools_stats_cohort_barcode02",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -253,7 +253,7 @@
           ],
           [
             "dumpsoftwareversions",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -268,20 +268,20 @@
           [
             "fastqc_cohort_barcode02",
             "5.00s",
-            "3MB",
+            "1MB",
             "4.0s",
             "0"
           ],
           [
             "get_chrom_sizes",
             "2.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
           [
             "minimap2_align_cohort_barcode01",
-            "205.42s",
+            "20.21s",
             "-",
             "-",
             "0"
@@ -302,23 +302,23 @@
           ],
           [
             "multiqc",
-            "15.00s",
+            "13.00s",
             "1MB",
             "7.0s",
             "0"
           ],
           [
             "nanoplot_cohort_barcode01",
-            "44.00s",
-            "1233MB",
+            "42.00s",
+            "1239MB",
             "3.0s",
             "0"
           ],
           [
             "nanoplot_cohort_barcode02",
-            "45.00s",
-            "1236MB",
-            "4.0s",
+            "42.00s",
+            "1238MB",
+            "3.0s",
             "0"
           ],
           [
@@ -337,30 +337,30 @@
           ],
           [
             "samtools_faidx",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_barcode01",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_barcode02",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "samtools_idxstats_cohort_barcode01",
-            "4.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -379,8 +379,8 @@
           ],
           [
             "samtools_index_cohort_barcode02",
-            "2.00s",
-            "3MB",
+            "3.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -407,7 +407,7 @@
           ],
           [
             "samtools_stats_cohort_barcode02",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -415,7 +415,7 @@
           [
             "samtools_view_cohort_barcode01",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -429,7 +429,7 @@
           [
             "ucsc_bedgraphtobigwig_cohort_barcode01",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -784,25 +784,25 @@
                 "bedtools_genomecov_cohort_barcode01",
                 "results/minimap2/barcode01.sorted.bam",
                 "12.3 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "bedtools_genomecov_cohort_barcode01",
                 "results/minimap2/barcode01.sorted.bam.bai",
                 "768 B",
-                "2026-12-17T15:08:12Z"
+                "2026-12-17T19:28:42Z"
               ],
               [
                 "bedtools_genomecov_cohort_barcode02",
                 "results/minimap2/barcode02.sorted.bam",
                 "12.5 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "bedtools_genomecov_cohort_barcode02",
                 "results/minimap2/barcode02.sorted.bam.bai",
                 "1.0 KiB",
-                "2026-12-17T15:08:11Z"
+                "2026-12-17T19:28:43Z"
               ],
               [
                 "dumpsoftwareversions",
@@ -814,19 +814,19 @@
                 "fastqc_cohort_barcode01",
                 "results/qcat/fastq/barcode01.fastq.gz",
                 "21.6 KiB",
-                "2026-12-17T14:25:12Z"
+                "2026-12-17T19:24:13Z"
               ],
               [
                 "fastqc_cohort_barcode02",
                 "results/qcat/fastq/barcode02.fastq.gz",
                 "19.8 KiB",
-                "2026-12-17T14:25:12Z"
+                "2026-12-17T19:24:13Z"
               ],
               [
                 "get_chrom_sizes",
                 "results/genome/genome.fa.fai",
                 "723 B",
-                "2026-12-17T14:25:41Z"
+                "2026-12-17T19:24:43Z"
               ],
               [
                 "get_chrom_sizes",
@@ -838,31 +838,31 @@
                 "minimap2_align_cohort_barcode01",
                 "results/minimap2/genome.fa.mmi",
                 "386.2 KiB",
-                "2026-12-17T14:54:11Z"
+                "2026-12-17T19:26:12Z"
               ],
               [
                 "minimap2_align_cohort_barcode01",
                 "results/qcat/fastq/barcode01.fastq.gz",
                 "21.6 KiB",
-                "2026-12-17T14:25:12Z"
+                "2026-12-17T19:24:13Z"
               ],
               [
                 "minimap2_align_cohort_barcode02",
                 "results/minimap2/genome.fa.mmi",
                 "386.2 KiB",
-                "2026-12-17T14:54:11Z"
+                "2026-12-17T19:26:12Z"
               ],
               [
                 "minimap2_align_cohort_barcode02",
                 "results/qcat/fastq/barcode02.fastq.gz",
                 "19.8 KiB",
-                "2026-12-17T14:25:12Z"
+                "2026-12-17T19:24:13Z"
               ],
               [
                 "minimap2_index",
                 "results/genome/genome.fa.sizes",
                 "377 B",
-                "2026-12-17T14:30:41Z"
+                "2026-12-17T19:25:12Z"
               ],
               [
                 "minimap2_index",
@@ -885,80 +885,80 @@
               [
                 "multiqc",
                 "results/fastqc/barcode01_fastqc.html",
-                "726.5 KiB",
-                "2026-12-17T14:28:43Z"
+                "729.4 KiB",
+                "2026-12-17T19:24:44Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/barcode01_fastqc.zip",
-                "451.2 KiB",
-                "2026-12-17T14:28:43Z"
+                "454.6 KiB",
+                "2026-12-17T19:24:44Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/barcode02_fastqc.html",
-                "772.4 KiB",
-                "2026-12-17T14:29:12Z"
+                "775.4 KiB",
+                "2026-12-17T19:24:43Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/barcode02_fastqc.zip",
-                "515.5 KiB",
-                "2026-12-17T14:29:12Z"
+                "520.0 KiB",
+                "2026-12-17T19:24:43Z"
               ],
               [
                 "multiqc",
                 "results/minimap2/samtools_stats/barcode01.flagstat",
                 "453 B",
-                "2026-12-17T15:12:13Z"
+                "2026-12-17T19:29:13Z"
               ],
               [
                 "multiqc",
                 "results/minimap2/samtools_stats/barcode01.idxstats",
                 "474 B",
-                "2026-12-17T15:12:43Z"
+                "2026-12-17T19:29:12Z"
               ],
               [
                 "multiqc",
                 "results/minimap2/samtools_stats/barcode01.stats",
                 "587.3 KiB",
-                "2026-12-17T15:13:13Z"
+                "2026-12-17T19:29:43Z"
               ],
               [
                 "multiqc",
                 "results/minimap2/samtools_stats/barcode02.flagstat",
                 "453 B",
-                "2026-12-17T15:12:13Z"
+                "2026-12-17T19:29:13Z"
               ],
               [
                 "multiqc",
                 "results/minimap2/samtools_stats/barcode02.idxstats",
                 "474 B",
-                "2026-12-17T15:12:43Z"
+                "2026-12-17T19:29:43Z"
               ],
               [
                 "multiqc",
                 "results/minimap2/samtools_stats/barcode02.stats",
                 "583.6 KiB",
-                "2026-12-17T15:13:13Z"
+                "2026-12-17T19:29:43Z"
               ],
               [
                 "multiqc",
                 "results/pipeline_info/software_versions_mqc.yml",
                 "4.1 KiB",
-                "2026-12-17T14:11:42Z"
+                "2026-12-17T19:24:12Z"
               ],
               [
                 "nanoplot_cohort_barcode01",
                 "results/qcat/fastq/barcode01.fastq.gz",
                 "21.6 KiB",
-                "2026-12-17T14:25:12Z"
+                "2026-12-17T19:24:13Z"
               ],
               [
                 "nanoplot_cohort_barcode02",
                 "results/qcat/fastq/barcode02.fastq.gz",
                 "19.8 KiB",
-                "2026-12-17T14:25:12Z"
+                "2026-12-17T19:24:13Z"
               ],
               [
                 "qcat",
@@ -982,85 +982,85 @@
                 "samtools_flagstat_cohort_barcode01",
                 "results/minimap2/barcode01.sorted.bam",
                 "12.3 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "samtools_flagstat_cohort_barcode01",
                 "results/minimap2/barcode01.sorted.bam.bai",
                 "768 B",
-                "2026-12-17T15:08:12Z"
+                "2026-12-17T19:28:42Z"
               ],
               [
                 "samtools_flagstat_cohort_barcode02",
                 "results/minimap2/barcode02.sorted.bam",
                 "12.5 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "samtools_flagstat_cohort_barcode02",
                 "results/minimap2/barcode02.sorted.bam.bai",
                 "1.0 KiB",
-                "2026-12-17T15:08:11Z"
+                "2026-12-17T19:28:43Z"
               ],
               [
                 "samtools_idxstats_cohort_barcode01",
                 "results/minimap2/barcode01.sorted.bam",
                 "12.3 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "samtools_idxstats_cohort_barcode01",
                 "results/minimap2/barcode01.sorted.bam.bai",
                 "768 B",
-                "2026-12-17T15:08:12Z"
+                "2026-12-17T19:28:42Z"
               ],
               [
                 "samtools_idxstats_cohort_barcode02",
                 "results/minimap2/barcode02.sorted.bam",
                 "12.5 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "samtools_idxstats_cohort_barcode02",
                 "results/minimap2/barcode02.sorted.bam.bai",
                 "1.0 KiB",
-                "2026-12-17T15:08:11Z"
+                "2026-12-17T19:28:43Z"
               ],
               [
                 "samtools_index_cohort_barcode01",
                 "results/minimap2/barcode01.sorted.bam",
                 "12.3 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "samtools_index_cohort_barcode02",
                 "results/minimap2/barcode02.sorted.bam",
                 "12.5 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "samtools_sort_cohort_barcode01",
                 "results/minimap2/barcode01.bam",
                 "12.7 KiB",
-                "2026-12-17T15:01:11Z"
+                "2026-12-17T19:27:12Z"
               ],
               [
                 "samtools_sort_cohort_barcode02",
                 "results/minimap2/barcode02.bam",
                 "13.2 KiB",
-                "2026-12-17T15:01:11Z"
+                "2026-12-17T19:27:12Z"
               ],
               [
                 "samtools_stats_cohort_barcode01",
                 "results/minimap2/barcode01.sorted.bam",
                 "12.3 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "samtools_stats_cohort_barcode01",
                 "results/minimap2/barcode01.sorted.bam.bai",
                 "768 B",
-                "2026-12-17T15:08:12Z"
+                "2026-12-17T19:28:42Z"
               ],
               [
                 "samtools_stats_cohort_barcode01",
@@ -1072,13 +1072,13 @@
                 "samtools_stats_cohort_barcode02",
                 "results/minimap2/barcode02.sorted.bam",
                 "12.5 KiB",
-                "2026-12-17T15:04:41Z"
+                "2026-12-17T19:28:12Z"
               ],
               [
                 "samtools_stats_cohort_barcode02",
                 "results/minimap2/barcode02.sorted.bam.bai",
                 "1.0 KiB",
-                "2026-12-17T15:08:11Z"
+                "2026-12-17T19:28:43Z"
               ],
               [
                 "samtools_stats_cohort_barcode02",
@@ -1090,37 +1090,37 @@
                 "samtools_view_cohort_barcode01",
                 "results/minimap2/barcode01.sam",
                 "92.0 KiB",
-                "2026-12-17T14:57:41Z"
+                "2026-12-17T19:26:42Z"
               ],
               [
                 "samtools_view_cohort_barcode02",
                 "results/minimap2/barcode02.sam",
                 "93.0 KiB",
-                "2026-12-17T14:57:41Z"
+                "2026-12-17T19:26:42Z"
               ],
               [
                 "ucsc_bedgraphtobigwig_cohort_barcode01",
                 "results/genome/genome.fa.sizes",
                 "377 B",
-                "2026-12-17T14:30:41Z"
+                "2026-12-17T19:25:12Z"
               ],
               [
                 "ucsc_bedgraphtobigwig_cohort_barcode01",
                 "results/minimap2/bigwig/barcode01.bedGraph",
                 "534 B",
-                "2026-12-17T15:11:41Z"
+                "2026-12-17T19:29:12Z"
               ],
               [
                 "ucsc_bedgraphtobigwig_cohort_barcode02",
                 "results/genome/genome.fa.sizes",
                 "377 B",
-                "2026-12-17T14:30:41Z"
+                "2026-12-17T19:25:12Z"
               ],
               [
                 "ucsc_bedgraphtobigwig_cohort_barcode02",
                 "results/minimap2/bigwig/barcode02.bedGraph",
                 "623 B",
-                "2026-12-17T15:11:41Z"
+                "2026-12-17T19:29:12Z"
               ]
             ]
           },
@@ -1151,7 +1151,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1"
+            "0.36.1+b6702d36"
           ],
           [
             "Platform",
@@ -1537,7 +1537,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1"
+            "0.36.1+b6702d36"
           ],
           [
             "Workflow File",
