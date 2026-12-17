@@ -339,6 +339,14 @@ without editing its checkout:
 - `<repo>.args` — a single line of extra engine arguments appended to the
   launch (`--arg name=value ...`), typically staging references under
   `refdata/<repo>/` (never commit references to the workflow repo).
+- `<repo>.pre` — an optional executable host-side prelaunch hook run
+  synchronously by `autolaunch.sh` immediately before the repo is launched
+  (bounded to 120s, stdout/stderr discarded, lock fd closed, skipped in
+  `--dry-run`). Use it for host-local setup that needs login-node egress or
+  secrets, such as refreshing an offline license cache before compute-node
+  rules run. A nonzero exit is logged as `skip <repo>: prelaunch hook failed
+  (exit=N)` and the launch is deferred to a later tick without writing the
+  launch record.
 - `<repo>.envs` — repo-relative env spec paths, one per line (blank lines
   and `#` comments ignored; only `envs/*.yaml`, `envs/*.yml`, `pixi.toml`,
   or per-module `envs/*/pixi.toml`). When present, `autolaunch.sh`

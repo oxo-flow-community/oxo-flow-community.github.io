@@ -699,6 +699,103 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     assert f"BENCH_HOME={bench}" in line
 
 
+def test_autolaunch_prelaunch_hook_runs_before_launch(tmp_path):
+    """An executable etc/profiles/<repo>.pre runs synchronously before the
+    launch; --dry-run names it without executing it."""
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc" / "profiles").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    order = bench / "var" / "order.txt"
+    hook = bench / "etc" / "profiles" / "oxo-flow-thing.pre"
+    hook.write_text(
+        "#!/bin/bash\n"
+        f"printf 'pre\\n' >> '{order}'\n"
+    )
+    hook.chmod(0o755)
+    fake_wf_run = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+    fake_wf_run.parent.mkdir(parents=True)
+    fake_wf_run.write_text(
+        "#!/bin/bash\n"
+        f"printf 'wf\\n' >> '{order}'\n"
+        "exit 0\n"
+    )
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+    (shim / "timeout").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+
+    dry = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    assert "+ prelaunch oxo-flow-thing" in dry.stdout
+    assert not order.exists(), "dry-run must not execute the prelaunch hook"
+
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    deadline = time.time() + 5
+    while time.time() < deadline:
+        if order.exists() and "wf" in order.read_text().splitlines():
+            break
+        time.sleep(0.05)
+    assert order.read_text().splitlines() == ["pre", "wf"]
+    log_text = (bench / "var" / "log" / "autolaunch.log").read_text()
+    assert "prelaunch oxo-flow-thing ok" in log_text
+    assert "launch oxo-flow-thing (thing.oxoflow)" in log_text
+
+
+def test_autolaunch_prelaunch_hook_failure_defers_launch(tmp_path):
+    """A failing prelaunch hook fails closed: no launch, no state record,
+    and the failure is logged for the operator."""
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc" / "profiles").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    hook = bench / "etc" / "profiles" / "oxo-flow-thing.pre"
+    hook.write_text("#!/bin/bash\nexit 7\n")
+    hook.chmod(0o755)
+    launched_marker = bench / "var" / "wf-launched"
+    fake_wf_run = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+    fake_wf_run.parent.mkdir(parents=True)
+    fake_wf_run.write_text(
+        "#!/bin/bash\n"
+        f"touch '{launched_marker}'\n"
+        "exit 0\n"
+    )
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    (shim / "timeout").write_text('#!/bin/bash\nshift\nexec "$@"\n')
+    (shim / "timeout").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    assert not launched_marker.exists()
+    state = bench / "var" / "test-state.tsv"
+    assert not state.exists() or "oxo-flow-thing" not in state.read_text()
+    log_text = (bench / "var" / "log" / "autolaunch.log").read_text()
+    assert "skip oxo-flow-thing: prelaunch hook failed (exit=7)" in log_text
+    assert "launch oxo-flow-thing" not in log_text
+
+
 def test_autolaunch_single_instance_lock(tmp_path):
     """A tick that cannot take the lock skips instead of double-planning.
 

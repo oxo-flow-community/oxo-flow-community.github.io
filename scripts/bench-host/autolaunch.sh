@@ -426,6 +426,20 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
   case " $OCCUPIED_LANES " in
     *" $lane "*) continue ;;
   esac
+  hook="$BENCH_HOME/etc/profiles/$repo.pre"
+  if [ -x "$hook" ]; then
+    if [ "$DRY" = 1 ]; then
+      log "+ prelaunch $repo"
+    else
+      rc=0
+      timeout 120 bash "$hook" >/dev/null 2>&1 9>&- || rc=$?
+      if [ "$rc" -ne 0 ]; then
+        log "skip $repo: prelaunch hook failed (exit=$rc)"
+        continue
+      fi
+      log "prelaunch $repo ok"
+    fi
+  fi
   OCCUPIED_LANES="$OCCUPIED_LANES $lane"
   launched=$((launched + 1))
   if [ "$DRY" = 1 ]; then
