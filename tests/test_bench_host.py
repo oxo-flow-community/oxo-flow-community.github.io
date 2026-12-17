@@ -717,18 +717,20 @@ def _prelaunch_shims(tmp_path, timeout_log):
 
 
 def test_autolaunch_prelaunch_hook_runs_before_launch(tmp_path):
-    """An executable etc/profiles/<repo>.pre runs with the repo checkout as
-    cwd, synchronously before each launch; --dry-run names it without
-    executing it, and hook output is discarded."""
-    bench = tmp_path / "bench"
+    """An executable etc/profiles/<repo>.pre runs with its repo checkout as
+    cwd, exported BENCH_HOME, closed lock fd and /dev/null stdin; it runs
+    synchronously before each launch and its output is discarded."""
+    home = tmp_path / "home"
+    bench = home / "oxo-bench"
     repos = bench / "runs" / "repos"
     (bench / "etc" / "profiles").mkdir(parents=True)
     (bench / "etc" / "parked.txt").write_text("")
     (bench / "var").mkdir(parents=True)
     order = bench / "var" / "order.txt"
     timeout_log = bench / "var" / "timeout-args.txt"
-    # Two repos on distinct lanes (alpha=1, thing=0) so both launch in one
-    # tick; the second hook must still see its own checkout as cwd.
+    # Two repos on distinct lanes (alpha=1, thing=0) so both are eligible in
+    # one tick; the second hook must still see its own checkout as cwd, and
+    # draining stdin in the first hook must not eat the second plan entry.
     for name, wf in (("oxo-flow-alpha", "main.oxoflow"),
                      ("oxo-flow-thing", "thing.oxoflow")):
         d = repos / name
@@ -741,6 +743,9 @@ def test_autolaunch_prelaunch_hook_runs_before_launch(tmp_path):
             "echo console-output-must-not-leak\n"
             "echo console-error-must-not-leak >&2\n"
             "[ -f local-marker ] || exit 9\n"
+            f"[ \"${{BENCH_HOME:-}}\" = '{bench}' ] || exit 10\n"
+            "if [ -e /dev/fd/9 ] || [ -e /proc/self/fd/9 ]; then exit 8; fi\n"
+            "cat >/dev/null\n"
             f"printf 'pre %s %s\\n' \"$(basename \"$PWD\")\" \"$PWD\" >> '{order}'\n"
         )
         hook.chmod(0o755)
@@ -748,12 +753,15 @@ def test_autolaunch_prelaunch_hook_runs_before_launch(tmp_path):
     fake_wf_run.parent.mkdir(parents=True)
     fake_wf_run.write_text(
         "#!/bin/bash\n"
+        "cat >/dev/null\n"
         f"printf 'wf %s %s\\n' \"$(basename \"$PWD\")\" \"$PWD\" >> '{order}'\n"
         "exit 0\n"
     )
     shim = _prelaunch_shims(tmp_path, timeout_log)
-    env = dict(os.environ, BENCH_HOME=str(bench),
+    env = dict(os.environ, HOME=str(home),
                PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    env.pop("BENCH_HOME", None)   # exercise the $HOME/oxo-bench default
+    env.pop("RUNS_ROOT", None)
 
     dry = subprocess.run(
         ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
@@ -764,7 +772,7 @@ def test_autolaunch_prelaunch_hook_runs_before_launch(tmp_path):
     assert not order.exists(), "dry-run must not execute prelaunch hooks"
     assert not timeout_log.exists()
 
-    subprocess.run(
+    real = subprocess.run(
         ["bash", str(BENCH_HOST / "autolaunch.sh")],
         cwd=REPO, env=env, capture_output=True, text=True, check=True,
     )
@@ -776,8 +784,11 @@ def test_autolaunch_prelaunch_hook_runs_before_launch(tmp_path):
         time.sleep(0.05)
     lines = order.read_text().splitlines()
     assert len(lines) == 4
-    # timeout is invoked as -k 10 120 for each hook (argv recorded by shim).
-    assert timeout_log.read_text().splitlines()[:3] == ["-k", "10", "120"]
+    # timeout is invoked -k 10 120 for both hooks (argv recorded by shim).
+    targs = timeout_log.read_text().splitlines()
+    assert len(targs) == 10
+    assert targs[:3] == ["-k", "10", "120"]
+    assert targs[5:8] == ["-k", "10", "120"]
     seen = {}
     for line in lines:
         kind, name, pwd = line.split()
@@ -788,13 +799,97 @@ def test_autolaunch_prelaunch_hook_runs_before_launch(tmp_path):
     log_text = (bench / "var" / "log" / "autolaunch.log").read_text()
     assert "prelaunch oxo-flow-alpha ok" in log_text
     assert "prelaunch oxo-flow-thing ok" in log_text
-    assert "console-output-must-not-leak" not in log_text
-    assert "console-error-must-not-leak" not in log_text
+    for stream in (log_text, real.stdout, real.stderr):
+        assert "console-output-must-not-leak" not in stream
+        assert "console-error-must-not-leak" not in stream
 
 
 def test_autolaunch_prelaunch_hook_failure_defers_launch(tmp_path):
-    """A failing prelaunch hook fails closed: no launch, no state record,
-    and the failure is logged for the operator."""
+    """A failing hook fails closed without reserving its lane: the next
+    same-lane candidate still launches; the failed repo has no state record."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    (bench / "etc" / "profiles").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    timeout_log = bench / "var" / "timeout-args.txt"
+    # alpha and beta both hash to lane 1; alpha sorts first and its hook fails.
+    for name, wf in (("oxo-flow-alpha", "main.oxoflow"),
+                     ("oxo-flow-beta", "main.oxoflow")):
+        d = repos / name
+        d.mkdir(parents=True)
+        (d / wf).write_text("# wf\n")
+    hook = bench / "etc" / "profiles" / "oxo-flow-alpha.pre"
+    hook.write_text("#!/bin/bash\nexit 7\n")
+    hook.chmod(0o755)
+    launched = bench / "var" / "launched.txt"
+    fake_wf_run = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+    fake_wf_run.parent.mkdir(parents=True)
+    fake_wf_run.write_text(
+        "#!/bin/bash\n"
+        f"basename \"$PWD\" >> '{launched}'\n"
+        "exit 0\n"
+    )
+    shim = _prelaunch_shims(tmp_path, timeout_log)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    deadline = time.time() + 5
+    while time.time() < deadline:
+        if launched.exists() and launched.read_text().strip():
+            break
+        time.sleep(0.05)
+    assert launched.read_text().strip() == "oxo-flow-beta"
+    state = (bench / "var" / "test-state.tsv").read_text()
+    assert "oxo-flow-alpha" not in state
+    assert "oxo-flow-beta" in state
+    log_text = (bench / "var" / "log" / "autolaunch.log").read_text()
+    assert "skip oxo-flow-alpha: prelaunch hook failed (exit=7)" in log_text
+    assert "launch oxo-flow-alpha (" not in log_text
+    assert "launch oxo-flow-beta (main.oxoflow)" in log_text
+
+
+def test_autolaunch_prelaunch_hook_rejects_non_regular_files(tmp_path):
+    """A dangling symlink, a symlink to an executable regular file, and a
+    directory under <repo>.pre all fail closed with a skip log (the hook
+    contract is an executable regular non-symlink file)."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    prof = bench / "etc" / "profiles"
+    prof.mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    target = tmp_path / "real-hook.sh"
+    target.write_text("#!/bin/bash\nexit 0\n")
+    target.chmod(0o755)
+    cases = ["oxo-flow-brokenlink", "oxo-flow-linkhook", "oxo-flow-dirhook"]
+    for name in cases:
+        d = repos / name
+        d.mkdir(parents=True)
+        (d / "main.oxoflow").write_text("# wf\n")
+    (prof / "oxo-flow-brokenlink.pre").symlink_to(tmp_path / "nonexistent")
+    (prof / "oxo-flow-linkhook.pre").symlink_to(target)
+    (prof / "oxo-flow-dirhook.pre").mkdir()
+    env = dict(os.environ, BENCH_HOME=str(bench))
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    for name in cases:
+        assert (
+            f"skip {name}: prelaunch hook is not an executable regular file"
+            in proc.stdout
+        )
+        assert f"+ launch {name}" not in proc.stdout
+        assert f"+ prelaunch {name}" not in proc.stdout
+
+
+def test_autolaunch_non_executable_prelaunch_hook_skips(tmp_path):
+    """A present but non-executable .pre fails closed in a real tick: no
+    launch, no state record, and the skip is logged."""
     bench = tmp_path / "bench"
     d = bench / "runs" / "repos" / "oxo-flow-thing"
     d.mkdir(parents=True)
@@ -802,10 +897,9 @@ def test_autolaunch_prelaunch_hook_failure_defers_launch(tmp_path):
     (bench / "etc" / "profiles").mkdir(parents=True)
     (bench / "etc" / "parked.txt").write_text("")
     (bench / "var").mkdir(parents=True)
-    timeout_log = bench / "var" / "timeout-args.txt"
     hook = bench / "etc" / "profiles" / "oxo-flow-thing.pre"
-    hook.write_text("#!/bin/bash\nexit 7\n")
-    hook.chmod(0o755)
+    hook.write_text("#!/bin/bash\nexit 0\n")
+    hook.chmod(0o644)
     launched_marker = bench / "var" / "wf-launched"
     fake_wf_run = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
     fake_wf_run.parent.mkdir(parents=True)
@@ -814,7 +908,10 @@ def test_autolaunch_prelaunch_hook_failure_defers_launch(tmp_path):
         f"touch '{launched_marker}'\n"
         "exit 0\n"
     )
-    shim = _prelaunch_shims(tmp_path, timeout_log)
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
     env = dict(os.environ, BENCH_HOME=str(bench),
                PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
 
@@ -826,29 +923,11 @@ def test_autolaunch_prelaunch_hook_failure_defers_launch(tmp_path):
     state = bench / "var" / "test-state.tsv"
     assert not state.exists() or "oxo-flow-thing" not in state.read_text()
     log_text = (bench / "var" / "log" / "autolaunch.log").read_text()
-    assert "skip oxo-flow-thing: prelaunch hook failed (exit=7)" in log_text
-    assert "launch oxo-flow-thing (" not in log_text
-
-
-def test_autolaunch_non_executable_prelaunch_hook_skips(tmp_path):
-    """A present but non-executable .pre fails closed with a skip log rather
-    than being silently ignored."""
-    bench = tmp_path / "bench"
-    d = bench / "runs" / "repos" / "oxo-flow-thing"
-    d.mkdir(parents=True)
-    (d / "thing.oxoflow").write_text("# wf\n")
-    (bench / "etc" / "profiles").mkdir(parents=True)
-    (bench / "etc" / "parked.txt").write_text("")
-    hook = bench / "etc" / "profiles" / "oxo-flow-thing.pre"
-    hook.write_text("#!/bin/bash\nexit 0\n")
-    hook.chmod(0o644)
-    env = dict(os.environ, BENCH_HOME=str(bench))
-    proc = subprocess.run(
-        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
-        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    assert (
+        "skip oxo-flow-thing: prelaunch hook is not an executable regular file"
+        in log_text
     )
-    assert "skip oxo-flow-thing: prelaunch hook not an executable file" in proc.stdout
-    assert "+ launch oxo-flow-thing" not in proc.stdout
+    assert "launch oxo-flow-thing (" not in log_text
 
 
 def test_autolaunch_single_instance_lock(tmp_path):

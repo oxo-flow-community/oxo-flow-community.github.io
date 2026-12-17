@@ -427,9 +427,11 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
     *" $lane "*) continue ;;
   esac
   hook="$BENCH_HOME/etc/profiles/$repo.pre"
-  if [ -e "$hook" ] && ! { [ -f "$hook" ] && [ -x "$hook" ]; }; then
-    log "skip $repo: prelaunch hook not an executable file"
-    continue
+  if [ -e "$hook" ] || [ -L "$hook" ]; then
+    if [ -L "$hook" ] || [ ! -f "$hook" ] || [ ! -x "$hook" ]; then
+      log "skip $repo: prelaunch hook is not an executable regular file"
+      continue
+    fi
   fi
   if [ -x "$hook" ]; then
     if [ "$DRY" = 1 ]; then
@@ -438,7 +440,7 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
       rc=0
       ( cd "$RUNS_ROOT/repos/$repo" \
         && BENCH_HOME="$BENCH_HOME" timeout -k 10 120 bash "$hook" ) \
-        >/dev/null 2>&1 9>&- || rc=$?
+        </dev/null >/dev/null 2>&1 9>&- || rc=$?
       if [ "$rc" -ne 0 ]; then
         log "skip $repo: prelaunch hook failed (exit=$rc)"
         continue
@@ -466,7 +468,7 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
   # skip while freed lanes idle.
   BENCH_HOME="$BENCH_HOME" OXO_BIN="$OXO_BIN" \
     setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $args \
-    >/dev/null 2>&1 9>&- &
+    </dev/null >/dev/null 2>&1 9>&- &
 done
 }
 exit 0
