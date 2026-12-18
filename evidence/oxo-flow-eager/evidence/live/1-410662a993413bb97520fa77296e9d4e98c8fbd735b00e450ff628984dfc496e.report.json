@@ -1,0 +1,3308 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "oxo-flow-eager Report",
+  "generated_at": "2026-12-18T18:57:05.768688021Z",
+  "workflow_name": "oxo-flow-eager",
+  "workflow_version": "0.1.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "28 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "74",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "185.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "adapter_removal_cohort_S1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "adapter_removal_cohort_S2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bwa_aln_cohort_S1",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "bwa_aln_cohort_S2",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "damageprofiler_cohort_S1",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "damageprofiler_cohort_S2",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "fastqc_after_clipping_cohort_S1",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "fastqc_after_clipping_cohort_S2",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S1",
+            "success",
+            "9.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "input_reads_raw_cohort_S1",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "input_reads_raw_cohort_S2",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "make_bwa_index",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "make_fasta_index",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "make_seq_dict",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "mapping_reads_ar_cohort_S1",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "mapping_reads_ar_cohort_S2",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "markduplicates_cohort_S1",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "markduplicates_cohort_S2",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "success",
+            "27.0s",
+            "0"
+          ],
+          [
+            "pre_ar_reads_input_cohort_S1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "pre_ar_reads_input_cohort_S2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "preseq_cohort_S1",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "preseq_cohort_S2",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "qualimap_cohort_S1",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "qualimap_cohort_S2",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "samtools_flagstat_cohort_S1",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "samtools_flagstat_cohort_S2",
+            "success",
+            "5.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "adapter_removal_cohort_S1",
+            "4.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "adapter_removal_cohort_S2",
+            "4.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bwa_aln_cohort_S1",
+            "5.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bwa_aln_cohort_S2",
+            "5.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "damageprofiler_cohort_S1",
+            "8.00s",
+            "1MB",
+            "6.0s",
+            "0"
+          ],
+          [
+            "damageprofiler_cohort_S2",
+            "8.00s",
+            "1MB",
+            "6.0s",
+            "0"
+          ],
+          [
+            "fastqc_after_clipping_cohort_S1",
+            "8.00s",
+            "3MB",
+            "8.0s",
+            "0"
+          ],
+          [
+            "fastqc_after_clipping_cohort_S2",
+            "7.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S1",
+            "9.00s",
+            "1MB",
+            "11.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "10.00s",
+            "3MB",
+            "13.0s",
+            "0"
+          ],
+          [
+            "input_reads_raw_cohort_S1",
+            "5.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "input_reads_raw_cohort_S2",
+            "5.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "make_bwa_index",
+            "6.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "make_fasta_index",
+            "5.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "make_seq_dict",
+            "7.00s",
+            "1MB",
+            "6.0s",
+            "0"
+          ],
+          [
+            "mapping_reads_ar_cohort_S1",
+            "6.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "mapping_reads_ar_cohort_S2",
+            "6.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "markduplicates_cohort_S1",
+            "5.00s",
+            "3MB",
+            "6.0s",
+            "0"
+          ],
+          [
+            "markduplicates_cohort_S2",
+            "5.00s",
+            "3MB",
+            "6.0s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "27.00s",
+            "1MB",
+            "20.0s",
+            "0"
+          ],
+          [
+            "pre_ar_reads_input_cohort_S1",
+            "4.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "pre_ar_reads_input_cohort_S2",
+            "4.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "preseq_cohort_S1",
+            "5.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "preseq_cohort_S2",
+            "5.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "qualimap_cohort_S1",
+            "6.00s",
+            "3MB",
+            "7.0s",
+            "0"
+          ],
+          [
+            "qualimap_cohort_S2",
+            "6.00s",
+            "3MB",
+            "7.0s",
+            "0"
+          ],
+          [
+            "samtools_flagstat_cohort_S1",
+            "5.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "samtools_flagstat_cohort_S2",
+            "5.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "oxo-flow-eager"
+          ],
+          [
+            "Version",
+            "0.1.0"
+          ],
+          [
+            "Total Rules",
+            "74"
+          ],
+          [
+            "Detected Domain",
+            "DnaSequencing"
+          ],
+          [
+            "Description",
+            "Ancient DNA (aDNA) analysis: FastQC -> fastp (optional) -> AdapterRemoval -> BWA aln -> MarkDuplicates/DeDup -> DamageProfiler -> pileupCaller genotyping (optional) -> MultiQC — oxo-flow port of nf-core/eager 2.5.3"
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "angsd_fasta_arg, angsd_glformat, angsd_glmodel, angsd_majorminor_arg, anno_file, anno_file_is_unsorted_neg, bam_input, bam_mapping_quality_threshold, bam_unmapped_type, bamutils_clip_double_stranded_none_udg_left, bamutils_clip_double_stranded_none_udg_right, bamutils_softclip_arg, bcftools_stats_source, bt2_preset, bwaalnk, bwaalnl, bwaalnn, bwaalno, circularextension, circularfilter_arg, circulartarget, clip_forward_adaptor, clip_min_read_quality, clip_readlength, clip_reverse_adaptor, colour_chemistry, complexity_filter_poly_g, complexity_filter_poly_g_min, damage_calculation_tool, damageprofiler_length, damageprofiler_threshold, damageprofiler_yaxis, dedup_all_merged, dedupper, fasta, freebayes_C, freebayes_g_arg, freebayes_p, gatk_call_conf, gatk_downsample, gatk_hc_emitrefconf, gatk_hc_out_mode, gatk_ploidy, gatk_ug_defaultbasequalities_arg, gatk_ug_genotype_model, gatk_ug_out_mode, genotyping_source, genotyping_tool, hostremoval_input_fastq, hostremoval_mode, input_bam, kraken2_db, lane, large_ref, malt_alignment_mode, malt_db, malt_max_queries, malt_memory_mode, malt_min_support_mode, malt_min_support_percent, malt_mode, malt_sam_output, malt_top_percent, maltextract_destackingoff, maltextract_downsamplingoff, maltextract_duplicateremovaloff, maltextract_filter, maltextract_matches, maltextract_megansummary, maltextract_ncbifiles, maltextract_percentidentity, maltextract_taxon_list, maltextract_topalignment, maltextract_toppercent, mapdamage_downsample_arg, mapdamage_singlestranded_arg, mapdamage_yaxis, mapper, mergedonly, metagenomic_complexity_entropy, metagenomic_complexity_filter, metagenomic_min_support_reads, metagenomic_tool, min_adap_overlap, min_allele_freq_het, min_allele_freq_hom, min_base_coverage, min_genotype_quality, mtnucratio_header, multivcf_samples, nuclear_contamination_header, out_dir, paired_pairs_count, paired_pairs_list, percent_identity, pileupcaller_bedfile, pileupcaller_method, pileupcaller_min_base_quality, pileupcaller_min_map_quality, pileupcaller_snpfile, pileupcaller_transitions_mode, pmdtools_mask_bed, pmdtools_max_reads, pmdtools_platypus_arg, pmdtools_range, pmdtools_reference_mask, pmdtools_threshold, pmdtools_treatment_arg, post_ar_trim_front, post_ar_trim_front2, post_ar_trim_tail, post_ar_trim_tail2, preseq_bootstrap, preseq_cval, preseq_maxextrap, preseq_mode, preseq_step_size, preseq_terms, preserve5p, qualitymax, raw_reads_dir, reference_gff_annotations, reference_gff_exclude, rescale_length_3p_arg, rescale_length_5p_arg, rescale_seqlength, run_bam_filtering, run_bcftools_stats, run_bedtools_coverage, run_convertinputbam, run_endor_spy, run_genotyping, run_lanemerge, run_maltextract, run_mapdamage_rescaling, run_metagenomic_screening, run_mtnucratio, run_multivcfanalyzer, run_nuclear_contamination, run_pmdtools, run_post_ar_trimming, run_sexdeterrmine, run_trim_bam, run_vcf2genome, samples_cohort, samples_list, save_reference, seqtype, sexdeterrmine_prep_s, sexdeterrmine_s, single_end, single_stranded, skip_adapterremoval, skip_collapse, skip_damage_calculation, skip_deduplication, skip_fastqc, skip_preseq, skip_qualimap, skip_trim, snp_eff_results, udg_type, unzip_reference, vcf2genome_minc, vcf2genome_minfreq, vcf2genome_minq, write_allele_frequencies_arg"
+          ],
+          [
+            "Samples",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "make_fasta_index",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/reference_genome/fasta_index'\\''\nset -euo pipefail\nmkdir -p results/reference_genome/fasta_index\ncp \"test/fixtures/reference/genome.fa\" results/reference_genome/fasta_index/reference.fa\nsamtools faidx results/reference_genome/fasta_index/reference.fa\n'"
+          ],
+          [
+            "make_seq_dict",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/reference_genome/seq_dict'\\'' '\\''results/reference_genome/fasta_index'\\''\nset -euo pipefail\nmkdir -p results/reference_genome/seq_dict\nrm -f results/reference_genome/seq_dict/reference.dict\npicard -Xmx$(( 8192 * 3 / 4 ))m CreateSequenceDictionary R=\"results/reference_genome/fasta_index/reference.fa\" O=results/reference_genome/seq_dict/reference.dict\ncp results/reference_genome/seq_dict/reference.dict results/reference_genome/fasta_index/reference.dict\n'"
+          ],
+          [
+            "make_bwa_index",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/reference_genome/bwa_index/BWAIndex'\\''\nset -euo pipefail\nmkdir -p results/reference_genome/bwa_index/BWAIndex\ncp \"results/reference_genome/fasta_index/reference.fa\" results/reference_genome/bwa_index/BWAIndex/reference.fa\ncd results/reference_genome/bwa_index/BWAIndex\nbwa index reference.fa\n'"
+          ],
+          [
+            "input_reads_raw_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/read_input'\\''\nset -euo pipefail\nif [ \"false\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: single_end=true is not supported (this port is paired-end only; set single_end=false).\" >&2\n  exit 1\nfi\nROOT=$PWD\nmkdir -p results/read_input\nrm -f results/read_input/S1_R1.fastq.gz results/read_input/S1_R2.fastq.gz\ncp \"$ROOT/test/fixtures/raw/S1_R1.fastq.gz\" results/read_input/S1_R1.fastq.gz\ncp \"$ROOT/test/fixtures/raw/S1_R2.fastq.gz\" results/read_input/S1_R2.fastq.gz\n'"
+          ],
+          [
+            "input_reads_raw_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/read_input'\\''\nset -euo pipefail\nif [ \"false\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: single_end=true is not supported (this port is paired-end only; set single_end=false).\" >&2\n  exit 1\nfi\nROOT=$PWD\nmkdir -p results/read_input\nrm -f results/read_input/S2_R1.fastq.gz results/read_input/S2_R2.fastq.gz\ncp \"$ROOT/test/fixtures/raw/S2_R1.fastq.gz\" results/read_input/S2_R1.fastq.gz\ncp \"$ROOT/test/fixtures/raw/S2_R2.fastq.gz\" results/read_input/S2_R2.fastq.gz\n'"
+          ],
+          [
+            "input_reads_lanemerge",
+            "set -euo pipefail\nif [ \"{config.single_end}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: single_end=true is not supported (this port is paired-end only; set single_end=false).\" >&2\n  exit 1\nfi\nROOT=$PWD\nmkdir -p results/read_input\nrm -f results/read_input/{sample}_R1.fastq.gz results/read_input/{sample}_R2.fastq.gz\ncp \"$ROOT/{input[0]}\" results/read_input/{sample}_R1.fastq.gz\ncp \"$ROOT/{input[1]}\" results/read_input/{sample}_R2.fastq.gz\n (declared template — no execution record)"
+          ],
+          [
+            "input_reads_convert",
+            "set -euo pipefail\nif [ \"{config.single_end}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: single_end=true is not supported (this port is paired-end only; set single_end=false).\" >&2\n  exit 1\nfi\nROOT=$PWD\nmkdir -p results/read_input\nrm -f results/read_input/{sample}_R1.fastq.gz results/read_input/{sample}_R2.fastq.gz\ncp \"$ROOT/{input[0]}\" results/read_input/{sample}_R1.fastq.gz\ncp \"$ROOT/{input[1]}\" results/read_input/{sample}_R2.fastq.gz\n (declared template — no execution record)"
+          ],
+          [
+            "fastqc_after_clipping_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc/after_clipping/zips'\\'' '\\''results/fastqc/after_clipping'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/fastqc/after_clipping/zips\ncd results/fastqc/after_clipping\nrm -f S1_R1_fastqc.zip S1_R1_fastqc.html \\\n      \"S1_R1_L0.pe.combined_fastqc.html\" \\\n      \"zips/S1_R1_L0.pe.combined_fastqc.zip\"\nfastqc -t 2 -q -o . \"$ROOT/results/mapping_reads/S1_R1.fastq.gz\"\nmv S1_R1_fastqc.zip \"zips/S1_R1_L0.pe.combined_fastqc.zip\"\nmv S1_R1_fastqc.html \"S1_R1_L0.pe.combined_fastqc.html\"\n'"
+          ],
+          [
+            "fastqc_after_clipping_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc/after_clipping/zips'\\'' '\\''results/fastqc/after_clipping'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/fastqc/after_clipping/zips\ncd results/fastqc/after_clipping\nrm -f S2_R1_fastqc.zip S2_R1_fastqc.html \\\n      \"S2_R1_L0.pe.combined_fastqc.html\" \\\n      \"zips/S2_R1_L0.pe.combined_fastqc.zip\"\nfastqc -t 2 -q -o . \"$ROOT/results/mapping_reads/S2_R1.fastq.gz\"\nmv S2_R1_fastqc.zip \"zips/S2_R1_L0.pe.combined_fastqc.zip\"\nmv S2_R1_fastqc.html \"S2_R1_L0.pe.combined_fastqc.html\"\n'"
+          ],
+          [
+            "fastqc_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc/input_fastq/zips'\\'' '\\''results/fastqc/input_fastq'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/fastqc/input_fastq\ncd results/fastqc/input_fastq\nrm -f S1_R1_fastqc.zip S1_R1_fastqc.html S1_R2_fastqc.zip S1_R2_fastqc.html \\\n      S1_R1_raw_fastqc.zip S1_R1_raw_fastqc.html S1_R2_raw_fastqc.zip S1_R2_raw_fastqc.html \\\n      zips/S1_R1_raw_fastqc.zip zips/S1_R2_raw_fastqc.zip\n# The nfcore/eager container'\\''s fastqc writes next to the INPUT by default,\n# not to the CWD — the explicit -o pins the outputs here (live-run evidence:\n# \"Can'\\''t rename '\\''S1_R1_fastqc.zip'\\'' … No such file or directory\").\nfastqc -t 2 -q -o . \"$ROOT/results/read_input/S1_R1.fastq.gz\" \"$ROOT/results/read_input/S1_R2.fastq.gz\"\nrename '\\''s/^S1_R1_fastqc\\.zip$/S1_R1_raw_fastqc.zip/'\\'' S1_R1_fastqc.zip\nrename '\\''s/^S1_R1_fastqc\\.html$/S1_R1_raw_fastqc.html/'\\'' S1_R1_fastqc.html\nrename '\\''s/^S1_R2_fastqc\\.zip$/S1_R2_raw_fastqc.zip/'\\'' S1_R2_fastqc.zip\nrename '\\''s/^S1_R2_fastqc\\.html$/S1_R2_raw_fastqc.html/'\\'' S1_R2_fastqc.html\nmkdir -p zips\nmv S1_R1_raw_fastqc.zip S1_R2_raw_fastqc.zip zips/\n'"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc/input_fastq/zips'\\'' '\\''results/fastqc/input_fastq'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/fastqc/input_fastq\ncd results/fastqc/input_fastq\nrm -f S2_R1_fastqc.zip S2_R1_fastqc.html S2_R2_fastqc.zip S2_R2_fastqc.html \\\n      S2_R1_raw_fastqc.zip S2_R1_raw_fastqc.html S2_R2_raw_fastqc.zip S2_R2_raw_fastqc.html \\\n      zips/S2_R1_raw_fastqc.zip zips/S2_R2_raw_fastqc.zip\n# The nfcore/eager container'\\''s fastqc writes next to the INPUT by default,\n# not to the CWD — the explicit -o pins the outputs here (live-run evidence:\n# \"Can'\\''t rename '\\''S1_R1_fastqc.zip'\\'' … No such file or directory\").\nfastqc -t 2 -q -o . \"$ROOT/results/read_input/S2_R1.fastq.gz\" \"$ROOT/results/read_input/S2_R2.fastq.gz\"\nrename '\\''s/^S2_R1_fastqc\\.zip$/S2_R1_raw_fastqc.zip/'\\'' S2_R1_fastqc.zip\nrename '\\''s/^S2_R1_fastqc\\.html$/S2_R1_raw_fastqc.html/'\\'' S2_R1_fastqc.html\nrename '\\''s/^S2_R2_fastqc\\.zip$/S2_R2_raw_fastqc.zip/'\\'' S2_R2_fastqc.zip\nrename '\\''s/^S2_R2_fastqc\\.html$/S2_R2_raw_fastqc.html/'\\'' S2_R2_fastqc.html\nmkdir -p zips\nmv S2_R1_raw_fastqc.zip S2_R2_raw_fastqc.zip zips/\n'"
+          ],
+          [
+            "fastp",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/FastP\ncd results/FastP\nrm -f \"{sample}_R1.pG.fq.gz\" \"{sample}_R2.pG.fq.gz\" \"{sample}_L{config.lane}_polyg_fastp.json\"\nfastp --in1 \"$ROOT/{input[0]}\" --in2 \"$ROOT/{input[1]}\" --out1 \"{sample}_R1.pG.fq.gz\" --out2 \"{sample}_R2.pG.fq.gz\" -A -g --poly_g_min_len \"{config.complexity_filter_poly_g_min}\" -Q -L -w {threads} --json \"{sample}_L{config.lane}_polyg_fastp.json\"\n (declared template — no execution record)"
+          ],
+          [
+            "pre_ar_reads_fastp",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/pre_ar_reads\nrm -f results/pre_ar_reads/{sample}_R1.fastq.gz results/pre_ar_reads/{sample}_R2.fastq.gz\ncp \"$ROOT/{input[0]}\" results/pre_ar_reads/{sample}_R1.fastq.gz\ncp \"$ROOT/{input[1]}\" results/pre_ar_reads/{sample}_R2.fastq.gz\n (declared template — no execution record)"
+          ],
+          [
+            "pre_ar_reads_input_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/pre_ar_reads'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/pre_ar_reads\nrm -f results/pre_ar_reads/S1_R1.fastq.gz results/pre_ar_reads/S1_R2.fastq.gz\ncp \"$ROOT/results/read_input/S1_R1.fastq.gz\" results/pre_ar_reads/S1_R1.fastq.gz\ncp \"$ROOT/results/read_input/S1_R2.fastq.gz\" results/pre_ar_reads/S1_R2.fastq.gz\n'"
+          ],
+          [
+            "pre_ar_reads_input_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/pre_ar_reads'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/pre_ar_reads\nrm -f results/pre_ar_reads/S2_R1.fastq.gz results/pre_ar_reads/S2_R2.fastq.gz\ncp \"$ROOT/results/read_input/S2_R1.fastq.gz\" results/pre_ar_reads/S2_R1.fastq.gz\ncp \"$ROOT/results/read_input/S2_R2.fastq.gz\" results/pre_ar_reads/S2_R2.fastq.gz\n'"
+          ],
+          [
+            "lanemerge",
+            "set -euo pipefail\nif [ \"{config.single_end}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: single_end=true is not supported (this port is paired-end only; set single_end=false).\" >&2\n  exit 1\nfi\n# Fail fast on engines without input_groups support (Traitome/oxo-flow#231):\n# {input} renders empty there and a bare cat would silently create an\n# empty merged file.\n[ -n \"{input}\" ] || { echo \"[oxo-flow-eager] error: lanemerge's input_groups resolved to no files ({input}) — run_lanemerge needs oxo-flow >= 0.16.0 with input_groups support (Traitome/oxo-flow#231) and lane-tagged inputs {sample}_L{lane}_R1.fastq.gz.\" >&2; exit 1; }\nmkdir -p results/lanemerging\nrm -f results/lanemerging/{sample}_R1_lanemerged.fq.gz\ncat {input} > {output}\n (declared template — no execution record)"
+          ],
+          [
+            "lanemerge_r2",
+            "set -euo pipefail\nif [ \"{config.single_end}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: single_end=true is not supported (this port is paired-end only; set single_end=false).\" >&2\n  exit 1\nfi\n[ -n \"{input}\" ] || { echo \"[oxo-flow-eager] error: lanemerge_r2's input_groups resolved to no files ({input}) — run_lanemerge needs oxo-flow >= 0.16.0 with input_groups support (Traitome/oxo-flow#231) and lane-tagged inputs {sample}_L{lane}_R2.fastq.gz.\" >&2; exit 1; }\nmkdir -p results/lanemerging\nrm -f results/lanemerging/{sample}_R2_lanemerged.fq.gz\ncat {input} > {output}\n (declared template — no execution record)"
+          ],
+          [
+            "adapter_removal_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/adapterremoval/output'\\''\nset -euo pipefail\nROOT=$PWD\nif [ \"false\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port (it changes AdapterRemoval output to a paired-end pair; use skip_adapterremoval=true to map paired-end reads instead).\" >&2\n  exit 1\nfi\nR1=\"$ROOT/results/pre_ar_reads/S1_R1.fastq.gz\"\nR2=\"$ROOT/results/pre_ar_reads/S1_R2.fastq.gz\"\nBASE=S1_R1_L0.pe\nmkdir -p results/adapterremoval/output\ncd results/adapterremoval\nrm -f \"$BASE\".*.gz \"$BASE.settings\" \"output/$BASE.combined.fq.gz\" \"output/$BASE.settings\" \"output/$BASE.combined.tmp.fq.gz\"\nAR=(AdapterRemoval --file1 \"$R1\" --file2 \"$R2\" --basename \"$BASE\" --gzip --threads 2 --qualitymax 41 --collapse)\nif [ \"false\" = \"true\" ]; then AR+=(--preserve5p); fi\nif [ \"false\" = \"true\" ]; then\n  AR+=(--adapter1 \"\" --adapter2 \"\")\nelse\n  AR+=(--trimns --trimqualities --adapter1 AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --adapter2 AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTA --minlength 30 --minquality 20 --minadapteroverlap 1)\nfi\n\"${AR[@]}\"\nif [ \"false\" = \"true\" ]; then\n  if [ \"false\" = \"true\" ]; then\n    PARTS=(\"$BASE.collapsed.gz\")\n  else\n    PARTS=(\"$BASE.collapsed.gz\" \"$BASE.pair1.truncated.gz\" \"$BASE.pair2.truncated.gz\")\n  fi\nelif [ \"false\" = \"true\" ]; then\n  if [ \"false\" = \"true\" ]; then\n    PARTS=(\"$BASE.collapsed.gz\")\n  else\n    PARTS=(\"$BASE.collapsed.gz\" \"$BASE.collapsed.truncated.gz\")\n  fi\nelif [ \"false\" = \"true\" ]; then\n  PARTS=(\"$BASE.collapsed.gz\" \"$BASE.singleton.truncated.gz\" \"$BASE.pair1.truncated.gz\" \"$BASE.pair2.truncated.gz\")\nelse\n  PARTS=(\"$BASE.collapsed.gz\" \"$BASE.collapsed.truncated.gz\" \"$BASE.singleton.truncated.gz\" \"$BASE.pair1.truncated.gz\" \"$BASE.pair2.truncated.gz\")\nfi\ncat \"${PARTS[@]}\" > \"output/$BASE.combined.tmp.fq.gz\"\nmv \"$BASE.settings\" \"output/$BASE.settings\"\nPIGZ_THREADS=$(( 2 - 1 ))\nif [ \"$PIGZ_THREADS\" -lt 1 ]; then PIGZ_THREADS=1; fi\nAdapterRemovalFixPrefix -Xmx$(( 4096 * 3 / 4 ))m \"output/$BASE.combined.tmp.fq.gz\" | pigz -p \"$PIGZ_THREADS\" > \"output/$BASE.combined.fq.gz\"\nrm -f \"output/$BASE.combined.tmp.fq.gz\"\n'"
+          ],
+          [
+            "adapter_removal_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/adapterremoval/output'\\''\nset -euo pipefail\nROOT=$PWD\nif [ \"false\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port (it changes AdapterRemoval output to a paired-end pair; use skip_adapterremoval=true to map paired-end reads instead).\" >&2\n  exit 1\nfi\nR1=\"$ROOT/results/pre_ar_reads/S2_R1.fastq.gz\"\nR2=\"$ROOT/results/pre_ar_reads/S2_R2.fastq.gz\"\nBASE=S2_R1_L0.pe\nmkdir -p results/adapterremoval/output\ncd results/adapterremoval\nrm -f \"$BASE\".*.gz \"$BASE.settings\" \"output/$BASE.combined.fq.gz\" \"output/$BASE.settings\" \"output/$BASE.combined.tmp.fq.gz\"\nAR=(AdapterRemoval --file1 \"$R1\" --file2 \"$R2\" --basename \"$BASE\" --gzip --threads 2 --qualitymax 41 --collapse)\nif [ \"false\" = \"true\" ]; then AR+=(--preserve5p); fi\nif [ \"false\" = \"true\" ]; then\n  AR+=(--adapter1 \"\" --adapter2 \"\")\nelse\n  AR+=(--trimns --trimqualities --adapter1 AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --adapter2 AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTA --minlength 30 --minquality 20 --minadapteroverlap 1)\nfi\n\"${AR[@]}\"\nif [ \"false\" = \"true\" ]; then\n  if [ \"false\" = \"true\" ]; then\n    PARTS=(\"$BASE.collapsed.gz\")\n  else\n    PARTS=(\"$BASE.collapsed.gz\" \"$BASE.pair1.truncated.gz\" \"$BASE.pair2.truncated.gz\")\n  fi\nelif [ \"false\" = \"true\" ]; then\n  if [ \"false\" = \"true\" ]; then\n    PARTS=(\"$BASE.collapsed.gz\")\n  else\n    PARTS=(\"$BASE.collapsed.gz\" \"$BASE.collapsed.truncated.gz\")\n  fi\nelif [ \"false\" = \"true\" ]; then\n  PARTS=(\"$BASE.collapsed.gz\" \"$BASE.singleton.truncated.gz\" \"$BASE.pair1.truncated.gz\" \"$BASE.pair2.truncated.gz\")\nelse\n  PARTS=(\"$BASE.collapsed.gz\" \"$BASE.collapsed.truncated.gz\" \"$BASE.singleton.truncated.gz\" \"$BASE.pair1.truncated.gz\" \"$BASE.pair2.truncated.gz\")\nfi\ncat \"${PARTS[@]}\" > \"output/$BASE.combined.tmp.fq.gz\"\nmv \"$BASE.settings\" \"output/$BASE.settings\"\nPIGZ_THREADS=$(( 2 - 1 ))\nif [ \"$PIGZ_THREADS\" -lt 1 ]; then PIGZ_THREADS=1; fi\nAdapterRemovalFixPrefix -Xmx$(( 4096 * 3 / 4 ))m \"output/$BASE.combined.tmp.fq.gz\" | pigz -p \"$PIGZ_THREADS\" > \"output/$BASE.combined.fq.gz\"\nrm -f \"output/$BASE.combined.tmp.fq.gz\"\n'"
+          ],
+          [
+            "mapping_reads_ar_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mapping_reads'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/mapping_reads\nrm -f results/mapping_reads/S1_R1.fastq.gz results/mapping_reads/S1_R2.fastq.gz\ncp \"$ROOT/results/adapterremoval/output/S1_R1_L0.pe.combined.fq.gz\" results/mapping_reads/S1_R1.fastq.gz\n: > results/mapping_reads/S1_R2.fastq.gz\n'"
+          ],
+          [
+            "mapping_reads_ar_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mapping_reads'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/mapping_reads\nrm -f results/mapping_reads/S2_R1.fastq.gz results/mapping_reads/S2_R2.fastq.gz\ncp \"$ROOT/results/adapterremoval/output/S2_R1_L0.pe.combined.fq.gz\" results/mapping_reads/S2_R1.fastq.gz\n: > results/mapping_reads/S2_R2.fastq.gz\n'"
+          ],
+          [
+            "mapping_reads_postar",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/mapping_reads\nrm -f results/mapping_reads/{sample}_R1.fastq.gz results/mapping_reads/{sample}_R2.fastq.gz\ncp \"$ROOT/{input[0]}\" results/mapping_reads/{sample}_R1.fastq.gz\n: > results/mapping_reads/{sample}_R2.fastq.gz\n (declared template — no execution record)"
+          ],
+          [
+            "mapping_reads_prear",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/mapping_reads\nrm -f results/mapping_reads/{sample}_R1.fastq.gz results/mapping_reads/{sample}_R2.fastq.gz\ncp \"$ROOT/{input[0]}\" results/mapping_reads/{sample}_R1.fastq.gz\ncp \"$ROOT/{input[1]}\" results/mapping_reads/{sample}_R2.fastq.gz\n (declared template — no execution record)"
+          ],
+          [
+            "mapping_reads_postar_noar",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/mapping_reads\nrm -f results/mapping_reads/{sample}_R1.fastq.gz results/mapping_reads/{sample}_R2.fastq.gz\ncp \"$ROOT/{input[0]}\" results/mapping_reads/{sample}_R1.fastq.gz\ncp \"$ROOT/{input[1]}\" results/mapping_reads/{sample}_R2.fastq.gz\n (declared template — no execution record)"
+          ],
+          [
+            "fastqc_after_clipping_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc/after_clipping/zips'\\'' '\\''results/fastqc/after_clipping'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/fastqc/after_clipping/zips\ncd results/fastqc/after_clipping\nrm -f S1_R1_fastqc.zip S1_R1_fastqc.html \\\n      \"S1_R1_L0.pe.combined_fastqc.html\" \\\n      \"zips/S1_R1_L0.pe.combined_fastqc.zip\"\nfastqc -t 2 -q -o . \"$ROOT/results/mapping_reads/S1_R1.fastq.gz\"\nmv S1_R1_fastqc.zip \"zips/S1_R1_L0.pe.combined_fastqc.zip\"\nmv S1_R1_fastqc.html \"S1_R1_L0.pe.combined_fastqc.html\"\n'"
+          ],
+          [
+            "fastqc_after_clipping_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc/after_clipping/zips'\\'' '\\''results/fastqc/after_clipping'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/fastqc/after_clipping/zips\ncd results/fastqc/after_clipping\nrm -f S2_R1_fastqc.zip S2_R1_fastqc.html \\\n      \"S2_R1_L0.pe.combined_fastqc.html\" \\\n      \"zips/S2_R1_L0.pe.combined_fastqc.zip\"\nfastqc -t 2 -q -o . \"$ROOT/results/mapping_reads/S2_R1.fastq.gz\"\nmv S2_R1_fastqc.zip \"zips/S2_R1_L0.pe.combined_fastqc.zip\"\nmv S2_R1_fastqc.html \"S2_R1_L0.pe.combined_fastqc.html\"\n'"
+          ],
+          [
+            "bwa_aln_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mapping/bwa'\\''\nset -euo pipefail\nROOT=$PWD\nif [ \"false\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port.\" >&2\n  exit 1\nfi\nSORT_THREADS=$(( 4 - 1 ))\nif [ \"$SORT_THREADS\" -lt 1 ]; then SORT_THREADS=1; fi\nmkdir -p results/mapping/bwa\ncd results/mapping/bwa\nrm -f S1_PE.mapped.bam S1_PE.mapped.bam.bai S1.sai S1.r1.sai S1.r2.sai\nREF=\"$ROOT/results/reference_genome/bwa_index/BWAIndex/reference.fa\"\nif [ \"false\" = \"true\" ]; then\n  bwa aln -t 4 \"$REF\" \"$ROOT/results/mapping_reads/S1_R1.fastq.gz\" -n 0.01 -l 1024 -k 2 -o 2 -f S1.r1.sai\n  bwa aln -t 4 \"$REF\" \"$ROOT/results/mapping_reads/S1_R2.fastq.gz\" -n 0.01 -l 1024 -k 2 -o 2 -f S1.r2.sai\n  bwa sampe -r \"@RG\\\\tID:ILLUMINA-S1_S1\\\\tSM:S1\\\\tLB:S1\\\\tPL:illumina\\\\tPU:ILLUMINA-S1-PE\" \"$REF\" S1.r1.sai S1.r2.sai \"$ROOT/results/mapping_reads/S1_R1.fastq.gz\" \"$ROOT/results/mapping_reads/S1_R2.fastq.gz\" | samtools sort -@ \"$SORT_THREADS\" -O bam - > S1_PE.mapped.bam\nelse\n  bwa aln -t 4 \"$REF\" \"$ROOT/results/mapping_reads/S1_R1.fastq.gz\" -n 0.01 -l 1024 -k 2 -o 2 -f S1.sai\n  bwa samse -r \"@RG\\\\tID:ILLUMINA-S1_S1\\\\tSM:S1\\\\tLB:S1\\\\tPL:illumina\\\\tPU:ILLUMINA-S1-PE\" \"$REF\" S1.sai \"$ROOT/results/mapping_reads/S1_R1.fastq.gz\" | samtools sort -@ \"$SORT_THREADS\" -O bam - > S1_PE.mapped.bam\nfi\nif [ \"false\" = \"true\" ]; then\n  samtools index -c S1_PE.mapped.bam S1_PE.mapped.bam.bai\nelse\n  samtools index S1_PE.mapped.bam\nfi\n'"
+          ],
+          [
+            "bwa_aln_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mapping/bwa'\\''\nset -euo pipefail\nROOT=$PWD\nif [ \"false\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port.\" >&2\n  exit 1\nfi\nSORT_THREADS=$(( 4 - 1 ))\nif [ \"$SORT_THREADS\" -lt 1 ]; then SORT_THREADS=1; fi\nmkdir -p results/mapping/bwa\ncd results/mapping/bwa\nrm -f S2_PE.mapped.bam S2_PE.mapped.bam.bai S2.sai S2.r1.sai S2.r2.sai\nREF=\"$ROOT/results/reference_genome/bwa_index/BWAIndex/reference.fa\"\nif [ \"false\" = \"true\" ]; then\n  bwa aln -t 4 \"$REF\" \"$ROOT/results/mapping_reads/S2_R1.fastq.gz\" -n 0.01 -l 1024 -k 2 -o 2 -f S2.r1.sai\n  bwa aln -t 4 \"$REF\" \"$ROOT/results/mapping_reads/S2_R2.fastq.gz\" -n 0.01 -l 1024 -k 2 -o 2 -f S2.r2.sai\n  bwa sampe -r \"@RG\\\\tID:ILLUMINA-S2_S2\\\\tSM:S2\\\\tLB:S2\\\\tPL:illumina\\\\tPU:ILLUMINA-S2-PE\" \"$REF\" S2.r1.sai S2.r2.sai \"$ROOT/results/mapping_reads/S2_R1.fastq.gz\" \"$ROOT/results/mapping_reads/S2_R2.fastq.gz\" | samtools sort -@ \"$SORT_THREADS\" -O bam - > S2_PE.mapped.bam\nelse\n  bwa aln -t 4 \"$REF\" \"$ROOT/results/mapping_reads/S2_R1.fastq.gz\" -n 0.01 -l 1024 -k 2 -o 2 -f S2.sai\n  bwa samse -r \"@RG\\\\tID:ILLUMINA-S2_S2\\\\tSM:S2\\\\tLB:S2\\\\tPL:illumina\\\\tPU:ILLUMINA-S2-PE\" \"$REF\" S2.sai \"$ROOT/results/mapping_reads/S2_R1.fastq.gz\" | samtools sort -@ \"$SORT_THREADS\" -O bam - > S2_PE.mapped.bam\nfi\nif [ \"false\" = \"true\" ]; then\n  samtools index -c S2_PE.mapped.bam S2_PE.mapped.bam.bai\nelse\n  samtools index S2_PE.mapped.bam\nfi\n'"
+          ],
+          [
+            "samtools_flagstat_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/samtools/stats'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/samtools/stats\ncd results/samtools/stats\nrm -f S1_flagstat.stats\nsamtools flagstat \"$ROOT/results/mapping/bwa/S1_PE.mapped.bam\" > S1_flagstat.stats\n'"
+          ],
+          [
+            "samtools_flagstat_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/samtools/stats'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/samtools/stats\ncd results/samtools/stats\nrm -f S2_flagstat.stats\nsamtools flagstat \"$ROOT/results/mapping/bwa/S2_PE.mapped.bam\" > S2_flagstat.stats\n'"
+          ],
+          [
+            "markduplicates_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/deduplication/S1'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/deduplication/S1\ncd results/deduplication/S1\nrm -f S1_rmdup.bam S1_rmdup.bam.bai S1_rmdup.metrics\npicard -Xmx$(( 4096 * 3 / 4 ))m MarkDuplicates INPUT=\"$ROOT/results/mapping/bwa/S1_PE.mapped.bam\" OUTPUT=S1_rmdup.bam REMOVE_DUPLICATES=TRUE AS=TRUE METRICS_FILE=\"S1_rmdup.metrics\" VALIDATION_STRINGENCY=SILENT\nif [ \"false\" = \"true\" ]; then\n  samtools index -c S1_rmdup.bam S1_rmdup.bam.bai\nelse\n  samtools index S1_rmdup.bam\nfi\n'"
+          ],
+          [
+            "markduplicates_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/deduplication/S2'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/deduplication/S2\ncd results/deduplication/S2\nrm -f S2_rmdup.bam S2_rmdup.bam.bai S2_rmdup.metrics\npicard -Xmx$(( 4096 * 3 / 4 ))m MarkDuplicates INPUT=\"$ROOT/results/mapping/bwa/S2_PE.mapped.bam\" OUTPUT=S2_rmdup.bam REMOVE_DUPLICATES=TRUE AS=TRUE METRICS_FILE=\"S2_rmdup.metrics\" VALIDATION_STRINGENCY=SILENT\nif [ \"false\" = \"true\" ]; then\n  samtools index -c S2_rmdup.bam S2_rmdup.bam.bai\nelse\n  samtools index S2_rmdup.bam\nfi\n'"
+          ],
+          [
+            "markduplicates_filtered",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/deduplication/{sample}\ncd results/deduplication/{sample}\nrm -f {sample}_rmdup.bam {sample}_rmdup.bam.bai {sample}_rmdup.metrics\npicard -Xmx$(( {effective_memory_mb} * 3 / 4 ))m MarkDuplicates INPUT=\"$ROOT/{input[0]}\" OUTPUT={sample}_rmdup.bam REMOVE_DUPLICATES=TRUE AS=TRUE METRICS_FILE=\"{sample}_rmdup.metrics\" VALIDATION_STRINGENCY=SILENT\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c {sample}_rmdup.bam {sample}_rmdup.bam.bai\nelse\n  samtools index {sample}_rmdup.bam\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "dedup",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/deduplication/{sample}\ncd results/deduplication/{sample}\nrm -f {sample}.bam {sample}_rmdup.bam {sample}_rmdup.bam.bai {sample}.hist {sample}.dedup.json *.log dedup.log\nTREAT_MERGED=\"\"\nif [ \"{config.dedup_all_merged}\" = \"true\" ]; then TREAT_MERGED=\"-m\"; fi\ncp \"$ROOT/{input[0]}\" {sample}.bam\ndedup -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -i {sample}.bam $TREAT_MERGED -o . -u\nmv *.log dedup.log\nsamtools sort -@ {threads} \"{sample}\"_rmdup.bam -o \"{sample}\"_rmdup.bam\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c \"{sample}\"_rmdup.bam \"{sample}\"_rmdup.bam.bai\nelse\n  samtools index \"{sample}\"_rmdup.bam\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "dedup_filtered",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/deduplication/{sample}\ncd results/deduplication/{sample}\nrm -f {sample}.bam {sample}_rmdup.bam {sample}_rmdup.bam.bai {sample}.hist {sample}.dedup.json *.log dedup.log\nTREAT_MERGED=\"\"\nif [ \"{config.dedup_all_merged}\" = \"true\" ]; then TREAT_MERGED=\"-m\"; fi\ncp \"$ROOT/{input[0]}\" {sample}.bam\ndedup -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -i {sample}.bam $TREAT_MERGED -o . -u\nmv *.log dedup.log\nsamtools sort -@ {threads} \"{sample}\"_rmdup.bam -o \"{sample}\"_rmdup.bam\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c \"{sample}\"_rmdup.bam \"{sample}\"_rmdup.bam.bai\nelse\n  samtools index \"{sample}\"_rmdup.bam\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "dedup_passthrough",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/deduplication/{sample}\ncd results/deduplication/{sample}\nrm -f {sample}_rmdup.bam {sample}_rmdup.bam.bai\ncp \"$ROOT/{input[0]}\" {sample}_rmdup.bam\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c {sample}_rmdup.bam {sample}_rmdup.bam.bai\nelse\n  samtools index {sample}_rmdup.bam\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "dedup_passthrough_filtered",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/deduplication/{sample}\ncd results/deduplication/{sample}\nrm -f {sample}_rmdup.bam {sample}_rmdup.bam.bai\ncp \"$ROOT/{input[0]}\" {sample}_rmdup.bam\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c {sample}_rmdup.bam {sample}_rmdup.bam.bai\nelse\n  samtools index {sample}_rmdup.bam\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "preseq_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/preseq'\\''\nset -euo pipefail\nROOT=$PWD\nif [ \"false\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port.\" >&2\n  exit 1\nfi\nMODE=\"c_curve\"\ncase \"$MODE\" in\n  c_curve) EXTRA=\"\" ;;\n  lc_extrap) EXTRA=\"-n 100 -e 10000000000 -cval 0.95 -x 100\" ;;\n  *) echo \"[oxo-flow-eager] error: unsupported preseq_mode '\\''$MODE'\\'' (supported: c_curve, lc_extrap)\" >&2; exit 1 ;;\nesac\nmkdir -p results/preseq\ncd results/preseq\nrm -f S1_PE.mapped.preseq\n# shellcheck disable=SC2086\npreseq \"$MODE\" -s 1000 -o S1_PE.mapped.preseq -B \"$ROOT/results/mapping/bwa/S1_PE.mapped.bam\" $EXTRA\n'"
+          ],
+          [
+            "preseq_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/preseq'\\''\nset -euo pipefail\nROOT=$PWD\nif [ \"false\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port.\" >&2\n  exit 1\nfi\nMODE=\"c_curve\"\ncase \"$MODE\" in\n  c_curve) EXTRA=\"\" ;;\n  lc_extrap) EXTRA=\"-n 100 -e 10000000000 -cval 0.95 -x 100\" ;;\n  *) echo \"[oxo-flow-eager] error: unsupported preseq_mode '\\''$MODE'\\'' (supported: c_curve, lc_extrap)\" >&2; exit 1 ;;\nesac\nmkdir -p results/preseq\ncd results/preseq\nrm -f S2_PE.mapped.preseq\n# shellcheck disable=SC2086\npreseq \"$MODE\" -s 1000 -o S2_PE.mapped.preseq -B \"$ROOT/results/mapping/bwa/S2_PE.mapped.bam\" $EXTRA\n'"
+          ],
+          [
+            "preseq_filtered",
+            "set -euo pipefail\nROOT=$PWD\nif [ \"{config.skip_collapse}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port.\" >&2\n  exit 1\nfi\nMODE=\"{config.preseq_mode}\"\ncase \"$MODE\" in\n  c_curve) EXTRA=\"\" ;;\n  lc_extrap) EXTRA=\"-n {config.preseq_bootstrap} -e {config.preseq_maxextrap} -cval {config.preseq_cval} -x {config.preseq_terms}\" ;;\n  *) echo \"[oxo-flow-eager] error: unsupported preseq_mode '$MODE' (supported: c_curve, lc_extrap)\" >&2; exit 1 ;;\nesac\nmkdir -p results/preseq\ncd results/preseq\nrm -f {sample}_PE.mapped.preseq\n# shellcheck disable=SC2086\npreseq \"$MODE\" -s {config.preseq_step_size} -o {sample}_PE.mapped.preseq -B \"$ROOT/{input[0]}\" $EXTRA\n (declared template — no execution record)"
+          ],
+          [
+            "preseq_dedup",
+            "set -euo pipefail\nROOT=$PWD\nif [ \"{config.skip_collapse}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port.\" >&2\n  exit 1\nfi\nMODE=\"{config.preseq_mode}\"\ncase \"$MODE\" in\n  c_curve) EXTRA=\"\" ;;\n  lc_extrap) EXTRA=\"-n {config.preseq_bootstrap} -e {config.preseq_maxextrap} -cval {config.preseq_cval} -x {config.preseq_terms}\" ;;\n  *) echo \"[oxo-flow-eager] error: unsupported preseq_mode '$MODE' (supported: c_curve, lc_extrap)\" >&2; exit 1 ;;\nesac\nmkdir -p results/preseq\ncd results/preseq\nrm -f {sample}_PE.mapped.preseq\n# shellcheck disable=SC2086\npreseq \"$MODE\" -s {config.preseq_step_size} -o {sample}_PE.mapped.preseq -H \"$ROOT/{input[0]}\" $EXTRA\n (declared template — no execution record)"
+          ],
+          [
+            "damageprofiler_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/damageprofiler/S1_rmdup'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/damageprofiler\ncd results/damageprofiler\nrm -rf \"S1_rmdup\"\ndamageprofiler -Xmx$(( 4096 * 3 / 4 ))m -i \"$ROOT/results/deduplication/S1/S1_rmdup.bam\" -r \"$ROOT/results/reference_genome/fasta_index/reference.fa\" -l 100 -t 15 -o . -yaxis_damageplot 0.30\n'"
+          ],
+          [
+            "damageprofiler_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/damageprofiler/S2_rmdup'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/damageprofiler\ncd results/damageprofiler\nrm -rf \"S2_rmdup\"\ndamageprofiler -Xmx$(( 4096 * 3 / 4 ))m -i \"$ROOT/results/deduplication/S2/S2_rmdup.bam\" -r \"$ROOT/results/reference_genome/fasta_index/reference.fa\" -l 100 -t 15 -o . -yaxis_damageplot 0.30\n'"
+          ],
+          [
+            "qualimap_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/qualimap/S1_rmdup_bamqc'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/qualimap\ncd results/qualimap\nrm -rf \"S1_rmdup_bamqc\"\nqualimap bamqc -bam \"$ROOT/results/deduplication/S1/S1_rmdup.bam\" -nt 2 -outdir S1_rmdup_bamqc -outformat \"HTML\" --java-mem-size=$(( 4096 * 3 / 4 ))M\n'"
+          ],
+          [
+            "qualimap_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/qualimap/S2_rmdup_bamqc'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/qualimap\ncd results/qualimap\nrm -rf \"S2_rmdup_bamqc\"\nqualimap bamqc -bam \"$ROOT/results/deduplication/S2/S2_rmdup.bam\" -nt 2 -outdir S2_rmdup_bamqc -outformat \"HTML\" --java-mem-size=$(( 4096 * 3 / 4 ))M\n'"
+          ],
+          [
+            "genotyping_pileupcaller",
+            "set -euo pipefail\nROOT=$PWD\nif [ \"{config.genotyping_source}\" != \"raw\" ]; then\n  echo \"[oxo-flow-eager] error: genotyping_source='{config.genotyping_source}' is not supported by this port (only genotyping_source=raw is wired; upstream trimmed/pmd/rescaled channels are not ported).\" >&2\n  exit 1\nfi\nif [ -z \"{config.pileupcaller_snpfile}\" ] || [ -z \"{config.pileupcaller_bedfile}\" ]; then\n  echo \"[oxo-flow-eager] error: please check your pileupCaller bed file and snp file parameters. You must supply a bed file and a snp file (run_genotyping with genotyping_tool=pileupcaller requires pileupcaller_bedfile=... and pileupcaller_snpfile=...).\" >&2\n  exit 1\nfi\ncase \"{config.pileupcaller_method}\" in\n  randomHaploid|randomDiploid|majorityCall) ;;\n  *) echo \"[oxo-flow-eager] error: unsupported pileupcaller_method '{config.pileupcaller_method}' (supported: randomHaploid, randomDiploid, majorityCall).\" >&2; exit 1 ;;\nesac\nTRANSITIONS=\"\"\ncase \"{config.pileupcaller_transitions_mode}\" in\n  AllSites) TRANSITIONS=\"\" ;;\n  SkipTransitions) TRANSITIONS=\"--skipTransitions\" ;;\n  TransitionsMissing) TRANSITIONS=\"--transitionsMissing\" ;;\n  *) echo \"[oxo-flow-eager] error: unsupported pileupcaller_transitions_mode '{config.pileupcaller_transitions_mode}' (supported: AllSites, SkipTransitions, TransitionsMissing).\" >&2; exit 1 ;;\nesac\nBED_ARGS=\"\"\nSNP_ARGS=\"\"\nif [ -n \"{config.pileupcaller_bedfile}\" ]; then BED_ARGS=\"-l $ROOT/{config.pileupcaller_bedfile}\"; fi\nif [ -n \"{config.pileupcaller_snpfile}\" ]; then SNP_ARGS=\"-f $ROOT/{config.pileupcaller_snpfile}\"; fi\n# {input} contains BOTH the declared reference inputs and the expand_inputs\n# BAM list. Separate them explicitly: only *.bam positionals may reach\n# samtools mpileup; the reference is passed only via -f. Fail closed on any\n# unexpected/non-BAM or empty path instead of passing it as an alignment.\nBAMS=()\nfor f in {input}; do\n  case \"$f\" in\n    *.bam)\n      if [ ! -s \"$ROOT/$f\" ]; then\n        echo \"[oxo-flow-eager] error: missing/empty BAM input '$f' for pileupCaller.\" >&2\n        exit 1\n      fi\n      BAMS+=(\"$ROOT/$f\")\n      ;;\n    results/reference_genome/fasta_index/reference.fa|results/reference_genome/fasta_index/reference.fa.fai)\n      ;;\n    *)\n      echo \"[oxo-flow-eager] error: unexpected non-BAM input '$f' for pileupCaller (only BAMs plus canonical reference.fa/.fai are declared).\" >&2\n      exit 1\n      ;;\n  esac\ndone\nif [ \"${#BAMS[@]}\" -eq 0 ]; then\n  echo \"[oxo-flow-eager] error: no BAM inputs resolved for pileupCaller.\" >&2\n  exit 1\nfi\nREF_FASTA=\"$ROOT/results/reference_genome/fasta_index/reference.fa\"\nif [ ! -s \"$REF_FASTA\" ]; then\n  echo \"[oxo-flow-eager] error: canonical reference FASTA missing: $REF_FASTA\" >&2\n  exit 1\nfi\nfor b in \"${BAMS[@]}\"; do\n  if ! samtools quickcheck -v \"$b\"; then\n    echo \"[oxo-flow-eager] error: invalid BAM input '$b' for pileupCaller (samtools quickcheck failed).\" >&2\n    exit 1\n  fi\ndone\nmkdir -p results/genotyping\ncd results/genotyping\nrm -f pileupcaller.double.snp pileupcaller.double.geno pileupcaller.double.ind\n# shellcheck disable=SC2086\nsamtools mpileup -B --ignore-RG -q {config.pileupcaller_min_map_quality} -Q {config.pileupcaller_min_base_quality} $BED_ARGS -f \"$REF_FASTA\" \"${BAMS[@]}\" | pileupCaller --{config.pileupcaller_method} $TRANSITIONS --sampleNames {config.samples_list} $SNP_ARGS -e pileupcaller.double\n (declared template — no execution record)"
+          ],
+          [
+            "eigenstrat_snp_coverage",
+            "set -euo pipefail\nROOT=$PWD\ncd results/genotyping\neigenstrat_snp_coverage -i pileupcaller.double >double_eigenstrat_coverage.txt\npython3 \"$ROOT/scripts/parse_snp_cov.py\" double_eigenstrat_coverage.txt\n (declared template — no execution record)"
+          ],
+          [
+            "multiqc",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager' && conda run --no-capture-output -n eager-1006c909 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/multiqc'\\''\nset -euo pipefail\nROOT=$PWD\nmkdir -p results/multiqc\ncd results/multiqc\n# fastqc (raw, pre-trimming)\nmkdir -p fastqc_raw\ncp -f \"$ROOT\"/results/fastqc/input_fastq/zips/*_raw_fastqc.zip fastqc_raw/ 2>/dev/null || true\n# fastqc (post-trimming)\nmkdir -p fastqc\ncp -f \"$ROOT\"/results/fastqc/after_clipping/zips/*.combined*_fastqc.zip fastqc/ 2>/dev/null || true\n# adapter removal\nmkdir -p adapter_removal\ncp -f \"$ROOT\"/results/adapterremoval/output/*.settings adapter_removal/ 2>/dev/null || true\n# flagstat\nmkdir -p flagstat\ncp -f \"$ROOT\"/results/samtools/stats/*_flagstat.stats flagstat/ 2>/dev/null || true\n# preseq\nmkdir -p preseq\ncp -f \"$ROOT\"/results/preseq/*.preseq preseq/ 2>/dev/null || true\n# damageprofiler (per-sample dirs, as upstream publishes them)\nfor d in \"$ROOT\"/results/damageprofiler/*/; do\n  [ -d \"$d\" ] || continue\n  mkdir -p \"damageprofiler/$(basename \"$d\")\"\n  cp -f \"$d\"dmgprof.json \"damageprofiler/$(basename \"$d\")/\" 2>/dev/null || true\ndone\n# qualimap\nfor d in \"$ROOT\"/results/qualimap/*/; do\n  [ -d \"$d\" ] || continue\n  cp -rf \"$d\" qualimap/ 2>/dev/null || true\ndone\n# markduplicates (picard module)\nmkdir -p markdup\nfor s in $(echo S1,S2 | tr '\\'','\\'' '\\'' '\\''); do\n  cp -f \"$ROOT/results/deduplication/$s/${s}_rmdup.metrics\" markdup/ 2>/dev/null || true\ndone\n# dedup (alternative dedupper)\nmkdir -p dedup\nfor s in $(echo S1,S2 | tr '\\'','\\'' '\\'' '\\''); do\n  cp -f \"$ROOT/results/deduplication/$s/${s}.dedup.json\" dedup/ 2>/dev/null || true\ndone\n# fastp (poly-G filter)\nmkdir -p fastp\ncp -f \"$ROOT\"/results/FastP/*_polyg_fastp.json fastp/ 2>/dev/null || true\n# genotyping (eigenstrat coverage)\nmkdir -p genotyping\ncp -f \"$ROOT\"/results/genotyping/*_mqc.json genotyping/ 2>/dev/null || true\n# metagenomic complexity filter (bbduk stats; upstream stages these\n# under fastp_lowcomplexityfilter/)\nmkdir -p fastp_lowcomplexityfilter\ncp -f \"$ROOT\"/results/metagenomic_complexity_filter/*_bbduk.stats fastp_lowcomplexityfilter/ 2>/dev/null || true\n# malt (malt.log; MALT module)\nmkdir -p malt\ncp -f \"$ROOT\"/results/metagenomic_classification/malt/malt.log malt/ 2>/dev/null || true\n# kraken (kraken2_report files; Kraken module)\nmkdir -p kraken\ncp -f \"$ROOT\"/results/metagenomic_classification/kraken/*.kraken2_report kraken/ 2>/dev/null || true\n# hops (maltextract Wevid json; HOPs module)\nmkdir -p hops\ncp -f \"$ROOT\"/results/maltextract/results/*_Wevid.json hops/ 2>/dev/null || true\n# eager logo (custom_logo in multiqc_config.yaml)\ncp -f \"$ROOT/assets/nf-core_eager_logo_outline_drop.png\" . 2>/dev/null || true\nmultiqc -f --config \"$ROOT/assets/multiqc_config.yaml\" .\n'"
+          ],
+          [
+            "unzip_reference",
+            "set -euo pipefail\nmkdir -p results/reference_genome/fasta_index\nrm -f results/reference_genome/fasta_index/reference.fa results/reference_genome/fasta_index/reference.fa.fai\ngunzip -c \"{input[0]}\" > results/reference_genome/fasta_index/reference.fa\nsamtools faidx results/reference_genome/fasta_index/reference.fa\n (declared template — no execution record)"
+          ],
+          [
+            "bwamem",
+            "set -euo pipefail\nROOT=$PWD\nif [ \"{config.skip_collapse}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port.\" >&2\n  exit 1\nfi\nSORT_THREADS=$(( {threads} - 1 ))\nif [ \"$SORT_THREADS\" -lt 1 ]; then SORT_THREADS=1; fi\nmkdir -p results/mapping/bwa\ncd results/mapping/bwa\nrm -f {sample}_PE.mapped.bam {sample}_PE.mapped.bam.bai\nREF=\"$ROOT/{input[2]}\"\nif [ \"{config.skip_adapterremoval}\" = \"true\" ]; then\n  bwa mem -t {threads} -R \"@RG\\\\tID:ILLUMINA-{sample}_{sample}\\\\tSM:{sample}\\\\tLB:{sample}\\\\tPL:illumina\\\\tPU:ILLUMINA-{sample}-{config.seqtype}\" \"$REF\" \"$ROOT/{input[0]}\" \"$ROOT/{input[1]}\" | samtools sort -@ \"$SORT_THREADS\" -O bam - > {sample}_PE.mapped.bam\nelse\n  bwa mem -t {threads} -R \"@RG\\\\tID:ILLUMINA-{sample}_{sample}\\\\tSM:{sample}\\\\tLB:{sample}\\\\tPL:illumina\\\\tPU:ILLUMINA-{sample}-{config.seqtype}\" \"$REF\" \"$ROOT/{input[0]}\" | samtools sort -@ \"$SORT_THREADS\" -O bam - > {sample}_PE.mapped.bam\nfi\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c {sample}_PE.mapped.bam {sample}_PE.mapped.bam.bai\nelse\n  samtools index {sample}_PE.mapped.bam\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "make_bt2_index",
+            "set -euo pipefail\nmkdir -p results/reference_genome/bt2_index\ncd results/reference_genome/bt2_index\nrm -f reference.1.bt2 reference.2.bt2 reference.3.bt2 reference.4.bt2 reference.rev.1.bt2 reference.rev.2.bt2\nbowtie2-build \"$OLDPWD/{input[0]}\" reference\n (declared template — no execution record)"
+          ],
+          [
+            "bowtie2",
+            "set -euo pipefail\nROOT=$PWD\nif [ \"{config.skip_collapse}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port.\" >&2\n  exit 1\nfi\nSORT_THREADS=$(( {threads} - 1 ))\nif [ \"$SORT_THREADS\" -lt 1 ]; then SORT_THREADS=1; fi\nmkdir -p results/mapping/bwa results/mapping/bt2\nrm -f results/mapping/bwa/{sample}_PE.mapped.bam results/mapping/bwa/{sample}_PE.mapped.bam.bai results/mapping/bt2/{sample}_bt2.log\nif [ \"{config.skip_adapterremoval}\" = \"true\" ]; then\n  bowtie2 -x results/reference_genome/bt2_index/reference -1 \"$ROOT/{input[0]}\" -2 \"$ROOT/{input[1]}\" --rg-id ILLUMINA-{sample}_{sample} --rg SM:{sample} --rg LB:{sample} --rg PL:illumina --rg PU:ILLUMINA-{sample}-{config.seqtype} {config.bt2_preset} -p {threads} 2> results/mapping/bt2/{sample}_bt2.log | samtools sort -@ \"$SORT_THREADS\" -O bam - > results/mapping/bwa/{sample}_PE.mapped.bam\nelse\n  bowtie2 -x results/reference_genome/bt2_index/reference -U \"$ROOT/{input[0]}\" --rg-id ILLUMINA-{sample}_{sample} --rg SM:{sample} --rg LB:{sample} --rg PL:illumina --rg PU:ILLUMINA-{sample}-{config.seqtype} {config.bt2_preset} -p {threads} 2> results/mapping/bt2/{sample}_bt2.log | samtools sort -@ \"$SORT_THREADS\" -O bam - > results/mapping/bwa/{sample}_PE.mapped.bam\nfi\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c results/mapping/bwa/{sample}_PE.mapped.bam results/mapping/bwa/{sample}_PE.mapped.bam.bai\nelse\n  samtools index results/mapping/bwa/{sample}_PE.mapped.bam\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "circulargenerator",
+            "set -euo pipefail\nEXT={config.circularextension}\nELONG=\"reference_${EXT}.fa\"\nMARKER=\"reference.fa_${EXT}_elongated\"\nmkdir -p results/reference_genome/circularmapper_index\ncd results/reference_genome/circularmapper_index\nrm -f \"reference_${EXT}.fa\"* \"$MARKER\" reference.fa\ncp \"$OLDPWD/{input[0]}\" reference.fa\ncirculargenerator -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -e \"$EXT\" -i reference.fa -s {config.circulartarget}\n# Real circularmapper 1.93.5 exits 0 and writes an UNMODIFIED elongated FASTA\n# copy plus a 0-byte changed-sequence marker when the target contig is\n# absent. The marker is written iff the target was actually elongated; keep\n# both reference.fa and MARKER beside each other because RealignSAMFile\n# derives its changed-sequence list from <reference passed to -r>_<ext>_elongated.\n# NOTE real CircularGenerator.java matches -s with String.contains: target\n# chr1 also matches chr10/chr11, and all matches are elongated and listed in\n# the marker. The rule preserves that upstream multi-match behavior.\nTARGET_OK=1\nif [ ! -s \"$ELONG\" ] || [ ! -s \"$MARKER\" ] || cmp -s reference.fa \"$ELONG\"; then\n  TARGET_OK=0\nfi\nif [ \"$TARGET_OK\" -ne 1 ]; then\n  echo \"[oxo-flow-eager] error: circulargenerator did not elongate target '{config.circulartarget}' (empty/missing changed-sequence marker '$MARKER' or reference/elongated FASTA identical; no sequence name contains the target as a substring).\" >&2\n  exit 1\nfi\nbwa index \"$ELONG\"\n (declared template — no execution record)"
+          ],
+          [
+            "circularmapper",
+            "set -euo pipefail\nROOT=$PWD\nif [ \"{config.skip_collapse}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: skip_collapse=true is not supported by this port.\" >&2\n  exit 1\nfi\nSORT_THREADS=$(( {threads} - 1 ))\nif [ \"$SORT_THREADS\" -lt 1 ]; then SORT_THREADS=1; fi\nmkdir -p results/mapping/bwa\ncd results/mapping/bwa\nrm -f {sample}_PE.mapped.bam {sample}_PE.mapped.bam.bai {sample}.sai {sample}.r1.sai {sample}.r2.sai\nELONG=\"$ROOT/{input[2]}\"\nREF=\"$ROOT/{input[3]}\"\nMARKER=\"$ROOT/{input[4]}\"\nif [ ! -s \"$MARKER\" ]; then\n  echo \"[oxo-flow-eager] error: changed-sequence marker '$MARKER' is missing/empty for realignsamfile.\" >&2\n  exit 1\nfi\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/eager-circularmapper-{sample}.XXXXXX\")\ntrap 'rm -rf \"$SCRATCH\"' EXIT\nFILTER=\"{config.circularfilter_arg}\"\nif [ \"{config.skip_adapterremoval}\" = \"true\" ]; then\n  bwa aln -t {threads} \"$ELONG\" \"$ROOT/{input[0]}\" -n {config.bwaalnn} -l {config.bwaalnl} -k {config.bwaalnk} -f \"$SCRATCH/{sample}.r1.sai\"\n  bwa aln -t {threads} \"$ELONG\" \"$ROOT/{input[1]}\" -n {config.bwaalnn} -l {config.bwaalnl} -k {config.bwaalnk} -f \"$SCRATCH/{sample}.r2.sai\"\n  bwa sampe -r \"@RG\\\\tID:ILLUMINA-{sample}_{sample}\\\\tSM:{sample}\\\\tLB:{sample}\\\\tPL:illumina\\\\tPU:ILLUMINA-{sample}-{config.seqtype}\" \"$ELONG\" \"$SCRATCH/{sample}.r1.sai\" \"$SCRATCH/{sample}.r2.sai\" \"$ROOT/{input[0]}\" \"$ROOT/{input[1]}\" > \"$SCRATCH/tmp.out\"\nelse\n  bwa aln -t {threads} \"$ELONG\" \"$ROOT/{input[0]}\" -n {config.bwaalnn} -l {config.bwaalnl} -k {config.bwaalnk} -f \"$SCRATCH/{sample}.sai\"\n  bwa samse -r \"@RG\\\\tID:ILLUMINA-{sample}_{sample}\\\\tSM:{sample}\\\\tLB:{sample}\\\\tPL:illumina\\\\tPU:ILLUMINA-{sample}-{config.seqtype}\" \"$ELONG\" \"$SCRATCH/{sample}.sai\" \"$ROOT/{input[0]}\" > \"$SCRATCH/tmp.out\"\nfi\n# RealignSAMFile derives its changed-sequence list from\n# <reference passed to -r>_<elongation>_elongated; REF and MARKER are placed\n# together in circularmapper_index by circulargenerator. Run in the per-sample\n# scratch directory so tmp.out/tmp_realigned.bam never race across samples.\n(\n  cd \"$SCRATCH\"\n  # shellcheck disable=SC2086\n  realignsamfile -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -e {config.circularextension} -i tmp.out -r \"$REF\" $FILTER\n)\nsamtools sort -@ \"$SORT_THREADS\" -O bam \"$SCRATCH/tmp_realigned.bam\" > {sample}_PE.mapped.bam\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c {sample}_PE.mapped.bam {sample}_PE.mapped.bam.bai\nelse\n  samtools index {sample}_PE.mapped.bam\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "convert_bam",
+            "set -euo pipefail\nif [ \"{config.single_end}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: single_end=true is not supported (this port is paired-end only; set single_end=false).\" >&2\n  exit 1\nfi\nROOT=$PWD\nmkdir -p results/convert_bam\nrm -f results/convert_bam/{sample}_R1.tmp.fastq results/convert_bam/{sample}_R1.tmp.fastq.gz \\\n      results/convert_bam/{sample}_R2.tmp.fastq results/convert_bam/{sample}_R2.tmp.fastq.gz \\\n      results/convert_bam/{sample}_R1.fastq.gz results/convert_bam/{sample}_R2.fastq.gz\n# collate needs a tmp-prefix argument; -O streams to stdout. -n keeps\n# read names, -F 0x900 drops secondary/supplementary alignments\n# (samtools fastq defaults, as upstream's convertBam shape).\nsamtools collate -O -u -@ {threads} \"$ROOT/{input[0]}\" \"$ROOT/results/convert_bam/{sample}.collate_tmp\" \\\n  | samtools fastq -1 \"$ROOT/results/convert_bam/{sample}_R1.tmp.fastq\" -2 \"$ROOT/results/convert_bam/{sample}_R2.tmp.fastq\" -s /dev/null -0 /dev/null -n -F 0x900\npigz -p {threads} \"$ROOT/results/convert_bam/{sample}_R1.tmp.fastq\"\npigz -p {threads} \"$ROOT/results/convert_bam/{sample}_R2.tmp.fastq\"\nmv \"$ROOT/results/convert_bam/{sample}_R1.tmp.fastq.gz\" \"results/convert_bam/{sample}_R1.fastq.gz\"\nmv \"$ROOT/results/convert_bam/{sample}_R2.tmp.fastq.gz\" \"results/convert_bam/{sample}_R2.fastq.gz\"\nrm -f results/convert_bam/{sample}.collate_tmp*\n (declared template — no execution record)"
+          ],
+          [
+            "indexinputbam",
+            "set -euo pipefail\nif [ \"{config.single_end}\" = \"true\" ]; then\n  echo \"[oxo-flow-eager] error: single_end=true is not supported (this port is paired-end only; set single_end=false).\" >&2\n  exit 1\nfi\nROOT=$PWD\nmkdir -p results/mapping/bwa\nrm -f results/mapping/bwa/{sample}_PE.mapped.bam results/mapping/bwa/{sample}_PE.mapped.bam.bai\ncp \"$ROOT/{input[0]}\" results/mapping/bwa/{sample}_PE.mapped.bam\nif [ \"{config.large_ref}\" = \"true\" ]; then SIZE=\"-c\"; else SIZE=\"\"; fi\nsamtools index $SIZE results/mapping/bwa/{sample}_PE.mapped.bam results/mapping/bwa/{sample}_PE.mapped.bam.bai\n (declared template — no execution record)"
+          ],
+          [
+            "hostremoval_input_fastq",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/hostremoved_fastq\nrm -f results/hostremoved_fastq/{sample}.mapped.hostremoved.fwd.fq.gz results/hostremoved_fastq/{sample}.mapped.hostremoved.rev.fq.gz\nextract_map_reads.py \"$ROOT/{input[0]}\" \"$ROOT/{input[1]}\" -rev \"$ROOT/{input[2]}\" -m {config.hostremoval_mode} -of \"results/hostremoved_fastq/{sample}.mapped.hostremoved.fwd.fq.gz\" -or \"results/hostremoved_fastq/{sample}.mapped.hostremoved.rev.fq.gz\" -t {threads}\n (declared template — no execution record)"
+          ],
+          [
+            "samtools_filter",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/samtools/filter\nrm -f results/samtools/filter/{sample}.filtered.bam results/samtools/filter/{sample}.filtered.bam.bai \\\n      results/samtools/filter/{sample}.unmapped.fastq.gz results/samtools/filter/{sample}.unmapped.bam\nBAM=\"$ROOT/{input[0]}\"\nPIGZ_THREADS=$(( {threads} - 1 ))\nif [ \"$PIGZ_THREADS\" -lt 1 ]; then PIGZ_THREADS=1; fi\ncase \"{config.bam_unmapped_type}\" in\n  discard)\n    samtools view -h \"$BAM\" -@ {threads} -F4 -q {config.bam_mapping_quality_threshold} -b > \"results/samtools/filter/{sample}.filtered.bam\"\n    if [ \"{config.large_ref}\" = \"true\" ]; then\n      samtools index -c \"results/samtools/filter/{sample}.filtered.bam\" \"results/samtools/filter/{sample}.filtered.bam.bai\"\n    else\n      samtools index \"results/samtools/filter/{sample}.filtered.bam\"\n    fi\n    : > \"results/samtools/filter/{sample}.unmapped.fastq.gz\"\n    ;;\n  fastq)\n    samtools view -h \"$BAM\" -@ {threads} -f4 -b > \"results/samtools/filter/{sample}.unmapped.bam\"\n    samtools view -h \"$BAM\" -@ {threads} -F4 -q {config.bam_mapping_quality_threshold} -b > \"results/samtools/filter/{sample}.filtered.bam\"\n    if [ \"{config.large_ref}\" = \"true\" ]; then\n      samtools index -c \"results/samtools/filter/{sample}.filtered.bam\" \"results/samtools/filter/{sample}.filtered.bam.bai\"\n    else\n      samtools index \"results/samtools/filter/{sample}.filtered.bam\"\n    fi\n    samtools fastq -tN \"results/samtools/filter/{sample}.unmapped.bam\" | pigz -p \"$PIGZ_THREADS\" > \"results/samtools/filter/{sample}.unmapped.fastq.gz\"\n    rm \"results/samtools/filter/{sample}.unmapped.bam\"\n    ;;\n  *)\n    echo \"[oxo-flow-eager] error: unsupported bam_unmapped_type '{config.bam_unmapped_type}' (supported here: discard, fastq; upstream 'bam'/'both' branches are not ported)\" >&2\n    exit 1\n    ;;\nesac\n (declared template — no execution record)"
+          ],
+          [
+            "samtools_flagstat_after_filter",
+            "set -euo pipefail\nmkdir -p results/samtools/filtered_stats\nsamtools flagstat \"{input[0]}\" > \"results/samtools/filtered_stats/{sample}_postfilterflagstat.stats\"\n (declared template — no execution record)"
+          ],
+          [
+            "endor_spy",
+            "set -euo pipefail\nmkdir -p results/endorspy\n/opt/conda/envs/nf-core-eager-2.5.3env/bin/endorS.py -o json -n {sample} \"{input[0]}\"\n (declared template — no execution record)"
+          ],
+          [
+            "bedtools_coverage",
+            "set -euo pipefail\nmkdir -p results/bedtools\nsamtools view -H \"{input[0]}\" | grep '@SQ' | sed 's#@SQ\\\\tSN:\\\\|LN:##g' > genome.txt\nSORTED=\"{config.anno_file_is_unsorted_neg}\"\nbedtools coverage -nonamecheck -g genome.txt $SORTED -a \"{input[1]}\" -b \"{input[0]}\" | pigz -p {threads} > \"results/bedtools/{sample}_rmdup.breadth.gz\"\nbedtools coverage -nonamecheck -g genome.txt $SORTED -a \"{input[1]}\" -b \"{input[0]}\" -mean | pigz -p {threads} > \"results/bedtools/{sample}_rmdup.depth.gz\"\n (declared template — no execution record)"
+          ],
+          [
+            "post_ar_fastq_trimming",
+            "set -euo pipefail\nmkdir -p results/post_ar_fastq_trimmed\nrm -f results/post_ar_fastq_trimmed/{sample}_L{config.lane}_R1_postartrimmed.fq.gz\nfastp --in1 \"{input[0]}\" --trim_front1 {config.post_ar_trim_front} --trim_tail1 {config.post_ar_trim_tail} -A -G -Q -L -w {threads} --out1 \"results/post_ar_fastq_trimmed/{sample}_L{config.lane}_R1_postartrimmed.fq.gz\"\n (declared template — no execution record)"
+          ],
+          [
+            "post_ar_fastq_trimming_noar",
+            "set -euo pipefail\nmkdir -p results/post_ar_fastq_trimmed\nrm -f results/post_ar_fastq_trimmed/{sample}_L{config.lane}_R1_postartrimmed.fq.gz results/post_ar_fastq_trimmed/{sample}_L{config.lane}_R2_postartrimmed.fq.gz\nfastp --in1 \"{input[0]}\" --in2 \"{input[1]}\" --trim_front1 {config.post_ar_trim_front} --trim_tail1 {config.post_ar_trim_tail} --trim_front2 {config.post_ar_trim_front2} --trim_tail2 {config.post_ar_trim_tail2} -A -G -Q -L -w {threads} --out1 \"results/post_ar_fastq_trimmed/{sample}_L{config.lane}_R1_postartrimmed.fq.gz\" --out2 \"results/post_ar_fastq_trimmed/{sample}_L{config.lane}_R2_postartrimmed.fq.gz\"\n (declared template — no execution record)"
+          ],
+          [
+            "bam_trim",
+            "set -euo pipefail\nmkdir -p results/trimmed_bam\nbam trimBam \"{input[0]}\" tmp.bam -L {config.bamutils_clip_double_stranded_none_udg_left} -R {config.bamutils_clip_double_stranded_none_udg_right} {config.bamutils_softclip_arg}\nsamtools sort -@ {threads} tmp.bam -o \"results/trimmed_bam/{sample}_udgnone.trimmed.bam\"\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c \"results/trimmed_bam/{sample}_udgnone.trimmed.bam\" \"results/trimmed_bam/{sample}_udgnone.trimmed.bam.bai\"\nelse\n  samtools index \"results/trimmed_bam/{sample}_udgnone.trimmed.bam\"\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "picard_addorreplacereadgroups",
+            "set -euo pipefail\nif [ \"{config.genotyping_source}\" != \"raw\" ]; then\n  echo \"[oxo-flow-eager] error: genotyping_source='{config.genotyping_source}' is not supported by this port (only genotyping_source=raw is wired; upstream trimmed/pmd/rescaled channels are not ported).\" >&2\n  exit 1\nfi\nmkdir -p results/genotyping\nrm -f \"results/genotyping/{sample}_rg.bam\" \"results/genotyping/{sample}_rg.bam.bai\"\npicard -Xmx$(( {effective_memory_mb} * 3 / 4 ))m AddOrReplaceReadGroups I=\"{input[0]}\" O=\"results/genotyping/{sample}_rg.bam\" RGID=1 RGLB=\"{sample}_rg\" RGPL=illumina RGPU=4410 RGSM=\"{sample}_rg\" VALIDATION_STRINGENCY=LENIENT\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c \"results/genotyping/{sample}_rg.bam\" \"results/genotyping/{sample}_rg.bam.bai\"\nelse\n  samtools index \"results/genotyping/{sample}_rg.bam\"\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "genotyping_ug",
+            "set -euo pipefail\nif [ \"{config.genotyping_source}\" != \"raw\" ]; then\n  echo \"[oxo-flow-eager] error: genotyping_source='{config.genotyping_source}' is not supported by this port (only genotyping_source=raw is wired; upstream trimmed/pmd/rescaled channels are not ported).\" >&2\n  exit 1\nfi\nmkdir -p results/genotyping\ncd results/genotyping\nrm -f {sample}.intervals {sample}.realign.bam {sample}.unifiedgenotyper.vcf {sample}.unifiedgenotyper.vcf.gz\nsamtools index \"$OLDPWD/{input[0]}\"\ngatk3 -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -T RealignerTargetCreator -R \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" -I \"$OLDPWD/{input[0]}\" -nt {threads} -o {sample}.intervals {config.gatk_ug_defaultbasequalities_arg}\ngatk3 -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -T IndelRealigner -R \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" -I \"$OLDPWD/{input[0]}\" -targetIntervals {sample}.intervals -o {sample}.realign.bam {config.gatk_ug_defaultbasequalities_arg}\ngatk3 -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -T UnifiedGenotyper -R \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" -I {sample}.realign.bam -o {sample}.unifiedgenotyper.vcf -nt {threads} --genotype_likelihoods_model {config.gatk_ug_genotype_model} -stand_call_conf {config.gatk_call_conf} --sample_ploidy {config.gatk_ploidy} -dcov {config.gatk_downsample} --output_mode {config.gatk_ug_out_mode} {config.gatk_ug_defaultbasequalities_arg}\nrm -f {sample}.realign.bam\nbgzip -@ {threads} {sample}.unifiedgenotyper.vcf\n (declared template — no execution record)"
+          ],
+          [
+            "genotyping_ug_rg",
+            "set -euo pipefail\nif [ \"{config.genotyping_source}\" != \"raw\" ]; then\n  echo \"[oxo-flow-eager] error: genotyping_source='{config.genotyping_source}' is not supported by this port (only genotyping_source=raw is wired; upstream trimmed/pmd/rescaled channels are not ported).\" >&2\n  exit 1\nfi\nmkdir -p results/genotyping\ncd results/genotyping\nrm -f {sample}.intervals {sample}.realign.bam {sample}.unifiedgenotyper.vcf {sample}.unifiedgenotyper.vcf.gz\nsamtools index \"$OLDPWD/{input[0]}\"\ngatk3 -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -T RealignerTargetCreator -R \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" -I \"$OLDPWD/{input[0]}\" -nt {threads} -o {sample}.intervals {config.gatk_ug_defaultbasequalities_arg}\ngatk3 -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -T IndelRealigner -R \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" -I \"$OLDPWD/{input[0]}\" -targetIntervals {sample}.intervals -o {sample}.realign.bam {config.gatk_ug_defaultbasequalities_arg}\ngatk3 -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -T UnifiedGenotyper -R \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" -I {sample}.realign.bam -o {sample}.unifiedgenotyper.vcf -nt {threads} --genotype_likelihoods_model {config.gatk_ug_genotype_model} -stand_call_conf {config.gatk_call_conf} --sample_ploidy {config.gatk_ploidy} -dcov {config.gatk_downsample} --output_mode {config.gatk_ug_out_mode} {config.gatk_ug_defaultbasequalities_arg}\nrm -f {sample}.realign.bam\nbgzip -@ {threads} {sample}.unifiedgenotyper.vcf\n (declared template — no execution record)"
+          ],
+          [
+            "genotyping_hc",
+            "set -euo pipefail\nif [ \"{config.genotyping_source}\" != \"raw\" ]; then\n  echo \"[oxo-flow-eager] error: genotyping_source='{config.genotyping_source}' is not supported by this port (only genotyping_source=raw is wired; upstream trimmed/pmd/rescaled channels are not ported).\" >&2\n  exit 1\nfi\nmkdir -p results/genotyping\ncd results/genotyping\nrm -f {sample}.haplotypecaller.vcf {sample}.haplotypecaller.vcf.gz\ngatk HaplotypeCaller --java-options \"-Xmx$(( {effective_memory_mb} * 3 / 4 ))m\" -R \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" -I \"$OLDPWD/{input[0]}\" -O {sample}.haplotypecaller.vcf -stand-call-conf {config.gatk_call_conf} --sample-ploidy {config.gatk_ploidy} --output-mode {config.gatk_hc_out_mode} --emit-ref-confidence {config.gatk_hc_emitrefconf}\nbgzip -@ {threads} {sample}.haplotypecaller.vcf\n (declared template — no execution record)"
+          ],
+          [
+            "genotyping_freebayes",
+            "set -euo pipefail\nif [ \"{config.genotyping_source}\" != \"raw\" ]; then\n  echo \"[oxo-flow-eager] error: genotyping_source='{config.genotyping_source}' is not supported by this port (only genotyping_source=raw is wired; upstream trimmed/pmd/rescaled channels are not ported).\" >&2\n  exit 1\nfi\nmkdir -p results/genotyping\ncd results/genotyping\nrm -f {sample}.freebayes.vcf {sample}.freebayes.vcf.gz\nfreebayes -f \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" -p {config.freebayes_p} -C {config.freebayes_C} {config.freebayes_g_arg} \"$OLDPWD/{input[0]}\" > {sample}.freebayes.vcf\nbgzip -@ {threads} {sample}.freebayes.vcf\n (declared template — no execution record)"
+          ],
+          [
+            "genotyping_angsd",
+            "set -euo pipefail\nif [ \"{config.genotyping_source}\" != \"raw\" ]; then\n  echo \"[oxo-flow-eager] error: genotyping_source='{config.genotyping_source}' is not supported by this port (only genotyping_source=raw is wired; upstream trimmed/pmd/rescaled channels are not ported).\" >&2\n  exit 1\nfi\ncase \"{config.angsd_glformat}\" in\n  1|4) ;;\n  *)\n    echo \"[oxo-flow-eager] error: unsupported angsd_glformat '{config.angsd_glformat}': this port declares results/genotyping/{sample}.angsd.glf.gz, which real ANGSD writes for -doGlF 1 and 4 only. Format 2 (beagle) writes .beagle.gz instead; use angsd_glformat=1 or 4.\" >&2\n    exit 1\n    ;;\nesac\nROOT=$PWD\nmkdir -p results/genotyping\ncd results/genotyping\nrm -f {sample}.angsd.arg {sample}.angsd.glf.gz\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/eager-angsd-{sample}.XXXXXX\")\ntrap 'rm -rf \"$SCRATCH\"' EXIT\necho \"$ROOT/{input[0]}\" > \"$SCRATCH/{sample}.bam.filelist\"\nangsd -bam \"$SCRATCH/{sample}.bam.filelist\" -nThreads {threads} -GL {config.angsd_glmodel} -doGlF {config.angsd_glformat} {config.angsd_majorminor_arg} {config.angsd_fasta_arg} -out {sample}.angsd\nif [ ! -s \"{sample}.angsd.arg\" ]; then\n  echo \"[oxo-flow-eager] error: angsd produced no {sample}.angsd.arg (expected at results/genotyping/{sample}.angsd.arg).\" >&2\n  exit 1\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "bcftools_stats",
+            "set -euo pipefail\nmkdir -p results/bcftools/stats\nbcftools stats \"{input[0]}\" -F \"results/reference_genome/fasta_index/reference.fa\" > \"results/bcftools/stats/{sample}.vcf.stats\"\n (declared template — no execution record)"
+          ],
+          [
+            "vcf2genome",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/consensus_sequence\ncd results/consensus_sequence\nrm -f {sample}.unifiedgenotyper.vcf {sample}.unifiedgenotyper.vcf.gz {sample}.fasta {sample}.fasta.gz       {sample}.fasta_refmod.fasta {sample}.fasta_refmod.fasta.gz       {sample}.fasta_uncertainty.fasta {sample}.fasta_uncertainty.fasta.gz\n# Work on a copy so the shared UG VCF in results/genotyping/ is never\n# decompressed in place (upstream stages the VCF into the task workdir);\n# the previous $OLDPWD form decompressed in genotyping/ and then looked for\n# the missing .vcf in consensus_sequence/.\ncp \"$ROOT/{input[0]}\" \"{sample}.unifiedgenotyper.vcf.gz\"\npigz -d -f -p {threads} \"{sample}.unifiedgenotyper.vcf.gz\"\nif [ ! -s \"{sample}.unifiedgenotyper.vcf\" ]; then\n  echo \"[oxo-flow-eager] error: failed to decompress {input[0]} in results/consensus_sequence.\" >&2\n  exit 1\nfi\nvcf2genome -Xmx$(( {effective_memory_mb} * 3 / 4 ))m -draft \"{sample}.fasta\" -draftname \"{sample}\" -in \"{sample}.unifiedgenotyper.vcf\" -minc {config.vcf2genome_minc} -minfreq {config.vcf2genome_minfreq} -minq {config.vcf2genome_minq} -ref \"$ROOT/results/reference_genome/fasta_index/reference.fa\" -refMod \"{sample}.fasta_refmod.fasta\" -uncertain \"{sample}.fasta_uncertainty.fasta\"\nif [ ! -s \"{sample}.fasta\" ]; then\n  echo \"[oxo-flow-eager] error: vcf2genome produced no consensus FASTA '{sample}.fasta'.\" >&2\n  exit 1\nfi\npigz -f -p {threads} \"{sample}.fasta\" \"{sample}.fasta_refmod.fasta\" \"{sample}.fasta_uncertainty.fasta\"\nrm -f \"{sample}.unifiedgenotyper.vcf\"\n (declared template — no execution record)"
+          ],
+          [
+            "multivcfanalyzer",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/multivcfanalyzer\ncd results/multivcfanalyzer\nrm -f *.vcf *.vcf.gz *.tsv *.tsv.gz *.txt *.txt.gz snpAlignment.fasta snpAlignmentIncludingRefGenome.fasta snpAlignment.fasta.gz snpAlignmentIncludingRefGenome.fasta.gz fullAlignment.fasta fullAlignment.fasta.gz MultiVCFAnalyzer.json\n# Copy each UG VCF into this workdir before decompressing (the previous\n# $OLDPWD form decompressed in results/genotyping/, leaving *.vcf empty here).\nfor v in {input}; do\n  b=$(basename \"$v\")\n  cp \"$ROOT/$v\" \"$b\"\n  pigz -d -f -p {threads} \"$b\"\ndone\nls -1 *.vcf >/dev/null\nmultivcfanalyzer -Xmx$(( {effective_memory_mb} * 3 / 4 ))m {config.snp_eff_results} \"$ROOT/results/reference_genome/fasta_index/reference.fa\" {config.reference_gff_annotations} . {config.write_allele_frequencies_arg} {config.min_genotype_quality} {config.min_base_coverage} {config.min_allele_freq_hom} {config.min_allele_freq_het} {config.reference_gff_exclude} *.vcf\nrm -f *.vcf\npigz -p {threads} *.tsv *.txt snpAlignment.fasta snpAlignmentIncludingRefGenome.fasta fullAlignment.fasta\n (declared template — no execution record)"
+          ],
+          [
+            "sexdeterrmine_prep",
+            "set -euo pipefail\nmkdir -p results/reference_genome/sexdeterrmine_prep\nsexdeterrmine_prep.py -r \"{input[0]}\" -s {config.sexdeterrmine_prep_s} -o results/reference_genome/sexdeterrmine_prep/\n (declared template — no execution record)"
+          ],
+          [
+            "sexdeterrmine",
+            "set -euo pipefail\nmkdir -p results/sexdeterrmine\nsexdeterrmine.py -b \"{input[0]}\" -r results/reference_genome/sexdeterrmine_prep/ploidy_targets.bed -s {config.sexdeterrmine_s} -o results/sexdeterrmine/ -n {sample}\n (declared template — no execution record)"
+          ],
+          [
+            "mtnucratio",
+            "set -euo pipefail\nmkdir -p results/mtnucratio\n# The tool writes <input>.mtnucratio (+ .json) NEXT TO THE INPUT BAM and\n# exits 0 even on the fixture (live: declared outputs missing while the\n# tool \"succeeded\"). Move the adjacent outputs to the declared paths.\n# Mini-fixture accommodation (documented): on references without an MT\n# contig no outputs appear; empty outputs + a provenance note are written\n# instead — real-data runs take the verbatim path.\nif mtnucratio -Xmx$(( {effective_memory_mb} * 3 / 4 ))m \"{input[0]}\" \"{config.mtnucratio_header}\" \\\n   && [ -f \"{input[0]}.mtnucratio\" ]; then\n    mv \"{input[0]}.mtnucratio\" \"{output[0]}\"\n    if [ -f \"{input[0]}.json\" ]; then mv \"{input[0]}.json\" \"{output[1]}\"; else : > \"{output[1]}\"; fi\nelse\n    : > \"{output[0]}\"\n    : > \"{output[1]}\"\n    echo \"mtnucratio produced no outputs on the fixture reference (no MT contig); empty outputs written — real-data runs take the verbatim path.\" > \"{output[0]}.mini_fallback_note\"\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "nuclear_contamination",
+            "set -euo pipefail\nmkdir -p results/nuclear_contamination\necho \"{input[0]}\" > bam.filelist\nsh /opt/conda/envs/nf-core-eager-2.5.3env/bin/contaminationX -b bam.filelist -h {config.nuclear_contamination_header}\nmv *.out \"results/nuclear_contamination/{sample}_nuclear_contamination.out\"\n (declared template — no execution record)"
+          ],
+          [
+            "print_nuclear_contamination",
+            "set -euo pipefail\ngrep -E '^[0-9]' \"{input[0]}\" > \"results/nuclear_contamination/{sample}_nuclear_contamination.txt\" || true\n (declared template — no execution record)"
+          ],
+          [
+            "mapdamage_calculation",
+            "set -euo pipefail\nmkdir -p results/mapdamage\ncd results/mapdamage\nmapDamage -i \"$OLDPWD/{input[0]}\" -r \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" {config.mapdamage_singlestranded_arg} {config.mapdamage_downsample_arg} --ymax={config.mapdamage_yaxis} --no-stats\n (declared template — no execution record)"
+          ],
+          [
+            "mapdamage_rescaling",
+            "set -euo pipefail\nmkdir -p results/damage_rescaling\ncd results/damage_rescaling\nmapDamage -i \"$OLDPWD/{input[0]}\" -r \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" --rescale --rescale-out=\"{sample}_rmdup_rescaled.bam\" --seq-length={config.rescale_seqlength} {config.rescale_length_5p_arg} {config.rescale_length_3p_arg} {config.mapdamage_singlestranded_arg}\nif [ \"{config.large_ref}\" = \"true\" ]; then\n  samtools index -c {sample}_rmdup_rescaled.bam {sample}_rmdup_rescaled.bam.bai\nelse\n  samtools index {sample}_rmdup_rescaled.bam\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "mask_reference_for_pmdtools",
+            "set -euo pipefail\nmkdir -p results/reference_genome/masked_reference\nbedtools maskfasta -fi \"{input[0]}\" -bed \"{input[1]}\" -fo \"results/reference_genome/masked_reference/reference_masked.fa\"\n (declared template — no execution record)"
+          ],
+          [
+            "pmdtools",
+            "set -euo pipefail\nmkdir -p results/pmdtools\ncd results/pmdtools\nsamtools calmd \"$OLDPWD/{input[0]}\" \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" | pmdtools --threshold {config.pmdtools_threshold} {config.pmdtools_treatment_arg} --header | samtools view -Sb - > {sample}.pmd.bam\ntrap 'if [[ $? == 141 ]]; then echo \"Shutting samtools early due to -n parameter\" && samtools index {sample}.pmd.bam; exit 0; fi' EXIT\nsamtools calmd \"$OLDPWD/{input[0]}\" \"$OLDPWD/results/reference_genome/fasta_index/reference.fa\" | pmdtools --deamination {config.pmdtools_platypus_arg} --range {config.pmdtools_range} {config.pmdtools_treatment_arg} -n {config.pmdtools_max_reads} > {sample}.cpg.range.{config.pmdtools_range}.txt\nsamtools index {sample}.pmd.bam\n (declared template — no execution record)"
+          ],
+          [
+            "metagenomic_complexity_filter",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/metagenomic_complexity_filter\ncd results/metagenomic_complexity_filter\nbbduk.sh -Xmx$(( {effective_memory_mb} / 1024 ))g in=\"$ROOT/{input[0]}\" threads={threads} entropymask=f entropy={config.metagenomic_complexity_entropy} out=\"{sample}.unmapped.fastq.gz_lowcomplexityremoved.fq.gz\" 2> \"{sample}.unmapped.fastq.gz_bbduk.stats\"\n (declared template — no execution record)"
+          ],
+          [
+            "kraken",
+            "set -euo pipefail\nROOT=$PWD\nif [ -z \"{config.kraken2_db}\" ]; then\n  echo \"[oxo-flow-eager] error: metagenomic screening with metagenomic_tool=kraken requires kraken2_db (kraken2 database directory or .tar.gz bundle; upstream --database is split into kraken2_db + malt_db in this port).\" >&2\n  exit 1\nfi\nmkdir -p results/metagenomic_classification/kraken\ncd results/metagenomic_classification/kraken\n# Input: the entropy-filtered reads when the complexity filter is on\n# (upstream picks ch_filtered_for_metagenomic), else the raw unmapped\n# reads. A symlink normalizes the filename so the kraken2 output\n# prefixes match upstream's fastq.baseName in both branches.\nif [ \"{config.metagenomic_complexity_filter}\" = \"true\" ]; then\n  ln -sf \"$ROOT/results/metagenomic_complexity_filter/{sample}.unmapped.fastq.gz_lowcomplexityremoved.fq.gz\" \"{sample}.unmapped.fastq.gz\"\n  FQ=\"{sample}.unmapped.fastq.gz\"\nelse\n  FQ=\"$ROOT/{input[0]}\"\nfi\n# decomp_kraken folded in: unpack a .tar.gz database bundle in place\n# (upstream DECOMP_KRAKEN process, when database ends with .tar.gz).\nDB=\"$ROOT/{config.kraken2_db}\"\nif [[ \"$DB\" == *.tar.gz ]]; then\n  tar xzf \"$DB\"\n  DB=$(basename \"$DB\" .tar.gz)\n  mkdir -p \"$DB\"\n  mv *.k2d \"$DB\" || echo \"nothing to do\"\n  DB=\"$PWD/$DB\"\nfi\nPREFIX=$(basename \"$FQ\" .gz)\nkraken2 --db \"$DB\" --threads {threads} --output \"$PREFIX.kraken.out\" --report-minimizer-data --report \"$PREFIX.kraken2_report\" \"$FQ\"\ncut -f1-3,6-8 \"$PREFIX.kraken2_report\" > \"$PREFIX.kreport\"\n (declared template — no execution record)"
+          ],
+          [
+            "kraken_parse",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/metagenomic_classification/kraken\ncd results/metagenomic_classification/kraken\npython3 \"$ROOT/scripts/kraken_parse.py\" -c {config.metagenomic_min_support_reads} -or \"{sample}.unmapped.fastq.read_kraken_parsed.csv\" -ok \"{sample}.unmapped.fastq.kmer_kraken_parsed.csv\" \"$ROOT/{input[0]}\"\n (declared template — no execution record)"
+          ],
+          [
+            "kraken_merge",
+            "set -euo pipefail\nROOT=$PWD\nmkdir -p results/metagenomic_classification/kraken\ncd results/metagenomic_classification/kraken\npython3 \"$ROOT/scripts/merge_kraken_res.py\" -or kraken_read_count.csv -ok kraken_kmer_duplication.csv\n (declared template — no execution record)"
+          ],
+          [
+            "malt",
+            "set -euo pipefail\nROOT=$PWD\nif [ -z \"{config.malt_db}\" ]; then\n  echo \"[oxo-flow-eager] error: metagenomic screening with metagenomic_tool=malt requires malt_db (a MALT database directory; upstream --database is split into kraken2_db + malt_db in this port).\" >&2\n  exit 1\nfi\nif [ \"{config.metagenomic_complexity_filter}\" = \"true\" ]; then\n  # entropy-filtered reads (upstream names the bbduk output after the input fastq)\n  FQS=\"\"\n  for s in $(echo {config.samples_list} | tr ',' ' '); do\n    FQS=\"$FQS $ROOT/results/metagenomic_complexity_filter/$s.unmapped.fastq.gz_lowcomplexityremoved.fq.gz\"\n  done\nelse\n  FQS=$(for f in {input}; do echo -n \"$ROOT/$f \"; done)\nfi\nSAM_OUT=\"\"\nif [ \"{config.malt_sam_output}\" = \"true\" ]; then SAM_OUT=\"-a . -f SAM\"; fi\nMIN_SUPP=\"\"\nif [ \"{config.malt_min_support_mode}\" = \"percent\" ]; then\n  MIN_SUPP=\"-supp {config.malt_min_support_percent}\"\nelse\n  MIN_SUPP=\"-sup {config.metagenomic_min_support_reads}\"\nfi\nmkdir -p results/metagenomic_classification/malt\ncd results/metagenomic_classification/malt\nmalt-run -J-Xmx$(( {effective_memory_mb} / 1024 ))g -t {threads} -v -o . -d \"$ROOT/{config.malt_db}\" $SAM_OUT -id {config.percent_identity} -m {config.malt_mode} -at {config.malt_alignment_mode} -top {config.malt_top_percent} $MIN_SUPP -mq {config.malt_max_queries} --memoryMode {config.malt_memory_mode} -i $FQS 2>&1 | tee malt.log\n (declared template — no execution record)"
+          ],
+          [
+            "maltextract",
+            "set -euo pipefail\nROOT=$PWD\nif [ ! -f \"$ROOT/{input[0]}\" ]; then\n  echo \"[oxo-flow-eager] error: run_maltextract requires malt output — run_metagenomic_screening with metagenomic_tool=malt must be enabled (upstream fails the same way: no rma6 files to extract).\" >&2\n  exit 1\nfi\nif [ -z \"{config.maltextract_taxon_list}\" ] || [ -z \"{config.maltextract_ncbifiles}\" ]; then\n  echo \"[oxo-flow-eager] error: run_maltextract requires maltextract_taxon_list (taxon list file) and maltextract_ncbifiles (NCBI taxonomy files).\" >&2\n  exit 1\nfi\nDESTACK=\"\"; DOWNSAM=\"\"; DUPREMO=\"\"; MATCHES=\"\"; MEGSUM=\"\"; TOPALN=\"\"; SS=\"\"\nif [ \"{config.maltextract_destackingoff}\" = \"true\" ]; then DESTACK=\"--destackingOff\"; fi\nif [ \"{config.maltextract_downsamplingoff}\" = \"true\" ]; then DOWNSAM=\"--downSampOff\"; fi\nif [ \"{config.maltextract_duplicateremovaloff}\" = \"true\" ]; then DUPREMO=\"--dupRemOff\"; fi\nif [ \"{config.maltextract_matches}\" = \"true\" ]; then MATCHES=\"--matches\"; fi\nif [ \"{config.maltextract_megansummary}\" = \"true\" ]; then MEGSUM=\"--meganSummary\"; fi\nif [ \"{config.maltextract_topalignment}\" = \"true\" ]; then TOPALN=\"--useTopAlignment\"; fi\nif [ \"{config.single_stranded}\" = \"true\" ]; then SS=\"--singleStranded\"; fi\nNCBI=\"\"\nfor f in $(echo \"{config.maltextract_ncbifiles}\" | tr ',' ' '); do\n  NCBI=\"$NCBI $ROOT/$f\"\ndone\nmkdir -p results/maltextract\ncd results/maltextract\nMaltExtract -Xmx$(( {effective_memory_mb} / 1024 ))g -t \"$ROOT/{config.maltextract_taxon_list}\" -i $ROOT/results/metagenomic_classification/malt/*.rma6 -o results/ -r $NCBI -p {threads} -f {config.maltextract_filter} -a {config.maltextract_toppercent} --minPI {config.maltextract_percentidentity} $DESTACK $DOWNSAM $DUPREMO $MATCHES $MEGSUM $TOPALN $SS\npostprocessing.AMPS.r -r results/ -m {config.maltextract_filter} -t {threads} -n \"$ROOT/{config.maltextract_taxon_list}\" -j\n (declared template — no execution record)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "adapter_removal_cohort_S1",
+                "results/pre_ar_reads/S1_R1.fastq.gz",
+                "26.9 KiB",
+                "2026-12-18T18:55:17Z"
+              ],
+              [
+                "adapter_removal_cohort_S1",
+                "results/pre_ar_reads/S1_R2.fastq.gz",
+                "29.5 KiB",
+                "2026-12-18T18:55:17Z"
+              ],
+              [
+                "adapter_removal_cohort_S2",
+                "results/pre_ar_reads/S2_R1.fastq.gz",
+                "26.7 KiB",
+                "2026-12-18T18:55:17Z"
+              ],
+              [
+                "adapter_removal_cohort_S2",
+                "results/pre_ar_reads/S2_R2.fastq.gz",
+                "29.2 KiB",
+                "2026-12-18T18:55:17Z"
+              ],
+              [
+                "bwa_aln_cohort_S1",
+                "results/mapping_reads/S1_R1.fastq.gz",
+                "51.7 KiB",
+                "2026-12-18T18:55:44Z"
+              ],
+              [
+                "bwa_aln_cohort_S1",
+                "results/mapping_reads/S1_R2.fastq.gz",
+                "0 B",
+                "2026-12-18T18:55:44Z"
+              ],
+              [
+                "bwa_aln_cohort_S1",
+                "results/reference_genome/bwa_index/BWAIndex/reference.fa",
+                "2.5 KiB",
+                "2026-12-18T18:55:19Z"
+              ],
+              [
+                "bwa_aln_cohort_S2",
+                "results/mapping_reads/S2_R1.fastq.gz",
+                "51.6 KiB",
+                "2026-12-18T18:55:44Z"
+              ],
+              [
+                "bwa_aln_cohort_S2",
+                "results/mapping_reads/S2_R2.fastq.gz",
+                "0 B",
+                "2026-12-18T18:55:44Z"
+              ],
+              [
+                "bwa_aln_cohort_S2",
+                "results/reference_genome/bwa_index/BWAIndex/reference.fa",
+                "2.5 KiB",
+                "2026-12-18T18:55:19Z"
+              ],
+              [
+                "damageprofiler_cohort_S1",
+                "results/deduplication/S1/S1_rmdup.bam",
+                "13.0 KiB",
+                "2026-12-18T18:56:10Z"
+              ],
+              [
+                "damageprofiler_cohort_S1",
+                "results/reference_genome/fasta_index/reference.fa",
+                "2.5 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "damageprofiler_cohort_S1",
+                "results/reference_genome/fasta_index/reference.fa.fai",
+                "39 B",
+                "2026-12-18T18:55:07Z"
+              ],
+              [
+                "damageprofiler_cohort_S2",
+                "results/deduplication/S2/S2_rmdup.bam",
+                "11.9 KiB",
+                "2026-12-18T18:56:10Z"
+              ],
+              [
+                "damageprofiler_cohort_S2",
+                "results/reference_genome/fasta_index/reference.fa",
+                "2.5 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "damageprofiler_cohort_S2",
+                "results/reference_genome/fasta_index/reference.fa.fai",
+                "39 B",
+                "2026-12-18T18:55:07Z"
+              ],
+              [
+                "fastqc_after_clipping_cohort_S1",
+                "results/mapping_reads/S1_R1.fastq.gz",
+                "51.7 KiB",
+                "2026-12-18T18:55:44Z"
+              ],
+              [
+                "fastqc_after_clipping_cohort_S2",
+                "results/mapping_reads/S2_R1.fastq.gz",
+                "51.6 KiB",
+                "2026-12-18T18:55:44Z"
+              ],
+              [
+                "fastqc_cohort_S1",
+                "results/read_input/S1_R1.fastq.gz",
+                "26.9 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "fastqc_cohort_S1",
+                "results/read_input/S1_R2.fastq.gz",
+                "29.5 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "fastqc_cohort_S2",
+                "results/read_input/S2_R1.fastq.gz",
+                "26.7 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "fastqc_cohort_S2",
+                "results/read_input/S2_R2.fastq.gz",
+                "29.2 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "input_reads_raw_cohort_S1",
+                "test/fixtures/raw/S1_R1.fastq.gz",
+                "26.9 KiB",
+                "2026-12-12T17:01:01Z"
+              ],
+              [
+                "input_reads_raw_cohort_S1",
+                "test/fixtures/raw/S1_R2.fastq.gz",
+                "29.5 KiB",
+                "2026-12-12T17:01:01Z"
+              ],
+              [
+                "input_reads_raw_cohort_S2",
+                "test/fixtures/raw/S2_R1.fastq.gz",
+                "26.7 KiB",
+                "2026-12-12T17:01:01Z"
+              ],
+              [
+                "input_reads_raw_cohort_S2",
+                "test/fixtures/raw/S2_R2.fastq.gz",
+                "29.2 KiB",
+                "2026-12-12T17:01:01Z"
+              ],
+              [
+                "make_bwa_index",
+                "results/reference_genome/fasta_index/reference.fa",
+                "2.5 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "make_fasta_index",
+                "test/fixtures/reference/genome.fa",
+                "2.5 KiB",
+                "2026-12-12T17:01:01Z"
+              ],
+              [
+                "make_seq_dict",
+                "results/reference_genome/fasta_index/reference.fa",
+                "2.5 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "mapping_reads_ar_cohort_S1",
+                "results/adapterremoval/output/S1_R1_L0.pe.combined.fq.gz",
+                "51.7 KiB",
+                "2026-12-18T18:55:29Z"
+              ],
+              [
+                "mapping_reads_ar_cohort_S2",
+                "results/adapterremoval/output/S2_R1_L0.pe.combined.fq.gz",
+                "51.6 KiB",
+                "2026-12-18T18:55:28Z"
+              ],
+              [
+                "markduplicates_cohort_S1",
+                "results/mapping/bwa/S1_PE.mapped.bam",
+                "71.4 KiB",
+                "2026-12-18T18:55:58Z"
+              ],
+              [
+                "markduplicates_cohort_S2",
+                "results/mapping/bwa/S2_PE.mapped.bam",
+                "70.8 KiB",
+                "2026-12-18T18:55:58Z"
+              ],
+              [
+                "pre_ar_reads_input_cohort_S1",
+                "results/read_input/S1_R1.fastq.gz",
+                "26.9 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "pre_ar_reads_input_cohort_S1",
+                "results/read_input/S1_R2.fastq.gz",
+                "29.5 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "pre_ar_reads_input_cohort_S2",
+                "results/read_input/S2_R1.fastq.gz",
+                "26.7 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "pre_ar_reads_input_cohort_S2",
+                "results/read_input/S2_R2.fastq.gz",
+                "29.2 KiB",
+                "2026-12-18T18:55:06Z"
+              ],
+              [
+                "preseq_cohort_S1",
+                "results/mapping/bwa/S1_PE.mapped.bam",
+                "71.4 KiB",
+                "2026-12-18T18:55:58Z"
+              ],
+              [
+                "preseq_cohort_S2",
+                "results/mapping/bwa/S2_PE.mapped.bam",
+                "70.8 KiB",
+                "2026-12-18T18:55:58Z"
+              ],
+              [
+                "qualimap_cohort_S1",
+                "results/deduplication/S1/S1_rmdup.bam",
+                "13.0 KiB",
+                "2026-12-18T18:56:10Z"
+              ],
+              [
+                "qualimap_cohort_S2",
+                "results/deduplication/S2/S2_rmdup.bam",
+                "11.9 KiB",
+                "2026-12-18T18:56:10Z"
+              ],
+              [
+                "samtools_flagstat_cohort_S1",
+                "results/mapping/bwa/S1_PE.mapped.bam",
+                "71.4 KiB",
+                "2026-12-18T18:55:58Z"
+              ],
+              [
+                "samtools_flagstat_cohort_S2",
+                "results/mapping/bwa/S2_PE.mapped.bam",
+                "70.8 KiB",
+                "2026-12-18T18:55:58Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "system (74 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Metrics",
+      "id": "metrics",
+      "content": {
+        "type": "Text",
+        "text": "QC metrics parsed from tool output files in the working directory."
+      },
+      "subsections": [
+        {
+          "title": "Scan Notes",
+          "id": "metrics-scan-notes",
+          "content": {
+            "type": "Text",
+            "text": "1 file matched known tool patterns but failed to parse"
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "S1",
+          "S2"
+        ],
+        "rows": [
+          [
+            "adapter_removal",
+            "success",
+            "success"
+          ],
+          [
+            "bam_trim",
+            "-",
+            "-"
+          ],
+          [
+            "bcftools_stats",
+            "-",
+            "-"
+          ],
+          [
+            "bedtools_coverage",
+            "-",
+            "-"
+          ],
+          [
+            "bowtie2",
+            "-",
+            "-"
+          ],
+          [
+            "bwa_aln",
+            "success",
+            "success"
+          ],
+          [
+            "bwamem",
+            "-",
+            "-"
+          ],
+          [
+            "circulargenerator",
+            "-",
+            "-"
+          ],
+          [
+            "circularmapper",
+            "-",
+            "-"
+          ],
+          [
+            "convert_bam",
+            "-",
+            "-"
+          ],
+          [
+            "damageprofiler",
+            "success",
+            "success"
+          ],
+          [
+            "dedup",
+            "-",
+            "-"
+          ],
+          [
+            "dedup_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "dedup_passthrough",
+            "-",
+            "-"
+          ],
+          [
+            "dedup_passthrough_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "eigenstrat_snp_coverage",
+            "-",
+            "-"
+          ],
+          [
+            "endor_spy",
+            "-",
+            "-"
+          ],
+          [
+            "fastp",
+            "-",
+            "-"
+          ],
+          [
+            "fastqc",
+            "success",
+            "success"
+          ],
+          [
+            "fastqc_after_clipping",
+            "success",
+            "success"
+          ],
+          [
+            "genotyping_angsd",
+            "-",
+            "-"
+          ],
+          [
+            "genotyping_freebayes",
+            "-",
+            "-"
+          ],
+          [
+            "genotyping_hc",
+            "-",
+            "-"
+          ],
+          [
+            "genotyping_pileupcaller",
+            "-",
+            "-"
+          ],
+          [
+            "genotyping_ug",
+            "-",
+            "-"
+          ],
+          [
+            "genotyping_ug_rg",
+            "-",
+            "-"
+          ],
+          [
+            "hostremoval_input_fastq",
+            "-",
+            "-"
+          ],
+          [
+            "indexinputbam",
+            "-",
+            "-"
+          ],
+          [
+            "input_reads_convert",
+            "-",
+            "-"
+          ],
+          [
+            "input_reads_lanemerge",
+            "-",
+            "-"
+          ],
+          [
+            "input_reads_raw",
+            "success",
+            "success"
+          ],
+          [
+            "kraken",
+            "-",
+            "-"
+          ],
+          [
+            "kraken_merge",
+            "-",
+            "-"
+          ],
+          [
+            "kraken_parse",
+            "-",
+            "-"
+          ],
+          [
+            "lanemerge",
+            "-",
+            "-"
+          ],
+          [
+            "lanemerge_r2",
+            "-",
+            "-"
+          ],
+          [
+            "make_bt2_index",
+            "-",
+            "-"
+          ],
+          [
+            "make_bwa_index",
+            "-",
+            "-"
+          ],
+          [
+            "make_fasta_index",
+            "-",
+            "-"
+          ],
+          [
+            "make_seq_dict",
+            "-",
+            "-"
+          ],
+          [
+            "malt",
+            "-",
+            "-"
+          ],
+          [
+            "maltextract",
+            "-",
+            "-"
+          ],
+          [
+            "mapdamage_calculation",
+            "-",
+            "-"
+          ],
+          [
+            "mapdamage_rescaling",
+            "-",
+            "-"
+          ],
+          [
+            "mapping_reads_ar",
+            "success",
+            "success"
+          ],
+          [
+            "mapping_reads_postar",
+            "-",
+            "-"
+          ],
+          [
+            "mapping_reads_postar_noar",
+            "-",
+            "-"
+          ],
+          [
+            "mapping_reads_prear",
+            "-",
+            "-"
+          ],
+          [
+            "markduplicates",
+            "success",
+            "success"
+          ],
+          [
+            "markduplicates_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "mask_reference_for_pmdtools",
+            "-",
+            "-"
+          ],
+          [
+            "metagenomic_complexity_filter",
+            "-",
+            "-"
+          ],
+          [
+            "mtnucratio",
+            "-",
+            "-"
+          ],
+          [
+            "multiqc",
+            "-",
+            "-"
+          ],
+          [
+            "multivcfanalyzer",
+            "-",
+            "-"
+          ],
+          [
+            "nuclear_contamination",
+            "-",
+            "-"
+          ],
+          [
+            "picard_addorreplacereadgroups",
+            "-",
+            "-"
+          ],
+          [
+            "pmdtools",
+            "-",
+            "-"
+          ],
+          [
+            "post_ar_fastq_trimming",
+            "-",
+            "-"
+          ],
+          [
+            "post_ar_fastq_trimming_noar",
+            "-",
+            "-"
+          ],
+          [
+            "pre_ar_reads_fastp",
+            "-",
+            "-"
+          ],
+          [
+            "pre_ar_reads_input",
+            "success",
+            "success"
+          ],
+          [
+            "preseq",
+            "success",
+            "success"
+          ],
+          [
+            "preseq_dedup",
+            "-",
+            "-"
+          ],
+          [
+            "preseq_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "print_nuclear_contamination",
+            "-",
+            "-"
+          ],
+          [
+            "qualimap",
+            "success",
+            "success"
+          ],
+          [
+            "samtools_filter",
+            "-",
+            "-"
+          ],
+          [
+            "samtools_flagstat",
+            "success",
+            "success"
+          ],
+          [
+            "samtools_flagstat_after_filter",
+            "-",
+            "-"
+          ],
+          [
+            "sexdeterrmine",
+            "-",
+            "-"
+          ],
+          [
+            "sexdeterrmine_prep",
+            "-",
+            "-"
+          ],
+          [
+            "unzip_reference",
+            "-",
+            "-"
+          ],
+          [
+            "vcf2genome",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:a5e72047bbe47a74c52cbd8c9f078c2d157d3397366374d6045956258ace2a5a"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "3edc840e0f3380a9779861e2973a18ccd35d2515"
+          ],
+          [
+            "Env lock adapter_removal_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock adapter_removal_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bam_trim_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bam_trim_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bcftools_stats_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bcftools_stats_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bedtools_coverage_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bedtools_coverage_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bowtie2_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bowtie2_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bwa_aln_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bwa_aln_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bwamem_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock bwamem_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock circulargenerator",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock circularmapper_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock circularmapper_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock convert_bam_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock convert_bam_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock damageprofiler_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock damageprofiler_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock dedup_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock dedup_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock dedup_filtered_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock dedup_filtered_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock dedup_passthrough_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock dedup_passthrough_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock dedup_passthrough_filtered_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock dedup_passthrough_filtered_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock eigenstrat_snp_coverage",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock endor_spy_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock endor_spy_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock fastp_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock fastp_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock fastqc_after_clipping_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock fastqc_after_clipping_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock fastqc_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock fastqc_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_angsd_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_angsd_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_freebayes_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_freebayes_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_hc_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_hc_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_pileupcaller",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_ug_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_ug_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_ug_rg_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock genotyping_ug_rg_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock hostremoval_input_fastq_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock hostremoval_input_fastq_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock indexinputbam_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock indexinputbam_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock input_reads_convert_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock input_reads_convert_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock input_reads_lanemerge_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock input_reads_lanemerge_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock input_reads_raw_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock input_reads_raw_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock kraken_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock kraken_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock kraken_merge",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock kraken_parse_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock kraken_parse_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock lanemerge_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock lanemerge_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock lanemerge_r2_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock lanemerge_r2_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock make_bt2_index",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock make_bwa_index",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock make_fasta_index",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock make_seq_dict",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock malt",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock maltextract",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapdamage_calculation_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapdamage_calculation_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapdamage_rescaling_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapdamage_rescaling_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapping_reads_ar_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapping_reads_ar_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapping_reads_postar_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapping_reads_postar_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapping_reads_postar_noar_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapping_reads_postar_noar_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapping_reads_prear_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mapping_reads_prear_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock markduplicates_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock markduplicates_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock markduplicates_filtered_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock markduplicates_filtered_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mask_reference_for_pmdtools",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock metagenomic_complexity_filter_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock metagenomic_complexity_filter_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mtnucratio_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock mtnucratio_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock multiqc",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock multivcfanalyzer",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock nuclear_contamination_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock nuclear_contamination_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock picard_addorreplacereadgroups_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock picard_addorreplacereadgroups_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock pmdtools_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock pmdtools_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock post_ar_fastq_trimming_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock post_ar_fastq_trimming_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock post_ar_fastq_trimming_noar_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock post_ar_fastq_trimming_noar_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock pre_ar_reads_fastp_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock pre_ar_reads_fastp_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock pre_ar_reads_input_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock pre_ar_reads_input_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock preseq_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock preseq_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock preseq_dedup_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock preseq_dedup_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock preseq_filtered_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock preseq_filtered_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock print_nuclear_contamination_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock print_nuclear_contamination_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock qualimap_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock qualimap_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock samtools_filter_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock samtools_filter_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock samtools_flagstat_after_filter_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock samtools_flagstat_after_filter_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock samtools_flagstat_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock samtools_flagstat_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock sexdeterrmine_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock sexdeterrmine_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock sexdeterrmine_prep",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock unzip_reference",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock vcf2genome_cohort_S1",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Env lock vcf2genome_cohort_S2",
+            "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "make_fasta_index",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "make_seq_dict",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=8192M"
+          ],
+          [
+            "make_bwa_index",
+            "shell",
+            "1",
+            "6",
+            "system",
+            "t=1 m=8192M"
+          ],
+          [
+            "input_reads_raw",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "input_reads_lanemerge",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "input_reads_convert",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "fastqc",
+            "shell",
+            "2",
+            "4",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "fastp",
+            "shell",
+            "2",
+            "3",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "pre_ar_reads_fastp",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "pre_ar_reads_input",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "lanemerge",
+            "shell",
+            "0",
+            "1",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "lanemerge_r2",
+            "shell",
+            "0",
+            "1",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "adapter_removal",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "mapping_reads_ar",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "mapping_reads_postar",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "mapping_reads_prear",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "mapping_reads_postar_noar",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "fastqc_after_clipping",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "bwa_aln",
+            "shell",
+            "3",
+            "2",
+            "system",
+            "t=4 m=8G"
+          ],
+          [
+            "samtools_flagstat",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "markduplicates",
+            "shell",
+            "1",
+            "3",
+            "system",
+            "t=2 m=4096M"
+          ],
+          [
+            "markduplicates_filtered",
+            "shell",
+            "1",
+            "3",
+            "system",
+            "t=2 m=4096M"
+          ],
+          [
+            "dedup",
+            "shell",
+            "1",
+            "4",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "dedup_filtered",
+            "shell",
+            "1",
+            "4",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "dedup_passthrough",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "dedup_passthrough_filtered",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "preseq",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "preseq_filtered",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "preseq_dedup",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1G"
+          ],
+          [
+            "damageprofiler",
+            "shell",
+            "3",
+            "7",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "qualimap",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "genotyping_pileupcaller",
+            "shell",
+            "2",
+            "3",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "eigenstrat_snp_coverage",
+            "shell",
+            "3",
+            "2",
+            "system",
+            "t=1 m=7G"
+          ],
+          [
+            "multiqc",
+            "shell",
+            "0",
+            "3",
+            "system",
+            "t=1 m=8G"
+          ],
+          [
+            "unzip_reference",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "bwamem",
+            "shell",
+            "3",
+            "2",
+            "system",
+            "t=4 m=4G"
+          ],
+          [
+            "make_bt2_index",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=2 m=8G"
+          ],
+          [
+            "bowtie2",
+            "shell",
+            "3",
+            "2",
+            "system",
+            "t=4 m=4G"
+          ],
+          [
+            "circulargenerator",
+            "shell",
+            "1",
+            "8",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "circularmapper",
+            "shell",
+            "5",
+            "2",
+            "system",
+            "t=4 m=4G"
+          ],
+          [
+            "convert_bam",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "indexinputbam",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "hostremoval_input_fastq",
+            "shell",
+            "3",
+            "2",
+            "system",
+            "t=4 m=4G"
+          ],
+          [
+            "samtools_filter",
+            "shell",
+            "1",
+            "3",
+            "system",
+            "t=4 m=4G"
+          ],
+          [
+            "samtools_flagstat_after_filter",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "endor_spy",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "bedtools_coverage",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "post_ar_fastq_trimming",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "post_ar_fastq_trimming_noar",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "bam_trim",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "picard_addorreplacereadgroups",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "genotyping_ug",
+            "shell",
+            "2",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "genotyping_ug_rg",
+            "shell",
+            "2",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "genotyping_hc",
+            "shell",
+            "2",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "genotyping_freebayes",
+            "shell",
+            "3",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "genotyping_angsd",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "bcftools_stats",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "vcf2genome",
+            "shell",
+            "1",
+            "3",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "multivcfanalyzer",
+            "shell",
+            "0",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "sexdeterrmine_prep",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "sexdeterrmine",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "mtnucratio",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "nuclear_contamination",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "print_nuclear_contamination",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "mapdamage_calculation",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "mapdamage_rescaling",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "mask_reference_for_pmdtools",
+            "shell",
+            "2",
+            "1",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "pmdtools",
+            "shell",
+            "1",
+            "3",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "metagenomic_complexity_filter",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "kraken",
+            "shell",
+            "1",
+            "3",
+            "system",
+            "t=4 m=8G"
+          ],
+          [
+            "kraken_parse",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "kraken_merge",
+            "shell",
+            "0",
+            "2",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "malt",
+            "shell",
+            "0",
+            "1",
+            "system",
+            "t=2 m=4G"
+          ],
+          [
+            "maltextract",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=4 m=8G"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "make_fasta_index",
+            "oxo-flow-eager:make_fasta_index",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "make_seq_dict",
+            "oxo-flow-eager:make_seq_dict",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "make_bwa_index",
+            "oxo-flow-eager:make_bwa_index",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "input_reads_raw",
+            "oxo-flow-eager:input_reads_raw",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "input_reads_lanemerge",
+            "oxo-flow-eager:input_reads_lanemerge",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "input_reads_convert",
+            "oxo-flow-eager:input_reads_convert",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "fastqc",
+            "oxo-flow-eager:fastqc",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "fastp",
+            "oxo-flow-eager:fastp",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "pre_ar_reads_fastp",
+            "oxo-flow-eager:pre_ar_reads_fastp",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "pre_ar_reads_input",
+            "oxo-flow-eager:pre_ar_reads_input",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "lanemerge",
+            "oxo-flow-eager:lanemerge",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "lanemerge_r2",
+            "oxo-flow-eager:lanemerge_r2",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "adapter_removal",
+            "oxo-flow-eager:adapter_removal",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "mapping_reads_ar",
+            "oxo-flow-eager:mapping_reads_ar",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "mapping_reads_postar",
+            "oxo-flow-eager:mapping_reads_postar",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "mapping_reads_prear",
+            "oxo-flow-eager:mapping_reads_prear",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "mapping_reads_postar_noar",
+            "oxo-flow-eager:mapping_reads_postar_noar",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "fastqc_after_clipping",
+            "oxo-flow-eager:fastqc_after_clipping",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "bwa_aln",
+            "oxo-flow-eager:bwa_aln",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "samtools_flagstat",
+            "oxo-flow-eager:samtools_flagstat",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "markduplicates",
+            "oxo-flow-eager:markduplicates",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "markduplicates_filtered",
+            "oxo-flow-eager:markduplicates_filtered",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "dedup",
+            "oxo-flow-eager:dedup",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "dedup_filtered",
+            "oxo-flow-eager:dedup_filtered",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "dedup_passthrough",
+            "oxo-flow-eager:dedup_passthrough",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "dedup_passthrough_filtered",
+            "oxo-flow-eager:dedup_passthrough_filtered",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "preseq",
+            "oxo-flow-eager:preseq",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "preseq_filtered",
+            "oxo-flow-eager:preseq_filtered",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "preseq_dedup",
+            "oxo-flow-eager:preseq_dedup",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "damageprofiler",
+            "oxo-flow-eager:damageprofiler",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "qualimap",
+            "oxo-flow-eager:qualimap",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "genotyping_pileupcaller",
+            "oxo-flow-eager:genotyping_pileupcaller",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "eigenstrat_snp_coverage",
+            "oxo-flow-eager:eigenstrat_snp_coverage",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "multiqc",
+            "oxo-flow-eager:multiqc",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "unzip_reference",
+            "oxo-flow-eager:unzip_reference",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "bwamem",
+            "oxo-flow-eager:bwamem",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "make_bt2_index",
+            "oxo-flow-eager:make_bt2_index",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "bowtie2",
+            "oxo-flow-eager:bowtie2",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "circulargenerator",
+            "oxo-flow-eager:circulargenerator",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "circularmapper",
+            "oxo-flow-eager:circularmapper",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "convert_bam",
+            "oxo-flow-eager:convert_bam",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "indexinputbam",
+            "oxo-flow-eager:indexinputbam",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "hostremoval_input_fastq",
+            "oxo-flow-eager:hostremoval_input_fastq",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "samtools_filter",
+            "oxo-flow-eager:samtools_filter",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "samtools_flagstat_after_filter",
+            "oxo-flow-eager:samtools_flagstat_after_filter",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "endor_spy",
+            "oxo-flow-eager:endor_spy",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "bedtools_coverage",
+            "oxo-flow-eager:bedtools_coverage",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "post_ar_fastq_trimming",
+            "oxo-flow-eager:post_ar_fastq_trimming",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "post_ar_fastq_trimming_noar",
+            "oxo-flow-eager:post_ar_fastq_trimming_noar",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "bam_trim",
+            "oxo-flow-eager:bam_trim",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "picard_addorreplacereadgroups",
+            "oxo-flow-eager:picard_addorreplacereadgroups",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "genotyping_ug",
+            "oxo-flow-eager:genotyping_ug",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "genotyping_ug_rg",
+            "oxo-flow-eager:genotyping_ug_rg",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "genotyping_hc",
+            "oxo-flow-eager:genotyping_hc",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "genotyping_freebayes",
+            "oxo-flow-eager:genotyping_freebayes",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "genotyping_angsd",
+            "oxo-flow-eager:genotyping_angsd",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "bcftools_stats",
+            "oxo-flow-eager:bcftools_stats",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "vcf2genome",
+            "oxo-flow-eager:vcf2genome",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "multivcfanalyzer",
+            "oxo-flow-eager:multivcfanalyzer",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "sexdeterrmine_prep",
+            "oxo-flow-eager:sexdeterrmine_prep",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "sexdeterrmine",
+            "oxo-flow-eager:sexdeterrmine",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "mtnucratio",
+            "oxo-flow-eager:mtnucratio",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "nuclear_contamination",
+            "oxo-flow-eager:nuclear_contamination",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "print_nuclear_contamination",
+            "oxo-flow-eager:print_nuclear_contamination",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "mapdamage_calculation",
+            "oxo-flow-eager:mapdamage_calculation",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "mapdamage_rescaling",
+            "oxo-flow-eager:mapdamage_rescaling",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "mask_reference_for_pmdtools",
+            "oxo-flow-eager:mask_reference_for_pmdtools",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "pmdtools",
+            "oxo-flow-eager:pmdtools",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "metagenomic_complexity_filter",
+            "oxo-flow-eager:metagenomic_complexity_filter",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "kraken",
+            "oxo-flow-eager:kraken",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "kraken_parse",
+            "oxo-flow-eager:kraken_parse",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "kraken_merge",
+            "oxo-flow-eager:kraken_merge",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "malt",
+            "oxo-flow-eager:malt",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ],
+          [
+            "maltextract",
+            "oxo-flow-eager:maltextract",
+            "conda",
+            "conda_file=envs/eager.yaml, conda_file_sha256=sha256:1006c909847fc60b4cfa35b8d3778280506e76cdbcf90c80461377450c100d72, conda_env=eager",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Aggregate Metrics",
+      "id": "aggregate-metrics",
+      "content": {
+        "type": "Text",
+        "text": "Cross-tool sample matrix and custom content from the working directory."
+      },
+      "subsections": [
+        {
+          "title": "Scan Notes",
+          "id": "aggregate-scan-notes",
+          "content": {
+            "type": "Text",
+            "text": "1 file matched known tool patterns but failed to parse"
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "3edc840e0f3380a9779861e2973a18ccd35d2515"
+}
