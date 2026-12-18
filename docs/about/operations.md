@@ -335,14 +335,19 @@ must be updated or deleted deliberately.
 
 Converted environments may use repo-local installers that fetch large pinned
 upstream artifacts at env-build time. Stage those caches host-side without
-committing them: configure `OXO_DV_ARTIFACT_CACHE` and/or
-`OXO_PEPPER_ARTIFACT_CACHE` in `etc/host.env` (pointing under
-`$BENCH_HOME/var/...`), populate with checksum-verified files, and let
-`env-prebuild` build from them. Paid/internal mirror endpoints are host-only
-configuration: never put them in a workflow repo, site page, commit, chat, or
-public log; public documentation cites only public upstream URLs. Env specs
-that use repo-local helpers embed a helper-bundle hash so helper edits change
-the content-addressed env key and trigger a rebuild.
+committing them: add explicit `export` lines in `etc/host.env` — e.g.
+`export OXO_DV_ARTIFACT_CACHE=$BENCH_HOME/var/dv-cache` and/or
+`export OXO_PEPPER_ARTIFACT_CACHE=$BENCH_HOME/var/pepper-cache` — pointing
+under `$BENCH_HOME/var/...`. `env-prebuild.sh` sources `host.env` without
+`set -a`, so plain assignments are not inherited by the `conda`/`pip`
+children and the installer would silently see no cache. Populate the cache
+with checksum-verified files and let `env-prebuild` build from them.
+Paid/internal mirror endpoints are host-only configuration: never put them in
+a workflow repo, site page, commit, chat, or public log; public documentation
+cites only public upstream URLs. Env specs that use repo-local helpers embed
+a helper-bundle hash so helper edits change the content-addressed env key and
+trigger a rebuild (the spec's embedded hash must be updated; tests fail on a
+stale hash).
 
 ### Per-repo launch args, env allowlists and prelaunch hook
 

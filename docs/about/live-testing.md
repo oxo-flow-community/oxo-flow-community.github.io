@@ -141,8 +141,9 @@ or stubbed tool at the boundary when real data/runtime is unavailable — and
 must assert real outputs/exit behavior, not merely plan rendering. Clearly
 separate what was executed from what was only statically inspected; a branch
 that cannot be executed is an explicit blocker/boundary, not a silent pass.
-Gated branches are rated below live-verified until evidence covers them — see
-the [curation ladder](curation.md).
+Gated branches remain rated below live-verified until evidence covers them,
+even when their separate executed tests pass — see the
+[curation ladder](curation.md).
 
 ## Branch-complete testing
 

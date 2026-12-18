@@ -580,7 +580,10 @@ forbidden — in container tags and in conda pins.**
    port time for the container, e.g. `quay.io/biocontainers/<tool>:latest`,
    and **mark it in the fidelity table** with the exact tag resolution date
    and the version observed. The reviewer (Definition of Done §14) must be
-   able to see every unpinned-by-upstream tool at a glance.
+   able to see every unpinned-by-upstream tool at a glance. When replacing a
+   container pin with conda/pixi, follow the full conversion rule (§2.6) —
+   wrapper-only packages that omit binaries/models are not an acceptable
+   equivalent.
 6. **Inferring versions from tool output is forbidden.** If the upstream
    does not declare a version anywhere, the port records "upstream does not
    pin" in the fidelity table and applies rule 5.

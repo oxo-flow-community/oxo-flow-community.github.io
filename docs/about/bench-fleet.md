@@ -65,7 +65,7 @@ charter: what it must do, the rules it operates under, and how to run it.
     audited for scientific accuracy, stability/reliability, professional
     logic, and result accuracy/stability; every verified finding is fixed,
     tested (including gated branches), independently re-reviewed by a fresh
-    non-author, and tested again before closure.
+    non-author, and re-tested before closure.
 
 ## The loop
 
@@ -107,8 +107,8 @@ at the layer it belongs to:
 | Shared scratch race | per-rule/per-sample `mktemp -d` scratch with staging into declared outputs | oxo-flow-chipseq #19, oxo-flow-methylseq #19, oxo-flow-rnaseq #37 |
 | Scheduler contention | lower default memory + update per-repo scheduler profiles; retry no-verdict runs | engine 0.36.0 wave, 2026-12-16 |
 | Wrapper-only package / hidden deps | repo-local installer from pinned upstream artifacts (checksums verified), full closure pins, real entry points probed | oxo-flow-snparcher #38, oxo-flow-nanoseq #22 |
-| Fake-green / stale-output branch | fail-closed strict shells, clear stale outputs, execute every gated branch with failure/rerun injection tests | audit fixes, 2026-12-18 |
-| Unpinned transitive closure | pin conda/PyPI closure + immutable commits; content hash changes with spec | audit fixes, 2026-12-18 |
+| Fake-green / stale-output branch | fail-closed strict shells, clear stale outputs, execute every gated branch with failure/rerun injection tests | live-audit wave, 2026-12-18 |
+| Unpinned transitive closure | pin conda/PyPI closure + immutable commits; content hash changes with spec | live-audit wave, 2026-12-18 |
 
 **Conversion bar (2026-12):** a container→conda/pixi migration is complete
 only when every rule and gated/optional branch has a real pinned environment

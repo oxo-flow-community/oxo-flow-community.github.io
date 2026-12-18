@@ -55,11 +55,11 @@ reviewed fixes.
    compute until fixed.
 9. **Downloads/installs**: necessary data and tools are allowed; stage them
    under `BENCH_HOME` (`refdata/<repo>/`, tools in `BENCH_HOME/pixi`,
-   host-side artifact caches in `etc/host.env` etc.). Never commit staged
-   references into workflow repos. Host-side paid/internal mirrors and cache
-   endpoints stay host-side only: never write them into a workflow repo,
-   site page, commit, or public log; public docs cite only public upstream
-   URLs.
+   host-side artifact caches under `$BENCH_HOME/var/` configured by `export`
+   lines in `etc/host.env`). Never commit staged references into workflow
+   repos. Host-side paid/internal mirrors and cache endpoints stay host-side
+   only: never write them into a workflow repo, site page, commit, or public
+   log; public docs cite only public upstream URLs.
 10. **Working hours**: the *cluster* runs 24/7; the *agent's own* heavy work
     (subagent dispatches, probing) happens only in off-peak model pricing
     windows (Beijing time: weekdays 09–12 and 14–18 are peak; evenings,
@@ -74,7 +74,8 @@ reviewed fixes.
     checksum/version-pinned upstream artifacts; a wrapper-only package or
     silently missing binary/model is not a conversion. Content-address
     environments and embed a helper-bundle hash in the env spec so helper
-    edits invalidate the env key. If the bench host cannot satisfy an upstream
+    edits invalidate the env key (the spec's embedded hash must be updated;
+    tests fail on a stale hash). If the bench host cannot satisfy an upstream
     runtime constraint (e.g. glibc >= 2.34), fail fast, document the boundary
     honestly, and never count it as verified.
 14. **Branch-complete testing**: every logic path and branch, including
@@ -258,8 +259,8 @@ without an independent review.
     tests with minimal fixtures/stubs, and add numeric assertions for
     scientific outputs (e.g. odds ratios, variant retention, sample columns).
 18. **A default-path green can hide fake-green optional paths**: convert
-    errors-empty-output into nonzero fail-closed behavior, exercise every
-    gated branch with deterministic fixtures, and require an independent
+    error-to-empty-output behavior into nonzero fail-closed behavior, exercise
+    every gated branch with deterministic fixtures, and require an independent
     reviewer to verify the executed test matrix before merge.
 
 ## 7. Local checks before pushing (site changes)
