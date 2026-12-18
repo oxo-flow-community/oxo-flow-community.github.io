@@ -331,6 +331,19 @@ than the shared `BENCH_SLURM_DEFAULT_MEM`. Because `ensure_slurm_profile`
 only writes absent files, such an exception survives host.env changes and
 must be updated or deleted deliberately.
 
+### Host-side artifact caches and mirrors
+
+Converted environments may use repo-local installers that fetch large pinned
+upstream artifacts at env-build time. Stage those caches host-side without
+committing them: configure `OXO_DV_ARTIFACT_CACHE` and/or
+`OXO_PEPPER_ARTIFACT_CACHE` in `etc/host.env` (pointing under
+`$BENCH_HOME/var/...`), populate with checksum-verified files, and let
+`env-prebuild` build from them. Paid/internal mirror endpoints are host-only
+configuration: never put them in a workflow repo, site page, commit, chat, or
+public log; public documentation cites only public upstream URLs. Env specs
+that use repo-local helpers embed a helper-bundle hash so helper edits change
+the content-addressed env key and trigger a rebuild.
+
 ### Per-repo launch args, env allowlists and prelaunch hook
 
 Three optional operator-side files under `etc/profiles/` customize one repo

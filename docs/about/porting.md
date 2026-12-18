@@ -329,6 +329,17 @@ execute as
 `docker run --rm --user $(id -u):$(id -g) -v .:. -w . <image> sh -c '<shell>'`
 — the workdir is bind-mounted, the command runs as the invoking user [V].
 
+**Full conversion rule (2026-12):** replacing containers with conda/pixi must
+cover every rule and gated/optional branch — never default-path-only. Each env
+must provide the real tool/command a rule invokes; wrapper-only bioconda
+packages that omit binaries/models are not acceptable. Use pinned upstream
+packages or a repo-local installer that verifies size/checksum/version-pinned
+artifacts, pins the full Python/conda closure, and embeds a helper-bundle hash
+in the spec so helper edits invalidate the content-addressed env key. Exercise
+each converted/gated branch with a minimal fixture or boundary stub and fail
+fast on host runtime boundaries (e.g. glibc) instead of reporting a silent
+pass.
+
 ### 2.6.1 Conda env file (envs/*.yaml)
 
 ```yaml
@@ -544,8 +555,6 @@ script rules** [V, workflow #23]:
 
 ## 5. Version pinning policy
 
-## 5. Version pinning policy
-
 **Every tool that ships in a port must carry an exact version. `latest` is
 forbidden — in container tags and in conda pins.**
 
@@ -575,6 +584,12 @@ forbidden — in container tags and in conda pins.**
 6. **Inferring versions from tool output is forbidden.** If the upstream
    does not declare a version anywhere, the port records "upstream does not
    pin" in the fidelity table and applies rule 5.
+7. **Pin the full closure, not just top-level names.** Pin transitive conda/PyPI
+   dependencies that would otherwise resolve latest and replace mutable git
+   tags/branches with immutable commits; verify solver output and package
+   contents/entry points. Upstream prebuilt binaries/models fetched at env-build
+   time must be pinned by generation/version + size + checksum and the
+   installer must fail closed.
 
 ---
 
@@ -682,6 +697,14 @@ Requirements: `set -euo pipefail`; exit non-zero on any failure; run
 workflow is sample-scoped), and a `debug` assertion that no literal
 `{sample}`/`{config.` placeholders survive expansion. Local runs use
 `OXO=/path/to/oxo-flow`.
+
+**Branch-complete tests (2026-12):** `test/run.sh` must also exercise every
+gated/optional branch with the gate enabled. Use minimal deterministic fixtures
+and/or stubbed tools at the external-tool boundary when real data/runtime is
+unavailable, and assert real outputs/exit behavior (including failure-injection
+and rerun/stale-output cases), not just plan rendering. State in the PR exactly
+which branches were executed vs statically inspected; a default-path-only green
+is not a full validation.
 
 ### 7.4 Iterate-to-green instructions
 

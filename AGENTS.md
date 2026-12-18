@@ -22,7 +22,10 @@ reviewed fixes.
    the registry is the inventory.
 2. **Honest verdicts**: a live test is a complete run of the workflow's full
    computation on real (simulated, tiny, deterministic) data. Cached
-   "up-to-date" greens do not count; force re-runs with `--rerun`.
+   "up-to-date" greens do not count; force re-runs with `--rerun`. A default
+   path green is necessary but not sufficient: every logic branch, including
+   default-off/gated branches, must also have executed tests when enabled
+   (directive 14).
 3. **Cadence**: a repo or engine change triggers a run immediately; with no
    changes, re-verify at most once per month (configurable). Implemented in
    `scripts/bench-host/autolaunch.sh`: a repo is (re)launched when it has
@@ -36,7 +39,9 @@ reviewed fixes.
    causes are public on `/status/` (heartbeat v2, every 5 minutes).
 5. **Review protocol**: every PR is audited by a fresh **non-author**
    subagent against the GitHub remote before merge. A review that returns
-   `No` blocks the merge until fixed and re-reviewed.
+   `No` blocks the merge until fixed and re-reviewed. Reviewers verify the
+   branch/runtime test evidence (not just dry-run or default-path results)
+   and that claimed executed tests actually exercise the fixed logic.
 6. **Merge policy**: catalog workflow repos may be auto-merged after a
    passing independent review — **except `WangLabCSU/oxo-flow-venus`,
    which is PR-only and merged by a human**.
@@ -49,8 +54,12 @@ reviewed fixes.
    they never contend with research workloads; parked repos stop consuming
    compute until fixed.
 9. **Downloads/installs**: necessary data and tools are allowed; stage them
-   under `BENCH_HOME` (`refdata/<repo>/`, tools in `BENCH_HOME/pixi` etc.).
-   Never commit staged references into workflow repos.
+   under `BENCH_HOME` (`refdata/<repo>/`, tools in `BENCH_HOME/pixi`,
+   host-side artifact caches in `etc/host.env` etc.). Never commit staged
+   references into workflow repos. Host-side paid/internal mirrors and cache
+   endpoints stay host-side only: never write them into a workflow repo,
+   site page, commit, or public log; public docs cite only public upstream
+   URLs.
 10. **Working hours**: the *cluster* runs 24/7; the *agent's own* heavy work
     (subagent dispatches, probing) happens only in off-peak model pricing
     windows (Beijing time: weekdays 09–12 and 14–18 are peak; evenings,
@@ -59,6 +68,28 @@ reviewed fixes.
 12. **No secrets**: never put tokens, licenses, or credentials in chat,
     commits, workflow files, or repo files. Host-side secret files stay
     host-side with `0600`.
+13. **Full container conversion**: converting a workflow from docker/singularity
+    to conda/pixi must cover every rule and gated branch, not just the default
+    path. Use real pinned packages or repo-local installers that fetch
+    checksum/version-pinned upstream artifacts; a wrapper-only package or
+    silently missing binary/model is not a conversion. Content-address
+    environments and embed a helper-bundle hash in the env spec so helper
+    edits invalidate the env key. If the bench host cannot satisfy an upstream
+    runtime constraint (e.g. glibc >= 2.34), fail fast, document the boundary
+    honestly, and never count it as verified.
+14. **Branch-complete testing**: every logic path and branch, including
+    default-off/gated flags, must be executed and pass before a repository is
+    considered verified. When upstream data/runtime is unavailable, use
+    minimal deterministic fixtures or stubbed tools to execute the branch, and
+    state exactly what was executed vs only statically inspected. Include
+    failure/rerun injection and numeric output assertions so a technically
+    green but scientifically wrong path cannot pass.
+15. **Scientific audit loop**: live-passed repositories are audited
+    independently for scientific accuracy, stability/reliability, professional
+    logic, and result accuracy/stability. Every verified finding must be
+    fixed, tested (with gated branches exercised when enabled), and
+    re-reviewed by a fresh non-author subagent before closure; correctness,
+    reproducibility, or honest-test defects are never waived as "just nits".
 
 ## 3. Architecture map
 
@@ -140,11 +171,15 @@ Diagnose from the **last-run window only** (logs accumulate history and lie):
 | Masked shell failure | tool works by hand but the rule fails opaquely; `touch`/`tee`/`\|\| true` hides the status | strict `set -euo pipefail` + fail-closed validation; real tool probe before/after (sarek #30/#31, atacseq #14/#15, circrna #16) |
 | Shared scratch race | intermittent wrong/missing output across parallel instances | per-rule/per-sample `mktemp -d` under `${TMPDIR:-/tmp}` + trap; never write beside inputs (chipseq #19, methylseq #19, rnaseq #37) |
 | Scheduler contention | jobs pending `(Priority)` with the old default memory | lower default mem + update per-repo `profiles/bench-slurm.toml`; cancel own pending jobs; drainer retries no-verdict runs |
+| Wrapper-only conda package / hidden deps | bioconda package installs wrappers but omits binaries/models or runtime deps | repo-local installer from pinned upstream release artifacts (checksum/size verified); pin full closure; verify real entry points (snparcher #38, nanoseq #22) |
+| Fake-green / stale-output branch | `\|\| true`, trailing `touch`/`mv`, empty placeholder output, or stale files after `--rerun` | strict `set -euo pipefail` + fail-closed output checks; clear rule-scoped outputs; add failure-injection + rerun tests; execute every gated branch |
+| Unpinned transitive closure | spec claims pinned but solver/pip pulls unpinned deps or mutable git tags | pin full conda/PyPI closure and immutable commits; audit solver/package lists; let spec hash change |
 
-Every fix PR: quote the bench error, state the root cause, show
-before/after engine validation (validate + dry-run in a UNIQUE staging dir
-on the host), and end with the Generated-with line. Never merge without an
-independent review.
+Every fix PR: quote the bench error (or audit finding), state the root cause,
+show before/after engine validation (validate + dry-run in a UNIQUE staging dir
+on the host) plus executed branch tests (or clearly labeled minimal-fixture/stub
+tests) and their evidence, and end with the Generated-with line. Never merge
+without an independent review.
 
 ## 6. Lessons learned (hard-won — do not relearn these)
 
@@ -211,6 +246,21 @@ independent review.
 15. **Pins must be immutable**: unpinned VCS pip installs drift between
     environment builds; pin commits/tags, let the content hash change, and
     document every override; never alias a hashed env to a plain name.
+16. **Conversion done means every rule, including gated branches**: a
+    default-path conversion can leave optional/gated branches on an
+    unavailable backend. Sweep every rule file for residual container
+    directives and verify each converted environment contains the real tool
+    and command the rule invokes.
+17. **Solve success is not tool presence, and green is not correctness**:
+    wrapper-only bioconda packages, an unpinned library steering the solver
+    to the wrong interpreter, or a placeholder success can pass validate,
+    dry-run, and CI. Inspect package contents/entry points, execute branch
+    tests with minimal fixtures/stubs, and add numeric assertions for
+    scientific outputs (e.g. odds ratios, variant retention, sample columns).
+18. **A default-path green can hide fake-green optional paths**: convert
+    errors-empty-output into nonzero fail-closed behavior, exercise every
+    gated branch with deterministic fixtures, and require an independent
+    reviewer to verify the executed test matrix before merge.
 
 ## 7. Local checks before pushing (site changes)
 

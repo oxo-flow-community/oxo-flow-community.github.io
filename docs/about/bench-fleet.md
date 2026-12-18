@@ -24,7 +24,9 @@ charter: what it must do, the rules it operates under, and how to run it.
    checkpoint or partial outputs cannot yield a cached green). Each workflow
    page's **Live-test profile** discloses the configuration that run exercised
    — fixture/profile overrides and branches gated off — so the badge never
-   claims more than the evidence covered.
+   claims more than the evidence covered. A live verdict proves only the
+   executed configuration; branch-complete validation additionally requires
+   executed tests for every gated/optional branch when it is enabled.
 3. **Cadence**: a repo or engine change triggers a run immediately; with no
    changes, a full re-verification at most once per month (configurable).
    The drainer (`scripts/bench-host/autolaunch.sh`) enforces this: a repo is
@@ -50,6 +52,20 @@ charter: what it must do, the rules it operates under, and how to run it.
    touches only its own crontab block; environment solves are
    single-instanced so they never contend with research workloads; parked
    repos stop consuming compute until their fix lands.
+9. **Full conversion and branch-complete verification**: replacing
+   docker/singularity with conda/pixi covers every rule and gated branch —
+   never default-path-only — with real pinned packages or checksum-verified
+   repo-local installers (wrapper-only packages do not count). Every logic
+   branch, including default-off/gated branches, must have executed tests
+   when enabled (deterministic minimal fixtures/stubs allowed, with executed
+   vs static explicitly labeled); numeric output, rerun, and failure-injection
+   checks are required. Host runtime boundaries (e.g. glibc >= 2.34) fail
+   fast and are documented honestly.
+10. **Scientific audit loop**: live-passed repositories are independently
+    audited for scientific accuracy, stability/reliability, professional
+    logic, and result accuracy/stability; every verified finding is fixed,
+    tested (including gated branches), independently re-reviewed by a fresh
+    non-author, and tested again before closure.
 
 ## The loop
 
@@ -90,9 +106,20 @@ at the layer it belongs to:
 | Masked shell failure | strict `set -euo pipefail` + fail-closed validation | oxo-flow-sarek #30/#31, oxo-flow-atacseq #14/#15, oxo-flow-circrna #16 |
 | Shared scratch race | per-rule/per-sample `mktemp -d` scratch with staging into declared outputs | oxo-flow-chipseq #19, oxo-flow-methylseq #19, oxo-flow-rnaseq #37 |
 | Scheduler contention | lower default memory + update per-repo scheduler profiles; retry no-verdict runs | engine 0.36.0 wave, 2026-12-16 |
+| Wrapper-only package / hidden deps | repo-local installer from pinned upstream artifacts (checksums verified), full closure pins, real entry points probed | oxo-flow-snparcher #38, oxo-flow-nanoseq #22 |
+| Fake-green / stale-output branch | fail-closed strict shells, clear stale outputs, execute every gated branch with failure/rerun injection tests | audit fixes, 2026-12-18 |
+| Unpinned transitive closure | pin conda/PyPI closure + immutable commits; content hash changes with spec | audit fixes, 2026-12-18 |
 
-Fix PRs carry the bench error they fix, the root cause, and before/after
-engine validation. After merge, the hourly sync carries the fix into the
+**Conversion bar (2026-12):** a container→conda/pixi migration is complete
+only when every rule and gated/optional branch has a real pinned environment
+(no residual container directives, no wrapper-only packages), helper edits
+invalidate the content-addressed env key (embedded helper-bundle hash), and
+each branch is exercised by executed tests when enabled. Solve success and
+dry-run alone are not evidence of a working tool or correct scientific output.
+
+Fix PRs carry the bench error or audit finding they fix, the root cause,
+before/after engine validation, and executed branch-test evidence (including
+gated branches). After merge, the hourly sync carries the fix into the
 bench clone and the drainer retries — a green verdict then publishes its
 evidence pair, closing the loop from failure to publicly verifiable pass.
 

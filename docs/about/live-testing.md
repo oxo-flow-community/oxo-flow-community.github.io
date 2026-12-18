@@ -135,9 +135,33 @@ Instead of failing or faking, the port documents a **gated contract**:
 - the live test runs with the gate closed, and the catalog entry's
   `quickstart_note` says so honestly.
 
-Gated steps are verified separately (command construction, environment
-resolution) and rated below live-verified — see the
-[curation ladder](curation.md).
+Gated does not mean untested. Every gated/optional branch must have an
+**executed test with the gate enabled** — using a minimal deterministic fixture
+or stubbed tool at the boundary when real data/runtime is unavailable — and
+must assert real outputs/exit behavior, not merely plan rendering. Clearly
+separate what was executed from what was only statically inspected; a branch
+that cannot be executed is an explicit blocker/boundary, not a silent pass.
+Gated branches are rated below live-verified until evidence covers them — see
+the [curation ladder](curation.md).
+
+## Branch-complete testing
+
+A default-path green is not full validation. Every logic branch in the
+workflow — including default-off/gated branches — must be exercised with the
+gate enabled and pass before the repository is considered verified:
+
+- **Execute the branch**, not just `dry-run`/`grep`: provide a minimal
+  deterministic fixture or a stub at the external-tool boundary and run the
+  rule/script; assert concrete output contents/counts/exit status.
+- **Failure and rerun paths**: inject a tool failure and verify the rule exits
+  non-zero and does not leave stale/placeholder outputs; rerun twice and verify
+  old results are cleared or replaced atomically.
+- **Numeric/scientific assertions**: where a branch computes a statistic or
+  transforms records (odds ratios, filtering, merging, aggregation, sample
+  columns), test a known synthetic input against the expected value.
+- **Honest labeling**: the PR/test output states which branches were executed
+  and which checks are static-only; never describe a static check as an
+  executed test. Reviewers verify this evidence matrix.
 
 ## What a live verdict covers
 
@@ -161,7 +185,9 @@ A live-tested verdict means every scheduled rule in that configuration
 completed; it is not a claim about paths the profile gated off. Where a run
 used overrides or has off-path branches, the entry's Live-test profile lists
 them; the workflow repository README remains the authoritative source for the
-complete fidelity and verification boundary.
+complete fidelity and verification boundary. Complete verification additionally
+requires branch-complete executed tests (see above) and independent scientific
+audit; neither replaces the honest live-verdict boundary.
 
 ## Execution & monitoring
 
@@ -296,6 +322,17 @@ both expose shared state.
 5. Record every new failure class in the [failure catalog](https://github.com/oxo-flow-community/oxo-flow-community.github.io/blob/main/skills/live-test/references/failure-catalog.md)
    — that file *is* the accumulating institutional memory this page
    promises. Update it as part of the fix that discovered the class.
+6. Exercise every gated/optional branch when enabled with executed tests
+   (minimal deterministic fixture or boundary stub), including failure and
+   rerun injection; the independent reviewer checks that evidence and blocks a
+   default-path-only validation.
+7. A container→conda/pixi conversion must replace every container directive
+   with a real pinned environment (or trusted pinned installer whose artifacts
+   are checksum-verified); wrapper-only packages and missing entry points are
+   blockers, and helper edits must change the env key.
+8. Every finding from an independent scientific/reliability audit must be
+   verified, fixed, tested (including gated branches), and re-reviewed by a
+   fresh non-author subagent before it is closed.
 
 ## With or without AI
 
