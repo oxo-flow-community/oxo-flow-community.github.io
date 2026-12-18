@@ -1,0 +1,4308 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "snparcher Report",
+  "generated_at": "2026-12-18T12:34:16.238549375Z",
+  "workflow_name": "snparcher",
+  "workflow_version": "2.3.1",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "31 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "108",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "102.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "bam_stats_cohort_sample1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bam_stats_cohort_sample2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bam_stats_cohort_sample3",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_library_u1_cohort_sample1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_library_u1_cohort_sample2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_library_u1_cohort_sample3",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "collect_fastp_stats_library_u1_cohort_sample1",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "collect_fastp_stats_library_u1_cohort_sample2",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "collect_fastp_stats_library_u1_cohort_sample3",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "combine_qc_metrics",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "fastp_library_u1_cohort_sample1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "fastp_library_u1_cohort_sample2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "fastp_library_u1_cohort_sample3",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "gatk_haplotypecaller_cohort_sample1",
+            "success",
+            "11.0s",
+            "0"
+          ],
+          [
+            "gatk_haplotypecaller_cohort_sample2",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "gatk_haplotypecaller_cohort_sample3",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "index_bam_csi_cohort_sample1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "index_bam_csi_cohort_sample2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "index_bam_csi_cohort_sample3",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "index_reference",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_library_bams_library_u1_cohort_sample1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "merge_library_bams_library_u1_cohort_sample2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "merge_library_bams_library_u1_cohort_sample3",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_library_level_bams_library_u1_cohort_sample1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "merge_library_level_bams_library_u1_cohort_sample2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "merge_library_level_bams_library_u1_cohort_sample3",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "parse_bam_stats_cohort_sample1",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "parse_bam_stats_cohort_sample2",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "parse_bam_stats_cohort_sample3",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "prepare_reference",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "resolve_long_contig_mode",
+            "success",
+            "3.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "bam_stats_cohort_sample1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bam_stats_cohort_sample2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bam_stats_cohort_sample3",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_library_u1_cohort_sample1",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_library_u1_cohort_sample2",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_library_u1_cohort_sample3",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "collect_fastp_stats_library_u1_cohort_sample1",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "collect_fastp_stats_library_u1_cohort_sample2",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "collect_fastp_stats_library_u1_cohort_sample3",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "combine_qc_metrics",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "fastp_library_u1_cohort_sample1",
+            "4.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "fastp_library_u1_cohort_sample2",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "fastp_library_u1_cohort_sample3",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "gatk_haplotypecaller_cohort_sample1",
+            "11.00s",
+            "1MB",
+            "10.0s",
+            "0"
+          ],
+          [
+            "gatk_haplotypecaller_cohort_sample2",
+            "8.00s",
+            "1MB",
+            "7.0s",
+            "0"
+          ],
+          [
+            "gatk_haplotypecaller_cohort_sample3",
+            "10.00s",
+            "1MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "index_bam_csi_cohort_sample1",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "index_bam_csi_cohort_sample2",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "index_bam_csi_cohort_sample3",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "index_reference",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_library_bams_library_u1_cohort_sample1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_library_bams_library_u1_cohort_sample2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_library_bams_library_u1_cohort_sample3",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_library_level_bams_library_u1_cohort_sample1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_library_level_bams_library_u1_cohort_sample2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_library_level_bams_library_u1_cohort_sample3",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "parse_bam_stats_cohort_sample1",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "parse_bam_stats_cohort_sample2",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "parse_bam_stats_cohort_sample3",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "prepare_reference",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "resolve_long_contig_mode",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "snparcher"
+          ],
+          [
+            "Version",
+            "2.3.1"
+          ],
+          [
+            "Total Rules",
+            "108"
+          ],
+          [
+            "Detected Domain",
+            "DnaSequencing"
+          ],
+          [
+            "Description",
+            "Variant calling for non-model organisms — fastp, BWA-MEM, GATK HaplotypeCaller. oxo-flow port of harvardinformatics/snparcher v2.3.1."
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "bcftools_max_depth, bcftools_min_baseq, bcftools_min_mapq, callable_sites_enabled, callable_sites_fraction, callable_sites_kmer, callable_sites_max_depth, callable_sites_max_depth_k, callable_sites_merge_distance, callable_sites_min_sample_depth, callable_sites_min_score, deepvariant_model_type, expected_coverage, gatk_het_prior, generate_filtered_vcf, intervals_db_max_contigs_per_shard, intervals_db_max_intervals_per_shard, intervals_db_scatter_factor, intervals_enabled, intervals_min_contig_length, intervals_min_nmer, intervals_scatter_count, joint_genotyping_enabled, library_ids, long_contig_mode, mark_duplicates, modules_postprocess_enabled, modules_qc_enabled, paired_pairs_count, paired_pairs_list, ploidy, postprocess_contig_size, postprocess_exclude_scaffolds, postprocess_maf, postprocess_missingness, qc_clusters, qc_exclude_scaffolds, qc_google_api_key, qc_max_sample_missingness, qc_min_depth, qc_pca_dims, reference_name, reference_source, sample_metadata, samples_cohort, samples_list, variant_tool"
+          ],
+          [
+            "Samples",
+            "3"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "prepare_reference",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n reference-62e2da8f bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/reference'\\''\nif [[ \"test/fixtures/ref/genome.fa\" == *.gz ]]; then\n    gunzip -c \"test/fixtures/ref/genome.fa\" | bgzip -c > results/reference/my_organism.fa.gz\nelse\n    bgzip -c \"test/fixtures/ref/genome.fa\" > results/reference/my_organism.fa.gz\nfi\n'"
+          ],
+          [
+            "index_reference",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n reference-62e2da8f bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/reference'\\''\nsamtools faidx results/reference/my_organism.fa.gz\nsamtools dict results/reference/my_organism.fa.gz -o results/reference/my_organism.dict\nbwa index results/reference/my_organism.fa.gz\n'"
+          ],
+          [
+            "resolve_long_contig_mode",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n reference-62e2da8f bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/reference'\\''\n: > logs/resolve_long_contig_mode.txt\nrm -f results/reference/.long_contig.flag\nLONG=0\nif [ \"auto\" = \"true\" ]; then\n    LONG=1\n    echo \"mode=explicit-true\" >> logs/resolve_long_contig_mode.txt\nelse\n    MAXLEN=$(awk \"{if (\\$2 > m) m = \\$2} END {print m+0}\" results/reference/my_organism.fa.gz.fai)\n    if [ \"$MAXLEN\" -gt 536870911 ]; then\n        LONG=1\n    fi\n    echo \"mode=auto max_contig_length=$MAXLEN\" >> logs/resolve_long_contig_mode.txt\nfi\nif [ \"$LONG\" = \"1\" ]; then\n    touch results/reference/.long_contig.flag\n    echo \"LONG\" > results/reference/my_organism.contig_mode.txt\nelse\n    echo \"SHORT\" > results/reference/my_organism.contig_mode.txt\nfi\n'"
+          ],
+          [
+            "fastp_library_u1_cohort_sample1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n fastp-4d4a1678 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/filtered_fastqs/sample1/sample1'\\'' '\\''results/fastp/sample1/sample1'\\''\nfastp --in1 raw/sample1_1.fastq.gz --in2 raw/sample1_2.fastq.gz --out1 results/filtered_fastqs/sample1/sample1/u1_1.fastq.gz --out2 results/filtered_fastqs/sample1/sample1/u1_2.fastq.gz --thread 4 --detect_adapter_for_pe -j results/fastp/sample1/sample1/u1.json -h /dev/null\n'"
+          ],
+          [
+            "fastp_library_u1_cohort_sample2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n fastp-4d4a1678 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/filtered_fastqs/sample2/sample2'\\'' '\\''results/fastp/sample2/sample2'\\''\nfastp --in1 raw/sample2_1.fastq.gz --in2 raw/sample2_2.fastq.gz --out1 results/filtered_fastqs/sample2/sample2/u1_1.fastq.gz --out2 results/filtered_fastqs/sample2/sample2/u1_2.fastq.gz --thread 4 --detect_adapter_for_pe -j results/fastp/sample2/sample2/u1.json -h /dev/null\n'"
+          ],
+          [
+            "fastp_library_u1_cohort_sample3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n fastp-4d4a1678 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/filtered_fastqs/sample3/sample3'\\'' '\\''results/fastp/sample3/sample3'\\''\nfastp --in1 raw/sample3_1.fastq.gz --in2 raw/sample3_2.fastq.gz --out1 results/filtered_fastqs/sample3/sample3/u1_1.fastq.gz --out2 results/filtered_fastqs/sample3/sample3/u1_2.fastq.gz --thread 4 --detect_adapter_for_pe -j results/fastp/sample3/sample3/u1.json -h /dev/null\n'"
+          ],
+          [
+            "download_sra",
+            "# This rule pipes, and the default shell does not enable pipefail. Without\n# it a failing sam-dump mid-stream still leaves samtools fastq exiting 0, and\n# the rule reports success on a truncated FASTQ.\nset -o pipefail\n\nOUTDIR=results/fastqs/{sample}/{sample}/{library}\nmkdir -p \"$OUTDIR\"\n\n# Everything this rule downloads or spills lives in one job-private\n# directory, removed on exit however the job ends. prefetch previously wrote\n# into the working directory, so concurrent jobs shared the accession namespace\n# and a sibling's cleanup could delete an in-flight download.\nWORK=$(mktemp -d \"$OUTDIR/sra_{accession}_work_XXXXXX\")\n# Extracted and downloaded FASTQs land in OUT, beside the outputs so the\n# final move is a rename, and only the declared pair leaves it.\nOUT=\"$OUTDIR/{accession}_extract\"\nrm -rf \"$OUT\"\nmkdir -p \"$OUT\"\ntrap 'rm -rf \"$WORK\" \"$OUT\"' EXIT\n\nSEQ=0\nALIGNED=0\nEXPECTED=\"\"\nEXPECTED_SOURCE=\"\"\n# Reads the extractor legitimately leaves outside the pair. Only the aligned\n# path produces them, and it sets both from the archive.\nEXPECTED_NU=0\nEXPECTED_NS=0\nENA_PATH=0\n\nif prefetch --max-size 1T -O \"$WORK\" {accession} 2>> {log}; then\n    # prefetch lays this out as <outdir>/<accession>/<accession>.sra, with any\n    # reference object the run needs alongside it. Every extractor below is\n    # given the file path, so it never resolves the accession over the network.\n    SRA=\"$WORK/{accession}/{accession}.sra\"\n    [ -f \"$SRA\" ] || SRA=\"$WORK/{accession}/{accession}.sralite\"\n    if [ ! -f \"$SRA\" ]; then\n        echo \"ERROR: {accession}: prefetch exited 0 but no .sra/.sralite is present\" \"under $WORK. Refusing to fall back to network streaming.\" >> {log}\n        exit 1\n    fi\n\n    # Table row counts describing the run's shape: SEQ = spots,\n    # PRIM = aligned reads. PRIM selects the extractor below.\n    SRA_INFO=$(vdb-dump --info \"$SRA\" 2>/dev/null)\n    echo \"$SRA_INFO\" | grep -E '^(SEQ|REF|PRIM|SEC) ' >> {log} || true\n    SEQ=$(echo \"$SRA_INFO\" | awk -F: '$1 ~ /^SEQ/ {gsub(/[^0-9]/, \"\", $2); print $2; exit}')\n    PRIM=$(echo \"$SRA_INFO\" | awk -F: '$1 ~ /^PRIM/ {gsub(/[^0-9]/, \"\", $2); print $2; exit}')\n    SEQ=${SEQ:-0}\n    PRIM=${PRIM:-0}\n\n    if [ \"$PRIM\" -gt 0 ]; then\n        ALIGNED=1\n        # Reference-aligned (cSRA) submission: reads are stored in reference\n        # order, so a spot-ordered extractor (fasterq-dump) random-accesses the\n        # whole reference once per read and degrades without bound. sam-dump\n        # reads in reference order (sequential); samtools collate restores name\n        # grouping and samtools fastq writes the pairs. sam-dump is\n        # single-threaded; the remaining threads split between the two\n        # samtools stages.\n        SAMTOOLS_THREADS=$(( ({threads} - 1) / 2 ))\n        [ \"$SAMTOOLS_THREADS\" -lt 0 ] && SAMTOOLS_THREADS=0\n\n        # 2 x SEQ is not what this pipe emits: secondary-only reads surface as\n        # singletons and mate-less records as unpaired. Both are properties of\n        # the archive, so predict them from the SEQUENCE table before extracting\n        # (see scripts/csra_expected_reads.awk) and fail on unmodelled layouts.\n        if ! vdb-dump -T SEQUENCE -C READ_LEN,PRIMARY_ALIGNMENT_ID,ALIGNMENT_COUNT -f tab \"$SRA\" 2>> {log} | awk -f scripts/csra_expected_reads.awk > \"$WORK/census.txt\"; then\n            echo \"ERROR: {accession}: could not read the SEQUENCE table to predict\" \"what sam-dump will emit.\" >> {log}\n            exit 1\n        fi\n        sed 's/^/census: /' \"$WORK/census.txt\" >> {log}\n        # The census must describe the same run vdb-dump --info did; a\n        # disagreement means the table was misread, not that reads are missing.\n        if [ \"$(sed -n 's|^spots=||p' \"$WORK/census.txt\")\" != \"$SEQ\" ] || [ \"$(sed -n 's|^reads_primary=||p' \"$WORK/census.txt\")\" != \"$PRIM\" ]; then\n            echo \"ERROR: {accession}: the census saw $(sed -n 's|^spots=||p' \"$WORK/census.txt\")\" \"spots and $(sed -n 's|^reads_primary=||p' \"$WORK/census.txt\") primary\" \"alignments; the run reports SEQ=$SEQ and PRIM=$PRIM.\" >> {log}\n            exit 1\n        fi\n        if [ \"$(sed -n 's|^spots_unmodelled=||p' \"$WORK/census.txt\")\" != 0 ] || [ \"$(sed -n 's|^lines_malformed=||p' \"$WORK/census.txt\")\" != 0 ]; then\n            echo \"ERROR: {accession}: $(sed -n 's|^spots_unmodelled=||p' \"$WORK/census.txt\")\" \"spots do not hold exactly two reads\" \"($(sed -n 's|^lines_malformed=||p' \"$WORK/census.txt\") unparseable), so what\" \"sam-dump emits for them cannot be predicted.\" >> {log}\n            exit 1\n        fi\n\n        # -F 0x900 removes only secondary/supplementary copies, so every read\n        # the census predicts must arrive exactly once. collate gets -u: without\n        # it, collate recompresses what samtools fastq would immediately\n        # decompress again. A failure anywhere in the pipe already ends the job\n        # through pipefail; testing it here only puts the cause in the log.\n        if ! sam-dump -u \"$SRA\" 2>> {log} | samtools collate -u -O -@ \"$SAMTOOLS_THREADS\" - \"$WORK/collate\" 2>> {log} | samtools fastq -F 0x900 -@ \"$SAMTOOLS_THREADS\" -1 {output[0]} -2 {output[1]} -0 \"$WORK/unpaired.fastq.gz\" -s \"$WORK/singleton.fastq.gz\" - 2>> {log}; then\n            echo \"ERROR: {accession}: the sam-dump | collate | fastq pipe failed, so the\" \"FASTQs are incomplete.\" >> {log}\n            exit 1\n        fi\n\n        EXPECTED_NS=$(sed -n 's|^singletons=||p' \"$WORK/census.txt\")\n        EXPECTED_NU=$(sed -n 's|^unpaired=||p' \"$WORK/census.txt\")\n        EXPECTED=$(( 2 * $(sed -n 's|^pairs=||p' \"$WORK/census.txt\") + EXPECTED_NS + EXPECTED_NU ))\n        EXPECTED_SOURCE=\"archive census\"\n    else\n        # No alignment table: no reference to walk, so fasterq-dump's\n        # multi-threaded read of the SEQUENCE table is the right access pattern\n        # and sam-dump has no advantage. tee keeps fasterq-dump's messages in\n        # the log even when it fails and the trap removes WORK.\n        mkdir -p \"$WORK/fasterq\"\n        fasterq-dump \"$SRA\" -O \"$OUT\" -e {threads} -t \"$WORK/fasterq\" 2>&1 | tee \"$WORK/fasterq-dump.log\" >> {log}\n        pigz -p {threads} \"$OUT\"/{accession}*.fastq\n\n        # 2 x SEQ is not the right expectation here: fasterq-dump drops\n        # technical and zero-length reads, and a spot need not hold two\n        # biological reads. Use the count the tool reports.\n        EXPECTED=$(awk -F: '/reads written/ {gsub(/[^0-9]/, \"\", $2); print $2; exit}' \"$WORK/fasterq-dump.log\")\n        EXPECTED_SOURCE=\"fasterq-dump reads-written\"\n    fi\nelse\n    # prefetch can fail for a single run (NCBI \"file unauthorized\") while other\n    # runs in the project succeed, so this path must not be gated on something\n    # it cannot produce. ENA publishes an md5 per file, a stronger completeness\n    # check than a count: it catches truncation and corruption exactly.\n    ENA_PATH=1\n    echo \"Prefetch failed, trying ENA via ffq...\" >> {log}\n\n    # Land the file list before looping: a pipeline-fed loop runs in a\n    # subshell, where a failure cannot stop the rule.\n    ffq --ftp {accession} 2>> {log} | jq -r '.[] | .url + \" \" + (.md5 // \"\")' > \"$WORK/ena_files.txt\"\n\n    ENA_FILES=0\n    ENA_NO_MD5=0\n    while read -r url md5; do\n        [[ -n \"$url\" ]] || continue\n        dest=\"$OUT/$(basename \"$url\")\"\n        echo \"Downloading: $url\" >> {log}\n        if ! curl -fSL \"$url\" -o \"$dest\" >> {log} 2>&1; then\n            echo \"ERROR: {accession}: download failed for $url\" >> {log}\n            exit 1\n        fi\n        ENA_FILES=$(( ENA_FILES + 1 ))\n        if [ -n \"$md5\" ]; then\n            if echo \"$md5  $dest\" | md5sum -c - >> {log} 2>&1; then\n                echo \"md5 verified: $dest\" >> {log}\n            else\n                echo \"ERROR: {accession}: md5 mismatch for $dest; the download is\" \"corrupt or truncated.\" >> {log}\n                exit 1\n            fi\n        else\n            ENA_NO_MD5=$(( ENA_NO_MD5 + 1 ))\n        fi\n    done < \"$WORK/ena_files.txt\"\n\n    if [ \"$ENA_FILES\" -eq 0 ]; then\n        echo \"ERROR: {accession}: prefetch failed and ffq returned no ENA files, so\" \"there is nothing to download.\" >> {log}\n        exit 1\n    fi\n    if [ \"$ENA_NO_MD5\" -ne 0 ]; then\n        echo \"WARNING: {accession}: $ENA_NO_MD5 of $ENA_FILES ENA files carried no\" \"md5, so their integrity is unverified.\" >> {log}\n    fi\nfi\n\n# Move the pair into place; the aligned path already wrote it there. A missing\n# mate is reported by the empty-output check below.\nif [ \"$ALIGNED\" -eq 0 ]; then\n    [ ! -f \"$OUT/{accession}_1.fastq.gz\" ] || mv \"$OUT/{accession}_1.fastq.gz\" {output[0]}\n    [ ! -f \"$OUT/{accession}_2.fastq.gz\" ] || mv \"$OUT/{accession}_2.fastq.gz\" {output[1]}\nfi\n\n# The previous test only asked whether the output files exist. That passes\n# for a pigz that compressed nothing, a wall-killed extractor, and silent\n# read loss -- all of which have happened on this rule.\nN1=$(if [ -s \"{output[0]}\" ]; then pigz -dc \"{output[0]}\" | wc -l | awk '{print int($1 / 4)}'; else echo 0; fi)\nN2=$(if [ -s \"{output[1]}\" ]; then pigz -dc \"{output[1]}\" | wc -l | awk '{print int($1 / 4)}'; else echo 0; fi)\nNORPHAN=$(if [ -s \"$OUT/{accession}.fastq.gz\" ]; then pigz -dc \"$OUT/{accession}.fastq.gz\" | wc -l | awk '{print int($1 / 4)}'; else echo 0; fi)\nNU=$(if [ -s \"$WORK/unpaired.fastq.gz\" ]; then pigz -dc \"$WORK/unpaired.fastq.gz\" | wc -l | awk '{print int($1 / 4)}'; else echo 0; fi)\nNS=$(if [ -s \"$WORK/singleton.fastq.gz\" ]; then pigz -dc \"$WORK/singleton.fastq.gz\" | wc -l | awk '{print int($1 / 4)}'; else echo 0; fi)\necho \"emitted: r1=$N1 r2=$N2 orphan=$NORPHAN unpaired=$NU singleton=$NS\" >> {log}\n\nif [ \"$N1\" -eq 0 ] || [ \"$N2\" -eq 0 ]; then\n    echo \"ERROR: {accession}: empty FASTQ output (r1=$N1 r2=$N2)\" >> {log}\n    exit 1\nfi\nif [ \"$N1\" -ne \"$N2\" ]; then\n    echo \"ERROR: {accession}: mate files disagree (r1=$N1 r2=$N2)\" >> {log}\n    exit 1\nfi\n\n# Every read the extractor produced must reach the output files. Both paths\n# check this; they differ only in what the expected count is, because each\n# extractor decides for itself which stored reads to emit.\nTOTAL=$(( N1 + N2 + NORPHAN + NU + NS ))\necho \"completeness: emitted=$TOTAL expected=${EXPECTED:-unknown} (${EXPECTED_SOURCE:-none})\" >> {log}\n\nif [ -n \"$EXPECTED\" ]; then\n    if [ \"$TOTAL\" -ne \"$EXPECTED\" ]; then\n        echo \"ERROR: {accession}: emitted $TOTAL reads, expected $EXPECTED\" \"($EXPECTED_SOURCE). Reads were lost or duplicated.\" >> {log}\n        exit 1\n    fi\nelif [ \"$ENA_PATH\" -eq 1 ]; then\n    # Files came from ENA rather than an extractor, so there is no read count\n    # to compare against; completeness was established by the md5 check, which\n    # already exited on mismatch.\n    echo \"completeness: established by ENA md5, not by read count\" >> {log}\nelse\n    echo \"ERROR: {accession}: could not determine the expected read count, so\" \"completeness cannot be checked. The extractor probably did not run to\" \"completion; see the log above.\" >> {log}\n    exit 1\nfi\n\nif [ \"$ALIGNED\" -eq 1 ]; then\n    # The total above cannot tell a split pair from two singletons, so any\n    # surplus in -0/-s beyond the archive's prediction means collate failed to\n    # pair mates as stored.\n    if [ \"$NU\" -ne \"$EXPECTED_NU\" ] || [ \"$NS\" -ne \"$EXPECTED_NS\" ]; then\n        echo \"ERROR: {accession}: $NU unpaired and $NS singleton reads were extracted;\" \"the archive predicts $EXPECTED_NU and $EXPECTED_NS, so mates were not\" \"paired as stored.\" >> {log}\n        exit 1\n    fi\n    echo \"discarded: $NS singleton reads (mate stored only as a secondary alignment)\" \"and $NU unpaired reads (the spot's other read is zero-length); r1/r2 carry\" \"every complete pair.\" >> {log}\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "fastp_srr",
+            "fastp --in1 {input[0]} --in2 {input[1]} --out1 {output[0]} --out2 {output[1]} --thread {threads} --detect_adapter_for_pe -j {output[2]} -h /dev/null\n (declared template — no execution record)"
+          ],
+          [
+            "bwa_mem_library_u1_cohort_sample1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/raw/sample1/sample1'\\''\nbwa mem -M -t 8 -R \"@RG\\tID:sample1.u1\\tSM:sample1\\tLB:sample1\\tPL:ILLUMINA\" results/reference/my_organism.fa.gz results/filtered_fastqs/sample1/sample1/u1_1.fastq.gz results/filtered_fastqs/sample1/sample1/u1_2.fastq.gz | samtools sort -o results/bams/raw/sample1/sample1/u1.bam -\n'"
+          ],
+          [
+            "bwa_mem_library_u1_cohort_sample2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/raw/sample2/sample2'\\''\nbwa mem -M -t 8 -R \"@RG\\tID:sample2.u1\\tSM:sample2\\tLB:sample2\\tPL:ILLUMINA\" results/reference/my_organism.fa.gz results/filtered_fastqs/sample2/sample2/u1_1.fastq.gz results/filtered_fastqs/sample2/sample2/u1_2.fastq.gz | samtools sort -o results/bams/raw/sample2/sample2/u1.bam -\n'"
+          ],
+          [
+            "bwa_mem_library_u1_cohort_sample3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/raw/sample3/sample3'\\''\nbwa mem -M -t 8 -R \"@RG\\tID:sample3.u1\\tSM:sample3\\tLB:sample3\\tPL:ILLUMINA\" results/reference/my_organism.fa.gz results/filtered_fastqs/sample3/sample3/u1_1.fastq.gz results/filtered_fastqs/sample3/sample3/u1_2.fastq.gz | samtools sort -o results/bams/raw/sample3/sample3/u1.bam -\n'"
+          ],
+          [
+            "merge_library_bams_library_u1_cohort_sample1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/library/sample1/sample1'\\''\nsamtools merge -f results/bams/library/sample1/sample1/u1.bam results/bams/raw/sample1/sample1/u1.bam'"
+          ],
+          [
+            "merge_library_bams_library_u1_cohort_sample2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/library/sample2/sample2'\\''\nsamtools merge -f results/bams/library/sample2/sample2/u1.bam results/bams/raw/sample2/sample2/u1.bam'"
+          ],
+          [
+            "merge_library_bams_library_u1_cohort_sample3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/library/sample3/sample3'\\''\nsamtools merge -f results/bams/library/sample3/sample3/u1.bam results/bams/raw/sample3/sample3/u1.bam'"
+          ],
+          [
+            "merge_library_level_bams_library_u1_cohort_sample1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/merged'\\''\nsamtools merge -f results/bams/merged/sample1.bam results/bams/library/sample1/sample1/u1.bam'"
+          ],
+          [
+            "merge_library_level_bams_library_u1_cohort_sample2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/merged'\\''\nsamtools merge -f results/bams/merged/sample2.bam results/bams/library/sample2/sample2/u1.bam'"
+          ],
+          [
+            "merge_library_level_bams_library_u1_cohort_sample3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/merged'\\''\nsamtools merge -f results/bams/merged/sample3.bam results/bams/library/sample3/sample3/u1.bam'"
+          ],
+          [
+            "markdup_library",
+            "sambamba markdup -t {threads} {input[0]} {output[0]} 2> {log}\nrm -f {output[0]}.bai\n (declared template — no execution record)"
+          ],
+          [
+            "merge_dedup_libraries",
+            "samtools merge -f {output[0]} {input} (declared template — no execution record)"
+          ],
+          [
+            "stage_external_bam",
+            "ln -sf {input[0]} {output[0]} 2> {log} (declared template — no execution record)"
+          ],
+          [
+            "index_bam_csi_cohort_sample1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/merged'\\''\nsamtools index -c results/bams/merged/sample1.bam results/bams/merged/sample1.bam.csi'"
+          ],
+          [
+            "index_bam_csi_cohort_sample2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/merged'\\''\nsamtools index -c results/bams/merged/sample2.bam results/bams/merged/sample2.bam.csi'"
+          ],
+          [
+            "index_bam_csi_cohort_sample3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bams/merged'\\''\nsamtools index -c results/bams/merged/sample3.bam results/bams/merged/sample3.bam.csi'"
+          ],
+          [
+            "index_bam_csi_markdup",
+            "samtools index -c {input[0]} {output[0]} (declared template — no execution record)"
+          ],
+          [
+            "index_bam_csi_external",
+            "samtools index -c {input[0]} {output[0]} (declared template — no execution record)"
+          ],
+          [
+            "normalize_external_gvcf_for_gatk",
+            "bcftools view -Oz -o {output[0]} {input[0]} 2> {log}\nbcftools index -t {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "normalize_external_gvcf_for_gatk_long",
+            "# GATK reads the plain work VCF (its .idx is GATK-written by\n# IndexFeatureFile); the .gz + CSI pair is the durable deliverable. Upstream\n# keeps the external work file under results/gvcfs/work/external/ and\n# archives nothing for gVCF samples; the port shares the work path with the\n# regular samples (input_type is single-valued per sample, so the paths are\n# disjoint by sample) and adds the archive to keep the port's gVCF\n# deliverable complete (deviation: see README).\nbcftools view -O v -o {output[0]} {input[0]} 2> {log}\ngatk IndexFeatureFile -I {output[0]} 2>> {log}\nbcftools view -O z -o {output[2]} {input[0]} 2>> {log}\nbcftools index -f -c {output[2]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "picard_intervals",
+            "picard ScatterIntervalsByNs -Xmx7000m REFERENCE={input[0]} OUTPUT={output[0]} MAX_TO_MERGE={config.intervals_min_nmer} OUTPUT_TYPE=ACGT &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "filter_picard_intervals",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "create_gvcf_intervals",
+            "mkdir -p results/intervals/gvcf/{sample}\ngatk SplitIntervals --java-options '-Xmx7000m' -R {input[1]} -L {input[0]} -O results/intervals/gvcf/{sample} --scatter-count {config.intervals_scatter_count} --subdivision-mode BALANCING_WITHOUT_INTERVAL_SUBDIVISION --interval-merging-rule OVERLAPPING_ONLY &> {log}\nls -1 results/intervals/gvcf/{sample}/*-scattered.interval_list > results/intervals/gvcf/{sample}/intervals.txt\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_interval",
+            "# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK's defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -L {input[5]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_interval_long",
+            "# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK's defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -L {input[5]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_interval_markdup",
+            "# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK's defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -L {input[5]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_interval_markdup_long",
+            "# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK's defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -L {input[5]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_interval_external",
+            "# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK's defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -L {input[5]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_interval_external_long",
+            "# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK's defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -L {input[5]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "concat_interval_gvcfs",
+            "bcftools concat -D -a -Ou {input} 2> {log} | bcftools sort -T . -Oz -o {output[0]} 2>> {log}\nbcftools index -t {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "concat_interval_gvcfs_long",
+            "mkdir -p results/gvcfs/work\nfor gvcf in {input}; do\n    bgzip -c \"$gvcf\" > \"results/gvcfs/work/$(basename \"$gvcf\").gz\"\n    bcftools index -f \"results/gvcfs/work/$(basename \"$gvcf\").gz\"\ndone\nbcftools concat -D -a -Ou results/gvcfs/work/*.g.vcf.gz 2> {log} | bcftools sort -T . -o {output[0]} 2>> {log}\ngatk IndexFeatureFile -I {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "create_db_intervals",
+            ": > {log}\nmkdir -p results/intervals/db\nraw_dir=$(mktemp -d results/intervals/db/gatk_split_raw.XXXXXX)\ntrap 'rm -rf \"$raw_dir\";' EXIT\nNUM_SAMPLES=$(echo \"{config.samples_list}\" | tr ',' '\n' | grep -c . || true)\nDB_SCATTER=$(awk -v n=\"$NUM_SAMPLES\" -v f=\"{config.intervals_db_scatter_factor}\" -v g=\"{config.intervals_scatter_count}\" 'BEGIN { c = int(f * n * g); print (c < 1 ? 1 : c) }')\ngatk SplitIntervals --java-options '-Xmx7000m' -R {input[1]} -L {input[0]} -O \"$raw_dir\" --scatter-count \"$DB_SCATTER\" --subdivision-mode INTERVAL_SUBDIVISION --interval-merging-rule OVERLAPPING_ONLY >> {log} 2>&1\npython scripts/interval_list_tools.py split-db --input-dir \"$raw_dir\" --output-dir results/intervals/db --fof results/intervals/db/intervals.txt --max-intervals-per-shard {config.intervals_db_max_intervals_per_shard} --max-contigs-per-shard {config.intervals_db_max_contigs_per_shard} --merge-contigs-threshold 50 >> {log} 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_genomics_db_import_interval",
+            ": > {log}\nexport TILEDB_DISABLE_FILE_LOCKING=1\nDB_DIR=\"results/gatk_genomics_db/L{db_interval}\"\nrm -rf \"$DB_DIR\"\ntrap 'rm -rf \"$DB_DIR\";' EXIT\nMERGE_CONTIGS_ARG=$(python scripts/interval_list_tools.py genomicsdb-merge-contigs-arg \\\n    --input {input[4]} \\\n    --threshold 50 2>> {log})\ngatk GenomicsDBImport --java-options '-Xmx7000m' --genomicsdb-shared-posixfs-optimizations true --batch-size 25 --genomicsdb-workspace-path \"$DB_DIR\" --merge-input-intervals $MERGE_CONTIGS_ARG --reader-threads {threads} -L {input[4]} --sample-name-map {input[0]} >> {log} 2>&1\ntar -cf {output[0]} \"$DB_DIR\" >> {log} 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_genomics_db_import_interval_long",
+            ": > {log}\nexport TILEDB_DISABLE_FILE_LOCKING=1\nDB_DIR=\"results/gatk_genomics_db/L{db_interval}\"\nrm -rf \"$DB_DIR\"\ntrap 'rm -rf \"$DB_DIR\";' EXIT\nMERGE_CONTIGS_ARG=$(python scripts/interval_list_tools.py genomicsdb-merge-contigs-arg \\\n    --input {input[4]} \\\n    --threshold 50 2>> {log})\ngatk GenomicsDBImport --java-options '-Xmx7000m' --genomicsdb-shared-posixfs-optimizations true --batch-size 25 --genomicsdb-workspace-path \"$DB_DIR\" --merge-input-intervals $MERGE_CONTIGS_ARG --reader-threads {threads} -L {input[4]} --sample-name-map {input[0]} >> {log} 2>&1\ntar -cf {output[0]} \"$DB_DIR\" >> {log} 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_genotype_gvcfs_interval",
+            "EXTRACT_DIR=$(mktemp -d .oxo-joint-gvcf.XXXXXX)\ntrap 'rm -rf \"$EXTRACT_DIR\";' EXIT\ntar -xf {input[0]} -C \"$EXTRACT_DIR\"\ngatk GenotypeGVCFs --java-options '-Xmx7000m' -R {input[1]} --heterozygosity {config.gatk_het_prior} --genomicsdb-shared-posixfs-optimizations true -V gendb://\"$EXTRACT_DIR/results/gatk_genomics_db/L{db_interval}\" -O {output[0]} &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_genotype_gvcfs_interval_long",
+            "EXTRACT_DIR=$(mktemp -d .oxo-joint-gvcf.XXXXXX)\ntrap 'rm -rf \"$EXTRACT_DIR\";' EXIT\ntar -xf {input[0]} -C \"$EXTRACT_DIR\"\ngatk GenotypeGVCFs --java-options '-Xmx7000m' -R {input[1]} --heterozygosity {config.gatk_het_prior} --genomicsdb-shared-posixfs-optimizations true -V gendb://\"$EXTRACT_DIR/results/gatk_genomics_db/L{db_interval}\" -O {output[0]} &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "concat_interval_vcfs",
+            "bcftools concat -D -a -Ou {input} 2> {log} | bcftools sort -T . -Oz -o {output[0]} 2>> {log}\nbcftools index -t {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "concat_interval_vcfs_long",
+            "# GATK cannot read a CSI-only bgzip VCF, so the long-mode gather keeps the\n# call set as a plain work VCF with a GATK .idx (upstream RAW_VCF_WORK);\n# compress_interval_raw_vcf produces the .gz + CSI pair. Upstream stages with\n# batched picard SortVcf (heap-capped MAX_RECORDS_IN_RAM); the port gathers in\n# one bcftools pass (deviation: see README).\nmkdir -p results/vcfs/work\nfor vcf in {input}; do\n    bgzip -c \"$vcf\" > \"results/vcfs/work/shard.$(basename \"$vcf\").gz\"\n    bcftools index -f \"results/vcfs/work/shard.$(basename \"$vcf\").gz\"\ndone\nbcftools concat -D -a -Ou results/vcfs/work/shard.*.vcf.gz 2> {log} | bcftools sort -T . -O v -o {output[0]} 2>> {log}\nrm -f results/vcfs/work/shard.*.vcf.gz*\ngatk IndexFeatureFile -I {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "compress_interval_raw_vcf",
+            "bcftools view -Oz -o {output[0]} {input[0]} 2> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_cohort_sample1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n gatk-5617d4ed bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/gvcfs'\\''\n# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK'\\''s defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"low\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '\\''-Xmx7000m'\\'' -R results/reference/my_organism.fa.gz -I results/bams/merged/sample1.bam --read-index results/bams/merged/sample1.bam.csi -O results/gvcfs/sample1.g.vcf.gz -ploidy 2 --native-pair-hmm-threads 1 --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n'"
+          ],
+          [
+            "gatk_haplotypecaller_cohort_sample2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n gatk-5617d4ed bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/gvcfs'\\''\n# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK'\\''s defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"low\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '\\''-Xmx7000m'\\'' -R results/reference/my_organism.fa.gz -I results/bams/merged/sample2.bam --read-index results/bams/merged/sample2.bam.csi -O results/gvcfs/sample2.g.vcf.gz -ploidy 2 --native-pair-hmm-threads 1 --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n'"
+          ],
+          [
+            "gatk_haplotypecaller_cohort_sample3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n gatk-5617d4ed bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/gvcfs'\\''\n# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK'\\''s defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"low\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '\\''-Xmx7000m'\\'' -R results/reference/my_organism.fa.gz -I results/bams/merged/sample3.bam --read-index results/bams/merged/sample3.bam.csi -O results/gvcfs/sample3.g.vcf.gz -ploidy 2 --native-pair-hmm-threads 1 --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n'"
+          ],
+          [
+            "gatk_haplotypecaller_markdup",
+            "# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK's defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_external",
+            "# Upstream HC_MIN_PRUNING/HC_MIN_DANGLING (v2.3.0): low-coverage cohorts call\n# at 1/1, otherwise GATK's defaults 2/4.\nHC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_long",
+            "HC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\nmkdir -p results/gvcfs/work\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_markdup_long",
+            "HC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\nmkdir -p results/gvcfs/work\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "gatk_haplotypecaller_external_long",
+            "HC_PRUNE=1\nHC_DANGLING=1\nif [ \"{config.expected_coverage}\" != \"low\" ]; then HC_PRUNE=2; HC_DANGLING=4; fi\nmkdir -p results/gvcfs/work\ngatk HaplotypeCaller --java-options '-Xmx7000m' -R {input[2]} -I {input[0]} --read-index {input[1]} -O {output[0]} -ploidy {config.ploidy} --native-pair-hmm-threads {threads} --emit-ref-confidence GVCF --min-pruning \"$HC_PRUNE\" --min-dangling-branch-length \"$HC_DANGLING\"\n (declared template — no execution record)"
+          ],
+          [
+            "archive_gatk_gvcf",
+            "bcftools view -Oz -o {output[0]} {input[0]} 2> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "archive_gatk_gvcf_markdup",
+            "bcftools view -Oz -o {output[0]} {input[0]} 2> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "archive_gatk_gvcf_external",
+            "bcftools view -Oz -o {output[0]} {input[0]} 2> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deepvariant_call",
+            "# Intermediate tfrecords can take tens of GB per sample. Keep them in a\n# private directory under the working directory, and remove it when the job\n# ends\n# (v2.3.0 WORK-dir fix).\nWORK=$(mktemp -d \"results/deepvariant/{sample}.XXXXXX\")\ntrap 'rm -rf \"$WORK\";' EXIT\n# --sample_name overrides the BAM's read-group SM, which GLnexus would\n# otherwise use for the sample's column (v2.3.0).\nrun_deepvariant --ref {input[2]} --reads {input[0]} --sample_name {sample} --output_vcf {output[2]} --output_gvcf {output[0]} --model_type {config.deepvariant_model_type} --num_shards {threads} --intermediate_results_dir \"$WORK\" &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deepvariant_call_markdup",
+            "# Intermediate tfrecords can take tens of GB per sample. Keep them in a\n# private directory under the working directory, and remove it when the job\n# ends\n# (v2.3.0 WORK-dir fix).\nWORK=$(mktemp -d \"results/deepvariant/{sample}.XXXXXX\")\ntrap 'rm -rf \"$WORK\";' EXIT\n# --sample_name overrides the BAM's read-group SM, which GLnexus would\n# otherwise use for the sample's column (v2.3.0).\nrun_deepvariant --ref {input[2]} --reads {input[0]} --sample_name {sample} --output_vcf {output[2]} --output_gvcf {output[0]} --model_type {config.deepvariant_model_type} --num_shards {threads} --intermediate_results_dir \"$WORK\" &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deepvariant_call_external",
+            "# Intermediate tfrecords can take tens of GB per sample. Keep them in a\n# private directory under the working directory, and remove it when the job\n# ends\n# (v2.3.0 WORK-dir fix).\nWORK=$(mktemp -d \"results/deepvariant/{sample}.XXXXXX\")\ntrap 'rm -rf \"$WORK\";' EXIT\n# --sample_name overrides the BAM's read-group SM, which GLnexus would\n# otherwise use for the sample's column (v2.3.0).\nrun_deepvariant --ref {input[2]} --reads {input[0]} --sample_name {sample} --output_vcf {output[2]} --output_gvcf {output[0]} --model_type {config.deepvariant_model_type} --num_shards {threads} --intermediate_results_dir \"$WORK\" &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deepvariant_call_long",
+            "WORK=$(mktemp -d \"results/deepvariant/{sample}.XXXXXX\")\ntrap 'rm -rf \"$WORK\";' EXIT\nrun_deepvariant --ref {input[2]} --reads {input[0]} --sample_name {sample} --output_vcf {output[1]} --output_gvcf {output[0]} --model_type {config.deepvariant_model_type} --num_shards {threads} --intermediate_results_dir \"$WORK\" &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deepvariant_call_markdup_long",
+            "WORK=$(mktemp -d \"results/deepvariant/{sample}.XXXXXX\")\ntrap 'rm -rf \"$WORK\";' EXIT\nrun_deepvariant --ref {input[2]} --reads {input[0]} --sample_name {sample} --output_vcf {output[1]} --output_gvcf {output[0]} --model_type {config.deepvariant_model_type} --num_shards {threads} --intermediate_results_dir \"$WORK\" &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "deepvariant_call_external_long",
+            "WORK=$(mktemp -d \"results/deepvariant/{sample}.XXXXXX\")\ntrap 'rm -rf \"$WORK\";' EXIT\nrun_deepvariant --ref {input[2]} --reads {input[0]} --sample_name {sample} --output_vcf {output[1]} --output_gvcf {output[0]} --model_type {config.deepvariant_model_type} --num_shards {threads} --intermediate_results_dir \"$WORK\" &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "archive_deepvariant_gvcf",
+            "bcftools view -Oz -o {output[0]} {input[0]} 2> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "create_db_mapfile",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "create_db_mapfile_long",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "joint_genomics_db_import",
+            ": > {log}\nexport TILEDB_DISABLE_FILE_LOCKING=1\n# Upstream passes the .fai as -L, which GATK 4.x rejects (\"does not\n# contain Features\"). v2.3.0 sends one whole-contig interval per contig as\n# BED: GATK's -L reads interval files (.list, .intervals, .interval_list,\n# .bed) and rejects a .fai, and BED, unlike a .list of names, cannot mistake\n# a contig name containing ':' for chr:start-end. Whole contigs are also what\n# --merge-contigs-into-num-partitions requires.\nMERGE_CONTIGS_ARG=$(python scripts/interval_list_tools.py genomicsdb-merge-contigs-arg \\\n    --input {input[2]} \\\n    --threshold 50 2>> {log})\nWORK=$(mktemp -d \"results/gatk_genomics_db_import_work_XXXXXX\")\ntrap 'rm -rf \"$WORK\";' EXIT\nawk 'BEGIN {OFS = \"\\t\"} {print $1, 0, $2}' {input[2]} > \"$WORK/whole_genome.bed\"\ngatk GenomicsDBImport --java-options '-Xmx7000m' --genomicsdb-shared-posixfs-optimizations true --batch-size 25 --genomicsdb-workspace-path {output[0]} --merge-input-intervals $MERGE_CONTIGS_ARG --reader-threads {threads} -L \"$WORK/whole_genome.bed\" --sample-name-map {input[0]} >> {log} 2>&1\ntar -cf {output[1]} {output[0]} >> {log} 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "joint_genomics_db_import_long",
+            ": > {log}\nexport TILEDB_DISABLE_FILE_LOCKING=1\nMERGE_CONTIGS_ARG=$(python scripts/interval_list_tools.py genomicsdb-merge-contigs-arg \\\n    --input {input[2]} \\\n    --threshold 50 2>> {log})\nWORK=$(mktemp -d \"results/gatk_genomics_db_import_work_XXXXXX\")\ntrap 'rm -rf \"$WORK\";' EXIT\nawk 'BEGIN {OFS = \"\\t\"} {print $1, 0, $2}' {input[2]} > \"$WORK/whole_genome.bed\"\ngatk GenomicsDBImport --java-options '-Xmx7000m' --genomicsdb-shared-posixfs-optimizations true --batch-size 25 --genomicsdb-workspace-path {output[0]} --merge-input-intervals $MERGE_CONTIGS_ARG --reader-threads {threads} -L \"$WORK/whole_genome.bed\" --sample-name-map {input[0]} >> {log} 2>&1\ntar -cf {output[1]} {output[0]} >> {log} 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "joint_genotype_gvcfs",
+            "EXTRACT_DIR=$(mktemp -d .oxo-joint-gvcf.XXXXXX)\ntrap 'rm -rf \"$EXTRACT_DIR\";' EXIT\ntar -xf {input[0]} -C \"$EXTRACT_DIR\"\ngatk GenotypeGVCFs --java-options '-Xmx7000m' -R {input[1]} --heterozygosity {config.gatk_het_prior} --genomicsdb-shared-posixfs-optimizations true -V gendb://\"$EXTRACT_DIR/results/gatk_genomics_db\" -O {output[0]} &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "joint_genotype_gvcfs_long",
+            "mkdir -p results/vcfs/work\nEXTRACT_DIR=$(mktemp -d .oxo-joint-gvcf.XXXXXX)\ntrap 'rm -rf \"$EXTRACT_DIR\";' EXIT\ntar -xf {input[0]} -C \"$EXTRACT_DIR\"\ngatk GenotypeGVCFs --java-options '-Xmx7000m' -R {input[1]} --heterozygosity {config.gatk_het_prior} --genomicsdb-shared-posixfs-optimizations true -V gendb://\"$EXTRACT_DIR/results/gatk_genomics_db\" -O {output[0]} &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "compress_joint_raw_vcf",
+            "bcftools view -Oz -o {output[0]} {input[0]} 2> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "glnexus_joint",
+            "glnexus_db=\"results/vcfs/GLnexus.DB\"\nrm -rf \"$glnexus_db\"\ntrap 'rm -rf \"$glnexus_db\";' EXIT\n\nglnexus_mem_gbytes=8\nif [ \"$glnexus_mem_gbytes\" -lt 1 ]; then\n    glnexus_mem_gbytes=1\nfi\n\nglnexus_cli --dir \"$glnexus_db\" --mem-gbytes \"$glnexus_mem_gbytes\" \\\n    --config DeepVariant --threads {threads} {input} 2> {log} \\\n    | bcftools view -Oz -o {output[0]} - 2>> {log}\nbcftools index -f -t {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "glnexus_joint_long",
+            "glnexus_db=\"results/vcfs/GLnexus.DB\"\nrm -rf \"$glnexus_db\"\ntrap 'rm -rf \"$glnexus_db\";' EXIT\n\nglnexus_mem_gbytes=8\nif [ \"$glnexus_mem_gbytes\" -lt 1 ]; then\n    glnexus_mem_gbytes=1\nfi\n\nglnexus_cli --dir \"$glnexus_db\" --mem-gbytes \"$glnexus_mem_gbytes\" \\\n    --config DeepVariant --threads {threads} {input} 2> {log} \\\n    | bcftools view -Oz -o {output[0]} - 2>> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "bcftools_regions",
+            ": > {log}\nmkdir -p results/vcfs/regions\nidx=0\nwhile IFS= read -r line; do\n    contig=$(printf '%s' \"$line\" | cut -f1)\n    [ -z \"$contig\" ] && continue\n    region=$(printf 'L%06d' \"$idx\")\n    printf '%s\n' \"$contig\" > \"results/vcfs/regions/$region.txt\"\n    printf '%s\t%s\n' \"$region\" \"$contig\"\n    idx=$((idx + 1))\ndone < {input[0]} > results/vcfs/regions/regions.tsv\n (declared template — no execution record)"
+          ],
+          [
+            "bcftools_call",
+            ": > {log}\nCONTIG=$(cat {input[1]})\nBAMS=()\nRG=()\nfor s in $(echo \"{config.samples_list}\" | tr ',' ' '); do\n    if [ -f \"results/bams/markdup/$s.bam\" ]; then\n        BAMS+=(\"results/bams/markdup/$s.bam\"); RG+=(\"results/bams/markdup/$s.bam\" \"$s\")\n    elif [ -f \"results/bams/merged/$s.bam\" ]; then\n        BAMS+=(\"results/bams/merged/$s.bam\"); RG+=(\"results/bams/merged/$s.bam\" \"$s\")\n    elif [ -f \"results/bams/input/$s.bam\" ]; then\n        BAMS+=(\"results/bams/input/$s.bam\"); RG+=(\"results/bams/input/$s.bam\" \"$s\")\n    fi\ndone\nif [ ${#BAMS[@]} -eq 0 ]; then\n    echo \"no final BAM found for any sample — skipping bcftools_call for region {region}\" >> {log}\n    exit 0\nfi\n# mpileup names samples by the BAMs' read-group SM, and merges BAMs that\n# share one. -G assigns every read in each BAM to its sample_id (v2.3.0).\nREAD_GROUPS=$(mktemp \".oxo-bcftools-rg.XXXXXX\")\ntrap 'rm -f \"$READ_GROUPS\";' EXIT\nprintf '*\\t%s\\t%s\\n' \"${RG[@]}\" > \"$READ_GROUPS\"\nbcftools mpileup -f results/reference/{config.reference_name}.fa.gz -G \"$READ_GROUPS\" -q {config.bcftools_min_mapq} -Q {config.bcftools_min_baseq} -d {config.bcftools_max_depth} -r \"$CONTIG\" --threads {threads} -Ou \"${BAMS[@]}\" 2> {log} | bcftools call -m --ploidy {config.ploidy} --threads {threads} -v -Oz -o {output[0]} - 2>> {log}\nbcftools index -f -t {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "bcftools_call_long",
+            ": > {log}\nCONTIG=$(cat {input[1]})\nBAMS=()\nRG=()\nfor s in $(echo \"{config.samples_list}\" | tr ',' ' '); do\n    if [ -f \"results/bams/markdup/$s.bam\" ]; then\n        BAMS+=(\"results/bams/markdup/$s.bam\"); RG+=(\"results/bams/markdup/$s.bam\" \"$s\")\n    elif [ -f \"results/bams/merged/$s.bam\" ]; then\n        BAMS+=(\"results/bams/merged/$s.bam\"); RG+=(\"results/bams/merged/$s.bam\" \"$s\")\n    elif [ -f \"results/bams/input/$s.bam\" ]; then\n        BAMS+=(\"results/bams/input/$s.bam\"); RG+=(\"results/bams/input/$s.bam\" \"$s\")\n    fi\ndone\nif [ ${#BAMS[@]} -eq 0 ]; then\n    echo \"no final BAM found for any sample — skipping bcftools_call_long for region {region}\" >> {log}\n    exit 0\nfi\nREAD_GROUPS=$(mktemp \".oxo-bcftools-rg.XXXXXX\")\ntrap 'rm -f \"$READ_GROUPS\";' EXIT\nprintf '*\\t%s\\t%s\\n' \"${RG[@]}\" > \"$READ_GROUPS\"\nbcftools mpileup -f results/reference/{config.reference_name}.fa.gz -G \"$READ_GROUPS\" -q {config.bcftools_min_mapq} -Q {config.bcftools_min_baseq} -d {config.bcftools_max_depth} -r \"$CONTIG\" --threads {threads} -Ou \"${BAMS[@]}\" 2> {log} | bcftools call -m --ploidy {config.ploidy} --threads {threads} -v -Oz -o {output[0]} - 2>> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "bcftools_concat_regions",
+            "# Each region VCF holds one contig, so nothing overlaps and concat can read\n# the files one at a time; -a would open them all at once, which exceeds the\n# open-file limit on fragmented assemblies (v2.3.0 -f LIST).\nLIST=$(mktemp \".oxo-bcftools-concat.XXXXXX\")\ntrap 'rm -f \"$LIST\";' EXIT\nprintf '%s\\n' {input} > \"$LIST\"\nbcftools concat -D -f \"$LIST\" -Ou 2> {log} | bcftools sort -T . -Oz -o {output[0]} - 2>> {log}\nbcftools index -f -t {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "bcftools_concat_regions_long",
+            "LIST=$(mktemp \".oxo-bcftools-concat.XXXXXX\")\ntrap 'rm -f \"$LIST\";' EXIT\nprintf '%s\\n' {input} > \"$LIST\"\nbcftools concat -D -f \"$LIST\" -Ou 2> {log} | bcftools sort -T . -Oz -o {output[0]} - 2>> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "variant_filtration",
+            "gatk VariantFiltration -R {input[2]} -V {input[0]} --output {output[0]} --filter-name \"RPRS_filter\" --filter-expression \"(vc.isSNP() && (vc.hasAttribute('ReadPosRankSum') && ReadPosRankSum < -8.0)) || ((vc.isIndel() || vc.isMixed()) && (vc.hasAttribute('ReadPosRankSum') && ReadPosRankSum < -20.0)) || (vc.hasAttribute('QD') && QD < 2.0)\" --filter-name \"FS_SOR_filter\" --filter-expression \"(vc.isSNP() && ((vc.hasAttribute('FS') && FS > 60.0) || (vc.hasAttribute('SOR') &&  SOR > 3.0))) || ((vc.isIndel() || vc.isMixed()) && ((vc.hasAttribute('FS') && FS > 200.0) || (vc.hasAttribute('SOR') &&  SOR > 10.0)))\" --filter-name \"MQ_filter\" --filter-expression \"vc.isSNP() && ((vc.hasAttribute('MQ') && MQ < 40.0) || (vc.hasAttribute('MQRankSum') && MQRankSum < -12.5))\" --filter-name \"QUAL_filter\" --filter-expression \"QUAL < 30.0\" --create-output-variant-index false --invalidate-previous-filters true &> {log}\nbcftools index -f -t {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "variant_filtration_long",
+            "mkdir -p results/vcfs/work\ngatk VariantFiltration -R {input[2]} -V {input[0]} --output {output[0]} --filter-name \"RPRS_filter\" --filter-expression \"(vc.isSNP() && (vc.hasAttribute('ReadPosRankSum') && ReadPosRankSum < -8.0)) || ((vc.isIndel() || vc.isMixed()) && (vc.hasAttribute('ReadPosRankSum') && ReadPosRankSum < -20.0)) || (vc.hasAttribute('QD') && QD < 2.0)\" --filter-name \"FS_SOR_filter\" --filter-expression \"(vc.isSNP() && ((vc.hasAttribute('FS') && FS > 60.0) || (vc.hasAttribute('SOR') &&  SOR > 3.0))) || ((vc.isIndel() || vc.isMixed()) && ((vc.hasAttribute('FS') && FS > 200.0) || (vc.hasAttribute('SOR') &&  SOR > 10.0)))\" --filter-name \"MQ_filter\" --filter-expression \"vc.isSNP() && ((vc.hasAttribute('MQ') && MQ < 40.0) || (vc.hasAttribute('MQRankSum') && MQRankSum < -12.5))\" --filter-name \"QUAL_filter\" --filter-expression \"QUAL < 30.0\" --invalidate-previous-filters true &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "compress_filtered_vcf",
+            "bcftools view -Oz -o {output[0]} {input[0]} 2> {log}\nbcftools index -f -c {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "collect_fastp_stats_library_u1_cohort_sample1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && mkdir -p 'results/qc_metrics/fastp'\npython scripts/collect_fastp_stats.py results/fastp/sample1/sample1/u1.json results/qc_metrics/fastp/sample1.json"
+          ],
+          [
+            "collect_fastp_stats_library_u1_cohort_sample2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && mkdir -p 'results/qc_metrics/fastp'\npython scripts/collect_fastp_stats.py results/fastp/sample2/sample2/u1.json results/qc_metrics/fastp/sample2.json"
+          ],
+          [
+            "collect_fastp_stats_library_u1_cohort_sample3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && mkdir -p 'results/qc_metrics/fastp'\npython scripts/collect_fastp_stats.py results/fastp/sample3/sample3/u1.json results/qc_metrics/fastp/sample3.json"
+          ],
+          [
+            "bam_stats_cohort_sample1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/qc_metrics/bam'\\''\nsamtools coverage results/bams/merged/sample1.bam -o results/qc_metrics/bam/sample1_coverage.txt\nsamtools flagstat -O tsv results/bams/merged/sample1.bam > results/qc_metrics/bam/sample1_flagstat.txt\n'"
+          ],
+          [
+            "bam_stats_cohort_sample2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/qc_metrics/bam'\\''\nsamtools coverage results/bams/merged/sample2.bam -o results/qc_metrics/bam/sample2_coverage.txt\nsamtools flagstat -O tsv results/bams/merged/sample2.bam > results/qc_metrics/bam/sample2_flagstat.txt\n'"
+          ],
+          [
+            "bam_stats_cohort_sample3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && conda run --no-capture-output -n samtools-3e53b18a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/qc_metrics/bam'\\''\nsamtools coverage results/bams/merged/sample3.bam -o results/qc_metrics/bam/sample3_coverage.txt\nsamtools flagstat -O tsv results/bams/merged/sample3.bam > results/qc_metrics/bam/sample3_flagstat.txt\n'"
+          ],
+          [
+            "bam_stats_markdup",
+            "samtools coverage {input[0]} -o {output[0]}\nsamtools flagstat -O tsv {input[0]} > {output[1]}\n (declared template — no execution record)"
+          ],
+          [
+            "bam_stats_external",
+            "samtools coverage {input[0]} -o {output[0]}\nsamtools flagstat -O tsv {input[0]} > {output[1]}\n (declared template — no execution record)"
+          ],
+          [
+            "parse_bam_stats_cohort_sample1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && mkdir -p 'results/qc_metrics/bam'\npython scripts/parse_bam_stats.py results/qc_metrics/bam/sample1_coverage.txt results/qc_metrics/bam/sample1_flagstat.txt results/qc_metrics/bam/sample1.json"
+          ],
+          [
+            "parse_bam_stats_cohort_sample2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && mkdir -p 'results/qc_metrics/bam'\npython scripts/parse_bam_stats.py results/qc_metrics/bam/sample2_coverage.txt results/qc_metrics/bam/sample2_flagstat.txt results/qc_metrics/bam/sample2.json"
+          ],
+          [
+            "parse_bam_stats_cohort_sample3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && mkdir -p 'results/qc_metrics/bam'\npython scripts/parse_bam_stats.py results/qc_metrics/bam/sample3_coverage.txt results/qc_metrics/bam/sample3_flagstat.txt results/qc_metrics/bam/sample3.json"
+          ],
+          [
+            "combine_qc_metrics",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher' && mkdir -p 'results/qc_metrics'\npython scripts/combine_qc_metrics.py results/qc_metrics/fastp/sample1.json results/qc_metrics/fastp/sample2.json results/qc_metrics/fastp/sample3.json results/qc_metrics/bam/sample1.json results/qc_metrics/bam/sample2.json results/qc_metrics/bam/sample3.json results/qc_metrics/qc_report.tsv"
+          ],
+          [
+            "mosdepth",
+            "mosdepth --d4 -t {threads} results/callable_sites/depths/{sample} {input[0]} &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mosdepth_markdup",
+            "mosdepth --d4 -t {threads} results/callable_sites/depths/{sample} {input[0]} &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mosdepth_external",
+            "mosdepth --d4 -t {threads} results/callable_sites/depths/{sample} {input[0]} &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "clam_collect",
+            "# Name the samples explicitly: without a samples file clam names each sample\n# by its file name up to the first dot, so sample_id ind.1 would become \"ind\"\n# (upstream v2.3.0 clam_collect samples-file fix). The d4 names are\n# {sample}.per-base.d4, so stripping that suffix recovers the exact sample id.\nSAMPLES=$(mktemp \"results/callable_sites/clam_samples_XXXXXX.tsv\")\ntrap 'rm -f \"$SAMPLES\"' EXIT\nprintf 'sample_name\\tfile_path\\n' > \"$SAMPLES\"\nfor f in {input}; do\n    printf '%s\\t%s\\n' \"$(basename \"$f\" .per-base.d4)\" \"$f\" >> \"$SAMPLES\"\ndone\nclam collect -o {output[0]} -t {threads} --samples \"$SAMPLES\" &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "callable_coverage_thresholds",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "clam_loci",
+            "threshold() { awk -F '\t' -v key=\"$1\" '$1 == key {print $2}' {input[1]}; }\nclam loci -o {output[0]} -t {threads} -m \"$(threshold min_sample_depth)\" -d \"$(threshold clam_min_proportion)\" --max-mean-depth \"$(threshold clam_max_mean_depth)\" {input[0]} &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "coverage_bed",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "genmap_index",
+            "set -euo pipefail\n\n# Decompress into a job-private directory: the shared path can be a FASTA\n# another job or the user owns, and this job must not overwrite or delete it\n# (upstream v2.3.0 genmap_index WORK-dir fix).\nWORK=$(mktemp -d \"results/callable_sites/genmap_index_work_XXXXXX\")\ntrap 'rm -rf \"$WORK\"' EXIT\nREF_FASTA=\"$WORK/$(basename \"{input[0]}\" .gz)\"\n\ngunzip -c \"{input[0]}\" > \"$REF_FASTA\"\nSIZE_BYTES=$(wc -c < \"$REF_FASTA\" | tr -d '[:space:]')\n\n: > \"{log}\"\necho \"Decompressed FASTA size (bytes): $SIZE_BYTES\" >> \"{log}\"\n\nif (( SIZE_BYTES > 5368709120 )); then\n    # >= 5 GB: skew index mode (upstream GENMAP_SKEW_THRESHOLD_BYTES)\n    echo \"GenMap index mode: skew (-A skew)\" >> \"{log}\"\n    genmap index -F \"$REF_FASTA\" -I \"{output[0]}\" -A skew >> \"{log}\" 2>&1\nelif (( SIZE_BYTES > 2147483648 )); then\n    # >= 2 GB: sampled index mode (upstream GENMAP_SAMPLING_THRESHOLD_BYTES, value 20)\n    echo \"GenMap index mode: sampled (-S 20)\" >> \"{log}\"\n    genmap index -F \"$REF_FASTA\" -I \"{output[0]}\" -S 20 >> \"{log}\" 2>&1\nelse\n    echo \"GenMap index mode: default (divsufsort)\" >> \"{log}\"\n    genmap index -F \"$REF_FASTA\" -I \"{output[0]}\" >> \"{log}\" 2>&1\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "genmap_mappability",
+            "genmap map -K {config.callable_sites_kmer} -E 2 -I {input[0]} -O results/callable_sites/mappability -bg -T {threads} &> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "mappability_bed",
+            "awk -v min={config.callable_sites_min_score} '$4 >= min {print $1\"\\t\"$2\"\\t\"$3}' {input[0]} 2> {log} | bedtools sort -i - 2>> {log} | bedtools merge -d {config.callable_sites_merge_distance} -i - > {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "callable_sites_bed",
+            "# A site is callable only if every enabled source passes it (upstream v2.3.0\n# intersect fix; the v2.2 cat|sort|merge was a union). The port always enables\n# both sources together, so the two-bed intersect is written concretely in\n# place of upstream's get_callable_source_beds lambda.\n(cat {input[0]} | bedtools intersect -a - -b {input[1]}) 2> {log} | bedtools sort -i - 2>> {log} | bedtools merge -i - > {output[0]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_filter_individuals",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "postprocess_basic_filter",
+            "# -a trims ALT alleles unseen in the kept samples, which can leave only the\n# spanning-deletion allele *: such a record carries no variant. ALT=\"*\"\n# alone would match any record with a * allele, so require it to be the only\n# one (v2.3.0).\nbcftools view -S {input[1]} -f .,PASS {input[0]} -a -U -O u \\\n    | bcftools +fill-tags -Ou \\\n    | bcftools view -m2 -e 'AF==0 | ref=\"N\" | ALT=\".\" | (N_ALT=1 & ALT=\"*\")' -O z -o {output[0]}\nbcftools index -f -t {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_basic_filter_long",
+            "# -a trims ALT alleles unseen in the kept samples, which can leave only the\n# spanning-deletion allele *: such a record carries no variant. ALT=\"*\"\n# alone would match any record with a * allele, so require it to be the only\n# one (v2.3.0).\nbcftools view -S {input[1]} -f .,PASS {input[0]} -a -U -O u \\\n    | bcftools +fill-tags -Ou \\\n    | bcftools view -m2 -e 'AF==0 | ref=\"N\" | ALT=\".\" | (N_ALT=1 & ALT=\"*\")' -O z -o {output[0]}\nbcftools index -f -c {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_update_bed",
+            "# Refine the callable-sites BED: contigs shorter than contig_size and the\n# excluded scaffolds land in dropped_contigs.bed; strict_filter restricts the\n# VCF to the refined BED, so VCF and BED agree on which contigs were dropped.\nawk -v size={config.postprocess_contig_size} -v excluded=\"{config.postprocess_exclude_scaffolds}\" \\\n    'BEGIN {OFS = \"\\t\"; n = split(excluded, names, \",\"); for (i = 1; i <= n; i++) skip[names[i]] = 1}\n     $2 < size || ($1 in skip) {print $1, 0, $2}' \\\n    {input[1]} > {output[1]} 2> {log}\nbedtools subtract -a {input[0]} -b {output[1]} 2>> {log} \\\n    | bedtools sort -i - 2>> {log} \\\n    | bedtools merge -i - > {output[0]} 2>> {log}\n# bcftools rejects an empty targets file in strict_filter.\nif [ ! -s {output[0]} ]; then\n    echo \"No callable sites remain after removing contigs shorter than\" \\\n        \"contig_size ({config.postprocess_contig_size} bp) and those in exclude_scaffolds.\" \\\n        | tee -a {log} >&2\n    exit 1\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_strict_filter",
+            "# -T keeps a record when its POS is callable. -R keeps any record whose REF\n# overlaps a callable region, admitting indels anchored at a non-callable\n# base; -T also streams instead of seeking per interval (v2.3.0). Excluded\n# scaffolds are now removed by update_bed, so no -t ^ branch is needed.\nUPPER_BOUND=$(awk -v m=\"{config.postprocess_maf}\" 'BEGIN { printf \"%.6g\", 1-m }')\nbcftools view -T {input[0]} -m2 -M2 \\\n    -e \"F_MISSING > {config.postprocess_missingness} | AF<{config.postprocess_maf} | AF>$UPPER_BOUND\" \\\n    {input[1]} -O z -o {output[0]}\nbcftools index -f -t {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_strict_filter_long",
+            "# -T keeps a record when its POS is callable (see short twin); excluded\n# scaffolds are removed by update_bed.\nUPPER_BOUND=$(awk -v m=\"{config.postprocess_maf}\" 'BEGIN { printf \"%.6g\", 1-m }')\nbcftools view -T {input[0]} -m2 -M2 \\\n    -e \"F_MISSING > {config.postprocess_missingness} | AF<{config.postprocess_maf} | AF>$UPPER_BOUND\" \\\n    {input[1]} -O z -o {output[0]}\nbcftools index -f -c {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_subset_indels",
+            "bcftools view -v indels -O z -o {output[0]} {input[0]}\nbcftools index -f -t {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_subset_indels_long",
+            "bcftools view -v indels -O z -o {output[0]} {input[0]}\nbcftools index -f -c {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_subset_snps",
+            "bcftools view -v snps -e 'TYPE ~ \"indel\"' -O z -o {output[0]} {input[0]}\nbcftools index -f -t {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_subset_snps_long",
+            "bcftools view -v snps -e 'TYPE ~ \"indel\"' -O z -o {output[0]} {input[0]}\nbcftools index -f -c {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_drop_indel_snps",
+            "bcftools query -f '%CHROM\\t%POS\\t%REF\\t%ALT\\n' {input[0]} \\\n    | awk 'length($3) == 1 {print $1\"\\t\"$2}' \\\n    | bgzip -c > {output[0]}\ntabix -s1 -b2 -e2 {output[0]}\nbcftools view -T {output[0]} {input[0]} -Oz -o {output[1]}\nbcftools index -f -t {output[1]}\n (declared template — no execution record)"
+          ],
+          [
+            "postprocess_drop_indel_snps_long",
+            "bcftools query -f '%CHROM\\t%POS\\t%REF\\t%ALT\\n' {input[0]} \\\n    | awk 'length($3) == 1 {print $1\"\\t\"$2}' \\\n    | bgzip -c > {output[0]}\ntabix -C -s1 -b2 -e2 {output[0]}\nbcftools view -T {output[0]} {input[0]} -Oz -o {output[1]}\nbcftools index -f -c {output[1]}\n (declared template — no execution record)"
+          ],
+          [
+            "qc_contig_map",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "qc_vcftools_individuals",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "qc_subsample_snps",
+            "## Keep unfiltered sites for the samples that passed the depth filter, then\n## retain biallelic SNPs with MAF >= 0.01 (either allele can be the minor one)\n## and <= 75% missing. The site filters must see only those samples: bcftools\n## applies -e before -S, and the caller's INFO/AF covers every sample, so AF\n## is recomputed after subsetting (v2.3.0 fill-tags stage). F_MISSING is\n## computed from the genotypes present, which are the kept samples' by then.\n## exclude mirrors upstream's _exclude_scaffolds_arg: trim the comma list,\n## hand bcftools one quoted ^list token (eval reparses the quoting).\nexclude=\"\"\nEXCLUDE_CLEAN=$(printf '%s' \"{config.qc_exclude_scaffolds}\" | tr -d ' ' | sed -E 's/,+/,/g; s/^,//; s/,$//')\nif [ -n \"$EXCLUDE_CLEAN\" ]\nthen\n    exclude=\"-t '^$EXCLUDE_CLEAN'\"\nfi\neval bcftools view -S {input[1]} $exclude -f .,PASS -Ou {input[0]} 2> {log} \\\n    | bcftools +fill-tags -Ou -- -t AF 2>> {log} \\\n    | bcftools view -v snps -m2 -M2 \\\n        -e 'AF==1 | AF==0 | AF<0.01 | AF>0.99 | ALT=\"*\" | F_MISSING > 0.75 | TYPE~\"indel\" | ref=\"N\"' \\\n        -O z -o {output[0]} 2>> {log}\nbcftools index -f -c {output[0]} >> {log} 2>&1\n\n# Figure out window size to get ~100k SNPs\nALLSITES=$(bcftools query -f '%CHROM\\t%POS\\n' {output[0]} | wc -l)\nSITES=$(( ALLSITES / 100000 ))\n\n# If < 150k SNPs, take all; otherwise prune\nif [[ $SITES -gt 1 ]]\nthen\n    # Seeded prune (v2.3.0): reruns now give the same PCA and ADMIXTURE.\n    bcftools +prune -w $SITES -n 1 -N rand --random-seed 42 -O z -o {output[1]} {output[0]} >> {log} 2>&1\nelse\n    bcftools view -O z -o {output[1]} {output[0]} >> {log} 2>&1\nfi\n\nbcftools query --allow-undef-tags -f '%CHROM\\t%POS\\t%ID\\t%INFO/AF\\t%QUAL\\t%INFO/ReadPosRankSum\\t%INFO/FS\\t%INFO/SOR\\t%INFO/MQ\\t%INFO/MQRankSum\\n' \\\n    {output[1]} > {output[2]} 2>> {log}\n (declared template — no execution record)"
+          ],
+          [
+            "qc_prepare_plink_inputs",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "qc_copy_qc_report",
+            "cp {input[0]} {output[0]} (declared template — no execution record)"
+          ],
+          [
+            "qc_plink",
+            "# Upstream's Snakemake shell runs with errexit/pipefail; keep a failed\n# plink2, awk or plink from being masked by the final command's exit status.\nset -euo pipefail\n# v2.3.0: drop sparse samples first, so the number of PCs can follow the\n# number of samples left: plink2 cannot compute more than samples - 1.\nplink2 --vcf {input[0]} --memory {effective_memory_mb} --out results/qc/plink \\\n    --vcf-half-call missing \\\n    --mind {config.qc_max_sample_missingness} \\\n    --allow-extra-chr --autosome-num 95 --make-bed \\\n    --const-fid &> {log}\nN=$(wc -l < {output[2]})\nif [ \"$N\" -lt 3 ]; then\n    echo \"ERROR: QC needs at least 3 samples, but $N remain after the\" \\\n        \"depth and missingness filters (modules.qc.min_depth,\" \\\n        \"modules.qc.max_sample_missingness).\" | tee -a {log} >&2\n    exit 1\nfi\nPCS=$(( N - 1 < {config.qc_pca_dims} ? N - 1 : {config.qc_pca_dims} ))\n# v2.3.1: plink2 refuses a PCA that includes variants with MAF below\n# 0.25 / sqrt(samples), and QC keeps SNPs down to MAF 0.01, so with\n# under 625 samples leave rarer ones out of the PCA (only; KING\n# still sees them). Rounded up: plink2 rejects a lower floor.\nGRM_MAF=$(LC_ALL=C awk -v n=\"$N\" 'BEGIN { printf \"%.6f\", int(0.25 / sqrt(n) * 1e6 + 1) / 1e6 }')\nplink2 --bfile results/qc/plink --out results/qc/plink \\\n    --pca $PCS --grm-maf $GRM_MAF --make-king square \\\n    --allow-extra-chr --autosome-num 95 --bad-freqs >> {log} 2>&1\nplink --vcf {input[0]} --out results/qc/plink \\\n    --vcf-half-call missing \\\n    --mind {config.qc_max_sample_missingness} \\\n    --allow-extra-chr --autosome-num 95 --distance square \\\n    --const-fid >> {log} 2>&1\n (declared template — no execution record)"
+          ],
+          [
+            "qc_setup_admixture",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "qc_admixture",
+            "# v2.3.0: run in a private work dir. ADMIXTURE writes its .P/.Q next to the\n# bed prefix, so symlink the declared bed/fam and copy only the remapped .bim\n# — the declared inputs are never touched in place (the engine's \"input\n# changed while the rule was running\" provenance warning) and the undeclared\n# .P byproducts vanish with the work dir instead of being swept into\n# results/qc by a wildcard mv.\nWORK=$(mktemp -d results/qc/admixture_XXXXXX)\ntrap 'rm -rf \"$WORK\";' EXIT\nln -s \"$(realpath {input[0]})\" \"$WORK/plink.bed\"\nln -s \"$(realpath {input[1]})\" \"$WORK/plink.fam\"\ncp {input[2]} \"$WORK/plink.bim\"\n(cd \"$WORK\" && admixture plink.bed 2 && admixture plink.bed 3) &> {log}\nmv \"$WORK/plink.2.Q\" {output[1]}\nmv \"$WORK/plink.3.Q\" {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "generate_coords_file",
+            "# The engine drops empty script args; keep the (possibly empty) metadata path\n# as a quoted shell variable so python always receives both arguments.\n# Without an environment the script also runs under system python3 (no pandas).\nSAMPLE_METADATA=\"{config.sample_metadata}\"\npython scripts/generate_coords.py \"$SAMPLE_METADATA\" {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "qc_dashboard",
+            "# The engine drops empty script args; keep the (possibly empty) API key as a\n# quoted shell variable so Rscript always receives all six arguments.\nGOOGLE_API_KEY=\"{config.qc_google_api_key}\"\nRscript scripts/qc_dashboard_render.R results/qc {config.qc_clusters} {config.qc_min_depth} \"$GOOGLE_API_KEY\" true scripts/qc_dashboard_interactive.Rmd {output[0]}\n (declared template — no execution record)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "bam_stats_cohort_sample1",
+                "results/bams/merged/sample1.bam",
+                "1.5 KiB",
+                "2026-12-18T12:32:17Z"
+              ],
+              [
+                "bam_stats_cohort_sample2",
+                "results/bams/merged/sample2.bam",
+                "1.4 KiB",
+                "2026-12-18T12:32:17Z"
+              ],
+              [
+                "bam_stats_cohort_sample3",
+                "results/bams/merged/sample3.bam",
+                "1.6 KiB",
+                "2026-12-18T12:32:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample1",
+                "results/filtered_fastqs/sample1/sample1/u1_1.fastq.gz",
+                "514 B",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample1",
+                "results/filtered_fastqs/sample1/sample1/u1_2.fastq.gz",
+                "510 B",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample1",
+                "results/reference/my_organism.dict",
+                "185 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample1",
+                "results/reference/my_organism.fa.gz",
+                "32.4 KiB",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample1",
+                "results/reference/my_organism.fa.gz.fai",
+                "21 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample2",
+                "results/filtered_fastqs/sample2/sample2/u1_1.fastq.gz",
+                "506 B",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample2",
+                "results/filtered_fastqs/sample2/sample2/u1_2.fastq.gz",
+                "509 B",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample2",
+                "results/reference/my_organism.dict",
+                "185 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample2",
+                "results/reference/my_organism.fa.gz",
+                "32.4 KiB",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample2",
+                "results/reference/my_organism.fa.gz.fai",
+                "21 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample3",
+                "results/filtered_fastqs/sample3/sample3/u1_1.fastq.gz",
+                "511 B",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample3",
+                "results/filtered_fastqs/sample3/sample3/u1_2.fastq.gz",
+                "511 B",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample3",
+                "results/reference/my_organism.dict",
+                "185 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample3",
+                "results/reference/my_organism.fa.gz",
+                "32.4 KiB",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "bwa_mem_library_u1_cohort_sample3",
+                "results/reference/my_organism.fa.gz.fai",
+                "21 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "collect_fastp_stats_library_u1_cohort_sample1",
+                "results/fastp/sample1/sample1/u1.json",
+                "91.3 KiB",
+                "2026-12-18T12:30:18Z"
+              ],
+              [
+                "collect_fastp_stats_library_u1_cohort_sample2",
+                "results/fastp/sample2/sample2/u1.json",
+                "91.3 KiB",
+                "2026-12-18T12:30:18Z"
+              ],
+              [
+                "collect_fastp_stats_library_u1_cohort_sample3",
+                "results/fastp/sample3/sample3/u1.json",
+                "91.3 KiB",
+                "2026-12-18T12:30:18Z"
+              ],
+              [
+                "combine_qc_metrics",
+                "results/qc_metrics/bam/sample1.json",
+                "233 B",
+                "2026-12-18T12:33:14Z"
+              ],
+              [
+                "combine_qc_metrics",
+                "results/qc_metrics/bam/sample2.json",
+                "233 B",
+                "2026-12-18T12:33:14Z"
+              ],
+              [
+                "combine_qc_metrics",
+                "results/qc_metrics/bam/sample3.json",
+                "233 B",
+                "2026-12-18T12:33:44Z"
+              ],
+              [
+                "combine_qc_metrics",
+                "results/qc_metrics/fastp/sample1.json",
+                "134 B",
+                "2026-12-18T12:30:44Z"
+              ],
+              [
+                "combine_qc_metrics",
+                "results/qc_metrics/fastp/sample2.json",
+                "134 B",
+                "2026-12-18T12:30:44Z"
+              ],
+              [
+                "combine_qc_metrics",
+                "results/qc_metrics/fastp/sample3.json",
+                "134 B",
+                "2026-12-18T12:30:44Z"
+              ],
+              [
+                "fastp_library_u1_cohort_sample1",
+                "raw/sample1_1.fastq.gz",
+                "535 B",
+                "2026-12-12T17:05:07Z"
+              ],
+              [
+                "fastp_library_u1_cohort_sample1",
+                "raw/sample1_2.fastq.gz",
+                "530 B",
+                "2026-12-12T17:05:07Z"
+              ],
+              [
+                "fastp_library_u1_cohort_sample2",
+                "raw/sample2_1.fastq.gz",
+                "528 B",
+                "2026-12-12T17:05:07Z"
+              ],
+              [
+                "fastp_library_u1_cohort_sample2",
+                "raw/sample2_2.fastq.gz",
+                "523 B",
+                "2026-12-12T17:05:07Z"
+              ],
+              [
+                "fastp_library_u1_cohort_sample3",
+                "raw/sample3_1.fastq.gz",
+                "532 B",
+                "2026-12-12T17:05:07Z"
+              ],
+              [
+                "fastp_library_u1_cohort_sample3",
+                "raw/sample3_2.fastq.gz",
+                "523 B",
+                "2026-12-12T17:05:07Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample1",
+                "results/bams/merged/sample1.bam",
+                "1.5 KiB",
+                "2026-12-18T12:32:17Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample1",
+                "results/bams/merged/sample1.bam.csi",
+                "92 B",
+                "2026-12-18T12:32:47Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample1",
+                "results/reference/my_organism.dict",
+                "185 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample1",
+                "results/reference/my_organism.fa.gz",
+                "32.4 KiB",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample1",
+                "results/reference/my_organism.fa.gz.fai",
+                "21 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample2",
+                "results/bams/merged/sample2.bam",
+                "1.4 KiB",
+                "2026-12-18T12:32:17Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample2",
+                "results/bams/merged/sample2.bam.csi",
+                "92 B",
+                "2026-12-18T12:32:46Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample2",
+                "results/reference/my_organism.dict",
+                "185 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample2",
+                "results/reference/my_organism.fa.gz",
+                "32.4 KiB",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample2",
+                "results/reference/my_organism.fa.gz.fai",
+                "21 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample3",
+                "results/bams/merged/sample3.bam",
+                "1.6 KiB",
+                "2026-12-18T12:32:17Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample3",
+                "results/bams/merged/sample3.bam.csi",
+                "92 B",
+                "2026-12-18T12:33:17Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample3",
+                "results/reference/my_organism.dict",
+                "185 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample3",
+                "results/reference/my_organism.fa.gz",
+                "32.4 KiB",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "gatk_haplotypecaller_cohort_sample3",
+                "results/reference/my_organism.fa.gz.fai",
+                "21 B",
+                "2026-12-18T12:30:47Z"
+              ],
+              [
+                "index_bam_csi_cohort_sample1",
+                "results/bams/merged/sample1.bam",
+                "1.5 KiB",
+                "2026-12-18T12:32:17Z"
+              ],
+              [
+                "index_bam_csi_cohort_sample2",
+                "results/bams/merged/sample2.bam",
+                "1.4 KiB",
+                "2026-12-18T12:32:17Z"
+              ],
+              [
+                "index_bam_csi_cohort_sample3",
+                "results/bams/merged/sample3.bam",
+                "1.6 KiB",
+                "2026-12-18T12:32:17Z"
+              ],
+              [
+                "index_reference",
+                "results/reference/my_organism.fa.gz",
+                "32.4 KiB",
+                "2026-12-18T12:30:17Z"
+              ],
+              [
+                "merge_library_bams_library_u1_cohort_sample1",
+                "results/bams/raw/sample1/sample1/u1.bam",
+                "1.5 KiB",
+                "2026-12-18T12:31:17Z"
+              ],
+              [
+                "merge_library_bams_library_u1_cohort_sample2",
+                "results/bams/raw/sample2/sample2/u1.bam",
+                "1.3 KiB",
+                "2026-12-18T12:31:17Z"
+              ],
+              [
+                "merge_library_bams_library_u1_cohort_sample3",
+                "results/bams/raw/sample3/sample3/u1.bam",
+                "1.5 KiB",
+                "2026-12-18T12:31:17Z"
+              ],
+              [
+                "merge_library_level_bams_library_u1_cohort_sample1",
+                "results/bams/library/sample1/sample1/u1.bam",
+                "1.5 KiB",
+                "2026-12-18T12:31:48Z"
+              ],
+              [
+                "merge_library_level_bams_library_u1_cohort_sample2",
+                "results/bams/library/sample2/sample2/u1.bam",
+                "1.4 KiB",
+                "2026-12-18T12:31:48Z"
+              ],
+              [
+                "merge_library_level_bams_library_u1_cohort_sample3",
+                "results/bams/library/sample3/sample3/u1.bam",
+                "1.6 KiB",
+                "2026-12-18T12:31:47Z"
+              ],
+              [
+                "parse_bam_stats_cohort_sample1",
+                "results/qc_metrics/bam/sample1_coverage.txt",
+                "126 B",
+                "2026-12-18T12:32:48Z"
+              ],
+              [
+                "parse_bam_stats_cohort_sample1",
+                "results/qc_metrics/bam/sample1_flagstat.txt",
+                "472 B",
+                "2026-12-18T12:32:48Z"
+              ],
+              [
+                "parse_bam_stats_cohort_sample2",
+                "results/qc_metrics/bam/sample2_coverage.txt",
+                "126 B",
+                "2026-12-18T12:32:48Z"
+              ],
+              [
+                "parse_bam_stats_cohort_sample2",
+                "results/qc_metrics/bam/sample2_flagstat.txt",
+                "472 B",
+                "2026-12-18T12:32:48Z"
+              ],
+              [
+                "parse_bam_stats_cohort_sample3",
+                "results/qc_metrics/bam/sample3_coverage.txt",
+                "126 B",
+                "2026-12-18T12:32:47Z"
+              ],
+              [
+                "parse_bam_stats_cohort_sample3",
+                "results/qc_metrics/bam/sample3_flagstat.txt",
+                "472 B",
+                "2026-12-18T12:32:47Z"
+              ],
+              [
+                "resolve_long_contig_mode",
+                "results/reference/my_organism.fa.gz.fai",
+                "21 B",
+                "2026-12-18T12:30:47Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (95 rules), system (13 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Metrics",
+      "id": "metrics",
+      "content": {
+        "type": "Text",
+        "text": "QC metrics parsed from tool output files in the working directory."
+      },
+      "subsections": [
+        {
+          "title": "flagstat — sample1",
+          "id": "metrics-flagstat-sample1",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "total_reads",
+                "28",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "flagstat — sample2",
+          "id": "metrics-flagstat-sample2",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "total_reads",
+                "28",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "flagstat — sample3",
+          "id": "metrics-flagstat-sample3",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "total_reads",
+                "28",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "sample1",
+          "sample2",
+          "sample3"
+        ],
+        "rows": [
+          [
+            "archive_deepvariant_gvcf",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "archive_gatk_gvcf",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "archive_gatk_gvcf_external",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "archive_gatk_gvcf_markdup",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "bam_stats",
+            "success",
+            "success",
+            "success"
+          ],
+          [
+            "bam_stats_external",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "bam_stats_markdup",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "bcftools_call",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "bcftools_call_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "bcftools_concat_regions",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "bcftools_concat_regions_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "bcftools_regions",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "bwa_mem",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "callable_coverage_thresholds",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "callable_sites_bed",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "clam_collect",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "clam_loci",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "collect_fastp_stats",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "combine_qc_metrics",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "compress_filtered_vcf",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "compress_interval_raw_vcf",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "compress_joint_raw_vcf",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "concat_interval_gvcfs",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "concat_interval_gvcfs_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "concat_interval_vcfs",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "concat_interval_vcfs_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "coverage_bed",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "create_db_intervals",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "create_db_mapfile",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "create_db_mapfile_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "create_gvcf_intervals",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "deepvariant_call",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "deepvariant_call_external",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "deepvariant_call_external_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "deepvariant_call_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "deepvariant_call_markdup",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "deepvariant_call_markdup_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "download_sra",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "fastp",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "fastp_srr",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "filter_picard_intervals",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_genomics_db_import_interval",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_genomics_db_import_interval_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_genotype_gvcfs_interval",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_genotype_gvcfs_interval_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller",
+            "success",
+            "success",
+            "success"
+          ],
+          [
+            "gatk_haplotypecaller_external",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_external_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_external",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_external_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_markdup",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_markdup_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_markdup",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_markdup_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "generate_coords_file",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "genmap_index",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "genmap_mappability",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "glnexus_joint",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "glnexus_joint_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "index_bam_csi",
+            "success",
+            "success",
+            "success"
+          ],
+          [
+            "index_bam_csi_external",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "index_bam_csi_markdup",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "index_reference",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "joint_genomics_db_import",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "joint_genomics_db_import_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "joint_genotype_gvcfs",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "joint_genotype_gvcfs_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "mappability_bed",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "markdup_library",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "merge_dedup_libraries",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "merge_library_bams",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "merge_library_level_bams",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "mosdepth",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "mosdepth_external",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "mosdepth_markdup",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "normalize_external_gvcf_for_gatk",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "normalize_external_gvcf_for_gatk_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "parse_bam_stats",
+            "success",
+            "success",
+            "success"
+          ],
+          [
+            "picard_intervals",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_basic_filter",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_basic_filter_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_drop_indel_snps",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_drop_indel_snps_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_filter_individuals",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_strict_filter",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_strict_filter_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_subset_indels",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_subset_indels_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_subset_snps",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_subset_snps_long",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "postprocess_update_bed",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "prepare_reference",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "qc_admixture",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "qc_contig_map",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "qc_copy_qc_report",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "qc_dashboard",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "qc_plink",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "qc_prepare_plink_inputs",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "qc_setup_admixture",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "qc_subsample_snps",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "qc_vcftools_individuals",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "resolve_long_contig_mode",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "stage_external_bam",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "variant_filtration",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "variant_filtration_long",
+            "-",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:1a9c5b876b63db31cdfd5bb52c5701dd2b3d9a945c1b7ada08adddaf2e0dd8b9"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "ea036da185fa97d0fb2a7b66be4739dbfa968816"
+          ],
+          [
+            "Host",
+            "cu02"
+          ],
+          [
+            "Env lock archive_deepvariant_gvcf_cohort_sample1",
+            "conda|sha256:99ea1fb87ad4fdf35f670116ff32067f5acec0a0e67014daf6bc4395cb0aac51"
+          ],
+          [
+            "Env lock archive_deepvariant_gvcf_cohort_sample2",
+            "conda|sha256:99ea1fb87ad4fdf35f670116ff32067f5acec0a0e67014daf6bc4395cb0aac51"
+          ],
+          [
+            "Env lock archive_deepvariant_gvcf_cohort_sample3",
+            "conda|sha256:99ea1fb87ad4fdf35f670116ff32067f5acec0a0e67014daf6bc4395cb0aac51"
+          ],
+          [
+            "Env lock bam_stats_cohort_sample1",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock bam_stats_cohort_sample2",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock bam_stats_cohort_sample3",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock bcftools_concat_regions",
+            "system|unavailable"
+          ],
+          [
+            "Env lock bcftools_concat_regions_long",
+            "conda|sha256:99ea1fb87ad4fdf35f670116ff32067f5acec0a0e67014daf6bc4395cb0aac51"
+          ],
+          [
+            "Env lock bcftools_regions",
+            "conda|sha256:99ea1fb87ad4fdf35f670116ff32067f5acec0a0e67014daf6bc4395cb0aac51"
+          ],
+          [
+            "Env lock bwa_mem_library_u1_cohort_sample1",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock bwa_mem_library_u1_cohort_sample2",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock bwa_mem_library_u1_cohort_sample3",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock callable_coverage_thresholds",
+            "conda|sha256:6f08bbc03f4af82ff82a402445f439f7d237b6042b5af79ccb31b7ddacbd8ddf"
+          ],
+          [
+            "Env lock callable_sites_bed",
+            "conda|sha256:a3ae99a1cd01e0e1cffc8c78c510d1b0cf1cc641d0bde5c6fea50b44f93bc094"
+          ],
+          [
+            "Env lock clam_collect_cohort_sample1",
+            "conda|sha256:e30a2b08c10f2b64c56e545020df20cb2cdb3c767fee5f0bb882827400562c8a"
+          ],
+          [
+            "Env lock clam_collect_cohort_sample2",
+            "conda|sha256:e30a2b08c10f2b64c56e545020df20cb2cdb3c767fee5f0bb882827400562c8a"
+          ],
+          [
+            "Env lock clam_collect_cohort_sample3",
+            "conda|sha256:e30a2b08c10f2b64c56e545020df20cb2cdb3c767fee5f0bb882827400562c8a"
+          ],
+          [
+            "Env lock clam_loci",
+            "conda|sha256:e30a2b08c10f2b64c56e545020df20cb2cdb3c767fee5f0bb882827400562c8a"
+          ],
+          [
+            "Env lock collect_fastp_stats_library_u1_cohort_sample1",
+            "system|unavailable"
+          ],
+          [
+            "Env lock collect_fastp_stats_library_u1_cohort_sample2",
+            "system|unavailable"
+          ],
+          [
+            "Env lock collect_fastp_stats_library_u1_cohort_sample3",
+            "system|unavailable"
+          ],
+          [
+            "Env lock combine_qc_metrics",
+            "system|unavailable"
+          ],
+          [
+            "Env lock compress_filtered_vcf",
+            "conda|sha256:99ea1fb87ad4fdf35f670116ff32067f5acec0a0e67014daf6bc4395cb0aac51"
+          ],
+          [
+            "Env lock compress_interval_raw_vcf",
+            "conda|sha256:99ea1fb87ad4fdf35f670116ff32067f5acec0a0e67014daf6bc4395cb0aac51"
+          ],
+          [
+            "Env lock compress_joint_raw_vcf",
+            "conda|sha256:99ea1fb87ad4fdf35f670116ff32067f5acec0a0e67014daf6bc4395cb0aac51"
+          ],
+          [
+            "Env lock concat_interval_vcfs",
+            "conda|sha256:99ea1fb87ad4fdf35f670116ff32067f5acec0a0e67014daf6bc4395cb0aac51"
+          ],
+          [
+            "Env lock concat_interval_vcfs_long",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock coverage_bed",
+            "conda|sha256:6f08bbc03f4af82ff82a402445f439f7d237b6042b5af79ccb31b7ddacbd8ddf"
+          ],
+          [
+            "Env lock create_db_intervals",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock create_db_mapfile",
+            "system|unavailable"
+          ],
+          [
+            "Env lock create_db_mapfile_long",
+            "system|unavailable"
+          ],
+          [
+            "Env lock fastp_library_u1_cohort_sample1",
+            "conda|sha256:f08110d23c1c9e76c2cb7e54a83b96d4fcd98a7bee9fb4212a32aa562831db14"
+          ],
+          [
+            "Env lock fastp_library_u1_cohort_sample2",
+            "conda|sha256:f08110d23c1c9e76c2cb7e54a83b96d4fcd98a7bee9fb4212a32aa562831db14"
+          ],
+          [
+            "Env lock fastp_library_u1_cohort_sample3",
+            "conda|sha256:f08110d23c1c9e76c2cb7e54a83b96d4fcd98a7bee9fb4212a32aa562831db14"
+          ],
+          [
+            "Env lock filter_picard_intervals",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock gatk_haplotypecaller_cohort_sample1",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock gatk_haplotypecaller_cohort_sample2",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock gatk_haplotypecaller_cohort_sample3",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock generate_coords_file",
+            "conda|sha256:45cf1aa40b0c3bd369ce812571dd6807bdb2d8d46af71cc8def38666ef17fb26"
+          ],
+          [
+            "Env lock genmap_index",
+            "conda|sha256:b3de27bb890afe9272cdbb6a0f80b141d9d9e02bca43e55d565ea7ad5014fa7d"
+          ],
+          [
+            "Env lock genmap_mappability",
+            "conda|sha256:b3de27bb890afe9272cdbb6a0f80b141d9d9e02bca43e55d565ea7ad5014fa7d"
+          ],
+          [
+            "Env lock glnexus_joint",
+            "system|unavailable"
+          ],
+          [
+            "Env lock glnexus_joint_long",
+            "conda|sha256:bcf2ce3a13d771307aa27745dd66d7bb01d46e0823fc116dc577d9cda3883456"
+          ],
+          [
+            "Env lock index_bam_csi_cohort_sample1",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock index_bam_csi_cohort_sample2",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock index_bam_csi_cohort_sample3",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock index_reference",
+            "conda|sha256:6e0098ccb6ccc2e224a7a4258921e1b64682be0f4d7ca4231609fd3ea6f5b018"
+          ],
+          [
+            "Env lock joint_genomics_db_import",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock joint_genomics_db_import_long",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock joint_genotype_gvcfs",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock joint_genotype_gvcfs_long",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock mappability_bed",
+            "conda|sha256:a3ae99a1cd01e0e1cffc8c78c510d1b0cf1cc641d0bde5c6fea50b44f93bc094"
+          ],
+          [
+            "Env lock merge_library_bams_library_u1_cohort_sample1",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock merge_library_bams_library_u1_cohort_sample2",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock merge_library_bams_library_u1_cohort_sample3",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock merge_library_level_bams_library_u1_cohort_sample1",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock merge_library_level_bams_library_u1_cohort_sample2",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock merge_library_level_bams_library_u1_cohort_sample3",
+            "conda|sha256:057181726c15934c58fb1d7df7a044f0f732385462eaaa9b88defd55195a9629"
+          ],
+          [
+            "Env lock parse_bam_stats_cohort_sample1",
+            "system|unavailable"
+          ],
+          [
+            "Env lock parse_bam_stats_cohort_sample2",
+            "system|unavailable"
+          ],
+          [
+            "Env lock parse_bam_stats_cohort_sample3",
+            "system|unavailable"
+          ],
+          [
+            "Env lock picard_intervals",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock postprocess_basic_filter",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_basic_filter_long",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_drop_indel_snps",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_drop_indel_snps_long",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_filter_individuals",
+            "system|unavailable"
+          ],
+          [
+            "Env lock postprocess_strict_filter",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_strict_filter_long",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_subset_indels",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_subset_indels_long",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_subset_snps",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_subset_snps_long",
+            "conda|sha256:bc9b7e3885c9475eab27371f9f9848e34f7313627b1087964bef0248480d40a0"
+          ],
+          [
+            "Env lock postprocess_update_bed",
+            "conda|sha256:72e7f8cb7990d02c522479686297f4e7856530470ffea15784f709b369d70a61"
+          ],
+          [
+            "Env lock prepare_reference",
+            "conda|sha256:6e0098ccb6ccc2e224a7a4258921e1b64682be0f4d7ca4231609fd3ea6f5b018"
+          ],
+          [
+            "Env lock qc_admixture",
+            "conda|sha256:45cf1aa40b0c3bd369ce812571dd6807bdb2d8d46af71cc8def38666ef17fb26"
+          ],
+          [
+            "Env lock qc_contig_map",
+            "system|unavailable"
+          ],
+          [
+            "Env lock qc_copy_qc_report",
+            "system|unavailable"
+          ],
+          [
+            "Env lock qc_dashboard",
+            "conda|sha256:6ea1a9f69250ca2a97f0b7c1d5df682fcfa8e1d25fda49275e50b057f2601984"
+          ],
+          [
+            "Env lock qc_plink",
+            "conda|sha256:5727933e1918f004d2ece40da0e38930a73bb2c8eb92a4b8ba39b38d70d06645"
+          ],
+          [
+            "Env lock qc_prepare_plink_inputs",
+            "conda|sha256:e234732b52bf6d17d1367d6affab893aa2001ab615550ca26bd0bdf05eecab5c"
+          ],
+          [
+            "Env lock qc_setup_admixture",
+            "system|unavailable"
+          ],
+          [
+            "Env lock qc_subsample_snps",
+            "conda|sha256:e234732b52bf6d17d1367d6affab893aa2001ab615550ca26bd0bdf05eecab5c"
+          ],
+          [
+            "Env lock qc_vcftools_individuals",
+            "conda|sha256:a853fe0fcdd09043c662b94c19b97111a51d60c240fff6a3a35a559b51406f79"
+          ],
+          [
+            "Env lock resolve_long_contig_mode",
+            "conda|sha256:6e0098ccb6ccc2e224a7a4258921e1b64682be0f4d7ca4231609fd3ea6f5b018"
+          ],
+          [
+            "Env lock variant_filtration",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ],
+          [
+            "Env lock variant_filtration_long",
+            "conda|sha256:db8498a9bad863511ef9561e9cee7d59f501980ec148dcfad9048e5ebb067482"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "prepare_reference",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "index_reference",
+            "shell",
+            "1",
+            "8",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "resolve_long_contig_mode",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "fastp",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "download_sra",
+            "shell",
+            "0",
+            "2",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "fastp_srr",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "bwa_mem",
+            "shell",
+            "5",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "merge_library_bams",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "merge_library_level_bams",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "markdup_library",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "merge_dedup_libraries",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "stage_external_bam",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "index_bam_csi",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "index_bam_csi_markdup",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "index_bam_csi_external",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "normalize_external_gvcf_for_gatk",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "normalize_external_gvcf_for_gatk_long",
+            "shell",
+            "1",
+            "4",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "picard_intervals",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "filter_picard_intervals",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "create_gvcf_intervals",
+            "shell",
+            "4",
+            "0",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_interval",
+            "shell",
+            "6",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_long",
+            "shell",
+            "6",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_markdup",
+            "shell",
+            "6",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_markdup_long",
+            "shell",
+            "6",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_external",
+            "shell",
+            "6",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_external_long",
+            "shell",
+            "6",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "concat_interval_gvcfs",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "concat_interval_gvcfs_long",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "create_db_intervals",
+            "shell",
+            "4",
+            "0",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_genomics_db_import_interval",
+            "shell",
+            "5",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_genomics_db_import_interval_long",
+            "shell",
+            "5",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_genotype_gvcfs_interval",
+            "shell",
+            "4",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_genotype_gvcfs_interval_long",
+            "shell",
+            "4",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "concat_interval_vcfs",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "concat_interval_vcfs_long",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "compress_interval_raw_vcf",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_markdup",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_external",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_long",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_markdup_long",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "gatk_haplotypecaller_external_long",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "archive_gatk_gvcf",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "archive_gatk_gvcf_markdup",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "archive_gatk_gvcf_external",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "deepvariant_call",
+            "shell",
+            "5",
+            "4",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "deepvariant_call_markdup",
+            "shell",
+            "5",
+            "4",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "deepvariant_call_external",
+            "shell",
+            "5",
+            "4",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "deepvariant_call_long",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "deepvariant_call_markdup_long",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "deepvariant_call_external_long",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "archive_deepvariant_gvcf",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "create_db_mapfile",
+            "script",
+            "0",
+            "1",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "create_db_mapfile_long",
+            "script",
+            "0",
+            "1",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "joint_genomics_db_import",
+            "shell",
+            "4",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "joint_genomics_db_import_long",
+            "shell",
+            "4",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "joint_genotype_gvcfs",
+            "shell",
+            "4",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "joint_genotype_gvcfs_long",
+            "shell",
+            "4",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "compress_joint_raw_vcf",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "glnexus_joint",
+            "shell",
+            "0",
+            "2",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "glnexus_joint_long",
+            "shell",
+            "0",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "bcftools_regions",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "bcftools_call",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "bcftools_call_long",
+            "shell",
+            "5",
+            "2",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "bcftools_concat_regions",
+            "shell",
+            "1",
+            "2",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "bcftools_concat_regions_long",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "variant_filtration",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "variant_filtration_long",
+            "shell",
+            "5",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "compress_filtered_vcf",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "collect_fastp_stats",
+            "script",
+            "1",
+            "1",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "bam_stats",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "bam_stats_markdup",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "bam_stats_external",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "parse_bam_stats",
+            "script",
+            "2",
+            "1",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "combine_qc_metrics",
+            "script",
+            "0",
+            "1",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "mosdepth",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "mosdepth_markdup",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "mosdepth_external",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "clam_collect",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "callable_coverage_thresholds",
+            "script",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "clam_loci",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "coverage_bed",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "genmap_index",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "genmap_mappability",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "mappability_bed",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "callable_sites_bed",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_filter_individuals",
+            "script",
+            "0",
+            "1",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_basic_filter",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_basic_filter_long",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_update_bed",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_strict_filter",
+            "shell",
+            "3",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_strict_filter_long",
+            "shell",
+            "3",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_subset_indels",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_subset_indels_long",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_subset_snps",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_subset_snps_long",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_drop_indel_snps",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "postprocess_drop_indel_snps_long",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "qc_contig_map",
+            "script",
+            "1",
+            "1",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "qc_vcftools_individuals",
+            "script",
+            "1",
+            "5",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "qc_subsample_snps",
+            "shell",
+            "3",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "qc_prepare_plink_inputs",
+            "script",
+            "3",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "qc_copy_qc_report",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "qc_plink",
+            "shell",
+            "2",
+            "8",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "qc_setup_admixture",
+            "script",
+            "2",
+            "2",
+            "system",
+            "t=1 m=-"
+          ],
+          [
+            "qc_admixture",
+            "shell",
+            "3",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "generate_coords_file",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "qc_dashboard",
+            "shell",
+            "18",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "prepare_reference",
+            "snparcher:prepare_reference",
+            "conda",
+            "conda_file=envs/reference.yaml, conda_file_sha256=sha256:62e2da8fd45c36a072938f29782944dbca8f694d93bdf24ed419cdbea9536024, conda_env=reference",
+            "-"
+          ],
+          [
+            "index_reference",
+            "snparcher:index_reference",
+            "conda",
+            "conda_file=envs/reference.yaml, conda_file_sha256=sha256:62e2da8fd45c36a072938f29782944dbca8f694d93bdf24ed419cdbea9536024, conda_env=reference",
+            "-"
+          ],
+          [
+            "resolve_long_contig_mode",
+            "snparcher:resolve_long_contig_mode",
+            "conda",
+            "conda_file=envs/reference.yaml, conda_file_sha256=sha256:62e2da8fd45c36a072938f29782944dbca8f694d93bdf24ed419cdbea9536024, conda_env=reference",
+            "-"
+          ],
+          [
+            "fastp",
+            "snparcher:fastp",
+            "conda",
+            "conda_file=envs/fastp.yaml, conda_file_sha256=sha256:4d4a167800ccfe7a0111920ff714c5d101f684ec7c45c825c85939e12555c260, conda_env=fastp",
+            "-"
+          ],
+          [
+            "download_sra",
+            "snparcher:download_sra",
+            "conda",
+            "conda_file=envs/sra.yaml, conda_file_sha256=sha256:986a8f337a3ec62e7b8185a245d1dd7ce75ff950711704d7400a0223d3d5a0c2, conda_env=sra",
+            "-"
+          ],
+          [
+            "fastp_srr",
+            "snparcher:fastp_srr",
+            "conda",
+            "conda_file=envs/fastp.yaml, conda_file_sha256=sha256:4d4a167800ccfe7a0111920ff714c5d101f684ec7c45c825c85939e12555c260, conda_env=fastp",
+            "-"
+          ],
+          [
+            "bwa_mem",
+            "snparcher:bwa_mem",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "merge_library_bams",
+            "snparcher:merge_library_bams",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "merge_library_level_bams",
+            "snparcher:merge_library_level_bams",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "markdup_library",
+            "snparcher:markdup_library",
+            "conda",
+            "conda_file=envs/sambamba.yaml, conda_file_sha256=sha256:e85e6fe9266b5e092720d0c216a69fafee83c899759e8be756eb40396dc97f98, conda_env=sambamba",
+            "-"
+          ],
+          [
+            "merge_dedup_libraries",
+            "snparcher:merge_dedup_libraries",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "stage_external_bam",
+            "snparcher:stage_external_bam",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "index_bam_csi",
+            "snparcher:index_bam_csi",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "index_bam_csi_markdup",
+            "snparcher:index_bam_csi_markdup",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "index_bam_csi_external",
+            "snparcher:index_bam_csi_external",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "normalize_external_gvcf_for_gatk",
+            "snparcher:normalize_external_gvcf_for_gatk",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "normalize_external_gvcf_for_gatk_long",
+            "snparcher:normalize_external_gvcf_for_gatk_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "picard_intervals",
+            "snparcher:picard_intervals",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "filter_picard_intervals",
+            "snparcher:filter_picard_intervals",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "create_gvcf_intervals",
+            "snparcher:create_gvcf_intervals",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval",
+            "snparcher:gatk_haplotypecaller_interval",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_long",
+            "snparcher:gatk_haplotypecaller_interval_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_markdup",
+            "snparcher:gatk_haplotypecaller_interval_markdup",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_markdup_long",
+            "snparcher:gatk_haplotypecaller_interval_markdup_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_external",
+            "snparcher:gatk_haplotypecaller_interval_external",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_interval_external_long",
+            "snparcher:gatk_haplotypecaller_interval_external_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "concat_interval_gvcfs",
+            "snparcher:concat_interval_gvcfs",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "concat_interval_gvcfs_long",
+            "snparcher:concat_interval_gvcfs_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "create_db_intervals",
+            "snparcher:create_db_intervals",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_genomics_db_import_interval",
+            "snparcher:gatk_genomics_db_import_interval",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_genomics_db_import_interval_long",
+            "snparcher:gatk_genomics_db_import_interval_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_genotype_gvcfs_interval",
+            "snparcher:gatk_genotype_gvcfs_interval",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_genotype_gvcfs_interval_long",
+            "snparcher:gatk_genotype_gvcfs_interval_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "concat_interval_vcfs",
+            "snparcher:concat_interval_vcfs",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "concat_interval_vcfs_long",
+            "snparcher:concat_interval_vcfs_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "compress_interval_raw_vcf",
+            "snparcher:compress_interval_raw_vcf",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller",
+            "snparcher:gatk_haplotypecaller",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_markdup",
+            "snparcher:gatk_haplotypecaller_markdup",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_external",
+            "snparcher:gatk_haplotypecaller_external",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_long",
+            "snparcher:gatk_haplotypecaller_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_markdup_long",
+            "snparcher:gatk_haplotypecaller_markdup_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "gatk_haplotypecaller_external_long",
+            "snparcher:gatk_haplotypecaller_external_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "archive_gatk_gvcf",
+            "snparcher:archive_gatk_gvcf",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "archive_gatk_gvcf_markdup",
+            "snparcher:archive_gatk_gvcf_markdup",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "archive_gatk_gvcf_external",
+            "snparcher:archive_gatk_gvcf_external",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "deepvariant_call",
+            "snparcher:deepvariant_call",
+            "conda",
+            "conda_file=envs/deepvariant.yaml, conda_file_sha256=sha256:f741b94d76d3371191a4410f5c27d223c5e9b0abd5a1fc3474562e5255734cfd, conda_env=deepvariant",
+            "-"
+          ],
+          [
+            "deepvariant_call_markdup",
+            "snparcher:deepvariant_call_markdup",
+            "conda",
+            "conda_file=envs/deepvariant.yaml, conda_file_sha256=sha256:f741b94d76d3371191a4410f5c27d223c5e9b0abd5a1fc3474562e5255734cfd, conda_env=deepvariant",
+            "-"
+          ],
+          [
+            "deepvariant_call_external",
+            "snparcher:deepvariant_call_external",
+            "conda",
+            "conda_file=envs/deepvariant.yaml, conda_file_sha256=sha256:f741b94d76d3371191a4410f5c27d223c5e9b0abd5a1fc3474562e5255734cfd, conda_env=deepvariant",
+            "-"
+          ],
+          [
+            "deepvariant_call_long",
+            "snparcher:deepvariant_call_long",
+            "conda",
+            "conda_file=envs/deepvariant.yaml, conda_file_sha256=sha256:f741b94d76d3371191a4410f5c27d223c5e9b0abd5a1fc3474562e5255734cfd, conda_env=deepvariant",
+            "-"
+          ],
+          [
+            "deepvariant_call_markdup_long",
+            "snparcher:deepvariant_call_markdup_long",
+            "conda",
+            "conda_file=envs/deepvariant.yaml, conda_file_sha256=sha256:f741b94d76d3371191a4410f5c27d223c5e9b0abd5a1fc3474562e5255734cfd, conda_env=deepvariant",
+            "-"
+          ],
+          [
+            "deepvariant_call_external_long",
+            "snparcher:deepvariant_call_external_long",
+            "conda",
+            "conda_file=envs/deepvariant.yaml, conda_file_sha256=sha256:f741b94d76d3371191a4410f5c27d223c5e9b0abd5a1fc3474562e5255734cfd, conda_env=deepvariant",
+            "-"
+          ],
+          [
+            "archive_deepvariant_gvcf",
+            "snparcher:archive_deepvariant_gvcf",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "create_db_mapfile",
+            "snparcher:create_db_mapfile",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "create_db_mapfile_long",
+            "snparcher:create_db_mapfile_long",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "joint_genomics_db_import",
+            "snparcher:joint_genomics_db_import",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "joint_genomics_db_import_long",
+            "snparcher:joint_genomics_db_import_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "joint_genotype_gvcfs",
+            "snparcher:joint_genotype_gvcfs",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "joint_genotype_gvcfs_long",
+            "snparcher:joint_genotype_gvcfs_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "compress_joint_raw_vcf",
+            "snparcher:compress_joint_raw_vcf",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "glnexus_joint",
+            "snparcher:glnexus_joint",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "glnexus_joint_long",
+            "snparcher:glnexus_joint_long",
+            "conda",
+            "conda_file=envs/glnexus.yaml, conda_file_sha256=sha256:0bd98bafd3e123731a6ade62f8965950a0071e9444b40a86e99a4a2bc0c89ca2, conda_env=glnexus",
+            "-"
+          ],
+          [
+            "bcftools_regions",
+            "snparcher:bcftools_regions",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "bcftools_call",
+            "snparcher:bcftools_call",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "bcftools_call_long",
+            "snparcher:bcftools_call_long",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "bcftools_concat_regions",
+            "snparcher:bcftools_concat_regions",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "bcftools_concat_regions_long",
+            "snparcher:bcftools_concat_regions_long",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "variant_filtration",
+            "snparcher:variant_filtration",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "variant_filtration_long",
+            "snparcher:variant_filtration_long",
+            "conda",
+            "conda_file=envs/gatk.yaml, conda_file_sha256=sha256:5617d4ed3188edba4e96d800d1821700032ca32cd82bf4df7abf493191a19342, conda_env=gatk",
+            "-"
+          ],
+          [
+            "compress_filtered_vcf",
+            "snparcher:compress_filtered_vcf",
+            "conda",
+            "conda_file=envs/bcftools.yaml, conda_file_sha256=sha256:6c82431a3dd8d7f1d5458a3ac468b45f9fced046fb9eac6a01b26d61cca5f6bb, conda_env=bcftools",
+            "-"
+          ],
+          [
+            "collect_fastp_stats",
+            "snparcher:collect_fastp_stats",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "bam_stats",
+            "snparcher:bam_stats",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "bam_stats_markdup",
+            "snparcher:bam_stats_markdup",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "bam_stats_external",
+            "snparcher:bam_stats_external",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:3e53b18aaa812e69feae1e6b371dfd9bfa32cf7f8a4d53c4b5140f2a49b1efe5, conda_env=samtools",
+            "-"
+          ],
+          [
+            "parse_bam_stats",
+            "snparcher:parse_bam_stats",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "combine_qc_metrics",
+            "snparcher:combine_qc_metrics",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "mosdepth",
+            "snparcher:mosdepth",
+            "conda",
+            "conda_file=envs/mosdepth.yaml, conda_file_sha256=sha256:abeda51d8e0e029a95c4d06211667a6919726aeeaba68b2658b98d73ee9776b4, conda_env=mosdepth",
+            "-"
+          ],
+          [
+            "mosdepth_markdup",
+            "snparcher:mosdepth_markdup",
+            "conda",
+            "conda_file=envs/mosdepth.yaml, conda_file_sha256=sha256:abeda51d8e0e029a95c4d06211667a6919726aeeaba68b2658b98d73ee9776b4, conda_env=mosdepth",
+            "-"
+          ],
+          [
+            "mosdepth_external",
+            "snparcher:mosdepth_external",
+            "conda",
+            "conda_file=envs/mosdepth.yaml, conda_file_sha256=sha256:abeda51d8e0e029a95c4d06211667a6919726aeeaba68b2658b98d73ee9776b4, conda_env=mosdepth",
+            "-"
+          ],
+          [
+            "clam_collect",
+            "snparcher:clam_collect",
+            "conda",
+            "conda_file=envs/clam.yaml, conda_file_sha256=sha256:8c6619faf34e029f9c50d80244d94a84cb9b7cec548b876f36f325a02a2e950d, conda_env=clam",
+            "-"
+          ],
+          [
+            "callable_coverage_thresholds",
+            "snparcher:callable_coverage_thresholds",
+            "conda",
+            "conda_file=envs/callable_sites.yaml, conda_file_sha256=sha256:ccd966749cdffe8596562689c8fa4ddd90ea6b6dc4e95ea0d3b7b264553cf880, conda_env=callable_sites",
+            "-"
+          ],
+          [
+            "clam_loci",
+            "snparcher:clam_loci",
+            "conda",
+            "conda_file=envs/clam.yaml, conda_file_sha256=sha256:8c6619faf34e029f9c50d80244d94a84cb9b7cec548b876f36f325a02a2e950d, conda_env=clam",
+            "-"
+          ],
+          [
+            "coverage_bed",
+            "snparcher:coverage_bed",
+            "conda",
+            "conda_file=envs/callable_sites.yaml, conda_file_sha256=sha256:ccd966749cdffe8596562689c8fa4ddd90ea6b6dc4e95ea0d3b7b264553cf880, conda_env=callable_sites",
+            "-"
+          ],
+          [
+            "genmap_index",
+            "snparcher:genmap_index",
+            "conda",
+            "conda_file=envs/genmap.yaml, conda_file_sha256=sha256:3048a98200bbf20e3da96a267ff18f27afe9649cb6248265938c32cd465c04c5, conda_env=genmap",
+            "-"
+          ],
+          [
+            "genmap_mappability",
+            "snparcher:genmap_mappability",
+            "conda",
+            "conda_file=envs/genmap.yaml, conda_file_sha256=sha256:3048a98200bbf20e3da96a267ff18f27afe9649cb6248265938c32cd465c04c5, conda_env=genmap",
+            "-"
+          ],
+          [
+            "mappability_bed",
+            "snparcher:mappability_bed",
+            "conda",
+            "conda_file=envs/bedtools.yaml, conda_file_sha256=sha256:45256ca908de13b39d730817a212997364a95d832473c90f5169ec9b5310649a, conda_env=bedtools",
+            "-"
+          ],
+          [
+            "callable_sites_bed",
+            "snparcher:callable_sites_bed",
+            "conda",
+            "conda_file=envs/bedtools.yaml, conda_file_sha256=sha256:45256ca908de13b39d730817a212997364a95d832473c90f5169ec9b5310649a, conda_env=bedtools",
+            "-"
+          ],
+          [
+            "postprocess_filter_individuals",
+            "snparcher:postprocess_filter_individuals",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "postprocess_basic_filter",
+            "snparcher:postprocess_basic_filter",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "postprocess_basic_filter_long",
+            "snparcher:postprocess_basic_filter_long",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "postprocess_update_bed",
+            "snparcher:postprocess_update_bed",
+            "conda",
+            "conda_file=envs/postprocess_bed.yaml, conda_file_sha256=sha256:e425d10d092b10640b8e947154ec452902b12ba00f5c3c8939bcfb08f17bb4dc, conda_env=postprocess_bed",
+            "-"
+          ],
+          [
+            "postprocess_strict_filter",
+            "snparcher:postprocess_strict_filter",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "postprocess_strict_filter_long",
+            "snparcher:postprocess_strict_filter_long",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "postprocess_subset_indels",
+            "snparcher:postprocess_subset_indels",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "postprocess_subset_indels_long",
+            "snparcher:postprocess_subset_indels_long",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "postprocess_subset_snps",
+            "snparcher:postprocess_subset_snps",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "postprocess_subset_snps_long",
+            "snparcher:postprocess_subset_snps_long",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "postprocess_drop_indel_snps",
+            "snparcher:postprocess_drop_indel_snps",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "postprocess_drop_indel_snps_long",
+            "snparcher:postprocess_drop_indel_snps_long",
+            "conda",
+            "conda_file=envs/postprocess_filter.yaml, conda_file_sha256=sha256:a93f8ccfed74431b3a0a4314a3149d418731c6e4b73dcb59e8c5a30686d29ad3, conda_env=postprocess_filter",
+            "-"
+          ],
+          [
+            "qc_contig_map",
+            "snparcher:qc_contig_map",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "qc_vcftools_individuals",
+            "snparcher:qc_vcftools_individuals",
+            "conda",
+            "conda_file=envs/qc_vcftools.yaml, conda_file_sha256=sha256:777481bedff9ddc19fda37794e75046aef85cec0eed4e0f9131fd64fc32845a0, conda_env=qc_vcftools",
+            "-"
+          ],
+          [
+            "qc_subsample_snps",
+            "snparcher:qc_subsample_snps",
+            "conda",
+            "conda_file=envs/qc_subsample.yaml, conda_file_sha256=sha256:041e3b8d5a5e486f2954442ca904c4a41179e6d59488453b3eaea8aa0ac952a9, conda_env=qc_subsample",
+            "-"
+          ],
+          [
+            "qc_prepare_plink_inputs",
+            "snparcher:qc_prepare_plink_inputs",
+            "conda",
+            "conda_file=envs/qc_subsample.yaml, conda_file_sha256=sha256:041e3b8d5a5e486f2954442ca904c4a41179e6d59488453b3eaea8aa0ac952a9, conda_env=qc_subsample",
+            "-"
+          ],
+          [
+            "qc_copy_qc_report",
+            "snparcher:qc_copy_qc_report",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "qc_plink",
+            "snparcher:qc_plink",
+            "conda",
+            "conda_file=envs/qc_plink.yaml, conda_file_sha256=sha256:ea5b599aff8bcd9617e83441aba03188b9007232d31269f4e4c157554eebd5cf, conda_env=qc_plink",
+            "-"
+          ],
+          [
+            "qc_setup_admixture",
+            "snparcher:qc_setup_admixture",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "qc_admixture",
+            "snparcher:qc_admixture",
+            "conda",
+            "conda_file=envs/qc_admixture.yaml, conda_file_sha256=sha256:7e8395cbcd1d07e3b3a1b858f9c2f5a89a32d99aa6c1abbd69fdb5c9991ae587, conda_env=qc_admixture",
+            "-"
+          ],
+          [
+            "generate_coords_file",
+            "snparcher:generate_coords_file",
+            "conda",
+            "conda_file=envs/qc_admixture.yaml, conda_file_sha256=sha256:7e8395cbcd1d07e3b3a1b858f9c2f5a89a32d99aa6c1abbd69fdb5c9991ae587, conda_env=qc_admixture",
+            "-"
+          ],
+          [
+            "qc_dashboard",
+            "snparcher:qc_dashboard",
+            "conda",
+            "conda_file=envs/qc_dashboard.yaml, conda_file_sha256=sha256:8cb586e92d7079da5f3d8b2c4c3d3edcd21a96ca89cf2336c872799229ed0ebe, conda_env=qc_dashboard",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Aggregate Metrics",
+      "id": "aggregate-metrics",
+      "content": {
+        "type": "Text",
+        "text": "Cross-tool sample matrix and custom content from the working directory."
+      },
+      "subsections": [
+        {
+          "title": "Sample Matrix",
+          "id": "aggregate-sample-matrix",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Sample",
+              "flagstat.total_reads"
+            ],
+            "rows": [
+              [
+                "sample1",
+                "28"
+              ],
+              [
+                "sample2",
+                "28"
+              ],
+              [
+                "sample3",
+                "28"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-snparcher/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "ea036da185fa97d0fb2a7b66be4739dbfa968816"
+}
