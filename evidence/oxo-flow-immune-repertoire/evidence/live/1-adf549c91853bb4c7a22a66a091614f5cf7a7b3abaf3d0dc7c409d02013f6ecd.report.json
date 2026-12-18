@@ -1,0 +1,1147 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "tcga-mixcr Report",
+  "generated_at": "2026-12-18T23:31:04.618370842Z",
+  "workflow_name": "tcga-mixcr",
+  "workflow_version": "0.1.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "16 failed, 4 succeeded",
+            "status": "warn",
+            "description": "16 tasks failed"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "4",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "41.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "cleanup_test_00000000-0000-0000-0000-000000000001",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "mixcr_test_00000000-0000-0000-0000-000000000001",
+            "success",
+            "38.0s",
+            "0"
+          ],
+          [
+            "standardize_test_00000000-0000-0000-0000-000000000001",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "trust4_test_00000000-0000-0000-0000-000000000001",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "mixcr_test_511b6838-b0e6-41c3-8c47-6c0dcbf35393",
+            "failed",
+            "-",
+            "1"
+          ],
+          [
+            "mixcr_test_643bb711-7302-4ba7-bd39-cb0e4d9c2377",
+            "failed",
+            "-",
+            "1"
+          ],
+          [
+            "mixcr_test_725add0b-85a3-4a47-ba37-7b8e58064c58",
+            "failed",
+            "-",
+            "1"
+          ],
+          [
+            "mixcr_test_74e2edb8-5d55-48b2-a24d-2d76db8a04bd",
+            "failed",
+            "-",
+            "1"
+          ],
+          [
+            "mixcr_test_a563979a-36fe-4faf-97de-ecd02e5e342c",
+            "failed",
+            "-",
+            "1"
+          ],
+          [
+            "mixcr_test_d9d96af6-ce04-4d84-9f46-87b53876ea65",
+            "failed",
+            "-",
+            "1"
+          ],
+          [
+            "mixcr_test_f2ab4258-222d-4a08-a805-3628048ebf1c",
+            "failed",
+            "-",
+            "1"
+          ],
+          [
+            "mixcr_test_f54f90e8-52b2-46c8-a020-9d89260e677a",
+            "failed",
+            "-",
+            "1"
+          ],
+          [
+            "trust4_test_511b6838-b0e6-41c3-8c47-6c0dcbf35393",
+            "failed",
+            "-",
+            "2"
+          ],
+          [
+            "trust4_test_643bb711-7302-4ba7-bd39-cb0e4d9c2377",
+            "failed",
+            "-",
+            "2"
+          ],
+          [
+            "trust4_test_725add0b-85a3-4a47-ba37-7b8e58064c58",
+            "failed",
+            "-",
+            "2"
+          ],
+          [
+            "trust4_test_74e2edb8-5d55-48b2-a24d-2d76db8a04bd",
+            "failed",
+            "-",
+            "2"
+          ],
+          [
+            "trust4_test_a563979a-36fe-4faf-97de-ecd02e5e342c",
+            "failed",
+            "-",
+            "2"
+          ],
+          [
+            "trust4_test_d9d96af6-ce04-4d84-9f46-87b53876ea65",
+            "failed",
+            "-",
+            "2"
+          ],
+          [
+            "trust4_test_f2ab4258-222d-4a08-a805-3628048ebf1c",
+            "failed",
+            "-",
+            "2"
+          ],
+          [
+            "trust4_test_f54f90e8-52b2-46c8-a020-9d89260e677a",
+            "failed",
+            "-",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "cleanup_test_00000000-0000-0000-0000-000000000001",
+            "1.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "mixcr_test_00000000-0000-0000-0000-000000000001",
+            "38.00s",
+            "485MB",
+            "21.0s",
+            "0"
+          ],
+          [
+            "standardize_test_00000000-0000-0000-0000-000000000001",
+            "1.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "trust4_test_00000000-0000-0000-0000-000000000001",
+            "1.00s",
+            "3MB",
+            "1.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Failure Diagnosis",
+      "id": "failure-diagnosis",
+      "content": {
+        "type": "Text",
+        "text": "16 rules failed. For each: exit code, affected downstream rules, stderr/stdout excerpts when available, and a suggested next step."
+      },
+      "subsections": [
+        {
+          "title": "mixcr_test_511b6838-b0e6-41c3-8c47-6c0dcbf35393",
+          "id": "failure-mixcr-test-511b6838-b0e6-41c3-8c47-6c0dcbf35393",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'mixcr_test_511b6838-b0e6-41c3-8c47-6c0dcbf35393' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-mixcr-test-511b6838-b0e6-41c3-8c47-6c0dcbf35393-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "1"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 1)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "mixcr_test_643bb711-7302-4ba7-bd39-cb0e4d9c2377",
+          "id": "failure-mixcr-test-643bb711-7302-4ba7-bd39-cb0e4d9c2377",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'mixcr_test_643bb711-7302-4ba7-bd39-cb0e4d9c2377' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-mixcr-test-643bb711-7302-4ba7-bd39-cb0e4d9c2377-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "1"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 1)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "mixcr_test_725add0b-85a3-4a47-ba37-7b8e58064c58",
+          "id": "failure-mixcr-test-725add0b-85a3-4a47-ba37-7b8e58064c58",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'mixcr_test_725add0b-85a3-4a47-ba37-7b8e58064c58' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-mixcr-test-725add0b-85a3-4a47-ba37-7b8e58064c58-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "1"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 1)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "mixcr_test_74e2edb8-5d55-48b2-a24d-2d76db8a04bd",
+          "id": "failure-mixcr-test-74e2edb8-5d55-48b2-a24d-2d76db8a04bd",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'mixcr_test_74e2edb8-5d55-48b2-a24d-2d76db8a04bd' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-mixcr-test-74e2edb8-5d55-48b2-a24d-2d76db8a04bd-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "1"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 1)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "mixcr_test_a563979a-36fe-4faf-97de-ecd02e5e342c",
+          "id": "failure-mixcr-test-a563979a-36fe-4faf-97de-ecd02e5e342c",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'mixcr_test_a563979a-36fe-4faf-97de-ecd02e5e342c' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-mixcr-test-a563979a-36fe-4faf-97de-ecd02e5e342c-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "1"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 1)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "mixcr_test_d9d96af6-ce04-4d84-9f46-87b53876ea65",
+          "id": "failure-mixcr-test-d9d96af6-ce04-4d84-9f46-87b53876ea65",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'mixcr_test_d9d96af6-ce04-4d84-9f46-87b53876ea65' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-mixcr-test-d9d96af6-ce04-4d84-9f46-87b53876ea65-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "1"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 1)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "mixcr_test_f2ab4258-222d-4a08-a805-3628048ebf1c",
+          "id": "failure-mixcr-test-f2ab4258-222d-4a08-a805-3628048ebf1c",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'mixcr_test_f2ab4258-222d-4a08-a805-3628048ebf1c' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-mixcr-test-f2ab4258-222d-4a08-a805-3628048ebf1c-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "1"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 1)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "mixcr_test_f54f90e8-52b2-46c8-a020-9d89260e677a",
+          "id": "failure-mixcr-test-f54f90e8-52b2-46c8-a020-9d89260e677a",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'mixcr_test_f54f90e8-52b2-46c8-a020-9d89260e677a' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-mixcr-test-f54f90e8-52b2-46c8-a020-9d89260e677a-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "1"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 1)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "trust4_test_511b6838-b0e6-41c3-8c47-6c0dcbf35393",
+          "id": "failure-trust4-test-511b6838-b0e6-41c3-8c47-6c0dcbf35393",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'trust4_test_511b6838-b0e6-41c3-8c47-6c0dcbf35393' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-trust4-test-511b6838-b0e6-41c3-8c47-6c0dcbf35393-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "2"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 2)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "trust4_test_643bb711-7302-4ba7-bd39-cb0e4d9c2377",
+          "id": "failure-trust4-test-643bb711-7302-4ba7-bd39-cb0e4d9c2377",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'trust4_test_643bb711-7302-4ba7-bd39-cb0e4d9c2377' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-trust4-test-643bb711-7302-4ba7-bd39-cb0e4d9c2377-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "2"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 2)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "trust4_test_725add0b-85a3-4a47-ba37-7b8e58064c58",
+          "id": "failure-trust4-test-725add0b-85a3-4a47-ba37-7b8e58064c58",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'trust4_test_725add0b-85a3-4a47-ba37-7b8e58064c58' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-trust4-test-725add0b-85a3-4a47-ba37-7b8e58064c58-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "2"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 2)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "trust4_test_74e2edb8-5d55-48b2-a24d-2d76db8a04bd",
+          "id": "failure-trust4-test-74e2edb8-5d55-48b2-a24d-2d76db8a04bd",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'trust4_test_74e2edb8-5d55-48b2-a24d-2d76db8a04bd' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-trust4-test-74e2edb8-5d55-48b2-a24d-2d76db8a04bd-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "2"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 2)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "trust4_test_a563979a-36fe-4faf-97de-ecd02e5e342c",
+          "id": "failure-trust4-test-a563979a-36fe-4faf-97de-ecd02e5e342c",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'trust4_test_a563979a-36fe-4faf-97de-ecd02e5e342c' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-trust4-test-a563979a-36fe-4faf-97de-ecd02e5e342c-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "2"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 2)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "trust4_test_d9d96af6-ce04-4d84-9f46-87b53876ea65",
+          "id": "failure-trust4-test-d9d96af6-ce04-4d84-9f46-87b53876ea65",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'trust4_test_d9d96af6-ce04-4d84-9f46-87b53876ea65' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-trust4-test-d9d96af6-ce04-4d84-9f46-87b53876ea65-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "2"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 2)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "trust4_test_f2ab4258-222d-4a08-a805-3628048ebf1c",
+          "id": "failure-trust4-test-f2ab4258-222d-4a08-a805-3628048ebf1c",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'trust4_test_f2ab4258-222d-4a08-a805-3628048ebf1c' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-trust4-test-f2ab4258-222d-4a08-a805-3628048ebf1c-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "2"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 2)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "trust4_test_f54f90e8-52b2-46c8-a020-9d89260e677a",
+          "id": "failure-trust4-test-f54f90e8-52b2-46c8-a020-9d89260e677a",
+          "content": {
+            "type": "Text",
+            "text": "Rule 'trust4_test_f54f90e8-52b2-46c8-a020-9d89260e677a' failed."
+          },
+          "subsections": [
+            {
+              "title": "Details",
+              "id": "failure-trust4-test-f54f90e8-52b2-46c8-a020-9d89260e677a-details",
+              "content": {
+                "type": "KeyValue",
+                "pairs": [
+                  [
+                    "Exit Code",
+                    "2"
+                  ],
+                  [
+                    "Affected Downstream",
+                    "none — no rules consume this rule's outputs"
+                  ],
+                  [
+                    "Suggested Next Step",
+                    "inspect the stderr excerpt above, then re-run with --resume-failed (exit 2)"
+                  ]
+                ]
+              },
+              "subsections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "tcga-mixcr"
+          ],
+          [
+            "Version",
+            "0.1.0"
+          ],
+          [
+            "Total Rules",
+            "4"
+          ],
+          [
+            "Detected Domain",
+            "Generic"
+          ],
+          [
+            "Description",
+            "TCGA RNA-seq TCR/BCR profiling with MiXCR + TRUST4"
+          ],
+          [
+            "Author",
+            "Shixiang Wang (wangshx@csu.edu.cn)"
+          ],
+          [
+            "Config Variables",
+            "paired_pairs_count, paired_pairs_list, samples_list, samples_test"
+          ],
+          [
+            "Samples",
+            "1"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "mixcr_test_00000000-0000-0000-0000-000000000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001'\\''\nPREFIX=results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr\n# Clean EVERYTHING this rule may have written before (reviews H9/M2): MiXCR\n# appends to *report.txt/json, and a stale .clones_*.tsv would be merged into\n# the new clones.tsv (17/39 old samples had concatenated, invalid report JSON\n# and one had an empty-chain .clones_.tsv leak into TRA). Remove the sentinel\n# first so a failed re-run can never look complete.\nrm -f $PREFIX.done $PREFIX.clones.tsv $PREFIX.clones_*.tsv $PREFIX.clones_.tsv $PREFIX.*.report.json $PREFIX.*.report.txt $PREFIX.qc.json $PREFIX.readinfo.tsv $PREFIX.alignments.vdjca $PREFIX.partial_assemblies.clna $PREFIX.contigs.clns\nmkdir -p results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001 tmp/00000000-0000-0000-0000-000000000001/mixcr\n# Project rule (AGENTS.md §1.3): TMPDIR MUST be under the project — /tmp is a\n# 70G root partition and MiXCR'\\''s JVM temp on big samples fills it (live failure\n# 2026-11-14: \"No space left on device\" on the 33G sample).\n# WORKDIR-RELATIVE (not main-project absolute): shard workflows run under\n# shards/shardN/ — an absolute main-project TMPDIR that is never mkdir'\\''d\n# crashes MiXCR with NoSuchFileException (Phase 5 first-pass failure,\n# 2026-11-15). Create it, always.\n# PER-RULE subdirectory: mixcr and trust4 of the SAME sample have no\n# dependency edge, so they can run concurrently — a shared tmp/00000000-0000-0000-0000-000000000001 could\n# have one rule delete the other'\\''s scratch. Each rule owns and removes its own.\nexport TMPDIR=$PWD/tmp/00000000-0000-0000-0000-000000000001/mixcr\nmkdir -p \"$TMPDIR\"\n# The JVM under a cgroup sizes its default heap from the cgroup limit; give it\n# an explicit, generous ceiling and keep java.io.tmpdir inside the project\n# (a large sample spilled ~12 GB of temps in 5 minutes here).\n# -Xmx MUST be an argument, not JAVA_TOOL_OPTIONS: the MiXCR launcher\n# appends its own -Xmx (min(12g, free-memory cap)) whenever no -Xmx\n# argument is present, and that later option overrides the env var.\n# Observed 2026-11-17: every job really ran with 1.4-2.4 GB of heap\n# (\"This run used approximately 1394m\" is Runtime.maxMemory).\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# GENOMIC BAM ONLY (2026-11-17, scientific review C1): the GDC chimeric BAM\n# is a strict subset of the genomic BAM, so merging it counted those reads\n# twice in 94.2% of the cohort (and the 642 samples without one are exactly\n# UCEC/COAD/READ). Do not re-add the merge.\nRAW_BAM=test/fixtures/example.bam\n# Primary-alignment-only filter (standard practice, Bolotin 2017 pipeline\n# class): secondary (0x100)/supplementary (0x800) records are extra alignment\n# records of the SAME physical read — keeping them could inflate clonotype\n# counts. Whether MiXCR'\\''s BAM reader skips them internally is unverified, so\n# we enforce it explicitly.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam \"$RAW_BAM\"\n# read length / layout (review H2): TCGA mixes 76 bp single-end and 48 bp\n# paired-end; both drive extraction efficiency, so record them per sample.\n# `head -1` closes the pipe and samtools dies with SIGPIPE — under the\n# workflow'\\''s `set -o pipefail` that made the whole pipeline \"fail\" and the\n# fallback wrote NA for every sample (observed live 2026-11-17). Toggle\n# pipefail around the capture instead of trusting the exit status.\nset +o pipefail\nFIRST_REC=$(samtools view -F 0x904 \"$RAW_BAM\" 2>/dev/null | head -1)\nset -o pipefail\n{\n  if [ -n \"$FIRST_REC\" ]; then\n    printf '\\''%s\n'\\'' \"$FIRST_REC\" | awk -v s=\"00000000-0000-0000-0000-000000000001\" '\\''BEGIN{OFS=\"\t\"}{print s, length($10), (($2 % 2 == 1)?\"paired-end\":\"single-end\"), $2}'\\''\n  else\n    printf '\\''00000000-0000-0000-0000-000000000001\tNA\tNA\tNA\n'\\''\n  fi\n} > results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr.readinfo.tsv\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/00000000-0000-0000-0000-000000000001.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified real: assemble report \"Final clonotype\n  # count: 0\", 2026-11-15): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      # an empty chain suffix means the clone could not be assigned to one\n      # locus (chimeric/ambiguous V-J); it must not be silently filed under\n      # whichever chain its V gene prefix suggests (review M2)\n      if [ -z \"$ch\" ]; then ch=\"ambiguous\"; fi\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\n# Sentinel records the parameters that define this generation (review H3):\n# without them sample_metrics could not tell an 8-thread/32G pre-cutover file\n# from a current 4-thread/40G one.\necho \"mixcr-v2 genomic-only threads=4 xmx=40g $(date -Is)\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample). The supervisor'\\''s\n# two-stage sweep existed precisely because mixcr runs for every sample before\n# any trust4 rule; under the cluster backend nothing else would clean this\n# until standardize — i.e. tens of TB.\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "mixcr_test_511b6838-b0e6-41c3-8c47-6c0dcbf35393",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/OV/TCGA-24-1428/511b6838-b0e6-41c3-8c47-6c0dcbf35393'\\''\nmkdir -p results/OV/TCGA-24-1428/511b6838-b0e6-41c3-8c47-6c0dcbf35393 tmp/511b6838-b0e6-41c3-8c47-6c0dcbf35393/mixcr\n# Project rule (AGENTS.md §1.3): TMPDIR MUST be under the project — /tmp is a\n# 70G root partition and MiXCR'\\''s JVM temp on big samples fills it (live failure\n# 2026-11-14: \"No space left on device\" on the 33G sample).\n# WORKDIR-RELATIVE (not main-project absolute): shard workflows run under\n# shards/shardN/ — an absolute main-project TMPDIR that is never mkdir'\\''d\n# crashes MiXCR with NoSuchFileException (Phase 5 first-pass failure,\n# 2026-11-15). Create it, always.\n# PER-RULE subdirectory: mixcr and trust4 of the SAME sample have no\n# dependency edge, so they can run concurrently — a shared tmp/511b6838-b0e6-41c3-8c47-6c0dcbf35393 could\n# have one rule delete the other'\\''s scratch. Each rule owns and removes its own.\nexport TMPDIR=$PWD/tmp/511b6838-b0e6-41c3-8c47-6c0dcbf35393/mixcr\nmkdir -p \"$TMPDIR\"\n# The JVM under a cgroup sizes its default heap from the cgroup limit; give it\n# an explicit, generous ceiling and keep java.io.tmpdir inside the project\n# (a large sample spilled ~12 GB of temps in 5 minutes here).\n# -Xmx MUST be an argument, not JAVA_TOOL_OPTIONS: the MiXCR launcher\n# appends its own -Xmx (min(12g, free-memory cap)) whenever no -Xmx\n# argument is present, and that later option overrides the env var.\n# Observed 2026-11-17: every job really ran with 1.4-2.4 GB of heap\n# (\"This run used approximately 1394m\" is Runtime.maxMemory).\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# GENOMIC BAM ONLY (2026-11-17, scientific review C1): the GDC chimeric BAM\n# is a strict subset of the genomic BAM, so merging it counted those reads\n# twice in 94.2% of the cohort (and the 642 samples without one are exactly\n# UCEC/COAD/READ). Do not re-add the merge.\nRAW_BAM=/path/to/bams/OV/511b6838-b0e6-41c3-8c47-6c0dcbf35393.rna_seq.genomic.gdc_realn.bam\n# Primary-alignment-only filter (standard practice, Bolotin 2017 pipeline\n# class): secondary (0x100)/supplementary (0x800) records are extra alignment\n# records of the SAME physical read — keeping them could inflate clonotype\n# counts. Whether MiXCR'\\''s BAM reader skips them internally is unverified, so\n# we enforce it explicitly.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam $RAW_BAM\nPREFIX=results/OV/TCGA-24-1428/511b6838-b0e6-41c3-8c47-6c0dcbf35393/TCGA-24-1428-01A-01R-1564-13.mixcr\nrm -f $PREFIX.done\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/511b6838-b0e6-41c3-8c47-6c0dcbf35393.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified real: assemble report \"Final clonotype\n  # count: 0\", 2026-11-15): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\necho \"$(date -Is) ok\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample). The supervisor'\\''s\n# two-stage sweep existed precisely because mixcr runs for every sample before\n# any trust4 rule; under the cluster backend nothing else would clean this\n# until standardize — i.e. tens of TB.\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "mixcr_test_643bb711-7302-4ba7-bd39-cb0e4d9c2377",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/COAD/TCGA-AA-3696/643bb711-7302-4ba7-bd39-cb0e4d9c2377'\\''\nmkdir -p results/COAD/TCGA-AA-3696/643bb711-7302-4ba7-bd39-cb0e4d9c2377 tmp/643bb711-7302-4ba7-bd39-cb0e4d9c2377/mixcr\n# Project rule (AGENTS.md §1.3): TMPDIR MUST be under the project — /tmp is a\n# 70G root partition and MiXCR'\\''s JVM temp on big samples fills it (live failure\n# 2026-11-14: \"No space left on device\" on the 33G sample).\n# WORKDIR-RELATIVE (not main-project absolute): shard workflows run under\n# shards/shardN/ — an absolute main-project TMPDIR that is never mkdir'\\''d\n# crashes MiXCR with NoSuchFileException (Phase 5 first-pass failure,\n# 2026-11-15). Create it, always.\n# PER-RULE subdirectory: mixcr and trust4 of the SAME sample have no\n# dependency edge, so they can run concurrently — a shared tmp/643bb711-7302-4ba7-bd39-cb0e4d9c2377 could\n# have one rule delete the other'\\''s scratch. Each rule owns and removes its own.\nexport TMPDIR=$PWD/tmp/643bb711-7302-4ba7-bd39-cb0e4d9c2377/mixcr\nmkdir -p \"$TMPDIR\"\n# The JVM under a cgroup sizes its default heap from the cgroup limit; give it\n# an explicit, generous ceiling and keep java.io.tmpdir inside the project\n# (a large sample spilled ~12 GB of temps in 5 minutes here).\n# -Xmx MUST be an argument, not JAVA_TOOL_OPTIONS: the MiXCR launcher\n# appends its own -Xmx (min(12g, free-memory cap)) whenever no -Xmx\n# argument is present, and that later option overrides the env var.\n# Observed 2026-11-17: every job really ran with 1.4-2.4 GB of heap\n# (\"This run used approximately 1394m\" is Runtime.maxMemory).\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# GENOMIC BAM ONLY (2026-11-17, scientific review C1): the GDC chimeric BAM\n# is a strict subset of the genomic BAM, so merging it counted those reads\n# twice in 94.2% of the cohort (and the 642 samples without one are exactly\n# UCEC/COAD/READ). Do not re-add the merge.\nRAW_BAM=/path/to/bams/COAD/643bb711-7302-4ba7-bd39-cb0e4d9c2377.rna_seq.genomic.gdc_realn.bam\n# Primary-alignment-only filter (standard practice, Bolotin 2017 pipeline\n# class): secondary (0x100)/supplementary (0x800) records are extra alignment\n# records of the SAME physical read — keeping them could inflate clonotype\n# counts. Whether MiXCR'\\''s BAM reader skips them internally is unverified, so\n# we enforce it explicitly.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam $RAW_BAM\nPREFIX=results/COAD/TCGA-AA-3696/643bb711-7302-4ba7-bd39-cb0e4d9c2377/TCGA-AA-3696-01A-01R-0905-07.mixcr\nrm -f $PREFIX.done\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/643bb711-7302-4ba7-bd39-cb0e4d9c2377.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified real: assemble report \"Final clonotype\n  # count: 0\", 2026-11-15): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\necho \"$(date -Is) ok\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample). The supervisor'\\''s\n# two-stage sweep existed precisely because mixcr runs for every sample before\n# any trust4 rule; under the cluster backend nothing else would clean this\n# until standardize — i.e. tens of TB.\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "mixcr_test_725add0b-85a3-4a47-ba37-7b8e58064c58",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/SARC/TCGA-MB-A8JL/725add0b-85a3-4a47-ba37-7b8e58064c58'\\''\nmkdir -p results/SARC/TCGA-MB-A8JL/725add0b-85a3-4a47-ba37-7b8e58064c58 tmp/725add0b-85a3-4a47-ba37-7b8e58064c58/mixcr\n# Project rule (AGENTS.md §1.3): TMPDIR MUST be under the project — /tmp is a\n# 70G root partition and MiXCR'\\''s JVM temp on big samples fills it (live failure\n# 2026-11-14: \"No space left on device\" on the 33G sample).\n# WORKDIR-RELATIVE (not main-project absolute): shard workflows run under\n# shards/shardN/ — an absolute main-project TMPDIR that is never mkdir'\\''d\n# crashes MiXCR with NoSuchFileException (Phase 5 first-pass failure,\n# 2026-11-15). Create it, always.\n# PER-RULE subdirectory: mixcr and trust4 of the SAME sample have no\n# dependency edge, so they can run concurrently — a shared tmp/725add0b-85a3-4a47-ba37-7b8e58064c58 could\n# have one rule delete the other'\\''s scratch. Each rule owns and removes its own.\nexport TMPDIR=$PWD/tmp/725add0b-85a3-4a47-ba37-7b8e58064c58/mixcr\nmkdir -p \"$TMPDIR\"\n# The JVM under a cgroup sizes its default heap from the cgroup limit; give it\n# an explicit, generous ceiling and keep java.io.tmpdir inside the project\n# (a large sample spilled ~12 GB of temps in 5 minutes here).\n# -Xmx MUST be an argument, not JAVA_TOOL_OPTIONS: the MiXCR launcher\n# appends its own -Xmx (min(12g, free-memory cap)) whenever no -Xmx\n# argument is present, and that later option overrides the env var.\n# Observed 2026-11-17: every job really ran with 1.4-2.4 GB of heap\n# (\"This run used approximately 1394m\" is Runtime.maxMemory).\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# GENOMIC BAM ONLY (2026-11-17, scientific review C1): the GDC chimeric BAM\n# is a strict subset of the genomic BAM, so merging it counted those reads\n# twice in 94.2% of the cohort (and the 642 samples without one are exactly\n# UCEC/COAD/READ). Do not re-add the merge.\nRAW_BAM=/path/to/bams/SARC/725add0b-85a3-4a47-ba37-7b8e58064c58.rna_seq.genomic.gdc_realn.bam\n# Primary-alignment-only filter (standard practice, Bolotin 2017 pipeline\n# class): secondary (0x100)/supplementary (0x800) records are extra alignment\n# records of the SAME physical read — keeping them could inflate clonotype\n# counts. Whether MiXCR'\\''s BAM reader skips them internally is unverified, so\n# we enforce it explicitly.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam $RAW_BAM\nPREFIX=results/SARC/TCGA-MB-A8JL/725add0b-85a3-4a47-ba37-7b8e58064c58/TCGA-MB-A8JL-01A-11R-A36F-07.mixcr\nrm -f $PREFIX.done\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/725add0b-85a3-4a47-ba37-7b8e58064c58.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified real: assemble report \"Final clonotype\n  # count: 0\", 2026-11-15): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\necho \"$(date -Is) ok\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample). The supervisor'\\''s\n# two-stage sweep existed precisely because mixcr runs for every sample before\n# any trust4 rule; under the cluster backend nothing else would clean this\n# until standardize — i.e. tens of TB.\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "mixcr_test_74e2edb8-5d55-48b2-a24d-2d76db8a04bd",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/UVM/TCGA-V4-A9EH/74e2edb8-5d55-48b2-a24d-2d76db8a04bd'\\''\nmkdir -p results/UVM/TCGA-V4-A9EH/74e2edb8-5d55-48b2-a24d-2d76db8a04bd tmp/74e2edb8-5d55-48b2-a24d-2d76db8a04bd/mixcr\n# Project rule (AGENTS.md §1.3): TMPDIR MUST be under the project — /tmp is a\n# 70G root partition and MiXCR'\\''s JVM temp on big samples fills it (live failure\n# 2026-11-14: \"No space left on device\" on the 33G sample).\n# WORKDIR-RELATIVE (not main-project absolute): shard workflows run under\n# shards/shardN/ — an absolute main-project TMPDIR that is never mkdir'\\''d\n# crashes MiXCR with NoSuchFileException (Phase 5 first-pass failure,\n# 2026-11-15). Create it, always.\n# PER-RULE subdirectory: mixcr and trust4 of the SAME sample have no\n# dependency edge, so they can run concurrently — a shared tmp/74e2edb8-5d55-48b2-a24d-2d76db8a04bd could\n# have one rule delete the other'\\''s scratch. Each rule owns and removes its own.\nexport TMPDIR=$PWD/tmp/74e2edb8-5d55-48b2-a24d-2d76db8a04bd/mixcr\nmkdir -p \"$TMPDIR\"\n# The JVM under a cgroup sizes its default heap from the cgroup limit; give it\n# an explicit, generous ceiling and keep java.io.tmpdir inside the project\n# (a large sample spilled ~12 GB of temps in 5 minutes here).\n# -Xmx MUST be an argument, not JAVA_TOOL_OPTIONS: the MiXCR launcher\n# appends its own -Xmx (min(12g, free-memory cap)) whenever no -Xmx\n# argument is present, and that later option overrides the env var.\n# Observed 2026-11-17: every job really ran with 1.4-2.4 GB of heap\n# (\"This run used approximately 1394m\" is Runtime.maxMemory).\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# GENOMIC BAM ONLY (2026-11-17, scientific review C1): the GDC chimeric BAM\n# is a strict subset of the genomic BAM, so merging it counted those reads\n# twice in 94.2% of the cohort (and the 642 samples without one are exactly\n# UCEC/COAD/READ). Do not re-add the merge.\nRAW_BAM=/path/to/bams/UVM/74e2edb8-5d55-48b2-a24d-2d76db8a04bd.rna_seq.genomic.gdc_realn.bam\n# Primary-alignment-only filter (standard practice, Bolotin 2017 pipeline\n# class): secondary (0x100)/supplementary (0x800) records are extra alignment\n# records of the SAME physical read — keeping them could inflate clonotype\n# counts. Whether MiXCR'\\''s BAM reader skips them internally is unverified, so\n# we enforce it explicitly.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam $RAW_BAM\nPREFIX=results/UVM/TCGA-V4-A9EH/74e2edb8-5d55-48b2-a24d-2d76db8a04bd/TCGA-V4-A9EH-01A-11R-A405-07.mixcr\nrm -f $PREFIX.done\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/74e2edb8-5d55-48b2-a24d-2d76db8a04bd.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified real: assemble report \"Final clonotype\n  # count: 0\", 2026-11-15): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\necho \"$(date -Is) ok\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample). The supervisor'\\''s\n# two-stage sweep existed precisely because mixcr runs for every sample before\n# any trust4 rule; under the cluster backend nothing else would clean this\n# until standardize — i.e. tens of TB.\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "mixcr_test_a563979a-36fe-4faf-97de-ecd02e5e342c",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/BLCA/TCGA-DK-A2I2/a563979a-36fe-4faf-97de-ecd02e5e342c'\\''\nmkdir -p results/BLCA/TCGA-DK-A2I2/a563979a-36fe-4faf-97de-ecd02e5e342c tmp/a563979a-36fe-4faf-97de-ecd02e5e342c/mixcr\n# Project rule (AGENTS.md §1.3): TMPDIR MUST be under the project — /tmp is a\n# 70G root partition and MiXCR'\\''s JVM temp on big samples fills it (live failure\n# 2026-11-14: \"No space left on device\" on the 33G sample).\n# WORKDIR-RELATIVE (not main-project absolute): shard workflows run under\n# shards/shardN/ — an absolute main-project TMPDIR that is never mkdir'\\''d\n# crashes MiXCR with NoSuchFileException (Phase 5 first-pass failure,\n# 2026-11-15). Create it, always.\n# PER-RULE subdirectory: mixcr and trust4 of the SAME sample have no\n# dependency edge, so they can run concurrently — a shared tmp/a563979a-36fe-4faf-97de-ecd02e5e342c could\n# have one rule delete the other'\\''s scratch. Each rule owns and removes its own.\nexport TMPDIR=$PWD/tmp/a563979a-36fe-4faf-97de-ecd02e5e342c/mixcr\nmkdir -p \"$TMPDIR\"\n# The JVM under a cgroup sizes its default heap from the cgroup limit; give it\n# an explicit, generous ceiling and keep java.io.tmpdir inside the project\n# (a large sample spilled ~12 GB of temps in 5 minutes here).\n# -Xmx MUST be an argument, not JAVA_TOOL_OPTIONS: the MiXCR launcher\n# appends its own -Xmx (min(12g, free-memory cap)) whenever no -Xmx\n# argument is present, and that later option overrides the env var.\n# Observed 2026-11-17: every job really ran with 1.4-2.4 GB of heap\n# (\"This run used approximately 1394m\" is Runtime.maxMemory).\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# GENOMIC BAM ONLY (2026-11-17, scientific review C1): the GDC chimeric BAM\n# is a strict subset of the genomic BAM, so merging it counted those reads\n# twice in 94.2% of the cohort (and the 642 samples without one are exactly\n# UCEC/COAD/READ). Do not re-add the merge.\nRAW_BAM=/path/to/bams/BLCA/a563979a-36fe-4faf-97de-ecd02e5e342c.rna_seq.genomic.gdc_realn.bam\n# Primary-alignment-only filter (standard practice, Bolotin 2017 pipeline\n# class): secondary (0x100)/supplementary (0x800) records are extra alignment\n# records of the SAME physical read — keeping them could inflate clonotype\n# counts. Whether MiXCR'\\''s BAM reader skips them internally is unverified, so\n# we enforce it explicitly.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam $RAW_BAM\nPREFIX=results/BLCA/TCGA-DK-A2I2/a563979a-36fe-4faf-97de-ecd02e5e342c/TCGA-DK-A2I2-01A-11R-A180-07.mixcr\nrm -f $PREFIX.done\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/a563979a-36fe-4faf-97de-ecd02e5e342c.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified real: assemble report \"Final clonotype\n  # count: 0\", 2026-11-15): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\necho \"$(date -Is) ok\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample). The supervisor'\\''s\n# two-stage sweep existed precisely because mixcr runs for every sample before\n# any trust4 rule; under the cluster backend nothing else would clean this\n# until standardize — i.e. tens of TB.\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "mixcr_test_d9d96af6-ce04-4d84-9f46-87b53876ea65",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/LAML/TCGA-AB-2932/d9d96af6-ce04-4d84-9f46-87b53876ea65'\\''\nmkdir -p results/LAML/TCGA-AB-2932/d9d96af6-ce04-4d84-9f46-87b53876ea65 tmp/d9d96af6-ce04-4d84-9f46-87b53876ea65/mixcr\n# Project rule (AGENTS.md §1.3): TMPDIR MUST be under the project — /tmp is a\n# 70G root partition and MiXCR'\\''s JVM temp on big samples fills it (live failure\n# 2026-11-14: \"No space left on device\" on the 33G sample).\n# WORKDIR-RELATIVE (not main-project absolute): shard workflows run under\n# shards/shardN/ — an absolute main-project TMPDIR that is never mkdir'\\''d\n# crashes MiXCR with NoSuchFileException (Phase 5 first-pass failure,\n# 2026-11-15). Create it, always.\n# PER-RULE subdirectory: mixcr and trust4 of the SAME sample have no\n# dependency edge, so they can run concurrently — a shared tmp/d9d96af6-ce04-4d84-9f46-87b53876ea65 could\n# have one rule delete the other'\\''s scratch. Each rule owns and removes its own.\nexport TMPDIR=$PWD/tmp/d9d96af6-ce04-4d84-9f46-87b53876ea65/mixcr\nmkdir -p \"$TMPDIR\"\n# The JVM under a cgroup sizes its default heap from the cgroup limit; give it\n# an explicit, generous ceiling and keep java.io.tmpdir inside the project\n# (a large sample spilled ~12 GB of temps in 5 minutes here).\n# -Xmx MUST be an argument, not JAVA_TOOL_OPTIONS: the MiXCR launcher\n# appends its own -Xmx (min(12g, free-memory cap)) whenever no -Xmx\n# argument is present, and that later option overrides the env var.\n# Observed 2026-11-17: every job really ran with 1.4-2.4 GB of heap\n# (\"This run used approximately 1394m\" is Runtime.maxMemory).\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# GENOMIC BAM ONLY (2026-11-17, scientific review C1): the GDC chimeric BAM\n# is a strict subset of the genomic BAM, so merging it counted those reads\n# twice in 94.2% of the cohort (and the 642 samples without one are exactly\n# UCEC/COAD/READ). Do not re-add the merge.\nRAW_BAM=/path/to/bams/LAML/d9d96af6-ce04-4d84-9f46-87b53876ea65.rna_seq.genomic.gdc_realn.bam\n# Primary-alignment-only filter (standard practice, Bolotin 2017 pipeline\n# class): secondary (0x100)/supplementary (0x800) records are extra alignment\n# records of the SAME physical read — keeping them could inflate clonotype\n# counts. Whether MiXCR'\\''s BAM reader skips them internally is unverified, so\n# we enforce it explicitly.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam $RAW_BAM\nPREFIX=results/LAML/TCGA-AB-2932/d9d96af6-ce04-4d84-9f46-87b53876ea65/TCGA-AB-2932-03A-01T-0740-13.mixcr\nrm -f $PREFIX.done\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/d9d96af6-ce04-4d84-9f46-87b53876ea65.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified real: assemble report \"Final clonotype\n  # count: 0\", 2026-11-15): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\necho \"$(date -Is) ok\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample). The supervisor'\\''s\n# two-stage sweep existed precisely because mixcr runs for every sample before\n# any trust4 rule; under the cluster backend nothing else would clean this\n# until standardize — i.e. tens of TB.\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "mixcr_test_f2ab4258-222d-4a08-a805-3628048ebf1c",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/BRCA/TCGA-AR-A1AX/f2ab4258-222d-4a08-a805-3628048ebf1c'\\''\nmkdir -p results/BRCA/TCGA-AR-A1AX/f2ab4258-222d-4a08-a805-3628048ebf1c tmp/f2ab4258-222d-4a08-a805-3628048ebf1c/mixcr\n# Project rule (AGENTS.md §1.3): TMPDIR MUST be under the project — /tmp is a\n# 70G root partition and MiXCR'\\''s JVM temp on big samples fills it (live failure\n# 2026-11-14: \"No space left on device\" on the 33G sample).\n# WORKDIR-RELATIVE (not main-project absolute): shard workflows run under\n# shards/shardN/ — an absolute main-project TMPDIR that is never mkdir'\\''d\n# crashes MiXCR with NoSuchFileException (Phase 5 first-pass failure,\n# 2026-11-15). Create it, always.\n# PER-RULE subdirectory: mixcr and trust4 of the SAME sample have no\n# dependency edge, so they can run concurrently — a shared tmp/f2ab4258-222d-4a08-a805-3628048ebf1c could\n# have one rule delete the other'\\''s scratch. Each rule owns and removes its own.\nexport TMPDIR=$PWD/tmp/f2ab4258-222d-4a08-a805-3628048ebf1c/mixcr\nmkdir -p \"$TMPDIR\"\n# The JVM under a cgroup sizes its default heap from the cgroup limit; give it\n# an explicit, generous ceiling and keep java.io.tmpdir inside the project\n# (a large sample spilled ~12 GB of temps in 5 minutes here).\n# -Xmx MUST be an argument, not JAVA_TOOL_OPTIONS: the MiXCR launcher\n# appends its own -Xmx (min(12g, free-memory cap)) whenever no -Xmx\n# argument is present, and that later option overrides the env var.\n# Observed 2026-11-17: every job really ran with 1.4-2.4 GB of heap\n# (\"This run used approximately 1394m\" is Runtime.maxMemory).\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# GENOMIC BAM ONLY (2026-11-17, scientific review C1): the GDC chimeric BAM\n# is a strict subset of the genomic BAM, so merging it counted those reads\n# twice in 94.2% of the cohort (and the 642 samples without one are exactly\n# UCEC/COAD/READ). Do not re-add the merge.\nRAW_BAM=/path/to/bams/BRCA/f2ab4258-222d-4a08-a805-3628048ebf1c.rna_seq.genomic.gdc_realn.bam\n# Primary-alignment-only filter (standard practice, Bolotin 2017 pipeline\n# class): secondary (0x100)/supplementary (0x800) records are extra alignment\n# records of the SAME physical read — keeping them could inflate clonotype\n# counts. Whether MiXCR'\\''s BAM reader skips them internally is unverified, so\n# we enforce it explicitly.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam $RAW_BAM\nPREFIX=results/BRCA/TCGA-AR-A1AX/f2ab4258-222d-4a08-a805-3628048ebf1c/TCGA-AR-A1AX-01A-11R-A12P-07.mixcr\nrm -f $PREFIX.done\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/f2ab4258-222d-4a08-a805-3628048ebf1c.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified real: assemble report \"Final clonotype\n  # count: 0\", 2026-11-15): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\necho \"$(date -Is) ok\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample). The supervisor'\\''s\n# two-stage sweep existed precisely because mixcr runs for every sample before\n# any trust4 rule; under the cluster backend nothing else would clean this\n# until standardize — i.e. tens of TB.\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "mixcr_test_f54f90e8-52b2-46c8-a020-9d89260e677a",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/HNSC/TCGA-CN-5364/f54f90e8-52b2-46c8-a020-9d89260e677a'\\''\nmkdir -p results/HNSC/TCGA-CN-5364/f54f90e8-52b2-46c8-a020-9d89260e677a tmp/f54f90e8-52b2-46c8-a020-9d89260e677a/mixcr\n# Project rule (AGENTS.md §1.3): TMPDIR MUST be under the project — /tmp is a\n# 70G root partition and MiXCR'\\''s JVM temp on big samples fills it (live failure\n# 2026-11-14: \"No space left on device\" on the 33G sample).\n# WORKDIR-RELATIVE (not main-project absolute): shard workflows run under\n# shards/shardN/ — an absolute main-project TMPDIR that is never mkdir'\\''d\n# crashes MiXCR with NoSuchFileException (Phase 5 first-pass failure,\n# 2026-11-15). Create it, always.\n# PER-RULE subdirectory: mixcr and trust4 of the SAME sample have no\n# dependency edge, so they can run concurrently — a shared tmp/f54f90e8-52b2-46c8-a020-9d89260e677a could\n# have one rule delete the other'\\''s scratch. Each rule owns and removes its own.\nexport TMPDIR=$PWD/tmp/f54f90e8-52b2-46c8-a020-9d89260e677a/mixcr\nmkdir -p \"$TMPDIR\"\n# The JVM under a cgroup sizes its default heap from the cgroup limit; give it\n# an explicit, generous ceiling and keep java.io.tmpdir inside the project\n# (a large sample spilled ~12 GB of temps in 5 minutes here).\n# -Xmx MUST be an argument, not JAVA_TOOL_OPTIONS: the MiXCR launcher\n# appends its own -Xmx (min(12g, free-memory cap)) whenever no -Xmx\n# argument is present, and that later option overrides the env var.\n# Observed 2026-11-17: every job really ran with 1.4-2.4 GB of heap\n# (\"This run used approximately 1394m\" is Runtime.maxMemory).\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# GENOMIC BAM ONLY (2026-11-17, scientific review C1): the GDC chimeric BAM\n# is a strict subset of the genomic BAM, so merging it counted those reads\n# twice in 94.2% of the cohort (and the 642 samples without one are exactly\n# UCEC/COAD/READ). Do not re-add the merge.\nRAW_BAM=/path/to/bams/HNSC/f54f90e8-52b2-46c8-a020-9d89260e677a.rna_seq.genomic.gdc_realn.bam\n# Primary-alignment-only filter (standard practice, Bolotin 2017 pipeline\n# class): secondary (0x100)/supplementary (0x800) records are extra alignment\n# records of the SAME physical read — keeping them could inflate clonotype\n# counts. Whether MiXCR'\\''s BAM reader skips them internally is unverified, so\n# we enforce it explicitly.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam $RAW_BAM\nPREFIX=results/HNSC/TCGA-CN-5364/f54f90e8-52b2-46c8-a020-9d89260e677a/TCGA-CN-5364-01A-01R-1436-07.mixcr\nrm -f $PREFIX.done\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/f54f90e8-52b2-46c8-a020-9d89260e677a.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified real: assemble report \"Final clonotype\n  # count: 0\", 2026-11-15): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\necho \"$(date -Is) ok\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample). The supervisor'\\''s\n# two-stage sweep existed precisely because mixcr runs for every sample before\n# any trust4 rule; under the cluster backend nothing else would clean this\n# until standardize — i.e. tens of TB.\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_00000000-0000-0000-0000-000000000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001'\\''\nP=results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.trust4\n# Remove ALL old outputs and scratch before launch (reviews H9/M2): a rerun\n# that exits 0 without writing (zero-clone) or writes only part of the tables\n# must never expose stale files to the `[ -s \"$f\" ]` checks and sentinel below.\n# The prefix is scoped to this barcode'\\''s .trust4 files only.\nrm -f -- \"$P.done\" \"$P\"_*\nmkdir -p results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001 tmp/00000000-0000-0000-0000-000000000001/trust4\nexport TMPDIR=$PWD/tmp/00000000-0000-0000-0000-000000000001/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only $bamFiles[0]; a second -b was silently ignored\n# (review C1). One input, one meaning.\nrun-trust4 -b \"test/fixtures/example.bam\" $EXTRA -f reference/trust4/hg38_bcrtcr.fa --ref reference/trust4/human_IMGT+C.fa -o \"$P\" -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/00000000-0000-0000-0000-000000000001.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > \"$P.done\"\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_511b6838-b0e6-41c3-8c47-6c0dcbf35393",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/OV/TCGA-24-1428/511b6838-b0e6-41c3-8c47-6c0dcbf35393'\\''\nmkdir -p results/OV/TCGA-24-1428/511b6838-b0e6-41c3-8c47-6c0dcbf35393 tmp/511b6838-b0e6-41c3-8c47-6c0dcbf35393/trust4\nexport TMPDIR=$PWD/tmp/511b6838-b0e6-41c3-8c47-6c0dcbf35393/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only $bamFiles[0]; a second -b was silently ignored\n# (review C1). One input, one meaning.\nP=results/OV/TCGA-24-1428/511b6838-b0e6-41c3-8c47-6c0dcbf35393/TCGA-24-1428-01A-01R-1564-13.trust4\nrm -f $P.done\nrun-trust4 -b /path/to/bams/OV/511b6838-b0e6-41c3-8c47-6c0dcbf35393.rna_seq.genomic.gdc_realn.bam $EXTRA -f reference/trust4/hg38_bcrtcr.fa --ref reference/trust4/human_IMGT+C.fa -o $P -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/511b6838-b0e6-41c3-8c47-6c0dcbf35393.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > $P.done\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_643bb711-7302-4ba7-bd39-cb0e4d9c2377",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/COAD/TCGA-AA-3696/643bb711-7302-4ba7-bd39-cb0e4d9c2377'\\''\nmkdir -p results/COAD/TCGA-AA-3696/643bb711-7302-4ba7-bd39-cb0e4d9c2377 tmp/643bb711-7302-4ba7-bd39-cb0e4d9c2377/trust4\nexport TMPDIR=$PWD/tmp/643bb711-7302-4ba7-bd39-cb0e4d9c2377/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only $bamFiles[0]; a second -b was silently ignored\n# (review C1). One input, one meaning.\nP=results/COAD/TCGA-AA-3696/643bb711-7302-4ba7-bd39-cb0e4d9c2377/TCGA-AA-3696-01A-01R-0905-07.trust4\nrm -f $P.done\nrun-trust4 -b /path/to/bams/COAD/643bb711-7302-4ba7-bd39-cb0e4d9c2377.rna_seq.genomic.gdc_realn.bam $EXTRA -f reference/trust4/hg38_bcrtcr.fa --ref reference/trust4/human_IMGT+C.fa -o $P -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/643bb711-7302-4ba7-bd39-cb0e4d9c2377.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > $P.done\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_725add0b-85a3-4a47-ba37-7b8e58064c58",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/SARC/TCGA-MB-A8JL/725add0b-85a3-4a47-ba37-7b8e58064c58'\\''\nmkdir -p results/SARC/TCGA-MB-A8JL/725add0b-85a3-4a47-ba37-7b8e58064c58 tmp/725add0b-85a3-4a47-ba37-7b8e58064c58/trust4\nexport TMPDIR=$PWD/tmp/725add0b-85a3-4a47-ba37-7b8e58064c58/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only $bamFiles[0]; a second -b was silently ignored\n# (review C1). One input, one meaning.\nP=results/SARC/TCGA-MB-A8JL/725add0b-85a3-4a47-ba37-7b8e58064c58/TCGA-MB-A8JL-01A-11R-A36F-07.trust4\nrm -f $P.done\nrun-trust4 -b /path/to/bams/SARC/725add0b-85a3-4a47-ba37-7b8e58064c58.rna_seq.genomic.gdc_realn.bam $EXTRA -f reference/trust4/hg38_bcrtcr.fa --ref reference/trust4/human_IMGT+C.fa -o $P -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/725add0b-85a3-4a47-ba37-7b8e58064c58.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > $P.done\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_74e2edb8-5d55-48b2-a24d-2d76db8a04bd",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/UVM/TCGA-V4-A9EH/74e2edb8-5d55-48b2-a24d-2d76db8a04bd'\\''\nmkdir -p results/UVM/TCGA-V4-A9EH/74e2edb8-5d55-48b2-a24d-2d76db8a04bd tmp/74e2edb8-5d55-48b2-a24d-2d76db8a04bd/trust4\nexport TMPDIR=$PWD/tmp/74e2edb8-5d55-48b2-a24d-2d76db8a04bd/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only $bamFiles[0]; a second -b was silently ignored\n# (review C1). One input, one meaning.\nP=results/UVM/TCGA-V4-A9EH/74e2edb8-5d55-48b2-a24d-2d76db8a04bd/TCGA-V4-A9EH-01A-11R-A405-07.trust4\nrm -f $P.done\nrun-trust4 -b /path/to/bams/UVM/74e2edb8-5d55-48b2-a24d-2d76db8a04bd.rna_seq.genomic.gdc_realn.bam $EXTRA -f reference/trust4/hg38_bcrtcr.fa --ref reference/trust4/human_IMGT+C.fa -o $P -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/74e2edb8-5d55-48b2-a24d-2d76db8a04bd.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > $P.done\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_a563979a-36fe-4faf-97de-ecd02e5e342c",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/BLCA/TCGA-DK-A2I2/a563979a-36fe-4faf-97de-ecd02e5e342c'\\''\nmkdir -p results/BLCA/TCGA-DK-A2I2/a563979a-36fe-4faf-97de-ecd02e5e342c tmp/a563979a-36fe-4faf-97de-ecd02e5e342c/trust4\nexport TMPDIR=$PWD/tmp/a563979a-36fe-4faf-97de-ecd02e5e342c/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only $bamFiles[0]; a second -b was silently ignored\n# (review C1). One input, one meaning.\nP=results/BLCA/TCGA-DK-A2I2/a563979a-36fe-4faf-97de-ecd02e5e342c/TCGA-DK-A2I2-01A-11R-A180-07.trust4\nrm -f $P.done\nrun-trust4 -b /path/to/bams/BLCA/a563979a-36fe-4faf-97de-ecd02e5e342c.rna_seq.genomic.gdc_realn.bam $EXTRA -f reference/trust4/hg38_bcrtcr.fa --ref reference/trust4/human_IMGT+C.fa -o $P -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/a563979a-36fe-4faf-97de-ecd02e5e342c.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > $P.done\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_d9d96af6-ce04-4d84-9f46-87b53876ea65",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/LAML/TCGA-AB-2932/d9d96af6-ce04-4d84-9f46-87b53876ea65'\\''\nmkdir -p results/LAML/TCGA-AB-2932/d9d96af6-ce04-4d84-9f46-87b53876ea65 tmp/d9d96af6-ce04-4d84-9f46-87b53876ea65/trust4\nexport TMPDIR=$PWD/tmp/d9d96af6-ce04-4d84-9f46-87b53876ea65/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only $bamFiles[0]; a second -b was silently ignored\n# (review C1). One input, one meaning.\nP=results/LAML/TCGA-AB-2932/d9d96af6-ce04-4d84-9f46-87b53876ea65/TCGA-AB-2932-03A-01T-0740-13.trust4\nrm -f $P.done\nrun-trust4 -b /path/to/bams/LAML/d9d96af6-ce04-4d84-9f46-87b53876ea65.rna_seq.genomic.gdc_realn.bam $EXTRA -f reference/trust4/hg38_bcrtcr.fa --ref reference/trust4/human_IMGT+C.fa -o $P -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/d9d96af6-ce04-4d84-9f46-87b53876ea65.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > $P.done\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_f2ab4258-222d-4a08-a805-3628048ebf1c",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/BRCA/TCGA-AR-A1AX/f2ab4258-222d-4a08-a805-3628048ebf1c'\\''\nmkdir -p results/BRCA/TCGA-AR-A1AX/f2ab4258-222d-4a08-a805-3628048ebf1c tmp/f2ab4258-222d-4a08-a805-3628048ebf1c/trust4\nexport TMPDIR=$PWD/tmp/f2ab4258-222d-4a08-a805-3628048ebf1c/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only $bamFiles[0]; a second -b was silently ignored\n# (review C1). One input, one meaning.\nP=results/BRCA/TCGA-AR-A1AX/f2ab4258-222d-4a08-a805-3628048ebf1c/TCGA-AR-A1AX-01A-11R-A12P-07.trust4\nrm -f $P.done\nrun-trust4 -b /path/to/bams/BRCA/f2ab4258-222d-4a08-a805-3628048ebf1c.rna_seq.genomic.gdc_realn.bam $EXTRA -f reference/trust4/hg38_bcrtcr.fa --ref reference/trust4/human_IMGT+C.fa -o $P -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/f2ab4258-222d-4a08-a805-3628048ebf1c.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > $P.done\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_f54f90e8-52b2-46c8-a020-9d89260e677a",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/HNSC/TCGA-CN-5364/f54f90e8-52b2-46c8-a020-9d89260e677a'\\''\nmkdir -p results/HNSC/TCGA-CN-5364/f54f90e8-52b2-46c8-a020-9d89260e677a tmp/f54f90e8-52b2-46c8-a020-9d89260e677a/trust4\nexport TMPDIR=$PWD/tmp/f54f90e8-52b2-46c8-a020-9d89260e677a/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only $bamFiles[0]; a second -b was silently ignored\n# (review C1). One input, one meaning.\nP=results/HNSC/TCGA-CN-5364/f54f90e8-52b2-46c8-a020-9d89260e677a/TCGA-CN-5364-01A-01R-1436-07.trust4\nrm -f $P.done\nrun-trust4 -b /path/to/bams/HNSC/f54f90e8-52b2-46c8-a020-9d89260e677a.rna_seq.genomic.gdc_realn.bam $EXTRA -f reference/trust4/hg38_bcrtcr.fa --ref reference/trust4/human_IMGT+C.fa -o $P -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/f54f90e8-52b2-46c8-a020-9d89260e677a.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > $P.done\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "standardize_test_00000000-0000-0000-0000-000000000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001'\\''\nrm -f results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.done; python scripts/standardize_clonotypes.py --mixcr results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr.clones.tsv --trust4-airr results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.trust4_airr.tsv --barcode FIXTURE-AA-0001-01A-01R-0000-01 --cancer TEST --output results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.tsv && echo \"$(date -Is) ok\" > results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.done'"
+          ],
+          [
+            "cleanup_test_00000000-0000-0000-0000-000000000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001'\\''\n# Scratch (primary.bam) is 10-20 GB per sample; §1.3a requires every rule\n# that materialises a big transient file to clean it up itself.\n# Validate the sample identifier BEFORE interpolating it into any path: a\n# value like `../x` or `a/b` must never widen the recursive rm below to a\n# directory outside tmp/. Only one safe path component is accepted (UUID /\n# TCGA-style names); `.`, `..`, leading dot/dash and all separators are refused.\nSAMPLE=\"00000000-0000-0000-0000-000000000001\"\ncase \"$SAMPLE\" in\n  '\\'''\\''|.|..|.*|-*|*[!A-Za-z0-9._-]*)\n    echo \"refusing unsafe sample name: '\\''$SAMPLE'\\''\" >&2; exit 1 ;;\nesac\n# Clear the previous completion marker so a failed re-run cannot look clean.\nrm -f \"results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.tmp_cleaned\"\n# Integrity gate: never delete a sample'\\''s scratch unless its unified table\n# carries the canonical header (a truncated file must not pass as complete).\nhead -1 results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.tsv | grep -q '\\''^barcode_28'\\'' || { echo \"unified header missing — keeping scratch\" >&2; exit 1; }\nD=\"tmp/$SAMPLE\"\ncase \"$D\" in\n  \"tmp/$SAMPLE\") rm -rf -- \"$D\" ;;\n  *) echo \"refusing to delete unexpected path: $D\" >&2; exit 1 ;;\nesac\necho \"$(date -Is) removed $D\" > \"results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.tmp_cleaned\"\n'"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "cleanup_test_00000000-0000-0000-0000-000000000001",
+                "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.tsv",
+                "9.7 KiB",
+                "2026-12-18T23:30:50Z"
+              ],
+              [
+                "standardize_test_00000000-0000-0000-0000-000000000001",
+                "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr.clones.tsv",
+                "8.3 KiB",
+                "2026-12-18T23:30:42Z"
+              ],
+              [
+                "standardize_test_00000000-0000-0000-0000-000000000001",
+                "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.trust4_airr.tsv",
+                "38.8 KiB",
+                "2026-12-18T23:30:05Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "system (4 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "00000000-0000-0000-0000-000000000001"
+        ],
+        "rows": [
+          [
+            "cleanup",
+            "success"
+          ],
+          [
+            "mixcr",
+            "success"
+          ],
+          [
+            "standardize",
+            "success"
+          ],
+          [
+            "trust4",
+            "success"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:cc585ce983141cb57cb9f8141a7cdd08de60d0de578c2d35f9e7100da7884264"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "d039306c2aed8027a1b8b4595db1e82b0dd6db63"
+          ],
+          [
+            "Host",
+            "cu02"
+          ],
+          [
+            "Env lock cleanup_test_00000000-0000-0000-0000-000000000001",
+            "pixi|sha256:86103e8e905e24e367e4a80c152ec63f25dcabd5223bb9a670afe9e07e7a3147"
+          ],
+          [
+            "Env lock mixcr_test_00000000-0000-0000-0000-000000000001",
+            "pixi|sha256:86103e8e905e24e367e4a80c152ec63f25dcabd5223bb9a670afe9e07e7a3147"
+          ],
+          [
+            "Env lock standardize_test_00000000-0000-0000-0000-000000000001",
+            "pixi|sha256:86103e8e905e24e367e4a80c152ec63f25dcabd5223bb9a670afe9e07e7a3147"
+          ],
+          [
+            "Env lock trust4_test_00000000-0000-0000-0000-000000000001",
+            "pixi|sha256:86103e8e905e24e367e4a80c152ec63f25dcabd5223bb9a670afe9e07e7a3147"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "mixcr",
+            "shell",
+            "0",
+            "4",
+            "system",
+            "t=4 m=64G"
+          ],
+          [
+            "trust4",
+            "shell",
+            "0",
+            "4",
+            "system",
+            "t=4 m=24G"
+          ],
+          [
+            "standardize",
+            "shell",
+            "2",
+            "2",
+            "system",
+            "t=1 m=4G"
+          ],
+          [
+            "cleanup",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1G"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "mixcr",
+            "tcga-mixcr:mixcr",
+            "pixi",
+            "pixi_manifest=pixi.toml, pixi_manifest_sha256=sha256:e952c4b65fd50af0c4181c94e59882078fd3e872b55c280f231637d6dcc98761",
+            "-"
+          ],
+          [
+            "trust4",
+            "tcga-mixcr:trust4",
+            "pixi",
+            "pixi_manifest=pixi.toml, pixi_manifest_sha256=sha256:e952c4b65fd50af0c4181c94e59882078fd3e872b55c280f231637d6dcc98761",
+            "-"
+          ],
+          [
+            "standardize",
+            "tcga-mixcr:standardize",
+            "pixi",
+            "pixi_manifest=pixi.toml, pixi_manifest_sha256=sha256:e952c4b65fd50af0c4181c94e59882078fd3e872b55c280f231637d6dcc98761",
+            "-"
+          ],
+          [
+            "cleanup",
+            "tcga-mixcr:cleanup",
+            "pixi",
+            "pixi_manifest=pixi.toml, pixi_manifest_sha256=sha256:e952c4b65fd50af0c4181c94e59882078fd3e872b55c280f231637d6dcc98761",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "d039306c2aed8027a1b8b4595db1e82b0dd6db63"
+}
