@@ -68,14 +68,14 @@ Needs input genomes and the antiSMASH database — see Requirements.
 
 **Engine.** oxo-flow >= 0.12.0
 
-**Toolchain.** conda envs — pinned versions (declared in main.oxoflow: envs/antismash.yaml, envs/prokka.yaml, envs/bgc_analytics.yaml; a few antiSMASH helper packages use unpinned ranges)
+**Toolchain.** conda envs — direct dependencies pinned to resolved versions across all repo env specs (pip deps pinned to exact versions or immutable VCS refs); default main path uses envs/antismash.yaml, envs/prokka.yaml, envs/bgc_analytics.yaml
 
 **Requirements.**
 
 - genome FASTA per genome at {config.raw_dir}/fasta/<genome_id>.fna (raw_dir defaults to test/fixtures/raw; .fna/.fasta/.fa accepted)
 - sample table config/samples.csv — columns genome_id,source,organism,genus,species,strain
 - network access on first run: antiSMASH databases (~several GB, into resources/antismash_db), GTDB bac120_metadata_r220.tsv fallback table, MIBiG JSON 3.1
-- optional: GTDB offline taxonomy TSVs via config.gtdb_tax_paths
+- optional offline/pre-staged mode: skip the antiSMASH DB download with skip_antismash_db_setup=true and a prepared DB at antismash_db_path; supply pre-staged MIBiG JSON via mibig_staged_json; GTDB offline taxonomy TSVs via gtdb_tax_paths + gtdb_offline=true
 - compute: up to 4 CPUs per rule (prokka, antiSMASH); no explicit memory limits — antiSMASH dominates
 - disk: several GB for downloaded resources (antiSMASH DB, MIBiG) plus the data/ output tree
 
@@ -423,7 +423,7 @@ Live verification (engine 0.14.1, conda envs) covered the S1/S2 mini-fixture def
 - resource-gated branches not live-run: gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo
 - metabase/warehouse chain (excluded from the main workflow; separate upstream entrypoints, toolchain verified separately)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/83d5b662ae761a20ecebd69b1b0e2ef880a19baa/README.md).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/de97362c622bb97b1f955efc75556c96edeb5afa/README.md).
 
 ## Fidelity
 

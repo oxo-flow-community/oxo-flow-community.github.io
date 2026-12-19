@@ -1,6 +1,6 @@
 ---
 title: "RNA-seq: alignment, quantification and QC"
-description: "RNA-seq: alignment, quantification and QC — a nextflow workflow in transcriptomics, 161 rules, 42 tools; run notes and fleet evidence included."
+description: "RNA-seq: alignment, quantification and QC — a nextflow workflow in transcriptomics, 165 rules, 48 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-rnaseq</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "RNA-seq: alignment, quantification and QC — a nextflow workflow 
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-rnaseq" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">161</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">165</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule (STAR align)">up to 12 CPUs / 72 GB per rule (STAR align)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -27,7 +27,7 @@ description: "RNA-seq: alignment, quantification and QC — a nextflow workflow 
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2278.1"><code>10.48546/workflowhub.workflow.2278.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="bbmap">bbmap</span><span class="tchip" title="bedtools">bedtools</span><span class="tchip ox-more-item" title="bioconductor-biocparallel">bioconductor-biocparallel</span><span class="tchip ox-more-item" title="bioconductor-complexheatmap">bioconductor-complexheatmap</span><span class="tchip ox-more-item" title="bioconductor-deseq2">bioconductor-deseq2</span><span class="tchip ox-more-item" title="bioconductor-dupradar">bioconductor-dupradar</span><span class="tchip ox-more-item" title="bioconductor-summarizedexperiment">bioconductor-summarizedexperiment</span><span class="tchip ox-more-item" title="bioconductor-tximeta">bioconductor-tximeta</span><span class="tchip ox-more-item" title="bioconductor-tximport">bioconductor-tximport</span><span class="tchip ox-more-item" title="bowtie2">bowtie2</span><span class="tchip ox-more-item" title="fastqc">fastqc</span><span class="tchip ox-more-item" title="fq">fq</span><span class="tchip ox-more-item" title="gawk">gawk</span><span class="tchip ox-more-item" title="hisat2">hisat2</span><span class="tchip ox-more-item" title="htslib">htslib</span><span class="tchip ox-more-item" title="kallisto">kallisto</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="perl">perl</span><span class="tchip ox-more-item" title="picard">picard</span><span class="tchip ox-more-item" title="pysam">pysam</span><span class="tchip ox-more-item" title="python">python</span><span class="tchip ox-more-item" title="qualimap">qualimap</span><span class="tchip ox-more-item" title="r-base">r-base</span><span class="tchip ox-more-item" title="r-ggplot2">r-ggplot2</span><span class="tchip ox-more-item" title="r-optparse">r-optparse</span><span class="tchip ox-more-item" title="r-pheatmap">r-pheatmap</span><span class="tchip ox-more-item" title="r-rcolorbrewer">r-rcolorbrewer</span><span class="tchip ox-more-item" title="ribodetector">ribodetector</span><span class="tchip ox-more-item" title="rsem">rsem</span><span class="tchip ox-more-item" title="rseqc">rseqc</span><span class="tchip ox-more-item" title="salmon">salmon</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="seqkit">seqkit</span><span class="tchip ox-more-item" title="sortmerna">sortmerna</span><span class="tchip ox-more-item" title="star">star</span><span class="tchip ox-more-item" title="stringtie">stringtie</span><span class="tchip ox-more-item" title="subread">subread</span><span class="tchip ox-more-item" title="trim-galore">trim-galore</span><span class="tchip ox-more-item" title="ucsc-bedclip">ucsc-bedclip</span><span class="tchip ox-more-item" title="ucsc-bedgraphtobigwig">ucsc-bedgraphtobigwig</span><span class="tchip ox-more-item" title="umi_tools">umi_tools</span><span class="tchip ox-more-item" title="umicollapse">umicollapse</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+40</button></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="bbmap">bbmap</span><span class="tchip" title="bedtools">bedtools</span><span class="tchip ox-more-item" title="bioconductor-biocparallel">bioconductor-biocparallel</span><span class="tchip ox-more-item" title="bioconductor-complexheatmap">bioconductor-complexheatmap</span><span class="tchip ox-more-item" title="bioconductor-deseq2">bioconductor-deseq2</span><span class="tchip ox-more-item" title="bioconductor-dupradar">bioconductor-dupradar</span><span class="tchip ox-more-item" title="bioconductor-summarizedexperiment">bioconductor-summarizedexperiment</span><span class="tchip ox-more-item" title="bioconductor-tximeta">bioconductor-tximeta</span><span class="tchip ox-more-item" title="bioconductor-tximport">bioconductor-tximport</span><span class="tchip ox-more-item" title="bowtie2">bowtie2</span><span class="tchip ox-more-item" title="coreutils">coreutils</span><span class="tchip ox-more-item" title="fastqc">fastqc</span><span class="tchip ox-more-item" title="fq">fq</span><span class="tchip ox-more-item" title="gawk">gawk</span><span class="tchip ox-more-item" title="grep">grep</span><span class="tchip ox-more-item" title="gzip">gzip</span><span class="tchip ox-more-item" title="hisat2">hisat2</span><span class="tchip ox-more-item" title="htslib">htslib</span><span class="tchip ox-more-item" title="kallisto">kallisto</span><span class="tchip ox-more-item" title="lbzip2">lbzip2</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="perl">perl</span><span class="tchip ox-more-item" title="picard">picard</span><span class="tchip ox-more-item" title="pysam">pysam</span><span class="tchip ox-more-item" title="python">python</span><span class="tchip ox-more-item" title="qualimap">qualimap</span><span class="tchip ox-more-item" title="r-base">r-base</span><span class="tchip ox-more-item" title="r-ggplot2">r-ggplot2</span><span class="tchip ox-more-item" title="r-optparse">r-optparse</span><span class="tchip ox-more-item" title="r-pheatmap">r-pheatmap</span><span class="tchip ox-more-item" title="r-rcolorbrewer">r-rcolorbrewer</span><span class="tchip ox-more-item" title="ribodetector">ribodetector</span><span class="tchip ox-more-item" title="rsem">rsem</span><span class="tchip ox-more-item" title="rseqc">rseqc</span><span class="tchip ox-more-item" title="salmon">salmon</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="sed">sed</span><span class="tchip ox-more-item" title="seqkit">seqkit</span><span class="tchip ox-more-item" title="sortmerna">sortmerna</span><span class="tchip ox-more-item" title="star">star</span><span class="tchip ox-more-item" title="stringtie">stringtie</span><span class="tchip ox-more-item" title="subread">subread</span><span class="tchip ox-more-item" title="tar">tar</span><span class="tchip ox-more-item" title="trim-galore">trim-galore</span><span class="tchip ox-more-item" title="ucsc-bedclip">ucsc-bedclip</span><span class="tchip ox-more-item" title="ucsc-bedgraphtobigwig">ucsc-bedgraphtobigwig</span><span class="tchip ox-more-item" title="umi_tools">umi_tools</span><span class="tchip ox-more-item" title="umicollapse">umicollapse</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+46</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-rnaseq</p>
 </div>
@@ -69,7 +69,7 @@ The default config ships with `test/fixtures/` so the plan previews with no data
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.17.0
+**Engine.** oxo-flow >= 0.36.1
 
 **Toolchain.** conda envs — pinned (envs/*.yaml, versions pinned to the upstream nf-core/rnaseq 3.28.0 module environments; requires conda or mamba)
 
@@ -81,7 +81,7 @@ The default config ships with `test/fixtures/` so the plan previews with no data
 - transcriptome FASTA (Salmon alignment-mode quant + the bowtie2/salmon/kallisto index builders); empty config key = derived from fasta + gtf by prepare_genome::transcript_fasta (RSEM)
 - 12-column gene BED (RSeQC input); empty config key = derived from the GTF by prepare_genome::gene_bed (ea-utils gtf2bed)
 - UCSC chrom.sizes file; empty config key = derived from the fasta by prepare_genome::chrom_sizes (samtools faidx)
-- branch indexes (STAR / HISAT2 / RSEM / Salmon / Bowtie2 / Kallisto) are auto-built by when-gated builder rules from the shipped fixtures when the config key is empty; for real data set config.star_index / hisat2_index / rsem_index / salmon_index / bowtie2_index / kallisto_index to your own index directories
+- branch indexes (STAR / HISAT2 / RSEM / Salmon / Bowtie2 / Kallisto) are auto-built by when-gated builder rules from the configured reference artifacts (STAR from processed genome.fa + gtf.processed.gtf, including additional_fasta transgenes) when the config key is empty; alternatively set config.star_index / hisat2_index / rsem_index / salmon_index / bowtie2_index / kallisto_index to your own index directories
 - compute: up to 12 CPUs / 200 GB per rule (UMI dedup); STAR align 12 CPUs / 72 GB; most rules run on 6 CPUs / 36 GB or 1 CPU / 6 GB
 - conda or mamba to create the pinned per-rule environments (envs/)
 
@@ -570,6 +570,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - kallisto_quant_pseudo_ribodetector
 - kallisto_quant_pseudo_sortmerna
 - kraken2
+- markdup_skip_passthrough
 - multiqc
 - multiqc_custom_content
 - multiqc_pseudo
@@ -639,6 +640,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - star_align_rsem_ribodetector
 - star_align_rsem_sortmerna
 - star_align_sortmerna
+- star_index
 - stringtie
 - summarizedexperiment
 - summarizedexperiment_pseudo
@@ -646,6 +648,8 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - sylph_profile
 - sylphtax_taxprof
 - transcript_fasta
+- trim_skip_passthrough
+- trim_skip_passthrough_umi
 - trimgalore
 - trimgalore_umi
 - tx2gene
@@ -659,10 +663,11 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- chain-wide per-sample min_trimmed_reads drop (alignment, quantification and downstream steps remain scheduled for samples below the threshold; only the fastqc_filtered_* QC rules gate on reads_count >= config.min_trimmed_reads, see README fidelity row 5)
-- auto strandedness inference without a metadata_file column (no Salmon --libType A inference run; auto/empty cells fall back to config.strandedness, see README fidelity row 1)
+- chain-wide per-sample min_trimmed_reads drop (alignment, quantification and downstream steps remain scheduled for samples below the threshold; only the fastqc_filtered_* QC rules gate on the active filtered-read source R2 count via reads_count >= config.min_trimmed_reads, bypassed under skip_trimming, see README fidelity row 5)
+- auto strandedness inference without a [workflow] metadata_file column (no Salmon --libType A inference run; auto/empty cells fall back to config.strandedness, see README fidelity row 1)
+- umi_discard_read 1/2 (upstream UMITOOLS_EXTRACT read-discard option that drops R1 or R2 after UMI extraction; this paired-end port fails closed for non-zero values instead of dropping a mate, see README fidelity row 15)
 - --use_gpu_ribodetector flag (the port always runs ribodetector_cpu, see README fidelity row 29)
-- contaminant_screening_input = unmapped (upstream STAR Unmapped.out reads; the port reads post-trim reads via contaminant_screening_input = trimmed, see README fidelity row 30)
+- contaminant_screening_input = unmapped (upstream STAR Unmapped.out reads; the port reads post-trim reads via contaminant_screening_input = trimmed and fails closed on other values, see README fidelity row 30)
 
 ## Live-test profile
 
@@ -678,7 +683,7 @@ The live bench profile supplies a pre-built STAR index through the star_index co
 - gated branches off by default: UMI, pseudo-alignment (salmon/kallisto), RSEM/HISAT2/bowtie2_salmon, rRNA-removal variants, contaminant screening
 - current 3.28.0 surface live re-verification (historical live runs predate the re-port)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/bfa76cb48533042a12f925f2da792e24b3571973/README.md#running-on-your-own-data).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/e7c534b2b64de6056111109afe040e0217bfd6af/README.md#running-on-your-own-data).
 
 ## Fidelity
 

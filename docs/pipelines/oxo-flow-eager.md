@@ -1,6 +1,6 @@
 ---
 title: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping"
-description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping — a nextflow workflow in genomics, 63 rules, 21 tools; run notes and fleet evidence included."
+description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping — a nextflow workflow in genomics, 74 rules, 21 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-eager</span></div>
 <div class="ox-detail-cols">
@@ -8,7 +8,7 @@ description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping 
 <h1>Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-eager">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">ancient-dna</span><span class="ox-tag">adna</span><span class="ox-tag">bam</span><span class="ox-tag">mapping</span><span class="ox-tag">deduplication</span><span class="ox-tag">damage</span><span class="ox-tag ox-more-item">genotyping</span><span class="ox-tag ox-more-item">metagenomic</span><span class="ox-tag ox-more-item">nf-core</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+3</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-eager" data-fleet-mode="full"></div>
-<p class="ox-desc">Ancient DNA (aDNA) analysis in one run: FastQC raw QC, optional fastp poly-G filtering (2-colour chemistry), AdapterRemoval adapter clipping and paired-end read merging, BWA aln mapping with ancient-DNA parameters, picard MarkDuplicates (or DeDup) deduplication, preseq library-complexity curves, DamageProfiler damage estimation, Qualimap BAM QC, optional pileupCaller genotyping with eigenstrat SNP coverage, optional metagenomic screening of the unmapped reads (bbduk entropy complexity filter, MALT or kraken2 classification with kraken_parse/kraken_merge tables, MaltExtract aDNA evaluation), and a final MultiQC report — every rule pinned to the nf-core/eager 2.5.3 tool versions in the upstream container (MALT 0.61 and HOPs 0.35 ship in the pinned nfcore/eager:2.5.3 image).</p>
+<p class="ox-desc">Ancient DNA (aDNA) analysis in one run: FastQC raw QC, optional fastp poly-G filtering (2-colour chemistry), AdapterRemoval adapter clipping and paired-end read merging, BWA aln mapping with ancient-DNA parameters, picard MarkDuplicates (or DeDup) deduplication, preseq library-complexity curves, DamageProfiler damage estimation, Qualimap BAM QC, optional pileupCaller genotyping with eigenstrat SNP coverage, optional metagenomic screening of the unmapped reads (bbduk entropy complexity filter, MALT or kraken2 classification with kraken_parse/kraken_merge tables, MaltExtract aDNA evaluation), and a final MultiQC report — the default processing path pinned to the nf-core/eager 2.5.3 tool versions in the single conda environment envs/eager.yaml (the upstream environment.yml package pins verbatim; env name normalized to eager; MALT 0.61 and HOPs 0.35 included); all mappers share the canonical mapping-read staging results/mapping_reads/{sample}_R{1,2}.fastq.gz and canonical mapped-BAM output results/mapping/bwa/{sample}_PE.mapped.bam (+ .bai); skip_adapterremoval and skip_deduplication pass through/route to consistent producers, post-AR trimming feeds mapping/QC, circulargenerator indexes the real elongated FASTA reference_&lt;ext&gt;.fa while keeping reference.fa + changed-sequence marker for RealignSAMFile (matches target names by substring like real 1.93.5 and elongates all matches as upstream does; missing targets fail fast via the marker/FASTA check); UG+MultiVCFAnalyzer routes through RG-replaced BAMs; ANGSD uses per-sample scratch filelists, declares .arg + .glf.gz outputs, and fails fast on unsupported angsd_glformat values (only 1/4 write .glf.gz; 2 would write .beagle.gz); genotyping reference inputs are declared and pileupcaller passes only validated BAM positionals (reference via -f) and declares the 3 outputs real pileupCaller 1.5.2 writes (.snp/.geno/.ind); optional non-default branches that hardcode container-absolute helper paths (endor_spy, nuclear_contamination, sexdeterrmine helpers) are not supported on the conda backend.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-eager" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-eager</code></div>
 </div>
@@ -16,7 +16,7 @@ description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping 
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-eager" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">63</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">74</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 4 CPUs / 8 GB per rule (bwa_aln)">up to 4 CPUs / 8 GB per rule (bwa_aln)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -69,20 +69,21 @@ Needs reference genome and reads — see Requirements.
 
 **Engine.** oxo-flow >= 0.12.0 (the gated multi-lane mode — run_lanemerge=true — additionally requires oxo-flow >= 0.16.0 with input_groups support, Traitome/oxo-flow#231; on older engines the gate is inert and the default single-pair path is unchanged)
 
-**Toolchain.** containers (Docker/Singularity) — pinned image nfcore/eager:2.5.3 for all rules (bundles the pinned conda env from envs/eager.yaml)
+**Toolchain.** conda — single pinned environment from envs/eager.yaml (the upstream nf-core/eager 2.5.3 environment.yml package pins verbatim; env name normalized to eager for oxo-flow env naming) for the default processing path (16 rule instances per sample in the default plan); optional non-default branches relying on container-absolute helper paths (endor_spy, nuclear_contamination, sexdeterrmine helpers) are not supported on the conda backend; the engine creates the env on first use
 
 **Requirements.**
 
-- reference genome FASTA, plain and uncompressed (.gz references are not supported — upstream's unzip_reference step is not ported); the workflow builds the .fai / .dict / BWA indices itself
-- paired-end FASTQ pairs named <sample>_R1.fastq.gz / <sample>_R2.fastq.gz in a directory (directory input mode; sample = text before the _R1/_R2 suffix); single-end is not supported
-- optional — BAM input: set bam_input=true and input_bam=<path to one BAM>. Default is the BAM pass-through: indexinputbam copies the BAM to results/mapping/bwa/<sample>_PE.mapped.bam (+ .bai, samtools index -c when large_ref=true) and the whole downstream BAM chain (flagstat, dedup, preseq, ...) consumes it unchanged. Alternatively run_convertinputbam=true routes through convert_bam, which extracts a paired-end FASTQ pair (results/convert_bam/<sample>_R{1,2}.fastq.gz, via samtools collate | samtools fastq -1/-2) that feeds FastQC (fastqc_baminput), fastp (when the poly-G gate is on) and AdapterRemoval in place of the raw fixture pair. Note {config.input_bam} is ONE path used per sample of the cohort — point it at a per-sample BAM or run one sample at a time. Unmapped-only BAMs (no @SQ lines) work; mapped BAMs are handled the same way
-- optional — multi-lane input: name the pairs <sample>_L<lane>_R1.fastq.gz / _R2.fastq.gz (lane-tagged, as in upstream's TSV mode) and set run_lanemerge=true: the lanemerge rules concatenate the per-lane pairs of each sample into one merged pair (results/lanemerging/) that feeds AdapterRemoval and hostremoval_input_fastq; samples without lane-tagged files keep using the default-named pair. Requires oxo-flow >= 0.16.0 (input_groups, Traitome/oxo-flow#231)
+- reference genome FASTA; plain uncompressed by default, or gzip-compressed with unzip_reference=true (decompressed + faidx'd into results/reference_genome/fasta_index/reference.fa); the workflow builds the .fai / .dict / BWA indices itself
+- paired-end FASTQ pairs named <sample>_R1.fastq.gz / <sample>_R2.fastq.gz in raw_reads_dir (default test/fixtures/raw; sample = text before the _R1/_R2 suffix); inputs are staged into results/read_input/ by config-gated rules; single_end=true fails fast (paired-end only)
+- optional — BAM input: set bam_input=true and input_bam=<path to one BAM>. Default is the BAM pass-through: indexinputbam copies the BAM to results/mapping/bwa/<sample>_PE.mapped.bam (+ .bai, samtools index -c when large_ref=true) and the whole downstream BAM chain (flagstat, dedup, preseq, ...) consumes it unchanged. Alternatively run_convertinputbam=true routes through convert_bam, which extracts a paired-end FASTQ pair (results/convert_bam/<sample>_R{1,2}.fastq.gz, via samtools collate | samtools fastq -1/-2) staged into results/read_input/ and consumed by FastQC, fastp (when the poly-G gate is on) and AdapterRemoval. Note {config.input_bam} is ONE path used per sample of the cohort — point it at a per-sample BAM or run one sample at a time. Unmapped-only BAMs (no @SQ lines) work; mapped BAMs are handled the same way
+- optional — multi-lane input: name the pairs <sample>_L<lane>_R1.fastq.gz / _R2.fastq.gz (lane-tagged, as in upstream's TSV mode) and set run_lanemerge=true: the lanemerge rules concatenate the per-lane pairs of each sample into one merged pair (results/lanemerging/) staged into results/read_input/ for AdapterRemoval, mapping and hostremoval_input_fastq. All selected samples must be lane-tagged in this mode; convert mode (bam_input + run_convertinputbam) takes precedence over run_lanemerge. Requires oxo-flow >= 0.16.0 (input_groups, Traitome/oxo-flow#231)
 - multi-library samples: upstream eager runs the whole chain per LIBRARY and merges the per-library BAMs at the end (library_merge / additional_library_merge). The port keys everything by sample (ONE library per sample); to analyse multiple libraries of one sample, declare each library as its own sample (e.g. S1_LIB1, S1_LIB2) or pre-merge the per-library FASTQs/BAMs upstream of the port. A per-sample merge after per-library processing was model-checked against oxo-flow 0.17.2 (2026-09-07) and would require re-keying the whole chain per {sample}_{library} — a sizable model change, see the metadata not_applicable entry for the probe evidence
-- optional — pileupCaller genotyping (run_genotyping=true genotyping_tool='pileupcaller') requires pileupcaller_snpfile and pileupcaller_bedfile; the rule fails fast without them
+- optional — pileupCaller genotyping (run_genotyping=true genotyping_tool='pileupcaller') requires pileupcaller_snpfile and pileupcaller_bedfile; pileupcaller_method (randomHaploid|randomDiploid|majorityCall) and pileupcaller_transitions_mode (AllSites|SkipTransitions|TransitionsMissing) are wired; genotyping_source other than raw fails fast; writes results/genotyping/pileupcaller.double.{snp,geno,ind}
 - optional — metagenomic screening (run_metagenomic_screening=true, bam_unmapped_type='fastq') requires metagenomic_tool='kraken' with a kraken2_db (kraken2 database directory or .tar.gz bundle, unpacked by the kraken rule) or metagenomic_tool='malt' with a malt_db (MALT database directory); maltextract additionally requires maltextract_taxon_list and maltextract_ncbifiles. The full MALT chain is live-verified (2026-09-08, bioinfo-wsx): DB built with in-container `malt-build -i genome_acc.fa -o malt-db2 -s1 -t 4 -mh 100 -v` + an accession→taxid map pointing AC00001/AC00002 at 9606; `--memoryMode map` is REQUIRED (--memoryMode load OOMs on a 600 Mb index); engine-verbatim full run reaches malt ✓ (run-malt7.out, ✓ malt 17.9s, -mq 100) and the chain v6 evidence run (percent min-support 0.01, autos-off MaltExtract) produced the AMPS overview heatmap (heatmap_overview_Wevid.pdf/tsv/json) with all 3 damage gates passing
 - compute: up to 4 CPUs / 8 GB RAM per rule (bwa_aln: 4 threads / 8G; kraken: 4 threads / 8G — upstream's mc_huge label is 32 cpus / 256 GB, tune via CLI overrides; reference-index and MultiQC rules up to 8 GB; base default 1 CPU / 7 GB / 24 h)
-- Docker or Singularity to run the pinned container nfcore/eager:2.5.3 (not needed for validate / lint / dry-run)
+- conda to run the pinned environment from envs/eager.yaml (the engine invokes the conda binary; mamba alone is not substituted; no Docker/Singularity needed on the default path; not needed for validate / lint / dry-run)
 - disk: results/ holds reference indices, mapped BAMs and reports — size grows with the reference genome and number of samples
+- optional — MultiVCFAnalyzer cohort selection: multivcf_samples defaults to ["S1", "S2"] and must be overridden for a different selected cohort; multivcfanalyzer is gated on gatk_ploidy=2 like upstream
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -1079,7 +1080,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-eager.svg?v=5809054ab1" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-eager.svg?v=5809054ab1" alt="oxo-flow-eager pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-eager — Ancient DNA (aDNA) analysis in one run: FastQC raw QC, optional fastp poly-G filtering (2-colour chemistry), AdapterRemoval adapter clipping and paired-end read merging, BWA aln mapping with ancient-DNA parameters, picard MarkDuplicates (or DeDup) deduplication, preseq library-complexity curves, DamageProfiler damage estimation, Qualimap BAM QC, optional pileupCaller genotyping with eigenstrat SNP coverage, optional metagenomic screening of the unmapped reads (bbduk entropy complexity filter, MALT or kraken2 classification with kraken_parse/kraken_merge tables, MaltExtract aDNA evaluation), and a final MultiQC report — every rule pinned to the nf-core/eager 2.5.3 tool versions in the upstream container (MALT 0.61 and HOPs 0.35 ship in the pinned nfcore/eager:2.5.3 image).</p>
+<p class="ox-dag-caption">figure · oxo-flow-eager — Ancient DNA (aDNA) analysis in one run: FastQC raw QC, optional fastp poly-G filtering (2-colour chemistry), AdapterRemoval adapter clipping and paired-end read merging, BWA aln mapping with ancient-DNA parameters, picard MarkDuplicates (or DeDup) deduplication, preseq library-complexity curves, DamageProfiler damage estimation, Qualimap BAM QC, optional pileupCaller genotyping with eigenstrat SNP coverage, optional metagenomic screening of the unmapped reads (bbduk entropy complexity filter, MALT or kraken2 classification with kraken_parse/kraken_merge tables, MaltExtract aDNA evaluation), and a final MultiQC report — the default processing path pinned to the nf-core/eager 2.5.3 tool versions in the single conda environment envs/eager.yaml (the upstream environment.yml package pins verbatim; env name normalized to eager; MALT 0.61 and HOPs 0.35 included); all mappers share the canonical mapping-read staging results/mapping_reads/{sample}_R{1,2}.fastq.gz and canonical mapped-BAM output results/mapping/bwa/{sample}_PE.mapped.bam (+ .bai); skip_adapterremoval and skip_deduplication pass through/route to consistent producers, post-AR trimming feeds mapping/QC, circulargenerator indexes the real elongated FASTA reference_&lt;ext&gt;.fa while keeping reference.fa + changed-sequence marker for RealignSAMFile (matches target names by substring like real 1.93.5 and elongates all matches as upstream does; missing targets fail fast via the marker/FASTA check); UG+MultiVCFAnalyzer routes through RG-replaced BAMs; ANGSD uses per-sample scratch filelists, declares .arg + .glf.gz outputs, and fails fast on unsupported angsd_glformat values (only 1/4 write .glf.gz; 2 would write .beagle.gz); genotyping reference inputs are declared and pileupcaller passes only validated BAM positionals (reference via -f) and declares the 3 outputs real pileupCaller 1.5.2 writes (.snp/.geno/.ind); optional non-default branches that hardcode container-absolute helper paths (endor_spy, nuclear_contamination, sexdeterrmine helpers) are not supported on the conda backend.</p>
 
 </div>
 </details>
@@ -1106,21 +1107,25 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - convert_bam
 - damageprofiler
 - dedup
+- dedup_filtered
+- dedup_passthrough
+- dedup_passthrough_filtered
 - eigenstrat_snp_coverage
 - endor_spy
 - fastp
 - fastqc
 - fastqc_after_clipping
-- fastqc_baminput
-- fastqc_lanemerged
 - genotyping_angsd
 - genotyping_freebayes
 - genotyping_hc
 - genotyping_pileupcaller
 - genotyping_ug
+- genotyping_ug_rg
 - hostremoval_input_fastq
-- hostremoval_input_fastq_bwamem
 - indexinputbam
+- input_reads_convert
+- input_reads_lanemerge
+- input_reads_raw
 - kraken
 - kraken_merge
 - kraken_parse
@@ -1134,7 +1139,12 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - maltextract
 - mapdamage_calculation
 - mapdamage_rescaling
+- mapping_reads_ar
+- mapping_reads_postar
+- mapping_reads_postar_noar
+- mapping_reads_prear
 - markduplicates
+- markduplicates_filtered
 - mask_reference_for_pmdtools
 - metagenomic_complexity_filter
 - mtnucratio
@@ -1144,13 +1154,15 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - picard_addorreplacereadgroups
 - pmdtools
 - post_ar_fastq_trimming
+- post_ar_fastq_trimming_noar
+- pre_ar_reads_fastp
+- pre_ar_reads_input
 - preseq
+- preseq_dedup
+- preseq_filtered
 - print_nuclear_contamination
 - qualimap
-- samtools_filter_bowtie2
-- samtools_filter_bwaaln
-- samtools_filter_bwamem
-- samtools_filter_circularmapper
+- samtools_filter
 - samtools_flagstat
 - samtools_flagstat_after_filter
 - sexdeterrmine
@@ -1160,7 +1172,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- convertBam (ported as `convert_bam` but a documented dead end: with `bam_input=true && run_convertinputbam=true` the rule extracts FASTQ while downstream still runs on the fixture FASTQs — upstream wires convertBam into the preprocessing channels; wiring it needs optional-input semantics, Traitome/oxo-flow#200; see the README fidelity row)
+- none
 
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 
@@ -1177,7 +1189,7 @@ Live verification (engine 0.14.1, eager 2.5.3 Docker image) passed all 14 branch
 - full container run of run_lanemerge=true (merged-content E2E passed locally; full container run queued)
 - metagenomic chain as a single full-config run (kraken and MALT/MaltExtract live-verified separately with synthetic DB recipes)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-eager/blob/390875dbe799260c2ce33fd1d3f159f9415bc888/README.md).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-eager/blob/3edc840e0f3380a9779861e2973a18ccd35d2515/README.md).
 
 ## Fidelity
 

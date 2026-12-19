@@ -21,7 +21,7 @@ description: "circRNA detection: four callers with ensemble aggregation — a ox
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Original</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">transcriptomics</span></div>
-<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@bec6e4b</code></span></div>
+<div class="ox-kv"><span class="k">Pinned version</span><span class="v"><code>main@e7d72bd</code></span></div>
 <div class="ox-kv"><span class="k">Added</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2298.1"><code>10.48546/workflowhub.workflow.2298.1</code></a></span></div>
@@ -157,7 +157,7 @@ Live evidence covers the default-parameters path on the shipped synthetic fixtur
 
 - full-scale RNA-seq caller behaviour (CIRIquant statistical filters are designed for full-scale data)
 
-Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-circrna/blob/e7d72bd0cd288fd284ca983c73a92cf51535d447/README.md#test).
+Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-circrna/blob/44401ae6a936735004b92dfce455ddddc46c2a8f/README.md#test).
 
 ## Links
 
