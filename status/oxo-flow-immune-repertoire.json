@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-12-19T10:53:19Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-19T10:52:42.472318+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-19T10:52:42.458528+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 4
+    },
+    "repo_ci": {
+      "sha": "d039306c2aed8027a1b8b4595db1e82b0dd6db63",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-immune-repertoire/actions/runs/50397241564/job/155490284229"
+    },
+    "validate": {
+      "at": "2026-12-19T10:52:42.442650+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f",
+    "version": "0.36.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "d039306c2aed8027a1b8b4595db1e82b0dd6db63"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "d039306c2aed8027a1b8b4595db1e82b0dd6db63",
+      "date": "2026-12-19",
+      "engine": "0.36.1+b6702d36",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-adf549c91853bb4c7a22a66a091614f5cf7a7b3abaf3d0dc7c409d02013f6ecd.report.json",
+      "report_sha256": "788470fc7deb3dcb478aabdc7abee02b0eee9a3d7fd8ab999a95826b9bd874a8",
+      "surface_hash": "sha256:adf549c91853bb4c7a22a66a091614f5cf7a7b3abaf3d0dc7c409d02013f6ecd"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-immune-repertoire",
+  "rating": {
+    "derived": "community",
+    "derived_at": "2026-12-19T10:53:19Z",
+    "reason": "author-maintained or unattested",
+    "registry": "community"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-immune-repertoire",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:adf549c91853bb4c7a22a66a091614f5cf7a7b3abaf3d0dc7c409d02013f6ecd",
+    "rule_count": 4,
+    "version": 1
+  },
+  "upstream": {
+    "checked_at": "2026-12-19T10:53:19Z",
+    "state": "untracked"
+  }
+}

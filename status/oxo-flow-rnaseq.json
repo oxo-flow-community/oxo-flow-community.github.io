@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-12-19T10:53:19Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-19T10:50:18.460051+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-19T10:50:18.363662+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 293
+    },
+    "repo_ci": {
+      "sha": "e7c534b2b64de6056111109afe040e0217bfd6af",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq/actions/runs/50461700931/job/155702534189"
+    },
+    "validate": {
+      "at": "2026-12-19T10:50:18.147730+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f",
+    "version": "0.21.1"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-19T10:50:19.180066+00:00",
+    "latest_state": "pass",
+    "pinned": "0.21.1"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "e7c534b2b64de6056111109afe040e0217bfd6af"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "e7c534b2b64de6056111109afe040e0217bfd6af",
+      "date": "2026-12-19",
+      "engine": "0.36.1+b6702d36",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-928a06c5b08ca3122784eaae4b82cb705033c3b281127eb5299347c324dda927.report.json",
+      "report_sha256": "daf56988871dbf0df556a95fb37d9ac76965da179069d4df4fed8d0b8651832d",
+      "surface_hash": "sha256:928a06c5b08ca3122784eaae4b82cb705033c3b281127eb5299347c324dda927"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-rnaseq",
+  "rating": {
+    "derived": "community",
+    "derived_at": "2026-12-19T10:53:19Z",
+    "reason": "author-maintained or unattested",
+    "registry": "verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:928a06c5b08ca3122784eaae4b82cb705033c3b281127eb5299347c324dda927",
+    "rule_count": 165,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-19T10:53:19Z",
+    "latest_tag": "3.28.0",
+    "latest_tag_raw": "3.28.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "f24c6c0e9469d04975d87c3a8bf9020800978782",
+    "pinned_tag": "3.28.0",
+    "pushed_at": "2026-12-15T12:18:46Z",
+    "repo": "nf-core/rnaseq",
+    "state": "current"
+  }
+}

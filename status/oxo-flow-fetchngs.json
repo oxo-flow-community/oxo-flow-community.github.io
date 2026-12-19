@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-19T10:53:19Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-19T10:51:36.675886+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-19T10:51:36.663080+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 9
+    },
+    "repo_ci": {
+      "sha": "d2aa15a67b89f589dfe2efb0f9a6c046d90edc1a",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-fetchngs/actions/runs/49973077708/job/154035817260"
+    },
+    "validate": {
+      "at": "2026-12-19T10:51:36.648171+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f",
+    "version": "0.35.0"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-19T10:51:36.745136+00:00",
+    "latest_state": "pass",
+    "pinned": "0.35.0"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "d2aa15a67b89f589dfe2efb0f9a6c046d90edc1a"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-fetchngs",
+  "rating": {
+    "derived": "community",
+    "derived_at": "2026-12-19T10:53:19Z",
+    "reason": "author-maintained or unattested",
+    "registry": "verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-fetchngs",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:74929d4a4025a11a3267eacca207a05e5e54c7a12f7a410545c3832e46487d2f",
+    "rule_count": 22,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-19T10:53:19Z",
+    "latest_tag": "2.0.0",
+    "latest_tag_raw": "2.0.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "a41a9e370a3731188c713ac1a374ea10084f2491",
+    "pinned_tag": "2.0.0",
+    "pushed_at": "2026-12-11T12:09:19Z",
+    "repo": "nf-core/fetchngs",
+    "state": "current"
+  }
+}

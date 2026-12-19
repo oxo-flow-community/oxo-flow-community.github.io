@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-12-19T10:53:19Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-19T10:50:23.441306+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-19T10:50:23.007858+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 512
+    },
+    "repo_ci": {
+      "sha": "16575461345bd4ad26d9fde6d39240f9fd665289",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-mag/actions/runs/50474161592/job/155741706852"
+    },
+    "validate": {
+      "at": "2026-12-19T10:50:22.572906+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f",
+    "version": "0.36.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "16575461345bd4ad26d9fde6d39240f9fd665289"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": null,
+    "state": "missing"
+  },
+  "name": "oxo-flow-mag",
+  "rating": {
+    "derived": "community",
+    "derived_at": "2026-12-19T10:53:19Z",
+    "reason": "author-maintained or unattested",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mag",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:f8dd4a2ed706ea7824c926e66d509256f1a39744446e8c9e3c053977f7fa38b4",
+    "rule_count": 372,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-19T10:53:19Z",
+    "latest_tag": "5.5.0",
+    "latest_tag_raw": "5.5.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "56abab5b023ce953c9c43fe21090d156ad0e18af",
+    "pinned_tag": "5.5.0",
+    "pushed_at": "2026-12-10T16:51:08Z",
+    "repo": "nf-core/mag",
+    "state": "current"
+  }
+}

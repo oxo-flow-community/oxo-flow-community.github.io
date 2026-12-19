@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-19T10:53:19Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-19T10:52:10.947172+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-19T10:52:10.874818+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 1
+    },
+    "repo_ci": {
+      "sha": "1f8e7e7c0bdf6a9183c46f856b944cedabd26023",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-enrichment/actions/runs/50299866855/job/155150882984"
+    },
+    "validate": {
+      "at": "2026-12-19T10:52:10.839024+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f",
+    "version": "0.36.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "1f8e7e7c0bdf6a9183c46f856b944cedabd26023"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "1f8e7e7c0bdf6a9183c46f856b944cedabd26023",
+      "date": "2026-12-18",
+      "engine": "0.36.1+b6702d36",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-38ada187b2785fb1a0cf9b24a383c65d62ba5ef1c2744e1a58a5043ed07b45fc.report.json",
+      "report_sha256": "b897192ada8860343d461202226858d863506a05ba0277746c8aa6585041324d",
+      "surface_hash": "sha256:38ada187b2785fb1a0cf9b24a383c65d62ba5ef1c2744e1a58a5043ed07b45fc"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-enrichment",
+  "rating": {
+    "derived": "community",
+    "derived_at": "2026-12-19T10:53:19Z",
+    "reason": "author-maintained or unattested",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-enrichment",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:38ada187b2785fb1a0cf9b24a383c65d62ba5ef1c2744e1a58a5043ed07b45fc",
+    "rule_count": 42,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-19T10:53:19Z",
+    "latest_tag": "3.0.1",
+    "latest_tag_raw": "v3.0.1",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "cd347fe1614985f30c8fa295aab94373890199dd",
+    "pinned_tag": "v3.0.1",
+    "pushed_at": "2026-08-03T17:46:19Z",
+    "repo": "epigen/enrichment_analysis",
+    "state": "current"
+  }
+}

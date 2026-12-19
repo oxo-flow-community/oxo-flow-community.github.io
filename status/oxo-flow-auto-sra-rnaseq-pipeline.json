@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-19T10:53:19Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-19T10:52:27.767909+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-19T10:52:27.751254+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 14
+    },
+    "repo_ci": {
+      "sha": "dcc2d5e90bd9c2f274d3cb526e47cf233eab1738",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/actions/runs/50337704858/job/155281734470"
+    },
+    "validate": {
+      "at": "2026-12-19T10:52:27.730324+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f",
+    "version": "0.36.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "dcc2d5e90bd9c2f274d3cb526e47cf233eab1738"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "dcc2d5e90bd9c2f274d3cb526e47cf233eab1738",
+      "date": "2026-12-19",
+      "engine": "0.36.1+b6702d36",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-6c8c1c757fd1269c63e2ce078f407fe60e60ea3dcbbe82029c99ffb954f4e1cd.report.json",
+      "report_sha256": "21458f4b7ac54679cab0153f39f354099e77da546b85d5b52dcd4f60e7e638cc",
+      "surface_hash": "sha256:6c8c1c757fd1269c63e2ce078f407fe60e60ea3dcbbe82029c99ffb954f4e1cd"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-auto-sra-rnaseq-pipeline",
+  "rating": {
+    "derived": "community",
+    "derived_at": "2026-12-19T10:53:19Z",
+    "reason": "author-maintained or unattested",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:6c8c1c757fd1269c63e2ce078f407fe60e60ea3dcbbe82029c99ffb954f4e1cd",
+    "rule_count": 13,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-19T10:53:19Z",
+    "latest_tag": "1.0",
+    "latest_tag_raw": "v1.0",
+    "license": null,
+    "license_drift": false,
+    "pinned_sha": "923b9e98669a02d7b63ac8743e7ed960f3d0a86e",
+    "pinned_tag": "main",
+    "pushed_at": "2025-10-01T11:28:12Z",
+    "repo": "xuzhougeng/auto_sra_rnaseq_pipeline",
+    "state": "current"
+  }
+}

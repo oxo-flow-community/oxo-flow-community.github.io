@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-19T10:53:19Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-19T10:52:08.408824+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-19T10:52:08.369377+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 0
+    },
+    "repo_ci": {
+      "sha": "446ae25d579db6b968aa7db5af52ab94f2d0bd29",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-unsupervised/actions/runs/50470996359/job/155731872785"
+    },
+    "validate": {
+      "at": "2026-12-19T10:52:08.323920+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f",
+    "version": "0.36.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "446ae25d579db6b968aa7db5af52ab94f2d0bd29"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "446ae25d579db6b968aa7db5af52ab94f2d0bd29",
+      "date": "2026-12-19",
+      "engine": "0.36.1+b6702d36",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-63d0a0fd81bc8c2318a2b833437015dfef3330d9a90c76405d841ac62ccb4b82.report.json",
+      "report_sha256": "431290eb678357cf8823114f96a4a6c2d13b849a515cc63e03da1c3dd6eb1201",
+      "surface_hash": "sha256:63d0a0fd81bc8c2318a2b833437015dfef3330d9a90c76405d841ac62ccb4b82"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-unsupervised",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-19T10:53:19Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-unsupervised",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:63d0a0fd81bc8c2318a2b833437015dfef3330d9a90c76405d841ac62ccb4b82",
+    "rule_count": 61,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-19T10:53:19Z",
+    "latest_tag": "4.0.2",
+    "latest_tag_raw": "v4.0.2",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "4da72e9e8792ecdfa474a67c17b3f9b564eb462e",
+    "pinned_tag": "v4.0.2",
+    "pushed_at": "2026-08-03T17:57:51Z",
+    "repo": "epigen/unsupervised_analysis",
+    "state": "current"
+  }
+}

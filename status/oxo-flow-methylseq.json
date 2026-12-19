@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-19T10:53:19Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-19T10:50:58.375310+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-19T10:50:58.061544+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 200
+    },
+    "repo_ci": {
+      "sha": "13782346b779a6d6d1374aa12428307a7b586d42",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-methylseq/actions/runs/50431576380/job/155606110459"
+    },
+    "validate": {
+      "at": "2026-12-19T10:50:57.583545+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f",
+    "version": "0.36.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "13782346b779a6d6d1374aa12428307a7b586d42"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "13782346b779a6d6d1374aa12428307a7b586d42",
+      "date": "2026-12-19",
+      "engine": "0.36.1+b6702d36",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-daf76ee299881579fa5c2aa5372919971bbcf9a2b55bc5d5192a344d605cc4fe.report.json",
+      "report_sha256": "b8da78cf9f53e997029e343410cc00e9a1a73cdc63b5394c69ba50834aa4e27d",
+      "surface_hash": "sha256:daf76ee299881579fa5c2aa5372919971bbcf9a2b55bc5d5192a344d605cc4fe"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-methylseq",
+  "rating": {
+    "derived": "community",
+    "derived_at": "2026-12-19T10:53:19Z",
+    "reason": "author-maintained or unattested",
+    "registry": "verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-methylseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:daf76ee299881579fa5c2aa5372919971bbcf9a2b55bc5d5192a344d605cc4fe",
+    "rule_count": 138,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-19T10:53:19Z",
+    "latest_tag": "5.0.0",
+    "latest_tag_raw": "5.0.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "46c8b0a474ec379d4bd6b20d7f496c7d32455cc5",
+    "pinned_tag": "5.0.0",
+    "pushed_at": "2026-12-17T15:48:16Z",
+    "repo": "nf-core/methylseq",
+    "state": "current"
+  }
+}

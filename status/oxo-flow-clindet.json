@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-19T10:53:19Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-19T10:52:19.193745+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-19T10:52:18.919154+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 175
+    },
+    "repo_ci": {
+      "sha": "94115a39d8686c24656f1812e637a4e0f1dda1f2",
+      "state": "pass",
+      "url": "https://github.com/WangLabCSU/oxo-flow-clindet/actions/runs/50320036986/job/155220171061"
+    },
+    "validate": {
+      "at": "2026-12-19T10:52:18.665843+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f",
+    "version": "0.36.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "94115a39d8686c24656f1812e637a4e0f1dda1f2"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "94115a39d8686c24656f1812e637a4e0f1dda1f2",
+      "date": "2026-12-19",
+      "engine": "0.36.1+b6702d36",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-72748cb6f22dd8692b221680769d0c6df30edcc13a159d4ff77e8a2a4d723280.report.json",
+      "report_sha256": "1fff9727088af967b18258841e328412ae09427252dae614b995274e7bb22816",
+      "surface_hash": "sha256:72748cb6f22dd8692b221680769d0c6df30edcc13a159d4ff77e8a2a4d723280"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-clindet",
+  "rating": {
+    "derived": "community",
+    "derived_at": "2026-12-19T10:53:19Z",
+    "reason": "author-maintained or unattested",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/WangLabCSU/oxo-flow-clindet",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:72748cb6f22dd8692b221680769d0c6df30edcc13a159d4ff77e8a2a4d723280",
+    "rule_count": 195,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-19T10:53:19Z",
+    "latest_tag": null,
+    "latest_tag_raw": null,
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "360c81d6b3aff7fdb20b060d1195374ff3f8d2a5",
+    "pinned_tag": "360c81d6",
+    "pushed_at": "2026-11-21T04:18:26Z",
+    "repo": "zyllifeworld/clindet",
+    "state": "current"
+  }
+}
