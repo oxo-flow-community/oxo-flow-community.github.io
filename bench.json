@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "heartbeat_at": "2026-12-19T21:45:02.132083+00:00",
+  "host": "csu-bioinfo-login01",
+  "engine": "0.36.1+b6702d36",
+  "state": "online",
+  "lanes": [
+    {
+      "repo": "oxo-flow-varlociraptor",
+      "rule": "ref::get_annotation",
+      "started_at": null
+    }
+  ],
+  "queue": [
+    "oxo-flow-ampliseq",
+    "oxo-flow-atacseq",
+    "oxo-flow-auto-sra-rnaseq-pipeline",
+    "oxo-flow-bgcflow",
+    "oxo-flow-chipseq",
+    "oxo-flow-circrna",
+    "oxo-flow-clindet",
+    "oxo-flow-eager",
+    "oxo-flow-enrichment",
+    "oxo-flow-erv",
+    "oxo-flow-fetchngs",
+    "oxo-flow-genome-tracks",
+    "oxo-flow-immune-repertoire",
+    "oxo-flow-mag",
+    "oxo-flow-methylseq",
+    "oxo-flow-mixscape",
+    "oxo-flow-nanoseq",
+    "oxo-flow-rnaseq",
+    "oxo-flow-rnaseq-star-deseq2",
+    "oxo-flow-sarek",
+    "oxo-flow-scrnaseq",
+    "oxo-flow-snparcher",
+    "oxo-flow-tcasia",
+    "oxo-flow-unsupervised",
+    "oxo-flow-viralrecon"
+  ],
+  "disk_free_gb": 1816,
+  "load1": 0.15,
+  "tests": {
+    "oxo-flow-ampliseq": {
+      "verdict": "pass",
+      "at": "2026-12-19T05:22:40+08:00",
+      "exit": 0
+    },
+    "oxo-flow-atacseq": {
+      "verdict": "pass",
+      "at": "2026-12-19T05:17:31+08:00",
+      "exit": 0
+    },
+    "oxo-flow-auto-sra-rnaseq-pipeline": {
+      "verdict": "pass",
+      "at": "2026-12-19T01:06:54+08:00",
+      "exit": 0
+    },
+    "oxo-flow-bgcflow": {
+      "verdict": "pass",
+      "at": "2026-12-19T05:36:45+08:00",
+      "exit": 0
+    },
+    "oxo-flow-chipseq": {
+      "verdict": "pass",
+      "at": "2026-12-19T08:25:06+08:00",
+      "exit": 0
+    },
+    "oxo-flow-circrna": {
+      "verdict": "pass",
+      "at": "2026-12-19T05:55:43+08:00",
+      "exit": 0
+    },
+    "oxo-flow-clindet": {
+      "verdict": "pass",
+      "at": "2026-12-19T00:44:26+08:00",
+      "exit": 0
+    },
+    "oxo-flow-eager": {
+      "verdict": "pass",
+      "at": "2026-12-19T02:57:05+08:00",
+      "exit": 0
+    },
+    "oxo-flow-enrichment": {
+      "verdict": "pass",
+      "at": "2026-12-18T22:00:23+08:00",
+      "exit": 0
+    },
+    "oxo-flow-erv": {
+      "verdict": "pass",
+      "at": "2026-12-19T10:26:05+08:00",
+      "exit": 0
+    },
+    "oxo-flow-fetchngs": {
+      "verdict": "pass",
+      "at": "2026-12-20T02:32:42+08:00",
+      "exit": 0
+    },
+    "oxo-flow-genome-tracks": {
+      "verdict": "pass",
+      "at": "2026-12-19T08:25:49+08:00",
+      "exit": 0
+    },
+    "oxo-flow-immune-repertoire": {
+      "verdict": "pass",
+      "at": "2026-12-19T07:31:04+08:00",
+      "exit": 0
+    },
+    "oxo-flow-mag": {
+      "verdict": "pass",
+      "at": "2026-12-19T20:44:25+08:00",
+      "exit": 0
+    },
+    "oxo-flow-methylseq": {
+      "verdict": "pass",
+      "at": "2026-12-19T16:30:40+08:00",
+      "exit": 0
+    },
+    "oxo-flow-mixscape": {
+      "verdict": "pass",
+      "at": "2026-12-18T20:56:28+08:00",
+      "exit": 0
+    },
+    "oxo-flow-nanoseq": {
+      "verdict": "pass",
+      "at": "2026-12-19T01:26:40+08:00",
+      "exit": 0
+    },
+    "oxo-flow-rnaseq": {
+      "verdict": "pass",
+      "at": "2026-12-19T16:43:24+08:00",
+      "exit": 0
+    },
+    "oxo-flow-rnaseq-star-deseq2": {
+      "verdict": "pass",
+      "at": "2026-12-19T18:07:39+08:00",
+      "exit": 0
+    },
+    "oxo-flow-sarek": {
+      "verdict": "pass",
+      "at": "2026-12-19T01:44:29+08:00",
+      "exit": 0
+    },
+    "oxo-flow-scrnaseq": {
+      "verdict": "pass",
+      "at": "2026-12-20T01:23:21+08:00",
+      "exit": 0
+    },
+    "oxo-flow-snparcher": {
+      "verdict": "pass",
+      "at": "2026-12-19T17:34:10+08:00",
+      "exit": 0
+    },
+    "oxo-flow-tcasia": {
+      "verdict": "pass",
+      "at": "2026-12-19T17:13:39+08:00",
+      "exit": 0
+    },
+    "oxo-flow-unsupervised": {
+      "verdict": "pass",
+      "at": "2026-12-19T18:17:09+08:00",
+      "exit": 0
+    },
+    "oxo-flow-varlociraptor": {
+      "verdict": "fail",
+      "at": ""
+    },
+    "oxo-flow-venus": {
+      "verdict": "parked",
+      "at": "2026-12-13T01:50:06+08:00",
+      "exit": 1,
+      "parked": true
+    },
+    "oxo-flow-viralrecon": {
+      "verdict": "pass",
+      "at": "2026-12-19T04:32:57+08:00",
+      "exit": 0
+    }
+  }
+}
