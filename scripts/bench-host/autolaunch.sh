@@ -480,14 +480,21 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
     # Per-repo launch env: sourced (with auto-export) inside this launch's
     # subshell only, so host-side settings such as an egress proxy or their
     # OXO_FLOW_ENV_PASSTHROUGH list reach wf-run and the engine without
-    # leaking into other launches or the prebuild/repo environment.
+    # leaking into other launches or the prebuild/repo environment. Capture
+    # the launch plumbing before sourcing so an env file cannot redirect
+    # BENCH_HOME/OXO_BIN/the workflow script.
     (
+      launch_wf="$wf"
+      launch_args="$args"
+      launch_script="$SITE/scripts/live-test/wf-run.sh"
+      bench_home="$BENCH_HOME"
+      oxo_bin="$OXO_BIN"
       set -a
       # shellcheck disable=SC1090
       . "$envfile"
       set +a
-      exec env BENCH_HOME="$BENCH_HOME" OXO_BIN="$OXO_BIN" \
-        setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $args
+      exec env BENCH_HOME="$bench_home" OXO_BIN="$oxo_bin" \
+        setsid nohup bash "$launch_script" "$launch_wf" $launch_args
     ) </dev/null >/dev/null 2>&1 9>&- &
   else
     BENCH_HOME="$BENCH_HOME" OXO_BIN="$OXO_BIN" \

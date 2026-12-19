@@ -730,6 +730,7 @@ def _launch_env_bench(tmp_path):
         'printf "TEST_BENCH_PROXY=%s\\n" "${TEST_BENCH_PROXY-}" > "$out"\n'
         'printf "OXO_FLOW_ENV_PASSTHROUGH=%s\\n" "${OXO_FLOW_ENV_PASSTHROUGH-}" >> "$out"\n'
         'printf "BENCH_HOME=%s\\n" "$BENCH_HOME" >> "$out"\n'
+        'printf "OXO_BIN=%s\\n" "$OXO_BIN" >> "$out"\n'
         "exit 0\n"
     )
     return bench
@@ -739,13 +740,19 @@ def test_autolaunch_profiles_env_file_scopes_launch_environment(tmp_path):
     """An optional etc/profiles/<repo>.env is sourced (set -a) for that
     repo's launch only: its exports and appended OXO_FLOW_ENV_PASSTHROUGH
     reach wf-run, while another repo launched in the same tick sees none of
-    it. Dry-run names the env file without executing the launch."""
+    it (the env file rides the FIRST-launched repo so a parent-shell leak
+    would hit the later launch). Dry-run names the env file without sourcing
+    it; launch plumbing cannot be overridden by the env file."""
     bench = _launch_env_bench(tmp_path)
     shim = _launch_env_shims(tmp_path)
-    (bench / "etc" / "profiles" / "oxo-flow-thing.env").write_text(
+    marker = bench / "var" / "env-sourced.log"
+    (bench / "etc" / "profiles" / "oxo-flow-alpha.env").write_text(
+        f"printf 'sourced\\n' >> '{marker}'\n"
         "export TEST_BENCH_PROXY=http://proxy.internal:3128\n"
         'export OXO_FLOW_ENV_PASSTHROUGH="${OXO_FLOW_ENV_PASSTHROUGH:+'
         '$OXO_FLOW_ENV_PASSTHROUGH,}TEST_BENCH_PROXY"\n'
+        "export BENCH_HOME=/hijacked\n"
+        "export OXO_BIN=/hijacked/oxo\n"
     )
     env = {
         "PATH": f"{shim}{os.pathsep}{os.environ['PATH']}",
@@ -757,23 +764,32 @@ def test_autolaunch_profiles_env_file_scopes_launch_environment(tmp_path):
         ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
         cwd=REPO, env=env, capture_output=True, text=True, check=True,
     )
-    assert "+ env oxo-flow-thing" in dry.stdout
-    assert "+ env oxo-flow-alpha" not in dry.stdout
+    assert "+ env oxo-flow-alpha" in dry.stdout
+    assert "+ env oxo-flow-thing" not in dry.stdout
     assert not list((bench / "var").glob("launch-env-*.txt"))
+    assert not marker.exists(), "dry-run must not source the launch env file"
 
     subprocess.run(
         ["bash", str(BENCH_HOST / "autolaunch.sh")],
         cwd=REPO, env=env, capture_output=True, text=True, check=True,
     )
-    time.sleep(2)
-    thing = (bench / "var" / "launch-env-oxo-flow-thing.txt").read_text()
-    alpha = (bench / "var" / "launch-env-oxo-flow-alpha.txt").read_text()
-    assert "TEST_BENCH_PROXY=http://proxy.internal:3128" in thing
-    assert "TEST_BENCH_PROXY=\n" in alpha
-    assert "TEST_BENCH_PROXY=\n" not in thing
-    assert "OXO_FLOW_ENV_PASSTHROUGH=BUSCO_CONFIG_FILE,TEST_BENCH_PROXY" in thing
-    assert "OXO_FLOW_ENV_PASSTHROUGH=BUSCO_CONFIG_FILE\n" in alpha
+    records = [bench / "var" / f"launch-env-{r}.txt"
+               for r in ("oxo-flow-alpha", "oxo-flow-thing")]
+    for _ in range(100):
+        if all(p.exists() for p in records):
+            break
+        time.sleep(0.05)
+    alpha = records[0].read_text()
+    thing = records[1].read_text()
+    assert marker.read_text() == "sourced\n", "env file must be sourced once"
+    assert "TEST_BENCH_PROXY=http://proxy.internal:3128" in alpha
+    assert "TEST_BENCH_PROXY=\n" in thing
+    assert "OXO_FLOW_ENV_PASSTHROUGH=BUSCO_CONFIG_FILE,TEST_BENCH_PROXY" in alpha
+    assert "OXO_FLOW_ENV_PASSTHROUGH=BUSCO_CONFIG_FILE\n" in thing
+    assert f"BENCH_HOME={bench}" in alpha
     assert f"BENCH_HOME={bench}" in thing
+    assert f"OXO_BIN={bench / 'site' / 'scripts' / 'bench-host' / 'oxo-node'}" in alpha
+    assert "/hijacked" not in alpha and "/hijacked" not in thing
 
 
 def test_autolaunch_profiles_env_file_rejects_non_regular(tmp_path):
@@ -798,6 +814,52 @@ def test_autolaunch_profiles_env_file_rejects_non_regular(tmp_path):
         assert f"skip {name}: launch env file is not a readable regular file" in log_text
     time.sleep(0.5)
     assert not list((bench / "var").glob("launch-env-*.txt"))
+
+
+def test_autolaunch_env_branch_closes_lock_fd(tmp_path):
+    """The <repo>.env launch subshell must keep fd 9 closed: a leaked lock
+    description would hold the tick lock for the whole run. Uses a flock
+    shim so the fd path is exercised on hosts without flock(1)."""
+    bench = tmp_path / "bench"
+    d = bench / "runs" / "repos" / "oxo-flow-thing"
+    d.mkdir(parents=True)
+    (d / "thing.oxoflow").write_text("# wf\n")
+    (bench / "etc" / "profiles").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    (bench / "etc" / "profiles" / "oxo-flow-thing.env").write_text(
+        "export TEST_ENV_BRANCH=yes\n")
+    record = bench / "var" / "fd-record.txt"
+    wf = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+    wf.parent.mkdir(parents=True)
+    wf.write_text(
+        "#!/bin/bash\n"
+        f'if [ -e /dev/fd/9 ]; then echo leaked > "{record}"; '
+        f'else echo closed > "{record}"; fi\n'
+        f'printf "env=%s\\n" "${{TEST_ENV_BRANCH-}}" >> "{record}"\n'
+    )
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    (shim / "flock").write_text("#!/bin/bash\nexit 0\n")
+    (shim / "flock").chmod(0o755)
+    env = {
+        "PATH": f"{shim}{os.pathsep}{os.environ['PATH']}",
+        "HOME": str(tmp_path / "home"),
+        "BENCH_HOME": str(bench),
+    }
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    for _ in range(100):
+        if record.exists():
+            break
+        time.sleep(0.05)
+    text = record.read_text()
+    assert text.splitlines()[0] == "closed", text
+    assert "env=yes" in text
 
 
 def _prelaunch_shims(tmp_path, timeout_log):
@@ -1064,12 +1126,14 @@ def test_autolaunch_single_instance_lock(tmp_path):
 
 
 @pytest.mark.skipif(shutil.which("flock") is None, reason="needs flock(1)")
-def test_autolaunch_does_not_leak_its_lock_into_launch(tmp_path):
+@pytest.mark.parametrize("with_env", [False, True])
+def test_autolaunch_does_not_leak_its_lock_into_launch(tmp_path, with_env):
     """The drained wf-run child must not inherit the tick's lock fd.
 
     flock follows the open file description, so an inherited fd 9 keeps
     the lock held for the whole run (hours in slurm mode) while every later
-    tick skips and freed lanes idle.
+    tick skips and freed lanes idle. Parametrized over the <repo>.env
+    launch branch so both exec paths close it.
     """
     bench = tmp_path / "bench"
     d = bench / "runs" / "repos" / "oxo-flow-thing"
@@ -1078,6 +1142,10 @@ def test_autolaunch_does_not_leak_its_lock_into_launch(tmp_path):
     (bench / "etc").mkdir(parents=True)
     (bench / "etc" / "parked.txt").write_text("")
     (bench / "var").mkdir(parents=True)
+    if with_env:
+        (bench / "etc" / "profiles").mkdir()
+        (bench / "etc" / "profiles" / "oxo-flow-thing.env").write_text(
+            "export TEST_ENV_BRANCH=yes\n")
     wf = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
     wf.parent.mkdir(parents=True)
     # The fake run blocks until the test writes the sentinel, so it can be
