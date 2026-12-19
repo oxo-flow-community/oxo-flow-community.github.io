@@ -699,6 +699,107 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     assert f"BENCH_HOME={bench}" in line
 
 
+def _launch_env_shims(tmp_path):
+    """setsid passthrough for detached launches on macOS."""
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "setsid").write_text('#!/bin/bash\nexec "$@"\n')
+    (shim / "setsid").chmod(0o755)
+    return shim
+
+
+def _launch_env_bench(tmp_path):
+    """Bench with two repos on distinct lanes and a wf-run shim recording
+    the environment each launch received."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    (bench / "etc" / "profiles").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+    (bench / "var").mkdir(parents=True)
+    for name, wf in (("oxo-flow-alpha", "main.oxoflow"),
+                     ("oxo-flow-thing", "thing.oxoflow")):
+        d = repos / name
+        d.mkdir(parents=True)
+        (d / wf).write_text("# wf\n")
+    fake_wf_run = bench / "site" / "scripts" / "live-test" / "wf-run.sh"
+    fake_wf_run.parent.mkdir(parents=True)
+    fake_wf_run.write_text(
+        "#!/bin/bash\n"
+        'repo=$(basename "$PWD")\n'
+        f'out="{bench}/var/launch-env-$repo.txt"\n'
+        'printf "TEST_BENCH_PROXY=%s\\n" "${TEST_BENCH_PROXY-}" > "$out"\n'
+        'printf "OXO_FLOW_ENV_PASSTHROUGH=%s\\n" "${OXO_FLOW_ENV_PASSTHROUGH-}" >> "$out"\n'
+        'printf "BENCH_HOME=%s\\n" "$BENCH_HOME" >> "$out"\n'
+        "exit 0\n"
+    )
+    return bench
+
+
+def test_autolaunch_profiles_env_file_scopes_launch_environment(tmp_path):
+    """An optional etc/profiles/<repo>.env is sourced (set -a) for that
+    repo's launch only: its exports and appended OXO_FLOW_ENV_PASSTHROUGH
+    reach wf-run, while another repo launched in the same tick sees none of
+    it. Dry-run names the env file without executing the launch."""
+    bench = _launch_env_bench(tmp_path)
+    shim = _launch_env_shims(tmp_path)
+    (bench / "etc" / "profiles" / "oxo-flow-thing.env").write_text(
+        "export TEST_BENCH_PROXY=http://proxy.internal:3128\n"
+        'export OXO_FLOW_ENV_PASSTHROUGH="${OXO_FLOW_ENV_PASSTHROUGH:+'
+        '$OXO_FLOW_ENV_PASSTHROUGH,}TEST_BENCH_PROXY"\n'
+    )
+    env = {
+        "PATH": f"{shim}{os.pathsep}{os.environ['PATH']}",
+        "HOME": str(tmp_path / "home"),
+        "BENCH_HOME": str(bench),
+        "OXO_FLOW_ENV_PASSTHROUGH": "BUSCO_CONFIG_FILE",
+    }
+    dry = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    assert "+ env oxo-flow-thing" in dry.stdout
+    assert "+ env oxo-flow-alpha" not in dry.stdout
+    assert not list((bench / "var").glob("launch-env-*.txt"))
+
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    time.sleep(2)
+    thing = (bench / "var" / "launch-env-oxo-flow-thing.txt").read_text()
+    alpha = (bench / "var" / "launch-env-oxo-flow-alpha.txt").read_text()
+    assert "TEST_BENCH_PROXY=http://proxy.internal:3128" in thing
+    assert "TEST_BENCH_PROXY=\n" in alpha
+    assert "TEST_BENCH_PROXY=\n" not in thing
+    assert "OXO_FLOW_ENV_PASSTHROUGH=BUSCO_CONFIG_FILE,TEST_BENCH_PROXY" in thing
+    assert "OXO_FLOW_ENV_PASSTHROUGH=BUSCO_CONFIG_FILE\n" in alpha
+    assert f"BENCH_HOME={bench}" in thing
+
+
+def test_autolaunch_profiles_env_file_rejects_non_regular(tmp_path):
+    """A symlink or directory under etc/profiles/<repo>.env fails closed
+    with a skip log and no launch (never sourced or silently ignored)."""
+    bench = _launch_env_bench(tmp_path)
+    shim = _launch_env_shims(tmp_path)
+    prof = bench / "etc" / "profiles"
+    (prof / "oxo-flow-alpha.env").symlink_to(tmp_path / "missing.env")
+    (prof / "oxo-flow-thing.env").mkdir()
+    env = {
+        "PATH": f"{shim}{os.pathsep}{os.environ['PATH']}",
+        "HOME": str(tmp_path / "home"),
+        "BENCH_HOME": str(bench),
+    }
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    log_text = (bench / "var" / "log" / "autolaunch.log").read_text()
+    for name in ("oxo-flow-alpha", "oxo-flow-thing"):
+        assert f"skip {name}: launch env file is not a readable regular file" in log_text
+    time.sleep(0.5)
+    assert not list((bench / "var").glob("launch-env-*.txt"))
+
+
 def _prelaunch_shims(tmp_path, timeout_log):
     """setsid passthrough + timeout shim that records its argv and honours
     the optional -k <grace> prefix (macOS has no timeout(1))."""

@@ -433,6 +433,13 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
       continue
     fi
   fi
+  envfile="$BENCH_HOME/etc/profiles/$repo.env"
+  if [ -e "$envfile" ] || [ -L "$envfile" ]; then
+    if [ -L "$envfile" ] || [ ! -f "$envfile" ] || [ ! -r "$envfile" ]; then
+      log "skip $repo: launch env file is not a readable regular file"
+      continue
+    fi
+  fi
   if [ -x "$hook" ]; then
     if [ "$DRY" = 1 ]; then
       log "+ prelaunch $repo"
@@ -447,6 +454,9 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
       fi
       log "prelaunch $repo ok"
     fi
+  fi
+  if [ -f "$envfile" ] && [ "$DRY" = 1 ]; then
+    log "+ env $repo"
   fi
   OCCUPIED_LANES="$OCCUPIED_LANES $lane"
   launched=$((launched + 1))
@@ -466,9 +476,24 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
   # bound to the open file description, so an inherited fd 9 would hold it
   # for the whole run (slurm walltime: hours) and every later tick would
   # skip while freed lanes idle.
-  BENCH_HOME="$BENCH_HOME" OXO_BIN="$OXO_BIN" \
-    setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $args \
-    </dev/null >/dev/null 2>&1 9>&- &
+  if [ -f "$envfile" ]; then
+    # Per-repo launch env: sourced (with auto-export) inside this launch's
+    # subshell only, so host-side settings such as an egress proxy or their
+    # OXO_FLOW_ENV_PASSTHROUGH list reach wf-run and the engine without
+    # leaking into other launches or the prebuild/repo environment.
+    (
+      set -a
+      # shellcheck disable=SC1090
+      . "$envfile"
+      set +a
+      exec env BENCH_HOME="$BENCH_HOME" OXO_BIN="$OXO_BIN" \
+        setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $args
+    ) </dev/null >/dev/null 2>&1 9>&- &
+  else
+    BENCH_HOME="$BENCH_HOME" OXO_BIN="$OXO_BIN" \
+      setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $args \
+      </dev/null >/dev/null 2>&1 9>&- &
+  fi
 done
 }
 exit 0
