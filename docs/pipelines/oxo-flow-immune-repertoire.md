@@ -51,7 +51,7 @@ Data-gated: MiXCR/TRUST4 need BAM inputs and the TRUST4 reference FASTAs (hg38_b
 
 **Engine.** oxo-flow >= 0.31.0
 
-**Toolchain.** pixi — mixcr 4.7.0, trust4 1.1.5, samtools
+**Toolchain.** pixi — mixcr 4.7.0, trust4 1.1.5, samtools 1.25, python 3.12.16 (pinned in pixi.toml + pixi.lock)
 
 **Requirements.**
 

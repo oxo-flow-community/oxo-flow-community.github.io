@@ -1,6 +1,6 @@
 ---
 title: Viral assembly and intrahost variant calling for Illumina and Oxford Nanopore amplicon data
-description: Viral assembly and intrahost variant calling for Illumina and Oxford Nanopore amplicon data — a nextflow workflow in genomics, 96 rules, 33 tools; run notes and fleet evidence included.
+description: Viral assembly and intrahost variant calling for Illumina and Oxford Nanopore amplicon data — a nextflow workflow in genomics, 102 rules, 33 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-viralrecon</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: Viral assembly and intrahost variant calling for Illumina and Oxfor
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-viralrecon" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">96</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">102</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule">up to 12 CPUs / 72 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -68,7 +68,7 @@ Needs a reference genome bundle — see Requirements; `--samples first:1` runs a
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.17.2
+**Engine.** oxo-flow >= 0.21.2
 
 **Toolchain.** conda envs — pinned versions (envs/*.yaml, conda-forge + bioconda channels; no containers)
 
@@ -550,9 +550,11 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - cat_fastq
 - fastqc_raw
 - fastp
+- fastp_passthrough
 - fastqc_trim
 - kraken2
 - align_bowtie2
+- align_bowtie2_hostfiltered
 - bam_sort_index
 - ivar_trim
 - bam_sort_index_trimmed
@@ -598,6 +600,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - build_snpeff_db_additional
 - additional_annotation
 - assembly_fastq
+- assembly_kraken2_reads
 - prepare_primer_fasta
 - cutadapt
 - fastqc_primers
@@ -622,6 +625,8 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - pycoqc
 - artic_guppyplex
 - kraken2_nanopore
+- nanopore_variants_reads_raw
+- nanopore_variants_reads_kraken2
 - nanoplot
 - artic_minion
 - vcfuniq_nanopore
@@ -631,11 +636,12 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - mosdepth_amplicon_nanopore
 - freyja_variants_nanopore
 - multiqc
+- multiqc_nanopore
 
 **Excluded**
 
-- nanopore platform, partially ported — the ARTIC chain IS ported as gated `platform='nanopore'` rules with a dedicated samplesheet (test/fixtures/samplesheet_nanopore.tsv: sample→barcode) and fixture reads (raw_nanopore/barcode*/reads.fastq.gz): barcode_qc_manifest, pycoqc (gated on sequencing_summary), artic_guppyplex, kraken2_nanopore, nanoplot, artic_minion, vcfuniq_nanopore, bcftools_stats_nanopore, filter_bam_samtools_nanopore, mosdepth_genome_nanopore, mosdepth_amplicon_nanopore, freyja_variants_nanopore, plus the nanopore multiqc pass (scripts/multiqc_config_nanopore.yml — upstream config ported verbatim minus the kraken module). Deviations: ARTIC_MINION's optional artic JSON report emit is not declared (inert to MultiQC); guppy_basecaller/guppy_barcoder remain excluded — commercial ONT GPU tools (structural)
-- channel-level runtime filters, adopted — the fastp empty-after-filtering drop IS ported as `reads_count('fastp/{sample}_1.fastp.fastq.gz') > 0` gates on the trimmed-reads consumers (kraken2, align_bowtie2, assembly_fastq); the min_mapped_reads flagstat gate IS ported as a strict `>` `regex_extract` on the flagstat mapped count (engine 0.17.2) on the consumers of the mapped BAM (mosdepth, markduplicates, picard, freyja, call/consensus chains, plus the nanopore mosdepth/freyja rules); the zero-variant-sample filters ARE ported as platform-conditional `regex_extract` gates over the ivar bcftools-stats record count on the annotated/consensus/long-table consumers (snpeff_ann, snpsift_extract, consensus_filter*, consensus_call*, variants_long_table*) — platform-conditional because nanopore has no upstream zero-variant filter, and the `config.platform == 'nanopore'` disjunct short-circuits the file read. Residuals (ungated variant-chain rules, mirroring upstream's unfiltered fasta/vcf paths): consensus_ivar, quast_consensus, pangolin, nextclade, plot_base_density, nextclade_clade_mqc. The reporting half (fail_mapped_reads_mqc.tsv / fail_mapped_samples_mqc.tsv) is ported inside the multiqc rule
+- nanopore platform, partially ported — the ARTIC chain IS ported as gated `platform='nanopore'` rules with a dedicated samplesheet (test/fixtures/samplesheet_nanopore.tsv: sample→barcode) and fixture reads (raw_nanopore/barcode*/reads.fastq.gz): barcode_qc_manifest, pycoqc (gated on sequencing_summary), artic_guppyplex, kraken2_nanopore, nanopore_variants_reads_raw, nanopore_variants_reads_kraken2, nanoplot, artic_minion, vcfuniq_nanopore, bcftools_stats_nanopore, filter_bam_samtools_nanopore, mosdepth_genome_nanopore, mosdepth_amplicon_nanopore, freyja_variants_nanopore, plus the nanopore multiqc pass (rule multiqc_nanopore; scripts/multiqc_config_nanopore.yml — upstream config ported verbatim minus the kraken module; declares/produces only multiqc_report.html, multiqc_data and summary_variants_metrics_mqc.csv, matching upstream because its custom CSV script emits no assembly summary, and clears stale summary_assembly_metrics_mqc.csv). Deviations: ARTIC_MINION's optional artic JSON report emit is not declared (inert to MultiQC); kraken2_variants_host_filter is wired on nanopore (upstream 3.0.0 computes the unclassified channel but ARTIC_MINION still reads guppyplex); the fail_guppyplex_count TSV is placeholder-header while artic_minion gates on min_guppyplex_reads; artic_guppyplex passes the barcode directory directly, kraken2_nanopore consumes reference/kraken2_db and emits validated pigz-compressed FASTQ, the min_guppyplex_reads gate is propagated to all nanopore consumers (artic_minion, vcfuniq_nanopore, filter_bam_samtools_nanopore, bcftools_stats_nanopore, snpeff_ann/snpsift_extract, Pangolin/Nextclade/base-density, mosdepth and Freyja); nanopore mapped flagstat gates apply to mosdepth and Freyja consuming filtered primertrimmed BAM (with explicit filter_bam_samtools_nanopore dependencies), while Pangolin/Nextclade/base-density consume ARTIC_MINION fasta and are gated only by min_guppyplex_reads; nanopore mosdepth honours skip_mosdepth, and vcfuniq_nanopore runs vcfuniq|bgzip|tabix in envs/vcflib.yaml; guppy_basecaller/guppy_barcoder remain excluded — commercial ONT GPU tools (structural)
+- channel-level runtime filters, adopted — the fastp empty-after-filtering drop IS ported as `(config.skip_fastp || reads_count('fastp/{sample}_1.fastp.fastq.gz') > 0)` gates on the selected-reads consumers (kraken2, align_bowtie2, align_bowtie2_hostfiltered, assembly_fastq, assembly_kraken2_reads); with skip_fastp=true fastp_passthrough stages raw reads at the canonical path so downstream still runs; the min_mapped_reads flagstat gate IS ported as a strict `>` `regex_extract` on the flagstat mapped count (engine 0.17.2; flagstat `regex_extract` patterns in when conditions encode the literal `(` as `\x28` so the engine's quote-unaware grouped-when paren scan stays balanced, fixing Freyja demix/boot gates that silently evaluated false (shell awk probes use portable `[(]`, not `\x28`, which BusyBox awk rejects and gawk treats as a metacharacter)) on the Illumina consumers (`ivar_trim`, markduplicates, picard, mosdepth, Freyja, call/consensus, `norm_vcf_bcftools`, `snpeff_ann`/`snpsift_extract`, Pangolin/Nextclade/base-density), and on the nanopore consumers of the filtered primertrimmed BAM (`mosdepth_genome_nanopore`, `mosdepth_amplicon_nanopore`, `freyja_variants_nanopore`, Freyja demix/boot) with explicit `filter_bam_samtools_nanopore` dependencies; the zero-variant-sample filters ARE ported as platform-conditional `regex_extract` gates over the ivar bcftools-stats record count on the annotated/consensus/lineage consumers (`snpeff_ann`, `snpsift_extract`, `consensus_filter*`, `consensus_call*`, `pangolin*`, `nextclade`, `plot_base_density`) — platform-conditional because nanopore has no upstream zero-variant filter, and the `config.platform == 'nanopore'` disjunct short-circuits the file read; the long-table rules derive exact canonical per-sample paths from engine-injected `config.samples_list` (never glob shared variant directories), filter explicit paths by the same allowed sample set, exclude Pangolin tables when `skip_pangolin=true`, prune zero-row per-sample queries at runtime, and emit the placeholder only when no data remain, with `optional = "any"` keeping them reachable when producers are when-gated off (stale per-sample files are left untouched on disk); `min_guppyplex_reads` gates artic_minion and all downstream nanopore consumers consistently; `align_bowtie2*` accepts a valid zero-mapped BAM as a legitimate per-sample result while tool/BAM failures still fail and downstream min_mapped_reads gates drop the sample. Residuals (ungated aggregate rules): quast_consensus, nextclade_clade_mqc. The reporting half (fail_mapped_reads_mqc.tsv / fail_mapped_samples_mqc.tsv) is ported inside the multiqc rule, whose shell is strict (set -euo pipefail) with explicit optional-input [ -e ]/[ -f ] guards, a portable awk [(] probe so awk failures fail closed instead of silently skipping fail_mapped_samples_mqc.tsv, and per-run mktemp -d/EXIT-trapped multiqc_work scratch (legacy staging cleared at start) so stale symlinks/TSVs cannot leak on rerun
 
 ## Live-test profile
 
@@ -652,7 +658,7 @@ Live evidence covers the default amplicon path on the shipped fixtures. Because 
 - default Nextclade dataset download (get_nextclade_dataset with empty nextclade_dataset)
 - gated branches: bcftools caller, ivar consensus, metagenomic (wgs) protocol, alternative assemblers, MarkDuplicates, plasmidID, kraken2/freyja/pangolin DB downloads, additional annotation, gz-reference gunzip steps, nanopore ARTIC chain
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/736cdab4a410ce74731e1b1c17a0596bf979b06f/README.md#3-requirements).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/2cc4c16e8f7f3528b8ae400422f74b198535d5de/README.md#3-requirements).
 
 ## Fidelity
 

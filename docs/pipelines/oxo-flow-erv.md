@@ -8,7 +8,7 @@ description: ERV / transposable-element quantification with four tools on one an
 <h1>ERV / transposable-element quantification with four tools on one annotation</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-erv">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">erv</span><span class="ox-tag">transposable-elements</span><span class="ox-tag">rna-seq</span><span class="ox-tag">ervmap</span><span class="ox-tag">telescope</span><span class="ox-tag">squire</span><span class="ox-tag ox-more-item">tetranscripts</span><span class="ox-tag ox-more-item">star</span><span class="ox-tag ox-more-item">featurecounts</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-erv" data-fleet-mode="full"></div>
-<p class="ox-desc">RNA-seq from FASTQ to a comparable ERV expression table. fastp trims and STAR aligns; four published tools quantify endogenous retroviruses on one RepeatMasker-derived annotation (ERVmap at provirus level from the official 3,220-provirus BED, Telescope and TEtranscripts at locus level, SQuIRE at locus and subfamily level). The ERV definition passes the four certain RepeatMasker ERV families plus the uncertain ERV1?/ERVL? families, reproducing the source dictionary&#x27;s 693,078 primary-assembly loci / 550 subfamilies; featureCounts gives gene counts from the same BAMs; the aggregation layer writes a unified long table, per-sample QC and per-subfamily cross-tool evidence. Sample groups (cohorts) are a first-class directory level, and ERVmap is computed here instead of imported, with guards for the BED chromosome-name and contig-order pitfalls. ERVmap is quantified here instead of imported, using the official wrapper&#x27;s STAR parameters and bedtools coverage step. Paired- and single-end layouts are both supported.</p>
+<p class="ox-desc">RNA-seq from FASTQ to a comparable ERV expression table. fastp trims the reads; STAR aligns the trimmed reads; four published tools then quantify endogenous retroviruses on one RepeatMasker-derived annotation, all from the same trimmed read set (ERVmap at provirus level from the official 3,220-provirus BED with its own strict-unique STAR alignment + bedtools coverage, Telescope and TEtranscripts at locus level on the shared coordinate-sorted STAR BAM, SQuIRE at locus and subfamily level on the same BAM). The ERV definition passes the four certain RepeatMasker ERV families plus the uncertain ERV1?/ERVL? families, reproducing the source dictionary&#x27;s 693,078 primary-assembly loci / 550 subfamilies; featureCounts gives gene counts from the same BAM; the aggregation layer writes a unified long table, per-sample QC and per-subfamily cross-tool evidence. Sample groups (cohorts) are a first-class directory level, and ERVmap is computed here instead of imported, with guards for the BED chromosome-name and contig-order pitfalls. The SQuIRE clean_folder and fetch names are fixed to hg38; paired- and single-end layouts are both supported.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-erv" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-erv</code></div>
 </div>
@@ -54,14 +54,14 @@ Rated ◆ — CI proves `validate` + `dry-run` green with the released engine, b
 
 **Engine.** oxo-flow >= 0.13.1
 
-**Toolchain.** conda envs — pinned versions (fastp 0.23.4, STAR 2.7.7a, samtools 1.15/1.18, subread 2.0.1, bedtools 2.31.1, telescope 1.0.3, tetranscripts 2.2.3, squire 0.9.9.92, python 3.10; conda-forge + bioconda)
+**Toolchain.** conda envs — exact version pins (fastp 0.23.4, STAR 2.7.7a, samtools 1.15.1, samtools 1.18 for Telescope, subread 2.0.1, bedtools 2.31.1, telescope 1.0.3, numpy 1.23.5, tetranscripts 2.2.3, python 3.10.8; SQuIRE 0.9.9.92 at commit 885bf4d39cdb98c13036a9019bad12c52f4fd790 with python 2.7.15, bedtools 2.25.0, samtools 1.15.1, stringtie 1.3.3b, pyfaidx 0.5.9.5, six 1.16.0, pip 20.0.2; conda-forge + bioconda)
 
 **Requirements.**
 
-- GRCh38 genome FASTA, GENCODE GTF, UCSC hg38_rmsk.txt and the official ERVmap BED with a chr prefix (3,220 proviruses)
+- GRCh38/hg38 genome FASTA, GENCODE GTF, UCSC hg38_rmsk.txt and the official ERVmap BED with a chr prefix (3,220 proviruses)
 - reads at reads_dir/<sample>_1.fastq.gz (+ _2.fastq.gz for layout = "pe") for every sample in [[sample_groups]]
 - compute: up to 10 threads per rule (STAR), 32 GB for STAR
-- conda or mamba at runtime to create the pinned envs/*.yaml environments
+- conda or mamba at runtime to create the exact-pinned envs/*.yaml environments
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -335,7 +335,7 @@ A full default-config paired-end live run on 2026-12-15 (engine 0.35.1, bench-sl
 - hg38-scale resources (synthetic fixture only; QC flags are LOW_COUNTS)
 - current surface re-verification after the fixture read-length change (the 2026-12-15 run predates it)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/84d86df067bcb283aa880910e29039a1d0d74132/README.md#verification).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/a53db50f9245c018b88d17bafd8305716e977f7b/README.md#verification).
 
 ## Fidelity
 

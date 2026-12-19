@@ -1,6 +1,6 @@
 ---
 title: "ATAC-seq: peak calling and QC"
-description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomics, 49 rules, 20 tools; run notes and fleet evidence included."
+description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomics, 51 rules, 20 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-atacseq</span></div>
 <div class="ox-detail-cols">
@@ -8,7 +8,7 @@ description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomi
 <h1>ATAC-seq: peak calling and QC</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-atacseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">atac-seq</span><span class="ox-tag">peaks</span><span class="ox-tag">epigenomics</span><span class="ox-tag">single-end</span><span class="ox-tag">paired-end</span><span class="ox-tag">qc</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-atacseq" data-fleet-mode="full"></div>
-<p class="ox-desc">ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report. The default plan is the upstream single-end aligner=bwa main path (15 rules, 29 rule instances for the fixture cohort) — the scope of the fleet&#x27;s live-verified run. The 34 further when-gated rule names — paired-end, Bowtie2/Chromap/STAR aligners, prepare_genome convenience rules (gffread/gunzip/untar), reference preparation, khmer genome-size auto-estimation (config.macs_gsize = &quot;&quot;), mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV, R QC plots, and the merged-replicate analysis over _REP\d+ sample groups (49 total) — run only when their config keys are enabled and are covered offline by validate/lint/dry-run and CI.</p>
+<p class="ox-desc">ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report. The default plan is the upstream single-end aligner=bwa main path (15 rules, 29 rule instances for the fixture cohort) — the scope of the fleet&#x27;s live-verified run. The 36 further non-default rule names — paired-end, Bowtie2/Chromap/STAR aligners, prepare_genome convenience rules (gffread/gunzip/untar), reference preparation, khmer genome-size auto-estimation (config.macs_gsize = &quot;&quot;), mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV, R QC plots, and the merged-replicate analysis over _REP\d+ sample groups (51 total) — run only when their config keys are enabled and are covered offline by validate/lint/dry-run and CI.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-atacseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-atacseq</code></div>
 </div>
@@ -16,7 +16,7 @@ description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomi
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-atacseq" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">49</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">51</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule">up to 12 CPUs / 72 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -68,9 +68,9 @@ Needs reference genome and peak-calling inputs — see Requirements.
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.12.0 (the merged-replicate mode — _REP\d+ sample groups plus config.merged_samples — additionally requires oxo-flow with input_groups support, Traitome/oxo-flow#231; on released engines the gate is inert and the default path is unchanged)
+**Engine.** oxo-flow >= 0.36.1 (tested floor; validated on 0.36.1+b6702d36). Uses optional="any" alternative inputs (0.16.0), input_groups (0.17.0), the optional="any" when-gated-producer pruning fix (0.21.2), and expand_inputs gather-pruning behavior (0.32.0); older engines are unsupported. input_groups is active on supported engines; merged-replicate instances run only when merged_samples is non-empty and skip_merge_replicates=false.
 
-**Toolchain.** pinned conda envs (envs/*.yaml) for all 49 rules — tool versions mirror the upstream biocontainers tags (multi-tool mulled images decomposed into the tools each rule invokes); envs are created by the engine on first use and pre-built login-side by the bench
+**Toolchain.** pinned conda envs (envs/*.yaml) for all 51 rules — tool versions mirror the upstream biocontainers tags (multi-tool mulled images decomposed into the tools each rule invokes); envs are created by the engine on first use and pre-built login-side by the bench
 
 **Requirements.**
 
@@ -466,6 +466,8 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - untar_bwa_index
 - gunzip_gene_bed
 - gunzip_tss_bed
+- homer_annotatepeaks_gff
+- homer_annotatepeaks_consensus_gff
 
 **Excluded**
 
@@ -491,7 +493,7 @@ Live evidence covers the default single-end aligner=bwa main path only: 15 rules
 - preseq, Picard metrics, ataqv, peak-QC plots, IGV, consensus peaks/DESeq2 and R QC plots
 - merged-replicate analysis over _REP replicate sample groups (merge_replicates)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-atacseq/blob/156bb93f6d324d2a0544b87c239d5c09fddc52bc/README.md#gated-branches).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-atacseq/blob/0e46d0d93eb368f6abc3db2a678b8e48e9fce0b1/README.md#gated-branches).
 
 ## Fidelity
 
