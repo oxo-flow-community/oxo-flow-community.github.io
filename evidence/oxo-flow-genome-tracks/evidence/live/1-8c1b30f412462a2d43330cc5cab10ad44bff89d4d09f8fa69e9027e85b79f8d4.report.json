@@ -1,0 +1,1375 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "oxo-flow-genome-tracks Report",
+  "generated_at": "2026-12-19T00:25:49.297838135Z",
+  "workflow_name": "oxo-flow-genome-tracks",
+  "workflow_version": "1.0.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "19 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "17",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "41.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "annot_export",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "annotate_genes",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "config_export",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "coverage_cohort_treated",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "coverage_cohort_untreated",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "coverage_sc_sc_group_g1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "coverage_sc_sc_group_g2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "gene_list_export",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "merge_bams_cohort_treated",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_bams_cohort_untreated",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_sc_bams_sc_group_g1",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_sc_bams_sc_group_g2",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc1_sc_group_g1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc1_sc_group_g2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc2_sc_group_g1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc2_sc_group_g2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sinto_sc_sample_sc1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sinto_sc_sample_sc2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "ucsc_hub",
+            "success",
+            "1.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "annot_export",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "annotate_genes",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "config_export",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "coverage_cohort_treated",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "coverage_cohort_untreated",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "coverage_sc_sc_group_g1",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "coverage_sc_sc_group_g2",
+            "3.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "gene_list_export",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "merge_bams_cohort_treated",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_bams_cohort_untreated",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_sc_bams_sc_group_g1",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_sc_bams_sc_group_g2",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc1_sc_group_g1",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc1_sc_group_g2",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc2_sc_group_g1",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc2_sc_group_g2",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sinto_sc_sample_sc1",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "split_sc_bam_sinto_sc_sample_sc2",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "ucsc_hub",
+            "1.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "oxo-flow-genome-tracks"
+          ],
+          [
+            "Version",
+            "1.0.0"
+          ],
+          [
+            "Total Rules",
+            "17"
+          ],
+          [
+            "Detected Domain",
+            "Generic"
+          ],
+          [
+            "Description",
+            "Genome browser track generation from BAM files — oxo-flow port of epigen/genome_tracks"
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "bamCoverage_parameters, bam_dir, base_buffer, email, env_export_enabled, file_type, gene_list, genome, genome_bed, igv_report_enabled, igv_report_memory, paired_pairs_count, paired_pairs_list, pairs_list, plot_enabled, project_name, result_path, sample_annotation, samples_cohort, samples_list, sc_bam_dir, sc_enabled, sc_groups, sc_metadata, track_colors, width, x_axis"
+          ],
+          [
+            "Samples",
+            "2"
+          ],
+          [
+            "Pairs",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "merge_bams_cohort_treated",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/merged_bams'\\''\nset -euo pipefail\nout=results/genome_tracks/merged_bams/treated.bam\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$out.bai\"\nsamtools merge -@ 4 \"$out\" test/fixtures/bams/treated/*.bam\nsamtools quickcheck \"$out\"\nsamtools index -@ 4 -b \"$out\"\n[ -s \"$out.bai\" ] || { echo \"missing index: $out.bai\" >&2; exit 1; }\n'"
+          ],
+          [
+            "merge_bams_cohort_untreated",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/merged_bams'\\''\nset -euo pipefail\nout=results/genome_tracks/merged_bams/untreated.bam\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$out.bai\"\nsamtools merge -@ 4 \"$out\" test/fixtures/bams/untreated/*.bam\nsamtools quickcheck \"$out\"\nsamtools index -@ 4 -b \"$out\"\n[ -s \"$out.bai\" ] || { echo \"missing index: $out.bai\" >&2; exit 1; }\n'"
+          ],
+          [
+            "coverage_cohort_treated",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/bigWigs'\\''\nset -euo pipefail\nout=results/genome_tracks/bigWigs/treated.bw\nlog=\"$out.log\"\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$log\"\nif ! bamCoverage --bam \"results/genome_tracks/merged_bams/treated.bam\" -p max --binSize 10  --normalizeUsing RPGC --effectiveGenomeSize 2407883318 -o \"$out\" > \"$log\" 2>&1; then\n  cat \"$log\" >&2\n  rm -f \"$out\"\n  echo \"bamCoverage failed for results/genome_tracks/merged_bams/treated.bam\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"bamCoverage produced empty/missing bigWig: $out\" >&2; cat \"$log\" >&2; exit 1; }\n'"
+          ],
+          [
+            "coverage_cohort_untreated",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/bigWigs'\\''\nset -euo pipefail\nout=results/genome_tracks/bigWigs/untreated.bw\nlog=\"$out.log\"\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$log\"\nif ! bamCoverage --bam \"results/genome_tracks/merged_bams/untreated.bam\" -p max --binSize 10  --normalizeUsing RPGC --effectiveGenomeSize 2407883318 -o \"$out\" > \"$log\" 2>&1; then\n  cat \"$log\" >&2\n  rm -f \"$out\"\n  echo \"bamCoverage failed for results/genome_tracks/merged_bams/untreated.bam\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"bamCoverage produced empty/missing bigWig: $out\" >&2; cat \"$log\" >&2; exit 1; }\n'"
+          ],
+          [
+            "coverage_sc_sc_group_g1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/bigWigs'\\''\nset -euo pipefail\nout=results/genome_tracks/bigWigs/g1.bw\nlog=\"$out.log\"\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$log\"\nif ! bamCoverage --bam \"results/genome_tracks/merged_bams/g1.bam\" -p max --binSize 10  --normalizeUsing RPGC --effectiveGenomeSize 2407883318 -o \"$out\" > \"$log\" 2>&1; then\n  cat \"$log\" >&2\n  rm -f \"$out\"\n  echo \"bamCoverage failed for results/genome_tracks/merged_bams/g1.bam\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"bamCoverage produced empty/missing bigWig: $out\" >&2; cat \"$log\" >&2; exit 1; }\n'"
+          ],
+          [
+            "coverage_sc_sc_group_g2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/bigWigs'\\''\nset -euo pipefail\nout=results/genome_tracks/bigWigs/g2.bw\nlog=\"$out.log\"\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$log\"\nif ! bamCoverage --bam \"results/genome_tracks/merged_bams/g2.bam\" -p max --binSize 10  --normalizeUsing RPGC --effectiveGenomeSize 2407883318 -o \"$out\" > \"$log\" 2>&1; then\n  cat \"$log\" >&2\n  rm -f \"$out\"\n  echo \"bamCoverage failed for results/genome_tracks/merged_bams/g2.bam\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"bamCoverage produced empty/missing bigWig: $out\" >&2; cat \"$log\" >&2; exit 1; }\n'"
+          ],
+          [
+            "annotate_genes",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && mkdir -p 'results/genome_tracks'\nset -euo pipefail\nout=results/genome_tracks/genes_annotated.tsv\nmkdir -p \"${out%/*}\"\nrm -f \"$out\" results/genome_tracks/genes_not_found.csv\npython3 scripts/annotate_genes.py --gene-list test/fixtures/genes.csv --genome-bed test/fixtures/genome_bed/ref.bed.gz --base-buffer 2000 --out \"$out\" --not-found-out results/genome_tracks/genes_not_found.csv\n[ -s \"$out\" ] || { echo \"annotate_genes produced empty/missing output: $out\" >&2; exit 1; }\n"
+          ],
+          [
+            "plot_tracks",
+            "set -euo pipefail\nout={output[0]}\nmkdir -p \"${out%/*}\"\n# clear stale output so a failed re-run can never hide behind old files\nrm -f \"$out\"\nexport GTRACKS_GENES_PATH={input[0]}\n\nline=$(awk -F'\\t' '$1==g' g=\"{pair_id}\" {input[2]})\n[ -n \"$line\" ] || { echo \"no annotation row for pair {pair_id} in {input[2]}\" >&2; exit 1; }\ncoords=$(printf '%s\\n' \"$line\" | awk -F'\\t' '{print $2\":\"$3\"-\"$4}')\nrows=$(printf '%s\\n' \"$line\" | cut -f5)\nymax=$(printf '%s\\n' \"$line\" | cut -f6)\n[ -n \"$coords\" ] && [ -n \"$rows\" ] && [ -n \"$ymax\" ] || { echo \"malformed annotation row for {pair_id}: $line\" >&2; exit 1; }\nmaxargs=()\nif [ \"$ymax\" != \"0\" ]; then maxargs=(--max \"$ymax\"); fi\n# sorted track-group list: bulk + sc groups, excluding pair IDs\ngroups=$(printf '%s,%s\\n' \"{config.samples_cohort}\" \"{config.sc_groups}\" | tr ',' '\\n' | sed '/^[[:space:]]*$/d' | sort -u | tr '\\n' ',' | sed 's/,$//')\n[ -n \"$groups\" ] || { echo \"no track groups: config.samples_cohort and config.sc_groups are empty\" >&2; exit 1; }\nbwlist=()\npalette=()\nfor s in $(printf '%s\\n' \"$groups\" | tr ',' ' '); do\n  bw=\"{config.result_path}/genome_tracks/bigWigs/$s.bw\"\n  [ -s \"$bw\" ] || { echo \"missing/empty bigWig for track group $s: $bw\" >&2; exit 1; }\n  bwlist+=(\"$bw\")\n  c=$(printf '%s\\n' \"{config.track_colors}\" | tr ',' '\\n' | awk -F= -v g=\"$s\" '$1==g { sub(/^[^=]*=/, \"\"); print; exit }')\n  if [ -z \"$c\" ]; then c=\"#000000\"; fi\n  palette+=(\"$c\")\ndone\nif ! gtracks \"$coords\" \"${bwlist[@]}\" \"$out\" --genes \"{input[0]}\" ${maxargs[@]+\"${maxargs[@]}\"} --gene-rows \"$rows\" --genes-height \"$rows\" --x-axis \"{config.x_axis}\" --width \"{config.width}\" --color-palette \"${palette[@]}\"; then\n  rm -f \"$out\"\n  echo \"gtracks failed for pair {pair_id}\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"gtracks produced empty/missing plot: $out\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "ucsc_hub",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && mkdir -p 'results/genome_tracks/bigWigs' 'results/genome_tracks/bigWigs/mm10'\nset -euo pipefail\nhubdir=results/genome_tracks/bigWigs\ngroups=$(printf '%s,%s\\n' \"untreated,treated\" \"g1,g2\" | tr ',' '\\n' | sed '/^[[:space:]]*$/d' | sort -u | tr '\\n' ',' | sed 's/,$//')\n[ -n \"$groups\" ] || { echo \"no track groups: config.samples_cohort and config.sc_groups are empty\" >&2; exit 1; }\nrm -f \"$hubdir/genomes.txt\" \"$hubdir/hub.txt\" \"$hubdir/mm10/trackDb.txt\"\npython3 scripts/ucsc_hub.py --bw-dir \"$hubdir\" --genome mm10 --project-name myData --email sreichl@cemm.at --groups \"$groups\" --colors untreated=#800080,treated=#00FFFF\n[ -s \"$hubdir/genomes.txt\" ] && [ -s \"$hubdir/hub.txt\" ] && [ -s \"$hubdir/mm10/trackDb.txt\" ] || { echo \"ucsc_hub did not write all hub files\" >&2; exit 1; }\n"
+          ],
+          [
+            "annot_export",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && mkdir -p 'results/genome_tracks/configs'\nset -euo pipefail\nout=results/genome_tracks/configs/myData_annot.csv\nmkdir -p \"${out%/*}\"\nrm -f \"$out\"\ncp test/fixtures/annotation.csv \"$out\"\n[ -s \"$out\" ] || { echo \"missing/empty exported file: $out\" >&2; exit 1; }\n"
+          ],
+          [
+            "gene_list_export",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && mkdir -p 'results/genome_tracks/configs'\nset -euo pipefail\nout=results/genome_tracks/configs/gene_list.csv\nmkdir -p \"${out%/*}\"\nrm -f \"$out\"\ncp test/fixtures/genes.csv \"$out\"\n[ -s \"$out\" ] || { echo \"missing/empty exported file: $out\" >&2; exit 1; }\n"
+          ],
+          [
+            "config_export",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && mkdir -p 'results/genome_tracks/configs'\nset -euo pipefail\nout=results/genome_tracks/configs/myData_config.yaml\nmkdir -p \"${out%/*}\"\nrm -f \"$out\"\npython3 scripts/export_config.py main.oxoflow \"$out\"\n[ -s \"$out\" ] || { echo \"config_export did not write $out\" >&2; exit 1; }\n"
+          ],
+          [
+            "split_sc_bam_sinto_sc_sample_sc1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n sinto-d6c1c072 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/sc_sinto'\\''\nset -euo pipefail\nin=test/fixtures/sc_bams/sc1.bam\nmeta=test/fixtures/sc_metadata/sc1.tsv\noutdir=results/genome_tracks/sc_sinto/sc1/\noutdir=${outdir%/}\nmkdir -p \"$outdir/_stage\"\n# clear stale staging files so a forced re-run cannot expose old splits\nrm -f \"$outdir\"/*.bam \"$outdir\"/*.bai \"$outdir/_stage/input.bam\" \"$outdir/_stage/input.bam.bai\"\n# stage the input BAM once and index the staged copy once (hardlink when\n# possible) — the input directory is never mutated and every sinto read\n# shares one index\nif ! ln \"$in\" \"$outdir/_stage/input.bam\" 2>/dev/null; then\n  cp -fL \"$in\" \"$outdir/_stage/input.bam\"\nfi\nsamtools index \"$outdir/_stage/input.bam\"\nsinto filterbarcodes -b \"$outdir/_stage/input.bam\" -c \"$meta\" --outdir \"$outdir\" -p 4\n# group absent in this sample: write a HEADER-ONLY bam — upstream'\\''s\n# touch-empty fallback breaks modern samtools merge ('\\''failed to read\n# header'\\'', live)\ngroups=\"g1,g2\"\n[ -n \"$groups\" ] || { echo \"config.sc_groups is empty; cannot split single-cell groups\" >&2; exit 1; }\nfor group in ${groups//,/ }; do\n  [ -n \"$group\" ] || { echo \"empty group name in config.sc_groups\" >&2; exit 1; }\n  file=\"$outdir/$group.bam\"\n  if [ ! -s \"$file\" ]; then\n    samtools view -H \"$outdir/_stage/input.bam\" | samtools view -b -o \"$file\" -\n  fi\n  samtools quickcheck \"$file\"\ndone\n'"
+          ],
+          [
+            "split_sc_bam_sinto_sc_sample_sc2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n sinto-d6c1c072 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/sc_sinto'\\''\nset -euo pipefail\nin=test/fixtures/sc_bams/sc2.bam\nmeta=test/fixtures/sc_metadata/sc2.tsv\noutdir=results/genome_tracks/sc_sinto/sc2/\noutdir=${outdir%/}\nmkdir -p \"$outdir/_stage\"\n# clear stale staging files so a forced re-run cannot expose old splits\nrm -f \"$outdir\"/*.bam \"$outdir\"/*.bai \"$outdir/_stage/input.bam\" \"$outdir/_stage/input.bam.bai\"\n# stage the input BAM once and index the staged copy once (hardlink when\n# possible) — the input directory is never mutated and every sinto read\n# shares one index\nif ! ln \"$in\" \"$outdir/_stage/input.bam\" 2>/dev/null; then\n  cp -fL \"$in\" \"$outdir/_stage/input.bam\"\nfi\nsamtools index \"$outdir/_stage/input.bam\"\nsinto filterbarcodes -b \"$outdir/_stage/input.bam\" -c \"$meta\" --outdir \"$outdir\" -p 4\n# group absent in this sample: write a HEADER-ONLY bam — upstream'\\''s\n# touch-empty fallback breaks modern samtools merge ('\\''failed to read\n# header'\\'', live)\ngroups=\"g1,g2\"\n[ -n \"$groups\" ] || { echo \"config.sc_groups is empty; cannot split single-cell groups\" >&2; exit 1; }\nfor group in ${groups//,/ }; do\n  [ -n \"$group\" ] || { echo \"empty group name in config.sc_groups\" >&2; exit 1; }\n  file=\"$outdir/$group.bam\"\n  if [ ! -s \"$file\" ]; then\n    samtools view -H \"$outdir/_stage/input.bam\" | samtools view -b -o \"$file\" -\n  fi\n  samtools quickcheck \"$file\"\ndone\n'"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc1_sc_group_g1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n sinto-d6c1c072 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/sc_bams/sc1'\\''\nset -euo pipefail\nstage=results/genome_tracks/sc_sinto/sc1/\nstage=${stage%/}\nsrc=\"$stage/g1.bam\"\nout=results/genome_tracks/sc_bams/sc1/g1.bam\nmkdir -p \"${out%/*}\"\n[ -s \"$src\" ] || { echo \"missing staged split BAM: $src\" >&2; exit 1; }\nrm -f \"$out\"\nif ! ln \"$src\" \"$out\" 2>/dev/null; then\n  cp -fL \"$src\" \"$out\"\nfi\n[ -s \"$out\" ] || { echo \"missing published split BAM: $out\" >&2; exit 1; }\nsamtools quickcheck \"$out\"\n'"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc1_sc_group_g2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n sinto-d6c1c072 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/sc_bams/sc1'\\''\nset -euo pipefail\nstage=results/genome_tracks/sc_sinto/sc1/\nstage=${stage%/}\nsrc=\"$stage/g2.bam\"\nout=results/genome_tracks/sc_bams/sc1/g2.bam\nmkdir -p \"${out%/*}\"\n[ -s \"$src\" ] || { echo \"missing staged split BAM: $src\" >&2; exit 1; }\nrm -f \"$out\"\nif ! ln \"$src\" \"$out\" 2>/dev/null; then\n  cp -fL \"$src\" \"$out\"\nfi\n[ -s \"$out\" ] || { echo \"missing published split BAM: $out\" >&2; exit 1; }\nsamtools quickcheck \"$out\"\n'"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc2_sc_group_g1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n sinto-d6c1c072 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/sc_bams/sc2'\\''\nset -euo pipefail\nstage=results/genome_tracks/sc_sinto/sc2/\nstage=${stage%/}\nsrc=\"$stage/g1.bam\"\nout=results/genome_tracks/sc_bams/sc2/g1.bam\nmkdir -p \"${out%/*}\"\n[ -s \"$src\" ] || { echo \"missing staged split BAM: $src\" >&2; exit 1; }\nrm -f \"$out\"\nif ! ln \"$src\" \"$out\" 2>/dev/null; then\n  cp -fL \"$src\" \"$out\"\nfi\n[ -s \"$out\" ] || { echo \"missing published split BAM: $out\" >&2; exit 1; }\nsamtools quickcheck \"$out\"\n'"
+          ],
+          [
+            "split_sc_bam_sc_sample_sc2_sc_group_g2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n sinto-d6c1c072 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/sc_bams/sc2'\\''\nset -euo pipefail\nstage=results/genome_tracks/sc_sinto/sc2/\nstage=${stage%/}\nsrc=\"$stage/g2.bam\"\nout=results/genome_tracks/sc_bams/sc2/g2.bam\nmkdir -p \"${out%/*}\"\n[ -s \"$src\" ] || { echo \"missing staged split BAM: $src\" >&2; exit 1; }\nrm -f \"$out\"\nif ! ln \"$src\" \"$out\" 2>/dev/null; then\n  cp -fL \"$src\" \"$out\"\nfi\n[ -s \"$out\" ] || { echo \"missing published split BAM: $out\" >&2; exit 1; }\nsamtools quickcheck \"$out\"\n'"
+          ],
+          [
+            "split_sc_bam_sinto_sc_sample_sc1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n sinto-d6c1c072 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/sc_sinto'\\''\nset -euo pipefail\nin=test/fixtures/sc_bams/sc1.bam\nmeta=test/fixtures/sc_metadata/sc1.tsv\noutdir=results/genome_tracks/sc_sinto/sc1/\noutdir=${outdir%/}\nmkdir -p \"$outdir/_stage\"\n# clear stale staging files so a forced re-run cannot expose old splits\nrm -f \"$outdir\"/*.bam \"$outdir\"/*.bai \"$outdir/_stage/input.bam\" \"$outdir/_stage/input.bam.bai\"\n# stage the input BAM once and index the staged copy once (hardlink when\n# possible) — the input directory is never mutated and every sinto read\n# shares one index\nif ! ln \"$in\" \"$outdir/_stage/input.bam\" 2>/dev/null; then\n  cp -fL \"$in\" \"$outdir/_stage/input.bam\"\nfi\nsamtools index \"$outdir/_stage/input.bam\"\nsinto filterbarcodes -b \"$outdir/_stage/input.bam\" -c \"$meta\" --outdir \"$outdir\" -p 4\n# group absent in this sample: write a HEADER-ONLY bam — upstream'\\''s\n# touch-empty fallback breaks modern samtools merge ('\\''failed to read\n# header'\\'', live)\ngroups=\"g1,g2\"\n[ -n \"$groups\" ] || { echo \"config.sc_groups is empty; cannot split single-cell groups\" >&2; exit 1; }\nfor group in ${groups//,/ }; do\n  [ -n \"$group\" ] || { echo \"empty group name in config.sc_groups\" >&2; exit 1; }\n  file=\"$outdir/$group.bam\"\n  if [ ! -s \"$file\" ]; then\n    samtools view -H \"$outdir/_stage/input.bam\" | samtools view -b -o \"$file\" -\n  fi\n  samtools quickcheck \"$file\"\ndone\n'"
+          ],
+          [
+            "split_sc_bam_sinto_sc_sample_sc2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n sinto-d6c1c072 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/sc_sinto'\\''\nset -euo pipefail\nin=test/fixtures/sc_bams/sc2.bam\nmeta=test/fixtures/sc_metadata/sc2.tsv\noutdir=results/genome_tracks/sc_sinto/sc2/\noutdir=${outdir%/}\nmkdir -p \"$outdir/_stage\"\n# clear stale staging files so a forced re-run cannot expose old splits\nrm -f \"$outdir\"/*.bam \"$outdir\"/*.bai \"$outdir/_stage/input.bam\" \"$outdir/_stage/input.bam.bai\"\n# stage the input BAM once and index the staged copy once (hardlink when\n# possible) — the input directory is never mutated and every sinto read\n# shares one index\nif ! ln \"$in\" \"$outdir/_stage/input.bam\" 2>/dev/null; then\n  cp -fL \"$in\" \"$outdir/_stage/input.bam\"\nfi\nsamtools index \"$outdir/_stage/input.bam\"\nsinto filterbarcodes -b \"$outdir/_stage/input.bam\" -c \"$meta\" --outdir \"$outdir\" -p 4\n# group absent in this sample: write a HEADER-ONLY bam — upstream'\\''s\n# touch-empty fallback breaks modern samtools merge ('\\''failed to read\n# header'\\'', live)\ngroups=\"g1,g2\"\n[ -n \"$groups\" ] || { echo \"config.sc_groups is empty; cannot split single-cell groups\" >&2; exit 1; }\nfor group in ${groups//,/ }; do\n  [ -n \"$group\" ] || { echo \"empty group name in config.sc_groups\" >&2; exit 1; }\n  file=\"$outdir/$group.bam\"\n  if [ ! -s \"$file\" ]; then\n    samtools view -H \"$outdir/_stage/input.bam\" | samtools view -b -o \"$file\" -\n  fi\n  samtools quickcheck \"$file\"\ndone\n'"
+          ],
+          [
+            "merge_sc_bams_sc_group_g1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/merged_bams'\\''\nset -euo pipefail\nout=results/genome_tracks/merged_bams/g1.bam\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$out.bai\"\nsamtools merge -@ 4 \"$out\" results/genome_tracks/sc_bams/*/g1.bam\nsamtools quickcheck \"$out\"\nsamtools index -@ 4 -b \"$out\"\n[ -s \"$out.bai\" ] || { echo \"missing index: $out.bai\" >&2; exit 1; }\n'"
+          ],
+          [
+            "merge_sc_bams_sc_group_g2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/merged_bams'\\''\nset -euo pipefail\nout=results/genome_tracks/merged_bams/g2.bam\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$out.bai\"\nsamtools merge -@ 4 \"$out\" results/genome_tracks/sc_bams/*/g2.bam\nsamtools quickcheck \"$out\"\nsamtools index -@ 4 -b \"$out\"\n[ -s \"$out.bai\" ] || { echo \"missing index: $out.bai\" >&2; exit 1; }\n'"
+          ],
+          [
+            "coverage_sc_sc_group_g1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/bigWigs'\\''\nset -euo pipefail\nout=results/genome_tracks/bigWigs/g1.bw\nlog=\"$out.log\"\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$log\"\nif ! bamCoverage --bam \"results/genome_tracks/merged_bams/g1.bam\" -p max --binSize 10  --normalizeUsing RPGC --effectiveGenomeSize 2407883318 -o \"$out\" > \"$log\" 2>&1; then\n  cat \"$log\" >&2\n  rm -f \"$out\"\n  echo \"bamCoverage failed for results/genome_tracks/merged_bams/g1.bam\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"bamCoverage produced empty/missing bigWig: $out\" >&2; cat \"$log\" >&2; exit 1; }\n'"
+          ],
+          [
+            "coverage_sc_sc_group_g2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks' && conda run --no-capture-output -n pygenometracks-89036d09 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/genome_tracks/bigWigs'\\''\nset -euo pipefail\nout=results/genome_tracks/bigWigs/g2.bw\nlog=\"$out.log\"\nmkdir -p \"${out%/*}\"\n# clear stale outputs so a failed re-run can never hide behind old files\nrm -f \"$out\" \"$log\"\nif ! bamCoverage --bam \"results/genome_tracks/merged_bams/g2.bam\" -p max --binSize 10  --normalizeUsing RPGC --effectiveGenomeSize 2407883318 -o \"$out\" > \"$log\" 2>&1; then\n  cat \"$log\" >&2\n  rm -f \"$out\"\n  echo \"bamCoverage failed for results/genome_tracks/merged_bams/g2.bam\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"bamCoverage produced empty/missing bigWig: $out\" >&2; cat \"$log\" >&2; exit 1; }\n'"
+          ],
+          [
+            "make_bed",
+            "set -euo pipefail\nout={output[0]}\nmkdir -p \"${out%/*}\"\nrm -f \"$out\"\n[ -s {input[0]} ] || { echo \"missing/empty annotation table: {input[0]}\" >&2; exit 1; }\n# reject any malformed input row instead of silently dropping it\nawk -F'\\t' 'NF != 6 { exit 1 }' {input[0]} || { echo \"malformed annotation row (expected 6 columns): {input[0]}\" >&2; exit 1; }\nawk -F'\\t' 'NF == 6 {print $2\"\\t\"$3\"\\t\"$4\"\\t\"$1}' {input[0]} > \"$out\"\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"make_bed produced empty BED: $out\" >&2; exit 1; }\nawk -F'\\t' 'NF != 4 { exit 1 }' \"$out\" || { rm -f \"$out\"; echo \"make_bed produced malformed BED4 rows\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "igv_report",
+            "set -euo pipefail\nout={output[0]}\nmkdir -p \"${out%/*}\"\n# fail closed: never let a failed create_report hide behind a stale HTML\nrm -f \"$out\" \"$out.tmp\"\nread -r -a all_inputs <<< \"{input}\"\nbed=\"${all_inputs[0]}\"\n[ -s \"$bed\" ] || { echo \"missing/empty genes BED: $bed\" >&2; exit 1; }\nbams=(\"${all_inputs[@]:1}\")\n[ \"${#bams[@]}\" -gt 0 ] || { echo \"no merged BAM tracks for igv_report\" >&2; exit 1; }\nfor b in \"${bams[@]}\"; do\n  [ -s \"$b\" ] || { echo \"missing/empty track BAM: $b\" >&2; exit 1; }\ndone\nsorted_bams=$(printf '%s\\n' \"${bams[@]}\" | LC_ALL=C sort)\nbam_args=()\nwhile IFS= read -r b; do\n  bam_args+=(\"$b\")\ndone <<< \"$sorted_bams\"\nif ! create_report \"$bed\" --genome {config.genome} --tracks \"${bam_args[@]}\" --output \"$out\"; then\n  rm -f \"$out\" \"$out.tmp\"\n  echo \"create_report failed for $out\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"create_report produced empty/missing HTML: $out\" >&2; exit 1; }\ngrep -qi '<html' \"$out\" || { rm -f \"$out\"; echo \"create_report output is not HTML: $out\" >&2; exit 1; }\n\n# replace 'Variants' with 'Genes and genomic regions' in the HTML\nsed 's/<label for=\"collapsible\" class=\"lbl-toggle\">Variants<\\/label>/<label for=\"collapsible\" class=\"lbl-toggle\">Genes and genomic regions<\\/label>/g' \"$out\" > \"$out.tmp\"\n[ -s \"$out.tmp\" ] || { rm -f \"$out\" \"$out.tmp\"; echo \"sed produced empty HTML: $out.tmp\" >&2; exit 1; }\nmv \"$out.tmp\" \"$out\"\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"missing/empty final IGV report: $out\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "env_export_pygenometracks",
+            "set -euo pipefail\nout={output[0]}\nmkdir -p \"${out%/*}\"\nrm -f \"$out\"\nif ! conda env export > \"$out\"; then\n  rm -f \"$out\"\n  echo \"conda env export failed\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"conda env export produced empty/missing output: $out\" >&2; exit 1; }\ngrep -q '^name:' \"$out\" || { rm -f \"$out\"; echo \"conda env export output has no name entry: $out\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "env_export_sinto",
+            "set -euo pipefail\nout={output[0]}\nmkdir -p \"${out%/*}\"\nrm -f \"$out\"\nif ! conda env export > \"$out\"; then\n  rm -f \"$out\"\n  echo \"conda env export failed\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"conda env export produced empty/missing output: $out\" >&2; exit 1; }\ngrep -q '^name:' \"$out\" || { rm -f \"$out\"; echo \"conda env export output has no name entry: $out\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "env_export_igv_reports",
+            "set -euo pipefail\nout={output[0]}\nmkdir -p \"${out%/*}\"\nrm -f \"$out\"\nif ! conda env export > \"$out\"; then\n  rm -f \"$out\"\n  echo \"conda env export failed\" >&2\n  exit 1\nfi\n[ -s \"$out\" ] || { rm -f \"$out\"; echo \"conda env export produced empty/missing output: $out\" >&2; exit 1; }\ngrep -q '^name:' \"$out\" || { rm -f \"$out\"; echo \"conda env export output has no name entry: $out\" >&2; exit 1; }\n (declared template — no execution record)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "annot_export",
+                "test/fixtures/annotation.csv",
+                "144 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "annotate_genes",
+                "test/fixtures/genes.csv",
+                "44 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "annotate_genes",
+                "test/fixtures/genome_bed/ref.bed.gz",
+                "95 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "config_export",
+                "main.oxoflow",
+                "30.7 KiB",
+                "2026-12-19T00:09:31Z"
+              ],
+              [
+                "coverage_cohort_treated",
+                "results/genome_tracks/merged_bams/treated.bam",
+                "354 B",
+                "2026-12-19T00:25:06Z"
+              ],
+              [
+                "coverage_cohort_untreated",
+                "results/genome_tracks/merged_bams/untreated.bam",
+                "417 B",
+                "2026-12-19T00:25:06Z"
+              ],
+              [
+                "coverage_sc_sc_group_g1",
+                "results/genome_tracks/merged_bams/g1.bam",
+                "354 B",
+                "2026-12-19T00:25:27Z"
+              ],
+              [
+                "coverage_sc_sc_group_g2",
+                "results/genome_tracks/merged_bams/g2.bam",
+                "392 B",
+                "2026-12-19T00:25:27Z"
+              ],
+              [
+                "gene_list_export",
+                "test/fixtures/genes.csv",
+                "44 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "merge_bams_cohort_treated",
+                "test/fixtures/bams/treated/T1.bam",
+                "289 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "merge_bams_cohort_untreated",
+                "test/fixtures/bams/untreated/S1.bam",
+                "293 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "merge_bams_cohort_untreated",
+                "test/fixtures/bams/untreated/S2.bam",
+                "293 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "merge_sc_bams_sc_group_g1",
+                "results/genome_tracks/sc_bams/sc1/g1.bam",
+                "235 B",
+                "2026-12-13T14:05:00Z"
+              ],
+              [
+                "merge_sc_bams_sc_group_g1",
+                "results/genome_tracks/sc_bams/sc2/g1.bam",
+                "235 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "merge_sc_bams_sc_group_g2",
+                "results/genome_tracks/sc_bams/sc1/g2.bam",
+                "235 B",
+                "2026-12-13T14:05:00Z"
+              ],
+              [
+                "merge_sc_bams_sc_group_g2",
+                "results/genome_tracks/sc_bams/sc2/g2.bam",
+                "233 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc1_sc_group_g1",
+                "results/genome_tracks/sc_sinto/sc1/_stage/input.bam",
+                "241 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc1_sc_group_g1",
+                "results/genome_tracks/sc_sinto/sc1/_stage/input.bam.bai",
+                "96 B",
+                "2026-12-19T00:25:06Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc1_sc_group_g1",
+                "results/genome_tracks/sc_sinto/sc1/g1.bam",
+                "235 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc1_sc_group_g1",
+                "results/genome_tracks/sc_sinto/sc1/g2.bam",
+                "235 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc1_sc_group_g2",
+                "results/genome_tracks/sc_sinto/sc1/_stage/input.bam",
+                "241 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc1_sc_group_g2",
+                "results/genome_tracks/sc_sinto/sc1/_stage/input.bam.bai",
+                "96 B",
+                "2026-12-19T00:25:06Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc1_sc_group_g2",
+                "results/genome_tracks/sc_sinto/sc1/g1.bam",
+                "235 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc1_sc_group_g2",
+                "results/genome_tracks/sc_sinto/sc1/g2.bam",
+                "235 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc2_sc_group_g1",
+                "results/genome_tracks/sc_sinto/sc2/_stage/input.bam",
+                "200 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc2_sc_group_g1",
+                "results/genome_tracks/sc_sinto/sc2/_stage/input.bam.bai",
+                "96 B",
+                "2026-12-19T00:25:06Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc2_sc_group_g1",
+                "results/genome_tracks/sc_sinto/sc2/g1.bam",
+                "235 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc2_sc_group_g1",
+                "results/genome_tracks/sc_sinto/sc2/g2.bam",
+                "233 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc2_sc_group_g2",
+                "results/genome_tracks/sc_sinto/sc2/_stage/input.bam",
+                "200 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc2_sc_group_g2",
+                "results/genome_tracks/sc_sinto/sc2/_stage/input.bam.bai",
+                "96 B",
+                "2026-12-19T00:25:06Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc2_sc_group_g2",
+                "results/genome_tracks/sc_sinto/sc2/g1.bam",
+                "235 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "split_sc_bam_sc_sample_sc2_sc_group_g2",
+                "results/genome_tracks/sc_sinto/sc2/g2.bam",
+                "233 B",
+                "2026-12-19T00:25:07Z"
+              ],
+              [
+                "split_sc_bam_sinto_sc_sample_sc1",
+                "test/fixtures/sc_bams/sc1.bam",
+                "241 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "split_sc_bam_sinto_sc_sample_sc1",
+                "test/fixtures/sc_metadata/sc1.tsv",
+                "88 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "split_sc_bam_sinto_sc_sample_sc2",
+                "test/fixtures/sc_bams/sc2.bam",
+                "200 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "split_sc_bam_sinto_sc_sample_sc2",
+                "test/fixtures/sc_metadata/sc2.tsv",
+                "44 B",
+                "2026-12-12T17:05:14Z"
+              ],
+              [
+                "ucsc_hub",
+                "results/genome_tracks/bigWigs/g1.bw",
+                "667 B",
+                "2026-12-19T00:25:36Z"
+              ],
+              [
+                "ucsc_hub",
+                "results/genome_tracks/bigWigs/g2.bw",
+                "668 B",
+                "2026-12-19T00:25:36Z"
+              ],
+              [
+                "ucsc_hub",
+                "results/genome_tracks/bigWigs/treated.bw",
+                "636 B",
+                "2026-12-19T00:25:17Z"
+              ],
+              [
+                "ucsc_hub",
+                "results/genome_tracks/bigWigs/untreated.bw",
+                "648 B",
+                "2026-12-19T00:25:17Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (11 rules), system (6 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Tmem26",
+          "chr1-1000-2000",
+          "treated",
+          "untreated"
+        ],
+        "rows": [
+          [
+            "annot_export",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "annotate_genes",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "config_export",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "coverage",
+            "-",
+            "-",
+            "success",
+            "success"
+          ],
+          [
+            "coverage_sc",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "env_export_igv_reports",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "env_export_pygenometracks",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "env_export_sinto",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "gene_list_export",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "igv_report",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "make_bed",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "merge_bams",
+            "-",
+            "-",
+            "success",
+            "success"
+          ],
+          [
+            "merge_sc_bams",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "plot_tracks",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "split_sc_bam",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "split_sc_bam_sinto",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "ucsc_hub",
+            "-",
+            "-",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:5dba6041ca73488204c9b7ce466bf5982c43b7a8f5cc941f0fe5b9944db0bc7b"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "76b42b966bfc5c5eb1d1fc8ae3fe463743c14657"
+          ],
+          [
+            "Host",
+            "cu02"
+          ],
+          [
+            "Env lock annot_export",
+            "system|unavailable"
+          ],
+          [
+            "Env lock annotate_genes",
+            "system|unavailable"
+          ],
+          [
+            "Env lock config_export",
+            "system|unavailable"
+          ],
+          [
+            "Env lock coverage_cohort_treated",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock coverage_cohort_untreated",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock coverage_sc_sc_group_g1",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock coverage_sc_sc_group_g2",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock env_export_igv_reports",
+            "conda|sha256:2f2ff630d7ae95eb09fde676863c230cd3f5e107e22b3780e7cac0f5a2eadac8"
+          ],
+          [
+            "Env lock env_export_pygenometracks",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock env_export_sinto",
+            "conda|sha256:ca165bfbc10c1d9a4376c6a6d8ccd45f48060888f0053ea34d0304828b9c2cc6"
+          ],
+          [
+            "Env lock gene_list_export",
+            "system|unavailable"
+          ],
+          [
+            "Env lock igv_report",
+            "conda|sha256:2f2ff630d7ae95eb09fde676863c230cd3f5e107e22b3780e7cac0f5a2eadac8"
+          ],
+          [
+            "Env lock make_bed",
+            "system|unavailable"
+          ],
+          [
+            "Env lock merge_bams_cohort_treated",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock merge_bams_cohort_untreated",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock merge_sc_bams_sc_group_g1",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock merge_sc_bams_sc_group_g2",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock plot_tracks_Tmem26",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock plot_tracks_chr1-1000-2000",
+            "conda|sha256:6d746809243be2fa3d4abdc0a8f7d25f1790fc1258f8d9c154e6d9fdca0dfe98"
+          ],
+          [
+            "Env lock split_sc_bam_sc_sample_sc1_sc_group_g1",
+            "conda|sha256:ca165bfbc10c1d9a4376c6a6d8ccd45f48060888f0053ea34d0304828b9c2cc6"
+          ],
+          [
+            "Env lock split_sc_bam_sc_sample_sc1_sc_group_g2",
+            "conda|sha256:ca165bfbc10c1d9a4376c6a6d8ccd45f48060888f0053ea34d0304828b9c2cc6"
+          ],
+          [
+            "Env lock split_sc_bam_sc_sample_sc2_sc_group_g1",
+            "conda|sha256:ca165bfbc10c1d9a4376c6a6d8ccd45f48060888f0053ea34d0304828b9c2cc6"
+          ],
+          [
+            "Env lock split_sc_bam_sc_sample_sc2_sc_group_g2",
+            "conda|sha256:ca165bfbc10c1d9a4376c6a6d8ccd45f48060888f0053ea34d0304828b9c2cc6"
+          ],
+          [
+            "Env lock split_sc_bam_sinto_sc_sample_sc1",
+            "conda|sha256:ca165bfbc10c1d9a4376c6a6d8ccd45f48060888f0053ea34d0304828b9c2cc6"
+          ],
+          [
+            "Env lock split_sc_bam_sinto_sc_sample_sc2",
+            "conda|sha256:ca165bfbc10c1d9a4376c6a6d8ccd45f48060888f0053ea34d0304828b9c2cc6"
+          ],
+          [
+            "Env lock ucsc_hub",
+            "system|unavailable"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "merge_bams",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=4 m=4000M"
+          ],
+          [
+            "coverage",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=4 m=4000M"
+          ],
+          [
+            "annotate_genes",
+            "shell",
+            "2",
+            "1",
+            "system",
+            "t=1 m=4000M"
+          ],
+          [
+            "plot_tracks",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=4000M"
+          ],
+          [
+            "ucsc_hub",
+            "shell",
+            "0",
+            "3",
+            "system",
+            "t=1 m=1000M"
+          ],
+          [
+            "annot_export",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1000M"
+          ],
+          [
+            "gene_list_export",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1000M"
+          ],
+          [
+            "config_export",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1000M"
+          ],
+          [
+            "split_sc_bam_sinto",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=4 m=4000M"
+          ],
+          [
+            "split_sc_bam",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "merge_sc_bams",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=4 m=4000M"
+          ],
+          [
+            "coverage_sc",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=4 m=4000M"
+          ],
+          [
+            "make_bed",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1000M"
+          ],
+          [
+            "igv_report",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=8000M"
+          ],
+          [
+            "env_export_pygenometracks",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=4000M"
+          ],
+          [
+            "env_export_sinto",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=4000M"
+          ],
+          [
+            "env_export_igv_reports",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=4000M"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "merge_bams",
+            "oxo-flow-genome-tracks:merge_bams",
+            "conda",
+            "conda_file=envs/pygenometracks.yaml, conda_file_sha256=sha256:89036d09280c77bff8a9f7a073f65f31a974e3bf08506ffe0d2b4a8911914844, conda_env=pygenometracks",
+            "-"
+          ],
+          [
+            "coverage",
+            "oxo-flow-genome-tracks:coverage",
+            "conda",
+            "conda_file=envs/pygenometracks.yaml, conda_file_sha256=sha256:89036d09280c77bff8a9f7a073f65f31a974e3bf08506ffe0d2b4a8911914844, conda_env=pygenometracks",
+            "-"
+          ],
+          [
+            "annotate_genes",
+            "oxo-flow-genome-tracks:annotate_genes",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "plot_tracks",
+            "oxo-flow-genome-tracks:plot_tracks",
+            "conda",
+            "conda_file=envs/pygenometracks.yaml, conda_file_sha256=sha256:89036d09280c77bff8a9f7a073f65f31a974e3bf08506ffe0d2b4a8911914844, conda_env=pygenometracks",
+            "-"
+          ],
+          [
+            "ucsc_hub",
+            "oxo-flow-genome-tracks:ucsc_hub",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "annot_export",
+            "oxo-flow-genome-tracks:annot_export",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "gene_list_export",
+            "oxo-flow-genome-tracks:gene_list_export",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "config_export",
+            "oxo-flow-genome-tracks:config_export",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "split_sc_bam_sinto",
+            "oxo-flow-genome-tracks:split_sc_bam_sinto",
+            "conda",
+            "conda_file=envs/sinto.yaml, conda_file_sha256=sha256:d6c1c07210f5d073e71b0f0a1358dd72555352d142e7c9f05e6593b8489b31f4, conda_env=sinto",
+            "-"
+          ],
+          [
+            "split_sc_bam",
+            "oxo-flow-genome-tracks:split_sc_bam",
+            "conda",
+            "conda_file=envs/sinto.yaml, conda_file_sha256=sha256:d6c1c07210f5d073e71b0f0a1358dd72555352d142e7c9f05e6593b8489b31f4, conda_env=sinto",
+            "-"
+          ],
+          [
+            "merge_sc_bams",
+            "oxo-flow-genome-tracks:merge_sc_bams",
+            "conda",
+            "conda_file=envs/pygenometracks.yaml, conda_file_sha256=sha256:89036d09280c77bff8a9f7a073f65f31a974e3bf08506ffe0d2b4a8911914844, conda_env=pygenometracks",
+            "-"
+          ],
+          [
+            "coverage_sc",
+            "oxo-flow-genome-tracks:coverage_sc",
+            "conda",
+            "conda_file=envs/pygenometracks.yaml, conda_file_sha256=sha256:89036d09280c77bff8a9f7a073f65f31a974e3bf08506ffe0d2b4a8911914844, conda_env=pygenometracks",
+            "-"
+          ],
+          [
+            "make_bed",
+            "oxo-flow-genome-tracks:make_bed",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ],
+          [
+            "igv_report",
+            "oxo-flow-genome-tracks:igv_report",
+            "conda",
+            "conda_file=envs/igv_reports.yaml, conda_file_sha256=sha256:d671bb3ec3e20ce8e6ad799afd42b4623f067e526a1e93584b602710db6cb406, conda_env=igv_reports",
+            "-"
+          ],
+          [
+            "env_export_pygenometracks",
+            "oxo-flow-genome-tracks:env_export_pygenometracks",
+            "conda",
+            "conda_file=envs/pygenometracks.yaml, conda_file_sha256=sha256:89036d09280c77bff8a9f7a073f65f31a974e3bf08506ffe0d2b4a8911914844, conda_env=pygenometracks",
+            "-"
+          ],
+          [
+            "env_export_sinto",
+            "oxo-flow-genome-tracks:env_export_sinto",
+            "conda",
+            "conda_file=envs/sinto.yaml, conda_file_sha256=sha256:d6c1c07210f5d073e71b0f0a1358dd72555352d142e7c9f05e6593b8489b31f4, conda_env=sinto",
+            "-"
+          ],
+          [
+            "env_export_igv_reports",
+            "oxo-flow-genome-tracks:env_export_igv_reports",
+            "conda",
+            "conda_file=envs/igv_reports.yaml, conda_file_sha256=sha256:d671bb3ec3e20ce8e6ad799afd42b4623f067e526a1e93584b602710db6cb406, conda_env=igv_reports",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-genome-tracks/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "76b42b966bfc5c5eb1d1fc8ae3fe463743c14657"
+}
