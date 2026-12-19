@@ -1,0 +1,1572 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "fetchngs Report",
+  "generated_at": "2026-12-19T18:32:42.713654251Z",
+  "workflow_name": "fetchngs",
+  "workflow_version": "2.0.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "28 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "22",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "1282.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "check_ids",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "combine_mappings",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "combine_samplesheets",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "multiqc_mappings_config",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "pride_download_pride_PXD000001",
+            "success",
+            "1125.0s",
+            "0"
+          ],
+          [
+            "pride_files_metadata_pride_PXD000001",
+            "success",
+            "35.0s",
+            "0"
+          ],
+          [
+            "sra_apply_ownership_sra_DRR028935",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_apply_ownership_sra_ERR1160846",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_apply_ownership_sra_SRR9984183",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_ftp_sra_DRR028935",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_ftp_sra_ERR1160846",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_ftp_sra_SRR9984183",
+            "success",
+            "16.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_DRR028935",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_ERR1160846",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_SRR9984183",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_ids_to_runinfo_sra_DRR028935",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "sra_ids_to_runinfo_sra_ERR1160846",
+            "success",
+            "12.0s",
+            "0"
+          ],
+          [
+            "sra_ids_to_runinfo_sra_SRR9984183",
+            "success",
+            "10.0s",
+            "0"
+          ],
+          [
+            "sra_prefetch_fallback_sra_DRR028935",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_prefetch_fallback_sra_ERR1160846",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_prefetch_fallback_sra_SRR9984183",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_run_ownership",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_runinfo_to_ftp_sra_DRR028935",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_runinfo_to_ftp_sra_ERR1160846",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_runinfo_to_ftp_sra_SRR9984183",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_to_samplesheet_sra_DRR028935",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_to_samplesheet_sra_ERR1160846",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_to_samplesheet_sra_SRR9984183",
+            "success",
+            "3.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "check_ids",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "combine_mappings",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "combine_samplesheets",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "multiqc_mappings_config",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "pride_download_pride_PXD000001",
+            "1125.00s",
+            "199MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "pride_files_metadata_pride_PXD000001",
+            "35.00s",
+            "188MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_apply_ownership_sra_DRR028935",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_apply_ownership_sra_ERR1160846",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_apply_ownership_sra_SRR9984183",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_ftp_sra_DRR028935",
+            "8.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_ftp_sra_ERR1160846",
+            "6.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_ftp_sra_SRR9984183",
+            "16.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_DRR028935",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_ERR1160846",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_SRR9984183",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_ids_to_runinfo_sra_DRR028935",
+            "10.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_ids_to_runinfo_sra_ERR1160846",
+            "12.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_ids_to_runinfo_sra_SRR9984183",
+            "10.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_prefetch_fallback_sra_DRR028935",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_prefetch_fallback_sra_ERR1160846",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_prefetch_fallback_sra_SRR9984183",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_run_ownership",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_runinfo_to_ftp_sra_DRR028935",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_runinfo_to_ftp_sra_ERR1160846",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_runinfo_to_ftp_sra_SRR9984183",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_to_samplesheet_sra_DRR028935",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_to_samplesheet_sra_ERR1160846",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "sra_to_samplesheet_sra_SRR9984183",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "fetchngs"
+          ],
+          [
+            "Version",
+            "2.0.0"
+          ],
+          [
+            "Total Rules",
+            "22"
+          ],
+          [
+            "Detected Domain",
+            "Generic"
+          ],
+          [
+            "Description",
+            "Fetch metadata and raw sequencing data from public databases (SRA/ENA/DDBJ/GEO/PRIDE) - oxo-flow port of nf-core/fetchngs"
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "dbgap_key, download_method, email, email_on_fail, ena_metadata_fields, extra_fastqdl_args, input, nf_core_pipeline, nf_core_rnaseq_strandedness, out_dir, paired_pairs_count, paired_pairs_list, proteomics_file_categories, sample_mapping_fields, sample_names, samples_list, samples_pride, samples_sra, skip_download, sra_tools_fallback"
+          ],
+          [
+            "Samples",
+            "4"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "check_ids",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python313-e050405b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/pipeline_info'\\'' '\\''.fetchngs'\\''\npython scripts/check_ids.py test/fixtures/ids.txt results/pipeline_info/input_ids.txt .fetchngs/sra_ids.txt .fetchngs/pride_ids.txt --selected \"DRR028935,ERR1160846,PXD000001,SRR9984183\" --ena-metadata-fields \"\"'"
+          ],
+          [
+            "sra_ids_to_runinfo_sra_DRR028935",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python313-e050405b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/metadata'\\''\nset -eu\n# Per-sample temp file: the shared workdir is used by concurrent rules, and\n# a fixed `id.txt` let parallel id rules clobber each other\n# (live: all three runinfo tsvs held the same id'\\''s row).\nid_file=\".id_DRR028935.txt\"\ntrap '\\''rm -f \"$id_file\"'\\'' EXIT\necho DRR028935 > \"$id_file\"\nmetadata_args=()\nif [ -n \"\" ]; then\n    # Upstream quotes the list and collapses whitespace around the commas so\n    # metadata fields with spaces cannot word-split.\n    fields=$(printf '\\''%s'\\'' \"\" | sed '\\''s/[[:space:]]*,[[:space:]]*/,/g'\\'')\n    metadata_args=(--ena_metadata_fields \"$fields\")\nfi\n# sra_ids_to_runinfo.py retries damaged/empty ENA replies internally and\n# exits 1 when it gives up; `set -e` turns that into a failed rule.\npython scripts/sra_ids_to_runinfo.py \"$id_file\" results/ngs/metadata/DRR028935.runinfo.tsv \"${metadata_args[@]}\"\n'"
+          ],
+          [
+            "sra_ids_to_runinfo_sra_ERR1160846",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python313-e050405b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/metadata'\\''\nset -eu\n# Per-sample temp file: the shared workdir is used by concurrent rules, and\n# a fixed `id.txt` let parallel id rules clobber each other\n# (live: all three runinfo tsvs held the same id'\\''s row).\nid_file=\".id_ERR1160846.txt\"\ntrap '\\''rm -f \"$id_file\"'\\'' EXIT\necho ERR1160846 > \"$id_file\"\nmetadata_args=()\nif [ -n \"\" ]; then\n    # Upstream quotes the list and collapses whitespace around the commas so\n    # metadata fields with spaces cannot word-split.\n    fields=$(printf '\\''%s'\\'' \"\" | sed '\\''s/[[:space:]]*,[[:space:]]*/,/g'\\'')\n    metadata_args=(--ena_metadata_fields \"$fields\")\nfi\n# sra_ids_to_runinfo.py retries damaged/empty ENA replies internally and\n# exits 1 when it gives up; `set -e` turns that into a failed rule.\npython scripts/sra_ids_to_runinfo.py \"$id_file\" results/ngs/metadata/ERR1160846.runinfo.tsv \"${metadata_args[@]}\"\n'"
+          ],
+          [
+            "sra_ids_to_runinfo_sra_SRR9984183",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python313-e050405b bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/metadata'\\''\nset -eu\n# Per-sample temp file: the shared workdir is used by concurrent rules, and\n# a fixed `id.txt` let parallel id rules clobber each other\n# (live: all three runinfo tsvs held the same id'\\''s row).\nid_file=\".id_SRR9984183.txt\"\ntrap '\\''rm -f \"$id_file\"'\\'' EXIT\necho SRR9984183 > \"$id_file\"\nmetadata_args=()\nif [ -n \"\" ]; then\n    # Upstream quotes the list and collapses whitespace around the commas so\n    # metadata fields with spaces cannot word-split.\n    fields=$(printf '\\''%s'\\'' \"\" | sed '\\''s/[[:space:]]*,[[:space:]]*/,/g'\\'')\n    metadata_args=(--ena_metadata_fields \"$fields\")\nfi\n# sra_ids_to_runinfo.py retries damaged/empty ENA replies internally and\n# exits 1 when it gives up; `set -e` turns that into a failed rule.\npython scripts/sra_ids_to_runinfo.py \"$id_file\" results/ngs/metadata/SRR9984183.runinfo.tsv \"${metadata_args[@]}\"\n'"
+          ],
+          [
+            "sra_runinfo_to_ftp_sra_DRR028935",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/metadata'\\''\npython scripts/sra_runinfo_to_ftp.py results/ngs/metadata/DRR028935.runinfo.tsv results/ngs/metadata/DRR028935.runinfo_ftp.tsv'"
+          ],
+          [
+            "sra_runinfo_to_ftp_sra_ERR1160846",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/metadata'\\''\npython scripts/sra_runinfo_to_ftp.py results/ngs/metadata/ERR1160846.runinfo.tsv results/ngs/metadata/ERR1160846.runinfo_ftp.tsv'"
+          ],
+          [
+            "sra_runinfo_to_ftp_sra_SRR9984183",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/metadata'\\''\npython scripts/sra_runinfo_to_ftp.py results/ngs/metadata/SRR9984183.runinfo.tsv results/ngs/metadata/SRR9984183.runinfo_ftp.tsv'"
+          ],
+          [
+            "sra_run_ownership",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''.fetchngs'\\''\npython scripts/run_ownership.py \".fetchngs/sra_ids.txt\" \"results/ngs/metadata\" \".fetchngs/run_owner.tsv\"'"
+          ],
+          [
+            "sra_apply_ownership_sra_DRR028935",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/metadata'\\''\npython scripts/apply_ownership.py \"results/ngs/metadata/DRR028935.runinfo_ftp.tsv\" \"DRR028935\" \".fetchngs/run_owner.tsv\" \"results/ngs/metadata/DRR028935.runinfo_owned.tsv\"'"
+          ],
+          [
+            "sra_apply_ownership_sra_ERR1160846",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/metadata'\\''\npython scripts/apply_ownership.py \"results/ngs/metadata/ERR1160846.runinfo_ftp.tsv\" \"ERR1160846\" \".fetchngs/run_owner.tsv\" \"results/ngs/metadata/ERR1160846.runinfo_owned.tsv\"'"
+          ],
+          [
+            "sra_apply_ownership_sra_SRR9984183",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/metadata'\\''\npython scripts/apply_ownership.py \"results/ngs/metadata/SRR9984183.runinfo_ftp.tsv\" \"SRR9984183\" \".fetchngs/run_owner.tsv\" \"results/ngs/metadata/SRR9984183.runinfo_owned.tsv\"'"
+          ],
+          [
+            "sra_sample_names",
+            "set -eu\nids=$(cat \"{input}\")\nruninfo=()\nfor id in $ids; do\n    runinfo+=(\"{config.out_dir}/ngs/metadata/$id.runinfo_owned.tsv\")\ndone\npython scripts/sample_names.py --sample-names \"{config.sample_names}\" --out-dir \"{config.out_dir}\" --download-method \"{config.download_method}\" --ena-metadata-fields \"{config.ena_metadata_fields}\" \"${runinfo[@]}\"\n (declared template — no execution record)"
+          ],
+          [
+            "sra_fastq_ftp_sra_DRR028935",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n gzip-wget-b1d0365a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; set -eu\ntsv=\"results/ngs/metadata/DRR028935.runinfo_owned.tsv\"\nfastq_dir=\"results/ngs/fastq\"\nmd5_dir=\"$fastq_dir/md5\"\nname_map=\"results/ngs/metadata/sample_names.tsv\"\nmkdir -p \"$fastq_dir\" \"$md5_dir\"\n\nsource scripts/sample_name_prefix.sh\n\n# Resolve column indices from the header (default ENA metadata fields)\nheader=$(head -n 1 \"$tsv\")\nsource scripts/runinfo_columns.sh\nc_id=$(col_of id)\nc_run=$(col_of run_accession)\nc_fq1=$(col_of fastq_1)\nc_fq2=$(col_of fastq_2)\nc_md51=$(col_of md5_1)\nc_md52=$(col_of md5_2)\nc_se=$(col_of single_end)\n\n# One row per run: download each FastQ file and verify its md5sum\ntail -n +2 \"$tsv\" | while read -r line; do\n    run_id=$(field_of \"$line\" \"$c_id\")\n    run=$(field_of \"$line\" \"$c_run\")\n    fq1=$(field_of \"$line\" \"$c_fq1\")\n    md51=$(field_of \"$line\" \"$c_md51\")\n    if [ -z \"$fq1\" ]; then\n        echo \"WARNING: no FTP link for ${run_id}; handled by the per-run sra-tools fallback (sra_prefetch_fallback) when sra_tools_fallback = true, skipping here\" >&2\n        continue\n    fi\n    prefix=$(sample_name_prefix \"$run\" \"$run_id\" \"$name_map\")\n    # Download only when the file is absent or fails its md5 (idempotent\n    # re-runs; live: wget -c appended corrupt proxy data to a complete\n    # staged file and the subsequent md5 check failed).\n    fetch_verified() {\n        url=\"$1\"\n        out=\"$2\"\n        expected=\"$3\"\n        base=$(basename \"$out\")\n        if [ -f \"$out\" ] && printf '\\''%s  %s\n'\\'' \"$expected\" \"$base\" | (cd \"$fastq_dir\" && md5sum -c - > /dev/null 2>&1); then\n            return 0\n        fi\n        wget -t 5 -nv -w 5 --random-wait -c -T 60 -O \"$out\" \"$url\" || exit 1\n        printf '\\''%s  %s\n'\\'' \"$expected\" \"$base\" > \"$md5_dir/${base}.md5\"\n        (cd \"$fastq_dir\" && md5sum -c \"md5/${base}.md5\") || exit 1\n    }\n    se=$(field_of \"$line\" \"$c_se\")\n    if [ \"$se\" = \"true\" ]; then\n        fetch_verified \"$fq1\" \"$fastq_dir/${prefix}.fastq.gz\" \"$md51\"\n    else\n        fq2=$(field_of \"$line\" \"$c_fq2\")\n        md52=$(field_of \"$line\" \"$c_md52\")\n        fetch_verified \"$fq1\" \"$fastq_dir/${prefix}_1.fastq.gz\" \"$md51\"\n        fetch_verified \"$fq2\" \"$fastq_dir/${prefix}_2.fastq.gz\" \"$md52\"\n    fi\ndone\n'"
+          ],
+          [
+            "sra_fastq_ftp_sra_ERR1160846",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n gzip-wget-b1d0365a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; set -eu\ntsv=\"results/ngs/metadata/ERR1160846.runinfo_owned.tsv\"\nfastq_dir=\"results/ngs/fastq\"\nmd5_dir=\"$fastq_dir/md5\"\nname_map=\"results/ngs/metadata/sample_names.tsv\"\nmkdir -p \"$fastq_dir\" \"$md5_dir\"\n\nsource scripts/sample_name_prefix.sh\n\n# Resolve column indices from the header (default ENA metadata fields)\nheader=$(head -n 1 \"$tsv\")\nsource scripts/runinfo_columns.sh\nc_id=$(col_of id)\nc_run=$(col_of run_accession)\nc_fq1=$(col_of fastq_1)\nc_fq2=$(col_of fastq_2)\nc_md51=$(col_of md5_1)\nc_md52=$(col_of md5_2)\nc_se=$(col_of single_end)\n\n# One row per run: download each FastQ file and verify its md5sum\ntail -n +2 \"$tsv\" | while read -r line; do\n    run_id=$(field_of \"$line\" \"$c_id\")\n    run=$(field_of \"$line\" \"$c_run\")\n    fq1=$(field_of \"$line\" \"$c_fq1\")\n    md51=$(field_of \"$line\" \"$c_md51\")\n    if [ -z \"$fq1\" ]; then\n        echo \"WARNING: no FTP link for ${run_id}; handled by the per-run sra-tools fallback (sra_prefetch_fallback) when sra_tools_fallback = true, skipping here\" >&2\n        continue\n    fi\n    prefix=$(sample_name_prefix \"$run\" \"$run_id\" \"$name_map\")\n    # Download only when the file is absent or fails its md5 (idempotent\n    # re-runs; live: wget -c appended corrupt proxy data to a complete\n    # staged file and the subsequent md5 check failed).\n    fetch_verified() {\n        url=\"$1\"\n        out=\"$2\"\n        expected=\"$3\"\n        base=$(basename \"$out\")\n        if [ -f \"$out\" ] && printf '\\''%s  %s\n'\\'' \"$expected\" \"$base\" | (cd \"$fastq_dir\" && md5sum -c - > /dev/null 2>&1); then\n            return 0\n        fi\n        wget -t 5 -nv -w 5 --random-wait -c -T 60 -O \"$out\" \"$url\" || exit 1\n        printf '\\''%s  %s\n'\\'' \"$expected\" \"$base\" > \"$md5_dir/${base}.md5\"\n        (cd \"$fastq_dir\" && md5sum -c \"md5/${base}.md5\") || exit 1\n    }\n    se=$(field_of \"$line\" \"$c_se\")\n    if [ \"$se\" = \"true\" ]; then\n        fetch_verified \"$fq1\" \"$fastq_dir/${prefix}.fastq.gz\" \"$md51\"\n    else\n        fq2=$(field_of \"$line\" \"$c_fq2\")\n        md52=$(field_of \"$line\" \"$c_md52\")\n        fetch_verified \"$fq1\" \"$fastq_dir/${prefix}_1.fastq.gz\" \"$md51\"\n        fetch_verified \"$fq2\" \"$fastq_dir/${prefix}_2.fastq.gz\" \"$md52\"\n    fi\ndone\n'"
+          ],
+          [
+            "sra_fastq_ftp_sra_SRR9984183",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n gzip-wget-b1d0365a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; set -eu\ntsv=\"results/ngs/metadata/SRR9984183.runinfo_owned.tsv\"\nfastq_dir=\"results/ngs/fastq\"\nmd5_dir=\"$fastq_dir/md5\"\nname_map=\"results/ngs/metadata/sample_names.tsv\"\nmkdir -p \"$fastq_dir\" \"$md5_dir\"\n\nsource scripts/sample_name_prefix.sh\n\n# Resolve column indices from the header (default ENA metadata fields)\nheader=$(head -n 1 \"$tsv\")\nsource scripts/runinfo_columns.sh\nc_id=$(col_of id)\nc_run=$(col_of run_accession)\nc_fq1=$(col_of fastq_1)\nc_fq2=$(col_of fastq_2)\nc_md51=$(col_of md5_1)\nc_md52=$(col_of md5_2)\nc_se=$(col_of single_end)\n\n# One row per run: download each FastQ file and verify its md5sum\ntail -n +2 \"$tsv\" | while read -r line; do\n    run_id=$(field_of \"$line\" \"$c_id\")\n    run=$(field_of \"$line\" \"$c_run\")\n    fq1=$(field_of \"$line\" \"$c_fq1\")\n    md51=$(field_of \"$line\" \"$c_md51\")\n    if [ -z \"$fq1\" ]; then\n        echo \"WARNING: no FTP link for ${run_id}; handled by the per-run sra-tools fallback (sra_prefetch_fallback) when sra_tools_fallback = true, skipping here\" >&2\n        continue\n    fi\n    prefix=$(sample_name_prefix \"$run\" \"$run_id\" \"$name_map\")\n    # Download only when the file is absent or fails its md5 (idempotent\n    # re-runs; live: wget -c appended corrupt proxy data to a complete\n    # staged file and the subsequent md5 check failed).\n    fetch_verified() {\n        url=\"$1\"\n        out=\"$2\"\n        expected=\"$3\"\n        base=$(basename \"$out\")\n        if [ -f \"$out\" ] && printf '\\''%s  %s\n'\\'' \"$expected\" \"$base\" | (cd \"$fastq_dir\" && md5sum -c - > /dev/null 2>&1); then\n            return 0\n        fi\n        wget -t 5 -nv -w 5 --random-wait -c -T 60 -O \"$out\" \"$url\" || exit 1\n        printf '\\''%s  %s\n'\\'' \"$expected\" \"$base\" > \"$md5_dir/${base}.md5\"\n        (cd \"$fastq_dir\" && md5sum -c \"md5/${base}.md5\") || exit 1\n    }\n    se=$(field_of \"$line\" \"$c_se\")\n    if [ \"$se\" = \"true\" ]; then\n        fetch_verified \"$fq1\" \"$fastq_dir/${prefix}.fastq.gz\" \"$md51\"\n    else\n        fq2=$(field_of \"$line\" \"$c_fq2\")\n        md52=$(field_of \"$line\" \"$c_md52\")\n        fetch_verified \"$fq1\" \"$fastq_dir/${prefix}_1.fastq.gz\" \"$md51\"\n        fetch_verified \"$fq2\" \"$fastq_dir/${prefix}_2.fastq.gz\" \"$md52\"\n    fi\ndone\n'"
+          ],
+          [
+            "sra_prefetch_fallback_sra_DRR028935",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-curl-f72338a9 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_prefetch_runs.sh --fallback \"results/ngs/metadata/DRR028935.runinfo_owned.tsv\" \"results/ngs/sra/DRR028935\" \"\"'"
+          ],
+          [
+            "sra_prefetch_fallback_sra_ERR1160846",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-curl-f72338a9 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_prefetch_runs.sh --fallback \"results/ngs/metadata/ERR1160846.runinfo_owned.tsv\" \"results/ngs/sra/ERR1160846\" \"\"'"
+          ],
+          [
+            "sra_prefetch_fallback_sra_SRR9984183",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-curl-f72338a9 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_prefetch_runs.sh --fallback \"results/ngs/metadata/SRR9984183.runinfo_owned.tsv\" \"results/ngs/sra/SRR9984183\" \"\"'"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_DRR028935",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-pigz-2b26fe9c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_fastq_sratools_runs.sh --fallback \"results/ngs/metadata/DRR028935.runinfo_owned.tsv\" \"results/ngs/sra/DRR028935\" \"results/ngs/fastq\" \"\" \"results/ngs/metadata/sample_names.tsv\"'"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_ERR1160846",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-pigz-2b26fe9c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_fastq_sratools_runs.sh --fallback \"results/ngs/metadata/ERR1160846.runinfo_owned.tsv\" \"results/ngs/sra/ERR1160846\" \"results/ngs/fastq\" \"\" \"results/ngs/metadata/sample_names.tsv\"'"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_SRR9984183",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-pigz-2b26fe9c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_fastq_sratools_runs.sh --fallback \"results/ngs/metadata/SRR9984183.runinfo_owned.tsv\" \"results/ngs/sra/SRR9984183\" \"results/ngs/fastq\" \"\" \"results/ngs/metadata/sample_names.tsv\"'"
+          ],
+          [
+            "sra_fastq_fastqdl",
+            "set -eu\ntsv=\"{input}\"\nfastq_dir=\"{config.out_dir}/ngs/fastq\"\nmeta_dir=\"{config.out_dir}/ngs/metadata\"\nmkdir -p \"$fastq_dir\" \"$meta_dir\"\n# fastq-dl runs from a per-run temp dir, so resolve the move targets before\n# the subshell changes directory (out_dir may be relative to the workdir).\ncase \"$fastq_dir\" in\n    /*) ;;\n    *) fastq_dir=\"$PWD/$fastq_dir\" ;;\nesac\ncase \"$meta_dir\" in\n    /*) ;;\n    *) meta_dir=\"$PWD/$meta_dir\" ;;\nesac\n\n# Resolve column indices from the header (default ENA metadata fields)\nheader=$(head -n 1 \"$tsv\")\nsource scripts/runinfo_columns.sh\nc_id=$(col_of id)\nc_run=$(col_of run_accession)\nc_fq1=$(col_of fastq_1)\nc_fasp=$(col_of fastq_aspera)\n\n# One row per run: runs without both download links are triaged to the\n# sratools fallback rules (upstream branch), everything else goes to fastq-dl\ntail -n +2 \"$tsv\" | while read -r line; do\n    run_id=$(field_of \"$line\" \"$c_id\")\n    run=$(field_of \"$line\" \"$c_run\")\n    fq1=$(field_of \"$line\" \"$c_fq1\")\n    fasp=$(field_of \"$line\" \"$c_fasp\")\n    if [ -z \"$fq1\" ] && [ -z \"$fasp\" ]; then\n        echo \"WARNING: no FTP/fasp link for ${run_id}; handled by the per-run sratools fallback (sra_prefetch_fallback + sra_fastq_sratools_fallback), skipping here\" >&2\n        continue\n    fi\n    if [ -z \"$run\" ]; then\n        echo \"WARNING: no run accession for ${run_id}; skipping\" >&2\n        continue\n    fi\n    d=\".fdl_{sample}_${run}\"\n    # A failed attempt may leave a partial temp dir behind; start clean so\n    # engine retries cannot mix stale files into the output.\n    rm -rf \"$d\"\n    mkdir -p \"$d\"\n    (\n        cd \"$d\"\n        # Upstream FASTQDL script block with ext.args = --extra_fastqdl_args\n        fastq-dl \\\n            {config.extra_fastqdl_args} \\\n            --prefix ${run_id} \\\n            --accession ${run} \\\n            --cpus 2 \\\n            --outdir .\n        mv ./*.fastq.gz \"$fastq_dir/\"\n        mv ${run_id}-run-info.tsv \"$meta_dir/\"\n        if [ -f ${run_id}-run-mergers.tsv ]; then\n            mv ${run_id}-run-mergers.tsv \"$meta_dir/\"\n        fi\n    )\n    rm -rf \"$d\"\ndone\n (declared template — no execution record)"
+          ],
+          [
+            "sra_prefetch_fallback_sra_DRR028935",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-curl-f72338a9 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_prefetch_runs.sh --fallback \"results/ngs/metadata/DRR028935.runinfo_owned.tsv\" \"results/ngs/sra/DRR028935\" \"\"'"
+          ],
+          [
+            "sra_prefetch_fallback_sra_ERR1160846",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-curl-f72338a9 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_prefetch_runs.sh --fallback \"results/ngs/metadata/ERR1160846.runinfo_owned.tsv\" \"results/ngs/sra/ERR1160846\" \"\"'"
+          ],
+          [
+            "sra_prefetch_fallback_sra_SRR9984183",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-curl-f72338a9 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_prefetch_runs.sh --fallback \"results/ngs/metadata/SRR9984183.runinfo_owned.tsv\" \"results/ngs/sra/SRR9984183\" \"\"'"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_DRR028935",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-pigz-2b26fe9c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_fastq_sratools_runs.sh --fallback \"results/ngs/metadata/DRR028935.runinfo_owned.tsv\" \"results/ngs/sra/DRR028935\" \"results/ngs/fastq\" \"\" \"results/ngs/metadata/sample_names.tsv\"'"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_ERR1160846",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-pigz-2b26fe9c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_fastq_sratools_runs.sh --fallback \"results/ngs/metadata/ERR1160846.runinfo_owned.tsv\" \"results/ngs/sra/ERR1160846\" \"results/ngs/fastq\" \"\" \"results/ngs/metadata/sample_names.tsv\"'"
+          ],
+          [
+            "sra_fastq_sratools_fallback_sra_SRR9984183",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n sra-tools-pigz-2b26fe9c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; bash scripts/sra_fastq_sratools_runs.sh --fallback \"results/ngs/metadata/SRR9984183.runinfo_owned.tsv\" \"results/ngs/sra/SRR9984183\" \"results/ngs/fastq\" \"\" \"results/ngs/metadata/sample_names.tsv\"'"
+          ],
+          [
+            "sra_prefetch_dbgap",
+            "bash scripts/sra_prefetch_runs.sh \"{input}\" \"{config.out_dir}/ngs/sra/{sample}\" \"{config.dbgap_key}\" (declared template — no execution record)"
+          ],
+          [
+            "sra_fastq_sratools_dbgap",
+            "bash scripts/sra_fastq_sratools_runs.sh \"{input}\" \"{config.out_dir}/ngs/sra/{sample}\" \"{config.out_dir}/ngs/fastq\" \"{config.dbgap_key}\" \"{config.out_dir}/ngs/metadata/sample_names.tsv\" (declared template — no execution record)"
+          ],
+          [
+            "sra_fastq_aspera",
+            "set -eu\n\n# Upstream ASPERA_CLI 2.0.0 script header: the 4.28.0 package does not ship\n# ascp; download it at runtime (idempotent) and locate the binary. The RSA\n# bypass key is installed next to ascp in the SDK directory.\n# Conda activation exports GEM_HOME=<env>/share/rubygems; keep it, and if\n# invoked unactivated point at the prefix's gem dir (upstream image fallback).\nif [ -z \"${GEM_HOME:-}\" ]; then\n    export GEM_HOME=\"${CONDA_PREFIX:-/usr/local}/share/rubygems\"\nfi\nif [ ! -w \"${HOME:-/}\" ]; then\n    export HOME=$(mktemp -d)\nfi\nif [ ! -d \"${HOME}/.aspera/sdk\" ]; then\n    ascli conf ascp install 1>&2\nfi\nASCP=$(find \"${HOME}/.aspera/sdk\" -name ascp -type f -print -quit)\n[ -n \"$ASCP\" ] || { echo \"ascp not found under ${HOME}/.aspera/sdk\" >&2; exit 1; }\nBYPASS_KEY=\"$(dirname \"$ASCP\")/aspera_bypass_rsa.pem\"\n[ -f \"$BYPASS_KEY\" ] || { echo \"Bypass key not found: $BYPASS_KEY\" >&2; exit 1; }\n\ntsv=\"{input}\"\nfastq_dir=\"{config.out_dir}/ngs/fastq\"\nmd5_dir=\"$fastq_dir/md5\"\nname_map=\"{config.out_dir}/ngs/metadata/sample_names.tsv\"\nmkdir -p \"$fastq_dir\" \"$md5_dir\"\n\nsource scripts/sample_name_prefix.sh\n\n# Resolve column indices from the header (default ENA metadata fields;\n# fastq_aspera is part of the upstream default field list)\nheader=$(head -n 1 \"$tsv\")\nsource scripts/runinfo_columns.sh\nc_id=$(col_of id)\nc_run=$(col_of run_accession)\nc_fasp=$(col_of fastq_aspera)\nc_md51=$(col_of md5_1)\nc_md52=$(col_of md5_2)\nc_se=$(col_of single_end)\n\n# One row per run: download each FastQ file over fasp and verify its md5sum\ntail -n +2 \"$tsv\" | while read -r line; do\n    run_id=$(field_of \"$line\" \"$c_id\")\n    run=$(field_of \"$line\" \"$c_run\")\n    fasp=$(field_of \"$line\" \"$c_fasp\")\n    md51=$(field_of \"$line\" \"$c_md51\")\n    if [ -z \"$fasp\" ]; then\n        echo \"WARNING: no fasp link for ${run_id}; upstream routes this run to the ftp/sra-tools branches per run — ported as sra_fastq_ftp_aspera_fallback + sra_prefetch_fallback when sra_tools_fallback = true, skipping here\" >&2\n        continue\n    fi\n    prefix=$(sample_name_prefix \"$run\" \"$run_id\" \"$name_map\")\n    # Download only when the file is absent or fails its md5 (idempotent\n    # re-runs, same pattern as the ftp branch)\n    fetch_verified() {\n        url=\"$1\"\n        out=\"$2\"\n        expected=\"$3\"\n        base=$(basename \"$out\")\n        if [ -f \"$out\" ] && printf '%s  %s\\n' \"$expected\" \"$base\" | (cd \"$fastq_dir\" && md5sum -c - > /dev/null 2>&1); then\n            return 0\n        fi\n        rm -f \"$out\"\n        # Upstream invokes the runtime-installed client with the RSA bypass\n        # key (upstream script: `\"$ASCP\" ${args} -i \"$BYPASS_KEY\" ...`)\n        \"$ASCP\" -QT -l 300m -P33001 -i \"$BYPASS_KEY\" \"era-fasp@$url\" \"$out\" || exit 1\n        printf '%s  %s\\n' \"$expected\" \"$base\" > \"$md5_dir/${base}.md5\"\n        (cd \"$fastq_dir\" && md5sum -c \"md5/${base}.md5\") || exit 1\n    }\n    fasp1=$(field_of \"$line\" \"$c_fasp\" | cut -d';' -f1)\n    fasp2=$(field_of \"$line\" \"$c_fasp\" | cut -d';' -f2)\n    se=$(field_of \"$line\" \"$c_se\")\n    if [ \"$se\" = \"true\" ]; then\n        fetch_verified \"$fasp1\" \"$fastq_dir/${prefix}.fastq.gz\" \"$md51\"\n    else\n        md52=$(field_of \"$line\" \"$c_md52\")\n        fetch_verified \"$fasp1\" \"$fastq_dir/${prefix}_1.fastq.gz\" \"$md51\"\n        fetch_verified \"$fasp2\" \"$fastq_dir/${prefix}_2.fastq.gz\" \"$md52\"\n    fi\ndone\n (declared template — no execution record)"
+          ],
+          [
+            "sra_fastq_ftp_aspera_fallback",
+            "bash scripts/sra_fastq_ftp_aspera_runs.sh \"{input}\" \"{config.out_dir}\" \"{config.out_dir}/ngs/metadata/sample_names.tsv\" (declared template — no execution record)"
+          ],
+          [
+            "sra_to_samplesheet_sra_DRR028935",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/samplesheet'\\''\npython scripts/sra_to_samplesheet.py \"results/ngs/metadata/DRR028935.runinfo_owned.tsv\" \"results/ngs/samplesheet/DRR028935.samplesheet.csv\" \"results/ngs/samplesheet/DRR028935.mappings.csv\" \"results\" \"\" \"auto\" \"experiment_accession,run_accession,sample_accession,experiment_alias,run_alias,sample_alias,experiment_title,sample_title,sample_description\" \"ftp\" \"results/ngs/metadata/sample_names.tsv\" \"false\"'"
+          ],
+          [
+            "sra_to_samplesheet_sra_ERR1160846",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/samplesheet'\\''\npython scripts/sra_to_samplesheet.py \"results/ngs/metadata/ERR1160846.runinfo_owned.tsv\" \"results/ngs/samplesheet/ERR1160846.samplesheet.csv\" \"results/ngs/samplesheet/ERR1160846.mappings.csv\" \"results\" \"\" \"auto\" \"experiment_accession,run_accession,sample_accession,experiment_alias,run_alias,sample_alias,experiment_title,sample_title,sample_description\" \"ftp\" \"results/ngs/metadata/sample_names.tsv\" \"false\"'"
+          ],
+          [
+            "sra_to_samplesheet_sra_SRR9984183",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/samplesheet'\\''\npython scripts/sra_to_samplesheet.py \"results/ngs/metadata/SRR9984183.runinfo_owned.tsv\" \"results/ngs/samplesheet/SRR9984183.samplesheet.csv\" \"results/ngs/samplesheet/SRR9984183.mappings.csv\" \"results\" \"\" \"auto\" \"experiment_accession,run_accession,sample_accession,experiment_alias,run_alias,sample_alias,experiment_title,sample_title,sample_description\" \"ftp\" \"results/ngs/metadata/sample_names.tsv\" \"false\"'"
+          ],
+          [
+            "combine_samplesheets",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n coreutils-9455fbf5 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/samplesheet'\\''\nset -euo pipefail\nout=results/ngs/samplesheet/samplesheet.csv\nmkdir -p results/ngs/samplesheet\nids=$(cat \".fetchngs/sra_ids.txt\")\nfiles=\"\"\nfor id in $ids; do\n    f=\"results/ngs/samplesheet/$id.samplesheet.csv\"\n    [ -f \"$f\" ] || { echo \"ERROR: expected per-id samplesheet $f was not produced\" >&2; exit 1; }\n    # A fully shadowed id (overlapping accession) has no rows and writes an\n    # empty file; skip it so its header cannot leak into the aggregate.\n    [ -s \"$f\" ] || continue\n    files=\"$files $f\"\ndone\n[ -n \"$files\" ] || { echo \"ERROR: no non-empty per-id samplesheets\" >&2; exit 1; }\nfiles=$(echo $files | tr '\\'' '\\'' '\\''\\n'\\'' | sort)\n# Upstream CHANNEL_SRA_CREATE_CSV: collectFile(newLine: true,\n# keepHeader: true, sort: true) — the header is kept once and the value\n# rows are sorted lexicographically (Groovy natural String order = byte\n# order; the per-id files all carry the identical header, so sorting the\n# collected \"header\\nvalues\" strings reduces to sorting the value rows).\nhead -n 1 $(echo \"$files\" | head -n 1) > \"$out\"\nfor f in $files; do\n    tail -n +2 \"$f\"\ndone | LC_ALL=C sort >> \"$out\"\n'"
+          ],
+          [
+            "combine_mappings",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n coreutils-9455fbf5 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/samplesheet'\\''\nset -euo pipefail\nout=results/ngs/samplesheet/id_mappings.csv\nmkdir -p results/ngs/samplesheet\nids=$(cat \".fetchngs/sra_ids.txt\")\nfiles=\"\"\nfor id in $ids; do\n    f=\"results/ngs/samplesheet/$id.mappings.csv\"\n    [ -f \"$f\" ] || { echo \"ERROR: expected per-id mappings file $f was not produced\" >&2; exit 1; }\n    [ -s \"$f\" ] || continue\n    files=\"$files $f\"\ndone\n[ -n \"$files\" ] || { echo \"ERROR: no non-empty per-id mappings files\" >&2; exit 1; }\nfiles=$(echo $files | tr '\\'' '\\'' '\\''\\n'\\'' | sort)\n# Upstream CHANNEL_SRA_CREATE_CSV: collectFile(newLine: true,\n# keepHeader: true, sort: true) — header kept once, value rows sorted\n# lexicographically (see the combine_samplesheets note).\nhead -n 1 $(echo \"$files\" | head -n 1) > \"$out\"\nfor f in $files; do\n    tail -n +2 \"$f\"\ndone | LC_ALL=C sort >> \"$out\"\n'"
+          ],
+          [
+            "multiqc_mappings_config",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n python39-4bc8b636 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ngs/samplesheet'\\''\npython scripts/multiqc_mappings_config.py \"results/ngs/samplesheet/id_mappings.csv\" results/ngs/samplesheet/multiqc_config.yml'"
+          ],
+          [
+            "pride_files_metadata_pride_PXD000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n pridepy-5f90faf2 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/proteomics/metadata'\\''\nset -eu\npridepy stream-files-metadata \\\n    -a \"PXD000001\" \\\n    -o \"results/proteomics/metadata/PXD000001.files.json\"\n\n# pridepy exits 0 even when the request fails, so fail explicitly on an empty file\n[ -s \"results/proteomics/metadata/PXD000001.files.json\" ] || { echo \"ERROR: No file metadata returned for PXD000001\" >&2; exit 1; }\n'"
+          ],
+          [
+            "pride_download_pride_PXD000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs' && conda run --no-capture-output -n pridepy-5f90faf2 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; set -eu\njson=\"results/proteomics/metadata/PXD000001.files.json\"\nfiles_dir=\"results/proteomics/files/PXD000001\"\nlist=\".pride_PXD000001.files.txt\"\n\npython scripts/pride_files_to_download.py \"$json\" \"OTHER\" > \"$list\"\n\nif [ -s \"$list\" ]; then\n    mkdir -p \"$files_dir\"\n    while IFS= read -r file; do\n        [ -n \"$file\" ] || continue\n        # Upstream PRIDEPY_DOWNLOADFILE: ext.args = '\\''-p ftp'\\''\n        pridepy download-file-by-name \\\n            -a \"PXD000001\" \\\n            -f \"$file\" \\\n            -o \"$files_dir\" \\\n            -p ftp\n        # pridepy exits 0 even when the download fails, so fail explicitly\n        [ -s \"$files_dir/$file\" ] || { echo \"ERROR: Downloaded file $file is empty\" >&2; exit 1; }\n    done < \"$list\"\nfi\nrm -f \"$list\"\n'"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "check_ids",
+                "test/fixtures/ids.txt",
+                "42 B",
+                "2026-12-13T13:57:01Z"
+              ],
+              [
+                "combine_mappings",
+                ".fetchngs/sra_ids.txt",
+                "32 B",
+                "2026-12-19T18:00:08Z"
+              ],
+              [
+                "combine_samplesheets",
+                ".fetchngs/sra_ids.txt",
+                "32 B",
+                "2026-12-19T18:00:08Z"
+              ],
+              [
+                "multiqc_mappings_config",
+                ".fetchngs/sra_ids.txt",
+                "32 B",
+                "2026-12-19T18:00:08Z"
+              ],
+              [
+                "pride_download_pride_PXD000001",
+                "results/proteomics/metadata/PXD000001.files.json",
+                "10.1 KiB",
+                "2026-12-19T18:01:09Z"
+              ],
+              [
+                "sra_apply_ownership_sra_DRR028935",
+                ".fetchngs/run_owner.tsv",
+                "91 B",
+                "2026-12-19T18:23:38Z"
+              ],
+              [
+                "sra_apply_ownership_sra_DRR028935",
+                "results/ngs/metadata/DRR028935.runinfo_ftp.tsv",
+                "1.7 KiB",
+                "2026-12-19T18:22:08Z"
+              ],
+              [
+                "sra_apply_ownership_sra_ERR1160846",
+                ".fetchngs/run_owner.tsv",
+                "91 B",
+                "2026-12-19T18:23:38Z"
+              ],
+              [
+                "sra_apply_ownership_sra_ERR1160846",
+                "results/ngs/metadata/ERR1160846.runinfo_ftp.tsv",
+                "1.3 KiB",
+                "2026-12-19T18:22:38Z"
+              ],
+              [
+                "sra_apply_ownership_sra_SRR9984183",
+                ".fetchngs/run_owner.tsv",
+                "91 B",
+                "2026-12-19T18:23:38Z"
+              ],
+              [
+                "sra_apply_ownership_sra_SRR9984183",
+                "results/ngs/metadata/SRR9984183.runinfo_ftp.tsv",
+                "1.5 KiB",
+                "2026-12-19T18:23:08Z"
+              ],
+              [
+                "sra_fastq_ftp_sra_DRR028935",
+                "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
+                "1.7 KiB",
+                "2026-12-19T18:24:08Z"
+              ],
+              [
+                "sra_fastq_ftp_sra_ERR1160846",
+                "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
+                "1.3 KiB",
+                "2026-12-19T18:24:38Z"
+              ],
+              [
+                "sra_fastq_ftp_sra_SRR9984183",
+                "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
+                "1.5 KiB",
+                "2026-12-19T18:25:08Z"
+              ],
+              [
+                "sra_fastq_sratools_fallback_sra_DRR028935",
+                "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
+                "1.7 KiB",
+                "2026-12-19T18:24:08Z"
+              ],
+              [
+                "sra_fastq_sratools_fallback_sra_ERR1160846",
+                "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
+                "1.3 KiB",
+                "2026-12-19T18:24:38Z"
+              ],
+              [
+                "sra_fastq_sratools_fallback_sra_SRR9984183",
+                "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
+                "1.5 KiB",
+                "2026-12-19T18:25:08Z"
+              ],
+              [
+                "sra_prefetch_fallback_sra_DRR028935",
+                "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
+                "1.7 KiB",
+                "2026-12-19T18:24:08Z"
+              ],
+              [
+                "sra_prefetch_fallback_sra_ERR1160846",
+                "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
+                "1.3 KiB",
+                "2026-12-19T18:24:38Z"
+              ],
+              [
+                "sra_prefetch_fallback_sra_SRR9984183",
+                "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
+                "1.5 KiB",
+                "2026-12-19T18:25:08Z"
+              ],
+              [
+                "sra_run_ownership",
+                ".fetchngs/sra_ids.txt",
+                "32 B",
+                "2026-12-19T18:00:08Z"
+              ],
+              [
+                "sra_runinfo_to_ftp_sra_DRR028935",
+                "results/ngs/metadata/DRR028935.runinfo.tsv",
+                "1.4 KiB",
+                "2026-12-19T18:01:45Z"
+              ],
+              [
+                "sra_runinfo_to_ftp_sra_ERR1160846",
+                "results/ngs/metadata/ERR1160846.runinfo.tsv",
+                "1.2 KiB",
+                "2026-12-19T18:02:17Z"
+              ],
+              [
+                "sra_runinfo_to_ftp_sra_SRR9984183",
+                "results/ngs/metadata/SRR9984183.runinfo.tsv",
+                "1.3 KiB",
+                "2026-12-19T18:02:44Z"
+              ],
+              [
+                "sra_to_samplesheet_sra_DRR028935",
+                "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
+                "1.7 KiB",
+                "2026-12-19T18:24:08Z"
+              ],
+              [
+                "sra_to_samplesheet_sra_ERR1160846",
+                "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
+                "1.3 KiB",
+                "2026-12-19T18:24:38Z"
+              ],
+              [
+                "sra_to_samplesheet_sra_SRR9984183",
+                "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
+                "1.5 KiB",
+                "2026-12-19T18:25:08Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (22 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "DRR028935",
+          "ERR1160846",
+          "PXD000001",
+          "SRR9984183"
+        ],
+        "rows": [
+          [
+            "check_ids",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "combine_mappings",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "combine_samplesheets",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "multiqc_mappings_config",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "pride_download",
+            "-",
+            "-",
+            "success",
+            "-"
+          ],
+          [
+            "pride_files_metadata",
+            "-",
+            "-",
+            "success",
+            "-"
+          ],
+          [
+            "sra_apply_ownership",
+            "success",
+            "success",
+            "-",
+            "success"
+          ],
+          [
+            "sra_fastq_aspera",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_fastq_fastqdl",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_fastq_ftp",
+            "success",
+            "success",
+            "-",
+            "success"
+          ],
+          [
+            "sra_fastq_ftp_aspera_fallback",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_fastq_sratools",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_fastq_sratools_dbgap",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_fastq_sratools_fallback",
+            "success",
+            "success",
+            "-",
+            "success"
+          ],
+          [
+            "sra_ids_to_runinfo",
+            "success",
+            "success",
+            "-",
+            "success"
+          ],
+          [
+            "sra_prefetch",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_prefetch_dbgap",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_prefetch_fallback",
+            "success",
+            "success",
+            "-",
+            "success"
+          ],
+          [
+            "sra_run_ownership",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_runinfo_to_ftp",
+            "success",
+            "success",
+            "-",
+            "success"
+          ],
+          [
+            "sra_sample_names",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_to_samplesheet",
+            "success",
+            "success",
+            "-",
+            "success"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:ef0b699e19a5bb1683979277b70594e1715a3bbd16e155331cf3e78c37688543"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "00b52bb033852d9ba98b6a34cb56eb5970681a8d"
+          ],
+          [
+            "Env lock check_ids",
+            "conda|sha256:546166581ba958ee4afa474e21ba85e6db73fbbbdd0207b61d421bdc6b1654cf"
+          ],
+          [
+            "Env lock combine_mappings",
+            "conda|sha256:95757697e54db9aa176232450f85590426cda56cd0f7bfabcde883555b6d06fa"
+          ],
+          [
+            "Env lock combine_samplesheets",
+            "conda|sha256:95757697e54db9aa176232450f85590426cda56cd0f7bfabcde883555b6d06fa"
+          ],
+          [
+            "Env lock multiqc_mappings_config",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock pride_download_pride_PXD000001",
+            "conda|sha256:81ffad41af0bea7702552cb22cf7b8d9cedc5cd8f2b5fd47e725ea510daa90b6"
+          ],
+          [
+            "Env lock pride_files_metadata_pride_PXD000001",
+            "conda|sha256:81ffad41af0bea7702552cb22cf7b8d9cedc5cd8f2b5fd47e725ea510daa90b6"
+          ],
+          [
+            "Env lock sra_apply_ownership_sra_DRR028935",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock sra_apply_ownership_sra_ERR1160846",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock sra_apply_ownership_sra_SRR9984183",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock sra_fastq_ftp_sra_DRR028935",
+            "conda|sha256:2a1dcd65305f1e5a94410d8bca5e808fa26b57b207727ffb3c40e41f9edf5b98"
+          ],
+          [
+            "Env lock sra_fastq_ftp_sra_ERR1160846",
+            "conda|sha256:2a1dcd65305f1e5a94410d8bca5e808fa26b57b207727ffb3c40e41f9edf5b98"
+          ],
+          [
+            "Env lock sra_fastq_ftp_sra_SRR9984183",
+            "conda|sha256:2a1dcd65305f1e5a94410d8bca5e808fa26b57b207727ffb3c40e41f9edf5b98"
+          ],
+          [
+            "Env lock sra_fastq_sratools_fallback_sra_DRR028935",
+            "conda|sha256:3b4c1be60eaeaece0fe873240b7b48a02ca5a99c00a89889e1338954219298a0"
+          ],
+          [
+            "Env lock sra_fastq_sratools_fallback_sra_ERR1160846",
+            "conda|sha256:3b4c1be60eaeaece0fe873240b7b48a02ca5a99c00a89889e1338954219298a0"
+          ],
+          [
+            "Env lock sra_fastq_sratools_fallback_sra_SRR9984183",
+            "conda|sha256:3b4c1be60eaeaece0fe873240b7b48a02ca5a99c00a89889e1338954219298a0"
+          ],
+          [
+            "Env lock sra_ids_to_runinfo_sra_DRR028935",
+            "conda|sha256:546166581ba958ee4afa474e21ba85e6db73fbbbdd0207b61d421bdc6b1654cf"
+          ],
+          [
+            "Env lock sra_ids_to_runinfo_sra_ERR1160846",
+            "conda|sha256:546166581ba958ee4afa474e21ba85e6db73fbbbdd0207b61d421bdc6b1654cf"
+          ],
+          [
+            "Env lock sra_ids_to_runinfo_sra_SRR9984183",
+            "conda|sha256:546166581ba958ee4afa474e21ba85e6db73fbbbdd0207b61d421bdc6b1654cf"
+          ],
+          [
+            "Env lock sra_prefetch_fallback_sra_DRR028935",
+            "conda|sha256:45be4df0f2551d0c72179b51476b8ed3f36d5bbe3b1daeb20b205ab789bfd04c"
+          ],
+          [
+            "Env lock sra_prefetch_fallback_sra_ERR1160846",
+            "conda|sha256:45be4df0f2551d0c72179b51476b8ed3f36d5bbe3b1daeb20b205ab789bfd04c"
+          ],
+          [
+            "Env lock sra_prefetch_fallback_sra_SRR9984183",
+            "conda|sha256:45be4df0f2551d0c72179b51476b8ed3f36d5bbe3b1daeb20b205ab789bfd04c"
+          ],
+          [
+            "Env lock sra_run_ownership",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock sra_runinfo_to_ftp_sra_DRR028935",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock sra_runinfo_to_ftp_sra_ERR1160846",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock sra_runinfo_to_ftp_sra_SRR9984183",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock sra_sample_names",
+            "conda|sha256:546166581ba958ee4afa474e21ba85e6db73fbbbdd0207b61d421bdc6b1654cf"
+          ],
+          [
+            "Env lock sra_to_samplesheet_sra_DRR028935",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock sra_to_samplesheet_sra_ERR1160846",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Env lock sra_to_samplesheet_sra_SRR9984183",
+            "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "check_ids",
+            "shell",
+            "1",
+            "3",
+            "conda",
+            "t=1 m=1G"
+          ],
+          [
+            "sra_ids_to_runinfo",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "sra_runinfo_to_ftp",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "sra_run_ownership",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=100M"
+          ],
+          [
+            "sra_apply_ownership",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=100M"
+          ],
+          [
+            "sra_sample_names",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "sra_fastq_ftp",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=1 m=1G"
+          ],
+          [
+            "sra_prefetch",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=1 m=2G"
+          ],
+          [
+            "sra_fastq_sratools",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=2 m=8G"
+          ],
+          [
+            "sra_fastq_fastqdl",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "sra_prefetch_fallback",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=1 m=2G"
+          ],
+          [
+            "sra_fastq_sratools_fallback",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=2 m=8G"
+          ],
+          [
+            "sra_prefetch_dbgap",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=1 m=2G"
+          ],
+          [
+            "sra_fastq_sratools_dbgap",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=2 m=8G"
+          ],
+          [
+            "sra_fastq_aspera",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=1 m=4G"
+          ],
+          [
+            "sra_fastq_ftp_aspera_fallback",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "sra_to_samplesheet",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=100M"
+          ],
+          [
+            "combine_samplesheets",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=1G"
+          ],
+          [
+            "combine_mappings",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=1G"
+          ],
+          [
+            "multiqc_mappings_config",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "pride_files_metadata",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "pride_download",
+            "shell",
+            "1",
+            "0",
+            "conda",
+            "t=1 m=6G"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "check_ids",
+            "fetchngs:check_ids",
+            "conda",
+            "conda_file=envs/python313.yaml, conda_file_sha256=sha256:e050405b33991ba82b83f7cad34f53b9ab2f129f1edbfdf7fac25e7fd461b128, conda_env=python313",
+            "-"
+          ],
+          [
+            "sra_ids_to_runinfo",
+            "fetchngs:sra_ids_to_runinfo",
+            "conda",
+            "conda_file=envs/python313.yaml, conda_file_sha256=sha256:e050405b33991ba82b83f7cad34f53b9ab2f129f1edbfdf7fac25e7fd461b128, conda_env=python313",
+            "-"
+          ],
+          [
+            "sra_runinfo_to_ftp",
+            "fetchngs:sra_runinfo_to_ftp",
+            "conda",
+            "conda_file=envs/python39.yaml, conda_file_sha256=sha256:4bc8b6364f050724cf60c9e6b761a950df80f6d654b547dda87432c5ce989980, conda_env=python39",
+            "-"
+          ],
+          [
+            "sra_run_ownership",
+            "fetchngs:sra_run_ownership",
+            "conda",
+            "conda_file=envs/python39.yaml, conda_file_sha256=sha256:4bc8b6364f050724cf60c9e6b761a950df80f6d654b547dda87432c5ce989980, conda_env=python39",
+            "-"
+          ],
+          [
+            "sra_apply_ownership",
+            "fetchngs:sra_apply_ownership",
+            "conda",
+            "conda_file=envs/python39.yaml, conda_file_sha256=sha256:4bc8b6364f050724cf60c9e6b761a950df80f6d654b547dda87432c5ce989980, conda_env=python39",
+            "-"
+          ],
+          [
+            "sra_sample_names",
+            "fetchngs:sra_sample_names",
+            "conda",
+            "conda_file=envs/python313.yaml, conda_file_sha256=sha256:e050405b33991ba82b83f7cad34f53b9ab2f129f1edbfdf7fac25e7fd461b128, conda_env=python313",
+            "-"
+          ],
+          [
+            "sra_fastq_ftp",
+            "fetchngs:sra_fastq_ftp",
+            "conda",
+            "conda_file=envs/gzip-wget.yaml, conda_file_sha256=sha256:b1d0365a6effbb51780312e4a4535bac918465f5de4e25369146f0e5bd551d94, conda_env=gzip-wget",
+            "-"
+          ],
+          [
+            "sra_prefetch",
+            "fetchngs:sra_prefetch",
+            "conda",
+            "conda_file=envs/sra-tools-curl.yaml, conda_file_sha256=sha256:f72338a9e4d8afc8d3d76917ad06d9bc0c95d0e875317b80673fb1eaf48869c8, conda_env=sra-tools-curl",
+            "-"
+          ],
+          [
+            "sra_fastq_sratools",
+            "fetchngs:sra_fastq_sratools",
+            "conda",
+            "conda_file=envs/sra-tools-pigz.yaml, conda_file_sha256=sha256:2b26fe9c74043eca4dfac78b7c2d24fc23118c736a5f3a8b62c7dc6ed9017519, conda_env=sra-tools-pigz",
+            "-"
+          ],
+          [
+            "sra_fastq_fastqdl",
+            "fetchngs:sra_fastq_fastqdl",
+            "conda",
+            "conda_file=envs/fastq-dl.yaml, conda_file_sha256=sha256:6401195172b070173f34b2ec179e990bf6ba813dd472413b9d0ee0413bd17eab, conda_env=fastq-dl",
+            "-"
+          ],
+          [
+            "sra_prefetch_fallback",
+            "fetchngs:sra_prefetch_fallback",
+            "conda",
+            "conda_file=envs/sra-tools-curl.yaml, conda_file_sha256=sha256:f72338a9e4d8afc8d3d76917ad06d9bc0c95d0e875317b80673fb1eaf48869c8, conda_env=sra-tools-curl",
+            "-"
+          ],
+          [
+            "sra_fastq_sratools_fallback",
+            "fetchngs:sra_fastq_sratools_fallback",
+            "conda",
+            "conda_file=envs/sra-tools-pigz.yaml, conda_file_sha256=sha256:2b26fe9c74043eca4dfac78b7c2d24fc23118c736a5f3a8b62c7dc6ed9017519, conda_env=sra-tools-pigz",
+            "-"
+          ],
+          [
+            "sra_prefetch_dbgap",
+            "fetchngs:sra_prefetch_dbgap",
+            "conda",
+            "conda_file=envs/sra-tools-curl.yaml, conda_file_sha256=sha256:f72338a9e4d8afc8d3d76917ad06d9bc0c95d0e875317b80673fb1eaf48869c8, conda_env=sra-tools-curl",
+            "-"
+          ],
+          [
+            "sra_fastq_sratools_dbgap",
+            "fetchngs:sra_fastq_sratools_dbgap",
+            "conda",
+            "conda_file=envs/sra-tools-pigz.yaml, conda_file_sha256=sha256:2b26fe9c74043eca4dfac78b7c2d24fc23118c736a5f3a8b62c7dc6ed9017519, conda_env=sra-tools-pigz",
+            "-"
+          ],
+          [
+            "sra_fastq_aspera",
+            "fetchngs:sra_fastq_aspera",
+            "conda",
+            "conda_file=envs/aspera-cli.yaml, conda_file_sha256=sha256:3baf899ff1b1f16392b8b6f550baa6f1ea1f3acbeb3514736cb7386937701b5f, conda_env=aspera-cli",
+            "-"
+          ],
+          [
+            "sra_fastq_ftp_aspera_fallback",
+            "fetchngs:sra_fastq_ftp_aspera_fallback",
+            "conda",
+            "conda_file=envs/gzip-wget.yaml, conda_file_sha256=sha256:b1d0365a6effbb51780312e4a4535bac918465f5de4e25369146f0e5bd551d94, conda_env=gzip-wget",
+            "-"
+          ],
+          [
+            "sra_to_samplesheet",
+            "fetchngs:sra_to_samplesheet",
+            "conda",
+            "conda_file=envs/python39.yaml, conda_file_sha256=sha256:4bc8b6364f050724cf60c9e6b761a950df80f6d654b547dda87432c5ce989980, conda_env=python39",
+            "-"
+          ],
+          [
+            "combine_samplesheets",
+            "fetchngs:combine_samplesheets",
+            "conda",
+            "conda_file=envs/coreutils.yaml, conda_file_sha256=sha256:9455fbf52860499090c2e3543d35480b1bca8d5735549dd7f8dbbfc17fc538c6, conda_env=coreutils",
+            "-"
+          ],
+          [
+            "combine_mappings",
+            "fetchngs:combine_mappings",
+            "conda",
+            "conda_file=envs/coreutils.yaml, conda_file_sha256=sha256:9455fbf52860499090c2e3543d35480b1bca8d5735549dd7f8dbbfc17fc538c6, conda_env=coreutils",
+            "-"
+          ],
+          [
+            "multiqc_mappings_config",
+            "fetchngs:multiqc_mappings_config",
+            "conda",
+            "conda_file=envs/python39.yaml, conda_file_sha256=sha256:4bc8b6364f050724cf60c9e6b761a950df80f6d654b547dda87432c5ce989980, conda_env=python39",
+            "-"
+          ],
+          [
+            "pride_files_metadata",
+            "fetchngs:pride_files_metadata",
+            "conda",
+            "conda_file=envs/pridepy.yaml, conda_file_sha256=sha256:5f90faf2d7f62aa7abb86c8736abdd1fe0bcd65e50c3ce0b8188ff86cdd9962f, conda_env=pridepy",
+            "-"
+          ],
+          [
+            "pride_download",
+            "fetchngs:pride_download",
+            "conda",
+            "conda_file=envs/pridepy.yaml, conda_file_sha256=sha256:5f90faf2d7f62aa7abb86c8736abdd1fe0bcd65e50c3ce0b8188ff86cdd9962f, conda_env=pridepy",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-fetchngs/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "00b52bb033852d9ba98b6a34cb56eb5970681a8d"
+}
