@@ -349,9 +349,9 @@ a helper-bundle hash so helper edits change the content-addressed env key and
 trigger a rebuild (the spec's embedded hash must be updated; tests fail on a
 stale hash).
 
-### Per-repo launch args, env allowlists and prelaunch hook
+### Per-repo launch args, env allowlists, launch env files and prelaunch hook
 
-Three optional operator-side files under `etc/profiles/` customize one repo
+Four optional operator-side files under `etc/profiles/` customize one repo
 without editing its checkout:
 
 - `<repo>.args` — a single line of extra engine arguments appended to the
@@ -376,6 +376,18 @@ without editing its checkout:
   record. Adding or changing `<repo>.pre` is not itself a cadence trigger;
   use `BENCH_VERIFY_ALL=1` to force a rerun after installing one for an
   already-green repo.
+- `<repo>.env` — an optional host-side shell env file, sourced with `set -a`
+  inside that launch's subshell only, immediately before `wf-run.sh` starts,
+  so its exports stay scoped to the one launch. Use it for per-repo host-side
+  environment such as a runtime proxy endpoint and its matching
+  `OXO_FLOW_ENV_PASSTHROUGH` allowlist (the engine's rule shells run under an
+  isolated `env -i`, so a variable must be both exported and named in
+  `OXO_FLOW_ENV_PASSTHROUGH` to reach compute jobs). The file is not sourced
+  by `env-prebuild` or other launches, so host-side mirrors/proxies do not
+  leak into conda solves or unrelated repos; keep it host-side only (mode
+  `0600`, never commit it). A symlink, directory or unreadable entry under
+  that name is rejected with `skip <repo>: launch env file is not a readable
+  regular file`, and `--dry-run` prints `+ env <repo>` without launching.
 - `<repo>.envs` — repo-relative env spec paths, one per line (blank lines
   and `#` comments ignored; only `envs/*.yaml`, `envs/*.yml`, `pixi.toml`,
   or per-module `envs/*/pixi.toml`). When present, `autolaunch.sh`
