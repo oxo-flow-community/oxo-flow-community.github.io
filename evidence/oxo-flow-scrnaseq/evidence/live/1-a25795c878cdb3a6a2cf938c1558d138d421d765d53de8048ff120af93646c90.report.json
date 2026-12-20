@@ -1,0 +1,2552 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "oxo-flow-scrnaseq Report",
+  "generated_at": "2026-12-20T11:22:36.519378053Z",
+  "workflow_name": "oxo-flow-scrnaseq",
+  "workflow_version": "1.0.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "24 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "46",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "305.2s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "anndata_barcodes_cohort_S1",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "anndata_barcodes_cohort_S2",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "anndatar_convert_cellbender_filter_cohort_S1",
+            "success",
+            "13.0s",
+            "0"
+          ],
+          [
+            "anndatar_convert_cellbender_filter_cohort_S2",
+            "success",
+            "13.0s",
+            "0"
+          ],
+          [
+            "anndatar_convert_combined_cellbender_filter",
+            "success",
+            "13.0s",
+            "0"
+          ],
+          [
+            "cellbender_removebackground_cohort_S1",
+            "success",
+            "34.0s",
+            "0"
+          ],
+          [
+            "cellbender_removebackground_cohort_S2",
+            "success",
+            "31.0s",
+            "0"
+          ],
+          [
+            "collect_versions",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "concat_h5ad_cellbender_filter",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S1",
+            "success",
+            "9.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "success",
+            "9.0s",
+            "0"
+          ],
+          [
+            "gtf_gene_filter",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "gunzip_fasta",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "gunzip_gtf",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "methods_description",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "mtx_to_h5ad_simpleaf_cohort_S1",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "mtx_to_h5ad_simpleaf_cohort_S2",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "success",
+            "11.0s",
+            "0"
+          ],
+          [
+            "qcatch_cohort_S1",
+            "success",
+            "50.0s",
+            "0"
+          ],
+          [
+            "qcatch_cohort_S2",
+            "success",
+            "50.0s",
+            "0"
+          ],
+          [
+            "simpleaf_index",
+            "success",
+            "12.0s",
+            "0"
+          ],
+          [
+            "simpleaf_quant_cohort_S1",
+            "success",
+            "5.2s",
+            "0"
+          ],
+          [
+            "simpleaf_quant_cohort_S2",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "workflow_summary",
+            "success",
+            "3.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "anndata_barcodes_cohort_S1",
+            "5.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "anndata_barcodes_cohort_S2",
+            "5.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "anndatar_convert_cellbender_filter_cohort_S1",
+            "13.00s",
+            "1MB",
+            "12.0s",
+            "0"
+          ],
+          [
+            "anndatar_convert_cellbender_filter_cohort_S2",
+            "13.00s",
+            "1MB",
+            "12.0s",
+            "0"
+          ],
+          [
+            "anndatar_convert_combined_cellbender_filter",
+            "13.00s",
+            "1MB",
+            "12.0s",
+            "0"
+          ],
+          [
+            "cellbender_removebackground_cohort_S1",
+            "34.00s",
+            "841MB",
+            "100.0s",
+            "0"
+          ],
+          [
+            "cellbender_removebackground_cohort_S2",
+            "31.00s",
+            "507MB",
+            "99.0s",
+            "0"
+          ],
+          [
+            "collect_versions",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "concat_h5ad_cellbender_filter",
+            "5.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S1",
+            "9.00s",
+            "1MB",
+            "10.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "9.00s",
+            "3MB",
+            "10.0s",
+            "0"
+          ],
+          [
+            "gtf_gene_filter",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "gunzip_fasta",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "gunzip_gtf",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "methods_description",
+            "8.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "mtx_to_h5ad_simpleaf_cohort_S1",
+            "6.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "mtx_to_h5ad_simpleaf_cohort_S2",
+            "6.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "11.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "qcatch_cohort_S1",
+            "50.00s",
+            "630MB",
+            "49.0s",
+            "0"
+          ],
+          [
+            "qcatch_cohort_S2",
+            "50.00s",
+            "637MB",
+            "48.0s",
+            "0"
+          ],
+          [
+            "simpleaf_index",
+            "12.00s",
+            "1MB",
+            "65.0s",
+            "0"
+          ],
+          [
+            "simpleaf_quant_cohort_S1",
+            "5.20s",
+            "-",
+            "-",
+            "0"
+          ],
+          [
+            "simpleaf_quant_cohort_S2",
+            "5.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "workflow_summary",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "oxo-flow-scrnaseq"
+          ],
+          [
+            "Version",
+            "1.0.0"
+          ],
+          [
+            "Total Rules",
+            "46"
+          ],
+          [
+            "Detected Domain",
+            "RnaSequencing"
+          ],
+          [
+            "Description",
+            "Single-cell RNA-seq pipeline: FastQC, alignment/quantification (cellranger | cellrangerarc | cellrangermulti | simpleaf | kallisto | star), h5ad conversion, CellBender background removal, MultiQC (port of nf-core/scrnaseq 4.2.0)"
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "aligner, build_cellranger_index, cellranger_localmem, cellranger_multi, cellranger_multi_barcodes, cellranger_multi_fb_reference, cellranger_multi_gex_reference, cellranger_multi_vdj_reference, cellrangerarc_config, cellrangerarc_reference, email, email_on_fail, expected_cells, fasta, fasta_gz, fasta_prepared, gtf, gtf_filtered, gtf_gz, gtf_mkgtf, gtf_mkgtf_input, gtf_prepared, gtf_source_fix, gtf_source_fixed, hook_url, kallisto_index, kb_t1c, kb_t2c, kb_workflow, multiqc_config, multiqc_title, out_dir, paired_pairs_count, paired_pairs_list, protocol, qcatch_n_partitions, remove_doublets, samples_cohort, samples_list, samplesheet, save_align_intermeds, seq_center, simpleaf_index, simpleaf_umi_resolution, skip_cellbender, skip_cellrangermulti_vdjref, skip_fastqc, skip_multiqc, skip_qcatch, star_feature, star_ignore_sjdbgtf, star_index, star_index_legacy, transcript_fasta, transcriptome, txp2gene, whitelist"
+          ],
+          [
+            "Samples",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "fastqc_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n fastqc-155fdf11 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc'\\''\nset -euo pipefail\n# nf-core FASTQC module: stage reads under sample-prefixed names, then run fastqc\n# Idempotent staging: reuse a valid link, replace a dangling/stale one, and\n# fail closed if the input cannot be staged. Clear stale per-sample reports so\n# a rerun cannot reuse old files.\nfor pair in \"raw/S1_R1.fastq.gz S1_1.fastq.gz\" \"raw/S1_R2.fastq.gz S1_2.fastq.gz\"; do\n    set -- $pair\n    old_name=$1\n    new_name=$2\n    [ -e \"$old_name\" ] || { echo \"fastqc: input missing: $old_name\" >&2; exit 1; }\n    if [ ! -e \"$new_name\" ]; then\n        rm -f \"$new_name\"\n        ln -s \"$old_name\" \"$new_name\"\n    fi\n    [ -e \"$new_name\" ] || { echo \"fastqc: failed to stage $new_name\" >&2; exit 1; }\ndone\nrm -f S1_1_fastqc.html S1_1_fastqc.zip S1_2_fastqc.html S1_2_fastqc.zip\nrm -f \"results/fastqc/S1_1_fastqc.html\" \"results/fastqc/S1_1_fastqc.zip\" \"results/fastqc/S1_2_fastqc.html\" \"results/fastqc/S1_2_fastqc.zip\"\n# FastQC total RAM = threads * --memory; use effective (scheduler-clamped)\n# memory/threads rather than declared resources; clamp --memory to [100, 10000].\nmem_mb=$(( 12288 / 2 ))\nif [ \"$mem_mb\" -gt 10000 ]; then mem_mb=10000; fi\nif [ \"$mem_mb\" -lt 100 ]; then mem_mb=100; fi\nfastqc --quiet --threads 2 --memory $mem_mb S1_1.fastq.gz S1_2.fastq.gz\nfor f in S1_1_fastqc.html S1_1_fastqc.zip S1_2_fastqc.html S1_2_fastqc.zip; do\n    [ -s \"$f\" ] || { echo \"fastqc: expected output missing: $f\" >&2; exit 1; }\ndone\nmkdir -p results/fastqc\nmv S1_1_fastqc.html S1_1_fastqc.zip S1_2_fastqc.html S1_2_fastqc.zip results/fastqc/\n'"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n fastqc-155fdf11 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc'\\''\nset -euo pipefail\n# nf-core FASTQC module: stage reads under sample-prefixed names, then run fastqc\n# Idempotent staging: reuse a valid link, replace a dangling/stale one, and\n# fail closed if the input cannot be staged. Clear stale per-sample reports so\n# a rerun cannot reuse old files.\nfor pair in \"raw/S2_R1.fastq.gz S2_1.fastq.gz\" \"raw/S2_R2.fastq.gz S2_2.fastq.gz\"; do\n    set -- $pair\n    old_name=$1\n    new_name=$2\n    [ -e \"$old_name\" ] || { echo \"fastqc: input missing: $old_name\" >&2; exit 1; }\n    if [ ! -e \"$new_name\" ]; then\n        rm -f \"$new_name\"\n        ln -s \"$old_name\" \"$new_name\"\n    fi\n    [ -e \"$new_name\" ] || { echo \"fastqc: failed to stage $new_name\" >&2; exit 1; }\ndone\nrm -f S2_1_fastqc.html S2_1_fastqc.zip S2_2_fastqc.html S2_2_fastqc.zip\nrm -f \"results/fastqc/S2_1_fastqc.html\" \"results/fastqc/S2_1_fastqc.zip\" \"results/fastqc/S2_2_fastqc.html\" \"results/fastqc/S2_2_fastqc.zip\"\n# FastQC total RAM = threads * --memory; use effective (scheduler-clamped)\n# memory/threads rather than declared resources; clamp --memory to [100, 10000].\nmem_mb=$(( 12288 / 2 ))\nif [ \"$mem_mb\" -gt 10000 ]; then mem_mb=10000; fi\nif [ \"$mem_mb\" -lt 100 ]; then mem_mb=100; fi\nfastqc --quiet --threads 2 --memory $mem_mb S2_1.fastq.gz S2_2.fastq.gz\nfor f in S2_1_fastqc.html S2_1_fastqc.zip S2_2_fastqc.html S2_2_fastqc.zip; do\n    [ -s \"$f\" ] || { echo \"fastqc: expected output missing: $f\" >&2; exit 1; }\ndone\nmkdir -p results/fastqc\nmv S2_1_fastqc.html S2_1_fastqc.zip S2_2_fastqc.html S2_2_fastqc.zip results/fastqc/\n'"
+          ],
+          [
+            "gunzip_fasta",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n gzip-0d9f89b8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''refs'\\''\nset -euo pipefail\nIN=\"refs/refdata.fa.gz\"\nOUT=\"refs/refdata.fa\"\nTMP_OUT=\"${OUT}.tmp\"\n[ -s \"$IN\" ] || { echo \"ERROR: gzip FASTA input missing or empty: $IN\" >&2; exit 1; }\ngzip -t \"$IN\" || { echo \"ERROR: gzip FASTA input is truncated or corrupt: $IN\" >&2; exit 1; }\nmkdir -p \"$(dirname \"$OUT\")\"\nrm -f \"$TMP_OUT\"\nif ! gzip -cd \"$IN\" > \"$TMP_OUT\"; then\n    rm -f \"$TMP_OUT\"\n    echo \"ERROR: failed to decompress FASTA: $IN\" >&2\n    exit 1\nfi\n[ -s \"$TMP_OUT\" ] || { rm -f \"$TMP_OUT\"; echo \"ERROR: decompressed FASTA is empty: $OUT\" >&2; exit 1; }\nmv -f \"$TMP_OUT\" \"$OUT\"\n[ -s \"$OUT\" ] || { echo \"ERROR: prepared FASTA missing or empty: $OUT\" >&2; exit 1; }\n'"
+          ],
+          [
+            "gunzip_gtf",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n gzip-0d9f89b8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''refs'\\''\nset -euo pipefail\nIN=\"refs/refdata.gtf.gz\"\nOUT=\"refs/refdata.gtf\"\nTMP_OUT=\"${OUT}.tmp\"\n[ -s \"$IN\" ] || { echo \"ERROR: gzip GTF input missing or empty: $IN\" >&2; exit 1; }\ngzip -t \"$IN\" || { echo \"ERROR: gzip GTF input is truncated or corrupt: $IN\" >&2; exit 1; }\nmkdir -p \"$(dirname \"$OUT\")\"\nrm -f \"$TMP_OUT\"\nif ! gzip -cd \"$IN\" > \"$TMP_OUT\"; then\n    rm -f \"$TMP_OUT\"\n    echo \"ERROR: failed to decompress GTF: $IN\" >&2\n    exit 1\nfi\n[ -s \"$TMP_OUT\" ] || { rm -f \"$TMP_OUT\"; echo \"ERROR: decompressed GTF is empty: $OUT\" >&2; exit 1; }\nmv -f \"$TMP_OUT\" \"$OUT\"\n[ -s \"$OUT\" ] || { echo \"ERROR: prepared GTF missing or empty: $OUT\" >&2; exit 1; }\n'"
+          ],
+          [
+            "gtf_gene_filter",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n python39-2d56f233 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''refs'\\''\nset -euo pipefail\nGTF_IN=\"refs/refdata.gtf\"\nFASTA_IN=\"refs/refdata.fa\"\nOUT=\"refs/refdata_genes.gtf\"\n[ -s \"$GTF_IN\" ] || { echo \"ERROR: prepared GTF missing or empty: $GTF_IN\" >&2; exit 1; }\n[ -s \"$FASTA_IN\" ] || { echo \"ERROR: prepared FASTA missing or empty: $FASTA_IN\" >&2; exit 1; }\npython3 scripts/filter_gtf_for_genes_in_genome.py --gtf \"$GTF_IN\" --fasta \"$FASTA_IN\" -o \"$OUT\"\n[ -s \"$OUT\" ] || { echo \"ERROR: gtf_gene_filter produced an empty GTF: $OUT\" >&2; exit 1; }\n'"
+          ],
+          [
+            "gtf_source_fix",
+            "set -euo pipefail\nIN=\"{input}\"\nOUT=\"{output}\"\nTMP_OUT=\"${OUT}.tmp\"\n[ -s \"$IN\" ] || { echo \"ERROR: gtf_source_fix input missing or empty: $IN\" >&2; exit 1; }\nmkdir -p \"$(dirname \"$OUT\")\"\nrm -f \"$TMP_OUT\"\nif ! gawk 'BEGIN { FS = OFS = \"\\t\" } /^#/ { print; next } NF >= 2 { gsub(/ /, \"_\", $2) } { print }' \"$IN\" > \"$TMP_OUT\"; then\n    rm -f \"$TMP_OUT\"\n    echo \"ERROR: gawk failed while rewriting GTF source column: $IN\" >&2\n    exit 1\nfi\n[ -s \"$TMP_OUT\" ] || { rm -f \"$TMP_OUT\"; echo \"ERROR: gtf_source_fix produced an empty GTF: $OUT\" >&2; exit 1; }\nmv -f \"$TMP_OUT\" \"$OUT\"\n[ -s \"$OUT\" ] || { echo \"ERROR: source-fixed GTF missing or empty: $OUT\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "cellranger_mkgtf",
+            "set -euo pipefail\n# Proprietary boundary: Cell Ranger is commercial 10x Genomics software with\n# no conda/pixi package (the upstream nf-core module refuses conda profiles).\n# Fail fast with a clear diagnostic when no licensed binary is on PATH.\ncommand -v cellranger >/dev/null 2>&1 || {\n    echo \"ERROR: cellranger_mkgtf requires Cell Ranger 10.0.0 (proprietary 10x Genomics software, no conda/pixi package).\" >&2\n    echo \"ERROR: No cellranger executable was found on PATH; this branch is NOT verified on this host. Install a licensed Cell Ranger or place the licensed binary on PATH.\" >&2\n    exit 1\n}\nGTF_IN=\"{config.gtf_mkgtf_input}\"\nGTF_OUT=\"{config.gtf_mkgtf}\"\n[ -s \"$GTF_IN\" ] || { echo \"ERROR: cellranger mkgtf input GTF missing or empty: $GTF_IN\" >&2; exit 1; }\ncellranger mkgtf \"$GTF_IN\" \"$GTF_OUT\" --attribute=gene_biotype:protein_coding --attribute=gene_biotype:lncRNA --attribute=gene_biotype:pseudogene\n[ -s \"$GTF_OUT\" ] || { echo \"ERROR: cellranger mkgtf produced no output: $GTF_OUT\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "cellranger_mkref",
+            "set -euo pipefail\ncommand -v cellranger >/dev/null 2>&1 || {\n    echo \"ERROR: cellranger_mkref requires Cell Ranger 10.0.0 (proprietary 10x Genomics software, no conda/pixi package).\" >&2\n    echo \"ERROR: No cellranger executable was found on PATH; this branch is NOT verified on this host. Install a licensed Cell Ranger or place the licensed binary on PATH.\" >&2\n    exit 1\n}\nREPO_ROOT=$(pwd)\nSAFE_REF_HELPER=\"$REPO_ROOT/scripts/safe_ref_path.py\"\n[ -f \"$SAFE_REF_HELPER\" ] || { echo \"ERROR: safe reference path helper not found: $SAFE_REF_HELPER\" >&2; exit 1; }\nTRANS_DEST=$(python3 \"$SAFE_REF_HELPER\" --path \"{config.transcriptome}\" --root refs) || {\n    echo \"ERROR: invalid cellranger transcriptome output path '{config.transcriptome}': must be a dedicated path under refs/\" >&2\n    exit 1\n}\nFASTA_IN=\"{config.fasta_prepared}\"\nGTF_IN=\"{config.gtf_mkgtf}\"\n[ -s \"$FASTA_IN\" ] || { echo \"ERROR: genome FASTA missing or empty: $FASTA_IN\" >&2; exit 1; }\n[ -s \"$GTF_IN\" ] || { echo \"ERROR: filtered GTF missing or empty: $GTF_IN\" >&2; exit 1; }\nrm -rf mkref_cellranger_reference cellranger_reference \"$TRANS_DEST\"\nLMEM=\"{config.cellranger_localmem}\"\ncase \"$LMEM\" in ''|*[!0-9]*) LMEM=0 ;; esac\nif [ \"$LMEM\" -le 0 ]; then\n    LMEM=0\n    if [ -r /proc/meminfo ]; then\n        avail_kb=$(gawk '/^MemAvailable:/ {print $2; exit}' /proc/meminfo || true)\n        if [ -n \"$avail_kb\" ]; then LMEM=$(( avail_kb * 2 / 3 / 1024 / 1024 )); fi\n    fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=$(( {effective_memory_mb} * 2 / 3 / 1024 )); fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=1; fi\nfi\ncellranger mkref --genome=cellranger_reference --fasta=\"$FASTA_IN\" --genes=\"$GTF_IN\" --localcores {effective_threads} --localmem $LMEM --nthreads {effective_threads}\nmkdir -p \"$(dirname \"$TRANS_DEST\")\"\nrm -rf \"$TRANS_DEST\"\nmv cellranger_reference \"$TRANS_DEST\"\n[ -f \"$TRANS_DEST/fasta/genome.fa\" ] || { echo \"ERROR: cellranger mkref did not produce $TRANS_DEST/fasta/genome.fa\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "cellranger_count",
+            "set -euo pipefail\ncommand -v cellranger >/dev/null 2>&1 || {\n    echo \"ERROR: cellranger_count requires Cell Ranger 10.0.0 (proprietary 10x Genomics software, no conda/pixi package).\" >&2\n    echo \"ERROR: No cellranger executable was found on PATH; this branch is NOT verified on this host. Install a licensed Cell Ranger or place the licensed binary on PATH.\" >&2\n    exit 1\n}\n# nf-core CELLRANGER_COUNT template: stage reads under Cell Ranger naming, then run count\n# (one fastq pair per sample; the module renames pairs to <sample>_S1_L<i:03d>_R1/R2_001.fastq.gz)\n# Fresh-dir semantics: a killed attempt leaves {sample}/ with a stale _lock,\n# and cellranger refuses to run in a dirty dir (same class as mkref). Each\n# sample instance runs in its own scratch directory so fastq_all/{sample}\n# cannot collide with another sample or a stale rerun.\n[ -f \"{input[0]}\" ] || { echo \"ERROR: missing R1 FASTQ: {input[0]}\" >&2; exit 1; }\n[ -f \"{input[1]}\" ] || { echo \"ERROR: missing R2 FASTQ: {input[1]}\" >&2; exit 1; }\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '${TMPDIR:-/tmp}'\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nTRANS_ABS=$(realpath \"{config.transcriptome}\")\n[ -d \"$TRANS_ABS\" ] || { echo \"ERROR: Cell Ranger transcriptome not found: {config.transcriptome}\" >&2; exit 1; }\n# upstream getProtocol(aligner=cellranger): auto stays auto, 10XV1-4 ->\n# SC3Pv1-4; unrecognized protocols pass through with a warning (same mapping\n# as the multi rule; raw 10XV2 is not a valid Cell Ranger --chemistry token).\ncase \"{config.protocol}\" in\n    auto) CHEM=\"auto\" ;;\n    10XV1) CHEM=\"SC3Pv1\" ;;\n    10XV2) CHEM=\"SC3Pv2\" ;;\n    10XV3) CHEM=\"SC3Pv3\" ;;\n    10XV4) CHEM=\"SC3Pv4\" ;;\n    *) CHEM=\"{config.protocol}\"; echo \"warning: protocol '{config.protocol}' not recognized by the pipeline; passing it on to cellranger count unmodified\" >&2 ;;\nesac\nWORK=$(mktemp -d \"$SCRATCH_ROOT/cellranger_count.{sample}.XXXXXX\")\ntrap 'bash \"$CLEANUP_SCRIPT\" \"$WORK\"' EXIT\nmkdir -p \"$WORK/fastq_all\"\ncp \"{input[0]}\" \"$WORK/fastq_all/{sample}_S1_L001_R1_001.fastq.gz\"\ncp \"{input[1]}\" \"$WORK/fastq_all/{sample}_S1_L001_R2_001.fastq.gz\"\n# upstream ext.args: --chemistry <mapped protocol> --create-bam <save_align_intermeds> [+ --expect-cells when set]\nif [ -n \"{config.expected_cells}\" ]; then EXPECT_CELLS=\"--expect-cells {config.expected_cells}\"; else EXPECT_CELLS=\"\"; fi\nLMEM=\"{config.cellranger_localmem}\"\ncase \"$LMEM\" in ''|*[!0-9]*) LMEM=0 ;; esac\nif [ \"$LMEM\" -le 0 ]; then\n    LMEM=0\n    if [ -r /proc/meminfo ]; then\n        avail_kb=$(gawk '/^MemAvailable:/ {print $2; exit}' /proc/meminfo || true)\n        if [ -n \"$avail_kb\" ]; then LMEM=$(( avail_kb * 2 / 3 / 1024 / 1024 )); fi\n    fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=$(( {effective_memory_mb} * 2 / 3 / 1024 )); fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=1; fi\nfi\ncd \"$WORK\"\ncellranger count --id \"{sample}\" --sample \"{sample}\" --fastqs \"$WORK/fastq_all\" --transcriptome \"$TRANS_ABS\" --localcores {effective_threads} --localmem $LMEM --chemistry \"$CHEM\" --create-bam \"{config.save_align_intermeds}\" $EXPECT_CELLS\nfor f in \"$WORK/{sample}/outs/filtered_feature_bc_matrix.h5\" \"$WORK/{sample}/outs/raw_feature_bc_matrix.h5\" \"$WORK/{sample}/outs/web_summary.html\"; do\n    [ -s \"$f\" ] || { echo \"ERROR: cellranger count did not produce $f\" >&2; exit 1; }\ndone\n# publishDir-equivalent relocation of the outs/ tree (upstream publishes outdir/cellranger/count/)\nrm -rf \"$REPO_ROOT/results/{config.aligner}/count/{sample}\"\nmkdir -p \"$REPO_ROOT/results/{config.aligner}/count/{sample}/outs\"\ncp -r \"$WORK/{sample}/outs/.\" \"$REPO_ROOT/results/{config.aligner}/count/{sample}/outs/\"\nfor f in \"filtered_feature_bc_matrix.h5\" \"raw_feature_bc_matrix.h5\" \"web_summary.html\"; do\n    [ -s \"$REPO_ROOT/results/{config.aligner}/count/{sample}/outs/$f\" ] || { echo \"ERROR: failed to publish results/{config.aligner}/count/{sample}/outs/$f\" >&2; exit 1; }\ndone\n (declared template — no execution record)"
+          ],
+          [
+            "cellranger_mkvdjref",
+            "set -euo pipefail\ncommand -v cellranger >/dev/null 2>&1 || {\n    echo \"ERROR: cellranger_mkvdjref requires Cell Ranger 10.0.0 (proprietary 10x Genomics software, no conda/pixi package).\" >&2\n    echo \"ERROR: No cellranger executable was found on PATH; this branch is NOT verified on this host. Install a licensed Cell Ranger or place the licensed binary on PATH.\" >&2\n    exit 1\n}\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\n[ -f \"{config.fasta_prepared}\" ] || { echo \"ERROR: genome FASTA not found: {config.fasta_prepared}\" >&2; exit 1; }\n[ -f \"{config.gtf_mkgtf}\" ] || { echo \"ERROR: filtered GTF not found: {config.gtf_mkgtf}\" >&2; exit 1; }\nFASTA_ABS=$(realpath \"{config.fasta_prepared}\")\nGTF_ABS=$(realpath \"{config.gtf_mkgtf}\")\n# Upstream invokes `cellranger mkvdjref --genome=$reference_name` with a plain\n# reference folder name; the folder is created in the working directory. Run\n# in per-instance scratch with the plain basename, then publish to the declared\n# refs/cellranger_vdj_reference path (fresh-dir semantics: mkvdjref refuses an\n# existing genome dir).\nGENOME_NAME=\"cellranger_vdj_reference\"\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '${TMPDIR:-/tmp}'\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/cellranger_mkvdjref.XXXXXX\")\ntrap 'bash \"$CLEANUP_SCRIPT\" \"$WORK\"' EXIT\ncd \"$WORK\"\nLMEM=\"{config.cellranger_localmem}\"\ncase \"$LMEM\" in ''|*[!0-9]*) LMEM=0 ;; esac\nif [ \"$LMEM\" -le 0 ]; then\n    LMEM=0\n    if [ -r /proc/meminfo ]; then\n        avail_kb=$(gawk '/^MemAvailable:/ {print $2; exit}' /proc/meminfo || true)\n        if [ -n \"$avail_kb\" ]; then LMEM=$(( avail_kb * 2 / 3 / 1024 / 1024 )); fi\n    fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=$(( {effective_memory_mb} * 2 / 3 / 1024 )); fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=1; fi\nfi\ncellranger mkvdjref --genome=\"$GENOME_NAME\" --fasta=\"$FASTA_ABS\" --genes=\"$GTF_ABS\" --localcores {effective_threads} --localmem $LMEM\n[ -s \"$WORK/$GENOME_NAME/reference.json\" ] || { echo \"ERROR: cellranger mkvdjref did not produce $GENOME_NAME/reference.json\" >&2; exit 1; }\nrm -rf \"$REPO_ROOT/refs/cellranger_vdj_reference\"\nmkdir -p \"$REPO_ROOT/refs\"\nmv \"$WORK/$GENOME_NAME\" \"$REPO_ROOT/refs/cellranger_vdj_reference\"\n[ -s \"$REPO_ROOT/refs/cellranger_vdj_reference/reference.json\" ] || { echo \"ERROR: failed to publish refs/cellranger_vdj_reference/reference.json\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "cellranger_multi",
+            "set -euo pipefail\ncommand -v cellranger >/dev/null 2>&1 || {\n    echo \"ERROR: cellranger_multi requires Cell Ranger 10.0.0 (proprietary 10x Genomics software, no conda/pixi package).\" >&2\n    echo \"ERROR: No cellranger executable was found on PATH; this branch is NOT verified on this host. Install a licensed Cell Ranger or place the licensed binary on PATH.\" >&2\n    exit 1\n}\n# nf-core CELLRANGER_MULTI module (container quay.io/nf-core/cellranger:10.0.0):\n# stage reads per modality under Cell Ranger naming, assemble the multi\n# config.csv, run. Fresh-dir semantics: cellranger multi refuses to run when\n# the --id dir exists (same class as count/mkref).\nexport TENX_DISABLE_TELEMETRY=1\n[ -f \"{input[0]}\" ] || { echo \"ERROR: missing GEX R1 FASTQ: {input[0]}\" >&2; exit 1; }\n[ -f \"{input[1]}\" ] || { echo \"ERROR: missing GEX R2 FASTQ: {input[1]}\" >&2; exit 1; }\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\nBARCODE_HELPER=\"$REPO_ROOT/scripts/cellranger_multi_barcodes.py\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\n[ -f \"$BARCODE_HELPER\" ] || { echo \"ERROR: barcode table helper not found: $BARCODE_HELPER\" >&2; exit 1; }\n# Per-instance scratch under TMPDIR: staging under a fixed fastq_all/ plus a\n# fixed config.csv in the shared workdir races across parallel samples (one\n# sample's reads/config can be overwritten or consumed by another). The EXIT\n# trap removes the scratch on success and on failure.\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '${TMPDIR:-/tmp}'\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/cellranger_multi.{sample}.XXXXXX\")\ntrap 'bash \"$CLEANUP_SCRIPT\" \"$WORK\"' EXIT\nmkdir -p \"$WORK/fastq_all/gex\" \"$WORK/fastq_all/vdj\" \"$WORK/fastq_all/ab\" \"$WORK/fastq_all/crispr\" \"$WORK/fastq_all/cmo\"\n# GEX is always present (upstream: \"samples are always expected to have at\n# least GEX data\"); the other modalities come from the metadata table cells —\n# an empty cell (rendering '') means the modality is absent for this sample,\n# the port's equivalent of upstream's EMPTY-file injection (no engine\n# follow-up needed: absent = no [libraries] row, skipped).\ncp \"{input[0]}\" \"$WORK/fastq_all/gex/{sample}_S1_L001_R1_001.fastq.gz\"\ncp \"{input[1]}\" \"$WORK/fastq_all/gex/{sample}_S1_L001_R2_001.fastq.gz\"\n# stage_modality <modality> <R1> <R2>: validates the pair, stages it under\n# <scratch>/fastq_all/<modality>/ and echoes 1 when present, 0 when both\n# cells are empty. A half-filled pair (either mate missing) fails closed.\nstage_modality() {\n    if [ -z \"$2\" ] && [ -z \"$3\" ]; then\n        echo 0\n        return 0\n    fi\n    if [ -z \"$2\" ] || [ -z \"$3\" ]; then\n        echo \"sample {sample}: $1_fastq_1='$2' and $1_fastq_2='$3' must both be set or both be empty\" >&2\n        exit 1\n    fi\n    [ -f \"$2\" ] || { echo \"sample {sample}: $1 FASTQ not found: $2\" >&2; exit 1; }\n    [ -f \"$3\" ] || { echo \"sample {sample}: $1 FASTQ not found: $3\" >&2; exit 1; }\n    cp \"$2\" \"$WORK/fastq_all/$1/{sample}_S1_L001_R1_001.fastq.gz\"\n    cp \"$3\" \"$WORK/fastq_all/$1/{sample}_S1_L001_R2_001.fastq.gz\"\n    echo 1\n}\nINCLUDE_VDJ=$(stage_modality vdj \"{meta.vdj_fastq_1}\" \"{meta.vdj_fastq_2}\")\nINCLUDE_AB=$(stage_modality ab \"{meta.ab_fastq_1}\" \"{meta.ab_fastq_2}\")\nINCLUDE_CRISPR=$(stage_modality crispr \"{meta.crispr_fastq_1}\" \"{meta.crispr_fastq_2}\")\nINCLUDE_CMO=$(stage_modality cmo \"{meta.cmo_fastq_1}\" \"{meta.cmo_fastq_2}\")\n# BEAM / Antigen Capture: nf-core/scrnaseq 4.2.0's align_cellrangermulti has\n# `beam` panels = [] (\"currently not implemented\") and no [antigen-specificity]\n# control-section support. Fail closed when BEAM FASTQs are supplied rather\n# than emitting an Antigen Capture library row without a feature reference or\n# [antigen-specificity] section (which Cell Ranger would reject or misinterpret).\nif [ -n \"{meta.beam_fastq_1}\" ] || [ -n \"{meta.beam_fastq_2}\" ]; then\n    echo \"ERROR: sample {sample} supplies Antigen Capture (BEAM) FASTQs, but nf-core/scrnaseq 4.2.0's BEAM support is not implemented upstream (beam panels are empty; no [antigen-specificity] section/feature reference is produced). Leave beam_fastq_1/beam_fastq_2 empty for this sample.\" >&2\n    exit 1\nfi\n# GEX reference: cellranger_multi_gex_reference overrides the mkref-built\n# transcriptome (upstream: cellranger_gex_index || CELLRANGER_MKREF build).\n# The reference is not a static rule input so a prebuilt GEX override works\n# with build_cellranger_index=false (no mkref output to resolve at plan time).\nGEX_REF=\"{config.cellranger_multi_gex_reference}\"\n[ -n \"$GEX_REF\" ] || GEX_REF=\"{config.transcriptome}\"\n[ -d \"$GEX_REF\" ] || { echo \"cellranger multi GEX reference not found: $GEX_REF (set cellranger_multi_gex_reference or keep build_cellranger_index=true)\" >&2; exit 1; }\nGEX_REF_ABS=$(realpath \"$GEX_REF\")\n# VDJ reference: cellranger_multi_vdj_reference overrides the mkvdjref-built\n# one (upstream: cellranger_vdj_index || CELLRANGER_MKVDJREF ||\n# skip_cellrangermulti_vdjref). A sample with VDJ FASTQs but no available\n# reference fails fast instead of upstream's silent drop.\nVDJ_REF=\"{config.cellranger_multi_vdj_reference}\"\nVDJ_REF_ABS=\"\"\nif [ \"$INCLUDE_VDJ\" = \"1\" ]; then\n    if [ -z \"$VDJ_REF\" ]; then\n        if [ \"{config.skip_cellrangermulti_vdjref}\" = \"true\" ]; then\n            echo \"sample {sample} has VDJ FASTQs but no VDJ reference: set cellranger_multi_vdj_reference (or skip_cellrangermulti_vdjref=false to build one)\" >&2\n            exit 1\n        fi\n        VDJ_REF=\"refs/cellranger_vdj_reference\"\n    fi\n    [ -d \"$VDJ_REF\" ] || { echo \"VDJ reference not found: $VDJ_REF\" >&2; exit 1; }\n    VDJ_REF_ABS=$(realpath \"$VDJ_REF\")\nfi\n# Feature-barcoding reference (antibody/CRISPR): required when those FASTQs\n# are present, mirroring upstream's ab-branch guard.\nFB_REF_ABS=\"\"\nif [ \"$INCLUDE_AB\" = \"1\" ] || [ \"$INCLUDE_CRISPR\" = \"1\" ]; then\n    [ -n \"{config.cellranger_multi_fb_reference}\" ] || { echo \"sample {sample} has antibody/CRISPR FASTQs but no feature-barcoding reference: set cellranger_multi_fb_reference (see https://www.10xgenomics.com/support/software/cell-ranger/latest/analysis/inputs/cr-feature-ref-csv for the feature-reference CSV format)\" >&2; exit 1; }\n    [ -f \"{config.cellranger_multi_fb_reference}\" ] || { echo \"feature-barcoding reference not found: {config.cellranger_multi_fb_reference}\" >&2; exit 1; }\n    FB_REF_ABS=$(realpath \"{config.cellranger_multi_fb_reference}\")\nfi\n# CMO: the barcode table is required when CMO FASTQs are present (upstream\n# needs it to build the [samples] section; without it the cmo reads are\n# silently dropped upstream — the port fails fast instead).\nBARCODE_TABLE_ABS=\"\"\nif [ \"$INCLUDE_CMO\" = \"1\" ]; then\n    [ -n \"{config.cellranger_multi_barcodes}\" ] || { echo \"sample {sample} has CMO FASTQs but no cellranger_multi_barcodes table\" >&2; exit 1; }\n    [ -f \"{config.cellranger_multi_barcodes}\" ] || { echo \"cellranger_multi_barcodes not found: {config.cellranger_multi_barcodes}\" >&2; exit 1; }\n    BARCODE_TABLE_ABS=$(realpath \"{config.cellranger_multi_barcodes}\")\nelif [ -n \"{config.cellranger_multi_barcodes}\" ]; then\n    [ -f \"{config.cellranger_multi_barcodes}\" ] || { echo \"cellranger_multi_barcodes not found: {config.cellranger_multi_barcodes}\" >&2; exit 1; }\n    BARCODE_TABLE_ABS=$(realpath \"{config.cellranger_multi_barcodes}\")\nfi\nif [ -n \"$BARCODE_TABLE_ABS\" ]; then\n    if [ \"$INCLUDE_CMO\" = \"1\" ]; then\n        BARCODE_BLOCK=$(python3 \"$BARCODE_HELPER\" --table \"$BARCODE_TABLE_ABS\" --sample \"{sample}\" --require-cmo)\n    else\n        BARCODE_BLOCK=$(python3 \"$BARCODE_HELPER\" --table \"$BARCODE_TABLE_ABS\" --sample \"{sample}\")\n        if [ -n \"$BARCODE_BLOCK\" ]; then\n            echo \"sample {sample}: barcode table has CMO rows for this sample but its CMO FASTQs are empty\" >&2\n            exit 1\n        fi\n    fi\nelse\n    BARCODE_BLOCK=\"\"\nfi\n# upstream maps aligner=cellrangermulti to the cellranger protocols table\n# (Utils.getProtocol): auto stays auto, 10XV1-4 -> SC3Pv1-4; unrecognized\n# values pass through with a warning, exactly like upstream.\ncase \"{config.protocol}\" in\n    auto) CHEM=\"auto\" ;;\n    10XV1) CHEM=\"SC3Pv1\" ;;\n    10XV2) CHEM=\"SC3Pv2\" ;;\n    10XV3) CHEM=\"SC3Pv3\" ;;\n    10XV4) CHEM=\"SC3Pv4\" ;;\n    *) CHEM=\"{config.protocol}\"; echo \"warning: protocol '{config.protocol}' not recognized by the pipeline; passing it on to cellranger multi unmodified\" >&2 ;;\nesac\ncd \"$WORK\"\nCONFIG_PATH=\"$WORK/cellranger_multi_config.csv\"\n{\n    echo \"[gene-expression]\"\n    echo \"reference,$GEX_REF_ABS\"\n    echo \"chemistry,$CHEM\"\n    if [ -n \"{config.expected_cells}\" ]; then echo \"expect-cells,{config.expected_cells}\"; fi\n    echo \"create-bam,{config.save_align_intermeds}\"\n    if [ \"$INCLUDE_VDJ\" = \"1\" ]; then\n        echo \"[vdj]\"\n        echo \"reference,$VDJ_REF_ABS\"\n    fi\n    if [ \"$INCLUDE_AB\" = \"1\" ] || [ \"$INCLUDE_CRISPR\" = \"1\" ]; then\n        echo \"[feature]\"\n        echo \"reference,$FB_REF_ABS\"\n    fi\n    echo \"[libraries]\"\n    echo \"fastq_id,fastqs,lanes,feature_types\"\n    echo \"{sample},./fastq_all/gex,,Gene Expression\"\n    if [ \"$INCLUDE_VDJ\" = \"1\" ]; then echo \"{sample},./fastq_all/vdj,,VDJ\"; fi\n    if [ \"$INCLUDE_AB\" = \"1\" ]; then echo \"{sample},./fastq_all/ab,,Antibody Capture\"; fi\n    if [ \"$INCLUDE_CRISPR\" = \"1\" ]; then echo \"{sample},./fastq_all/crispr,,CRISPR Guide Capture\"; fi\n    if [ \"$INCLUDE_CMO\" = \"1\" ]; then echo \"{sample},./fastq_all/cmo,,Multiplexing Capture\"; fi\n    # upstream PARSE_CELLRANGERMULTI_SAMPLESHEET splits the documented barcode\n    # table (sample,multiplexed_sample_id,description[,cmo_ids]) per sample\n    # into <sample>_cmo.csv (header sample_id,cmo_ids,description; rows carry\n    # multiplexed_sample_id,cmo_ids,description) and the module strips blank\n    # lines and appends it under [samples]. cellranger_multi_barcodes.py\n    # validates the schema and performs that mapping (fail-closed on missing\n    # columns/rows).\n    if [ -n \"$BARCODE_BLOCK\" ]; then\n        echo \"[samples]\"\n        printf '%s\n' \"$BARCODE_BLOCK\"\n    fi\n} > \"$CONFIG_PATH\"\n# upstream ext.args: --localcores <cpus> --localmem <memory> (and the module\n# exports TENX_DISABLE_TELEMETRY); chemistry/expect-cells/create-bam ride in\n# the config.csv [gene-expression] options like upstream.\nLMEM=\"{config.cellranger_localmem}\"\ncase \"$LMEM\" in ''|*[!0-9]*) LMEM=0 ;; esac\nif [ \"$LMEM\" -le 0 ]; then\n    LMEM=0\n    if [ -r /proc/meminfo ]; then\n        avail_kb=$(gawk '/^MemAvailable:/ {print $2; exit}' /proc/meminfo || true)\n        if [ -n \"$avail_kb\" ]; then LMEM=$(( avail_kb * 2 / 3 / 1024 / 1024 )); fi\n    fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=$(( {effective_memory_mb} * 2 / 3 / 1024 )); fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=1; fi\nfi\ncellranger multi --id {sample} --csv=\"$CONFIG_PATH\" --localcores {effective_threads} --localmem $LMEM\nfor f in \"$WORK/{sample}/outs/web_summary.html\" \"$WORK/{sample}/outs/per_sample_outs/{sample}/count/sample_filtered_feature_bc_matrix.h5\" \"$WORK/{sample}/outs/per_sample_outs/{sample}/count/sample_raw_feature_bc_matrix.h5\"; do\n    [ -s \"$f\" ] || { echo \"ERROR: cellranger multi did not produce $f\" >&2; exit 1; }\ndone\n# publishDir-equivalent relocation of the outs tree (upstream publishes the\n# multi outs under outdir/cellranger/count; the port separates multi outputs\n# under results/<aligner>/multi/ to avoid output-path collision with the\n# cellranger_count rule).\nrm -rf \"$REPO_ROOT/results/{config.aligner}/multi/{sample}\"\nmkdir -p \"$REPO_ROOT/results/{config.aligner}/multi/{sample}/outs\"\ncp -r \"$WORK/{sample}/outs/.\" \"$REPO_ROOT/results/{config.aligner}/multi/{sample}/outs/\"\nfor f in \"web_summary.html\" \"per_sample_outs/{sample}/count/sample_filtered_feature_bc_matrix.h5\" \"per_sample_outs/{sample}/count/sample_raw_feature_bc_matrix.h5\"; do\n    [ -s \"$REPO_ROOT/results/{config.aligner}/multi/{sample}/outs/$f\" ] || { echo \"ERROR: failed to publish results/{config.aligner}/multi/{sample}/outs/$f\" >&2; exit 1; }\ndone\n (declared template — no execution record)"
+          ],
+          [
+            "simpleaf_index",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n simpleaf-c34cc3b9 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''refs/simpleaf_index'\\''\nset -euo pipefail\ncommand -v simpleaf >/dev/null 2>&1 || { echo \"ERROR: simpleaf not found in envs/simpleaf.yaml\" >&2; exit 1; }\n# upstream input_args: transcript_fasta > genome fasta+gtf; txp2gene required in transcript mode\n# export required var\nexport ALEVIN_FRY_HOME=.\n# set maximum number of file descriptors for temp files\nulimit -n 2048\n# prep simpleaf\nsimpleaf set-paths\n# fresh output tree: a stale refs/simpleaf_index from a previous run must not\n# be reused or nested into by simpleaf index\nrm -rf refs/simpleaf_index\nif [ -n \"\" ]; then\n    TXT=\"\"\n    [ -n \"\" ] || { echo \"txp2gene file is required when using transcript_fasta to build the index\" >&2; exit 1; }\n    [ -s \"$TXT\" ] || { echo \"transcript_fasta file not found or empty: $TXT\" >&2; exit 1; }\n    simpleaf index --threads 12 --ref-seq \"$TXT\" -o refs/simpleaf_index\nelse\n    FA=\"refs/refdata.fa\"\n    GTF=\"refs/refdata_genes.gtf\"\n    [ -s \"$FA\" ] || { echo \"genome FASTA file not found or empty: $FA\" >&2; exit 1; }\n    [ -s \"$GTF\" ] || { echo \"filtered GTF file not found or empty: $GTF\" >&2; exit 1; }\n    simpleaf index --threads 12 --fasta \"$FA\" --gtf \"$GTF\" -o refs/simpleaf_index\nfi\n[ -d refs/simpleaf_index/index ] || { echo \"ERROR: simpleaf index did not produce refs/simpleaf_index/index\" >&2; exit 1; }\n'"
+          ],
+          [
+            "simpleaf_quant_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n simpleaf-c34cc3b9 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/S1/simpleaf_quant'\\''\nset -euo pipefail\ncommand -v simpleaf >/dev/null 2>&1 || { echo \"ERROR: simpleaf not found in envs/simpleaf.yaml\" >&2; exit 1; }\n# upstream guard: only cellranger supports protocol = '\\''auto'\\''\nif [ \"10XV2\" = \"auto\" ]; then\n    echo \"Only cellranger supports protocol = '\\''auto'\\''. Please specify the protocol manually!\" >&2\n    exit 1\nfi\ncase \"10XV2\" in\n    10XV1) CHEM=\"10xv1\" ;;\n    10XV2) CHEM=\"10xv2\" ;;\n    10XV3) CHEM=\"10xv3\" ;;\n    10XV4) CHEM=\"10xv4-3p\" ;;\n    dropseq) CHEM=\"dropseq\" ;;\n    *) echo \"Unsupported protocol '\\''10XV2'\\'' for simpleaf\" >&2; exit 1 ;;\nesac\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\n# upstream txp2gene channel: index-built t2g, user txp2gene, or empty\nT2G_PATH=\"\"\nif [ -n \"\" ]; then\n    [ -f \"\" ] || { echo \"txp2gene file not found: \" >&2; exit 1; }\n    T2G_PATH=$(realpath \"\")\nelif [ -f refs/simpleaf_index/ref/t2g_3col.tsv ]; then\n    T2G_PATH=$(realpath refs/simpleaf_index/ref/t2g_3col.tsv)\nfi\n# prebuilt index override (upstream ch_simpleaf_index); fail fast with a clear\n# message when the index is absent (the engine cannot know a prebuilt path)\nif [ -n \"\" ]; then IDX=\"\"; else IDX=\"refs/simpleaf_index/index\"; fi\n[ -d \"$IDX\" ] || { echo \"simpleaf index not found: $IDX (set --arg simpleaf_index=... or let simpleaf_index build it)\" >&2; exit 1; }\nIDX_ABS=$(realpath \"$IDX\")\n[ -f \"raw/S1_R1.fastq.gz\" ] || { echo \"missing R1 FASTQ: raw/S1_R1.fastq.gz\" >&2; exit 1; }\n[ -f \"raw/S1_R2.fastq.gz\" ] || { echo \"missing R2 FASTQ: raw/S1_R2.fastq.gz\" >&2; exit 1; }\nR1_ABS=$(realpath \"raw/S1_R1.fastq.gz\")\nR2_ABS=$(realpath \"raw/S1_R2.fastq.gz\")\n# upstream picks the whitelist per protocol (assets/protocols.json); the\n# config key is the override. simpleaf quant REQUIRES a cell-filtering arg\n# (live: an empty PL left --anndata-out bare and clap aborted).\nif [ -n \"\" ]; then WLF=\"\"\nelse\n    case \"10XV2\" in\n        10XV1) WLF=\"assets/whitelist/10x_V1_barcode_whitelist.txt.gz\" ;;\n        10XV2) WLF=\"assets/whitelist/10x_V2_barcode_whitelist.txt.gz\" ;;\n        10XV3) WLF=\"assets/whitelist/10x_V3_barcode_whitelist.txt.gz\" ;;\n        10XV4) WLF=\"assets/whitelist/10x_V4_barcode_whitelist.txt.gz\" ;;\n        *) WLF=\"\" ;;\n    esac\nfi\nWLF_ABS=\"\"\nif [ -n \"$WLF\" ]; then\n    [ -f \"$WLF\" ] || { echo \"barcode whitelist not found: $WLF\" >&2; exit 1; }\n    WLF_ABS=$(realpath \"$WLF\")\nfi\n# Per-instance scratch under TMPDIR: every sample rule runs in parallel in the\n# same workdir, so fixed names (simpleaf_quant/, ALEVIN_FRY_HOME=.) race and\n# swap/lose per-sample outputs. The EXIT trap removes the scratch on success\n# and on failure (cleanup_scratch.sh keeps the rm out of trap text because the\n# engine'\\''s shell safety validator rejects trap-embedded recursive rm).\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '\\''${TMPDIR:-/tmp}'\\''\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/simpleaf_quant.S1.XXXXXX\")\ntrap '\\''bash \"$CLEANUP_SCRIPT\" \"$WORK\"'\\'' EXIT\ncd \"$WORK\"\nexport ALEVIN_FRY_HOME=\"$WORK\"\n# prep simpleaf in this instance'\\''s scratch home\nsimpleaf set-paths\n# run simpleaf quant (cell filtering: upstream hardcodes '\\''unfiltered-pl'\\'' -> input_type is always raw)\nset -- --chemistry \"$CHEM\" --index \"$IDX_ABS\" --reads1 \"$R1_ABS\" --reads2 \"$R2_ABS\" --resolution \"cr-like\" --output \"$WORK/simpleaf_quant\" --threads 6 --anndata-out\nif [ -n \"$T2G_PATH\" ]; then set -- \"$@\" --t2g-map \"$T2G_PATH\"; fi\nif [ -n \"$WLF_ABS\" ]; then set -- \"$@\" --unfiltered-pl \"$WLF_ABS\"; else set -- \"$@\" --unfiltered-pl; fi\nsimpleaf quant \"$@\"\n[ -d \"$WORK/simpleaf_quant/af_quant\" ] || { echo \"ERROR: simpleaf quant did not produce $WORK/simpleaf_quant/af_quant\" >&2; exit 1; }\n[ -s \"$WORK/simpleaf_quant/af_quant/alevin/quants.h5ad\" ] || { echo \"ERROR: simpleaf quant did not produce alevin/quants.h5ad under $WORK/simpleaf_quant/af_quant\" >&2; exit 1; }\nmkdir -p \"$REPO_ROOT/results/simpleaf/S1\"\n# the engine pre-creates the declared output parent — clear stale target first\nrm -rf \"$REPO_ROOT/results/simpleaf/S1/simpleaf_quant\"\nmv \"$WORK/simpleaf_quant\" \"$REPO_ROOT/results/simpleaf/S1/simpleaf_quant\"\n[ -d \"$REPO_ROOT/results/simpleaf/S1/simpleaf_quant/af_quant\" ] || { echo \"ERROR: failed to publish results/simpleaf/S1/simpleaf_quant/af_quant\" >&2; exit 1; }\n'"
+          ],
+          [
+            "simpleaf_quant_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n simpleaf-c34cc3b9 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/S2/simpleaf_quant'\\''\nset -euo pipefail\ncommand -v simpleaf >/dev/null 2>&1 || { echo \"ERROR: simpleaf not found in envs/simpleaf.yaml\" >&2; exit 1; }\n# upstream guard: only cellranger supports protocol = '\\''auto'\\''\nif [ \"10XV2\" = \"auto\" ]; then\n    echo \"Only cellranger supports protocol = '\\''auto'\\''. Please specify the protocol manually!\" >&2\n    exit 1\nfi\ncase \"10XV2\" in\n    10XV1) CHEM=\"10xv1\" ;;\n    10XV2) CHEM=\"10xv2\" ;;\n    10XV3) CHEM=\"10xv3\" ;;\n    10XV4) CHEM=\"10xv4-3p\" ;;\n    dropseq) CHEM=\"dropseq\" ;;\n    *) echo \"Unsupported protocol '\\''10XV2'\\'' for simpleaf\" >&2; exit 1 ;;\nesac\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\n# upstream txp2gene channel: index-built t2g, user txp2gene, or empty\nT2G_PATH=\"\"\nif [ -n \"\" ]; then\n    [ -f \"\" ] || { echo \"txp2gene file not found: \" >&2; exit 1; }\n    T2G_PATH=$(realpath \"\")\nelif [ -f refs/simpleaf_index/ref/t2g_3col.tsv ]; then\n    T2G_PATH=$(realpath refs/simpleaf_index/ref/t2g_3col.tsv)\nfi\n# prebuilt index override (upstream ch_simpleaf_index); fail fast with a clear\n# message when the index is absent (the engine cannot know a prebuilt path)\nif [ -n \"\" ]; then IDX=\"\"; else IDX=\"refs/simpleaf_index/index\"; fi\n[ -d \"$IDX\" ] || { echo \"simpleaf index not found: $IDX (set --arg simpleaf_index=... or let simpleaf_index build it)\" >&2; exit 1; }\nIDX_ABS=$(realpath \"$IDX\")\n[ -f \"raw/S2_R1.fastq.gz\" ] || { echo \"missing R1 FASTQ: raw/S2_R1.fastq.gz\" >&2; exit 1; }\n[ -f \"raw/S2_R2.fastq.gz\" ] || { echo \"missing R2 FASTQ: raw/S2_R2.fastq.gz\" >&2; exit 1; }\nR1_ABS=$(realpath \"raw/S2_R1.fastq.gz\")\nR2_ABS=$(realpath \"raw/S2_R2.fastq.gz\")\n# upstream picks the whitelist per protocol (assets/protocols.json); the\n# config key is the override. simpleaf quant REQUIRES a cell-filtering arg\n# (live: an empty PL left --anndata-out bare and clap aborted).\nif [ -n \"\" ]; then WLF=\"\"\nelse\n    case \"10XV2\" in\n        10XV1) WLF=\"assets/whitelist/10x_V1_barcode_whitelist.txt.gz\" ;;\n        10XV2) WLF=\"assets/whitelist/10x_V2_barcode_whitelist.txt.gz\" ;;\n        10XV3) WLF=\"assets/whitelist/10x_V3_barcode_whitelist.txt.gz\" ;;\n        10XV4) WLF=\"assets/whitelist/10x_V4_barcode_whitelist.txt.gz\" ;;\n        *) WLF=\"\" ;;\n    esac\nfi\nWLF_ABS=\"\"\nif [ -n \"$WLF\" ]; then\n    [ -f \"$WLF\" ] || { echo \"barcode whitelist not found: $WLF\" >&2; exit 1; }\n    WLF_ABS=$(realpath \"$WLF\")\nfi\n# Per-instance scratch under TMPDIR: every sample rule runs in parallel in the\n# same workdir, so fixed names (simpleaf_quant/, ALEVIN_FRY_HOME=.) race and\n# swap/lose per-sample outputs. The EXIT trap removes the scratch on success\n# and on failure (cleanup_scratch.sh keeps the rm out of trap text because the\n# engine'\\''s shell safety validator rejects trap-embedded recursive rm).\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '\\''${TMPDIR:-/tmp}'\\''\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/simpleaf_quant.S2.XXXXXX\")\ntrap '\\''bash \"$CLEANUP_SCRIPT\" \"$WORK\"'\\'' EXIT\ncd \"$WORK\"\nexport ALEVIN_FRY_HOME=\"$WORK\"\n# prep simpleaf in this instance'\\''s scratch home\nsimpleaf set-paths\n# run simpleaf quant (cell filtering: upstream hardcodes '\\''unfiltered-pl'\\'' -> input_type is always raw)\nset -- --chemistry \"$CHEM\" --index \"$IDX_ABS\" --reads1 \"$R1_ABS\" --reads2 \"$R2_ABS\" --resolution \"cr-like\" --output \"$WORK/simpleaf_quant\" --threads 6 --anndata-out\nif [ -n \"$T2G_PATH\" ]; then set -- \"$@\" --t2g-map \"$T2G_PATH\"; fi\nif [ -n \"$WLF_ABS\" ]; then set -- \"$@\" --unfiltered-pl \"$WLF_ABS\"; else set -- \"$@\" --unfiltered-pl; fi\nsimpleaf quant \"$@\"\n[ -d \"$WORK/simpleaf_quant/af_quant\" ] || { echo \"ERROR: simpleaf quant did not produce $WORK/simpleaf_quant/af_quant\" >&2; exit 1; }\n[ -s \"$WORK/simpleaf_quant/af_quant/alevin/quants.h5ad\" ] || { echo \"ERROR: simpleaf quant did not produce alevin/quants.h5ad under $WORK/simpleaf_quant/af_quant\" >&2; exit 1; }\nmkdir -p \"$REPO_ROOT/results/simpleaf/S2\"\n# the engine pre-creates the declared output parent — clear stale target first\nrm -rf \"$REPO_ROOT/results/simpleaf/S2/simpleaf_quant\"\nmv \"$WORK/simpleaf_quant\" \"$REPO_ROOT/results/simpleaf/S2/simpleaf_quant\"\n[ -d \"$REPO_ROOT/results/simpleaf/S2/simpleaf_quant/af_quant\" ] || { echo \"ERROR: failed to publish results/simpleaf/S2/simpleaf_quant/af_quant\" >&2; exit 1; }\n'"
+          ],
+          [
+            "qcatch_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n qcatch-fe8db379 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/S1/qcatch'\\''\nset -euo pipefail\ncommand -v qcatch >/dev/null 2>&1 || { echo \"ERROR: qcatch not found in envs/qcatch.yaml\" >&2; exit 1; }\n[ -d \"results/simpleaf/S1/simpleaf_quant/af_quant\" ] || { echo \"ERROR: qcatch input directory not found: results/simpleaf/S1/simpleaf_quant/af_quant\" >&2; exit 1; }\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\nINPUT_ABS=$(realpath \"results/simpleaf/S1/simpleaf_quant/af_quant\")\n# upstream qcatch chemistry mapping (none for 10XV1/dropseq — QCatch infers or uses --n_partitions)\ncase \"10XV2\" in\n    10XV2) QCHEM=\"--chemistry 10X_3p_v2\" ;;\n    10XV3) QCHEM=\"--chemistry 10X_3p_v3\" ;;\n    10XV4) QCHEM=\"--chemistry 10X_3p_v4\" ;;\n    *) QCHEM=\"\" ;;\nesac\nif [ -n \"\" ]; then NP=\"--n_partitions \"; else NP=\"\"; fi\nif [ \"false\" = \"true\" ]; then DBL=\"--remove_doublets --visualize_doublets\"; else DBL=\"\"; fi\n# Per-instance scratch under TMPDIR: a fixed qcatch/ dir races across parallel\n# samples (one sample'\\''s report/h5ad can be moved or overwritten by another).\n# The EXIT trap cleans the scratch on success and on failure.\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '\\''${TMPDIR:-/tmp}'\\''\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/qcatch.S1.XXXXXX\")\ntrap '\\''bash \"$CLEANUP_SCRIPT\" \"$WORK\"'\\'' EXIT\ncd \"$WORK\"\nqcatch --input \"$INPUT_ABS\" --output \"$WORK/qcatch\" $QCHEM --save_filtered_h5ad --export_summary_table $NP $DBL\nfor f in \"$WORK/qcatch/QCatch_report.html\" \"$WORK/qcatch/filtered_quants.h5ad\" \"$WORK/qcatch/summary_table.csv\"; do\n    [ -s \"$f\" ] || { echo \"ERROR: qcatch did not produce $f\" >&2; exit 1; }\ndone\nrm -rf \"$REPO_ROOT/results/simpleaf/S1/qcatch\"\nmkdir -p \"$REPO_ROOT/results/simpleaf/S1/qcatch\"\nmv \"$WORK/qcatch/QCatch_report.html\" \"$REPO_ROOT/results/simpleaf/S1/qcatch/S1_qcatch_report.html\"\nmv \"$WORK/qcatch/filtered_quants.h5ad\" \"$REPO_ROOT/results/simpleaf/S1/qcatch/S1_filtered_quants.h5ad\"\nmv \"$WORK/qcatch/summary_table.csv\" \"$REPO_ROOT/results/simpleaf/S1/qcatch/S1_metrics_summary.csv\"\nfor f in \"S1_qcatch_report.html\" \"S1_filtered_quants.h5ad\" \"S1_metrics_summary.csv\"; do\n    [ -s \"$REPO_ROOT/results/simpleaf/S1/qcatch/$f\" ] || { echo \"ERROR: failed to publish results/simpleaf/S1/qcatch/$f\" >&2; exit 1; }\ndone\n'"
+          ],
+          [
+            "qcatch_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n qcatch-fe8db379 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/S2/qcatch'\\''\nset -euo pipefail\ncommand -v qcatch >/dev/null 2>&1 || { echo \"ERROR: qcatch not found in envs/qcatch.yaml\" >&2; exit 1; }\n[ -d \"results/simpleaf/S2/simpleaf_quant/af_quant\" ] || { echo \"ERROR: qcatch input directory not found: results/simpleaf/S2/simpleaf_quant/af_quant\" >&2; exit 1; }\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\nINPUT_ABS=$(realpath \"results/simpleaf/S2/simpleaf_quant/af_quant\")\n# upstream qcatch chemistry mapping (none for 10XV1/dropseq — QCatch infers or uses --n_partitions)\ncase \"10XV2\" in\n    10XV2) QCHEM=\"--chemistry 10X_3p_v2\" ;;\n    10XV3) QCHEM=\"--chemistry 10X_3p_v3\" ;;\n    10XV4) QCHEM=\"--chemistry 10X_3p_v4\" ;;\n    *) QCHEM=\"\" ;;\nesac\nif [ -n \"\" ]; then NP=\"--n_partitions \"; else NP=\"\"; fi\nif [ \"false\" = \"true\" ]; then DBL=\"--remove_doublets --visualize_doublets\"; else DBL=\"\"; fi\n# Per-instance scratch under TMPDIR: a fixed qcatch/ dir races across parallel\n# samples (one sample'\\''s report/h5ad can be moved or overwritten by another).\n# The EXIT trap cleans the scratch on success and on failure.\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '\\''${TMPDIR:-/tmp}'\\''\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/qcatch.S2.XXXXXX\")\ntrap '\\''bash \"$CLEANUP_SCRIPT\" \"$WORK\"'\\'' EXIT\ncd \"$WORK\"\nqcatch --input \"$INPUT_ABS\" --output \"$WORK/qcatch\" $QCHEM --save_filtered_h5ad --export_summary_table $NP $DBL\nfor f in \"$WORK/qcatch/QCatch_report.html\" \"$WORK/qcatch/filtered_quants.h5ad\" \"$WORK/qcatch/summary_table.csv\"; do\n    [ -s \"$f\" ] || { echo \"ERROR: qcatch did not produce $f\" >&2; exit 1; }\ndone\nrm -rf \"$REPO_ROOT/results/simpleaf/S2/qcatch\"\nmkdir -p \"$REPO_ROOT/results/simpleaf/S2/qcatch\"\nmv \"$WORK/qcatch/QCatch_report.html\" \"$REPO_ROOT/results/simpleaf/S2/qcatch/S2_qcatch_report.html\"\nmv \"$WORK/qcatch/filtered_quants.h5ad\" \"$REPO_ROOT/results/simpleaf/S2/qcatch/S2_filtered_quants.h5ad\"\nmv \"$WORK/qcatch/summary_table.csv\" \"$REPO_ROOT/results/simpleaf/S2/qcatch/S2_metrics_summary.csv\"\nfor f in \"S2_qcatch_report.html\" \"S2_filtered_quants.h5ad\" \"S2_metrics_summary.csv\"; do\n    [ -s \"$REPO_ROOT/results/simpleaf/S2/qcatch/$f\" ] || { echo \"ERROR: failed to publish results/simpleaf/S2/qcatch/$f\" >&2; exit 1; }\ndone\n'"
+          ],
+          [
+            "kallistobustools_ref_standard",
+            "set -euo pipefail\ncommand -v kb >/dev/null 2>&1 || { echo \"ERROR: kb not found in envs/kb-python.yaml\" >&2; exit 1; }\nFA=\"{config.fasta_prepared}\"\nGTF=\"{config.gtf_filtered}\"\n[ -f \"$FA\" ] || { echo \"ERROR: genome FASTA not found: $FA\" >&2; exit 1; }\n[ -f \"$GTF\" ] || { echo \"ERROR: filtered GTF not found: $GTF\" >&2; exit 1; }\nrm -f kb_ref_out.idx t2g.txt cdna.fa\nrm -rf refs/kallisto\nkb ref -i kb_ref_out.idx -g t2g.txt -f1 cdna.fa --workflow standard \"$FA\" \"$GTF\"\nfor f in kb_ref_out.idx t2g.txt cdna.fa; do\n    [ -s \"$f\" ] || { echo \"ERROR: kb ref did not produce $f\" >&2; exit 1; }\ndone\nmkdir -p refs/kallisto\nmv kb_ref_out.idx t2g.txt cdna.fa refs/kallisto/\n (declared template — no execution record)"
+          ],
+          [
+            "kallistobustools_ref_velocity",
+            "set -euo pipefail\ncommand -v kb >/dev/null 2>&1 || { echo \"ERROR: kb not found in envs/kb-python.yaml\" >&2; exit 1; }\nFA=\"{config.fasta_prepared}\"\nGTF=\"{config.gtf_filtered}\"\n[ -f \"$FA\" ] || { echo \"ERROR: genome FASTA not found: $FA\" >&2; exit 1; }\n[ -f \"$GTF\" ] || { echo \"ERROR: filtered GTF not found: $GTF\" >&2; exit 1; }\nrm -f kb_ref_out.idx t2g.txt cdna.fa intron.fa cdna_t2c.txt intron_t2c.txt\nrm -rf refs/kallisto\nkb ref -i kb_ref_out.idx -g t2g.txt -f1 cdna.fa -f2 intron.fa -c1 cdna_t2c.txt -c2 intron_t2c.txt --workflow \"{config.kb_workflow}\" \"$FA\" \"$GTF\"\nfor f in kb_ref_out.idx t2g.txt cdna.fa intron.fa cdna_t2c.txt intron_t2c.txt; do\n    [ -s \"$f\" ] || { echo \"ERROR: kb ref did not produce $f\" >&2; exit 1; }\ndone\nmkdir -p refs/kallisto\nmv kb_ref_out.idx t2g.txt cdna.fa intron.fa cdna_t2c.txt intron_t2c.txt refs/kallisto/\n (declared template — no execution record)"
+          ],
+          [
+            "kallistobustools_count",
+            "set -euo pipefail\ncommand -v kb >/dev/null 2>&1 || { echo \"ERROR: kb not found in envs/kb-python.yaml\" >&2; exit 1; }\nif [ \"{config.protocol}\" = \"auto\" ]; then\n    echo \"Only cellranger supports protocol = 'auto'. Please specify the protocol manually!\" >&2\n    exit 1\nfi\ncase \"{config.protocol}\" in\n    10XV1) TECH=\"10XV1\" ;;\n    10XV2) TECH=\"10XV2\" ;;\n    10XV3) TECH=\"10XV3\" ;;\n    10XV4) TECH=\"10XV4\" ;;\n    dropseq) TECH=\"DROPSEQ\" ;;\n    smartseq) TECH=\"SMARTSEQ\" ;;\n    *) echo \"Unsupported protocol '{config.protocol}' for kallisto\" >&2; exit 1 ;;\nesac\n# index/t2g: user-provided (prebuilt mode) or built by kb ref; fail fast with a\n# clear message when absent (upstream asserts txp2gene in prebuilt mode)\nif [ -n \"{config.kallisto_index}\" ]; then IDX=\"{config.kallisto_index}\"; else IDX=\"refs/kallisto/kb_ref_out.idx\"; fi\nif [ -n \"{config.txp2gene}\" ]; then T2G=\"{config.txp2gene}\"; else T2G=\"refs/kallisto/t2g.txt\"; fi\n[ -s \"$IDX\" ] || { echo \"kallisto index not found: $IDX (set --arg kallisto_index=... or let kb ref build it)\" >&2; exit 1; }\n[ -s \"$T2G\" ] || { echo \"t2g file not found: $T2G (pass --arg txp2gene=... in prebuilt-index mode)\" >&2; exit 1; }\nR1=\"raw/{sample}_R1.fastq.gz\"\nR2=\"raw/{sample}_R2.fastq.gz\"\n[ -s \"$R1\" ] || { echo \"ERROR: missing FASTQ: $R1\" >&2; exit 1; }\n[ -s \"$R2\" ] || { echo \"ERROR: missing FASTQ: $R2\" >&2; exit 1; }\n# velocity t2c maps: user overrides, then the ones built by kb ref (velocity workflows)\nC1_PATH=\"\"; C2_PATH=\"\"\nif [ -n \"{config.kb_t1c}\" ]; then\n    C1_PATH=\"{config.kb_t1c}\"\n    [ -s \"$C1_PATH\" ] || { echo \"ERROR: kb_t1c not found or empty: $C1_PATH\" >&2; exit 1; }\nelif [ -s refs/kallisto/cdna_t2c.txt ]; then\n    C1_PATH=\"refs/kallisto/cdna_t2c.txt\"\nfi\nif [ -n \"{config.kb_t2c}\" ]; then\n    C2_PATH=\"{config.kb_t2c}\"\n    [ -s \"$C2_PATH\" ] || { echo \"ERROR: kb_t2c not found or empty: $C2_PATH\" >&2; exit 1; }\nelif [ -s refs/kallisto/intron_t2c.txt ]; then\n    C2_PATH=\"refs/kallisto/intron_t2c.txt\"\nfi\n# upstream ext.args: --workflow <kb_workflow> --filter; -m = memory.toGiga() - 1\nMEMG=$(( {effective_memory_mb} / 1024 - 1 ))\nif [ \"$MEMG\" -lt 1 ]; then MEMG=1; fi\nOUT_DIR=\"{sample}.count\"\n# fresh work/output trees so a rerun cannot reuse or nest into stale dirs\nrm -rf \"$OUT_DIR\" \"results/kallisto/{sample}.count\"\nset -- -t {effective_threads} -i \"$IDX\" -g \"$T2G\" -x \"$TECH\" --workflow \"{config.kb_workflow}\" --filter -o \"$OUT_DIR\" -m \"${MEMG}G\"\nif [ -n \"$C1_PATH\" ]; then set -- \"$@\" -c1 \"$C1_PATH\"; fi\nif [ -n \"$C2_PATH\" ]; then set -- \"$@\" -c2 \"$C2_PATH\"; fi\nkb count \"$@\" \"$R1\" \"$R2\"\n# Real kb-python 0.28.2 output names differ per --workflow (verified in\n# kb_python/count.py: COUNTS_PREFIX='cells_x_genes', lamanno prefixes\n# spliced/unspliced, nac bustools_count emits mature/nascent/ambiguous):\n#   standard: cells_x_genes.{mtx,barcodes.txt,genes.txt}\n#   lamanno:  spliced.{mtx,barcodes.txt,genes.txt} + unspliced.{...}\n#   nac:      cells_x_genes.{mature,nascent,ambiguous}.mtx +\n#             cells_x_genes.{barcodes.txt,genes.txt}\n# Validate the exact contract for this workflow; never accept a fabricated\n# cells_x_genes.mtx for lamanno/nac.\nrequire_kb_counts_dir() {\n    d=\"$1\"\n    [ -d \"$d\" ] || { echo \"ERROR: kb count did not produce $d\" >&2; exit 1; }\n    case \"{config.kb_workflow}\" in\n        standard)\n            files=\"cells_x_genes.mtx cells_x_genes.barcodes.txt cells_x_genes.genes.txt\"\n            ;;\n        lamanno)\n            files=\"spliced.mtx spliced.barcodes.txt spliced.genes.txt unspliced.mtx unspliced.barcodes.txt unspliced.genes.txt\"\n            ;;\n        nac)\n            files=\"cells_x_genes.mature.mtx cells_x_genes.nascent.mtx cells_x_genes.ambiguous.mtx cells_x_genes.barcodes.txt cells_x_genes.genes.txt\"\n            ;;\n        *)\n            echo \"ERROR: unsupported kb_workflow '{config.kb_workflow}' (expected standard, lamanno, or nac)\" >&2\n            exit 1\n            ;;\n    esac\n    for f in $files; do\n        [ -s \"$d/$f\" ] || { echo \"ERROR: kb count ({config.kb_workflow}) did not produce $d/$f\" >&2; exit 1; }\n    done\n}\nrequire_kb_counts_dir \"$OUT_DIR/counts_unfiltered\"\nif [ \"{config.protocol}\" != \"smartseq\" ] && [ \"{config.protocol}\" != \"dropseq\" ]; then\n    require_kb_counts_dir \"$OUT_DIR/counts_filtered\"\nfi\nmkdir -p results/kallisto\n# the engine pre-creates the declared output parent — mv would nest inside it\nrm -rf \"results/kallisto/{sample}.count\"\nmv \"$OUT_DIR\" \"results/kallisto/{sample}.count\"\n[ -d \"results/kallisto/{sample}.count/counts_unfiltered\" ] || { echo \"ERROR: failed to publish results/kallisto/{sample}.count\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "star_genomegenerate",
+            "set -euo pipefail\ncommand -v STAR >/dev/null 2>&1 || { echo \"ERROR: STAR not found in envs/star_genomegenerate.yaml\" >&2; exit 1; }\nFA=\"{config.fasta_prepared}\"\nGTF=\"{config.gtf_filtered}\"\n[ -s \"$FA\" ] || { echo \"ERROR: genome FASTA not found or empty: $FA\" >&2; exit 1; }\n[ -s \"$GTF\" ] || { echo \"ERROR: filtered GTF not found or empty: $GTF\" >&2; exit 1; }\nsamtools faidx \"$FA\"\nNUM_BASES=$(gawk '{sum = sum + $2}END{if ((log(sum)/log(2))/2 - 1 > 14) {printf \"%d\", 14} else {printf \"%d\", int((log(sum)/log(2))/2 - 1)}}' \"${FA}.fai\")\nif [ -z \"$NUM_BASES\" ] || [ \"$NUM_BASES\" -lt 1 ]; then NUM_BASES=1; fi\n# fresh index tree: stale star/, refs/star_index, or an upgraded legacy index\n# (refs/star_index_upgraded) must not be reused/nested or shadow this build\nrm -rf star refs/star_index refs/star_index_upgraded\nmkdir -p star refs/star_index\nSTAR --runMode genomeGenerate --genomeDir star/ --genomeFastaFiles \"$FA\" --sjdbGTFfile \"$GTF\" --runThreadN {effective_threads} --genomeSAindexNbases $NUM_BASES --limitGenomeGenerateRAM $(( {effective_memory_mb} * 1024 * 1024 - 100000000 ))\n[ -s star/Genome ] || { echo \"ERROR: STAR genomeGenerate did not produce star/Genome\" >&2; exit 1; }\nmv star refs/star_index/star\n (declared template — no execution record)"
+          ],
+          [
+            "star_genomeparams_upgrade",
+            "set -euo pipefail\nIDX=\"{config.star_index}\"\n[ -d \"$IDX\" ] || { echo \"ERROR: STAR index directory not found: $IDX\" >&2; exit 1; }\n[ -s \"$IDX/genomeParameters.txt\" ] || { echo \"ERROR: legacy genomeParameters.txt not found or empty in $IDX\" >&2; exit 1; }\n# fresh output tree: stale star/ or refs/star_index_upgraded would make ln -s fail EEXIST or nest\nrm -rf star refs/star_index_upgraded\n# symlink every index file except genomeParameters.txt (upstream stageAs + loop)\nmkdir -p star refs/star_index_upgraded\nfor f in \"$IDX\"/*; do\n    name=$(basename \"$f\")\n    if [ \"$name\" = \"genomeParameters.txt\" ]; then\n        continue\n    fi\n    ln -s \"$(readlink -f \"$f\")\" \"star/$name\"\ndone\ngawk -F'\\t' -v OFS='\\t' '\n    $1 == \"versionGenome\" && $2 == \"20201\" {\n        print \"versionGenome\", \"2.7.4a\"\n        seen_upgraded = 1\n        next\n    }\n    $1 == \"genomeType\"          { seen_genomeType = 1 }\n    $1 == \"genomeTransformType\" { seen_transformType = 1 }\n    $1 == \"genomeTransformVCF\"  { seen_transformVCF = 1 }\n    { print }\n    END {\n        if (seen_upgraded) {\n            if (!seen_genomeType)    print \"genomeType\", \"Full\"\n            if (!seen_transformType) print \"genomeTransformType\", \"None\"\n            if (!seen_transformVCF)  print \"genomeTransformVCF\", \"-\"\n        }\n    }\n' \"$IDX/genomeParameters.txt\" > star/genomeParameters.txt\n[ -s star/genomeParameters.txt ] || { echo \"ERROR: genomeParameters.txt rewrite produced no output\" >&2; exit 1; }\nmv star refs/star_index_upgraded/star\n (declared template — no execution record)"
+          ],
+          [
+            "star_align",
+            "set -euo pipefail\ncommand -v STAR >/dev/null 2>&1 || { echo \"ERROR: STAR not found in envs/star_align.yaml\" >&2; exit 1; }\nif [ \"{config.protocol}\" = \"auto\" ]; then\n    echo \"Only cellranger supports protocol = 'auto'. Please specify the protocol manually!\" >&2\n    exit 1\nfi\n# upstream protocols.json mapping: soloType + per-protocol extra_args (--soloUMIlen)\ncase \"{config.protocol}\" in\n    10XV1) SOLO=\"CB_UMI_Simple\"; UMI_LEN=\"10\" ;;\n    10XV2) SOLO=\"CB_UMI_Simple\"; UMI_LEN=\"10\" ;;\n    10XV3) SOLO=\"CB_UMI_Simple\"; UMI_LEN=\"12\" ;;\n    10XV4) SOLO=\"CB_UMI_Simple\"; UMI_LEN=\"12\" ;;\n    dropseq) SOLO=\"CB_UMI_Simple\"; UMI_LEN=\"\" ;;\n    smartseq) SOLO=\"SmartSeq\"; UMI_LEN=\"\" ;;\n    *) echo \"Unsupported protocol '{config.protocol}' for star\" >&2; exit 1 ;;\nesac\n# Index selection: an explicit star_index wins unless it was explicitly\n# selected as a legacy index for upgrade (star_index_legacy=true, in which\n# case star_genomeparams_upgrade's refs/star_index_upgraded/star is used);\n# with no explicit index, use the freshly built refs/star_index/star. A stale\n# refs/star_index_upgraded directory must never shadow an explicit or built\n# index (the upgrade rule and genomeGenerate clear it when active).\nif [ -n \"{config.star_index}\" ]; then\n    if [ \"{config.star_index_legacy}\" = \"true\" ]; then\n        INDEX=\"refs/star_index_upgraded/star\"\n    else\n        INDEX=\"{config.star_index}\"\n    fi\nelse\n    INDEX=\"refs/star_index/star\"\nfi\n[ -d \"$INDEX\" ] && [ -s \"$INDEX/Genome\" ] || { echo \"STAR index not found or incomplete: $INDEX (set --arg star_index=... or let star_genomegenerate build it)\" >&2; exit 1; }\nR1=\"raw/{sample}_R1.fastq.gz\"\nR2=\"raw/{sample}_R2.fastq.gz\"\n[ -s \"$R1\" ] || { echo \"ERROR: missing FASTQ: $R1\" >&2; exit 1; }\n[ -s \"$R2\" ] || { echo \"ERROR: missing FASTQ: $R2\" >&2; exit 1; }\nGTF=\"{config.gtf_filtered}\"\nif [ \"{config.star_ignore_sjdbgtf}\" != \"true\" ]; then\n    [ -s \"$GTF\" ] || { echo \"ERROR: filtered GTF not found or empty: $GTF\" >&2; exit 1; }\nfi\n# Private per-instance scratch: concurrent sample instances must never share\n# whitelist.uncompressed.txt, STAR temp files or Solo.out intermediates.\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '${TMPDIR:-/tmp}'\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/star_align.{sample}.XXXXXX\")\ntrap 'bash \"$CLEANUP_SCRIPT\" \"$WORK\"' EXIT\n# upstream picks the whitelist per protocol (assets/protocols.json); the\n# config key is the override. Live: a hardcoded V3 whitelist against\n# 10XV2 reads silently filtered every cell out.\nif [ -n \"{config.whitelist}\" ]; then WLF=\"{config.whitelist}\"\nelse\n    case \"{config.protocol}\" in\n        10XV1) WLF=\"assets/whitelist/10x_V1_barcode_whitelist.txt.gz\" ;;\n        10XV2) WLF=\"assets/whitelist/10x_V2_barcode_whitelist.txt.gz\" ;;\n        10XV3) WLF=\"assets/whitelist/10x_V3_barcode_whitelist.txt.gz\" ;;\n        10XV4) WLF=\"assets/whitelist/10x_V4_barcode_whitelist.txt.gz\" ;;\n        *) WLF=\"\" ;;\n    esac\nfi\nWLF_ABS=\"\"\nif [ -n \"$WLF\" ]; then\n    [ -s \"$WLF\" ] || { echo \"ERROR: barcode whitelist not found or empty: $WLF\" >&2; exit 1; }\n    WLF_ABS=$(realpath \"$WLF\")\n    WL_NAME=\"whitelist_{config.protocol}.txt\"\n    if [[ \"$WLF_ABS\" == *.gz ]]; then gzip -cdf \"$WLF_ABS\" > \"$WORK/$WL_NAME\"; else cp \"$WLF_ABS\" \"$WORK/$WL_NAME\"; fi\n    [ -s \"$WORK/$WL_NAME\" ] || { echo \"ERROR: failed to prepare barcode whitelist from $WLF\" >&2; exit 1; }\nfi\nEXPECTED_CELLS=\"{config.expected_cells}\"\nif [ -n \"$EXPECTED_CELLS\" ]; then\n    case \"$EXPECTED_CELLS\" in\n        *[!0-9]*) echo \"ERROR: expected_cells must be a positive integer: $EXPECTED_CELLS\" >&2; exit 1 ;;\n    esac\nfi\n# Supported STARsolo feature combinations for this port's Gene-matrix\n# conversion path are exactly 'Gene' and 'Gene Velocyto'. Other STARsolo\n# features (GeneFull, SJ, GeneFull_*) produce different Solo.out directory\n# names that the conversion rules do not read, and standalone Velocyto is\n# rejected by STAR 2.7.10b itself (cell filtering indexes featureInd[Gene]).\n# Fail closed before STAR runs rather than letting STAR succeed and downstream\n# conversion fail.\ncase \"{config.star_feature}\" in\n    \"Gene\") NEEDS_VELOCYTO=0 ;;\n    \"Gene Velocyto\") NEEDS_VELOCYTO=1 ;;\n    \"Velocyto\")\n        echo \"ERROR: unsupported star_feature value 'Velocyto': STARsolo Velocyto requires Gene features; use 'Gene Velocyto'\" >&2\n        exit 1\n        ;;\n    *)\n        echo \"ERROR: unsupported star_feature value '{config.star_feature}': only 'Gene' and 'Gene Velocyto' are supported\" >&2\n        exit 1\n        ;;\nesac\nSOLO_FEATURES=()\nread -r -a SOLO_FEATURES <<< \"{config.star_feature}\"\n# upstream ext.args: --readFilesCommand zcat --runDirPerm All_RWX --outWigType bedGraph --twopassMode Basic\n# --outSAMtype BAM SortedByCoordinate --limitBAMsortRAM <memory>; reads passed REVERSE first.\n# Build STAR argv as an array and pass every path/value quoted; --soloFeatures\n# receives one argv token per requested feature (STAR 2.7 rejects a single\n# \"Gene Velocyto\" token).\nSTAR_ARGS=(--genomeDir \"$(realpath \"$INDEX\")\" --readFilesIn \"$(realpath \"$R2\")\" \"$(realpath \"$R1\")\" --runThreadN {effective_threads} --outFileNamePrefix \"$WORK/{sample}.\" --readFilesCommand zcat --runDirPerm All_RWX --outWigType bedGraph --twopassMode Basic --outSAMtype BAM SortedByCoordinate --limitBAMsortRAM $(( {effective_memory_mb} * 1024 * 1024 )) --soloType \"$SOLO\" --soloFeatures \"${SOLO_FEATURES[@]}\")\nif [ -n \"$WLF_ABS\" ]; then\n    STAR_ARGS+=(--soloCBwhitelist \"$WORK/$WL_NAME\")\nelse\n    # CB_UMI_Simple requires a whitelist argument — the literal \"None\"\n    # demultiplexes without one (dropseq/smartseq, upstream has no\n    # whitelist for these; live: STARsolo aborted with \"--soloCBwhitelist\n    # is not defined\").\n    STAR_ARGS+=(--soloCBwhitelist None)\nfi\nif [ -n \"$UMI_LEN\" ]; then STAR_ARGS+=(--soloUMIlen \"$UMI_LEN\"); fi\nif [ -n \"$EXPECTED_CELLS\" ]; then STAR_ARGS+=(--soloCellFilter CellRanger2.2 \"$EXPECTED_CELLS\" 0.99 10); fi\nif [ \"{config.star_ignore_sjdbgtf}\" != \"true\" ]; then STAR_ARGS+=(--sjdbGTFfile \"$(realpath \"$GTF\")\"); fi\nrun_star() {\n    STAR \"${STAR_ARGS[@]}\" \"$@\"\n}\n# RG tags are passed as separate argv tokens (no embedded single quotes):\n# upstream's Nextflow shell text uses shell quoting, which strips the quotes\n# before STAR sees them; a shell variable expanded unquoted would instead hand\n# STAR literal 'SM:...' values and produce an invalid @RG line.\nif [ -n \"{config.seq_center}\" ]; then\n    run_star --outSAMattrRGline \"ID:{sample}\" \"CN:{config.seq_center}\" \"SM:{sample}\"\nelse\n    run_star --outSAMattrRGline \"ID:{sample}\" \"SM:{sample}\"\nfi\nSOLO=\"$WORK/{sample}.Solo.out\"\n[ -d \"$SOLO\" ] || { echo \"ERROR: STAR did not produce $SOLO\" >&2; exit 1; }\n[ -s \"$WORK/{sample}.Log.final.out\" ] || { echo \"ERROR: STAR did not produce {sample}.Log.final.out\" >&2; exit 1; }\nif [ \"$NEEDS_VELOCYTO\" = \"1\" ]; then\n    for sub in raw filtered; do\n        [ -d \"$SOLO/Velocyto/$sub\" ] || { echo \"ERROR: STARsolo Velocyto output directory missing: $SOLO/Velocyto/$sub\" >&2; exit 1; }\n        for f in barcodes.tsv features.tsv ambiguous.mtx spliced.mtx unspliced.mtx; do\n            [ -s \"$SOLO/Velocyto/$sub/$f\" ] || { echo \"ERROR: STARsolo Velocyto output file missing or empty: $SOLO/Velocyto/$sub/$f\" >&2; exit 1; }\n        done\n    done\nfi\n# upstream compresses the tsv/mtx files inside Solo.out before publishing\nfind \"$SOLO\" \\( -name \"*.tsv\" -o -name \"*.mtx\" \\) -exec gzip {} \\;\nif [ -d \"$SOLO/Velocyto\" ]; then\n    if [ -d \"$SOLO/Velocyto/raw\" ]; then mv \"$SOLO/Velocyto/raw\" \"$SOLO/Velocyto/velocyto_raw\"; fi\n    if [ -d \"$SOLO/Velocyto/filtered\" ]; then mv \"$SOLO/Velocyto/filtered\" \"$SOLO/Velocyto/velocyto_filtered\"; fi\nfi\nif [ \"$NEEDS_VELOCYTO\" = \"1\" ]; then\n    [ -d \"$SOLO/Velocyto/velocyto_raw\" ] || { echo \"ERROR: STARsolo Velocyto output missing: $SOLO/Velocyto/velocyto_raw\" >&2; exit 1; }\n    [ -d \"$SOLO/Velocyto/velocyto_filtered\" ] || { echo \"ERROR: STARsolo Velocyto output missing: $SOLO/Velocyto/velocyto_filtered\" >&2; exit 1; }\nfi\n\n# fresh output tree: stale results/star/{sample} would make mv nest inside itself\nOUT_DIR=\"results/star/{sample}\"\nrm -rf \"$OUT_DIR\"\nmkdir -p \"$OUT_DIR\"\nmv \"$SOLO\" \"$WORK/{sample}.Log.final.out\" \"$OUT_DIR/\"\nfor f in \"$WORK/{sample}.Log.out\" \"$WORK/{sample}.Log.progress.out\"; do\n    if [ -f \"$f\" ]; then mv \"$f\" \"$OUT_DIR/\"; fi\ndone\nif [ -f \"$WORK/{sample}.Aligned.sortedByCoord.out.bam\" ]; then\n    if [ \"{config.save_align_intermeds}\" = \"true\" ]; then mv \"$WORK/{sample}.Aligned.sortedByCoord.out.bam\" \"$OUT_DIR/\"; fi\nfi\n[ -d \"$OUT_DIR/{sample}.Solo.out\" ] || { echo \"ERROR: Solo.out was not published\" >&2; exit 1; }\n[ -s \"$OUT_DIR/{sample}.Log.final.out\" ] || { echo \"ERROR: Log.final.out was not published\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "cellrangerarc_mkgtf",
+            "set -euo pipefail\ncommand -v cellranger-arc >/dev/null 2>&1 || {\n    echo \"ERROR: cellrangerarc_mkgtf requires cellranger-arc 2.0.2 (proprietary 10x Genomics software, no conda/pixi package).\" >&2\n    echo \"ERROR: No cellranger-arc executable was found on PATH; this branch is NOT verified on this host. Install licensed Cell Ranger ARC or place the licensed binary on PATH.\" >&2\n    exit 1\n}\nGTF_IN=\"{config.gtf_filtered}\"\n[ -s \"$GTF_IN\" ] || { echo \"ERROR: filtered GTF not found or empty: $GTF_IN\" >&2; exit 1; }\nrm -f refs/cellrangerarc.filtered.gtf\ncellranger-arc mkgtf \"$GTF_IN\" refs/cellrangerarc.filtered.gtf --attribute=gene_biotype:protein_coding --attribute=gene_biotype:lncRNA --attribute=gene_biotype:pseudogene\n[ -s refs/cellrangerarc.filtered.gtf ] || { echo \"ERROR: cellranger-arc mkgtf produced no output: refs/cellrangerarc.filtered.gtf\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "cellrangerarc_mkref",
+            "set -euo pipefail\ncommand -v cellranger-arc >/dev/null 2>&1 || {\n    echo \"ERROR: cellrangerarc_mkref requires cellranger-arc 2.0.2 (proprietary 10x Genomics software, no conda/pixi package).\" >&2\n    echo \"ERROR: No cellranger-arc executable was found on PATH; this branch is NOT verified on this host. Install licensed Cell Ranger ARC or place the licensed binary on PATH.\" >&2\n    exit 1\n}\nFASTA_IN=\"{config.fasta_prepared}\"\nGTF_IN=\"refs/cellrangerarc.filtered.gtf\"\n[ -s \"$FASTA_IN\" ] || { echo \"ERROR: genome FASTA not found or empty: $FASTA_IN\" >&2; exit 1; }\n[ -s \"$GTF_IN\" ] || { echo \"ERROR: filtered GTF not found or empty: $GTF_IN\" >&2; exit 1; }\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\nSAFE_REF_HELPER=\"$REPO_ROOT/scripts/safe_ref_path.py\"\n[ -f \"$SAFE_REF_HELPER\" ] || { echo \"ERROR: safe reference path helper not found: $SAFE_REF_HELPER\" >&2; exit 1; }\n# upstream cellrangerarc/mkref writes config with genome: [\"${prefix}\"] — a\n# PLAIN genome directory name (no slash); the mkref tool creates that folder\n# in the working directory. Derive the plain name from the declared reference\n# path (honoring a non-default cellrangerarc_reference), run in per-instance\n# scratch, then publish the built directory to the declared path.\nREF_PATH=\"{config.cellrangerarc_reference}\"\nDEST=$(python3 \"$SAFE_REF_HELPER\" --path \"$REF_PATH\" --root refs) || {\n    echo \"ERROR: invalid cellrangerarc_reference '$REF_PATH': must be a dedicated path under refs/\" >&2\n    exit 1\n}\nGENOME_NAME=\"${DEST##*/}\"\ncase \"$GENOME_NAME\" in\n    \"\"|\".\"|\"..\"|*/*)\n        echo \"ERROR: cellrangerarc_reference must end in a plain genome directory name: $DEST\" >&2\n        exit 1\n        ;;\nesac\nFASTA_ABS=$(realpath \"$FASTA_IN\")\nGTF_ABS=$(realpath \"$GTF_IN\")\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '${TMPDIR:-/tmp}'\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/cellrangerarc_mkref.XXXXXX\")\ntrap 'bash \"$CLEANUP_SCRIPT\" \"$WORK\"' EXIT\n# upstream generates the mkref config when no --cellrangerarc_config is given\nif [ -n \"{config.cellrangerarc_config}\" ]; then\n    [ -f \"{config.cellrangerarc_config}\" ] || { echo \"ERROR: cellrangerarc_config not found: {config.cellrangerarc_config}\" >&2; exit 1; }\n    cp \"{config.cellrangerarc_config}\" \"$WORK/config\"\nelse\n    python3 - \"$WORK/config\" \"$GENOME_NAME\" \"$FASTA_ABS\" \"$GTF_ABS\" <<'CODE'\nimport sys\npath, genome, fasta, gtf = sys.argv[1:]\nconfig = open(path, \"w\")\nconfig.write(\"{\\n\")\nconfig.write('\\torganism: \"refdata\"\\n')\nconfig.write('\\tgenome: [\"{}\"]\\n'.format(genome))\nconfig.write('\\tinput_fasta: [\"{}\"]\\n'.format(fasta))\nconfig.write('\\tinput_gtf: [\"{}\"]\\n'.format(gtf))\nconfig.write(\"}\")\nconfig.close()\nCODE\nfi\ncd \"$WORK\"\ncellranger-arc mkref --config=\"$WORK/config\" --nthreads {effective_threads}\n[ -d \"$WORK/$GENOME_NAME\" ] || { echo \"ERROR: cellranger-arc mkref did not create genome directory '$GENOME_NAME' (config genome must be the plain basename of cellrangerarc_reference=$REF_PATH)\" >&2; exit 1; }\n[ -s \"$WORK/$GENOME_NAME/reference.json\" ] || { echo \"ERROR: cellranger-arc mkref did not produce $GENOME_NAME/reference.json\" >&2; exit 1; }\nrm -rf \"$DEST\"\nmkdir -p \"$(dirname \"$DEST\")\"\nmv \"$WORK/$GENOME_NAME\" \"$DEST\"\n[ -s \"$DEST/reference.json\" ] || { echo \"ERROR: failed to publish $DEST/reference.json\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "cellrangerarc_count",
+            "set -euo pipefail\ncommand -v cellranger-arc >/dev/null 2>&1 || {\n    echo \"ERROR: cellrangerarc_count requires cellranger-arc 2.0.2 (proprietary 10x Genomics software, no conda/pixi package).\" >&2\n    echo \"ERROR: No cellranger-arc executable was found on PATH; this branch is NOT verified on this host. Install licensed Cell Ranger ARC or place the licensed binary on PATH.\" >&2\n    exit 1\n}\nfor f in \"{input[0]}\" \"{input[1]}\" \"{input[2]}\" \"{input[3]}\" \"{input[4]}\"; do\n    [ -s \"$f\" ] || { echo \"ERROR: multiome FASTQ not found or empty: $f\" >&2; exit 1; }\ndone\n[ -d \"{config.cellrangerarc_reference}\" ] || { echo \"ERROR: cellranger-arc reference not found: {config.cellrangerarc_reference}\" >&2; exit 1; }\n[ -s \"raw/{sample}_gex_S1_L001_R1_001.fastq.gz\" ] || { echo \"ERROR: missing GEX R1 FASTQ\" >&2; exit 1; }\n[ -s \"raw/{sample}_atac_S1_L001_R3_001.fastq.gz\" ] || { echo \"ERROR: missing ATAC R3 FASTQ\" >&2; exit 1; }\n# Private per-sample scratch: the upstream shell stages all samples under a\n# shared fastqs/ directory; concurrent sample instances must not race on it.\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '${TMPDIR:-/tmp}'\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/cellrangerarc_count.{sample}.XXXXXX\")\ntrap 'bash \"$CLEANUP_SCRIPT\" \"$WORK\"' EXIT\nmkdir -p \"$WORK/fastqs\"\ncp \"{input[0]}\" \"{input[1]}\" \"{input[2]}\" \"{input[3]}\" \"{input[4]}\" \"$WORK/fastqs/\"\nfastq_folder=\"$WORK/fastqs\"\ncat > \"$WORK/{sample}_lib.csv\" <<EOF\nfastqs,sample,library_type\n$fastq_folder,{sample}_gex,Gene Expression\n$fastq_folder,{sample}_atac,Chromatin Accessibility\nEOF\nif [ -n \"{config.expected_cells}\" ]; then EXPECT_CELLS=\"--expect-cells {config.expected_cells}\"; else EXPECT_CELLS=\"\"; fi\n# same LMEM auto-sizing as the cellranger rules (live jobmngr-hang safeguard)\nLMEM=\"{config.cellranger_localmem}\"\ncase \"$LMEM\" in ''|*[!0-9]*) LMEM=0 ;; esac\nif [ \"$LMEM\" -le 0 ]; then\n    LMEM=0\n    if [ -r /proc/meminfo ]; then\n        avail_kb=$(gawk '/^MemAvailable:/ {print $2; exit}' /proc/meminfo || true)\n        if [ -n \"$avail_kb\" ]; then LMEM=$(( avail_kb * 2 / 3 / 1024 / 1024 )); fi\n    fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=$(( {effective_memory_mb} * 2 / 3 / 1024 )); fi\n    if [ \"$LMEM\" -le 0 ]; then LMEM=1; fi\nfi\nREF_ABS=$(realpath \"{config.cellrangerarc_reference}\")\ncd \"$WORK\"\ncellranger-arc count --id=\"{sample}\" --libraries=\"{sample}_lib.csv\" --reference=\"$REF_ABS\" --localcores {effective_threads} --localmem $LMEM $EXPECT_CELLS\nfor f in \"{sample}/outs/filtered_feature_bc_matrix.h5\" \"{sample}/outs/raw_feature_bc_matrix.h5\" \"{sample}/outs/web_summary.html\"; do\n    [ -s \"$f\" ] || { echo \"ERROR: cellranger-arc count did not produce $f\" >&2; exit 1; }\ndone\n# publishDir-equivalent relocation of the outs/ tree (upstream publishes outdir/cellrangerarc/count/)\nrm -rf \"$REPO_ROOT/results/{config.aligner}/count/{sample}\"\nmkdir -p \"$REPO_ROOT/results/{config.aligner}/count/{sample}/outs\"\ncp -r {sample}/outs/. \"$REPO_ROOT/results/{config.aligner}/count/{sample}/outs/\"\nfor f in \"filtered_feature_bc_matrix.h5\" \"raw_feature_bc_matrix.h5\" \"web_summary.html\"; do\n    [ -s \"$REPO_ROOT/results/{config.aligner}/count/{sample}/outs/$f\" ] || { echo \"ERROR: failed to publish results/{config.aligner}/count/{sample}/outs/$f\" >&2; exit 1; }\ndone\n (declared template — no execution record)"
+          ],
+          [
+            "mtx_to_h5ad_raw",
+            "set -euo pipefail; python3 scripts/mtx_to_h5ad_cellranger.py --input \"{input}\" --output \"{output}\" --sample \"{sample}\"; [ -s \"{output}\" ] || { echo \"ERROR: mtx_to_h5ad_raw did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "mtx_to_h5ad_filtered",
+            "set -euo pipefail; python3 scripts/mtx_to_h5ad_cellranger.py --input \"{input}\" --output \"{output}\" --sample \"{sample}\"; [ -s \"{output}\" ] || { echo \"ERROR: mtx_to_h5ad_filtered did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "mtx_to_h5ad_multi_raw",
+            "set -euo pipefail; python3 scripts/mtx_to_h5ad_cellranger.py --input \"{input}\" --output \"{output}\" --sample \"{sample}\"; [ -s \"{output}\" ] || { echo \"ERROR: mtx_to_h5ad_multi_raw did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "mtx_to_h5ad_multi_filtered",
+            "set -euo pipefail; python3 scripts/mtx_to_h5ad_cellranger.py --input \"{input}\" --output \"{output}\" --sample \"{sample}\"; [ -s \"{output}\" ] || { echo \"ERROR: mtx_to_h5ad_multi_filtered did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "mtx_to_h5ad_simpleaf_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n scanpy-aa560967 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/mtx_conversions/S1'\\''\nset -euo pipefail; python3 scripts/mtx_to_h5ad_simpleaf.py --input \"results/simpleaf/S1/simpleaf_quant/af_quant\" --output \"results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad\" --sample \"S1\"; [ -s \"results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad\" ] || { echo \"ERROR: mtx_to_h5ad_simpleaf did not produce results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad\" >&2; exit 1; }\n'"
+          ],
+          [
+            "mtx_to_h5ad_simpleaf_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n scanpy-aa560967 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/mtx_conversions/S2'\\''\nset -euo pipefail; python3 scripts/mtx_to_h5ad_simpleaf.py --input \"results/simpleaf/S2/simpleaf_quant/af_quant\" --output \"results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad\" --sample \"S2\"; [ -s \"results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad\" ] || { echo \"ERROR: mtx_to_h5ad_simpleaf did not produce results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad\" >&2; exit 1; }\n'"
+          ],
+          [
+            "mtx_to_h5ad_kallisto_raw",
+            "set -euo pipefail; T2G=\"{config.txp2gene}\"; [ -n \"$T2G\" ] || T2G=refs/kallisto/t2g.txt; [ -s \"$T2G\" ] || { echo \"t2g file not found: $T2G\" >&2; exit 1; }; [ -d \"{input}/counts_unfiltered\" ] || { echo \"ERROR: counts_unfiltered missing under {input}\" >&2; exit 1; }; python3 scripts/mtx_to_h5ad_kallisto.py --input \"{input}/counts_unfiltered\" --output \"{output}\" --sample \"{sample}\" --t2g \"$T2G\" --workflow \"{config.kb_workflow}\"; [ -s \"{output}\" ] || { echo \"ERROR: mtx_to_h5ad_kallisto_raw did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "mtx_to_h5ad_kallisto_filtered",
+            "set -euo pipefail; T2G=\"{config.txp2gene}\"; [ -n \"$T2G\" ] || T2G=refs/kallisto/t2g.txt; [ -s \"$T2G\" ] || { echo \"t2g file not found: $T2G\" >&2; exit 1; }; [ -d \"{input}/counts_filtered\" ] || { echo \"ERROR: counts_filtered missing under {input}\" >&2; exit 1; }; python3 scripts/mtx_to_h5ad_kallisto.py --input \"{input}/counts_filtered\" --output \"{output}\" --sample \"{sample}\" --t2g \"$T2G\" --workflow \"{config.kb_workflow}\"; [ -s \"{output}\" ] || { echo \"ERROR: mtx_to_h5ad_kallisto_filtered did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "mtx_to_h5ad_star_raw",
+            "set -euo pipefail; [ -d \"{input}/Gene/raw\" ] || { echo \"ERROR: STAR Solo.out/Gene/raw missing under {input}\" >&2; exit 1; }; python3 scripts/mtx_to_h5ad_star.py --input \"{input}/Gene/raw\" --output \"{output}\" --sample \"{sample}\"; [ -s \"{output}\" ] || { echo \"ERROR: mtx_to_h5ad_star_raw did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "mtx_to_h5ad_star_filtered",
+            "set -euo pipefail; [ -d \"{input}/Gene/filtered\" ] || { echo \"ERROR: STAR Solo.out/Gene/filtered missing under {input}\" >&2; exit 1; }; python3 scripts/mtx_to_h5ad_star.py --input \"{input}/Gene/filtered\" --output \"{output}\" --sample \"{sample}\"; [ -s \"{output}\" ] || { echo \"ERROR: mtx_to_h5ad_star_filtered did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "cellbender_removebackground_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n cellbender-3555308a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/S1/cellbender_removebackground'\\''\nset -euo pipefail\ncommand -v cellbender >/dev/null 2>&1 || { echo \"ERROR: cellbender not found in envs/cellbender.yaml\" >&2; exit 1; }\n[ -s \"results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad\" ] || { echo \"ERROR: cellbender input h5ad not found or empty: results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad\" >&2; exit 1; }\n# Private per-instance scratch: cellbender writes its outputs, checkpoint and\n# TMPDIR next to the output prefix and resumes a stale ckpt.tar.gz on rerun\n# (live: \"mv: cannot stat '\\''S1_posterior.h5'\\''\"). A fresh mktemp dir gives every\n# run clean checkpoint semantics and keeps parallel sample instances isolated.\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '\\''${TMPDIR:-/tmp}'\\''\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/cellbender.S1.XXXXXX\")\ntrap '\\''bash \"$CLEANUP_SCRIPT\" \"$WORK\"'\\'' EXIT\ncd \"$WORK\"\nTMPDIR=\"$WORK\" cellbender remove-background --cpu-threads 6 --estimator-multiple-cpu --input \"$REPO_ROOT/results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad\" --output \"S1.h5\"\nfor f in \"S1.h5\" \"S1_filtered.h5\" \"S1_posterior.h5\" \"S1_cell_barcodes.csv\" \"S1_metrics.csv\" \"S1.pdf\" \"S1.log\"; do\n    [ -s \"$f\" ] || { echo \"ERROR: cellbender did not produce $f\" >&2; exit 1; }\ndone\nrm -rf \"$REPO_ROOT/results/simpleaf/S1/cellbender_removebackground\"\nmkdir -p \"$REPO_ROOT/results/simpleaf/S1/cellbender_removebackground\"\nmv \"S1.h5\" \"S1_filtered.h5\" \"S1_posterior.h5\" \"S1_cell_barcodes.csv\" \"S1_metrics.csv\" \"S1.pdf\" \"S1.log\" \"$REPO_ROOT/results/simpleaf/S1/cellbender_removebackground/\"\nfor f in \"S1_cell_barcodes.csv\" \"S1_filtered.h5\"; do\n    [ -s \"$REPO_ROOT/results/simpleaf/S1/cellbender_removebackground/$f\" ] || { echo \"ERROR: failed to publish results/simpleaf/S1/cellbender_removebackground/$f\" >&2; exit 1; }\ndone\n'"
+          ],
+          [
+            "cellbender_removebackground_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n cellbender-3555308a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/S2/cellbender_removebackground'\\''\nset -euo pipefail\ncommand -v cellbender >/dev/null 2>&1 || { echo \"ERROR: cellbender not found in envs/cellbender.yaml\" >&2; exit 1; }\n[ -s \"results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad\" ] || { echo \"ERROR: cellbender input h5ad not found or empty: results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad\" >&2; exit 1; }\n# Private per-instance scratch: cellbender writes its outputs, checkpoint and\n# TMPDIR next to the output prefix and resumes a stale ckpt.tar.gz on rerun\n# (live: \"mv: cannot stat '\\''S1_posterior.h5'\\''\"). A fresh mktemp dir gives every\n# run clean checkpoint semantics and keeps parallel sample instances isolated.\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '\\''${TMPDIR:-/tmp}'\\''\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/cellbender.S2.XXXXXX\")\ntrap '\\''bash \"$CLEANUP_SCRIPT\" \"$WORK\"'\\'' EXIT\ncd \"$WORK\"\nTMPDIR=\"$WORK\" cellbender remove-background --cpu-threads 6 --estimator-multiple-cpu --input \"$REPO_ROOT/results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad\" --output \"S2.h5\"\nfor f in \"S2.h5\" \"S2_filtered.h5\" \"S2_posterior.h5\" \"S2_cell_barcodes.csv\" \"S2_metrics.csv\" \"S2.pdf\" \"S2.log\"; do\n    [ -s \"$f\" ] || { echo \"ERROR: cellbender did not produce $f\" >&2; exit 1; }\ndone\nrm -rf \"$REPO_ROOT/results/simpleaf/S2/cellbender_removebackground\"\nmkdir -p \"$REPO_ROOT/results/simpleaf/S2/cellbender_removebackground\"\nmv \"S2.h5\" \"S2_filtered.h5\" \"S2_posterior.h5\" \"S2_cell_barcodes.csv\" \"S2_metrics.csv\" \"S2.pdf\" \"S2.log\" \"$REPO_ROOT/results/simpleaf/S2/cellbender_removebackground/\"\nfor f in \"S2_cell_barcodes.csv\" \"S2_filtered.h5\"; do\n    [ -s \"$REPO_ROOT/results/simpleaf/S2/cellbender_removebackground/$f\" ] || { echo \"ERROR: failed to publish results/simpleaf/S2/cellbender_removebackground/$f\" >&2; exit 1; }\ndone\n'"
+          ],
+          [
+            "anndata_barcodes_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n anndata-989fa1c2 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/mtx_conversions/S1'\\''\nset -euo pipefail; python3 scripts/barcodes.py --h5ad \"results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad\" --barcodes \"results/simpleaf/S1/cellbender_removebackground/S1_cell_barcodes.csv\" --output \"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad\"; [ -s \"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad\" ] || { echo \"ERROR: anndata_barcodes did not produce results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad\" >&2; exit 1; }\n'"
+          ],
+          [
+            "anndata_barcodes_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n anndata-989fa1c2 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/mtx_conversions/S2'\\''\nset -euo pipefail; python3 scripts/barcodes.py --h5ad \"results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad\" --barcodes \"results/simpleaf/S2/cellbender_removebackground/S2_cell_barcodes.csv\" --output \"results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad\"; [ -s \"results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad\" ] || { echo \"ERROR: anndata_barcodes did not produce results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad\" >&2; exit 1; }\n'"
+          ],
+          [
+            "concat_h5ad_filtered",
+            "set -euo pipefail\nINPUTS=()\nif [ -n \"{input}\" ]; then read -r -a INPUTS <<< \"{input}\"; fi\n[ \"${#INPUTS[@]}\" -gt 0 ] || { echo \"ERROR: concat_h5ad_filtered received no input h5ads\" >&2; exit 1; }\nfor f in \"${INPUTS[@]}\"; do [ -s \"$f\" ] || { echo \"ERROR: missing input h5ad: $f\" >&2; exit 1; }; done\npython3 scripts/concat_h5ad.py --inputs \"${INPUTS[@]}\" --samplesheet \"{config.samplesheet}\" --input-type filtered --output \"{output}\"\n[ -s \"{output}\" ] || { echo \"ERROR: concat_h5ad_filtered did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "concat_h5ad_cellbender_filter",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n scanpy-aa560967 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/mtx_conversions'\\''\nset -euo pipefail\nINPUTS=()\nif [ -n \"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad\" ]; then read -r -a INPUTS <<< \"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad\"; fi\n[ \"${#INPUTS[@]}\" -gt 0 ] || { echo \"ERROR: concat_h5ad_cellbender_filter received no input h5ads\" >&2; exit 1; }\nfor f in \"${INPUTS[@]}\"; do [ -s \"$f\" ] || { echo \"ERROR: missing input h5ad: $f\" >&2; exit 1; }; done\npython3 scripts/concat_h5ad.py --inputs \"${INPUTS[@]}\" --samplesheet \"test/fixtures/samplesheet.csv\" --input-type cellbender_filter --output \"results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.h5ad\"\n[ -s \"results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.h5ad\" ] || { echo \"ERROR: concat_h5ad_cellbender_filter did not produce results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.h5ad\" >&2; exit 1; }\n'"
+          ],
+          [
+            "concat_h5ad_raw",
+            "set -euo pipefail\nINPUTS=()\nif [ -n \"{input}\" ]; then read -r -a INPUTS <<< \"{input}\"; fi\n[ \"${#INPUTS[@]}\" -gt 0 ] || { echo \"ERROR: concat_h5ad_raw received no input h5ads\" >&2; exit 1; }\nfor f in \"${INPUTS[@]}\"; do [ -s \"$f\" ] || { echo \"ERROR: missing input h5ad: $f\" >&2; exit 1; }; done\npython3 scripts/concat_h5ad.py --inputs \"${INPUTS[@]}\" --samplesheet \"{config.samplesheet}\" --input-type raw --output \"{output}\"\n[ -s \"{output}\" ] || { echo \"ERROR: concat_h5ad_raw did not produce {output}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "anndatar_convert_filtered",
+            "set -euo pipefail; [ -s \"{input}\" ] || { echo \"ERROR: anndatar_convert input h5ad missing: {input}\" >&2; exit 1; }; Rscript scripts/anndatar_convert.R --input=\"{input}\" --output-seurat=\"{output[0]}\" --output-sce=\"{output[1]}\"; [ -s \"{output[0]}\" ] || { echo \"ERROR: anndatar_convert did not produce {output[0]}\" >&2; exit 1; }; [ -s \"{output[1]}\" ] || { echo \"ERROR: anndatar_convert did not produce {output[1]}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "anndatar_convert_cellbender_filter_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n anndatar-8cce3f12 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/mtx_conversions/S1'\\''\nset -euo pipefail; [ -s \"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad\" ] || { echo \"ERROR: anndatar_convert input h5ad missing: results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad\" >&2; exit 1; }; Rscript scripts/anndatar_convert.R --input=\"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad\" --output-seurat=\"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.seurat.rds\" --output-sce=\"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.sce.rds\"; [ -s \"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.seurat.rds\" ] || { echo \"ERROR: anndatar_convert did not produce results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.seurat.rds\" >&2; exit 1; }; [ -s \"results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.sce.rds\" ] || { echo \"ERROR: anndatar_convert did not produce results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.sce.rds\" >&2; exit 1; }\n'"
+          ],
+          [
+            "anndatar_convert_cellbender_filter_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n anndatar-8cce3f12 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/mtx_conversions/S2'\\''\nset -euo pipefail; [ -s \"results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad\" ] || { echo \"ERROR: anndatar_convert input h5ad missing: results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad\" >&2; exit 1; }; Rscript scripts/anndatar_convert.R --input=\"results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad\" --output-seurat=\"results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.seurat.rds\" --output-sce=\"results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.sce.rds\"; [ -s \"results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.seurat.rds\" ] || { echo \"ERROR: anndatar_convert did not produce results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.seurat.rds\" >&2; exit 1; }; [ -s \"results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.sce.rds\" ] || { echo \"ERROR: anndatar_convert did not produce results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.sce.rds\" >&2; exit 1; }\n'"
+          ],
+          [
+            "anndatar_convert_raw",
+            "set -euo pipefail; [ -s \"{input}\" ] || { echo \"ERROR: anndatar_convert input h5ad missing: {input}\" >&2; exit 1; }; Rscript scripts/anndatar_convert.R --input=\"{input}\" --output-seurat=\"{output[0]}\" --output-sce=\"{output[1]}\"; [ -s \"{output[0]}\" ] || { echo \"ERROR: anndatar_convert did not produce {output[0]}\" >&2; exit 1; }; [ -s \"{output[1]}\" ] || { echo \"ERROR: anndatar_convert did not produce {output[1]}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "anndatar_convert_combined_filtered",
+            "set -euo pipefail; [ -s \"{input}\" ] || { echo \"ERROR: anndatar_convert input h5ad missing: {input}\" >&2; exit 1; }; Rscript scripts/anndatar_convert.R --input=\"{input}\" --output-seurat=\"{output[0]}\" --output-sce=\"{output[1]}\"; [ -s \"{output[0]}\" ] || { echo \"ERROR: anndatar_convert did not produce {output[0]}\" >&2; exit 1; }; [ -s \"{output[1]}\" ] || { echo \"ERROR: anndatar_convert did not produce {output[1]}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "anndatar_convert_combined_cellbender_filter",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n anndatar-8cce3f12 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/simpleaf/mtx_conversions'\\''\nset -euo pipefail; [ -s \"results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.h5ad\" ] || { echo \"ERROR: anndatar_convert input h5ad missing: results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.h5ad\" >&2; exit 1; }; Rscript scripts/anndatar_convert.R --input=\"results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.h5ad\" --output-seurat=\"results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.seurat.rds\" --output-sce=\"results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.sce.rds\"; [ -s \"results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.seurat.rds\" ] || { echo \"ERROR: anndatar_convert did not produce results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.seurat.rds\" >&2; exit 1; }; [ -s \"results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.sce.rds\" ] || { echo \"ERROR: anndatar_convert did not produce results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.sce.rds\" >&2; exit 1; }\n'"
+          ],
+          [
+            "anndatar_convert_combined_raw",
+            "set -euo pipefail; [ -s \"{input}\" ] || { echo \"ERROR: anndatar_convert input h5ad missing: {input}\" >&2; exit 1; }; Rscript scripts/anndatar_convert.R --input=\"{input}\" --output-seurat=\"{output[0]}\" --output-sce=\"{output[1]}\"; [ -s \"{output[0]}\" ] || { echo \"ERROR: anndatar_convert did not produce {output[0]}\" >&2; exit 1; }; [ -s \"{output[1]}\" ] || { echo \"ERROR: anndatar_convert did not produce {output[1]}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "collect_versions",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n gzip-0d9f89b8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/pipeline_info'\\''\nset -euo pipefail\nmkdir -p results/pipeline_info\nVERSIONS=results/pipeline_info/nf_core_scrnaseq_software_mqc_versions.yml\n: > \"$VERSIONS\"\nSTAR_DETAILS_SKIP=0\nif [ \"simpleaf\" = \"star\" ]; then\n    if [ \"10XV2\" = \"smartseq\" ]; then\n        STAR_DETAILS_SKIP=1\n    fi\n    case \"Gene\" in\n        \"Gene\"|\"Gene Velocyto\") ;;\n        *) STAR_DETAILS_SKIP=1 ;;\n    esac\nfi\nCELLBENDER_RAN=0\nif [ \"false\" != \"true\" ] && [ \"simpleaf\" != \"cellrangerarc\" ] && [ \"$STAR_DETAILS_SKIP\" != \"1\" ]; then\n    CELLBENDER_RAN=1\nfi\nCONCAT_RAN=1\nif [ \"$STAR_DETAILS_SKIP\" = \"1\" ]; then\n    CONCAT_RAN=0\nfi\nif [ \"false\" != \"true\" ] && [ \"simpleaf\" != \"cellrangerarc\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"FASTQC\":\n  fastqc: 0.12.1\nEOF\nfi\nif [ \"true\" = \"true\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"GUNZIP_FASTA\":\n  gunzip: 1.13\nEOF\nfi\nif [ \"true\" = \"true\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"GUNZIP_GTF\":\n  gunzip: 1.13\nEOF\nfi\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"GTF_GENE_FILTER\":\n  python: 3.9.5\nEOF\nif [ \"false\" = \"true\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"GTF_SOURCE_FIX\":\n  gawk: 5.3.1\nEOF\nfi\nif [ \"$STAR_DETAILS_SKIP\" != \"1\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"MTX_TO_H5AD\":\n  python: 3.11.18\n  scanpy: 1.10.2\n  pandas: 2.3.0\n  anndata: 0.11.4\nEOF\nfi\nif [ \"$CONCAT_RAN\" = \"1\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"CONCAT_H5AD\":\n  scanpy: 1.10.2\n  pandas: 2.3.0\n  anndata: 0.11.4\nEOF\nfi\nif [ \"$STAR_DETAILS_SKIP\" != \"1\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"ANNDATAR_CONVERT\":\n  anndataR: 1.0.2\n  rhdf5: 2.54.1\n  SeuratObject: 5.4.0\n  SingleCellExperiment: 1.32.0\nEOF\nfi\nif [ \"false\" != \"true\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"MULTIQC\":\n  multiqc: 1.34\nEOF\nfi\ncase \"simpleaf\" in\n    cellranger)\n        MKGTF_NEEDED=0\n        if [ \"true\" = \"true\" ]; then\n            MKGTF_NEEDED=1\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"CELLRANGER_MKREF\":\n  cellranger: 10.0.0\nEOF\n        fi\n        MKVDJREF_NEEDED=0\n        if [ \"false\" = \"true\" ] && [ -z \"\" ] && [ \"false\" != \"true\" ]; then\n            MKVDJREF_NEEDED=1\n            MKGTF_NEEDED=1\n        fi\n        if [ \"$MKGTF_NEEDED\" = \"1\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"CELLRANGER_MKGTF\":\n  cellranger: 10.0.0\nEOF\n        fi\n        if [ \"$MKVDJREF_NEEDED\" = \"1\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"CELLRANGER_MKVDJREF\":\n  cellranger: 10.0.0\nEOF\n        fi\n        if [ \"false\" = \"true\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"CELLRANGER_MULTI\":\n  cellranger: 10.0.0\nEOF\n        else\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"CELLRANGER_COUNT\":\n  cellranger: 10.0.0\nEOF\n        fi\n        ;;\n    cellrangerarc)\n        if [ \"true\" = \"true\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"CELLRANGERARC_MKGTF\":\n  cellrangerarc: 2.0.2\n\"CELLRANGERARC_MKREF\":\n  cellrangerarc: 2.0.2\nEOF\n        fi\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"CELLRANGERARC_COUNT\":\n  cellrangerarc: 2.0.2\nEOF\n        ;;\n    simpleaf)\n        if [ -z \"\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"SIMPLEAF_INDEX\":\n  alevin-fry: 0.11.2\n  piscem: 0.12.2\n  salmon: 1.10.3\n  simpleaf: 0.19.5\nEOF\n        fi\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"SIMPLEAF_QUANT\":\n  alevin-fry: 0.11.2\n  piscem: 0.12.2\n  salmon: 1.10.3\n  simpleaf: 0.19.5\nEOF\n        if [ \"false\" != \"true\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"QCATCH\":\n  qcatch: 0.2.12\n  scrublet: 0.2.3\nEOF\n        fi\n        ;;\n    kallisto)\n        if [ -z \"\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"KALLISTOBUSTOOLS_REF\":\n  kallistobustools: 0.28.2\nEOF\n        fi\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"KALLISTOBUSTOOLS_COUNT\":\n  kallistobustools: 0.28.2\nEOF\n        ;;\n    star)\n        if [ -z \"\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"STAR_GENOMEGENERATE\":\n  star: 2.7.11b\n  samtools: 1.21\n  gawk: 5.1.0\nEOF\n        fi\n        if [ -n \"\" ] && [ \"false\" = \"true\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"STAR_GENOMEPARAMS_UPGRADE\":\n  gawk: 5.3.1\nEOF\n        fi\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"STAR_ALIGN\":\n  star: 2.7.10b\nEOF\n        ;;\nesac\nif [ \"$CELLBENDER_RAN\" = \"1\" ]; then\ncat >> \"$VERSIONS\" <<'\\''EOF'\\''\n\"CELLBENDER_REMOVEBACKGROUND\":\n  cellbender: 0.3.2\n\"ANNDATA_BARCODES\":\n  python: 3.12.11\n  anndata: 0.11.4\n  pandas: 2.3.0\nEOF\nfi\n[ -s \"$VERSIONS\" ] || { echo \"ERROR: collect_versions did not produce the versions YAML\" >&2; exit 1; }\n'"
+          ],
+          [
+            "workflow_summary",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n gzip-0d9f89b8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/pipeline_info'\\''\nset -euo pipefail\nmkdir -p results/pipeline_info\ncat > results/pipeline_info/workflow_summary_mqc.yaml <<'\\''EOF'\\''\nid: \"nf-core-scrnaseq-summary\"\ndescription: \" - this information is collected when the pipeline is started.\"\nsection_name: \"nf-core/scrnaseq Workflow Summary\"\nsection_href: \"https://github.com/nf-core/scrnaseq\"\nplot_type: \"html\"\ndata: |\n    <dl class=\"dl-horizontal\">\n        <dt>nf-core/scrnaseq</dt><dd><em>v4.2.0</em></dd>\n        <dt>oxo-flow-scrnaseq port</dt><dd><em>v1.0.0</em></dd>\n        <dt>Aligner</dt><dd><code>simpleaf</code></dd>\n        <dt>Protocol</dt><dd><code>10XV2</code></dd>\n        <dt>Expected cells</dt><dd><code></code></dd>\n        <dt>Save aligner intermediate files</dt><dd><code>true</code></dd>\n        <dt>Skip FastQC</dt><dd><code>false</code></dd>\n        <dt>Skip CellBender</dt><dd><code>false</code></dd>\n        <dt>Skip QCatch</dt><dd><code>false</code></dd>\n        <dt>Skip MultiQC</dt><dd><code>false</code></dd>\n        <dt>Samplesheet</dt><dd><code>test/fixtures/samplesheet.csv</code></dd>\n        <dt>FASTA</dt><dd><code>refs/refdata.fa.gz</code></dd>\n        <dt>GTF</dt><dd><code>refs/refdata.gtf.gz</code></dd>\n        <dt>Barcode whitelist</dt><dd><code></code></dd>\n        <dt>kb workflow</dt><dd><code>standard</code></dd>\n        <dt>STAR features</dt><dd><code>Gene</code></dd>\n        <dt>simpleaf UMI resolution</dt><dd><code>cr-like</code></dd>\n        <dt>Remove doublets (QCatch)</dt><dd><code>false</code></dd>\n        <dt>MultiQC title</dt><dd><code></code></dd>\n    </dl>\nEOF\n[ -s results/pipeline_info/workflow_summary_mqc.yaml ] || { echo \"ERROR: workflow_summary did not produce the summary YAML\" >&2; exit 1; }\n'"
+          ],
+          [
+            "methods_description",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n python39-2d56f233 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/pipeline_info'\\''\nset -euo pipefail\n[ -s \"assets/methods_description_template.yml\" ] || { echo \"ERROR: methods description template missing: assets/methods_description_template.yml\" >&2; exit 1; }\nmkdir -p results/pipeline_info\n# upstream methodsDescriptionText fills the ${...} placeholders of the template\n# (braces are built via chr() so the engine'\\''s wildcard scanner never sees them)\npython3 - <<'\\''PYEOF'\\''\nimport pathlib\n\nb = chr(123)\ne = chr(125)\n\ndef ph(name):\n    return \"$\" + b + name + e\n\ntemplate = pathlib.Path(\"assets/methods_description_template.yml\").read_text()\nsubs = [\n    (ph(\"workflow.manifest.version\"), \"1.0.0\"),\n    (\"Nextflow v\" + ph(\"workflow.nextflow.version\"), \"oxo-flow v0.36.1\"),\n    (ph(\"workflow.commandLine\"), \"oxo-flow run main.oxoflow\"),\n    (ph(\"doi_text\"), \" \"),\n    (ph(\"tool_citations\"), \"Tools used in the workflow included: FastQC (Andrews 2010), Cell Ranger (Zheng et al. 2017), STAR (Dobin et al. 2013), simpleaf, alevin-fry (He et al. 2024), kallisto|bustools (Bray et al. 2016; Melsted et al. 2021), CellBender (Fleming et al. 2023), scanpy (Wolf et al. 2018), MultiQC (Ewels et al. 2016).\"),\n    (ph(\"tool_bibliography\"), \"\"),\n    (ph(\"nodoi_text\"), \"\"),\n]\nfor key, value in subs:\n    template = template.replace(key, value)\npathlib.Path(\"results/pipeline_info/methods_description_mqc.yaml\").write_text(template)\nPYEOF\n[ -s \"results/pipeline_info/methods_description_mqc.yaml\" ] || { echo \"ERROR: methods_description did not produce results/pipeline_info/methods_description_mqc.yaml\" >&2; exit 1; }\n'"
+          ],
+          [
+            "multiqc",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq' && conda run --no-capture-output -n multiqc-12f456df bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/multiqc'\\''\nset -euo pipefail\ncommand -v multiqc >/dev/null 2>&1 || { echo \"ERROR: multiqc not found in envs/multiqc.yaml\" >&2; exit 1; }\n[ -s \"assets/multiqc_config.yml\" ] || { echo \"ERROR: MultiQC config not found or empty: assets/multiqc_config.yml\" >&2; exit 1; }\n# Private scratch directory: staging into the shared workflow cwd leaked stale\n# aligner files from previous runs into later reports. Each input is staged in\n# its own subdirectory (mirroring nf-core stageAs '\\''?/*'\\'') so same-named files\n# from different samples (web_summary.html, quants.h5ad) never overwrite each\n# other; MultiQC scans recursively.\nREPO_ROOT=$(pwd)\nCLEANUP_SCRIPT=\"$REPO_ROOT/scripts/cleanup_scratch.sh\"\n[ -f \"$CLEANUP_SCRIPT\" ] || { echo \"ERROR: scratch cleanup helper not found: $CLEANUP_SCRIPT\" >&2; exit 1; }\ncase \"${TMPDIR:-/tmp}\" in\n    /*) SCRATCH_ROOT=\"${TMPDIR:-/tmp}\" ;;\n    *) echo \"ERROR: TMPDIR must be an absolute path: '\\''${TMPDIR:-/tmp}'\\''\" >&2; exit 1 ;;\nesac\n[ -d \"$SCRATCH_ROOT\" ] || { echo \"ERROR: TMPDIR directory not found: $SCRATCH_ROOT\" >&2; exit 1; }\nWORK=$(mktemp -d \"$SCRATCH_ROOT/multiqc.XXXXXX\")\ntrap '\\''bash \"$CLEANUP_SCRIPT\" \"$WORK\"'\\'' EXIT\ni=0\nINPUT_FILES=()\nif [ -n \"results/fastqc/S1_1_fastqc.html results/fastqc/S2_1_fastqc.html results/fastqc/S1_1_fastqc.zip results/fastqc/S2_1_fastqc.zip results/fastqc/S1_2_fastqc.html results/fastqc/S2_2_fastqc.html results/fastqc/S1_2_fastqc.zip results/fastqc/S2_2_fastqc.zip results/simpleaf/count/S1/outs/web_summary.html results/simpleaf/count/S2/outs/web_summary.html results/simpleaf/multi/S1/outs/web_summary.html results/simpleaf/multi/S2/outs/web_summary.html results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants.h5ad results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants.h5ad results/star/S1/S1.Log.final.out results/star/S2/S2.Log.final.out\" ]; then read -r -a INPUT_FILES <<< \"results/fastqc/S1_1_fastqc.html results/fastqc/S2_1_fastqc.html results/fastqc/S1_1_fastqc.zip results/fastqc/S2_1_fastqc.zip results/fastqc/S1_2_fastqc.html results/fastqc/S2_2_fastqc.html results/fastqc/S1_2_fastqc.zip results/fastqc/S2_2_fastqc.zip results/simpleaf/count/S1/outs/web_summary.html results/simpleaf/count/S2/outs/web_summary.html results/simpleaf/multi/S1/outs/web_summary.html results/simpleaf/multi/S2/outs/web_summary.html results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants.h5ad results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants.h5ad results/star/S1/S1.Log.final.out results/star/S2/S2.Log.final.out\"; fi\nfor f in \"${INPUT_FILES[@]}\"; do\n    if [ -e \"$f\" ]; then\n        i=$((i + 1))\n        mkdir -p \"$WORK/stage/$i\"\n        cp -r \"$f\" \"$WORK/stage/$i/\"\n    fi\ndone\nif [ \"$i\" -eq 0 ]; then\n    echo \"ERROR: multiqc received no existing input files\" >&2\n    exit 1\nfi\nfor f in \"results/pipeline_info/nf_core_scrnaseq_software_mqc_versions.yml\" \"results/pipeline_info/workflow_summary_mqc.yaml\" \"results/pipeline_info/methods_description_mqc.yaml\"; do\n    [ -s \"$f\" ] || { echo \"ERROR: missing MultiQC metadata input: $f\" >&2; exit 1; }\n    cp \"$f\" \"$WORK/\"\ndone\ncp \"assets/multiqc_config.yml\" \"$WORK/multiqc_config.yml\"\nif [ -n \"\" ]; then\n    ( cd \"$WORK\" && multiqc --force --title \"\" --config multiqc_config.yml . )\nelse\n    ( cd \"$WORK\" && multiqc --force --config multiqc_config.yml . )\nfi\nfor f in multiqc_report.html multiqc_data multiqc_plots; do\n    [ -e \"$WORK/$f\" ] || { echo \"ERROR: multiqc did not produce $f\" >&2; exit 1; }\ndone\n# fresh-dir semantics: a resumed run keeps the previous results/ tree\n# and mv refuses to merge into a non-empty dir (live: \"cannot overwrite\n# '\\''results/multiqc/multiqc_data'\\'': Directory not empty\")\nrm -rf \"$REPO_ROOT/results/multiqc\"\nmkdir -p \"$REPO_ROOT/results/multiqc\"\nmv \"$WORK/multiqc_report.html\" \"$WORK/multiqc_data\" \"$WORK/multiqc_plots\" \"$REPO_ROOT/results/multiqc/\"\n[ -s \"$REPO_ROOT/results/multiqc/multiqc_report.html\" ] || { echo \"ERROR: failed to publish results/multiqc/multiqc_report.html\" >&2; exit 1; }\n'"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "anndata_barcodes_cohort_S1",
+                "results/simpleaf/S1/cellbender_removebackground/S1_cell_barcodes.csv",
+                "1.4 KiB",
+                "2026-12-20T11:21:29Z"
+              ],
+              [
+                "anndata_barcodes_cohort_S1",
+                "results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad",
+                "276.0 KiB",
+                "2026-12-20T11:21:00Z"
+              ],
+              [
+                "anndata_barcodes_cohort_S2",
+                "results/simpleaf/S2/cellbender_removebackground/S2_cell_barcodes.csv",
+                "1.5 KiB",
+                "2026-12-20T11:21:30Z"
+              ],
+              [
+                "anndata_barcodes_cohort_S2",
+                "results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad",
+                "275.9 KiB",
+                "2026-12-20T11:21:00Z"
+              ],
+              [
+                "anndatar_convert_cellbender_filter_cohort_S1",
+                "results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad",
+                "79.0 KiB",
+                "2026-12-20T11:21:55Z"
+              ],
+              [
+                "anndatar_convert_cellbender_filter_cohort_S2",
+                "results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad",
+                "81.2 KiB",
+                "2026-12-20T11:21:55Z"
+              ],
+              [
+                "anndatar_convert_combined_cellbender_filter",
+                "results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.h5ad",
+                "147.7 KiB",
+                "2026-12-20T11:22:11Z"
+              ],
+              [
+                "cellbender_removebackground_cohort_S1",
+                "results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad",
+                "276.0 KiB",
+                "2026-12-20T11:21:00Z"
+              ],
+              [
+                "cellbender_removebackground_cohort_S2",
+                "results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad",
+                "275.9 KiB",
+                "2026-12-20T11:21:00Z"
+              ],
+              [
+                "concat_h5ad_cellbender_filter",
+                "results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad",
+                "79.0 KiB",
+                "2026-12-20T11:21:55Z"
+              ],
+              [
+                "concat_h5ad_cellbender_filter",
+                "results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad",
+                "81.2 KiB",
+                "2026-12-20T11:21:55Z"
+              ],
+              [
+                "fastqc_cohort_S1",
+                "raw/S1_R1.fastq.gz",
+                "1.4 MiB",
+                "2026-12-12T18:26:47Z"
+              ],
+              [
+                "fastqc_cohort_S1",
+                "raw/S1_R2.fastq.gz",
+                "1.3 MiB",
+                "2026-12-12T18:26:47Z"
+              ],
+              [
+                "fastqc_cohort_S2",
+                "raw/S2_R1.fastq.gz",
+                "1.4 MiB",
+                "2026-12-12T18:26:47Z"
+              ],
+              [
+                "fastqc_cohort_S2",
+                "raw/S2_R2.fastq.gz",
+                "1.3 MiB",
+                "2026-12-12T18:26:47Z"
+              ],
+              [
+                "gtf_gene_filter",
+                "refs/refdata.fa",
+                "50.8 KiB",
+                "2026-12-20T11:20:06Z"
+              ],
+              [
+                "gtf_gene_filter",
+                "refs/refdata.gtf",
+                "2.1 KiB",
+                "2026-12-20T11:20:06Z"
+              ],
+              [
+                "gunzip_fasta",
+                "refs/refdata.fa.gz",
+                "15.5 KiB",
+                "2026-12-19T14:50:07Z"
+              ],
+              [
+                "gunzip_gtf",
+                "refs/refdata.gtf.gz",
+                "284 B",
+                "2026-12-12T18:26:47Z"
+              ],
+              [
+                "methods_description",
+                "assets/methods_description_template.yml",
+                "3.1 KiB",
+                "2026-12-12T18:26:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants.h5ad",
+                "208.2 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat.mtx",
+                "39.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat_cols.txt",
+                "66 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat_rows.txt",
+                "13.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/collate.json",
+                "258 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/featureDump.txt",
+                "36.6 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/gene_id_to_name.tsv",
+                "36 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/generate_permit_list.json",
+                "1.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/map.collated.rad",
+                "2.9 MiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/permit_freq.bin",
+                "12.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/permit_map.bin",
+                "12.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/quant.json",
+                "1.4 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/simpleaf_map_info.json",
+                "632 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/unmapped_bc_count_collated.bin",
+                "8 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants.h5ad",
+                "208.1 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat.mtx",
+                "39.2 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat_cols.txt",
+                "66 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat_rows.txt",
+                "13.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/collate.json",
+                "258 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/featureDump.txt",
+                "36.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/gene_id_to_name.tsv",
+                "36 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/generate_permit_list.json",
+                "1.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/map.collated.rad",
+                "2.9 MiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/permit_freq.bin",
+                "12.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/permit_map.bin",
+                "12.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/quant.json",
+                "1.4 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/simpleaf_map_info.json",
+                "632 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "mtx_to_h5ad_simpleaf_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/unmapped_bc_count_collated.bin",
+                "8 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/S1_1_fastqc.html",
+                "471.0 KiB",
+                "2026-12-20T11:20:10Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/S1_1_fastqc.zip",
+                "343.9 KiB",
+                "2026-12-20T11:20:10Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/S1_2_fastqc.html",
+                "670.7 KiB",
+                "2026-12-20T11:20:11Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/S1_2_fastqc.zip",
+                "294.2 KiB",
+                "2026-12-20T11:20:11Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/S2_1_fastqc.html",
+                "470.5 KiB",
+                "2026-12-20T11:20:10Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/S2_1_fastqc.zip",
+                "343.6 KiB",
+                "2026-12-20T11:20:10Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/S2_2_fastqc.html",
+                "670.3 KiB",
+                "2026-12-20T11:20:11Z"
+              ],
+              [
+                "multiqc",
+                "results/fastqc/S2_2_fastqc.zip",
+                "293.6 KiB",
+                "2026-12-20T11:20:11Z"
+              ],
+              [
+                "multiqc",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants.h5ad",
+                "208.2 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "multiqc",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants.h5ad",
+                "208.1 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants.h5ad",
+                "208.2 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat.mtx",
+                "39.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat_cols.txt",
+                "66 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat_rows.txt",
+                "13.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/collate.json",
+                "258 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/featureDump.txt",
+                "36.6 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/gene_id_to_name.tsv",
+                "36 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/generate_permit_list.json",
+                "1.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/map.collated.rad",
+                "2.9 MiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/permit_freq.bin",
+                "12.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/permit_map.bin",
+                "12.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/quant.json",
+                "1.4 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/simpleaf_map_info.json",
+                "632 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S1",
+                "results/simpleaf/S1/simpleaf_quant/af_quant/unmapped_bc_count_collated.bin",
+                "8 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants.h5ad",
+                "208.1 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat.mtx",
+                "39.2 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat_cols.txt",
+                "66 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat_rows.txt",
+                "13.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/collate.json",
+                "258 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/featureDump.txt",
+                "36.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/gene_id_to_name.tsv",
+                "36 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/generate_permit_list.json",
+                "1.3 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/map.collated.rad",
+                "2.9 MiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/permit_freq.bin",
+                "12.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/permit_map.bin",
+                "12.5 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/quant.json",
+                "1.4 KiB",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/simpleaf_map_info.json",
+                "632 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "qcatch_cohort_S2",
+                "results/simpleaf/S2/simpleaf_quant/af_quant/unmapped_bc_count_collated.bin",
+                "8 B",
+                "2026-12-20T11:20:47Z"
+              ],
+              [
+                "simpleaf_index",
+                "refs/refdata.fa",
+                "50.8 KiB",
+                "2026-12-20T11:20:06Z"
+              ],
+              [
+                "simpleaf_index",
+                "refs/refdata_genes.gtf",
+                "2.0 KiB",
+                "2026-12-20T11:20:18Z"
+              ],
+              [
+                "simpleaf_quant_cohort_S1",
+                "raw/S1_R1.fastq.gz",
+                "1.4 MiB",
+                "2026-12-12T18:26:47Z"
+              ],
+              [
+                "simpleaf_quant_cohort_S1",
+                "raw/S1_R2.fastq.gz",
+                "1.3 MiB",
+                "2026-12-12T18:26:47Z"
+              ],
+              [
+                "simpleaf_quant_cohort_S2",
+                "raw/S2_R1.fastq.gz",
+                "1.4 MiB",
+                "2026-12-12T18:26:47Z"
+              ],
+              [
+                "simpleaf_quant_cohort_S2",
+                "raw/S2_R2.fastq.gz",
+                "1.3 MiB",
+                "2026-12-12T18:26:47Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (46 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "S1",
+          "S2"
+        ],
+        "rows": [
+          [
+            "anndata_barcodes",
+            "success",
+            "success"
+          ],
+          [
+            "anndatar_convert_cellbender_filter",
+            "success",
+            "success"
+          ],
+          [
+            "anndatar_convert_combined_cellbender_filter",
+            "-",
+            "-"
+          ],
+          [
+            "anndatar_convert_combined_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "anndatar_convert_combined_raw",
+            "-",
+            "-"
+          ],
+          [
+            "anndatar_convert_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "anndatar_convert_raw",
+            "-",
+            "-"
+          ],
+          [
+            "cellbender_removebackground",
+            "success",
+            "success"
+          ],
+          [
+            "cellranger_count",
+            "-",
+            "-"
+          ],
+          [
+            "cellranger_mkgtf",
+            "-",
+            "-"
+          ],
+          [
+            "cellranger_mkref",
+            "-",
+            "-"
+          ],
+          [
+            "cellranger_mkvdjref",
+            "-",
+            "-"
+          ],
+          [
+            "cellranger_multi",
+            "-",
+            "-"
+          ],
+          [
+            "cellrangerarc_count",
+            "-",
+            "-"
+          ],
+          [
+            "cellrangerarc_mkgtf",
+            "-",
+            "-"
+          ],
+          [
+            "cellrangerarc_mkref",
+            "-",
+            "-"
+          ],
+          [
+            "collect_versions",
+            "-",
+            "-"
+          ],
+          [
+            "concat_h5ad_cellbender_filter",
+            "-",
+            "-"
+          ],
+          [
+            "concat_h5ad_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "concat_h5ad_raw",
+            "-",
+            "-"
+          ],
+          [
+            "fastqc",
+            "success",
+            "success"
+          ],
+          [
+            "gtf_gene_filter",
+            "-",
+            "-"
+          ],
+          [
+            "gtf_source_fix",
+            "-",
+            "-"
+          ],
+          [
+            "gunzip_fasta",
+            "-",
+            "-"
+          ],
+          [
+            "gunzip_gtf",
+            "-",
+            "-"
+          ],
+          [
+            "kallistobustools_count",
+            "-",
+            "-"
+          ],
+          [
+            "kallistobustools_ref_standard",
+            "-",
+            "-"
+          ],
+          [
+            "kallistobustools_ref_velocity",
+            "-",
+            "-"
+          ],
+          [
+            "methods_description",
+            "-",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_kallisto_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_kallisto_raw",
+            "-",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_multi_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_multi_raw",
+            "-",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_raw",
+            "-",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_simpleaf",
+            "success",
+            "success"
+          ],
+          [
+            "mtx_to_h5ad_star_filtered",
+            "-",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_star_raw",
+            "-",
+            "-"
+          ],
+          [
+            "multiqc",
+            "-",
+            "-"
+          ],
+          [
+            "qcatch",
+            "success",
+            "success"
+          ],
+          [
+            "simpleaf_index",
+            "-",
+            "-"
+          ],
+          [
+            "simpleaf_quant",
+            "success",
+            "success"
+          ],
+          [
+            "star_align",
+            "-",
+            "-"
+          ],
+          [
+            "star_genomegenerate",
+            "-",
+            "-"
+          ],
+          [
+            "star_genomeparams_upgrade",
+            "-",
+            "-"
+          ],
+          [
+            "workflow_summary",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:1c07ed6e4c8424adc7c2b039e33b36d80a2e7b6cc67f7851f2a6cd8efe89df68"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "93122d0e7395ed272b68ce134b0e0fd99fa8e7d3"
+          ],
+          [
+            "Env lock anndata_barcodes_cohort_S1",
+            "conda|sha256:674fcd085593c3811d83fbffb30eccc50ddfacfab0e14d00e49c286e069a6cb3"
+          ],
+          [
+            "Env lock anndata_barcodes_cohort_S2",
+            "conda|sha256:674fcd085593c3811d83fbffb30eccc50ddfacfab0e14d00e49c286e069a6cb3"
+          ],
+          [
+            "Env lock anndatar_convert_cellbender_filter_cohort_S1",
+            "conda|sha256:a3b152ea64e4f12deda8126576d86fb57595baa37fc6a371aeb4ec24e142745b"
+          ],
+          [
+            "Env lock anndatar_convert_cellbender_filter_cohort_S2",
+            "conda|sha256:a3b152ea64e4f12deda8126576d86fb57595baa37fc6a371aeb4ec24e142745b"
+          ],
+          [
+            "Env lock anndatar_convert_combined_cellbender_filter",
+            "conda|sha256:a3b152ea64e4f12deda8126576d86fb57595baa37fc6a371aeb4ec24e142745b"
+          ],
+          [
+            "Env lock anndatar_convert_combined_filtered",
+            "conda|sha256:a3b152ea64e4f12deda8126576d86fb57595baa37fc6a371aeb4ec24e142745b"
+          ],
+          [
+            "Env lock anndatar_convert_combined_raw",
+            "conda|sha256:a3b152ea64e4f12deda8126576d86fb57595baa37fc6a371aeb4ec24e142745b"
+          ],
+          [
+            "Env lock anndatar_convert_filtered_cohort_S1",
+            "conda|sha256:a3b152ea64e4f12deda8126576d86fb57595baa37fc6a371aeb4ec24e142745b"
+          ],
+          [
+            "Env lock anndatar_convert_filtered_cohort_S2",
+            "conda|sha256:a3b152ea64e4f12deda8126576d86fb57595baa37fc6a371aeb4ec24e142745b"
+          ],
+          [
+            "Env lock anndatar_convert_raw_cohort_S1",
+            "conda|sha256:a3b152ea64e4f12deda8126576d86fb57595baa37fc6a371aeb4ec24e142745b"
+          ],
+          [
+            "Env lock anndatar_convert_raw_cohort_S2",
+            "conda|sha256:a3b152ea64e4f12deda8126576d86fb57595baa37fc6a371aeb4ec24e142745b"
+          ],
+          [
+            "Env lock cellbender_removebackground_cohort_S1",
+            "conda|sha256:c2ac45bd24f8bbaaafc29846d206b4e5666271954becf10105f0a4e37bf50ed6"
+          ],
+          [
+            "Env lock cellbender_removebackground_cohort_S2",
+            "conda|sha256:c2ac45bd24f8bbaaafc29846d206b4e5666271954becf10105f0a4e37bf50ed6"
+          ],
+          [
+            "Env lock cellranger_count_cohort_S1",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellranger_count_cohort_S2",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellranger_mkgtf",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellranger_mkref",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellranger_mkvdjref",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellranger_multi_cohort_S1",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellranger_multi_cohort_S2",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellrangerarc_count_cohort_S1",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellrangerarc_count_cohort_S2",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellrangerarc_mkgtf",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock cellrangerarc_mkref",
+            "conda|sha256:e39097c788fdb16d06aa35a4faa9d2a1153da8b7b7188225069301013df9261e"
+          ],
+          [
+            "Env lock collect_versions",
+            "conda|sha256:f58a362da904e7a2db885bbfc7792061ccdb9d6823a08ead7eca99e9836f33b8"
+          ],
+          [
+            "Env lock concat_h5ad_cellbender_filter",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock concat_h5ad_filtered",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock concat_h5ad_raw",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock fastqc_cohort_S1",
+            "conda|sha256:183184debf8110869402783fc551a07ec629dddd4bd0fb1ae8045bcc151b83cc"
+          ],
+          [
+            "Env lock fastqc_cohort_S2",
+            "conda|sha256:183184debf8110869402783fc551a07ec629dddd4bd0fb1ae8045bcc151b83cc"
+          ],
+          [
+            "Env lock gtf_gene_filter",
+            "conda|sha256:d571119e444bd1b50b3fa014bb0b7dcadd8daa21a9918f688535db1081022780"
+          ],
+          [
+            "Env lock gtf_source_fix",
+            "conda|sha256:2472a21b4b0b48cea0fc6485e939d94c985dd87fa826629267c8cb875690979d"
+          ],
+          [
+            "Env lock gunzip_fasta",
+            "conda|sha256:f58a362da904e7a2db885bbfc7792061ccdb9d6823a08ead7eca99e9836f33b8"
+          ],
+          [
+            "Env lock gunzip_gtf",
+            "conda|sha256:f58a362da904e7a2db885bbfc7792061ccdb9d6823a08ead7eca99e9836f33b8"
+          ],
+          [
+            "Env lock kallistobustools_count_cohort_S1",
+            "conda|sha256:a672a9e44ffeba8ed3aea4be461605ad28cbc2c6117bfca86eaff1b64539fd7d"
+          ],
+          [
+            "Env lock kallistobustools_count_cohort_S2",
+            "conda|sha256:a672a9e44ffeba8ed3aea4be461605ad28cbc2c6117bfca86eaff1b64539fd7d"
+          ],
+          [
+            "Env lock kallistobustools_ref_standard",
+            "conda|sha256:a672a9e44ffeba8ed3aea4be461605ad28cbc2c6117bfca86eaff1b64539fd7d"
+          ],
+          [
+            "Env lock kallistobustools_ref_velocity",
+            "conda|sha256:a672a9e44ffeba8ed3aea4be461605ad28cbc2c6117bfca86eaff1b64539fd7d"
+          ],
+          [
+            "Env lock methods_description",
+            "conda|sha256:d571119e444bd1b50b3fa014bb0b7dcadd8daa21a9918f688535db1081022780"
+          ],
+          [
+            "Env lock mtx_to_h5ad_filtered_cohort_S1",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_filtered_cohort_S2",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_kallisto_filtered_cohort_S1",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_kallisto_filtered_cohort_S2",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_kallisto_raw_cohort_S1",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_kallisto_raw_cohort_S2",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_multi_filtered_cohort_S1",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_multi_filtered_cohort_S2",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_multi_raw_cohort_S1",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_multi_raw_cohort_S2",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_raw_cohort_S1",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_raw_cohort_S2",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_simpleaf_cohort_S1",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_simpleaf_cohort_S2",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_star_filtered_cohort_S1",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_star_filtered_cohort_S2",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_star_raw_cohort_S1",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock mtx_to_h5ad_star_raw_cohort_S2",
+            "conda|sha256:27ad9907801d4db6ba87dd8b4e778dd51c883319db138ff56e16ea59bc08b499"
+          ],
+          [
+            "Env lock multiqc",
+            "conda|sha256:8093697f4113e388ca7551260f6a9c6a35b2bdfc65af98e54ba580b6423193f9"
+          ],
+          [
+            "Env lock qcatch_cohort_S1",
+            "conda|sha256:02a86ebde2a5bdb3296805c3875d6c9a502f3c29a26ba59c5c9448678728e8c9"
+          ],
+          [
+            "Env lock qcatch_cohort_S2",
+            "conda|sha256:02a86ebde2a5bdb3296805c3875d6c9a502f3c29a26ba59c5c9448678728e8c9"
+          ],
+          [
+            "Env lock simpleaf_index",
+            "conda|sha256:e9843091b2a951285dd514135bd557841dfb11dfa764585ad06ab36b8e371db4"
+          ],
+          [
+            "Env lock simpleaf_quant_cohort_S1",
+            "conda|sha256:e9843091b2a951285dd514135bd557841dfb11dfa764585ad06ab36b8e371db4"
+          ],
+          [
+            "Env lock simpleaf_quant_cohort_S2",
+            "conda|sha256:e9843091b2a951285dd514135bd557841dfb11dfa764585ad06ab36b8e371db4"
+          ],
+          [
+            "Env lock star_align_cohort_S1",
+            "conda|sha256:27003fb69c9e9982d88cf72a40e2fdb0801ca87585b07da83b225a89c9f051da"
+          ],
+          [
+            "Env lock star_align_cohort_S2",
+            "conda|sha256:27003fb69c9e9982d88cf72a40e2fdb0801ca87585b07da83b225a89c9f051da"
+          ],
+          [
+            "Env lock star_genomegenerate",
+            "conda|sha256:e1de3cab28bd15297e68badea7c64cd5b4cea858e5a52b2cdd70bc339eb35636"
+          ],
+          [
+            "Env lock star_genomeparams_upgrade",
+            "conda|sha256:2472a21b4b0b48cea0fc6485e939d94c985dd87fa826629267c8cb875690979d"
+          ],
+          [
+            "Env lock workflow_summary",
+            "conda|sha256:f58a362da904e7a2db885bbfc7792061ccdb9d6823a08ead7eca99e9836f33b8"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "fastqc",
+            "shell",
+            "2",
+            "4",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "gunzip_fasta",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "gunzip_gtf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "gtf_gene_filter",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "gtf_source_fix",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "cellranger_mkgtf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "cellranger_mkref",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "cellranger_count",
+            "shell",
+            "3",
+            "3",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "cellranger_mkvdjref",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "cellranger_multi",
+            "shell",
+            "12",
+            "3",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "simpleaf_index",
+            "shell",
+            "4",
+            "1",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "simpleaf_quant",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "qcatch",
+            "shell",
+            "1",
+            "3",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "kallistobustools_ref_standard",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "kallistobustools_ref_velocity",
+            "shell",
+            "2",
+            "6",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "kallistobustools_count",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "star_genomegenerate",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "star_genomeparams_upgrade",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "star_align",
+            "shell",
+            "8",
+            "2",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "cellrangerarc_mkgtf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=2 m=12G"
+          ],
+          [
+            "cellrangerarc_mkref",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "cellrangerarc_count",
+            "shell",
+            "6",
+            "3",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "mtx_to_h5ad_raw",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "mtx_to_h5ad_filtered",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "mtx_to_h5ad_multi_raw",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "mtx_to_h5ad_multi_filtered",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "mtx_to_h5ad_simpleaf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "mtx_to_h5ad_kallisto_raw",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "mtx_to_h5ad_kallisto_filtered",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "mtx_to_h5ad_star_raw",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "mtx_to_h5ad_star_filtered",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "cellbender_removebackground",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "anndata_barcodes",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "concat_h5ad_filtered",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "concat_h5ad_cellbender_filter",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "concat_h5ad_raw",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "anndatar_convert_filtered",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "anndatar_convert_cellbender_filter",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "anndatar_convert_raw",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "anndatar_convert_combined_filtered",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "anndatar_convert_combined_cellbender_filter",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "anndatar_convert_combined_raw",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "collect_versions",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "workflow_summary",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "methods_description",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "multiqc",
+            "shell",
+            "0",
+            "3",
+            "conda",
+            "t=1 m=6G"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "fastqc",
+            "oxo-flow-scrnaseq:fastqc",
+            "conda",
+            "conda_file=envs/fastqc.yaml, conda_file_sha256=sha256:155fdf119162fa8f5fea39d0b67ebe5829798fb2a3e7101ffcb72127757ea695, conda_env=fastqc",
+            "-"
+          ],
+          [
+            "gunzip_fasta",
+            "oxo-flow-scrnaseq:gunzip_fasta",
+            "conda",
+            "conda_file=envs/gzip.yaml, conda_file_sha256=sha256:0d9f89b869052771b26f3d0fca6c608d0dc61945920cb014405443eff8edd826, conda_env=gzip",
+            "-"
+          ],
+          [
+            "gunzip_gtf",
+            "oxo-flow-scrnaseq:gunzip_gtf",
+            "conda",
+            "conda_file=envs/gzip.yaml, conda_file_sha256=sha256:0d9f89b869052771b26f3d0fca6c608d0dc61945920cb014405443eff8edd826, conda_env=gzip",
+            "-"
+          ],
+          [
+            "gtf_gene_filter",
+            "oxo-flow-scrnaseq:gtf_gene_filter",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:2d56f233acf0fb0f5a85d25082554befb607a2cc9ad1bd47e4219a0ccca041dd, conda_env=python39",
+            "-"
+          ],
+          [
+            "gtf_source_fix",
+            "oxo-flow-scrnaseq:gtf_source_fix",
+            "conda",
+            "conda_file=envs/gawk.yaml, conda_file_sha256=sha256:00f6dc8ee2730b4aebdeeb098570a05d066fdc8046933210f4c44d5d9b4f3c7e, conda_env=gawk",
+            "-"
+          ],
+          [
+            "cellranger_mkgtf",
+            "oxo-flow-scrnaseq:cellranger_mkgtf",
+            "conda",
+            "conda_file=envs/proprietary.yaml, conda_file_sha256=sha256:dc8ecf4882607a067fe28796c32bf81b98295d018371ed0ad3226d707e0b490d, conda_env=proprietary",
+            "-"
+          ],
+          [
+            "cellranger_mkref",
+            "oxo-flow-scrnaseq:cellranger_mkref",
+            "conda",
+            "conda_file=envs/proprietary.yaml, conda_file_sha256=sha256:dc8ecf4882607a067fe28796c32bf81b98295d018371ed0ad3226d707e0b490d, conda_env=proprietary",
+            "-"
+          ],
+          [
+            "cellranger_count",
+            "oxo-flow-scrnaseq:cellranger_count",
+            "conda",
+            "conda_file=envs/proprietary.yaml, conda_file_sha256=sha256:dc8ecf4882607a067fe28796c32bf81b98295d018371ed0ad3226d707e0b490d, conda_env=proprietary",
+            "-"
+          ],
+          [
+            "cellranger_mkvdjref",
+            "oxo-flow-scrnaseq:cellranger_mkvdjref",
+            "conda",
+            "conda_file=envs/proprietary.yaml, conda_file_sha256=sha256:dc8ecf4882607a067fe28796c32bf81b98295d018371ed0ad3226d707e0b490d, conda_env=proprietary",
+            "-"
+          ],
+          [
+            "cellranger_multi",
+            "oxo-flow-scrnaseq:cellranger_multi",
+            "conda",
+            "conda_file=envs/proprietary.yaml, conda_file_sha256=sha256:dc8ecf4882607a067fe28796c32bf81b98295d018371ed0ad3226d707e0b490d, conda_env=proprietary",
+            "-"
+          ],
+          [
+            "simpleaf_index",
+            "oxo-flow-scrnaseq:simpleaf_index",
+            "conda",
+            "conda_file=envs/simpleaf.yaml, conda_file_sha256=sha256:c34cc3b979ba2754266cf9498b979a3e14d6e7f9e66c568da25838179782607d, conda_env=simpleaf",
+            "-"
+          ],
+          [
+            "simpleaf_quant",
+            "oxo-flow-scrnaseq:simpleaf_quant",
+            "conda",
+            "conda_file=envs/simpleaf.yaml, conda_file_sha256=sha256:c34cc3b979ba2754266cf9498b979a3e14d6e7f9e66c568da25838179782607d, conda_env=simpleaf",
+            "-"
+          ],
+          [
+            "qcatch",
+            "oxo-flow-scrnaseq:qcatch",
+            "conda",
+            "conda_file=envs/qcatch.yaml, conda_file_sha256=sha256:fe8db379d4a54b2c8d7552276840c2f09f9e5cb2dc688f5bb91777947ef516d2, conda_env=qcatch",
+            "-"
+          ],
+          [
+            "kallistobustools_ref_standard",
+            "oxo-flow-scrnaseq:kallistobustools_ref_standard",
+            "conda",
+            "conda_file=envs/kb-python.yaml, conda_file_sha256=sha256:d0de96d854085676c82bee653e21700438ebdc59e46c1f24aaa1e9eb6823ac86, conda_env=kb-python",
+            "-"
+          ],
+          [
+            "kallistobustools_ref_velocity",
+            "oxo-flow-scrnaseq:kallistobustools_ref_velocity",
+            "conda",
+            "conda_file=envs/kb-python.yaml, conda_file_sha256=sha256:d0de96d854085676c82bee653e21700438ebdc59e46c1f24aaa1e9eb6823ac86, conda_env=kb-python",
+            "-"
+          ],
+          [
+            "kallistobustools_count",
+            "oxo-flow-scrnaseq:kallistobustools_count",
+            "conda",
+            "conda_file=envs/kb-python.yaml, conda_file_sha256=sha256:d0de96d854085676c82bee653e21700438ebdc59e46c1f24aaa1e9eb6823ac86, conda_env=kb-python",
+            "-"
+          ],
+          [
+            "star_genomegenerate",
+            "oxo-flow-scrnaseq:star_genomegenerate",
+            "conda",
+            "conda_file=envs/star_genomegenerate.yaml, conda_file_sha256=sha256:47c90298d8f310b16409729daa41282ddf91b91bb28831c4b0b02a44ffeccc63, conda_env=star_genomegenerate",
+            "-"
+          ],
+          [
+            "star_genomeparams_upgrade",
+            "oxo-flow-scrnaseq:star_genomeparams_upgrade",
+            "conda",
+            "conda_file=envs/gawk.yaml, conda_file_sha256=sha256:00f6dc8ee2730b4aebdeeb098570a05d066fdc8046933210f4c44d5d9b4f3c7e, conda_env=gawk",
+            "-"
+          ],
+          [
+            "star_align",
+            "oxo-flow-scrnaseq:star_align",
+            "conda",
+            "conda_file=envs/star_align.yaml, conda_file_sha256=sha256:ac70143499da01407730cc3dc3e19e12f7f9afeb096d0f1b115fee901d71af0c, conda_env=star_align",
+            "-"
+          ],
+          [
+            "cellrangerarc_mkgtf",
+            "oxo-flow-scrnaseq:cellrangerarc_mkgtf",
+            "conda",
+            "conda_file=envs/proprietary.yaml, conda_file_sha256=sha256:dc8ecf4882607a067fe28796c32bf81b98295d018371ed0ad3226d707e0b490d, conda_env=proprietary",
+            "-"
+          ],
+          [
+            "cellrangerarc_mkref",
+            "oxo-flow-scrnaseq:cellrangerarc_mkref",
+            "conda",
+            "conda_file=envs/proprietary.yaml, conda_file_sha256=sha256:dc8ecf4882607a067fe28796c32bf81b98295d018371ed0ad3226d707e0b490d, conda_env=proprietary",
+            "-"
+          ],
+          [
+            "cellrangerarc_count",
+            "oxo-flow-scrnaseq:cellrangerarc_count",
+            "conda",
+            "conda_file=envs/proprietary.yaml, conda_file_sha256=sha256:dc8ecf4882607a067fe28796c32bf81b98295d018371ed0ad3226d707e0b490d, conda_env=proprietary",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_raw",
+            "oxo-flow-scrnaseq:mtx_to_h5ad_raw",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_filtered",
+            "oxo-flow-scrnaseq:mtx_to_h5ad_filtered",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_multi_raw",
+            "oxo-flow-scrnaseq:mtx_to_h5ad_multi_raw",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_multi_filtered",
+            "oxo-flow-scrnaseq:mtx_to_h5ad_multi_filtered",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_simpleaf",
+            "oxo-flow-scrnaseq:mtx_to_h5ad_simpleaf",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_kallisto_raw",
+            "oxo-flow-scrnaseq:mtx_to_h5ad_kallisto_raw",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_kallisto_filtered",
+            "oxo-flow-scrnaseq:mtx_to_h5ad_kallisto_filtered",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_star_raw",
+            "oxo-flow-scrnaseq:mtx_to_h5ad_star_raw",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "mtx_to_h5ad_star_filtered",
+            "oxo-flow-scrnaseq:mtx_to_h5ad_star_filtered",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "cellbender_removebackground",
+            "oxo-flow-scrnaseq:cellbender_removebackground",
+            "conda",
+            "conda_file=envs/cellbender.yaml, conda_file_sha256=sha256:3555308a8eb16e8a14693df9cc9931e521568d2483875ebfeecb3d49b5d0a61f, conda_env=cellbender",
+            "-"
+          ],
+          [
+            "anndata_barcodes",
+            "oxo-flow-scrnaseq:anndata_barcodes",
+            "conda",
+            "conda_file=envs/anndata.yaml, conda_file_sha256=sha256:989fa1c2fe5f0c5528435bbeac25d53ae16fb0294e1ea3044ddf24b36bd57d7c, conda_env=anndata",
+            "-"
+          ],
+          [
+            "concat_h5ad_filtered",
+            "oxo-flow-scrnaseq:concat_h5ad_filtered",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "concat_h5ad_cellbender_filter",
+            "oxo-flow-scrnaseq:concat_h5ad_cellbender_filter",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "concat_h5ad_raw",
+            "oxo-flow-scrnaseq:concat_h5ad_raw",
+            "conda",
+            "conda_file=envs/scanpy.yaml, conda_file_sha256=sha256:aa56096792a2add9f797cd6ff0a7346211f4415177c6bddcec3b1a990580d6fa, conda_env=scanpy",
+            "-"
+          ],
+          [
+            "anndatar_convert_filtered",
+            "oxo-flow-scrnaseq:anndatar_convert_filtered",
+            "conda",
+            "conda_file=envs/anndatar.yaml, conda_file_sha256=sha256:8cce3f1291719fe5b8a96ee6ab5c77370e85bb4382fca944c0aee9a6d4501ca2, conda_env=anndatar",
+            "-"
+          ],
+          [
+            "anndatar_convert_cellbender_filter",
+            "oxo-flow-scrnaseq:anndatar_convert_cellbender_filter",
+            "conda",
+            "conda_file=envs/anndatar.yaml, conda_file_sha256=sha256:8cce3f1291719fe5b8a96ee6ab5c77370e85bb4382fca944c0aee9a6d4501ca2, conda_env=anndatar",
+            "-"
+          ],
+          [
+            "anndatar_convert_raw",
+            "oxo-flow-scrnaseq:anndatar_convert_raw",
+            "conda",
+            "conda_file=envs/anndatar.yaml, conda_file_sha256=sha256:8cce3f1291719fe5b8a96ee6ab5c77370e85bb4382fca944c0aee9a6d4501ca2, conda_env=anndatar",
+            "-"
+          ],
+          [
+            "anndatar_convert_combined_filtered",
+            "oxo-flow-scrnaseq:anndatar_convert_combined_filtered",
+            "conda",
+            "conda_file=envs/anndatar.yaml, conda_file_sha256=sha256:8cce3f1291719fe5b8a96ee6ab5c77370e85bb4382fca944c0aee9a6d4501ca2, conda_env=anndatar",
+            "-"
+          ],
+          [
+            "anndatar_convert_combined_cellbender_filter",
+            "oxo-flow-scrnaseq:anndatar_convert_combined_cellbender_filter",
+            "conda",
+            "conda_file=envs/anndatar.yaml, conda_file_sha256=sha256:8cce3f1291719fe5b8a96ee6ab5c77370e85bb4382fca944c0aee9a6d4501ca2, conda_env=anndatar",
+            "-"
+          ],
+          [
+            "anndatar_convert_combined_raw",
+            "oxo-flow-scrnaseq:anndatar_convert_combined_raw",
+            "conda",
+            "conda_file=envs/anndatar.yaml, conda_file_sha256=sha256:8cce3f1291719fe5b8a96ee6ab5c77370e85bb4382fca944c0aee9a6d4501ca2, conda_env=anndatar",
+            "-"
+          ],
+          [
+            "collect_versions",
+            "oxo-flow-scrnaseq:collect_versions",
+            "conda",
+            "conda_file=envs/gzip.yaml, conda_file_sha256=sha256:0d9f89b869052771b26f3d0fca6c608d0dc61945920cb014405443eff8edd826, conda_env=gzip",
+            "-"
+          ],
+          [
+            "workflow_summary",
+            "oxo-flow-scrnaseq:workflow_summary",
+            "conda",
+            "conda_file=envs/gzip.yaml, conda_file_sha256=sha256:0d9f89b869052771b26f3d0fca6c608d0dc61945920cb014405443eff8edd826, conda_env=gzip",
+            "-"
+          ],
+          [
+            "methods_description",
+            "oxo-flow-scrnaseq:methods_description",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:2d56f233acf0fb0f5a85d25082554befb607a2cc9ad1bd47e4219a0ccca041dd, conda_env=python39",
+            "-"
+          ],
+          [
+            "multiqc",
+            "oxo-flow-scrnaseq:multiqc",
+            "conda",
+            "conda_file=envs/multiqc.yaml, conda_file_sha256=sha256:12f456df5556e4fd0b0920a7741a261cdd027858fe4a665bdfa622708ad8162a, conda_env=multiqc",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "93122d0e7395ed272b68ce134b0e0fd99fa8e7d3"
+}
