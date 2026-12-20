@@ -8,7 +8,7 @@ description: "Nanopore long-read: demultiplexing, QC and alignment — a nextflo
 <h1>Nanopore long-read: demultiplexing, QC and alignment</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-nanoseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">nanopore</span><span class="ox-tag">long-read</span><span class="ox-tag">demultiplexing</span><span class="ox-tag">alignment</span><span class="ox-tag">qcat</span><span class="ox-tag">minimap2</span><span class="ox-tag ox-more-item">multiqc</span><span class="ox-tag ox-more-item">nf-core</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-nanoseq" data-fleet-mode="full"></div>
-<p class="ox-desc">A nanopore long-read pipeline: samplesheet check, qcat barcode demultiplexing, NanoPlot + FastQC QC, minimap2 (or graphmap2) alignment, samtools view/sort/index, samtools stats/flagstat/idxstats, BigWig/BigBed tracks, NanoLyse contamination filtering, medaka/DeepVariant/PEPPER-Margin-DeepVariant short variant calling, Sniffles/cuteSV structural variant calling, bambu/StringTie2+featureCounts quantification with DESeq2/DEXSeq differential analysis, Nanopolish+xPore/m6anet RNA modification analysis, JAFFA RNA fusion detection (cDNA/directRNA; reference bundle auto-downloaded from figshare or supplied via config.jaffal_ref_dir as a directory or tar.gz), pre-aligned-BAM input, and a MultiQC report. The default path is the DNA protocol with all gated branches off by default (matching upstream). Every rule runs the upstream module&#x27;s exact pinned container image.</p>
+<p class="ox-desc">A nanopore long-read pipeline: samplesheet check, qcat barcode demultiplexing, NanoPlot + FastQC QC, minimap2 (or graphmap2) alignment, samtools view/sort/index, samtools stats/flagstat/idxstats, BigWig/BigBed tracks, NanoLyse contamination filtering, medaka/DeepVariant/PEPPER-Margin-DeepVariant short variant calling, Sniffles/cuteSV structural variant calling, bambu/StringTie2+featureCounts quantification with DESeq2/DEXSeq differential analysis, Nanopolish+xPore/m6anet RNA modification analysis, JAFFA RNA fusion detection (cDNA/directRNA; reference bundle auto-downloaded from figshare or supplied via config.jaffal_ref_dir as a directory or tar.gz), pre-aligned-BAM input, and a MultiQC report. The default path is the DNA protocol with all gated branches off by default (matching upstream). Every rule runs from a pinned conda/pixi environment spec (conda-forge/bioconda builds, exact-version PyPI pins or commit-pinned git sources, or repo-local pinned-source installers); no container runtime is required.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-nanoseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-nanoseq</code></div>
 </div>
@@ -73,15 +73,16 @@ Default path is the DNA protocol with all gated branches off (matching upstream)
 
 **Engine.** oxo-flow >= 0.12.0
 
-**Toolchain.** containers (Docker/Singularity) — pinned images
+**Toolchain.** conda/pixi envs — conda-forge + bioconda pinned builds, with repo-local pinned-source installers for the three branch-gated callers: envs/medaka.yaml (medaka 1.4.4 PyPI wheel + TensorFlow 2.2.2 with pinned 2.2-era Python stack, including packaging/importlib-metadata/zipp closure, + era-matched bioconda deps), envs/deepvariant.yaml (DeepVariant 1.4.0 official prebuilt binaries + WGS model from GCS, pinned generation+md5; TF 2.7.0; commit-pinned tf-slim + exact requests closure + pinned conda crcmod; GLIBC_2.29 -> 2.2.5 libm verneed patch in launcher; zipapps run under env sys.executable via a runpy bootstrap that filters script dir from sys.path on Python 3.8), envs/pepper.yaml (PEPPER a796f0d + Margin 69f6fff built from size+SHA-256-pinned source archives including CMake-fetched htslib 1.9/pybind11 2.6.2; DeepVariant 1.3.0 binaries + ONT R9 PEPPER/DeepVariant models from pinned layers; conda TF 2.7.0, torch 1.10.0/torchvision 0.11.2, PyYAML 5.4.1, onnx/onnxruntime 1.10.0; commit-pinned tf-slim + exact requests/ipython closures; CPU-only, ONT R9 models only; ~2 GB model download at env build; same GLIBC patch; strict argv-based run_pepper_margin_deepvariant wrapper with fail-closed output checks and rerun cleanup). DeepVariant/pepper specs embed a helper-bundle SHA-256 so _tools edits invalidate the bench env key.
 
 **Requirements.**
 
 - genome FASTA reference (config.reference; defaults to test fixtures — override for real data)
-- samplesheet CSV (config.input) plus raw nanopore FASTQ for demultiplexing (config.input_path; skip with skip_demultiplexing=true)
+- samplesheet CSV (config.input) plus raw nanopore FASTQ for demultiplexing (config.input_path; with skip_demultiplexing=true provide pre-split reads in the samplesheet input_file column or pre_split_fastq_dir, staged by fastq_stage)
 - optional GTF annotation (config.gtf + config.gtf_base) — only needed for the cDNA/directRNA junction-bed path
 - compute: up to 12 CPUs / 84 GB RAM per rule (minimap2 index; most medium rules request 6 CPUs / 42 GB)
-- container runtime (Docker or Singularity) — every rule pins its quay.io/biocontainers image
+- conda or mamba at runtime to create the pinned envs/*.yaml environments; envs/deepvariant.yaml downloads pinned GCS binaries/model and a commit-pinned tf-slim (GitHub), and envs/pepper.yaml needs GitHub (codeload/release archives), GCS, and Docker Hub model layers at env-build time — all login-side egress; optional OXO_DV_ARTIFACT_CACHE and OXO_PEPPER_ARTIFACT_CACHE (verified downloads) help slow egress; envs/pepper.yaml is CPU-only and ONT R9-model-only; sdist-only pure-Python/optional-extension pins (wget, progressbar33, wrapt, intervaltree, termcolor) build via pip build isolation
+- glibc >= 2.28 for the DeepVariant 1.4/1.3 prebuilt binaries (patched verneed; verified on Rocky 8 glibc 2.28)
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -392,6 +393,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **In scope**
 
 - samplesheet_check
+- fastq_stage
 - qcat
 - nanoplot
 - fastqc
@@ -470,7 +472,7 @@ The live bench runs the default protocol=DNA path on the shipped 60-read barcode
 - upstream-faithful qcat Auto + EPI2ME adapter path
 - cDNA/directRNA quantification (bambu/stringtie2) full pass; tool-execution verified only
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-nanoseq/blob/ec5dbce423fe2eaee1eebe3dd62af6ad09f60b4b/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-nanoseq/blob/ad6029c806aedad5f01aec3dedd06396b54d338a/README.md#test).
 
 ## Fidelity
 

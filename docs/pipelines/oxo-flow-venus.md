@@ -1,6 +1,6 @@
 ---
 title: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting"
-description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting — a oxo-flow workflow in cancer genomics, 82 rules, 19 tools; run notes and fleet evidence included."
+description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting — a oxo-flow workflow in cancer genomics, 96 rules, 19 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-venus</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and sig
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-venus" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">82</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">96</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 22 threads / 64 GB per rule (ascat_paired); 16 threads / 64 GB for bwa_mem2, star_align, scrna_count and ampliconsuite; whole-cohort runs need the full WGS/WES + RNA FASTQ set and GB-to-TB scratch under .oxo-flow/">up to 22 threads / 64 GB per rule (ascat_paired); 16 threads…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Original</span></div>
@@ -51,14 +51,14 @@ Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheet
 
 **Engine.** oxo-flow >= 0.24 (README Requirements; the [engine] disk-pressure guard additionally needs engine commit a456c796+ — oxo-flow PR #845)
 
-**Toolchain.** pixi — pinned per-rule environments in envs/*/pixi.toml (pixi.lock present for all modules except arcas); resolved into .oxo-flow/pixi/ at run time
+**Toolchain.** pixi — pinned per-rule environments in envs/*/pixi.toml with a tracked pixi.lock for every module (20/20); materialized at envs/<module>/.pixi/envs/default at run time
 
 **Requirements.**
 
 - Linux x86-64
 - Reference data (exact keys in venus.oxoflow [config]): GRCh38 FASTA with UCSC-style chr-prefixed contigs (chr1..chrX, chrM) + BWA-MEM2 index, STAR index + GENCODE GTF, GATK resource bundle (dbsnp/mills/gnomad/PoN), vep-rs binary + JSON cache, single-cell reference for dnbc4tools, CNVkit normal reference for tumor-only CNV
-- pixi on PATH (workflow environments resolve per rule into .oxo-flow/pixi/)
-- cohort inputs: raw/{sample}_R1.fastq.gz / _R2.fastq.gz in the run workdir; cohort declared in config/pairs.tsv (paired and tumor-only pairs may mix, gated per pair) and config/groups.tsv (assay column drives the wgs/rnaseq/scrna per-sample gating)
+- pixi on PATH (workflow environments materialize per module at envs/<module>/.pixi/envs/default)
+- cohort inputs: raw/{sample}_R1.fastq.gz / _R2.fastq.gz in the run workdir; cohort declared in config/pairs.tsv (homogeneous cohort: all pairs paired or all tumor-only; mixed cohorts are unsupported and fail aggregation) and config/groups.tsv (assay column drives the wgs/rnaseq/scrna per-sample gating)
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -519,7 +519,9 @@ Native oxo-flow design — no upstream port: steps implemented by this workflow 
 **In scope**
 
 - ampliconsuite
+- ampliconsuite_notrun
 - ascat_cohort
+- ascat_cohort_notrun
 - ascat_cohort_tumoronly
 - ascat_paired
 - bqsr
@@ -529,6 +531,7 @@ Native oxo-flow design — no upstream port: steps implemented by this workflow 
 - clinical_biomarkers_tumoronly
 - clinical_cnv_genes
 - clinical_cohort
+- clinical_cohort_none
 - clinical_kb_prep
 - clinical_oncokb
 - clinical_oncokb_skip
@@ -539,7 +542,9 @@ Native oxo-flow design — no upstream port: steps implemented by this workflow 
 - cnvkit_paired
 - cnvkit_tumoronly
 - cohort_tables
+- cohort_tables_none
 - ecdna_cohort
+- ecdna_cohort_none
 - fastp
 - fastqc
 - featurecounts
@@ -569,23 +574,30 @@ Native oxo-flow design — no upstream port: steps implemented by this workflow 
 - mutect2_paired
 - mutect2_tumoronly
 - neoantigen_cohort
+- neoantigen_cohort_none
 - neoantigen_report
 - neoantigen_report_paired
 - neoantigen_report_scrna
+- neoantigen_report_scrna_paired
 - pvacfuse_run_paired
 - pvacfuse_run_tumoronly
 - pvacseq_run
 - pvacseq_run_paired
 - rna_fusion_cohort
+- rna_fusion_cohort_none
 - rna_fusion_screen
 - rna_qc_summary
+- rna_qc_summary_none
 - sbs96_fit
 - scrna_corroboration
 - scrna_count
 - scrna_fastqc
 - scrna_integrate
+- scrna_integrate_none
 - scrna_metrics_cohort
+- scrna_metrics_cohort_none
 - scrna_qc_cluster
+- scrna_qc_doublet
 - select_pass
 - star_align
 - sv_deliver_paired
@@ -600,6 +612,8 @@ Native oxo-flow design — no upstream port: steps implemented by this workflow 
 - wgs_bamstats
 - wgs_flagstat
 - wgs_mosdepth
+- wgs_verifybamid2
+- wgs_verifybamid2_notrun
 
 **Excluded**
 

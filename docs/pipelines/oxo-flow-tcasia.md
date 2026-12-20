@@ -66,9 +66,9 @@ Needs raw FASTQs and reference data — see Requirements.
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.14.0
+**Engine.** oxo-flow >= 0.14.0 (CI validated on v0.36.1)
 
-**Toolchain.** conda envs — pinned versions (fastp 0.23.4, STAR 2.7.7a, samtools 1.13/1.15, subread 2.0.1, salmon 1.10.3, suppa 2.3, rMATS 4.3.0, MAJIQ 2.5, SplAdder 3.1.1; conda-forge + bioconda)
+**Toolchain.** conda envs — pinned versions (fastp 0.23.4, STAR 2.7.7a, samtools 1.13/1.15, subread 2.0.1, salmon 1.10.3, suppa 2.3, perl 5.32.1, rMATS 4.3.0, MAJIQ 2.5, SplAdder 3.1.1; conda-forge + bioconda; MAJIQ/SplAdder git sources pinned to commit SHAs)
 
 **Requirements.**
 
@@ -337,7 +337,7 @@ The live run uses the shipped 75 bp synthetic fixture kit with the fixture read-
 - upstream PE150 read length (read_len=150 default)
 - real GRCh38 + GENCODE v34 reference kit beyond the shipped fixture paths
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-tcasia/blob/ea3fcb3bc324ab06ba0c29a3a903c3351fd482f7/README.md#3-requirements).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-tcasia/blob/1e6991e5b4dc3e7034fd1b2df40a65e04fd39412/README.md#3-requirements).
 
 ## Fidelity
 

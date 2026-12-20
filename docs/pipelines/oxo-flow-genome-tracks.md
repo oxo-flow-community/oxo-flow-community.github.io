@@ -8,7 +8,7 @@ description: "Genome browser tracks: coverage, gene plots and UCSC hub — a sna
 <h1>Genome browser tracks: coverage, gene plots and UCSC hub</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-genome-tracks" data-rating-coverage="default-path">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">epigenomics</span><span class="ox-tag">genome-tracks</span><span class="ox-tag">bigwig</span><span class="ox-tag">coverage</span><span class="ox-tag">visualization</span><span class="ox-tag">ucsc-hub</span><span class="ox-tag ox-more-item">deeptools</span><span class="ox-tag ox-more-item">pygenometracks</span><span class="ox-tag ox-more-item">snakemake</span><span class="ox-tag ox-more-item">single-cell</span><span class="ox-tag ox-more-item">sinto</span><span class="ox-tag ox-more-item">igv</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+6</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-genome-tracks" data-fleet-mode="full"></div>
-<p class="ox-desc">Merge BAM files per experimental group with samtools, compute normalized bigWig coverage with deepTools bamCoverage (RPGC by default), plot isoform-aware per-gene and per-region genome tracks with gtracks/pyGenomeTracks, and publish a UCSC genome browser track hub — end-to-end track generation for RNA-seq, ATAC-seq and other aligned BAM data, plus the single-cell branch (sinto per-cell-barcode splitting of sc BAMs into per-group BAMs), an opt-in IGV report of all merged BAMs over the annotated gene regions, and opt-in conda environment export rules (env_export_*, conda env export).</p>
+<p class="ox-desc">Merge BAM files per experimental group with samtools, compute normalized bigWig coverage with deepTools bamCoverage (RPGC by default), plot isoform-aware per-gene and per-region genome tracks with gtracks/pyGenomeTracks, and publish a UCSC genome browser track hub — end-to-end track generation for RNA-seq, ATAC-seq and other aligned BAM data, plus the single-cell branch (sinto per-cell-barcode splitting of sc BAMs into per-group BAMs), an opt-in IGV report of all merged BAMs over the annotated gene regions (DRAFT env, stub-tested), and opt-in conda environment export rules (env_export_*, conda env export; DRAFT, stub-tested).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-genome-tracks" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-genome-tracks --samples first:1</code></div>
 </div>
@@ -75,10 +75,10 @@ Lightweight; `--samples first:1` keeps the first run small.
 - BAM files per group at <bam_dir>/<group>/*.bam (aligned/mapped data, e.g. RNA-seq or ATAC-seq; input BAMs need no index — merge_bams produces merged, indexed BAMs)
 - sample annotation CSV with a group column (sample_annotation; group values drive merge/coverage/hub fan-out)
 - gene list CSV with gene_region,ymax columns (gene_list; gene symbols or chr:start-end regions)
-- 12-column genome BED for gene annotation (genome_bed, e.g. ref.bed.gz); no genome FASTA or annotation GTF required
+- genome BED for gene annotation (genome_bed, plain or gzipped; 12-column UCSC layout expected, e.g. ref.bed.gz; header/blank lines skipped, malformed rows fail clearly); no genome FASTA or annotation GTF required
 - single-cell samples (optional): one CB-tagged BAM per sc sample at <sc_bam_dir>/<sc_id>.bam + a 2-column barcode TSV (barcode<TAB>group, no header) at <sc_metadata>/<sc_id>.tsv; group values of TSV col 2 must be declared in config.sc_groups and [[values]] sc_group
 - compute: up to 4 CPUs / 4 GB per rule (samtools merge, bamCoverage and sinto filterbarcodes at threads=4/4000M); helper rules and the per-group split_sc_bam publisher need 1 CPU / 1 GB; igv_report is fixed at the upstream 8000 MB minimum
-- conda/mamba to build the pinned environments (samtools 1.19.2, deepTools 3.5.5, pyGenomeTracks 3.8, python 3.10.13, gtracks 1.12.6, sinto 0.10.0; igv-reports 1.14.1 / python 3.8 / pysam 0.22.0 for the opt-in IGV report); helper rules need only a system python3
+- conda/mamba to build the pinned environments (pyGenomeTracks: samtools 1.19.2, deepTools 3.5.5, pyGenomeTracks 3.8, python 3.10.13, gtracks 1.12.6; sinto: sinto 0.10.0, samtools 1.18, python 3.10.8, setuptools 80.9.0; igv-reports 1.14.1 / python 3.8.19 / pysam 0.22.0 for the opt-in IGV report); helper rules need only a system python3
 - disk: results/ for merged BAMs, bigWigs, track plots, the UCSC hub, single-cell split staging (sc_sinto/) and the IGV report
 
 ```bash
@@ -248,7 +248,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-genome-tracks.svg?v=0cb0c6e293" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-genome-tracks.svg?v=0cb0c6e293" alt="oxo-flow-genome-tracks pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-genome-tracks — Merge BAM files per experimental group with samtools, compute normalized bigWig coverage with deepTools bamCoverage (RPGC by default), plot isoform-aware per-gene and per-region genome tracks with gtracks/pyGenomeTracks, and publish a UCSC genome browser track hub — end-to-end track generation for RNA-seq, ATAC-seq and other aligned BAM data, plus the single-cell branch (sinto per-cell-barcode splitting of sc BAMs into per-group BAMs), an opt-in IGV report of all merged BAMs over the annotated gene regions, and opt-in conda environment export rules (env_export_*, conda env export).</p>
+<p class="ox-dag-caption">figure · oxo-flow-genome-tracks — Merge BAM files per experimental group with samtools, compute normalized bigWig coverage with deepTools bamCoverage (RPGC by default), plot isoform-aware per-gene and per-region genome tracks with gtracks/pyGenomeTracks, and publish a UCSC genome browser track hub — end-to-end track generation for RNA-seq, ATAC-seq and other aligned BAM data, plus the single-cell branch (sinto per-cell-barcode splitting of sc BAMs into per-group BAMs), an opt-in IGV report of all merged BAMs over the annotated gene regions (DRAFT env, stub-tested), and opt-in conda environment export rules (env_export_*, conda env export; DRAFT, stub-tested).</p>
 
 </div>
 </details>
@@ -295,7 +295,7 @@ Live evidence covers the shipped-fixture default path and the original single-st
 - plot_tracks (gated off by default; needs gene-named bigWigs)
 - igv_report (opt-in off by default) and env_export rules (opt-in off by default)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-genome-tracks/blob/7df183ac3523bd79871361abf45f85b1dffaa89f/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-genome-tracks/blob/76b42b966bfc5c5eb1d1fc8ae3fe463743c14657/README.md#test).
 
 ## Fidelity
 

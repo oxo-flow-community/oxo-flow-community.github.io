@@ -1,6 +1,6 @@
 ---
 title: "Variant calling for non-model organisms: trimming, alignment, per-sample gVCFs, joint genotyping, callable sites, postprocessing and QC dashboard"
-description: "Variant calling for non-model organisms: trimming, alignment, per-sample gVCFs, joint genotyping, callable sites, postprocessing and QC dashboard — a snakemake workflow in genomics, 108 rules, 19 tools; run notes and fleet evidence included."
+description: "Variant calling for non-model organisms: trimming, alignment, per-sample gVCFs, joint genotyping, callable sites, postprocessing and QC dashboard — a snakemake workflow in genomics, 110 rules, 19 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-snparcher</span></div>
 <div class="ox-detail-cols">
@@ -8,7 +8,7 @@ description: "Variant calling for non-model organisms: trimming, alignment, per-
 <h1>Variant calling for non-model organisms: trimming, alignment, per-sample gVCFs, joint genotyping, callable sites, postprocessing and QC dashboard</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-snparcher">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">variant-calling</span><span class="ox-tag">population-genomics</span><span class="ox-tag">gatk</span><span class="ox-tag">bwa</span><span class="ox-tag">non-model-organisms</span><span class="ox-tag">snakemake</span><span class="ox-tag ox-more-item">deepvariant</span><span class="ox-tag ox-more-item">sra</span><span class="ox-tag ox-more-item">callable-sites</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+3</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-snparcher" data-fleet-mode="full"></div>
-<p class="ox-desc">Variant calling for non-model organisms: paired FASTQ reads (or SRA accessions, or external BAMs) are trimmed and filtered with fastp, aligned with BWA-MEM, optionally duplicate-marked with sambamba, and called to per-sample gVCFs with GATK HaplotypeCaller or DeepVariant (low-coverage defaults: -ploidy 2, --min-pruning 1). Optional upstream branches are gated by config keys: joint genotyping (GenomicsDBImport + GenotypeGVCFs, or GLnexus for DeepVariant), GATK hard variant filtration, callable-sites BED (mosdepth/clam coverage + genmap mappability), the postprocess module (clean SNP/indel call sets), the qc module (PLINK PCA/relatedness, ADMIXTURE, interactive dashboard), and a cohort QC metrics report. Two runtime-fan-out branches are ported with the engine&#x27;s output_pattern primitive (oxo-flow &gt;= 0.17): interval scatter (per-interval gVCF calling and per-shard joint genotyping) and the per-region bcftools caller; both default off. Long-contig (CSI) VCF indexing is auto-selected when any reference contig exceeds the 512 Mb TBI limit (long_contig_mode config: auto/true/false), mirroring upstream&#x27;s TBI_MAX_CONTIG_LENGTH decision; the postprocess module (basic/strict filtering, clean SNP/indel sets) follows the same CSI twin pattern.</p>
+<p class="ox-desc">Variant calling for non-model organisms: paired FASTQ reads (or SRA accessions, or external BAMs) are trimmed and filtered with fastp, aligned with BWA-MEM, optionally duplicate-marked with sambamba, and called to per-sample gVCFs with GATK HaplotypeCaller or DeepVariant (low-coverage defaults: -ploidy 2, --min-pruning 1). Optional upstream branches are gated by config keys: joint genotyping (GenomicsDBImport + GenotypeGVCFs, or GLnexus for DeepVariant), GATK hard variant filtration, callable-sites BED (mosdepth/clam coverage + genmap mappability), the postprocess module (clean SNP/indel call sets), the qc module (PLINK PCA/relatedness, ADMIXTURE, interactive dashboard), and a cohort QC metrics report. Two runtime-fan-out branches are ported with the engine&#x27;s output_pattern primitive (oxo-flow &gt;= 0.17): interval scatter (per-interval gVCF calling and per-shard joint genotyping) and the per-region bcftools caller; both default off. Long-contig (CSI) VCF indexing is selected explicitly by long_contig_mode: false (default, TBI) or true (CSI for references with any contig &gt; 512 Mb / 536,870,911 bp); auto and non-boolean/non-string TOML values fail fast in validate_long_contig_mode because engine 0.36.1 evaluates cluster when gates once at plan time before runtime selection (engine issue #1627; related #1625); the postprocess module (basic/strict filtering, clean SNP/indel sets) follows the same CSI twin pattern.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-snparcher" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-snparcher reference_source=/path/to/genome.fa.gz</code></div>
 </div>
@@ -16,7 +16,7 @@ description: "Variant calling for non-model organisms: trimming, alignment, per-
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-snparcher" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">108</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">110</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 8 CPUs / 8 GB per rule (bwa_mem)">up to 8 CPUs / 8 GB per rule (bwa_mem)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -68,16 +68,16 @@ Set your reference genome as shown; preview with `oxo-flow dry-run oxo-flow-snpa
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.12.0 (use >= 0.29.0 for fastp/genmap temporary-output parity; older sweeps delete fastp's JSON. GenomicsDB archives stay gated by the short/long twins, README deviation 18. Interval-scatter/bcftools branches need output_pattern >= 0.17)
+**Engine.** oxo-flow >= 0.12.0 (use >= 0.29.0 for fastp/genmap temporary-output parity; older sweeps delete fastp's JSON. GenomicsDB archives stay gated by the short/long twins, README deviation 18. Interval-scatter/bcftools branches need output_pattern >= 0.17; cluster/SLURM runs need an explicit long_contig_mode=false or true (auto and non-boolean/non-string values fail fast; default false; engine issue #1627); CI and verification use the checksum-verified v0.36.1 release asset)
 
-**Toolchain.** conda envs — pinned versions (fastp 1.3.6, bwa 0.7.19, samtools 1.24, gatk4 4.6.2.0, sambamba 1.0.1, sra-tools 3.2.1, mosdepth 0.3.3, vcftools 0.1.16, bcftools 1.23, plink2 >=2.0.0b1; conda-forge + bioconda); deepvariant branch needs a docker backend
+**Toolchain.** conda envs — exact-pinned direct dependencies (fastp 1.3.6, bwa 0.7.19, samtools 1.24, gatk4 4.6.2.0, picard 3.5.0, sambamba 1.0.1, sra-tools 3.2.1, mosdepth 0.3.3, vcftools 0.1.16, bcftools 1.23.1 (1.24 in GATK env, 1.25 in GLnexus env), bedtools 2.31.1, clam 1.1.4, genmap 1.3.0, glnexus 1.4.1, htslib 1.25, plink2 2.0.0b1.post4, plink 1.90, admixture 1.3.0, python 3.12.16 (gatk env also pins python 3.10.22 for interval_list_tools.py), pandas 2.3.3, numpy 2.5.5, zarr 3.4.2, coreutils 9.12, R 4.5.3 stack; conda-forge + bioconda; linux-64 dry-run solved at audit time); DeepVariant 1.10.0 branch uses envs/deepvariant.yaml (official prebuilt binaries + models fetched at env build from Google's public GCS bucket, pinned by generation/md5; Python 3.10.14, TensorFlow 2.16.1, tf-keras 2.16.0, Keras 3.5.0, JAX/jaxlib 0.4.30, etils/intervaltree/ml_collections/psutil and the upstream runtime pins; samtools/bcftools 1.15.1, parallel, unzip). The prebuilt 1.10.0 native modules require GLIBC >= 2.34, so the opt-in DeepVariant branch cannot execute on the glibc 2.28 bench host; the env fails fast with an explicit message and must run on a glibc >= 2.34 host or a source build for the host glibc.
 
 **Requirements.**
 
 - reference genome FASTA (plain or gzip), passed as reference_source at run time — bgzip-compressed and indexed by the workflow itself (no pre-built indices)
-- paired-end reads at raw/<sample>_1.fastq.gz and raw/<sample>_2.fastq.gz for fastq samples; SRA accession metadata for srr samples; bam_path metadata for bam samples
+- paired-end reads at raw/<sample>_{1,2}.fastq.gz (single library) or raw/<sample>_<library>_{1,2}.fastq.gz per config.library_ids for fastq samples; SRA accession metadata (comma-separated per library for multi-library groups) for srr samples; bam_path metadata for bam samples
 - compute: up to 8 CPUs / 8 GB per rule (bwa_mem 8 threads, fastp 4, gatk_haplotypecaller 7 GB Java heap)
-- conda or mamba at runtime to create the pinned envs/*.yaml environments
+- conda or mamba at runtime to create the pinned envs/*.yaml environments; envs/deepvariant.yaml needs build-time outbound network (PyPI + Google GCS for the pinned 696 MB artifact set) and a glibc >= 2.34 host for its prebuilt DeepVariant 1.10.0 binaries
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -389,6 +389,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 - prepare_reference
 - index_reference
+- validate_long_contig_mode
 - resolve_long_contig_mode
 - fastp
 - download_sra
@@ -517,7 +518,7 @@ The README Live verification section records focused live runs on gated branches
 - DeepVariant branch (variant_tool=deepvariant; needs a docker backend)
 - current v2.3.1 surface full live re-verification (historical live bench runs predate the refresh)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-snparcher/blob/ecb64a13fdd74186655e2474267654344bba758c/README.md#live-verification).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-snparcher/blob/cb2e375c4afc71e017d7a68dc68aac20b28726ca/README.md#live-verification).
 
 ## Fidelity
 

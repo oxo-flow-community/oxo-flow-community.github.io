@@ -66,7 +66,7 @@ Downloads public data by accessions (network required); `--resume-failed` retrie
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.15.0 (failure-email hook [workflow] on_error fires on >= 0.17.0; older engines ignore the unknown key)
+**Engine.** oxo-flow >= 0.15.0 (cluster path requires no localrule/lifecycle hooks in engine 0.36; optional failure-email hook is not declared pending engine support for cluster lifecycle hooks, Traitome/oxo-flow#1599)
 
 **Toolchain.** conda envs — pinned
 
@@ -245,7 +245,7 @@ Live verification on the bench covered the paired default path and the single-en
 
 - main_encode.oxoflow (validate + dry-run only; live run requires pre-downloaded ENCODE FASTQs)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/blob/6469c08b5f54f327c4802809a36ed71e81f523c0/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/blob/67a4dec6a931b67c35d95a4e60a66455668fb707/README.md#test).
 
 ## Fidelity
 
