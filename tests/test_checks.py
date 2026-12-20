@@ -87,3 +87,30 @@ def test_samples_flag_uses_first_group(tmp_path, fake_engine, monkeypatch):
     dry = [line for line in (tmp_path / "argv.log").read_text().splitlines()
            if "dry-run" in line]
     assert dry and "--samples first:1" in dry[0]
+
+
+def test_data_gated_missing_sources_pass_when_allowed(tmp_path, fake_engine, monkeypatch):
+    monkeypatch.setenv("FAKE_MODE", "missing-source")
+    checks = run_checks(make_mini_repo(tmp_path), "main.oxoflow", fake_engine,
+                        allow_missing_sources=True)
+    assert checks.health == "ok"
+    assert checks.dry_run.state == "pass"
+    assert checks.dry_run.data["gated"] is True
+    assert checks.dry_run.data["plan_lines"] == 2
+    assert "missing-source" in checks.dry_run.detail
+    assert check_payload(checks.dry_run)["gated"] is True
+
+
+def test_missing_sources_fail_without_data_gated_flag(tmp_path, fake_engine, monkeypatch):
+    monkeypatch.setenv("FAKE_MODE", "missing-source")
+    checks = run_checks(make_mini_repo(tmp_path), "main.oxoflow", fake_engine)
+    assert checks.health == "failing"
+    assert checks.dry_run.state == "fail"
+
+
+def test_data_gated_rejects_mixed_blockers(tmp_path, fake_engine, monkeypatch):
+    monkeypatch.setenv("FAKE_MODE", "missing-source-mixed")
+    checks = run_checks(make_mini_repo(tmp_path), "main.oxoflow", fake_engine,
+                        allow_missing_sources=True)
+    assert checks.health == "failing"
+    assert checks.dry_run.state == "fail"

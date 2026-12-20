@@ -76,6 +76,17 @@ if mode == "timeout":
 if mode == f"{cmd}-fail":
     print("simulated failure", file=sys.stderr)
     sys.exit(2)
+if cmd == "dry-run" and mode in ("missing-source", "missing-source-mixed"):
+    blocked = [{"code": "MISSING_SOURCE", "kind": "missing_source",
+                "rule": "a", "input": "raw/x.fq",
+                "message": "rule 'a': input 'raw/x.fq' does not exist and no rule produces it"}]
+    if mode == "missing-source-mixed":
+        blocked.append({"code": "E011", "kind": "shell_safety",
+                        "rule": "b", "message": "blocked"})
+    print(json.dumps({"command": "dry-run", "runnable": False,
+                      "blocked": blocked,
+                      "checkpoint_preview": {"plan": [{"name": "a"}, {"name": "b"}]}}))
+    sys.exit(1)
 if cmd == "validate":
     print(json.dumps({"command": "validate", "ok": True}))
 elif cmd == "lint":
