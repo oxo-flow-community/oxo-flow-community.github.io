@@ -28,13 +28,17 @@ for repo in $(ls "$RUNS_ROOT/repos/" | sort -u); do
   RUNNING=$(pgrep -f "^bash .*wf-run.sh" | while read p; do readlink /proc/$p/cwd 2>/dev/null; done | grep -c "/$repo$")
 
   # --- failure signature: last 3 run-end lines of this log ---
+  # Match the exact exit=1 token: a plain "exit=1" substring also matches
+  # exit=130/137/143, which would misclassify SIGINT/SIGKILL/SIGTERM
+  # cancellations as ordinary failures.
+  FAIL_RE='run end: exit=1([^0-9]|$)'
   LAST3=$(grep "run end: exit=" "$LOG" | tail -3 | grep -o "exit=[0-9]*" | tr '\n' ' ')
-  FAILS=$(echo "$LAST3" | grep -o "exit=1" | wc -l)
+  FAILS=$(echo "$LAST3" | tr ' ' '\n' | grep -cx "exit=1")
   if [ "$FAILS" -ge 3 ]; then
-    SIG=$(grep -B12 "run end: exit=1" "$LOG" | grep -oE "(Error in [^:]+|syntax error[^:]*|NoSpaceLeft|PackagesNotFound|invalid option[^:]*|Could not create[^:]*|Error matrix is NULL|Cannot find assay [A-Za-z]+|blind_rounds=[0-9]+)" | tail -3 | sort -u | tr '\n' '|')
+    SIG=$(grep -B12 -E "$FAIL_RE" "$LOG" | grep -oE "(Error in [^:]+|syntax error[^:]*|NoSpaceLeft|PackagesNotFound|invalid option[^:]*|Could not create[^:]*|Error matrix is NULL|Cannot find assay [A-Za-z]+|blind_rounds=[0-9]+)" | tail -3 | sort -u | tr '\n' '|')
     if [ -z "$SIG" ]; then
       # Generic failure line fallback (e.g. "Error: workflow execution failed").
-      SIG=$(grep -B12 "run end: exit=1" "$LOG" | grep -oE "Error: [^[:cntrl:]]{1,100}" | tail -1 | tr -s ' ' | cut -c1-120)
+      SIG=$(grep -B12 -E "$FAIL_RE" "$LOG" | grep -oE "Error: [^[:cntrl:]]{1,100}" | tail -1 | tr -s ' ' | cut -c1-120)
     fi
     PREV=$(grep "^$repo " "$RUNS_ROOT/parked-sig.txt" 2>/dev/null | tail -1 | cut -d' ' -f2-)
     # Park only when no run is active (a live retry must be allowed to
@@ -44,7 +48,7 @@ for repo in $(ls "$RUNS_ROOT/repos/" | sort -u); do
     # day-old failures must not re-park a repo that was just unparked for a
     # fixed tree; a genuine failure loop produces fresh failures every few
     # minutes. date parse failure (LAST_END_EPOCH=0) never parks.
-    LAST_END_TS=$(grep "run end: exit=1" "$LOG" | tail -1 | awk '{print $2}')
+    LAST_END_TS=$(grep -E "$FAIL_RE" "$LOG" | tail -1 | awk '{print $2}')
     LAST_END_COMPACT=$(printf '%s' "$LAST_END_TS" \
       | sed 's/\([+-][0-9][0-9]\):\([0-9][0-9]\)$/\1\2/')
     LAST_END_EPOCH=$(date -d "$LAST_END_COMPACT" +%s 2>/dev/null || echo 0)
