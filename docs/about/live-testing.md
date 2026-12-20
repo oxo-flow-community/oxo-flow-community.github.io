@@ -135,6 +135,16 @@ Instead of failing or faking, the port documents a **gated contract**:
 - the live test runs with the gate closed, and the catalog entry's
   `quickstart_note` says so honestly.
 
+Engine 0.37+ makes `dry-run` refuse missing required source inputs. The fleet
+static check therefore passes `--data-gated` for registry entries whose
+`quickstart` is `oxo-flow dry-run ...`: a clean-checkout dry-run whose *only*
+blockers are `missing_source` findings is recorded as passing with a
+`data-gated: N missing-source input(s)` note (the plan still rendered). Any
+validate/lint failure or non-`missing_source` blocker (shell safety, command
+preparation, wildcard validation, cluster plan gate) still fails the check.
+This proves the DAG/plan renders cleanly without claiming the external data is
+present.
+
 Gated does not mean untested. Every gated/optional branch must have an
 **executed test with the gate enabled** — using a minimal deterministic fixture
 or stubbed tool at the boundary when real data/runtime is unavailable — and

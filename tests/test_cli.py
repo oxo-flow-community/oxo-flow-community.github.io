@@ -533,6 +533,33 @@ def test_plan_filters_names():
     assert [entry["name"] for entry in plan["matrix"]["include"]] == ["oxo-flow-b"]
 
 
+def test_plan_marks_data_gated_from_dry_run_quickstart():
+    registry = [
+        {"name": "oxo-flow-a", "repo_url": "https://github.com/o/oxo-flow-a",
+         "quickstart": "oxo-flow dry-run main.oxoflow"},
+        {"name": "oxo-flow-b", "repo_url": "https://github.com/o/oxo-flow-b",
+         "quickstart": "oxo-flow run main.oxoflow"},
+    ]
+    plan = build_plan(registry, names=[], compat={}, latest="0.37.0",
+                      engine_bin="engine/oxo-flow", pinned_bins={})
+    flags = {e["name"]: e["data_gated"] for e in plan["matrix"]["include"]}
+    assert flags == {"oxo-flow-a": True, "oxo-flow-b": False}
+
+
+def test_run_verify_data_gated_accepts_missing_source_only(tmp_path, fake_engine,
+                                                          monkeypatch):
+    repo = make_mini_repo(tmp_path)
+    monkeypatch.setenv("FAKE_MODE", "missing-source")
+    gated = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                       head_sha="a" * 40, allow_missing_sources=True)
+    assert gated["checks"]["health"] == "ok"
+    assert gated["checks"]["dry_run"]["gated"] is True
+    assert gated["checks"]["dry_run"]["plan_lines"] == 2
+    strict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine,
+                        head_sha="a" * 40)
+    assert strict["checks"]["health"] == "failing"
+
+
 def test_pinned_engine_controls_health(tmp_path, fake_engine_pass, fake_engine_fail):
     repo = make_mini_repo(tmp_path)
     verdict = run_verify("oxo-flow-mini", repo, engine_bin=fake_engine_pass,

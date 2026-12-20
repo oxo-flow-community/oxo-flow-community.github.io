@@ -117,6 +117,11 @@ def _engine_version(engine_bin: pathlib.Path) -> str | None:
         return None
 
 
+def _is_data_gated(entry: dict) -> bool:
+    """Registry convention: a dry-run quickstart marks a data-gated pipeline."""
+    return str(entry.get("quickstart", "")).strip().startswith("oxo-flow dry-run")
+
+
 def build_plan(registry: list[dict], *, names: list[str] | None = None,
                engine_bin: str | None = None, engine_dir: str | None = None,
                compat: dict | None = None, latest: str | None = None,
@@ -147,6 +152,7 @@ def build_plan(registry: list[dict], *, names: list[str] | None = None,
             "engine_bin": pinned_bins.get(version) or engine_bin,
             "engine_version": version,
             "engine_compat_bin": "",
+            "data_gated": _is_data_gated(entry),
         }
         if pin:
             item["engine_compat_version"] = latest
@@ -248,7 +254,8 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
                head_ref: str = "main", repo_url: str | None = None,
                compat_engine_bin: pathlib.Path | None = None,
                evidence_store: pathlib.Path | None = None,
-               budget_s: int = 1200) -> dict:
+               budget_s: int = 1200,
+               allow_missing_sources: bool = False) -> dict:
     if not validate_name(name):
         raise ValueError(f"unsafe workflow name: {name!r}")
     repo_dir = pathlib.Path(repo_dir)
@@ -270,7 +277,8 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
 
     if metadata_valid and command_timeout() > 0:
         checks = run_checks(repo_dir, resolved, engine_bin,
-                            timeout_s=command_timeout())
+                            timeout_s=command_timeout(),
+                            allow_missing_sources=allow_missing_sources)
         surface = compute_surface(repo_dir)
         # Evidence store first (upstream repos stay pristine — the pairs
         # live on the site repo's evidence branch, not in the workflows).
@@ -299,7 +307,8 @@ def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
             and deadline - time.monotonic() > 60):
         latest = run_checks(repo_dir, resolved, compat_engine_bin,
                             timeout_s=max(1, min(300, int(
-                                (deadline - time.monotonic()) // 4))))
+                                (deadline - time.monotonic()) // 4))),
+                            allow_missing_sources=allow_missing_sources)
         engine_compat = {
             "pinned": engine_version,
             "latest_state": {"ok": "pass", "failing": "fail",
@@ -522,6 +531,9 @@ def main(argv: list[str] | None = None) -> int:
     verify.add_argument("--entry")
     verify.add_argument("--repo-url")
     verify.add_argument("--compat-engine-bin")
+    verify.add_argument("--data-gated", action="store_true",
+                        help="accept dry-run blockers that are ALL missing-source "
+                             "findings (registry quickstart 'oxo-flow dry-run ...')")
     verify.add_argument("--out", required=True)
 
     aggregate = sub.add_parser("aggregate")
@@ -651,6 +663,7 @@ def main(argv: list[str] | None = None) -> int:
             compat_engine_bin=(pathlib.Path(args.compat_engine_bin)
                                if args.compat_engine_bin else None),
             evidence_store=_fetch_evidence_store(),
+            allow_missing_sources=args.data_gated,
         )
         _dump(pathlib.Path(args.out), verdict)
         print(f"verified {args.name}: health={verdict['checks']['health']}")

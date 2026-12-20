@@ -21,7 +21,7 @@ def check_payload(result: CheckResult, *, errors: int | None = None,
                   warnings: int | None = None) -> dict:
     """Compact status payload: counts, never the raw lint/plan dump."""
     payload = {"state": result.state, "detail": result.detail, "at": result.at}
-    for key in ("plan_lines", "policy"):
+    for key in ("plan_lines", "policy", "gated"):
         if key in result.data:
             payload[key] = result.data[key]
     if errors is not None:
@@ -91,11 +91,32 @@ def _ensure_executable(engine: pathlib.Path) -> None:
         engine.chmod(engine.stat().st_mode | 0o111)
 
 
+def _missing_source_only_blocked(data: dict | None) -> int | None:
+    """Count blocked findings when dry-run failed ONLY on absent inputs.
+
+    Engine >= 0.37 refuses non-runnable plans (issue #1646). Data-gated
+    workflows (registry quickstart `oxo-flow dry-run ...`) intentionally ship
+    no sample/reference data, so on a clean checkout every blocker is a
+    `missing_source` finding. Any shell-safety, command-prep, wildcard or
+    cluster-gate blocker still fails the check.
+    """
+    if not isinstance(data, dict) or data.get("runnable") is not False:
+        return None
+    blocked = data.get("blocked")
+    if not isinstance(blocked, list) or not blocked:
+        return None
+    if not all(isinstance(item, dict) and item.get("kind") == "missing_source"
+               for item in blocked):
+        return None
+    return len(blocked)
+
+
 def run_checks(
     repo_dir: pathlib.Path,
     entry: str,
     engine: pathlib.Path,
     timeout_s: int = 300,
+    allow_missing_sources: bool = False,
 ) -> Checks:
     repo_dir = pathlib.Path(repo_dir)
     engine = pathlib.Path(engine)
@@ -133,6 +154,15 @@ def run_checks(
         dry_cmd += ["--samples", "first:1"]
     dry_run, dry_data = _result(*_run(dry_cmd, repo_dir, timeout_s))
     plan = ((dry_data or {}).get("checkpoint_preview") or {}).get("plan") or []
+    if dry_run.state == "fail" and allow_missing_sources:
+        missing_count = _missing_source_only_blocked(dry_data)
+        if missing_count is not None:
+            dry_run = CheckResult(
+                "pass",
+                f"data-gated: {missing_count} missing-source input(s) on clean checkout",
+                {**dry_run.data, "gated": True},
+                dry_run.at,
+            )
     dry_run = CheckResult(
         dry_run.state,
         dry_run.detail,

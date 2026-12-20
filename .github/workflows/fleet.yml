@@ -91,6 +91,7 @@ jobs:
           NAME: ${{ matrix.name }}
           ENGINE_BIN: ${{ matrix.engine_bin }}
           COMPAT_BIN: ${{ matrix.engine_compat_bin }}
+          DATA_GATED: ${{ matrix.data_gated }}
         run: |
           set -euo pipefail
           ARGS=(
@@ -102,6 +103,9 @@ jobs:
           )
           if [ -n "$COMPAT_BIN" ]; then
             ARGS+=(--compat-engine-bin "$COMPAT_BIN")
+          fi
+          if [ "${DATA_GATED:-false}" = "true" ]; then
+            ARGS+=(--data-gated)
           fi
           python -m scripts.fleet_status verify "${ARGS[@]}"
       - uses: actions/upload-artifact@v7
