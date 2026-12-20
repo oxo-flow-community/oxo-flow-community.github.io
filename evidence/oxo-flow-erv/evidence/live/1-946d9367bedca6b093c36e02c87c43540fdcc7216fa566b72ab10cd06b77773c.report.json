@@ -1,0 +1,2126 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "erv Report",
+  "generated_at": "2026-12-20T16:21:16.854073565Z",
+  "workflow_name": "erv",
+  "workflow_version": "1.0.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "29 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "22",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "96.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "aggregate::aggregate_sample_cohort_a_sample_01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "aggregate::aggregate_sample_cohort_b_sample_02",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "aggregate::merge_aggregate",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "alignment::fastp_pe_cohort_a_sample_01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "alignment::fastp_pe_cohort_b_sample_02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "alignment::featurecounts_pe_cohort_a_sample_01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "alignment::featurecounts_pe_cohort_b_sample_02",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::samtools_sort_cohort_a_sample_01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "alignment::samtools_sort_cohort_b_sample_02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "alignment::star_align_pe_cohort_a_sample_01",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "alignment::star_align_pe_cohort_b_sample_02",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "annotation::build_full_locus_map",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "annotation::build_locus_gtf",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "annotation::ervmap_annotate",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "annotation::ervmap_bed_sorted",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "annotation::genome_fai",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "annotation::squire_clean_folder",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_count_cohort_a_sample_01",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_count_cohort_b_sample_02",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_normalize_cohort_a_sample_01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_normalize_cohort_b_sample_02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_star_pe_cohort_a_sample_01",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_star_pe_cohort_b_sample_02",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "squire::squire_count_cohort_a_sample_01",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "squire::squire_count_cohort_b_sample_02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "telescope::telescope_assign_cohort_a_sample_01",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "telescope::telescope_assign_cohort_b_sample_02",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "tetranscripts::tetranscripts_count_cohort_a_sample_01",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "tetranscripts::tetranscripts_count_cohort_b_sample_02",
+            "success",
+            "3.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "aggregate::aggregate_sample_cohort_a_sample_01",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "aggregate::aggregate_sample_cohort_b_sample_02",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "aggregate::merge_aggregate",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::fastp_pe_cohort_a_sample_01",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::fastp_pe_cohort_b_sample_02",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::featurecounts_pe_cohort_a_sample_01",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::featurecounts_pe_cohort_b_sample_02",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::samtools_sort_cohort_a_sample_01",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::samtools_sort_cohort_b_sample_02",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::star_align_pe_cohort_a_sample_01",
+            "5.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "alignment::star_align_pe_cohort_b_sample_02",
+            "5.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "annotation::build_full_locus_map",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "annotation::build_locus_gtf",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "annotation::ervmap_annotate",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "annotation::ervmap_bed_sorted",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "annotation::genome_fai",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "annotation::squire_clean_folder",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_count_cohort_a_sample_01",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_count_cohort_b_sample_02",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_normalize_cohort_a_sample_01",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_normalize_cohort_b_sample_02",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_star_pe_cohort_a_sample_01",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "ervmap::ervmap_star_pe_cohort_b_sample_02",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "squire::squire_count_cohort_a_sample_01",
+            "4.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "squire::squire_count_cohort_b_sample_02",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "telescope::telescope_assign_cohort_a_sample_01",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "telescope::telescope_assign_cohort_b_sample_02",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "tetranscripts::tetranscripts_count_cohort_a_sample_01",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "tetranscripts::tetranscripts_count_cohort_b_sample_02",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "erv"
+          ],
+          [
+            "Version",
+            "1.0.0"
+          ],
+          [
+            "Total Rules",
+            "22"
+          ],
+          [
+            "Detected Domain",
+            "RnaSequencing"
+          ],
+          [
+            "Description",
+            "ERV / transposable-element quantification from RNA-seq: ERVmap, Telescope, TEtranscripts (TEcount) and SQuIRE on one RepeatMasker-derived annotation, plus gene-level featureCounts and a unified long table."
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Genome Build",
+            "hg38"
+          ],
+          [
+            "Config Variables",
+            "aggregate_samples, chroms, erv_families, ervmap_align_intron_max, ervmap_align_intron_min, ervmap_align_mates_gap_max, ervmap_bed, ervmap_limit_bam_sort_ram, ervmap_mismatch_nover_lmax, ervmap_multimap_nmax, fastp_min_length, fastp_n_base_limit, fastp_qualified_quality_phred, fastp_unqualified_percent_limit, gene_gtf, genome_fa, layout, min_count, out_dir, paired_pairs_count, paired_pairs_list, reads_dir, rmsk_table, samples_cohort_a, samples_cohort_b, samples_list, squire_patch, squire_read_length, star_index_dir, star_limit_bam_sort_ram, star_out_filter_mismatch_nmax, telescope_max_iter, telescope_ncpu, telescope_theta_prior"
+          ],
+          [
+            "Samples",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "alignment::fastp_pe_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-fastp-dbbfc39f bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastp/cohort_a/sample_01'\\''\nset -euo pipefail\nD=results/fastp/cohort_a/sample_01/sample_01.trim.R1.fastq.gz; L=results/logs/fastp/cohort_a/sample_01.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/fastp/cohort_a/sample_01/sample_01.trim.R1.fastq.gz results/fastp/cohort_a/sample_01/sample_01.trim.R2.fastq.gz results/fastp/cohort_a/sample_01/sample_01_fastp.html results/fastp/cohort_a/sample_01/sample_01_fastp.json\nfastp -i test/fixtures/raw/sample_01_1.fastq.gz -I test/fixtures/raw/sample_01_2.fastq.gz -o results/fastp/cohort_a/sample_01/sample_01.trim.R1.fastq.gz -O results/fastp/cohort_a/sample_01/sample_01.trim.R2.fastq.gz --html results/fastp/cohort_a/sample_01/sample_01_fastp.html --json results/fastp/cohort_a/sample_01/sample_01_fastp.json --length_required 36 --qualified_quality_phred 20 --unqualified_percent_limit 40 --n_base_limit 5 --detect_adapter_for_pe --thread 8 > results/logs/fastp/cohort_a/sample_01.log 2>&1\ntest -s results/fastp/cohort_a/sample_01/sample_01.trim.R1.fastq.gz && test -s results/fastp/cohort_a/sample_01/sample_01.trim.R2.fastq.gz && test -s results/fastp/cohort_a/sample_01/sample_01_fastp.html && test -s results/fastp/cohort_a/sample_01/sample_01_fastp.json\n'"
+          ],
+          [
+            "alignment::fastp_pe_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-fastp-dbbfc39f bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastp/cohort_b/sample_02'\\''\nset -euo pipefail\nD=results/fastp/cohort_b/sample_02/sample_02.trim.R1.fastq.gz; L=results/logs/fastp/cohort_b/sample_02.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/fastp/cohort_b/sample_02/sample_02.trim.R1.fastq.gz results/fastp/cohort_b/sample_02/sample_02.trim.R2.fastq.gz results/fastp/cohort_b/sample_02/sample_02_fastp.html results/fastp/cohort_b/sample_02/sample_02_fastp.json\nfastp -i test/fixtures/raw/sample_02_1.fastq.gz -I test/fixtures/raw/sample_02_2.fastq.gz -o results/fastp/cohort_b/sample_02/sample_02.trim.R1.fastq.gz -O results/fastp/cohort_b/sample_02/sample_02.trim.R2.fastq.gz --html results/fastp/cohort_b/sample_02/sample_02_fastp.html --json results/fastp/cohort_b/sample_02/sample_02_fastp.json --length_required 36 --qualified_quality_phred 20 --unqualified_percent_limit 40 --n_base_limit 5 --detect_adapter_for_pe --thread 8 > results/logs/fastp/cohort_b/sample_02.log 2>&1\ntest -s results/fastp/cohort_b/sample_02/sample_02.trim.R1.fastq.gz && test -s results/fastp/cohort_b/sample_02/sample_02.trim.R2.fastq.gz && test -s results/fastp/cohort_b/sample_02/sample_02_fastp.html && test -s results/fastp/cohort_b/sample_02/sample_02_fastp.json\n'"
+          ],
+          [
+            "alignment::fastp_se",
+            "set -euo pipefail\nD={output[0]}; L={log}; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f {output[0]} {output[1]} {output[2]}\nfastp -i {input[0]} -o {output[0]} --html {output[1]} --json {output[2]} --length_required {config.fastp_min_length} --qualified_quality_phred {config.fastp_qualified_quality_phred} --unqualified_percent_limit {config.fastp_unqualified_percent_limit} --n_base_limit {config.fastp_n_base_limit} --thread {threads} > {log} 2>&1\ntest -s {output[0]} && test -s {output[1]} && test -s {output[2]}\n (declared template — no execution record)"
+          ],
+          [
+            "alignment::star_align_pe_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-star-e5889e46 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/star/cohort_a/sample_01'\\''\nset -euo pipefail\nL=results/logs/star/cohort_a/sample_01.log; mkdir -p results/star/cohort_a/sample_01 \"${L%/*}\"\nrm -f results/star/cohort_a/sample_01/Aligned.out.bam results/star/cohort_a/sample_01/sample_01_Log.final.out\nRAM=0\nRAM_ARG=\"\"\n[ \"$RAM\" -gt 0 ] && RAM_ARG=\"--limitBAMsortRAM $RAM\"\nSTAR --runThreadN 10 --genomeDir test/fixtures/reference/STAR_index --readFilesIn results/fastp/cohort_a/sample_01/sample_01.trim.R1.fastq.gz results/fastp/cohort_a/sample_01/sample_01.trim.R2.fastq.gz --outFileNamePrefix results/star/cohort_a/sample_01/sample_01_ --outSAMunmapped Within --readFilesCommand zcat --outFilterMismatchNmax 15 --outSAMattributes All --outStd Log --outSAMtype BAM Unsorted --outFilterIntronMotifs RemoveNoncanonical --outSAMstrandField intronMotif --twopassMode Basic --quantMode GeneCounts $RAM_ARG > results/logs/star/cohort_a/sample_01.log 2>&1\nmv -f results/star/cohort_a/sample_01/sample_01_Aligned.out.bam results/star/cohort_a/sample_01/Aligned.out.bam\ntest -s results/star/cohort_a/sample_01/Aligned.out.bam && test -s results/star/cohort_a/sample_01/sample_01_Log.final.out\n'"
+          ],
+          [
+            "alignment::star_align_pe_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-star-e5889e46 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/star/cohort_b/sample_02'\\''\nset -euo pipefail\nL=results/logs/star/cohort_b/sample_02.log; mkdir -p results/star/cohort_b/sample_02 \"${L%/*}\"\nrm -f results/star/cohort_b/sample_02/Aligned.out.bam results/star/cohort_b/sample_02/sample_02_Log.final.out\nRAM=0\nRAM_ARG=\"\"\n[ \"$RAM\" -gt 0 ] && RAM_ARG=\"--limitBAMsortRAM $RAM\"\nSTAR --runThreadN 10 --genomeDir test/fixtures/reference/STAR_index --readFilesIn results/fastp/cohort_b/sample_02/sample_02.trim.R1.fastq.gz results/fastp/cohort_b/sample_02/sample_02.trim.R2.fastq.gz --outFileNamePrefix results/star/cohort_b/sample_02/sample_02_ --outSAMunmapped Within --readFilesCommand zcat --outFilterMismatchNmax 15 --outSAMattributes All --outStd Log --outSAMtype BAM Unsorted --outFilterIntronMotifs RemoveNoncanonical --outSAMstrandField intronMotif --twopassMode Basic --quantMode GeneCounts $RAM_ARG > results/logs/star/cohort_b/sample_02.log 2>&1\nmv -f results/star/cohort_b/sample_02/sample_02_Aligned.out.bam results/star/cohort_b/sample_02/Aligned.out.bam\ntest -s results/star/cohort_b/sample_02/Aligned.out.bam && test -s results/star/cohort_b/sample_02/sample_02_Log.final.out\n'"
+          ],
+          [
+            "alignment::star_align_se",
+            "set -euo pipefail\nL={log}; mkdir -p {config.out_dir}/star/{group}/{sample} \"${L%/*}\"\nrm -f {output[0]} {output[1]}\nRAM={config.star_limit_bam_sort_ram}\nRAM_ARG=\"\"\n[ \"$RAM\" -gt 0 ] && RAM_ARG=\"--limitBAMsortRAM $RAM\"\nSTAR --runThreadN {threads} --genomeDir {config.star_index_dir} --readFilesIn {input[0]} --outFileNamePrefix {config.out_dir}/star/{group}/{sample}/{sample}_ --outSAMunmapped Within --readFilesCommand zcat --outFilterMismatchNmax {config.star_out_filter_mismatch_nmax} --outSAMattributes All --outStd Log --outSAMtype BAM Unsorted --outFilterIntronMotifs RemoveNoncanonical --outSAMstrandField intronMotif --twopassMode Basic --quantMode GeneCounts $RAM_ARG > {log} 2>&1\nmv -f {config.out_dir}/star/{group}/{sample}/{sample}_Aligned.out.bam {output[0]}\ntest -s {output[0]} && test -s {output[1]}\n (declared template — no execution record)"
+          ],
+          [
+            "alignment::samtools_sort_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-samtools-a6615821 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bam/cohort_a/sample_01'\\''\nset -euo pipefail\nOUT=\"results/bam/cohort_a/sample_01/sample_01.sorted.bam\"\nIDX=\"results/bam/cohort_a/sample_01/sample_01.sorted.bam.bai\"\nL=\"results/logs/samtools/cohort_a/sample_01.sort.log\"\nTMP=\"results/_tmp/cohort_a.sample_01.sort\"\ncleanup() {\n    rm -f \"$TMP\".*\n}\ntrap cleanup EXIT\nmkdir -p results/_tmp \"${L%/*}\"\nrm -f \"$OUT\" \"$IDX\" \"$TMP\".*\n# -m 512M: sort'\\''s default 768M per thread over-allocates on many-core boxes\nsamtools sort -@ 8 -m 2G -T \"$TMP\" -o \"$OUT\" results/star/cohort_a/sample_01/Aligned.out.bam > \"$L\" 2>&1\ntest -s \"$OUT\"\nsamtools index -@ 8 \"$OUT\" \"$IDX\" >> \"$L\" 2>&1\ntest -s \"$IDX\"\n'"
+          ],
+          [
+            "alignment::samtools_sort_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-samtools-a6615821 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bam/cohort_b/sample_02'\\''\nset -euo pipefail\nOUT=\"results/bam/cohort_b/sample_02/sample_02.sorted.bam\"\nIDX=\"results/bam/cohort_b/sample_02/sample_02.sorted.bam.bai\"\nL=\"results/logs/samtools/cohort_b/sample_02.sort.log\"\nTMP=\"results/_tmp/cohort_b.sample_02.sort\"\ncleanup() {\n    rm -f \"$TMP\".*\n}\ntrap cleanup EXIT\nmkdir -p results/_tmp \"${L%/*}\"\nrm -f \"$OUT\" \"$IDX\" \"$TMP\".*\n# -m 512M: sort'\\''s default 768M per thread over-allocates on many-core boxes\nsamtools sort -@ 8 -m 2G -T \"$TMP\" -o \"$OUT\" results/star/cohort_b/sample_02/Aligned.out.bam > \"$L\" 2>&1\ntest -s \"$OUT\"\nsamtools index -@ 8 \"$OUT\" \"$IDX\" >> \"$L\" 2>&1\ntest -s \"$IDX\"\n'"
+          ],
+          [
+            "alignment::featurecounts_pe_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-subread-d65a491a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/gene_counts/cohort_a/sample_01'\\''\nset -euo pipefail\nD=results/gene_counts/cohort_a/sample_01/sample_01_featureCounts.txt; L=results/logs/featurecounts/cohort_a/sample_01.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/gene_counts/cohort_a/sample_01/sample_01_featureCounts.txt\n# -s 0 on purpose: the source pipeline'\\''s TCASIA-compatible gene matrices were\n# built unstranded, so new samples stay comparable with them.\n# -O: count a read for every gene it overlaps. Without it, shared reads are\n# dropped as Unassigned_Ambiguity — EEF1G is fully covered by the lncRNA\n# AP002990.1 on the same strand and lost almost all of its reads.\nfeatureCounts -T 8 -p -O -s 0 -t exon -g gene_id -a test/fixtures/reference/genes.gtf -o results/gene_counts/cohort_a/sample_01/sample_01_featureCounts.txt results/bam/cohort_a/sample_01/sample_01.sorted.bam > results/logs/featurecounts/cohort_a/sample_01.log 2>&1\ntest -s results/gene_counts/cohort_a/sample_01/sample_01_featureCounts.txt\n'"
+          ],
+          [
+            "alignment::featurecounts_pe_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-subread-d65a491a bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/gene_counts/cohort_b/sample_02'\\''\nset -euo pipefail\nD=results/gene_counts/cohort_b/sample_02/sample_02_featureCounts.txt; L=results/logs/featurecounts/cohort_b/sample_02.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/gene_counts/cohort_b/sample_02/sample_02_featureCounts.txt\n# -s 0 on purpose: the source pipeline'\\''s TCASIA-compatible gene matrices were\n# built unstranded, so new samples stay comparable with them.\n# -O: count a read for every gene it overlaps. Without it, shared reads are\n# dropped as Unassigned_Ambiguity — EEF1G is fully covered by the lncRNA\n# AP002990.1 on the same strand and lost almost all of its reads.\nfeatureCounts -T 8 -p -O -s 0 -t exon -g gene_id -a test/fixtures/reference/genes.gtf -o results/gene_counts/cohort_b/sample_02/sample_02_featureCounts.txt results/bam/cohort_b/sample_02/sample_02.sorted.bam > results/logs/featurecounts/cohort_b/sample_02.log 2>&1\ntest -s results/gene_counts/cohort_b/sample_02/sample_02_featureCounts.txt\n'"
+          ],
+          [
+            "alignment::featurecounts_se",
+            "set -euo pipefail\nD={output[0]}; L={log}; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f {output[0]}\n# -s 0 and -O on purpose (see featurecounts_pe)\nfeatureCounts -T {threads} -O -s 0 -t exon -g gene_id -a {input[1]} -o {output[0]} {input[0]} > {log} 2>&1\ntest -s {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "annotation::genome_fai",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-samtools-a6615821 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/reference'\\''\nset -euo pipefail\nD=results/reference/genome.fa.fai; L=results/logs/annotation/genome_fai.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/reference/genome.fa.fai\nsamtools faidx -o results/reference/genome.fa.fai test/fixtures/reference/genome.fa > results/logs/annotation/genome_fai.log 2>&1\ntest -s results/reference/genome.fa.fai\n'"
+          ],
+          [
+            "annotation::build_locus_gtf",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-python-001eca74 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/annotation'\\''\nset -euo pipefail\nD=results/annotation/te_locus.gtf; L=results/logs/annotation/build_locus_gtf.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/annotation/te_locus.gtf results/annotation/te_locus.exon.gtf results/annotation/te_locus_map.tsv\npython3 scripts/build_locus_from_rmsk.py test/fixtures/reference/rmsk.txt \"ERV1,ERVK,ERVL,ERVL-MaLR,ERV1?,ERVL?\" results/annotation/te_locus.gtf results/annotation/te_locus_map.tsv results/annotation/te_locus.exon.gtf \"^chr([0-9]+|X|Y)$\" results/reference/genome.fa.fai 2> results/logs/annotation/build_locus_gtf.log\ntest -s results/annotation/te_locus.gtf && test -s results/annotation/te_locus.exon.gtf && test -s results/annotation/te_locus_map.tsv\n'"
+          ],
+          [
+            "annotation::build_full_locus_map",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-python-001eca74 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/annotation'\\''\nset -euo pipefail\nD=results/annotation/te_locus_map_full.tsv; L=results/logs/annotation/build_full_locus_map.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/annotation/te_locus_map_full.tsv\n# \"-\" as family list disables the filter; \"-\" as GTF/EXON skips writing them\npython3 scripts/build_locus_from_rmsk.py test/fixtures/reference/rmsk.txt - - results/annotation/te_locus_map_full.tsv - \"^chr([0-9]+|X|Y)$\" results/reference/genome.fa.fai 2> results/logs/annotation/build_full_locus_map.log\ntest -s results/annotation/te_locus_map_full.tsv\n'"
+          ],
+          [
+            "annotation::squire_clean_folder",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-python-001eca74 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/annotation/squire_clean'\\''\nset -euo pipefail\nD=results/annotation/squire_clean/hg38_all.bed; L=results/logs/annotation/squire_clean_folder.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/annotation/squire_clean/hg38_all.bed results/annotation/squire_clean/hg38_all_copies.txt\npython3 scripts/make_squire_clean.py results/annotation/te_locus_map_full.tsv \"results/annotation/squire_clean\" hg38 2> results/logs/annotation/squire_clean_folder.log\ntest -s results/annotation/squire_clean/hg38_all.bed && test -s results/annotation/squire_clean/hg38_all_copies.txt\n'"
+          ],
+          [
+            "annotation::ervmap_bed_sorted",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-bedtools-1c4588ac bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/reference'\\''\nset -euo pipefail\nD=results/reference/ERVmap.sorted.bed; L=results/logs/annotation/ervmap_bed_sort.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/reference/ERVmap.sorted.bed\n# The official BED is in lexicographic chromosome order (chr1, chr10, ...,\n# chr2). `bedtools coverage -sorted` compares that order with the BAM header\n# order and aborts mid-file when they differ, which silently truncates the\n# result. Sorting by the FASTA index makes the two agree.\n# The contig-name check runs first: `-nonamecheck` would otherwise turn a\n# name mismatch into an all-zero result with exit code 0.\npython3 scripts/check_bed_contigs.py test/fixtures/reference/ERVmap.bed results/reference/genome.fa.fai 2>> results/logs/annotation/ervmap_bed_sort.log\nbedtools sort -faidx results/reference/genome.fa.fai -i test/fixtures/reference/ERVmap.bed > results/reference/ERVmap.sorted.bed 2>> results/logs/annotation/ervmap_bed_sort.log\ntest -s results/reference/ERVmap.sorted.bed\n'"
+          ],
+          [
+            "annotation::ervmap_annotate",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-python-001eca74 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/annotation'\\''\nset -euo pipefail\nD=results/annotation/ervmap_annotation.tsv; L=results/logs/annotation/ervmap_annotate.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/annotation/ervmap_annotation.tsv\npython3 scripts/annotate_ervmap.py results/reference/ERVmap.sorted.bed results/annotation/te_locus_map.tsv results/annotation/ervmap_annotation.tsv 2> results/logs/annotation/ervmap_annotate.log\ntest -s results/annotation/ervmap_annotation.tsv\n'"
+          ],
+          [
+            "ervmap::ervmap_star_pe_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-star-e5889e46 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ervmap/cohort_a/sample_01'\\''\nset -euo pipefail\nL=results/logs/ervmap/cohort_a/sample_01.align.log; mkdir -p results/ervmap/cohort_a/sample_01 \"${L%/*}\"\nTMP=\"results/ervmap/cohort_a/sample_01/sample_01._STARtmp\"\ncleanup() {\n    rm -rf \"$TMP\"\n}\ntrap cleanup EXIT\nrm -rf \"$TMP\"\nrm -f results/ervmap/cohort_a/sample_01/sample_01.Aligned.sortedByCoord.out.bam results/ervmap/cohort_a/sample_01/sample_01.Aligned.sortedByCoord.out.bam.bai\nRAM=0\nRAM_ARG=\"\"\n[ \"$RAM\" -gt 0 ] && RAM_ARG=\"--limitBAMsortRAM $RAM\"\nSTAR --genomeDir test/fixtures/reference/STAR_index --runThreadN 9 --outSAMtype BAM SortedByCoordinate --outFilterMultimapNmax 1 --outFilterMismatchNmax 999 --outFilterMismatchNoverLmax 0.02 --alignIntronMin 20 --alignIntronMax 1000000 --alignMatesGapMax 1000000 --readFilesIn results/fastp/cohort_a/sample_01/sample_01.trim.R1.fastq.gz results/fastp/cohort_a/sample_01/sample_01.trim.R2.fastq.gz --readFilesCommand zcat $RAM_ARG --outFileNamePrefix results/ervmap/cohort_a/sample_01/sample_01. > results/logs/ervmap/cohort_a/sample_01.align.log 2>&1\ntest -s results/ervmap/cohort_a/sample_01/sample_01.Aligned.sortedByCoord.out.bam\nsamtools index -@ 9 results/ervmap/cohort_a/sample_01/sample_01.Aligned.sortedByCoord.out.bam results/ervmap/cohort_a/sample_01/sample_01.Aligned.sortedByCoord.out.bam.bai >> results/logs/ervmap/cohort_a/sample_01.align.log 2>&1\ntest -s results/ervmap/cohort_a/sample_01/sample_01.Aligned.sortedByCoord.out.bam.bai\n'"
+          ],
+          [
+            "ervmap::ervmap_star_pe_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-star-e5889e46 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ervmap/cohort_b/sample_02'\\''\nset -euo pipefail\nL=results/logs/ervmap/cohort_b/sample_02.align.log; mkdir -p results/ervmap/cohort_b/sample_02 \"${L%/*}\"\nTMP=\"results/ervmap/cohort_b/sample_02/sample_02._STARtmp\"\ncleanup() {\n    rm -rf \"$TMP\"\n}\ntrap cleanup EXIT\nrm -rf \"$TMP\"\nrm -f results/ervmap/cohort_b/sample_02/sample_02.Aligned.sortedByCoord.out.bam results/ervmap/cohort_b/sample_02/sample_02.Aligned.sortedByCoord.out.bam.bai\nRAM=0\nRAM_ARG=\"\"\n[ \"$RAM\" -gt 0 ] && RAM_ARG=\"--limitBAMsortRAM $RAM\"\nSTAR --genomeDir test/fixtures/reference/STAR_index --runThreadN 9 --outSAMtype BAM SortedByCoordinate --outFilterMultimapNmax 1 --outFilterMismatchNmax 999 --outFilterMismatchNoverLmax 0.02 --alignIntronMin 20 --alignIntronMax 1000000 --alignMatesGapMax 1000000 --readFilesIn results/fastp/cohort_b/sample_02/sample_02.trim.R1.fastq.gz results/fastp/cohort_b/sample_02/sample_02.trim.R2.fastq.gz --readFilesCommand zcat $RAM_ARG --outFileNamePrefix results/ervmap/cohort_b/sample_02/sample_02. > results/logs/ervmap/cohort_b/sample_02.align.log 2>&1\ntest -s results/ervmap/cohort_b/sample_02/sample_02.Aligned.sortedByCoord.out.bam\nsamtools index -@ 9 results/ervmap/cohort_b/sample_02/sample_02.Aligned.sortedByCoord.out.bam results/ervmap/cohort_b/sample_02/sample_02.Aligned.sortedByCoord.out.bam.bai >> results/logs/ervmap/cohort_b/sample_02.align.log 2>&1\ntest -s results/ervmap/cohort_b/sample_02/sample_02.Aligned.sortedByCoord.out.bam.bai\n'"
+          ],
+          [
+            "ervmap::ervmap_star_se",
+            "set -euo pipefail\nL={log}; mkdir -p {config.out_dir}/ervmap/{group}/{sample} \"${L%/*}\"\nTMP=\"{config.out_dir}/ervmap/{group}/{sample}/{sample}._STARtmp\"\ncleanup() {\n    rm -rf \"$TMP\"\n}\ntrap cleanup EXIT\nrm -rf \"$TMP\"\nrm -f {output[0]} {output[1]}\nRAM={config.ervmap_limit_bam_sort_ram}\nRAM_ARG=\"\"\n[ \"$RAM\" -gt 0 ] && RAM_ARG=\"--limitBAMsortRAM $RAM\"\nSTAR --genomeDir {config.star_index_dir} --runThreadN {threads} --outSAMtype BAM SortedByCoordinate --outFilterMultimapNmax {config.ervmap_multimap_nmax} --outFilterMismatchNmax 999 --outFilterMismatchNoverLmax {config.ervmap_mismatch_nover_lmax} --alignIntronMin {config.ervmap_align_intron_min} --alignIntronMax {config.ervmap_align_intron_max} --alignMatesGapMax {config.ervmap_align_mates_gap_max} --readFilesIn {input[0]} --readFilesCommand zcat $RAM_ARG --outFileNamePrefix {config.out_dir}/ervmap/{group}/{sample}/{sample}. > {log} 2>&1\ntest -s {output[0]}\nsamtools index -@ {threads} {output[0]} {output[1]} >> {log} 2>&1\ntest -s {output[1]}\n (declared template — no execution record)"
+          ],
+          [
+            "ervmap::ervmap_count_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-bedtools-1c4588ac bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ervmap/cohort_a/sample_01'\\''\nset -euo pipefail\nD=results/ervmap/cohort_a/sample_01/sample_01ERVresults.txt; L=results/logs/ervmap/cohort_a/sample_01.count.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nbedtools coverage -nonamecheck -a results/reference/ERVmap.sorted.bed -b results/ervmap/cohort_a/sample_01/sample_01.Aligned.sortedByCoord.out.bam -counts -sorted > results/ervmap/cohort_a/sample_01/sample_01ERVresults.txt 2> results/logs/ervmap/cohort_a/sample_01.count.log\ntest -s results/ervmap/cohort_a/sample_01/sample_01ERVresults.txt || { echo \"empty ERVmap output\" >&2; exit 1; }\n# one row per provirus; fewer rows means -sorted aborted mid-file\ntest \"$(wc -l < results/ervmap/cohort_a/sample_01/sample_01ERVresults.txt)\" -eq \"$(wc -l < results/reference/ERVmap.sorted.bed)\" || {\n    echo \"ERVmap row count != BED row count (truncated -sorted run?)\" >&2; exit 1; }\n'"
+          ],
+          [
+            "ervmap::ervmap_count_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-bedtools-1c4588ac bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ervmap/cohort_b/sample_02'\\''\nset -euo pipefail\nD=results/ervmap/cohort_b/sample_02/sample_02ERVresults.txt; L=results/logs/ervmap/cohort_b/sample_02.count.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nbedtools coverage -nonamecheck -a results/reference/ERVmap.sorted.bed -b results/ervmap/cohort_b/sample_02/sample_02.Aligned.sortedByCoord.out.bam -counts -sorted > results/ervmap/cohort_b/sample_02/sample_02ERVresults.txt 2> results/logs/ervmap/cohort_b/sample_02.count.log\ntest -s results/ervmap/cohort_b/sample_02/sample_02ERVresults.txt || { echo \"empty ERVmap output\" >&2; exit 1; }\n# one row per provirus; fewer rows means -sorted aborted mid-file\ntest \"$(wc -l < results/ervmap/cohort_b/sample_02/sample_02ERVresults.txt)\" -eq \"$(wc -l < results/reference/ERVmap.sorted.bed)\" || {\n    echo \"ERVmap row count != BED row count (truncated -sorted run?)\" >&2; exit 1; }\n'"
+          ],
+          [
+            "ervmap::ervmap_normalize_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-python-001eca74 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ervmap/cohort_a/sample_01'\\''\nset -euo pipefail\nD=results/ervmap/cohort_a/sample_01/sample_01.locus.tsv; L=results/logs/ervmap/cohort_a/sample_01.normalize.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/ervmap/cohort_a/sample_01/sample_01.locus.tsv\npython3 scripts/normalize_ervmap.py results/ervmap/cohort_a/sample_01/sample_01ERVresults.txt results/annotation/ervmap_annotation.tsv results/ervmap/cohort_a/sample_01/sample_01.locus.tsv 2> results/logs/ervmap/cohort_a/sample_01.normalize.log\ntest -s results/ervmap/cohort_a/sample_01/sample_01.locus.tsv\n'"
+          ],
+          [
+            "ervmap::ervmap_normalize_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-python-001eca74 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/ervmap/cohort_b/sample_02'\\''\nset -euo pipefail\nD=results/ervmap/cohort_b/sample_02/sample_02.locus.tsv; L=results/logs/ervmap/cohort_b/sample_02.normalize.log; mkdir -p \"${D%/*}\" \"${L%/*}\"\nrm -f results/ervmap/cohort_b/sample_02/sample_02.locus.tsv\npython3 scripts/normalize_ervmap.py results/ervmap/cohort_b/sample_02/sample_02ERVresults.txt results/annotation/ervmap_annotation.tsv results/ervmap/cohort_b/sample_02/sample_02.locus.tsv 2> results/logs/ervmap/cohort_b/sample_02.normalize.log\ntest -s results/ervmap/cohort_b/sample_02/sample_02.locus.tsv\n'"
+          ],
+          [
+            "telescope::telescope_assign_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-telescope-7828e62d bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/telescope/cohort_a/sample_01'\\''\nset -euo pipefail\nOUT=\"results/telescope/cohort_a/sample_01\"\nL=\"results/logs/telescope/cohort_a/sample_01.log\"\nTMP=\"results/_tmp/cohort_a.sample_01.telescope\"\nSTAGE=\"$TMP/out\"\ncleanup() {\n    rm -rf \"$TMP\"\n}\ntrap cleanup EXIT\nmkdir -p \"$OUT\" results/_tmp \"${L%/*}\"\nrm -rf \"$TMP\"\nmkdir -p \"$STAGE\"\n# Stale outputs from a previous run must not masquerade as a fresh success.\nrm -f results/telescope/cohort_a/sample_01/sample_01.report.tsv\nexport TMPDIR=\"$TMP\"\nsamtools collate -@ 2 -n 8 -l 6 -o \"$TMP/collated.bam\" results/bam/cohort_a/sample_01/sample_01.sorted.bam >> \"$L\" 2>&1\ntest -s \"$TMP/collated.bam\"\ntelescope assign --outdir \"$STAGE\" --exp_tag sample_01 --ncpu 1 --max_iter 200 --theta_prior 200000 \"$TMP/collated.bam\" results/annotation/te_locus.gtf >> \"$L\" 2>&1\ntest -s \"$STAGE/sample_01-telescope_report.tsv\"\nmv -f \"$STAGE/sample_01-telescope_report.tsv\" results/telescope/cohort_a/sample_01/sample_01.report.tsv\ntest -s results/telescope/cohort_a/sample_01/sample_01.report.tsv\n'"
+          ],
+          [
+            "telescope::telescope_assign_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-telescope-7828e62d bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/telescope/cohort_b/sample_02'\\''\nset -euo pipefail\nOUT=\"results/telescope/cohort_b/sample_02\"\nL=\"results/logs/telescope/cohort_b/sample_02.log\"\nTMP=\"results/_tmp/cohort_b.sample_02.telescope\"\nSTAGE=\"$TMP/out\"\ncleanup() {\n    rm -rf \"$TMP\"\n}\ntrap cleanup EXIT\nmkdir -p \"$OUT\" results/_tmp \"${L%/*}\"\nrm -rf \"$TMP\"\nmkdir -p \"$STAGE\"\n# Stale outputs from a previous run must not masquerade as a fresh success.\nrm -f results/telescope/cohort_b/sample_02/sample_02.report.tsv\nexport TMPDIR=\"$TMP\"\nsamtools collate -@ 2 -n 8 -l 6 -o \"$TMP/collated.bam\" results/bam/cohort_b/sample_02/sample_02.sorted.bam >> \"$L\" 2>&1\ntest -s \"$TMP/collated.bam\"\ntelescope assign --outdir \"$STAGE\" --exp_tag sample_02 --ncpu 1 --max_iter 200 --theta_prior 200000 \"$TMP/collated.bam\" results/annotation/te_locus.gtf >> \"$L\" 2>&1\ntest -s \"$STAGE/sample_02-telescope_report.tsv\"\nmv -f \"$STAGE/sample_02-telescope_report.tsv\" results/telescope/cohort_b/sample_02/sample_02.report.tsv\ntest -s results/telescope/cohort_b/sample_02/sample_02.report.tsv\n'"
+          ],
+          [
+            "tetranscripts::tetranscripts_count_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-tetranscripts-286f449d bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/tetranscripts/cohort_a/sample_01'\\''\nset -euo pipefail\nmkdir -p results/tetranscripts/cohort_a/sample_01 results/_tmp results/logs/tetranscripts/cohort_a\nOUT=$(readlink -f results)\nL=results/logs/tetranscripts/cohort_a/sample_01.log\nLOG=$(readlink -f \"$L\")\nDEST=\"$OUT/tetranscripts/cohort_a/sample_01\"\nTMP=\"$OUT/_tmp/cohort_a.sample_01.tecount\"\nSTAGE=\"$TMP/out\"\ncleanup() {\n    cd /\n    rm -rf \"$TMP\"\n}\ntrap cleanup EXIT\nrm -rf \"$TMP\"\nmkdir -p \"$STAGE\"\n# Stale outputs from an earlier run are never a valid rerun result.\nrm -f \"$DEST/sample_01.cntTable\"\nBAM=$(readlink -f results/bam/cohort_a/sample_01/sample_01.sorted.bam)\nGTF=$(readlink -f test/fixtures/reference/genes.gtf)\nTE=$(readlink -f results/annotation/te_locus.exon.gtf)\ncd \"$TMP\"\nexport TMPDIR=\"$TMP\"\nTEcount --sortByPos --format BAM --mode multi -b \"$BAM\" --GTF \"$GTF\" --TE \"$TE\" --project sample_01 --outdir \"$STAGE\" >> \"$LOG\" 2>&1\ncd /\ntest -s \"$STAGE/sample_01.cntTable\"\nmv -f \"$STAGE/sample_01.cntTable\" \"$DEST/sample_01.cntTable\"\ntest -s \"$DEST/sample_01.cntTable\"\n'"
+          ],
+          [
+            "tetranscripts::tetranscripts_count_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-tetranscripts-286f449d bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/tetranscripts/cohort_b/sample_02'\\''\nset -euo pipefail\nmkdir -p results/tetranscripts/cohort_b/sample_02 results/_tmp results/logs/tetranscripts/cohort_b\nOUT=$(readlink -f results)\nL=results/logs/tetranscripts/cohort_b/sample_02.log\nLOG=$(readlink -f \"$L\")\nDEST=\"$OUT/tetranscripts/cohort_b/sample_02\"\nTMP=\"$OUT/_tmp/cohort_b.sample_02.tecount\"\nSTAGE=\"$TMP/out\"\ncleanup() {\n    cd /\n    rm -rf \"$TMP\"\n}\ntrap cleanup EXIT\nrm -rf \"$TMP\"\nmkdir -p \"$STAGE\"\n# Stale outputs from an earlier run are never a valid rerun result.\nrm -f \"$DEST/sample_02.cntTable\"\nBAM=$(readlink -f results/bam/cohort_b/sample_02/sample_02.sorted.bam)\nGTF=$(readlink -f test/fixtures/reference/genes.gtf)\nTE=$(readlink -f results/annotation/te_locus.exon.gtf)\ncd \"$TMP\"\nexport TMPDIR=\"$TMP\"\nTEcount --sortByPos --format BAM --mode multi -b \"$BAM\" --GTF \"$GTF\" --TE \"$TE\" --project sample_02 --outdir \"$STAGE\" >> \"$LOG\" 2>&1\ncd /\ntest -s \"$STAGE/sample_02.cntTable\"\nmv -f \"$STAGE/sample_02.cntTable\" \"$DEST/sample_02.cntTable\"\ntest -s \"$DEST/sample_02.cntTable\"\n'"
+          ],
+          [
+            "squire::squire_count_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-squire-0ccee078 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/squire/cohort_a/sample_01'\\''\nset -euo pipefail\nif ! command -v squire >/dev/null 2>&1; then\n    echo \"squire is not installed in this environment.\" >&2\n    echo \"Install it once with: bash scripts/install_squire.sh <env-prefix>\" >&2\n    echo \"(its bioconda recipe cannot solve: r-base 3.4.1 needs icu 54)\" >&2\n    exit 1\nfi\nOUT=\"results/squire/cohort_a/sample_01\"\nL=\"results/logs/squire/cohort_a/sample_01.log\"\nCLEAN=\"results/annotation/squire_clean\"\nPATCH=\"results/_squire_patched\"\nPATCH_TMP=\"$PATCH.tmp.$$\"\nTMP=\"results/_tmp/cohort_a.sample_01.squire\"\nSTAGE=\"$TMP/count\"\ncleanup() {\n    rm -rf \"$TMP\" \"$PATCH_TMP\"\n}\ntrap cleanup EXIT\nmkdir -p \"$OUT\" \"$OUT/map\" results/_tmp \"${L%/*}\"\nFETCH=\"$OUT/fetch\"\nmkdir -p \"$FETCH\"\nrm -rf \"$TMP\" \"$PATCH_TMP\"\nmkdir -p \"$STAGE\"\n# Clear rule-scoped outputs up front: a failed --rerun must not leave a stale\n# table that looks like a fresh success.\nrm -f results/squire/cohort_a/sample_01/sample_01_TEcounts.txt results/squire/cohort_a/sample_01/sample_01_subFcounts.txt\nln -sfn \"$(readlink -f results/bam/cohort_a/sample_01/sample_01.sorted.bam)\" \"$OUT/map/sample_01.bam\"\nln -sfn \"$(readlink -f test/fixtures/reference/genes.gtf)\" \"$FETCH/hg38.gtf\"\n# Stock Count.py separates unique from multi-mapping reads with\n#   awk '\\''FNR==NR{a[$4]++;next}!a[$4]{print $0}'\\'' dupe first\n# When dupe is empty (all reads uniquely mapped, or no pair within 500 bp),\n# awk sees one input stream, FNR==NR is true for every line of `first`, the\n# unique bed ends up empty and uniquecount() divides by zero. Patch a private\n# copy of the package once; `squire_patch = \"off\"` uses the env unchanged.\nPATCH_ENV=\"\"\nif [ \"on\" = \"on\" ]; then\n    if [ ! -s \"$PATCH/squire/Count.py\" ]; then\n        SRC=$(python -c \"import squire,os;print(os.path.dirname(squire.__file__))\")\n        mkdir -p \"$PATCH_TMP\" \"$PATCH\"\n        cp -a \"$SRC\" \"$PATCH_TMP/squire\"\n        sed -i '\\''s/FNR==NR/FILENAME==ARGV[1]/g'\\'' \"$PATCH_TMP/squire/Count.py\"\n        grep -q '\\''FILENAME==ARGV'\\'' \"$PATCH_TMP/squire/Count.py\"\n        # Two jobs may build the patch at once; the loser keeps the winner'\\''s copy.\n        mv -T \"$PATCH_TMP/squire\" \"$PATCH/squire\" 2>/dev/null || rm -rf \"$PATCH_TMP/squire\"\n        rm -rf \"$PATCH_TMP\"\n        # Never run an unpatched Count.py: it dies with ZeroDivisionError on\n        # samples whose reads are all uniquely mapped.\n        grep -q '\\''FILENAME==ARGV'\\'' \"$PATCH/squire/Count.py\" || {\n            echo \"squire_patch: $PATCH/squire/Count.py is not patched\" >&2; exit 1; }\n    fi\n    PATCH_ENV=\"PYTHONPATH=$PATCH\"\nfi\nexport TMPDIR=\"$TMP\"\nenv $PATCH_ENV squire Count --map_folder \"$OUT/map\" --clean_folder \"$CLEAN\" --count_folder \"$STAGE\" --tempfolder \"$TMP\" --fetch_folder \"$FETCH\" --build hg38 --read_length 100 --pthreads 2 --name sample_01 >> \"$L\" 2>&1\ntest -s \"$STAGE/sample_01_TEcounts.txt\" && test -s \"$STAGE/sample_01_subFcounts.txt\"\n# Publish only after a successful Count: a failed run leaves no partial\n# table at the declared output path.\nfor f in \"$STAGE\"/*; do\n    if [ -e \"$f\" ]; then mv -f \"$f\" \"$OUT\"/; fi\ndone\ntest -s results/squire/cohort_a/sample_01/sample_01_TEcounts.txt && test -s results/squire/cohort_a/sample_01/sample_01_subFcounts.txt\n'"
+          ],
+          [
+            "squire::squire_count_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-squire-0ccee078 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/squire/cohort_b/sample_02'\\''\nset -euo pipefail\nif ! command -v squire >/dev/null 2>&1; then\n    echo \"squire is not installed in this environment.\" >&2\n    echo \"Install it once with: bash scripts/install_squire.sh <env-prefix>\" >&2\n    echo \"(its bioconda recipe cannot solve: r-base 3.4.1 needs icu 54)\" >&2\n    exit 1\nfi\nOUT=\"results/squire/cohort_b/sample_02\"\nL=\"results/logs/squire/cohort_b/sample_02.log\"\nCLEAN=\"results/annotation/squire_clean\"\nPATCH=\"results/_squire_patched\"\nPATCH_TMP=\"$PATCH.tmp.$$\"\nTMP=\"results/_tmp/cohort_b.sample_02.squire\"\nSTAGE=\"$TMP/count\"\ncleanup() {\n    rm -rf \"$TMP\" \"$PATCH_TMP\"\n}\ntrap cleanup EXIT\nmkdir -p \"$OUT\" \"$OUT/map\" results/_tmp \"${L%/*}\"\nFETCH=\"$OUT/fetch\"\nmkdir -p \"$FETCH\"\nrm -rf \"$TMP\" \"$PATCH_TMP\"\nmkdir -p \"$STAGE\"\n# Clear rule-scoped outputs up front: a failed --rerun must not leave a stale\n# table that looks like a fresh success.\nrm -f results/squire/cohort_b/sample_02/sample_02_TEcounts.txt results/squire/cohort_b/sample_02/sample_02_subFcounts.txt\nln -sfn \"$(readlink -f results/bam/cohort_b/sample_02/sample_02.sorted.bam)\" \"$OUT/map/sample_02.bam\"\nln -sfn \"$(readlink -f test/fixtures/reference/genes.gtf)\" \"$FETCH/hg38.gtf\"\n# Stock Count.py separates unique from multi-mapping reads with\n#   awk '\\''FNR==NR{a[$4]++;next}!a[$4]{print $0}'\\'' dupe first\n# When dupe is empty (all reads uniquely mapped, or no pair within 500 bp),\n# awk sees one input stream, FNR==NR is true for every line of `first`, the\n# unique bed ends up empty and uniquecount() divides by zero. Patch a private\n# copy of the package once; `squire_patch = \"off\"` uses the env unchanged.\nPATCH_ENV=\"\"\nif [ \"on\" = \"on\" ]; then\n    if [ ! -s \"$PATCH/squire/Count.py\" ]; then\n        SRC=$(python -c \"import squire,os;print(os.path.dirname(squire.__file__))\")\n        mkdir -p \"$PATCH_TMP\" \"$PATCH\"\n        cp -a \"$SRC\" \"$PATCH_TMP/squire\"\n        sed -i '\\''s/FNR==NR/FILENAME==ARGV[1]/g'\\'' \"$PATCH_TMP/squire/Count.py\"\n        grep -q '\\''FILENAME==ARGV'\\'' \"$PATCH_TMP/squire/Count.py\"\n        # Two jobs may build the patch at once; the loser keeps the winner'\\''s copy.\n        mv -T \"$PATCH_TMP/squire\" \"$PATCH/squire\" 2>/dev/null || rm -rf \"$PATCH_TMP/squire\"\n        rm -rf \"$PATCH_TMP\"\n        # Never run an unpatched Count.py: it dies with ZeroDivisionError on\n        # samples whose reads are all uniquely mapped.\n        grep -q '\\''FILENAME==ARGV'\\'' \"$PATCH/squire/Count.py\" || {\n            echo \"squire_patch: $PATCH/squire/Count.py is not patched\" >&2; exit 1; }\n    fi\n    PATCH_ENV=\"PYTHONPATH=$PATCH\"\nfi\nexport TMPDIR=\"$TMP\"\nenv $PATCH_ENV squire Count --map_folder \"$OUT/map\" --clean_folder \"$CLEAN\" --count_folder \"$STAGE\" --tempfolder \"$TMP\" --fetch_folder \"$FETCH\" --build hg38 --read_length 100 --pthreads 2 --name sample_02 >> \"$L\" 2>&1\ntest -s \"$STAGE/sample_02_TEcounts.txt\" && test -s \"$STAGE/sample_02_subFcounts.txt\"\n# Publish only after a successful Count: a failed run leaves no partial\n# table at the declared output path.\nfor f in \"$STAGE\"/*; do\n    if [ -e \"$f\" ]; then mv -f \"$f\" \"$OUT\"/; fi\ndone\ntest -s results/squire/cohort_b/sample_02/sample_02_TEcounts.txt && test -s results/squire/cohort_b/sample_02/sample_02_subFcounts.txt\n'"
+          ],
+          [
+            "aggregate::aggregate_sample_cohort_a_sample_01",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-python-001eca74 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/aggregate/per_sample/cohort_a'\\''\nset -euo pipefail\nL=results/logs/aggregate/cohort_a/sample_01.log; mkdir -p results/aggregate/per_sample/cohort_a \"${L%/*}\"\nrm -f results/aggregate/per_sample/cohort_a/sample_01.long.tsv.gz\npython3 scripts/aggregate_expression.py results cohort_a sample_01 results/annotation/te_locus_map.tsv results/annotation/ervmap_annotation.tsv 2> results/logs/aggregate/cohort_a/sample_01.log\ntest -s results/aggregate/per_sample/cohort_a/sample_01.long.tsv.gz\n'"
+          ],
+          [
+            "aggregate::aggregate_sample_cohort_b_sample_02",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-python-001eca74 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/aggregate/per_sample/cohort_b'\\''\nset -euo pipefail\nL=results/logs/aggregate/cohort_b/sample_02.log; mkdir -p results/aggregate/per_sample/cohort_b \"${L%/*}\"\nrm -f results/aggregate/per_sample/cohort_b/sample_02.long.tsv.gz\npython3 scripts/aggregate_expression.py results cohort_b sample_02 results/annotation/te_locus_map.tsv results/annotation/ervmap_annotation.tsv 2> results/logs/aggregate/cohort_b/sample_02.log\ntest -s results/aggregate/per_sample/cohort_b/sample_02.long.tsv.gz\n'"
+          ],
+          [
+            "aggregate::merge_aggregate",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv' && conda run --no-capture-output -n erv-python-001eca74 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/aggregate'\\''\nset -euo pipefail\nmkdir -p results/aggregate results/logs/aggregate\nrm -f results/aggregate/erv_expression_long.tsv.gz results/aggregate/qc_per_sample.tsv results/aggregate/erv_subfamily_evidence.tsv.gz\npython3 scripts/merge_expression.py results/aggregate/per_sample results 2 telescope,tetranscripts,squire,ervmap --manifest \"cohort_a/sample_01,cohort_b/sample_02\" --active-samples \"sample_01,sample_02\" 2> results/logs/aggregate/merge.log\ntest -s results/aggregate/erv_expression_long.tsv.gz && test -s results/aggregate/qc_per_sample.tsv && test -s results/aggregate/erv_subfamily_evidence.tsv.gz\n'"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "aggregate::aggregate_sample_cohort_a_sample_01",
+                "results/annotation/ervmap_annotation.tsv",
+                "291 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_a_sample_01",
+                "results/annotation/te_locus_map.tsv",
+                "768 B",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_a_sample_01",
+                "results/ervmap/cohort_a/sample_01/sample_01.locus.tsv",
+                "245 B",
+                "2026-12-20T16:20:43Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_a_sample_01",
+                "results/squire/cohort_a/sample_01/sample_01_TEcounts.txt",
+                "1.8 KiB",
+                "2026-12-20T16:20:51Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_a_sample_01",
+                "results/squire/cohort_a/sample_01/sample_01_subFcounts.txt",
+                "826 B",
+                "2026-12-20T16:20:51Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_a_sample_01",
+                "results/telescope/cohort_a/sample_01/sample_01.report.tsv",
+                "1.0 KiB",
+                "2026-12-20T16:20:51Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_a_sample_01",
+                "results/tetranscripts/cohort_a/sample_01/sample_01.cntTable",
+                "516 B",
+                "2026-12-20T16:20:52Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_b_sample_02",
+                "results/annotation/ervmap_annotation.tsv",
+                "291 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_b_sample_02",
+                "results/annotation/te_locus_map.tsv",
+                "768 B",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_b_sample_02",
+                "results/ervmap/cohort_b/sample_02/sample_02.locus.tsv",
+                "245 B",
+                "2026-12-20T16:20:43Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_b_sample_02",
+                "results/squire/cohort_b/sample_02/sample_02_TEcounts.txt",
+                "1.9 KiB",
+                "2026-12-20T16:20:45Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_b_sample_02",
+                "results/squire/cohort_b/sample_02/sample_02_subFcounts.txt",
+                "829 B",
+                "2026-12-20T16:20:45Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_b_sample_02",
+                "results/telescope/cohort_b/sample_02/sample_02.report.tsv",
+                "1.0 KiB",
+                "2026-12-20T16:20:45Z"
+              ],
+              [
+                "aggregate::aggregate_sample_cohort_b_sample_02",
+                "results/tetranscripts/cohort_b/sample_02/sample_02.cntTable",
+                "518 B",
+                "2026-12-20T16:20:45Z"
+              ],
+              [
+                "alignment::fastp_pe_cohort_a_sample_01",
+                "test/fixtures/raw/sample_01_1.fastq.gz",
+                "10.6 KiB",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "alignment::fastp_pe_cohort_a_sample_01",
+                "test/fixtures/raw/sample_01_2.fastq.gz",
+                "10.5 KiB",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "alignment::fastp_pe_cohort_b_sample_02",
+                "test/fixtures/raw/sample_02_1.fastq.gz",
+                "15.1 KiB",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "alignment::fastp_pe_cohort_b_sample_02",
+                "test/fixtures/raw/sample_02_2.fastq.gz",
+                "14.9 KiB",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "alignment::featurecounts_pe_cohort_a_sample_01",
+                "results/bam/cohort_a/sample_01/sample_01.sorted.bam",
+                "26.8 KiB",
+                "2026-12-20T16:20:34Z"
+              ],
+              [
+                "alignment::featurecounts_pe_cohort_a_sample_01",
+                "test/fixtures/reference/genes.gtf",
+                "823 B",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "alignment::featurecounts_pe_cohort_b_sample_02",
+                "results/bam/cohort_b/sample_02/sample_02.sorted.bam",
+                "34.5 KiB",
+                "2026-12-20T16:20:34Z"
+              ],
+              [
+                "alignment::featurecounts_pe_cohort_b_sample_02",
+                "test/fixtures/reference/genes.gtf",
+                "823 B",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "alignment::samtools_sort_cohort_a_sample_01",
+                "results/star/cohort_a/sample_01/Aligned.out.bam",
+                "39.1 KiB",
+                "2026-12-20T16:20:18Z"
+              ],
+              [
+                "alignment::samtools_sort_cohort_b_sample_02",
+                "results/star/cohort_b/sample_02/Aligned.out.bam",
+                "58.1 KiB",
+                "2026-12-20T16:20:18Z"
+              ],
+              [
+                "alignment::star_align_pe_cohort_a_sample_01",
+                "results/fastp/cohort_a/sample_01/sample_01.trim.R1.fastq.gz",
+                "12.7 KiB",
+                "2026-12-20T16:20:06Z"
+              ],
+              [
+                "alignment::star_align_pe_cohort_a_sample_01",
+                "results/fastp/cohort_a/sample_01/sample_01.trim.R2.fastq.gz",
+                "12.7 KiB",
+                "2026-12-20T16:20:06Z"
+              ],
+              [
+                "alignment::star_align_pe_cohort_a_sample_01",
+                "test/fixtures/reference/STAR_index/genomeParameters.txt",
+                "727 B",
+                "2026-12-13T12:20:09Z"
+              ],
+              [
+                "alignment::star_align_pe_cohort_b_sample_02",
+                "results/fastp/cohort_b/sample_02/sample_02.trim.R1.fastq.gz",
+                "18.6 KiB",
+                "2026-12-20T16:20:06Z"
+              ],
+              [
+                "alignment::star_align_pe_cohort_b_sample_02",
+                "results/fastp/cohort_b/sample_02/sample_02.trim.R2.fastq.gz",
+                "18.4 KiB",
+                "2026-12-20T16:20:06Z"
+              ],
+              [
+                "alignment::star_align_pe_cohort_b_sample_02",
+                "test/fixtures/reference/STAR_index/genomeParameters.txt",
+                "727 B",
+                "2026-12-13T12:20:09Z"
+              ],
+              [
+                "annotation::build_full_locus_map",
+                "results/reference/genome.fa.fai",
+                "41 B",
+                "2026-12-20T16:20:05Z"
+              ],
+              [
+                "annotation::build_full_locus_map",
+                "test/fixtures/reference/rmsk.txt",
+                "794 B",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "annotation::build_locus_gtf",
+                "results/reference/genome.fa.fai",
+                "41 B",
+                "2026-12-20T16:20:05Z"
+              ],
+              [
+                "annotation::build_locus_gtf",
+                "test/fixtures/reference/rmsk.txt",
+                "794 B",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "annotation::ervmap_annotate",
+                "results/annotation/te_locus_map.tsv",
+                "768 B",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "annotation::ervmap_annotate",
+                "results/reference/ERVmap.sorted.bed",
+                "103 B",
+                "2026-12-20T16:20:16Z"
+              ],
+              [
+                "annotation::ervmap_bed_sorted",
+                "results/reference/genome.fa.fai",
+                "41 B",
+                "2026-12-20T16:20:05Z"
+              ],
+              [
+                "annotation::ervmap_bed_sorted",
+                "test/fixtures/reference/ERVmap.bed",
+                "103 B",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "annotation::genome_fai",
+                "test/fixtures/reference/genome.fa",
+                "19.9 KiB",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "annotation::squire_clean_folder",
+                "results/annotation/te_locus_map_full.tsv",
+                "962 B",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "ervmap::ervmap_count_cohort_a_sample_01",
+                "results/ervmap/cohort_a/sample_01/sample_01.Aligned.sortedByCoord.out.bam",
+                "35.9 KiB",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "ervmap::ervmap_count_cohort_a_sample_01",
+                "results/reference/ERVmap.sorted.bed",
+                "103 B",
+                "2026-12-20T16:20:16Z"
+              ],
+              [
+                "ervmap::ervmap_count_cohort_b_sample_02",
+                "results/ervmap/cohort_b/sample_02/sample_02.Aligned.sortedByCoord.out.bam",
+                "45.7 KiB",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "ervmap::ervmap_count_cohort_b_sample_02",
+                "results/reference/ERVmap.sorted.bed",
+                "103 B",
+                "2026-12-20T16:20:16Z"
+              ],
+              [
+                "ervmap::ervmap_normalize_cohort_a_sample_01",
+                "results/annotation/ervmap_annotation.tsv",
+                "291 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "ervmap::ervmap_normalize_cohort_a_sample_01",
+                "results/ervmap/cohort_a/sample_01/sample_01ERVresults.txt",
+                "118 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "ervmap::ervmap_normalize_cohort_b_sample_02",
+                "results/annotation/ervmap_annotation.tsv",
+                "291 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "ervmap::ervmap_normalize_cohort_b_sample_02",
+                "results/ervmap/cohort_b/sample_02/sample_02ERVresults.txt",
+                "118 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "ervmap::ervmap_star_pe_cohort_a_sample_01",
+                "results/fastp/cohort_a/sample_01/sample_01.trim.R1.fastq.gz",
+                "12.7 KiB",
+                "2026-12-20T16:20:06Z"
+              ],
+              [
+                "ervmap::ervmap_star_pe_cohort_a_sample_01",
+                "results/fastp/cohort_a/sample_01/sample_01.trim.R2.fastq.gz",
+                "12.7 KiB",
+                "2026-12-20T16:20:06Z"
+              ],
+              [
+                "ervmap::ervmap_star_pe_cohort_a_sample_01",
+                "test/fixtures/reference/STAR_index/genomeParameters.txt",
+                "727 B",
+                "2026-12-13T12:20:09Z"
+              ],
+              [
+                "ervmap::ervmap_star_pe_cohort_b_sample_02",
+                "results/fastp/cohort_b/sample_02/sample_02.trim.R1.fastq.gz",
+                "18.6 KiB",
+                "2026-12-20T16:20:06Z"
+              ],
+              [
+                "ervmap::ervmap_star_pe_cohort_b_sample_02",
+                "results/fastp/cohort_b/sample_02/sample_02.trim.R2.fastq.gz",
+                "18.4 KiB",
+                "2026-12-20T16:20:06Z"
+              ],
+              [
+                "ervmap::ervmap_star_pe_cohort_b_sample_02",
+                "test/fixtures/reference/STAR_index/genomeParameters.txt",
+                "727 B",
+                "2026-12-13T12:20:09Z"
+              ],
+              [
+                "squire::squire_count_cohort_a_sample_01",
+                "results/annotation/squire_clean/hg38_all.bed",
+                "1020 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "squire::squire_count_cohort_a_sample_01",
+                "results/annotation/squire_clean/hg38_all_copies.txt",
+                "397 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "squire::squire_count_cohort_a_sample_01",
+                "results/bam/cohort_a/sample_01/sample_01.sorted.bam",
+                "26.8 KiB",
+                "2026-12-20T16:20:34Z"
+              ],
+              [
+                "squire::squire_count_cohort_a_sample_01",
+                "test/fixtures/reference/genes.gtf",
+                "823 B",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "squire::squire_count_cohort_b_sample_02",
+                "results/annotation/squire_clean/hg38_all.bed",
+                "1020 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "squire::squire_count_cohort_b_sample_02",
+                "results/annotation/squire_clean/hg38_all_copies.txt",
+                "397 B",
+                "2026-12-20T16:20:29Z"
+              ],
+              [
+                "squire::squire_count_cohort_b_sample_02",
+                "results/bam/cohort_b/sample_02/sample_02.sorted.bam",
+                "34.5 KiB",
+                "2026-12-20T16:20:34Z"
+              ],
+              [
+                "squire::squire_count_cohort_b_sample_02",
+                "test/fixtures/reference/genes.gtf",
+                "823 B",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "telescope::telescope_assign_cohort_a_sample_01",
+                "results/annotation/te_locus.gtf",
+                "2.8 KiB",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "telescope::telescope_assign_cohort_a_sample_01",
+                "results/bam/cohort_a/sample_01/sample_01.sorted.bam",
+                "26.8 KiB",
+                "2026-12-20T16:20:34Z"
+              ],
+              [
+                "telescope::telescope_assign_cohort_b_sample_02",
+                "results/annotation/te_locus.gtf",
+                "2.8 KiB",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "telescope::telescope_assign_cohort_b_sample_02",
+                "results/bam/cohort_b/sample_02/sample_02.sorted.bam",
+                "34.5 KiB",
+                "2026-12-20T16:20:34Z"
+              ],
+              [
+                "tetranscripts::tetranscripts_count_cohort_a_sample_01",
+                "results/annotation/te_locus.exon.gtf",
+                "2.8 KiB",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "tetranscripts::tetranscripts_count_cohort_a_sample_01",
+                "results/bam/cohort_a/sample_01/sample_01.sorted.bam",
+                "26.8 KiB",
+                "2026-12-20T16:20:34Z"
+              ],
+              [
+                "tetranscripts::tetranscripts_count_cohort_a_sample_01",
+                "test/fixtures/reference/genes.gtf",
+                "823 B",
+                "2026-12-12T17:18:41Z"
+              ],
+              [
+                "tetranscripts::tetranscripts_count_cohort_b_sample_02",
+                "results/annotation/te_locus.exon.gtf",
+                "2.8 KiB",
+                "2026-12-20T16:20:17Z"
+              ],
+              [
+                "tetranscripts::tetranscripts_count_cohort_b_sample_02",
+                "results/bam/cohort_b/sample_02/sample_02.sorted.bam",
+                "34.5 KiB",
+                "2026-12-20T16:20:34Z"
+              ],
+              [
+                "tetranscripts::tetranscripts_count_cohort_b_sample_02",
+                "test/fixtures/reference/genes.gtf",
+                "823 B",
+                "2026-12-12T17:18:41Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (22 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Metrics",
+      "id": "metrics",
+      "content": {
+        "type": "Text",
+        "text": "QC metrics parsed from tool output files in the working directory."
+      },
+      "subsections": [
+        {
+          "title": "fastp — sample_01",
+          "id": "metrics-fastp-sample-01",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "gc_content",
+                "0.50",
+                "—"
+              ],
+              [
+                "q30_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "total_reads",
+                "800",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "fastp — sample_02",
+          "id": "metrics-fastp-sample-02",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "gc_content",
+                "0.50",
+                "—"
+              ],
+              [
+                "q30_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "total_reads",
+                "1200",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "featurecounts — sample_01_featureCounts.txt",
+          "id": "metrics-featurecounts-sample-01-featureCounts-txt",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "assigned_rate",
+                "0.18",
+                "❌ Fail"
+              ],
+              [
+                "total_count",
+                "400",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "featurecounts — sample_02_featureCounts.txt",
+          "id": "metrics-featurecounts-sample-02-featureCounts-txt",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "assigned_rate",
+                "0.16",
+                "❌ Fail"
+              ],
+              [
+                "total_count",
+                "600",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star",
+          "id": "metrics-star-",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "100",
+                "✅ Pass"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "100",
+                "✅ Pass"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — sample_01",
+          "id": "metrics-star-sample-01",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "100",
+                "✅ Pass"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "100",
+                "✅ Pass"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — sample_02",
+          "id": "metrics-star-sample-02",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "multimapping_pct",
+                "0",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "100",
+                "✅ Pass"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "100",
+                "✅ Pass"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "sample_01",
+          "sample_02"
+        ],
+        "rows": [
+          [
+            "aggregate::aggregate_sample",
+            "success",
+            "success"
+          ],
+          [
+            "aggregate::merge_aggregate",
+            "-",
+            "-"
+          ],
+          [
+            "alignment::fastp_pe",
+            "success",
+            "success"
+          ],
+          [
+            "alignment::fastp_se",
+            "-",
+            "-"
+          ],
+          [
+            "alignment::featurecounts_pe",
+            "success",
+            "success"
+          ],
+          [
+            "alignment::featurecounts_se",
+            "-",
+            "-"
+          ],
+          [
+            "alignment::samtools_sort",
+            "success",
+            "success"
+          ],
+          [
+            "alignment::star_align_pe",
+            "success",
+            "success"
+          ],
+          [
+            "alignment::star_align_se",
+            "-",
+            "-"
+          ],
+          [
+            "annotation::build_full_locus_map",
+            "-",
+            "-"
+          ],
+          [
+            "annotation::build_locus_gtf",
+            "-",
+            "-"
+          ],
+          [
+            "annotation::ervmap_annotate",
+            "-",
+            "-"
+          ],
+          [
+            "annotation::ervmap_bed_sorted",
+            "-",
+            "-"
+          ],
+          [
+            "annotation::genome_fai",
+            "-",
+            "-"
+          ],
+          [
+            "annotation::squire_clean_folder",
+            "-",
+            "-"
+          ],
+          [
+            "ervmap::ervmap_count",
+            "success",
+            "success"
+          ],
+          [
+            "ervmap::ervmap_normalize",
+            "success",
+            "success"
+          ],
+          [
+            "ervmap::ervmap_star_pe",
+            "success",
+            "success"
+          ],
+          [
+            "ervmap::ervmap_star_se",
+            "-",
+            "-"
+          ],
+          [
+            "squire::squire_count",
+            "success",
+            "success"
+          ],
+          [
+            "telescope::telescope_assign",
+            "success",
+            "success"
+          ],
+          [
+            "tetranscripts::tetranscripts_count",
+            "success",
+            "success"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.36.1+b6702d36"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:938060e03c89459cfa4ec42542c985c9dc87ecd5057f5632b288693335a14572"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "a6a612a6c5414459dc1a5a1fcdc4fe7a80fa620e"
+          ],
+          [
+            "Host",
+            "cu02"
+          ],
+          [
+            "Env lock aggregate::aggregate_sample_cohort_a_sample_01",
+            "conda|sha256:8193079db2aac888ed41460d98e92b538ed91cbe751767e8ad69ac1da8f1ef5b"
+          ],
+          [
+            "Env lock aggregate::aggregate_sample_cohort_b_sample_02",
+            "conda|sha256:8193079db2aac888ed41460d98e92b538ed91cbe751767e8ad69ac1da8f1ef5b"
+          ],
+          [
+            "Env lock aggregate::merge_aggregate",
+            "conda|sha256:8193079db2aac888ed41460d98e92b538ed91cbe751767e8ad69ac1da8f1ef5b"
+          ],
+          [
+            "Env lock alignment::fastp_pe_cohort_a_sample_01",
+            "conda|sha256:a192a9d770bd30dd922d913f135f1d112ed4fd3fa95a289bcb7d03fb6485a1bd"
+          ],
+          [
+            "Env lock alignment::fastp_pe_cohort_b_sample_02",
+            "conda|sha256:a192a9d770bd30dd922d913f135f1d112ed4fd3fa95a289bcb7d03fb6485a1bd"
+          ],
+          [
+            "Env lock alignment::fastp_se_cohort_a_sample_01",
+            "conda|sha256:a192a9d770bd30dd922d913f135f1d112ed4fd3fa95a289bcb7d03fb6485a1bd"
+          ],
+          [
+            "Env lock alignment::fastp_se_cohort_b_sample_02",
+            "conda|sha256:a192a9d770bd30dd922d913f135f1d112ed4fd3fa95a289bcb7d03fb6485a1bd"
+          ],
+          [
+            "Env lock alignment::featurecounts_pe_cohort_a_sample_01",
+            "conda|sha256:60d1f545529d8fd15124be269e8b438f6700fafa595766c0b89dd8e56b0b4361"
+          ],
+          [
+            "Env lock alignment::featurecounts_pe_cohort_b_sample_02",
+            "conda|sha256:60d1f545529d8fd15124be269e8b438f6700fafa595766c0b89dd8e56b0b4361"
+          ],
+          [
+            "Env lock alignment::featurecounts_se_cohort_a_sample_01",
+            "conda|sha256:60d1f545529d8fd15124be269e8b438f6700fafa595766c0b89dd8e56b0b4361"
+          ],
+          [
+            "Env lock alignment::featurecounts_se_cohort_b_sample_02",
+            "conda|sha256:60d1f545529d8fd15124be269e8b438f6700fafa595766c0b89dd8e56b0b4361"
+          ],
+          [
+            "Env lock alignment::samtools_sort_cohort_a_sample_01",
+            "conda|sha256:5cbf7029565d627dc789cfef6aaae8217cf58351cfa75894da8fbbe8e7491d1b"
+          ],
+          [
+            "Env lock alignment::samtools_sort_cohort_b_sample_02",
+            "conda|sha256:5cbf7029565d627dc789cfef6aaae8217cf58351cfa75894da8fbbe8e7491d1b"
+          ],
+          [
+            "Env lock alignment::star_align_pe_cohort_a_sample_01",
+            "conda|sha256:6b06e31ce69d577b1bc4e1e0ffcc7b3b9abbb7882a4a4c99696d83079fff8ee7"
+          ],
+          [
+            "Env lock alignment::star_align_pe_cohort_b_sample_02",
+            "conda|sha256:6b06e31ce69d577b1bc4e1e0ffcc7b3b9abbb7882a4a4c99696d83079fff8ee7"
+          ],
+          [
+            "Env lock alignment::star_align_se_cohort_a_sample_01",
+            "conda|sha256:6b06e31ce69d577b1bc4e1e0ffcc7b3b9abbb7882a4a4c99696d83079fff8ee7"
+          ],
+          [
+            "Env lock alignment::star_align_se_cohort_b_sample_02",
+            "conda|sha256:6b06e31ce69d577b1bc4e1e0ffcc7b3b9abbb7882a4a4c99696d83079fff8ee7"
+          ],
+          [
+            "Env lock annotation::build_full_locus_map",
+            "conda|sha256:8193079db2aac888ed41460d98e92b538ed91cbe751767e8ad69ac1da8f1ef5b"
+          ],
+          [
+            "Env lock annotation::build_locus_gtf",
+            "conda|sha256:8193079db2aac888ed41460d98e92b538ed91cbe751767e8ad69ac1da8f1ef5b"
+          ],
+          [
+            "Env lock annotation::ervmap_annotate",
+            "conda|sha256:8193079db2aac888ed41460d98e92b538ed91cbe751767e8ad69ac1da8f1ef5b"
+          ],
+          [
+            "Env lock annotation::ervmap_bed_sorted",
+            "conda|sha256:d80ae0386f222d2b38ca6bb7646ff2b67ab8416a3830b4f9d9a9da09aa8f6300"
+          ],
+          [
+            "Env lock annotation::genome_fai",
+            "conda|sha256:5cbf7029565d627dc789cfef6aaae8217cf58351cfa75894da8fbbe8e7491d1b"
+          ],
+          [
+            "Env lock annotation::squire_clean_folder",
+            "conda|sha256:8193079db2aac888ed41460d98e92b538ed91cbe751767e8ad69ac1da8f1ef5b"
+          ],
+          [
+            "Env lock ervmap::ervmap_count_cohort_a_sample_01",
+            "conda|sha256:d80ae0386f222d2b38ca6bb7646ff2b67ab8416a3830b4f9d9a9da09aa8f6300"
+          ],
+          [
+            "Env lock ervmap::ervmap_count_cohort_b_sample_02",
+            "conda|sha256:d80ae0386f222d2b38ca6bb7646ff2b67ab8416a3830b4f9d9a9da09aa8f6300"
+          ],
+          [
+            "Env lock ervmap::ervmap_normalize_cohort_a_sample_01",
+            "conda|sha256:8193079db2aac888ed41460d98e92b538ed91cbe751767e8ad69ac1da8f1ef5b"
+          ],
+          [
+            "Env lock ervmap::ervmap_normalize_cohort_b_sample_02",
+            "conda|sha256:8193079db2aac888ed41460d98e92b538ed91cbe751767e8ad69ac1da8f1ef5b"
+          ],
+          [
+            "Env lock ervmap::ervmap_star_pe_cohort_a_sample_01",
+            "conda|sha256:6b06e31ce69d577b1bc4e1e0ffcc7b3b9abbb7882a4a4c99696d83079fff8ee7"
+          ],
+          [
+            "Env lock ervmap::ervmap_star_pe_cohort_b_sample_02",
+            "conda|sha256:6b06e31ce69d577b1bc4e1e0ffcc7b3b9abbb7882a4a4c99696d83079fff8ee7"
+          ],
+          [
+            "Env lock ervmap::ervmap_star_se_cohort_a_sample_01",
+            "conda|sha256:6b06e31ce69d577b1bc4e1e0ffcc7b3b9abbb7882a4a4c99696d83079fff8ee7"
+          ],
+          [
+            "Env lock ervmap::ervmap_star_se_cohort_b_sample_02",
+            "conda|sha256:6b06e31ce69d577b1bc4e1e0ffcc7b3b9abbb7882a4a4c99696d83079fff8ee7"
+          ],
+          [
+            "Env lock squire::squire_count_cohort_a_sample_01",
+            "conda|sha256:623fcb3b2611b28570924168b57ec653622508a5a3673331b05c659a36e76cf6"
+          ],
+          [
+            "Env lock squire::squire_count_cohort_b_sample_02",
+            "conda|sha256:623fcb3b2611b28570924168b57ec653622508a5a3673331b05c659a36e76cf6"
+          ],
+          [
+            "Env lock telescope::telescope_assign_cohort_a_sample_01",
+            "conda|sha256:fb87b2597ff82c41fba7fb038b64b2478d23a5a9764c6c177fc04ea8ab73d183"
+          ],
+          [
+            "Env lock telescope::telescope_assign_cohort_b_sample_02",
+            "conda|sha256:fb87b2597ff82c41fba7fb038b64b2478d23a5a9764c6c177fc04ea8ab73d183"
+          ],
+          [
+            "Env lock tetranscripts::tetranscripts_count_cohort_a_sample_01",
+            "conda|sha256:8d142de3e406f9fc6499a02921f536963d4091515828f98a5403e648116c02ca"
+          ],
+          [
+            "Env lock tetranscripts::tetranscripts_count_cohort_b_sample_02",
+            "conda|sha256:8d142de3e406f9fc6499a02921f536963d4091515828f98a5403e648116c02ca"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "alignment::fastp_pe",
+            "shell",
+            "2",
+            "4",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "alignment::fastp_se",
+            "shell",
+            "1",
+            "3",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "alignment::star_align_pe",
+            "shell",
+            "3",
+            "2",
+            "conda",
+            "t=10 m=32G"
+          ],
+          [
+            "alignment::star_align_se",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=10 m=32G"
+          ],
+          [
+            "alignment::samtools_sort",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=8 m=8G"
+          ],
+          [
+            "alignment::featurecounts_pe",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "alignment::featurecounts_se",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "annotation::genome_fai",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "annotation::build_locus_gtf",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "annotation::build_full_locus_map",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "annotation::squire_clean_folder",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "annotation::ervmap_bed_sorted",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "annotation::ervmap_annotate",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "ervmap::ervmap_star_pe",
+            "shell",
+            "3",
+            "2",
+            "conda",
+            "t=9 m=32G"
+          ],
+          [
+            "ervmap::ervmap_star_se",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=9 m=32G"
+          ],
+          [
+            "ervmap::ervmap_count",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=8G"
+          ],
+          [
+            "ervmap::ervmap_normalize",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "telescope::telescope_assign",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=2 m=8G"
+          ],
+          [
+            "tetranscripts::tetranscripts_count",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=1 m=8G"
+          ],
+          [
+            "squire::squire_count",
+            "shell",
+            "4",
+            "2",
+            "conda",
+            "t=2 m=16G"
+          ],
+          [
+            "aggregate::aggregate_sample",
+            "shell",
+            "7",
+            "1",
+            "conda",
+            "t=1 m=8G"
+          ],
+          [
+            "aggregate::merge_aggregate",
+            "shell",
+            "0",
+            "3",
+            "conda",
+            "t=1 m=4G"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "alignment::fastp_pe",
+            "erv:alignment::fastp_pe",
+            "conda",
+            "conda_file=envs/fastp.yaml, conda_file_sha256=sha256:dbbfc39f027492081936ebaf58244ea54d3fe94e8d6f4f12fe7545d8ead7d05a, conda_env=erv-fastp",
+            "-"
+          ],
+          [
+            "alignment::fastp_se",
+            "erv:alignment::fastp_se",
+            "conda",
+            "conda_file=envs/fastp.yaml, conda_file_sha256=sha256:dbbfc39f027492081936ebaf58244ea54d3fe94e8d6f4f12fe7545d8ead7d05a, conda_env=erv-fastp",
+            "-"
+          ],
+          [
+            "alignment::star_align_pe",
+            "erv:alignment::star_align_pe",
+            "conda",
+            "conda_file=envs/star.yaml, conda_file_sha256=sha256:e5889e46e77a9bafef2a5dc67720bc0ee4796dd8f78873ef7a3a8a6cc0c83241, conda_env=erv-star",
+            "-"
+          ],
+          [
+            "alignment::star_align_se",
+            "erv:alignment::star_align_se",
+            "conda",
+            "conda_file=envs/star.yaml, conda_file_sha256=sha256:e5889e46e77a9bafef2a5dc67720bc0ee4796dd8f78873ef7a3a8a6cc0c83241, conda_env=erv-star",
+            "-"
+          ],
+          [
+            "alignment::samtools_sort",
+            "erv:alignment::samtools_sort",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:a66158214c5bda4734ab47ab6909f05023e6d88cc4e755623cce3267f86f2bb2, conda_env=erv-samtools",
+            "-"
+          ],
+          [
+            "alignment::featurecounts_pe",
+            "erv:alignment::featurecounts_pe",
+            "conda",
+            "conda_file=envs/subread.yaml, conda_file_sha256=sha256:d65a491a2b62059d3609d3051f378af10d0f629d31f5debe9773a5adcacfcf4b, conda_env=erv-subread",
+            "-"
+          ],
+          [
+            "alignment::featurecounts_se",
+            "erv:alignment::featurecounts_se",
+            "conda",
+            "conda_file=envs/subread.yaml, conda_file_sha256=sha256:d65a491a2b62059d3609d3051f378af10d0f629d31f5debe9773a5adcacfcf4b, conda_env=erv-subread",
+            "-"
+          ],
+          [
+            "annotation::genome_fai",
+            "erv:annotation::genome_fai",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:a66158214c5bda4734ab47ab6909f05023e6d88cc4e755623cce3267f86f2bb2, conda_env=erv-samtools",
+            "-"
+          ],
+          [
+            "annotation::build_locus_gtf",
+            "erv:annotation::build_locus_gtf",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:001eca7497b5c1d9e7e69ea2a3239f6642b4ef9b74bbe7d5cbbbb1c852b619e4, conda_env=erv-python",
+            "-"
+          ],
+          [
+            "annotation::build_full_locus_map",
+            "erv:annotation::build_full_locus_map",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:001eca7497b5c1d9e7e69ea2a3239f6642b4ef9b74bbe7d5cbbbb1c852b619e4, conda_env=erv-python",
+            "-"
+          ],
+          [
+            "annotation::squire_clean_folder",
+            "erv:annotation::squire_clean_folder",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:001eca7497b5c1d9e7e69ea2a3239f6642b4ef9b74bbe7d5cbbbb1c852b619e4, conda_env=erv-python",
+            "-"
+          ],
+          [
+            "annotation::ervmap_bed_sorted",
+            "erv:annotation::ervmap_bed_sorted",
+            "conda",
+            "conda_file=envs/bedtools.yaml, conda_file_sha256=sha256:1c4588ac939f10c1e5829ec1690d17ea9d55a3455645e6e08733778f36b34642, conda_env=erv-bedtools",
+            "-"
+          ],
+          [
+            "annotation::ervmap_annotate",
+            "erv:annotation::ervmap_annotate",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:001eca7497b5c1d9e7e69ea2a3239f6642b4ef9b74bbe7d5cbbbb1c852b619e4, conda_env=erv-python",
+            "-"
+          ],
+          [
+            "ervmap::ervmap_star_pe",
+            "erv:ervmap::ervmap_star_pe",
+            "conda",
+            "conda_file=envs/star.yaml, conda_file_sha256=sha256:e5889e46e77a9bafef2a5dc67720bc0ee4796dd8f78873ef7a3a8a6cc0c83241, conda_env=erv-star",
+            "-"
+          ],
+          [
+            "ervmap::ervmap_star_se",
+            "erv:ervmap::ervmap_star_se",
+            "conda",
+            "conda_file=envs/star.yaml, conda_file_sha256=sha256:e5889e46e77a9bafef2a5dc67720bc0ee4796dd8f78873ef7a3a8a6cc0c83241, conda_env=erv-star",
+            "-"
+          ],
+          [
+            "ervmap::ervmap_count",
+            "erv:ervmap::ervmap_count",
+            "conda",
+            "conda_file=envs/bedtools.yaml, conda_file_sha256=sha256:1c4588ac939f10c1e5829ec1690d17ea9d55a3455645e6e08733778f36b34642, conda_env=erv-bedtools",
+            "-"
+          ],
+          [
+            "ervmap::ervmap_normalize",
+            "erv:ervmap::ervmap_normalize",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:001eca7497b5c1d9e7e69ea2a3239f6642b4ef9b74bbe7d5cbbbb1c852b619e4, conda_env=erv-python",
+            "-"
+          ],
+          [
+            "telescope::telescope_assign",
+            "erv:telescope::telescope_assign",
+            "conda",
+            "conda_file=envs/telescope.yaml, conda_file_sha256=sha256:7828e62d65fe93b962dab2f91b48d791ce0188ee2131dd0d4ce58595051f56d0, conda_env=erv-telescope",
+            "-"
+          ],
+          [
+            "tetranscripts::tetranscripts_count",
+            "erv:tetranscripts::tetranscripts_count",
+            "conda",
+            "conda_file=envs/tetranscripts.yaml, conda_file_sha256=sha256:286f449da30efbe8567ffde731a712a679f130c21e4858d1f252556debd51639, conda_env=erv-tetranscripts",
+            "-"
+          ],
+          [
+            "squire::squire_count",
+            "erv:squire::squire_count",
+            "conda",
+            "conda_file=envs/squire.yaml, conda_file_sha256=sha256:0ccee078036a37b5552c3f261f136d204f62488091fd25e5c52cd7e927acda74, conda_env=erv-squire",
+            "-"
+          ],
+          [
+            "aggregate::aggregate_sample",
+            "erv:aggregate::aggregate_sample",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:001eca7497b5c1d9e7e69ea2a3239f6642b4ef9b74bbe7d5cbbbb1c852b619e4, conda_env=erv-python",
+            "-"
+          ],
+          [
+            "aggregate::merge_aggregate",
+            "erv:aggregate::merge_aggregate",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:001eca7497b5c1d9e7e69ea2a3239f6642b4ef9b74bbe7d5cbbbb1c852b619e4, conda_env=erv-python",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Aggregate Metrics",
+      "id": "aggregate-metrics",
+      "content": {
+        "type": "Text",
+        "text": "Cross-tool sample matrix and custom content from the working directory."
+      },
+      "subsections": [
+        {
+          "title": "Sample Matrix",
+          "id": "aggregate-sample-matrix",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Sample",
+              "star.uniquely_mapped_pct",
+              "star.multimapping_pct",
+              "fastp.total_reads",
+              "fastp.q30_rate",
+              "fastp.gc_content",
+              "star.uniquely_mapped_pct[2]",
+              "star.multimapping_pct[2]",
+              "featurecounts.total_count",
+              "featurecounts.assigned_rate"
+            ],
+            "rows": [
+              [
+                "sample_01",
+                "100",
+                "0",
+                "800",
+                "1",
+                "0.50",
+                "100",
+                "0",
+                "-",
+                "-"
+              ],
+              [
+                "sample_01_featureCounts.txt",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "400",
+                "0.18"
+              ],
+              [
+                "sample_02",
+                "100",
+                "0",
+                "1200",
+                "1",
+                "0.50",
+                "100",
+                "0",
+                "-",
+                "-"
+              ],
+              [
+                "sample_02_featureCounts.txt",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "-",
+                "600",
+                "0.16"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-erv/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "a6a612a6c5414459dc1a5a1fcdc4fe7a80fa620e"
+}
