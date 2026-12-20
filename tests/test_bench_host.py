@@ -2270,6 +2270,34 @@ def test_supervisor_does_not_park_running_retry(tmp_path):
 
 
 @pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
+def test_supervisor_does_not_count_non_exit1_prefix_codes(tmp_path):
+    """Exit codes like 130/137/143 must not match exit=1 as a substring."""
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for codes in ([1, 1, 130], [1, 137, 143], [137, 137, 137]):
+        bench = tmp_path / f"bench-{'-'.join(map(str, codes))}"
+        repo = bench / "runs" / "repos" / "oxo-flow-thing"
+        repo.mkdir(parents=True)
+        (bench / "runs" / "logs").mkdir(parents=True)
+        (bench / "etc").mkdir(parents=True)
+        (bench / "etc" / "parked.txt").write_text("")
+        blocks = "".join(
+            f"=== {now} run start: main.oxoflow ===\n"
+            "WARN blind_rounds=36\n"
+            f"=== {now} run end: exit={code} ===\n"
+            for code in codes
+        )
+        (bench / "runs" / "logs" / "oxo-flow-thing.log").write_text(blocks)
+        env = dict(os.environ, BENCH_HOME=str(bench), TZ="UTC")
+        for _ in range(2):
+            subprocess.run(
+                ["bash", str(REPO / "scripts" / "live-test" / "lane-supervisor.sh")],
+                env=env, capture_output=True, text=True, check=True,
+            )
+        parked = (bench / "etc" / "parked.txt").read_text().splitlines()
+        assert "oxo-flow-thing" not in parked, codes
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs /proc")
 def test_requeue_one_clears_parking_and_signature(tmp_path):
     """requeue-one is the documented way to clear a fix's parking: it must
     drop the repo from parked.txt and parked-sig.txt, leaving other entries."""
