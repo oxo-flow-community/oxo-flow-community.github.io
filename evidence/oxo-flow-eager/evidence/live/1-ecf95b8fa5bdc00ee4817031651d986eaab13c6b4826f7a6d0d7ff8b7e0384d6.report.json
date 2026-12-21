@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-eager Report",
-  "generated_at": "2026-12-20T10:42:22.383101656Z",
+  "generated_at": "2026-12-21T05:07:21.630068158Z",
   "workflow_name": "oxo-flow-eager",
   "workflow_version": "0.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "201.0s",
+            "value": "181.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -67,55 +67,55 @@
           [
             "bwa_aln_cohort_S2",
             "success",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
             "damageprofiler_cohort_S1",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "damageprofiler_cohort_S2",
             "success",
-            "7.0s",
+            "6.0s",
             "0"
           ],
           [
             "fastqc_after_clipping_cohort_S1",
             "success",
-            "8.0s",
+            "6.0s",
             "0"
           ],
           [
             "fastqc_after_clipping_cohort_S2",
             "success",
-            "8.0s",
+            "6.0s",
             "0"
           ],
           [
             "fastqc_cohort_S1",
             "success",
-            "9.0s",
+            "8.0s",
             "0"
           ],
           [
             "fastqc_cohort_S2",
             "success",
-            "9.0s",
+            "8.0s",
             "0"
           ],
           [
             "input_reads_raw_cohort_S1",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
             "input_reads_raw_cohort_S2",
             "success",
-            "6.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -139,19 +139,19 @@
           [
             "mapping_reads_ar_cohort_S1",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "mapping_reads_ar_cohort_S2",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "markduplicates_cohort_S1",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -163,25 +163,25 @@
           [
             "multiqc",
             "success",
-            "39.0s",
+            "27.0s",
             "0"
           ],
           [
             "pre_ar_reads_input_cohort_S1",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "pre_ar_reads_input_cohort_S2",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "preseq_cohort_S1",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -205,7 +205,7 @@
           [
             "samtools_flagstat_cohort_S1",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -234,7 +234,7 @@
           [
             "adapter_removal_cohort_S1",
             "4.00s",
-            "3MB",
+            "1MB",
             "4.0s",
             "0"
           ],
@@ -248,69 +248,69 @@
           [
             "bwa_aln_cohort_S1",
             "5.00s",
-            "3MB",
-            "4.0s",
-            "0"
-          ],
-          [
-            "bwa_aln_cohort_S2",
-            "5.00s",
-            "3MB",
-            "4.0s",
-            "0"
-          ],
-          [
-            "damageprofiler_cohort_S1",
-            "6.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
-            "damageprofiler_cohort_S2",
+            "bwa_aln_cohort_S2",
+            "3.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "damageprofiler_cohort_S1",
             "7.00s",
             "1MB",
             "6.0s",
             "0"
           ],
           [
+            "damageprofiler_cohort_S2",
+            "6.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
             "fastqc_after_clipping_cohort_S1",
-            "8.00s",
+            "6.00s",
             "3MB",
             "9.0s",
             "0"
           ],
           [
             "fastqc_after_clipping_cohort_S2",
-            "8.00s",
+            "6.00s",
             "3MB",
-            "8.0s",
+            "9.0s",
             "0"
           ],
           [
             "fastqc_cohort_S1",
-            "9.00s",
+            "8.00s",
             "3MB",
             "12.0s",
             "0"
           ],
           [
             "fastqc_cohort_S2",
-            "9.00s",
+            "8.00s",
             "3MB",
-            "12.0s",
+            "11.0s",
             "0"
           ],
           [
             "input_reads_raw_cohort_S1",
-            "6.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "input_reads_raw_cohort_S2",
-            "6.00s",
+            "4.00s",
             "3MB",
             "4.0s",
             "0"
@@ -326,7 +326,7 @@
             "make_fasta_index",
             "5.00s",
             "1MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -338,23 +338,23 @@
           ],
           [
             "mapping_reads_ar_cohort_S1",
-            "6.00s",
+            "7.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "mapping_reads_ar_cohort_S2",
-            "5.00s",
+            "6.00s",
             "1MB",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
             "markduplicates_cohort_S1",
-            "5.00s",
-            "1MB",
-            "6.0s",
+            "6.00s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
@@ -366,28 +366,28 @@
           ],
           [
             "multiqc",
-            "39.00s",
-            "241MB",
-            "30.0s",
+            "27.00s",
+            "1MB",
+            "20.0s",
             "0"
           ],
           [
             "pre_ar_reads_input_cohort_S1",
-            "5.00s",
+            "4.00s",
             "3MB",
             "4.0s",
             "0"
           ],
           [
             "pre_ar_reads_input_cohort_S2",
-            "5.00s",
-            "3MB",
+            "4.00s",
+            "1MB",
             "4.0s",
             "0"
           ],
           [
             "preseq_cohort_S1",
-            "5.00s",
+            "6.00s",
             "1MB",
             "5.0s",
             "0"
@@ -410,12 +410,12 @@
             "qualimap_cohort_S2",
             "6.00s",
             "3MB",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_S1",
-            "5.00s",
+            "6.00s",
             "1MB",
             "5.0s",
             "0"
@@ -867,133 +867,133 @@
                 "adapter_removal_cohort_S1",
                 "results/pre_ar_reads/S1_R1.fastq.gz",
                 "26.9 KiB",
-                "2026-12-20T10:40:23Z"
+                "2026-12-21T05:05:19Z"
               ],
               [
                 "adapter_removal_cohort_S1",
                 "results/pre_ar_reads/S1_R2.fastq.gz",
                 "29.5 KiB",
-                "2026-12-20T10:40:23Z"
+                "2026-12-21T05:05:19Z"
               ],
               [
                 "adapter_removal_cohort_S2",
                 "results/pre_ar_reads/S2_R1.fastq.gz",
                 "26.7 KiB",
-                "2026-12-20T10:40:23Z"
+                "2026-12-21T05:05:19Z"
               ],
               [
                 "adapter_removal_cohort_S2",
                 "results/pre_ar_reads/S2_R2.fastq.gz",
                 "29.2 KiB",
-                "2026-12-20T10:40:23Z"
+                "2026-12-21T05:05:19Z"
               ],
               [
                 "bwa_aln_cohort_S1",
                 "results/mapping_reads/S1_R1.fastq.gz",
-                "51.8 KiB",
-                "2026-12-20T10:40:49Z"
+                "51.5 KiB",
+                "2026-12-21T05:05:48Z"
               ],
               [
                 "bwa_aln_cohort_S1",
                 "results/mapping_reads/S1_R2.fastq.gz",
                 "0 B",
-                "2026-12-20T10:40:49Z"
+                "2026-12-21T05:05:48Z"
               ],
               [
                 "bwa_aln_cohort_S1",
                 "results/reference_genome/bwa_index/BWAIndex/reference.fa",
                 "2.5 KiB",
-                "2026-12-20T10:40:24Z"
+                "2026-12-21T05:05:28Z"
               ],
               [
                 "bwa_aln_cohort_S2",
                 "results/mapping_reads/S2_R1.fastq.gz",
-                "51.8 KiB",
-                "2026-12-20T10:40:48Z"
+                "51.7 KiB",
+                "2026-12-21T05:05:48Z"
               ],
               [
                 "bwa_aln_cohort_S2",
                 "results/mapping_reads/S2_R2.fastq.gz",
                 "0 B",
-                "2026-12-20T10:40:48Z"
+                "2026-12-21T05:05:48Z"
               ],
               [
                 "bwa_aln_cohort_S2",
                 "results/reference_genome/bwa_index/BWAIndex/reference.fa",
                 "2.5 KiB",
-                "2026-12-20T10:40:24Z"
+                "2026-12-21T05:05:28Z"
               ],
               [
                 "damageprofiler_cohort_S1",
                 "results/deduplication/S1/S1_rmdup.bam",
-                "13.0 KiB",
-                "2026-12-20T10:41:17Z"
+                "12.9 KiB",
+                "2026-12-21T05:06:21Z"
               ],
               [
                 "damageprofiler_cohort_S1",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "damageprofiler_cohort_S1",
                 "results/reference_genome/fasta_index/reference.fa.fai",
                 "39 B",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "damageprofiler_cohort_S2",
                 "results/deduplication/S2/S2_rmdup.bam",
                 "11.9 KiB",
-                "2026-12-20T10:41:12Z"
+                "2026-12-21T05:06:24Z"
               ],
               [
                 "damageprofiler_cohort_S2",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "damageprofiler_cohort_S2",
                 "results/reference_genome/fasta_index/reference.fa.fai",
                 "39 B",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "fastqc_after_clipping_cohort_S1",
                 "results/mapping_reads/S1_R1.fastq.gz",
-                "51.8 KiB",
-                "2026-12-20T10:40:49Z"
+                "51.5 KiB",
+                "2026-12-21T05:05:48Z"
               ],
               [
                 "fastqc_after_clipping_cohort_S2",
                 "results/mapping_reads/S2_R1.fastq.gz",
-                "51.8 KiB",
-                "2026-12-20T10:40:48Z"
+                "51.7 KiB",
+                "2026-12-21T05:05:48Z"
               ],
               [
                 "fastqc_cohort_S1",
                 "results/read_input/S1_R1.fastq.gz",
                 "26.9 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "fastqc_cohort_S1",
                 "results/read_input/S1_R2.fastq.gz",
                 "29.5 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "fastqc_cohort_S2",
                 "results/read_input/S2_R1.fastq.gz",
                 "26.7 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "fastqc_cohort_S2",
                 "results/read_input/S2_R2.fastq.gz",
                 "29.2 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "input_reads_raw_cohort_S1",
@@ -1023,7 +1023,7 @@
                 "make_bwa_index",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "make_fasta_index",
@@ -1035,91 +1035,91 @@
                 "make_seq_dict",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "mapping_reads_ar_cohort_S1",
                 "results/adapterremoval/output/S1_R1_L0.pe.combined.fq.gz",
-                "51.8 KiB",
-                "2026-12-20T10:40:35Z"
+                "51.5 KiB",
+                "2026-12-21T05:05:30Z"
               ],
               [
                 "mapping_reads_ar_cohort_S2",
                 "results/adapterremoval/output/S2_R1_L0.pe.combined.fq.gz",
-                "51.8 KiB",
-                "2026-12-20T10:40:35Z"
+                "51.7 KiB",
+                "2026-12-21T05:05:30Z"
               ],
               [
                 "markduplicates_cohort_S1",
                 "results/mapping/bwa/S1_PE.mapped.bam",
-                "71.5 KiB",
-                "2026-12-20T10:41:04Z"
+                "71.2 KiB",
+                "2026-12-21T05:06:05Z"
               ],
               [
                 "markduplicates_cohort_S2",
                 "results/mapping/bwa/S2_PE.mapped.bam",
                 "70.7 KiB",
-                "2026-12-20T10:40:59Z"
+                "2026-12-21T05:06:06Z"
               ],
               [
                 "pre_ar_reads_input_cohort_S1",
                 "results/read_input/S1_R1.fastq.gz",
                 "26.9 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "pre_ar_reads_input_cohort_S1",
                 "results/read_input/S1_R2.fastq.gz",
                 "29.5 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "pre_ar_reads_input_cohort_S2",
                 "results/read_input/S2_R1.fastq.gz",
                 "26.7 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "pre_ar_reads_input_cohort_S2",
                 "results/read_input/S2_R2.fastq.gz",
                 "29.2 KiB",
-                "2026-12-20T10:40:08Z"
+                "2026-12-21T05:05:09Z"
               ],
               [
                 "preseq_cohort_S1",
                 "results/mapping/bwa/S1_PE.mapped.bam",
-                "71.5 KiB",
-                "2026-12-20T10:41:04Z"
+                "71.2 KiB",
+                "2026-12-21T05:06:05Z"
               ],
               [
                 "preseq_cohort_S2",
                 "results/mapping/bwa/S2_PE.mapped.bam",
                 "70.7 KiB",
-                "2026-12-20T10:40:59Z"
+                "2026-12-21T05:06:06Z"
               ],
               [
                 "qualimap_cohort_S1",
                 "results/deduplication/S1/S1_rmdup.bam",
-                "13.0 KiB",
-                "2026-12-20T10:41:17Z"
+                "12.9 KiB",
+                "2026-12-21T05:06:21Z"
               ],
               [
                 "qualimap_cohort_S2",
                 "results/deduplication/S2/S2_rmdup.bam",
                 "11.9 KiB",
-                "2026-12-20T10:41:12Z"
+                "2026-12-21T05:06:24Z"
               ],
               [
                 "samtools_flagstat_cohort_S1",
                 "results/mapping/bwa/S1_PE.mapped.bam",
-                "71.5 KiB",
-                "2026-12-20T10:41:04Z"
+                "71.2 KiB",
+                "2026-12-21T05:06:05Z"
               ],
               [
                 "samtools_flagstat_cohort_S2",
                 "results/mapping/bwa/S2_PE.mapped.bam",
                 "70.7 KiB",
-                "2026-12-20T10:40:59Z"
+                "2026-12-21T05:06:06Z"
               ]
             ]
           },
@@ -1150,7 +1150,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Platform",
@@ -1158,7 +1158,7 @@
           ],
           [
             "Declared Rule Environments",
-            "system (75 rules)"
+            "conda (75 rules)"
           ]
         ]
       },
@@ -1581,7 +1581,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Workflow File",
@@ -2134,6 +2134,118 @@
           [
             "Env lock vcf2genome_cohort_S2",
             "conda|sha256:5b5bad20c931411f10f034f98cbcc8179ff52e9641b75d58cf467c661c1b8506"
+          ],
+          [
+            "Selected backend adapter_removal_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend adapter_removal_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend bwa_aln_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend bwa_aln_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend damageprofiler_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend damageprofiler_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend fastqc_after_clipping_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend fastqc_after_clipping_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend fastqc_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend fastqc_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend input_reads_raw_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend input_reads_raw_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend make_bwa_index",
+            "conda"
+          ],
+          [
+            "Selected backend make_fasta_index",
+            "conda"
+          ],
+          [
+            "Selected backend make_seq_dict",
+            "conda"
+          ],
+          [
+            "Selected backend mapping_reads_ar_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend mapping_reads_ar_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend markduplicates_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend markduplicates_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend multiqc",
+            "conda"
+          ],
+          [
+            "Selected backend pre_ar_reads_input_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend pre_ar_reads_input_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend preseq_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend preseq_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend qualimap_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend qualimap_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend samtools_flagstat_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend samtools_flagstat_cohort_S2",
+            "conda"
           ]
         ]
       },
@@ -2158,7 +2270,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2166,7 +2278,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=1 m=8192M"
           ],
           [
@@ -2174,7 +2286,7 @@
             "shell",
             "1",
             "6",
-            "system",
+            "conda",
             "t=1 m=8192M"
           ],
           [
@@ -2182,7 +2294,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2190,7 +2302,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2198,7 +2310,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2206,7 +2318,7 @@
             "shell",
             "2",
             "4",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2214,7 +2326,7 @@
             "shell",
             "2",
             "3",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2222,7 +2334,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2230,7 +2342,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2238,7 +2350,7 @@
             "shell",
             "0",
             "1",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2246,7 +2358,7 @@
             "shell",
             "0",
             "1",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2254,7 +2366,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2262,7 +2374,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2270,7 +2382,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2278,7 +2390,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2286,7 +2398,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2294,7 +2406,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2302,7 +2414,7 @@
             "shell",
             "3",
             "2",
-            "system",
+            "conda",
             "t=4 m=8G"
           ],
           [
@@ -2310,7 +2422,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2318,7 +2430,7 @@
             "shell",
             "1",
             "3",
-            "system",
+            "conda",
             "t=2 m=4096M"
           ],
           [
@@ -2326,7 +2438,7 @@
             "shell",
             "1",
             "3",
-            "system",
+            "conda",
             "t=2 m=4096M"
           ],
           [
@@ -2334,7 +2446,7 @@
             "shell",
             "1",
             "4",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2342,7 +2454,7 @@
             "shell",
             "1",
             "4",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2350,7 +2462,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2358,7 +2470,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2366,7 +2478,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2374,7 +2486,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2382,7 +2494,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=1 m=1G"
           ],
           [
@@ -2390,7 +2502,7 @@
             "shell",
             "3",
             "7",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2398,7 +2510,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2406,7 +2518,7 @@
             "shell",
             "2",
             "3",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2414,7 +2526,7 @@
             "shell",
             "3",
             "2",
-            "system",
+            "conda",
             "t=1 m=7G"
           ],
           [
@@ -2422,7 +2534,7 @@
             "shell",
             "0",
             "3",
-            "system",
+            "conda",
             "t=1 m=8G"
           ],
           [
@@ -2430,7 +2542,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2438,7 +2550,7 @@
             "shell",
             "3",
             "2",
-            "system",
+            "conda",
             "t=4 m=4G"
           ],
           [
@@ -2446,7 +2558,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=2 m=8G"
           ],
           [
@@ -2454,7 +2566,7 @@
             "shell",
             "3",
             "2",
-            "system",
+            "conda",
             "t=4 m=4G"
           ],
           [
@@ -2462,7 +2574,7 @@
             "shell",
             "1",
             "8",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2470,7 +2582,7 @@
             "shell",
             "5",
             "2",
-            "system",
+            "conda",
             "t=4 m=4G"
           ],
           [
@@ -2478,7 +2590,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2486,7 +2598,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2494,7 +2606,7 @@
             "shell",
             "3",
             "2",
-            "system",
+            "conda",
             "t=4 m=4G"
           ],
           [
@@ -2502,7 +2614,7 @@
             "shell",
             "1",
             "3",
-            "system",
+            "conda",
             "t=4 m=4G"
           ],
           [
@@ -2510,7 +2622,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2518,7 +2630,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2526,7 +2638,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2534,7 +2646,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2542,7 +2654,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2550,7 +2662,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2558,7 +2670,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2566,7 +2678,7 @@
             "shell",
             "2",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2574,7 +2686,7 @@
             "shell",
             "2",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2582,7 +2694,7 @@
             "shell",
             "2",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2590,7 +2702,7 @@
             "shell",
             "3",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2598,7 +2710,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2606,7 +2718,7 @@
             "shell",
             "0",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2614,7 +2726,7 @@
             "shell",
             "1",
             "3",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2622,7 +2734,7 @@
             "shell",
             "0",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2630,7 +2742,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2638,7 +2750,7 @@
             "shell",
             "0",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2646,7 +2758,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2654,7 +2766,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2662,7 +2774,7 @@
             "shell",
             "0",
             "2",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2670,7 +2782,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2678,7 +2790,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2686,7 +2798,7 @@
             "shell",
             "2",
             "1",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2694,7 +2806,7 @@
             "shell",
             "3",
             "3",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2702,7 +2814,7 @@
             "shell",
             "2",
             "3",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2710,7 +2822,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2718,7 +2830,7 @@
             "shell",
             "1",
             "3",
-            "system",
+            "conda",
             "t=4 m=8G"
           ],
           [
@@ -2726,7 +2838,7 @@
             "shell",
             "1",
             "2",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2734,7 +2846,7 @@
             "shell",
             "0",
             "2",
-            "system",
+            "conda",
             "t=1 m=4G"
           ],
           [
@@ -2742,7 +2854,7 @@
             "shell",
             "0",
             "1",
-            "system",
+            "conda",
             "t=2 m=4G"
           ],
           [
@@ -2750,7 +2862,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "conda",
             "t=4 m=8G"
           ]
         ]
