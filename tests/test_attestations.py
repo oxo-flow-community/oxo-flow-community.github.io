@@ -1,6 +1,11 @@
 from __future__ import annotations
 
-from scripts.fleet.attestations import seed_attestation, valid_attestation
+from scripts.fleet.attestations import (
+    attestation_record,
+    refresh_attestations,
+    seed_attestation,
+    valid_attestation,
+)
 from scripts.fleet.surface import Surface
 
 
@@ -68,3 +73,51 @@ def test_valid_attestation_rejects_surface_mismatch(tmp_path, surface):
 def test_valid_attestation_returns_none_for_unknown_entry(tmp_path, surface):
     att = make_attestations(tmp_path, surface)
     assert valid_attestation(att, "nope", surface) is None
+
+
+def test_attestation_record_keeps_role_across_surface_change(tmp_path, surface):
+    att = make_attestations(tmp_path, surface)
+    other = Surface(1, "sha256:" + "0" * 64, ())
+    assert valid_attestation(att, "oxo-flow-mini", other) is None
+    record = attestation_record(att, "oxo-flow-mini", other)
+    assert record["maintainer"] == "community-team"
+    assert record["review"] == "fidelity"
+    assert attestation_record(att, "oxo-flow-mini",
+                             Surface(2, other.hash, ())) is None
+
+
+def test_refresh_attestations_updates_surface_fields():
+    att = {
+        "schema_version": 1,
+        "policy": "active",
+        "entries": {
+            "oxo-flow-mini": {
+                "maintainer": "community-team",
+                "review": "fidelity",
+                "surface_version": 1,
+                "surface_hash": "sha256:" + "a" * 64,
+                "reviewed_at": "2026-12-11",
+                "reviewed_commit": "b" * 40,
+                "approved_rating": "verified",
+            }
+        },
+    }
+    fleet = {"entries": [{
+        "name": "oxo-flow-mini",
+        "surface": {"version": 1, "hash": "sha256:" + "c" * 64},
+        "head": {"sha": "d" * 40},
+    }, {
+        "name": "oxo-flow-other",
+        "surface": {"version": 1, "hash": "sha256:" + "e" * 64},
+        "head": {"sha": "f" * 40},
+    }]}
+    refreshed, names = refresh_attestations(
+        att, fleet, reviewed_at="2026-12-21")
+    assert names == ["oxo-flow-mini"]
+    entry = refreshed["entries"]["oxo-flow-mini"]
+    assert entry["surface_hash"] == "sha256:" + "c" * 64
+    assert entry["reviewed_commit"] == "d" * 40
+    assert entry["reviewed_at"] == "2026-12-21"
+    assert entry["maintainer"] == "community-team"
+    assert entry["approved_rating"] == "verified"
+    assert att["entries"]["oxo-flow-mini"]["surface_hash"] == "sha256:" + "a" * 64

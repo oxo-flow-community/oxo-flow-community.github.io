@@ -18,6 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Push the bot branch with the maintainer's SYNC_TOKEN rather than
+          # the ambient GITHUB_TOKEN: pushes attributed to github-actions[bot]
+          # trigger pull_request runs in action_required state with zero jobs,
+          # so the sync PR's CI never executed.
+          token: ${{ secrets.SYNC_TOKEN }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

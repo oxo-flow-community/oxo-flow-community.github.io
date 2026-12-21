@@ -26,7 +26,7 @@ tags. Domains and tags are searchable on the [catalog page](../pipelines/index.m
 
 | Rating | Badge | Requirements |
 |---|---|---|
-| **Live-tested** | ✔ | Everything **Verified** requires, PLUS a real end-to-end execution on reference data with the released or pinned engine: exit 0, every scheduled rule completed, report snapshot written. Live evidence is the strongest proof a workflow actually runs; the entry's **Live-test profile** on its page records the configuration exercised (fixture/profile overrides and branches not covered by that run). |
+| **Live-tested** | ✔ | Community-team maintained with a recorded fidelity/maintainer review role, PLUS a real end-to-end execution on reference data with the released or pinned engine: exit 0, every scheduled rule completed, report snapshot written, and surface-bound live evidence accepted for the current surface. Live evidence is the strongest proof a workflow actually runs; the entry's **Live-test profile** on its page records the configuration exercised (fixture/profile overrides and branches not covered by that run). |
 | **Verified** | ★ | Official or community-team maintained; every rule pinned to a tool version; `validate` and `dry-run` green in the daily fleet (released or pinned engine); ports additionally carry a complete fidelity table and have passed rule-by-rule review against the source. |
 | **Dry-run verified** | ◆ | Maintained like Verified, `validate` and `dry-run` green in the daily fleet, but no full end-to-end run yet on reference data; the middle rung between ★ and ☆. |
 | **Community** | ☆ | Public repository; the workflow validates with the fleet engine; installation and usage documented; maintained by its author. |
@@ -35,21 +35,30 @@ The badge is an **evidence ladder**, not a check-status indicator: `dry-run`
 proves the graph and commands resolve, a live run proves the tools actually
 work end-to-end. A passing dry-run does **not** by itself award ◆: the tier also
 encodes who maintains/reviewed the repo. Author-maintained entries stay
-**Community** even when their checks pass; ◆/★ require community-team
-maintenance and a surface-bound attestation. Check health and per-check results
+**Community** even when their checks pass; ◆ requires community-team
+maintenance and ★ additionally requires an attestation matching the current
+surface. Check health and per-check results
 are shown on `/status/` and the fleet line. Bench-test verdicts are published on
 `/status/` as **operational** run results; the live-tested rating requires
 surface-bound evidence in the fleet store (the site repository's `evidence`
 branch) accepted for the current surface. The live-tested rating applies to the
 configuration recorded in the page's **Live-test profile**; gated branches and
-opt-in modes outside that configuration are not implied. A material change invalidates the surface-bound
-attestation **and** live evidence;
-the derived rating falls back to **Community** until the new surface is
-reviewed/re-attested (or live-tested again).
-Verified status is re-checked by the daily fleet after a material change: the
-surface hash invalidates the old attestation/live evidence immediately, and
-the next fleet run reports the current checks. A repository's own CI is useful
-but is not the fleet's engine check.
+opt-in modes outside that configuration are not implied.
+
+Attestations record the repository-level maintainer/review provenance
+(`community-team`, `fidelity` or `maintainer` review) and the reviewed
+surface. A material change invalidates live evidence immediately, so the
+derived rating drops during the window before the next full run. Once the
+bench host re-executes the changed workflow and publishes a current-surface
+evidence pair, the daily fleet restores **Live-tested** automatically from
+that evidence plus the recorded maintainer/review role — no manual site edit is
+needed. Without current live evidence, a stale attestation cannot claim
+**Verified**; refresh the attestation surface hash and reviewed commit after
+the fresh review with `fleet_status refresh-attestations`. Verified status is
+re-checked by the daily fleet after a material change: the surface hash
+invalidates the old attestation/live evidence for the non-live tiers
+immediately, and the next fleet run reports the current checks. A repository's
+own CI is useful but is not the fleet's engine check.
 
 ## Getting a workflow listed
 
@@ -151,12 +160,15 @@ state, and the date of the last live evidence. Badges are views of that data: th
 message carries the evidence date, and `stale`, `legacy`, and failing states are
 visibly distinct from a fresh pass.
 
-Ratings are derived from evidence by an executable policy: an attestation is valid
-only for the workflow surface it reviewed, a material workflow change invalidates live
-evidence, and a failed check demotes the derived rating without hiding the last
-committed one. The policy is **active** (`data/attestations.json`): the badge JSON is also
-derived, and sync may align the registry value; the site always uses the derived
-value regardless of policy, while `/status/` keeps the registry value visible when
-the two differ. The executable details are in
+Ratings are derived from evidence by an executable policy: an attestation is
+surface-bound for the non-live Verified tier, a material workflow change
+invalidates live evidence, and a failed check demotes the derived rating
+without hiding the last committed one. Current-surface live evidence plus a
+recorded community-team maintainer/review role restores Live-tested
+automatically once the bench publishes the fresh pair. The policy is **active**
+(`data/attestations.json`): the badge JSON is also derived, and sync may align
+the registry value; the site always uses the derived value regardless of
+policy, while `/status/` keeps the registry value visible when the two differ.
+The executable details are in
 [Architecture](architecture.md); the maintainer checklist is in
 [Operating the catalog](operations.md).

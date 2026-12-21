@@ -1,6 +1,6 @@
 ---
 title: "Amplicon sequencing (16S/ITS): DADA2 denoising, taxonomy assignment, QIIME2 diversity/ANCOM, PICRUSt, SBDI export, phyloseq/TSE objects and QC"
-description: "Amplicon sequencing (16S/ITS): DADA2 denoising, taxonomy assignment, QIIME2 diversity/ANCOM, PICRUSt, SBDI export, phyloseq/TSE objects and QC — a nextflow workflow in amplicon, 100 rules, 26 tools; run notes and fleet evidence included."
+description: "Amplicon sequencing (16S/ITS): DADA2 denoising, taxonomy assignment, QIIME2 diversity/ANCOM, PICRUSt, SBDI export, phyloseq/TSE objects and QC — a nextflow workflow in amplicon, 100 rules, 27 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-ampliseq</span></div>
 <div class="ox-detail-cols">
@@ -15,7 +15,7 @@ description: "Amplicon sequencing (16S/ITS): DADA2 denoising, taxonomy assignmen
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-ampliseq" data-rating-style="text">Fleet evidence</span></span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-ampliseq" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">100</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 10 CPUs / 20 GB per rule (DADA2 rules; qiime2_preptax/qiime2_classify 10c/20G, 24h limits); picrust 10 CPUs / 50 GB / 24h; QIIME2 rules need the qiime2 container (~20GB unpacked)">up to 10 CPUs / 20 GB per rule (DADA2 rules; qiime2_preptax/q…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
@@ -27,7 +27,7 @@ description: "Amplicon sequencing (16S/ITS): DADA2 denoising, taxonomy assignmen
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2282.1"><code>10.48546/workflowhub.workflow.2282.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastqc">fastqc</span><span class="tchip" title="cutadapt">cutadapt</span><span class="tchip ox-more-item" title="python">python</span><span class="tchip ox-more-item" title="pandas">pandas</span><span class="tchip ox-more-item" title="r-base">r-base</span><span class="tchip ox-more-item" title="dada2">dada2</span><span class="tchip ox-more-item" title="bioconductor-digest">bioconductor-digest</span><span class="tchip ox-more-item" title="bioconductor-biostrings">bioconductor-biostrings</span><span class="tchip ox-more-item" title="itsx">itsx</span><span class="tchip ox-more-item" title="itsxrust">itsxrust</span><span class="tchip ox-more-item" title="curl">curl</span><span class="tchip ox-more-item" title="biocontainers">biocontainers</span><span class="tchip ox-more-item" title="qiime2">qiime2</span><span class="tchip ox-more-item" title="picrust2">picrust2</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="r-sbdiexport">r-sbdiexport</span><span class="tchip ox-more-item" title="r-phyloseq">r-phyloseq</span><span class="tchip ox-more-item" title="r-treesummarizedexperiment">r-treesummarizedexperiment</span><span class="tchip ox-more-item" title="r-rmarkdown">r-rmarkdown</span><span class="tchip ox-more-item" title="clustalo">clustalo</span><span class="tchip ox-more-item" title="epa-ng">epa-ng</span><span class="tchip ox-more-item" title="gappa">gappa</span><span class="tchip ox-more-item" title="kraken2">kraken2</span><span class="tchip ox-more-item" title="vsearch">vsearch</span><span class="tchip ox-more-item" title="q2-sidle">q2-sidle</span><span class="tchip ox-more-item" title="sepp">sepp</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+24</button></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="fastqc">fastqc</span><span class="tchip" title="cutadapt">cutadapt</span><span class="tchip ox-more-item" title="python">python</span><span class="tchip ox-more-item" title="pandas">pandas</span><span class="tchip ox-more-item" title="r-base">r-base</span><span class="tchip ox-more-item" title="dada2">dada2</span><span class="tchip ox-more-item" title="bioconductor-digest">bioconductor-digest</span><span class="tchip ox-more-item" title="bioconductor-biostrings">bioconductor-biostrings</span><span class="tchip ox-more-item" title="itsx">itsx</span><span class="tchip ox-more-item" title="itsxrust">itsxrust</span><span class="tchip ox-more-item" title="curl">curl</span><span class="tchip ox-more-item" title="biocontainers">biocontainers</span><span class="tchip ox-more-item" title="qiime2">qiime2</span><span class="tchip ox-more-item" title="picrust2">picrust2</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="r-sbdiexport">r-sbdiexport</span><span class="tchip ox-more-item" title="r-phyloseq">r-phyloseq</span><span class="tchip ox-more-item" title="r-treesummarizedexperiment">r-treesummarizedexperiment</span><span class="tchip ox-more-item" title="r-rmarkdown">r-rmarkdown</span><span class="tchip ox-more-item" title="clustalo">clustalo</span><span class="tchip ox-more-item" title="epa-ng">epa-ng</span><span class="tchip ox-more-item" title="gappa">gappa</span><span class="tchip ox-more-item" title="kraken2">kraken2</span><span class="tchip ox-more-item" title="vsearch">vsearch</span><span class="tchip ox-more-item" title="q2-sidle">q2-sidle</span><span class="tchip ox-more-item" title="rescript">rescript</span><span class="tchip ox-more-item" title="sepp">sepp</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+25</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-ampliseq</p>
 </div>
@@ -69,16 +69,16 @@ Default config runs the DADA2 path (denoising, taxonomy against the auto-downloa
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.17.0
+**Engine.** oxo-flow >= 0.36.1
 
-**Toolchain.** containers (Docker/Singularity) — pinned images
+**Toolchain.** conda environments (envs/*.yaml); system-backend curl for download_taxonomy_db
 
 **Requirements.**
 
 - raw paired-end FASTQ reads per sample (raw/<sample>_R1.fastq.gz / _R2.fastq.gz) plus a sample groups file (default test/fixtures/groups.tsv)
 - sample metadata TSV for the QIIME2 analyses (config metadata_file, default test/fixtures/metadata.tsv); the SBDI-GTDB taxonomy reference database is downloaded automatically
-- compute: up to 10 CPUs / 20 GB per rule (dada2_denoising with 48h limit, dada2_taxonomy/dada2_taxonomy_its/qiime2_preptax/qiime2_classify with 24h limits); the QIIME2 rules need the qiime2 container (~20GB unpacked), picrust needs 10 CPUs / 50 GB
-- host: Docker or Singularity to run the pinned container images, curl for the taxonomy-database download rule, and network access to figshare / data.qiime2.org
+- compute: up to 10 CPUs / 20 GB per rule (dada2_denoising with 48h limit, dada2_taxonomy/dada2_taxonomy_its/qiime2_preptax/qiime2_classify with 24h limits); the QIIME2 rules need the large conda qiime2 amplicon environment (multi-hundred-package env built from the QIIME2 channel), picrust needs 10 CPUs / 50 GB
+- host: conda/mamba (no Docker or Singularity runtime needed; every rule except the system-backend download_taxonomy_db uses envs/*.yaml, and download_taxonomy_db uses host curl), curl and gzip for the taxonomy-database download rule, and network access to figshare / data.qiime2.org
 - optional: disk for intermediates/ and results/ plus the auto-downloaded SBDI-GTDB reference database and SILVA classifier inputs
 
 ```bash
@@ -607,7 +607,7 @@ The offline bench profile gates off the taxonomy and QIIME2 layers; the live run
 - dada2_taxonomy and dada2_taxonomy_its (assignTaxonomy + addSpecies, including chunked taxonomy)
 - all QIIME2 rules (qiime2_inasv, qiime2_intax, qiime2_barplot, ...)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-ampliseq/blob/9b95ea5cabd18e635e27a218363d93f7cdf7e338/README.md#live-test-scope-and-offline-profile).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-ampliseq/blob/ba7d58abbdbc1248a29cee9e3ed5f62d673c4833/README.md#live-test-scope-and-offline-profile).
 
 ## Fidelity
 

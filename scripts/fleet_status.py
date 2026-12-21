@@ -17,7 +17,12 @@ import tempfile
 import time
 from datetime import date, datetime, timezone
 
-from scripts.fleet.attestations import load_attestations, valid_attestation
+from scripts.fleet.attestations import (
+    attestation_record,
+    load_attestations,
+    refresh_attestations,
+    valid_attestation,
+)
 from scripts.fleet.badges import live_badge, rating_badge, upstream_badge
 from scripts.fleet.checks import CheckResult, Checks, check_payload, run_checks
 import scripts.fleet.engine as engine_mod
@@ -466,6 +471,7 @@ def run_aggregate(registry_path, verdicts_dir, out_dir,
                 upstream = {"state": "untracked", "checked_at": generated_at}
         live = verdict.get("live") or {"state": "missing", "evidence": None}
         attestation = valid_attestation(attestations, name, surface)
+        record = attestation or attestation_record(attestations, name, surface)
         if (live.get("state") == "missing" and attestation
                 and attestation.get("legacy_live")):
             legacy = attestation["legacy_live"]
@@ -478,8 +484,8 @@ def run_aggregate(registry_path, verdicts_dir, out_dir,
             health=checks.health,
             registry_rating=registry_entry.get("rating", "community"),
             origin=registry_entry.get("origin", ""),
-            maintainer=(attestation or {}).get("maintainer"),
-            review=(attestation or {}).get("review"),
+            maintainer=(record or {}).get("maintainer"),
+            review=(record or {}).get("review"),
             attested_surface_ok=attestation is not None,
             live_valid=live.get("state") == "valid",
         ))
@@ -568,6 +574,15 @@ def main(argv: list[str] | None = None) -> int:
     seed.add_argument("--reviewed-at")
     seed.add_argument("--policy", choices=("shadow", "active"))
 
+    refresh = sub.add_parser("refresh-attestations")
+    refresh.add_argument("--attestations", required=True)
+    refresh.add_argument("--fleet", required=True,
+                         help="fleet snapshot (for example status-out/fleet.json)")
+    refresh.add_argument("--names", default="",
+                         help="comma-separated names; empty = every entry")
+    refresh.add_argument("--reviewed-at", required=True)
+    refresh.add_argument("--out", required=True)
+
     surface = sub.add_parser("surface")
     surface.add_argument("--repo-dir", required=True)
     surface.add_argument("--out")
@@ -626,6 +641,18 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(f"seeded {len(data['entries'])} attestations into {args.out} "
               f"(policy {policy})")
+        return 0
+    if args.command == "refresh-attestations":
+        path = pathlib.Path(args.attestations)
+        data = load_attestations(path)
+        fleet = json.loads(pathlib.Path(args.fleet).read_text())
+        names = [name for name in args.names.split(",") if name]
+        refreshed, names_updated = refresh_attestations(
+            data, fleet, names=names or None, reviewed_at=args.reviewed_at)
+        _dump(pathlib.Path(args.out), refreshed)
+        print(f"refreshed {len(names_updated)} attestations into {args.out}")
+        for name in names_updated:
+            print(f"  {name}")
         return 0
     if args.command == "plan":
         registry = load_registry(args.registry)

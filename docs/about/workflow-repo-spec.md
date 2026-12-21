@@ -115,8 +115,9 @@ The mechanism is GitHub's documented per-repository override; see
    `coverage`, `quickstart` and review notes are registry editorial fields and
    are **not** copied from `metadata.json`. Update the appropriate side, re-run
    `scripts/regen-configs.py` + `scripts/generate.py`, and commit the generated
-   pages in the same PR. If the change touches the workflow surface, expect the
-   old attestation and live evidence to be invalid until re-reviewed.
+   pages in the same PR. If the change touches the workflow surface, expect
+   live evidence to be invalid until the fresh live run; the non-live Verified
+   tier also needs the attestation surface fields refreshed after re-review.
 2. `rule_count` must equal `oxo-flow graph`'s node count of the resolved entry
    file. The fleet records the verified count under `surface.rule_count`, and
    the daily sync applies it to the registry; this is not a PR CI gate.

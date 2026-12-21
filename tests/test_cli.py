@@ -280,6 +280,42 @@ def test_valid_evidence_and_attestation_reach_live_verified(tmp_path):
     assert fleet["entries"][0]["rating"]["derived"] == "live-verified"
 
 
+def test_stale_attestation_live_evidence_still_reaches_live_verified(tmp_path):
+    registry = _registry(tmp_path, ["oxo-flow-a"])
+    verdict = _verdict("oxo-flow-a")
+    verdict["live"] = {"state": "valid",
+                       "evidence": {"date": "2026-12-20", "engine": "0.38.0",
+                                    "surface_hash": "sha256:" + "c" * 64,
+                                    "operator": "tester"}}
+    verdicts = _write_verdicts(tmp_path, [verdict])
+    attestations = tmp_path / "attestations.json"
+    write_json(attestations, {
+        "schema_version": 1,
+        "policy": "active",
+        "entries": {"oxo-flow-a": {
+            "maintainer": "community-team", "review": "fidelity",
+            "surface_version": 1, "surface_hash": "sha256:" + "0" * 64,
+            "approved_rating": "live-verified"}},
+    })
+    fleet = run_aggregate(registry, verdicts, tmp_path / "out",
+                          attestations_path=attestations,
+                          generated_at="2026-12-21T00:00:00Z",
+                          engine_json={"version": "0.38.0"},
+                          upstream_fixtures={"oxo-flow-a": {"state": "current"}})
+    assert fleet["entries"][0]["rating"]["derived"] == "live-verified"
+
+    # Without current-surface live evidence the stale attestation falls back
+    # to the non-live tier rather than claiming Verified.
+    verdict["live"] = {"state": "stale", "evidence": None}
+    verdicts = _write_verdicts(tmp_path, [verdict])
+    fleet = run_aggregate(registry, verdicts, tmp_path / "out2",
+                          attestations_path=attestations,
+                          generated_at="2026-12-21T00:00:00Z",
+                          engine_json={"version": "0.38.0"},
+                          upstream_fixtures={"oxo-flow-a": {"state": "current"}})
+    assert fleet["entries"][0]["rating"]["derived"] == "dry-run-verified"
+
+
 def test_fleet_json_stays_compact(tmp_path):
     registry = _registry(tmp_path, ["oxo-flow-a"])
     verdict = _verdict("oxo-flow-a")

@@ -88,15 +88,28 @@ python -m scripts.fleet_status surface --repo-dir <clone>
 
 Copy `hash` and `version` into the attestation. The fleet's verify artifact and
 the per-workflow status JSON carry the same pair after a run. An attestation for
-an older surface no longer counts. For a bulk reseed,
+an older surface no longer counts for **Verified**; after a fresh review refresh
+its surface fields from a fleet snapshot with:
+
+```bash
+python -m scripts.fleet_status refresh-attestations \
+  --attestations data/attestations.json \
+  --fleet status-out/fleet.json \
+  --names oxo-flow-example --reviewed-at 2026-12-21 \
+  --out data/attestations.json
+```
+
+The maintainer/review role is repository-level and survives surface changes;
+current-surface live evidence plus that role restores Live-tested automatically
+when the bench publishes a fresh pair. For a bulk reseed,
 `python -m scripts.fleet_status seed-attestations --registry data/pipelines.json
 --download-root <dir> --out data/attestations.json --policy active` rewrites
 the file; review the diff before committing.
 
 Without an attestation the fleet still reports checks and upstream state, but
 the derived rating is `community` (or the last registry value while checks are
-unknown). A material workflow change requires a fresh review and a new
-attestation.
+unknown). A material workflow change requires a fresh review and, for
+non-live tiers, an updated attestation.
 
 ### 5. Add live evidence when available
 
@@ -134,8 +147,11 @@ matrix is generated from the registry.
 2. If rules or config changed, regenerate the site artifacts:
    `scripts/regen-configs.py`, then `scripts/generate.py`; commit the generated
    pages and DAG SVGs in the same PR.
-3. Surface changes invalidate the old attestation and live evidence. Re-review
-   and update the attestation, and/or re-run live testing.
+3. Surface changes invalidate live evidence and the attestation's current
+   surface claim. Re-review and refresh the attestation with
+   `refresh-attestations`; live testing re-runs automatically on the bench, and
+   the next fleet aggregate restores Live-tested from the fresh pair plus the
+   recorded maintainer/review role.
 4. Let the fleet verify; a check failure demotes the derived rating until fixed.
 
 ## Tokens

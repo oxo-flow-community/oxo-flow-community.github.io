@@ -24,9 +24,16 @@ from scripts.fleet.rating import RATINGS, RatingInputs, derive_rating
     # an original may use maintainer review
     (RatingInputs("ok", "verified", "original", "community-team",
                   "maintainer", True, False), "verified"),
-    # attestation surface mismatch never counts
+    # surface-bound live evidence renews live-verified without a manual
+    # attestation hash refresh when the maintainer/review role is recorded
     (RatingInputs("ok", "verified", "port", "community-team",
-                  "fidelity", False, True), "dry-run-verified"),
+                  "fidelity", False, True), "live-verified"),
+    # a stale attestation still cannot reach Verified without live evidence
+    (RatingInputs("ok", "verified", "port", "community-team",
+                  "fidelity", False, False), "dry-run-verified"),
+    # no attestation role at all never awards live-verified
+    (RatingInputs("ok", "verified", "port", None, None, False, True),
+     "community"),
 ])
 def test_derive_rating(inputs, expected):
     assert derive_rating(inputs).value == expected

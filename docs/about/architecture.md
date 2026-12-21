@@ -53,7 +53,7 @@ upstream source repos                     oxo-flow engine releases
 |---|---|---|---|
 | Repository facts | each workflow repo's `metadata.json` | title, description, origin, source pin, scope, tools, rule count, installation, license | Facts only; synced into the registry under an allowlist |
 | Curation | `data/pipelines.json` | domain, tags, created date, quickstart, coverage, Live-test profile, review notes | Human-maintained; the registry is the catalog's editorial surface |
-| Attestation | `data/attestations.json` | maintainer/author role, review type, approved rating, reviewed commit, **surface hash** | Human evidence, valid only for the surface it reviewed |
+| Attestation | `data/attestations.json` | maintainer/author role, review type, approved rating, reviewed commit, **surface hash** | Human evidence: role provenance is repository-level; the surface hash binds the non-live Verified tier |
 | Engine pin | `data/engine-compat.json` | the deterministic engine version a workflow is verified against | Ops override; the fleet uses the latest release otherwise |
 | Live evidence | site `evidence` branch, `evidence/<repo>/evidence/live/` | end-to-end run result, engine, commit, date, report SHA-256 | Machine evidence, valid only for the matching surface |
 | Fleet snapshot | `status` branch | checks, health, derived rating, engine, upstream, live state | **Effective truth** shown to users |
@@ -100,8 +100,12 @@ pinned upstream tag/SHA with the latest upstream release, and derives:
 | `checked_at` | When this fleet run produced the entry |
 
 A failed check demotes the derived rating. Missing or mismatched live evidence
-does **not** get a green badge; it becomes `stale`, `legacy`, or `—`. The fleet
-does not claim that a workflow runs because a README says so.
+does **not** get a green badge; it becomes `stale`, `legacy`, or `—`. The
+live-tested tier uses current-surface live evidence plus the maintainer/review
+role recorded in the attestation, so a fresh bench run restores it
+automatically; the attestation's own surface hash gates only the non-live
+**Verified** tier. The fleet does not claim that a workflow runs because a
+README says so.
 
 ## Status, freshness and badges
 
@@ -150,8 +154,10 @@ Daily jobs:
 
 1. **Derived beats declared.** A registry rating is never the final word once a
    fleet snapshot exists.
-2. **Evidence is surface-bound.** A workflow change invalidates attestations
-   and live evidence until the new surface is reviewed or re-run.
+2. **Evidence is surface-bound.** A workflow change invalidates live evidence
+   and the attestation's current-surface claim until the new surface is
+   re-run/reviewed. Fresh surface-bound live evidence plus a recorded
+   maintainer/review role restores Live-tested automatically.
 3. **Staleness is visible.** A missing/failed run is shown as stale, unknown or
    failing — never silently green.
 4. **One snapshot, many views.** Pipeline pages, cards, home and `/status/` use
