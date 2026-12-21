@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "tcga-mixcr Report",
-  "generated_at": "2026-12-21T06:16:06.404455423Z",
+  "generated_at": "2026-12-21T21:56:05.813384343Z",
   "workflow_name": "tcga-mixcr",
   "workflow_version": "0.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "42.0s",
+            "value": "39.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -55,19 +55,19 @@
           [
             "mixcr_test_00000000-0000-0000-0000-000000000001",
             "success",
-            "38.0s",
+            "37.0s",
             "0"
           ],
           [
             "standardize_test_00000000-0000-0000-0000-000000000001",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "trust4_test_00000000-0000-0000-0000-000000000001",
             "success",
-            "2.0s",
+            "1.0s",
             "0"
           ],
           [
@@ -192,21 +192,21 @@
           ],
           [
             "mixcr_test_00000000-0000-0000-0000-000000000001",
-            "38.00s",
-            "495MB",
-            "20.0s",
+            "37.00s",
+            "486MB",
+            "17.0s",
             "0"
           ],
           [
             "standardize_test_00000000-0000-0000-0000-000000000001",
-            "1.00s",
+            "0.00s",
             "1MB",
             "0.0s",
             "0"
           ],
           [
             "trust4_test_00000000-0000-0000-0000-000000000001",
-            "2.00s",
+            "1.00s",
             "1MB",
             "1.0s",
             "0"
@@ -897,19 +897,19 @@
                 "cleanup_test_00000000-0000-0000-0000-000000000001",
                 "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.tsv",
                 "9.7 KiB",
-                "2026-12-21T06:15:52Z"
+                "2026-12-21T21:55:52Z"
               ],
               [
                 "standardize_test_00000000-0000-0000-0000-000000000001",
                 "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr.clones.tsv",
                 "8.3 KiB",
-                "2026-12-21T06:15:43Z"
+                "2026-12-21T21:55:43Z"
               ],
               [
                 "standardize_test_00000000-0000-0000-0000-000000000001",
                 "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.trust4_airr.tsv",
                 "38.8 KiB",
-                "2026-12-21T06:15:07Z"
+                "2026-12-21T21:55:07Z"
               ]
             ]
           },
@@ -1008,7 +1008,7 @@
           ],
           [
             "Workflow git HEAD",
-            "3e535e35f001caf64d5f4610b1bd76b9ace749ad"
+            "43faa848c8baa6d5d9a5084f86d4e5fcf38caf93"
           ],
           [
             "Host",
@@ -1159,5 +1159,5 @@
   "metadata": {},
   "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire/.oxo-flow/checkpoint.json",
   "workflow_path": "main.oxoflow",
-  "workflow_git_sha": "3e535e35f001caf64d5f4610b1bd76b9ace749ad"
+  "workflow_git_sha": "43faa848c8baa6d5d9a5084f86d4e5fcf38caf93"
 }
