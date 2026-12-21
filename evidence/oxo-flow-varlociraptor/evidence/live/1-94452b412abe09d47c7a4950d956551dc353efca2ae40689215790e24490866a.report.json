@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-varlociraptor Report",
-  "generated_at": "2026-12-20T13:03:05.496897292Z",
+  "generated_at": "2026-12-21T08:16:56.078750740Z",
   "workflow_name": "oxo-flow-varlociraptor",
   "workflow_version": "0.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "10214.0s",
+            "value": "10179.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -73,7 +73,7 @@
           [
             "calling::bcf_index_delly",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -97,13 +97,13 @@
           [
             "calling::sort_calls_delly",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "calling::sort_calls_freebayes",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -115,7 +115,7 @@
           [
             "calling::varlociraptor_call_delly",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -133,7 +133,7 @@
           [
             "calling::varlociraptor_preprocess_freebayes",
             "success",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -175,13 +175,13 @@
           [
             "candidate_calling::freebayes",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
             "candidate_calling::scatter_candidates_delly",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -193,37 +193,37 @@
           [
             "filtering::bcf_index_fdr_BND",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_DEL",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_DUP",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_INS",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_INV",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_MNV",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -259,37 +259,37 @@
           [
             "filtering::control_fdr_DUP",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::control_fdr_INS",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::control_fdr_INV",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::control_fdr_MNV",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::control_fdr_REP",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "filtering::control_fdr_SNV",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -325,19 +325,19 @@
           [
             "mapping::bam_index_dedup",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "mapping::map_reads_vg",
             "success",
-            "139.0s",
+            "110.0s",
             "0"
           ],
           [
             "mapping::mark_duplicates",
             "success",
-            "8.0s",
+            "9.0s",
             "0"
           ],
           [
@@ -349,19 +349,19 @@
           [
             "mapping::merge_trimmed_fastqs_r2",
             "success",
-            "0.0s",
+            "1.0s",
             "0"
           ],
           [
             "mapping::postprocess_vg_alignments",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "mapping::recalibrate_base_qualities",
             "success",
-            "25.0s",
+            "23.0s",
             "0"
           ],
           [
@@ -373,13 +373,13 @@
           [
             "qc::fastqc_r1",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "qc::fastqc_r2",
             "success",
-            "7.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -409,43 +409,43 @@
           [
             "ref::genome_faidx",
             "success",
-            "13.0s",
+            "15.0s",
             "0"
           ],
           [
             "ref::get_reference_paths",
             "success",
-            "84.0s",
+            "90.0s",
             "0"
           ],
           [
             "ref::process_revel_scores",
             "success",
-            "3008.0s",
+            "3013.0s",
             "0"
           ],
           [
             "ref::remove_iupac_codes",
             "success",
-            "6073.0s",
+            "6059.0s",
             "0"
           ],
           [
             "ref::tabix_noiupac",
             "success",
-            "286.0s",
+            "278.0s",
             "0"
           ],
           [
             "ref::tabix_revel",
             "success",
-            "22.0s",
+            "33.0s",
             "0"
           ],
           [
             "ref::tabix_variation",
             "success",
-            "285.0s",
+            "293.0s",
             "0"
           ],
           [
@@ -463,13 +463,13 @@
           [
             "regions::download_delly_excluded_regions",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "regions::filter_group_regions_expanded",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -487,19 +487,19 @@
           [
             "report::bedtools_merge",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "report::coverage_table",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "report::datavzrd_coverage",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -511,13 +511,13 @@
           [
             "report::prepare_oncoprint",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "report::process_call_tables",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -547,13 +547,13 @@
             "annotation::annotate_variants",
             "3.00s",
             "3MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "annotation::annotate_vcfs",
             "4.00s",
-            "1MB",
+            "3MB",
             "4.0s",
             "0"
           ],
@@ -573,7 +573,7 @@
           ],
           [
             "calling::bcf_index_delly",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
@@ -601,14 +601,14 @@
           ],
           [
             "calling::sort_calls_delly",
-            "2.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "calling::sort_calls_freebayes",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -622,7 +622,7 @@
           ],
           [
             "calling::varlociraptor_call_delly",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
@@ -643,7 +643,7 @@
           ],
           [
             "calling::varlociraptor_preprocess_freebayes",
-            "3.00s",
+            "5.00s",
             "1MB",
             "2.0s",
             "0"
@@ -652,13 +652,13 @@
             "candidate_calling::annotate_candidate_variants_delly",
             "3.00s",
             "3MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "candidate_calling::annotate_candidate_variants_freebayes",
             "3.00s",
-            "3MB",
+            "1MB",
             "3.0s",
             "0"
           ],
@@ -680,7 +680,7 @@
             "candidate_calling::filter_candidates_by_annotation_freebayes",
             "3.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -692,14 +692,14 @@
           ],
           [
             "candidate_calling::freebayes",
-            "6.00s",
+            "5.00s",
             "1MB",
             "9.0s",
             "0"
           ],
           [
             "candidate_calling::scatter_candidates_delly",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -713,42 +713,42 @@
           ],
           [
             "filtering::bcf_index_fdr_BND",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_DEL",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_DUP",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_INS",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_INV",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_MNV",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -757,14 +757,14 @@
             "filtering::bcf_index_fdr_REP",
             "4.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "filtering::bcf_index_fdr_SNV",
             "4.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -790,44 +790,44 @@
           ],
           [
             "filtering::control_fdr_DUP",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "filtering::control_fdr_INS",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "filtering::control_fdr_INV",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "filtering::control_fdr_MNV",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "filtering::control_fdr_REP",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "filtering::control_fdr_SNV",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -867,23 +867,23 @@
           ],
           [
             "mapping::bam_index_dedup",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "mapping::map_reads_vg",
-            "139.00s",
-            "52868MB",
-            "188.0s",
+            "110.00s",
+            "52870MB",
+            "167.0s",
             "0"
           ],
           [
             "mapping::mark_duplicates",
-            "8.00s",
+            "9.00s",
             "1MB",
-            "6.0s",
+            "8.0s",
             "0"
           ],
           [
@@ -895,23 +895,23 @@
           ],
           [
             "mapping::merge_trimmed_fastqs_r2",
-            "0.00s",
+            "1.00s",
             "1MB",
             "0.0s",
             "0"
           ],
           [
             "mapping::postprocess_vg_alignments",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "mapping::recalibrate_base_qualities",
-            "25.00s",
+            "23.00s",
             "1MB",
-            "35.0s",
+            "34.0s",
             "0"
           ],
           [
@@ -923,16 +923,16 @@
           ],
           [
             "qc::fastqc_r1",
-            "5.00s",
+            "4.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "qc::fastqc_r2",
-            "7.00s",
+            "6.00s",
             "1MB",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -965,51 +965,51 @@
           ],
           [
             "ref::genome_faidx",
-            "13.00s",
+            "15.00s",
             "1MB",
-            "13.0s",
+            "14.0s",
             "0"
           ],
           [
             "ref::get_reference_paths",
-            "84.00s",
-            "11255MB",
-            "84.0s",
+            "90.00s",
+            "11256MB",
+            "90.0s",
             "0"
           ],
           [
             "ref::process_revel_scores",
-            "3008.00s",
-            "117MB",
-            "2999.0s",
+            "3013.00s",
+            "118MB",
+            "3001.0s",
             "0"
           ],
           [
             "ref::remove_iupac_codes",
-            "6073.00s",
+            "6059.00s",
             "116MB",
-            "6057.0s",
+            "6041.0s",
             "0"
           ],
           [
             "ref::tabix_noiupac",
-            "286.00s",
-            "103MB",
-            "283.0s",
+            "278.00s",
+            "104MB",
+            "276.0s",
             "0"
           ],
           [
             "ref::tabix_revel",
-            "22.00s",
-            "1MB",
-            "22.0s",
+            "33.00s",
+            "94MB",
+            "33.0s",
             "0"
           ],
           [
             "ref::tabix_variation",
-            "285.00s",
+            "293.00s",
             "102MB",
-            "283.0s",
+            "291.0s",
             "0"
           ],
           [
@@ -1028,14 +1028,14 @@
           ],
           [
             "regions::download_delly_excluded_regions",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "regions::filter_group_regions_expanded",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -1056,21 +1056,21 @@
           ],
           [
             "report::bedtools_merge",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "report::coverage_table",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "report::datavzrd_coverage",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -1084,14 +1084,14 @@
           ],
           [
             "report::prepare_oncoprint",
-            "5.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "report::process_call_tables",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -2025,19 +2025,19 @@
                 "annotation::annotate_variants",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "annotation::annotate_variants",
                 "resources/revel_scores.tsv.gz",
                 "594.4 MiB",
-                "2026-12-20T12:01:20Z"
+                "2026-12-21T07:15:31Z"
               ],
               [
                 "annotation::annotate_variants",
                 "resources/revel_scores.tsv.gz.tbi",
                 "705.9 KiB",
-                "2026-12-20T12:01:50Z"
+                "2026-12-21T07:16:12Z"
               ],
               [
                 "annotation::annotate_variants",
@@ -2055,7 +2055,7 @@
                 "annotation::annotate_variants",
                 "results/calls/varlociraptor/SRR702070_group/SRR702070_group.variants.0.bcf",
                 "5.7 KiB",
-                "2026-12-20T13:00:28Z"
+                "2026-12-21T08:14:09Z"
               ],
               [
                 "annotation::annotate_vcfs",
@@ -2067,67 +2067,67 @@
                 "annotation::annotate_vcfs",
                 "resources/variation.vcf.gz.tbi",
                 "2.8 MiB",
-                "2026-12-20T11:15:58Z"
+                "2026-12-21T06:30:11Z"
               ],
               [
                 "annotation::annotate_vcfs",
                 "results/calls/vep_annotated/SRR702070_group/SRR702070_group.variants.0.bcf",
                 "6.7 KiB",
-                "2026-12-20T13:00:39Z"
+                "2026-12-21T08:14:21Z"
               ],
               [
                 "annotation::annotate_vcfs",
                 "results/calls/vep_annotated/SRR702070_group/SRR702070_group.variants.0.bcf.csi",
                 "80 B",
-                "2026-12-20T13:00:49Z"
+                "2026-12-21T08:14:34Z"
               ],
               [
                 "annotation::bcf_index_db_annotated",
                 "results/calls/db_annotated/SRR702070_group/SRR702070_group.variants.0.bcf",
                 "7.5 KiB",
-                "2026-12-20T13:01:00Z"
+                "2026-12-21T08:14:45Z"
               ],
               [
                 "annotation::bcf_index_vep_annotated",
                 "results/calls/vep_annotated/SRR702070_group/SRR702070_group.variants.0.bcf",
                 "6.7 KiB",
-                "2026-12-20T13:00:39Z"
+                "2026-12-21T08:14:21Z"
               ],
               [
                 "calling::bcf_index_delly",
                 "results/calls/varlociraptor/delly/SRR702070_group/SRR702070_group.0.bcf",
                 "5.5 KiB",
-                "2026-12-20T12:59:42Z"
+                "2026-12-21T08:13:14Z"
               ],
               [
                 "calling::bcf_index_freebayes",
                 "results/calls/varlociraptor/freebayes/SRR702070_group/SRR702070_group.0.bcf",
                 "5.5 KiB",
-                "2026-12-20T13:00:08Z"
+                "2026-12-21T08:13:50Z"
               ],
               [
                 "calling::bcftools_concat",
                 "results/calls/varlociraptor/delly/SRR702070_group/SRR702070_group.0.bcf",
                 "5.5 KiB",
-                "2026-12-20T12:59:42Z"
+                "2026-12-21T08:13:14Z"
               ],
               [
                 "calling::bcftools_concat",
                 "results/calls/varlociraptor/delly/SRR702070_group/SRR702070_group.0.bcf.csi",
                 "80 B",
-                "2026-12-20T12:59:55Z"
+                "2026-12-21T08:13:24Z"
               ],
               [
                 "calling::bcftools_concat",
                 "results/calls/varlociraptor/freebayes/SRR702070_group/SRR702070_group.0.bcf",
                 "5.5 KiB",
-                "2026-12-20T13:00:08Z"
+                "2026-12-21T08:13:50Z"
               ],
               [
                 "calling::bcftools_concat",
                 "results/calls/varlociraptor/freebayes/SRR702070_group/SRR702070_group.0.bcf.csi",
                 "80 B",
-                "2026-12-20T13:00:18Z"
+                "2026-12-21T08:13:59Z"
               ],
               [
                 "calling::render_scenario",
@@ -2139,13 +2139,13 @@
                 "calling::sort_calls_delly",
                 "results/calls/varlociraptor/delly/SRR702070_group/SRR702070_group.0.unsorted.bcf",
                 "5.8 KiB",
-                "2026-12-20T12:59:34Z"
+                "2026-12-21T08:13:04Z"
               ],
               [
                 "calling::sort_calls_freebayes",
                 "results/calls/varlociraptor/freebayes/SRR702070_group/SRR702070_group.0.unsorted.bcf",
                 "5.8 KiB",
-                "2026-12-20T12:59:59Z"
+                "2026-12-21T08:13:40Z"
               ],
               [
                 "calling::varlociraptor_alignment_properties",
@@ -2157,31 +2157,31 @@
                 "calling::varlociraptor_alignment_properties",
                 "results/recal/SRR702070.bam",
                 "1.0 MiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "calling::varlociraptor_call_delly",
                 "results/observations/delly/SRR702070_group/SRR702070.0.bcf",
                 "3.4 KiB",
-                "2026-12-20T12:59:19Z"
+                "2026-12-21T08:12:54Z"
               ],
               [
                 "calling::varlociraptor_call_delly",
                 "results/scenarios/SRR702070_group.yaml",
                 "605 B",
-                "2026-12-20T11:11:02Z"
+                "2026-12-21T06:25:07Z"
               ],
               [
                 "calling::varlociraptor_call_freebayes",
                 "results/observations/freebayes/SRR702070_group/SRR702070.0.bcf",
                 "3.4 KiB",
-                "2026-12-20T12:59:49Z"
+                "2026-12-21T08:13:25Z"
               ],
               [
                 "calling::varlociraptor_call_freebayes",
                 "results/scenarios/SRR702070_group.yaml",
                 "605 B",
-                "2026-12-20T11:11:02Z"
+                "2026-12-21T06:25:07Z"
               ],
               [
                 "calling::varlociraptor_preprocess_delly",
@@ -2193,31 +2193,31 @@
                 "calling::varlociraptor_preprocess_delly",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "calling::varlociraptor_preprocess_delly",
                 "results/alignment-properties/SRR702070_group/SRR702070.json",
-                "1003 B",
-                "2026-12-20T12:58:26Z"
+                "1002 B",
+                "2026-12-21T08:12:01Z"
               ],
               [
                 "calling::varlociraptor_preprocess_delly",
                 "results/candidate-calls/delly/filtered/SRR702070_group/SRR702070_group.0.bcf",
                 "2.4 KiB",
-                "2026-12-20T12:59:08Z"
+                "2026-12-21T08:12:42Z"
               ],
               [
                 "calling::varlociraptor_preprocess_delly",
                 "results/recal/SRR702070.bai",
                 "63.8 KiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "calling::varlociraptor_preprocess_delly",
                 "results/recal/SRR702070.bam",
                 "1.0 MiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "calling::varlociraptor_preprocess_freebayes",
@@ -2229,31 +2229,31 @@
                 "calling::varlociraptor_preprocess_freebayes",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "calling::varlociraptor_preprocess_freebayes",
                 "results/alignment-properties/SRR702070_group/SRR702070.json",
-                "1003 B",
-                "2026-12-20T12:58:26Z"
+                "1002 B",
+                "2026-12-21T08:12:01Z"
               ],
               [
                 "calling::varlociraptor_preprocess_freebayes",
                 "results/candidate-calls/freebayes/filtered/SRR702070_group/SRR702070_group.0.bcf",
                 "3.3 KiB",
-                "2026-12-20T12:59:37Z"
+                "2026-12-21T08:13:14Z"
               ],
               [
                 "calling::varlociraptor_preprocess_freebayes",
                 "results/recal/SRR702070.bai",
                 "63.8 KiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "calling::varlociraptor_preprocess_freebayes",
                 "results/recal/SRR702070.bam",
                 "1.0 MiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "candidate_calling::annotate_candidate_variants_delly",
@@ -2265,7 +2265,7 @@
                 "candidate_calling::annotate_candidate_variants_delly",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "candidate_calling::annotate_candidate_variants_delly",
@@ -2283,7 +2283,7 @@
                 "candidate_calling::annotate_candidate_variants_delly",
                 "results/candidate-calls/delly/SRR702070_group/SRR702070_group.0.bcf",
                 "1.6 KiB",
-                "2026-12-20T12:58:47Z"
+                "2026-12-21T08:12:21Z"
               ],
               [
                 "candidate_calling::annotate_candidate_variants_freebayes",
@@ -2295,7 +2295,7 @@
                 "candidate_calling::annotate_candidate_variants_freebayes",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "candidate_calling::annotate_candidate_variants_freebayes",
@@ -2313,7 +2313,7 @@
                 "candidate_calling::annotate_candidate_variants_freebayes",
                 "results/candidate-calls/freebayes/SRR702070_group/SRR702070_group.0.bcf",
                 "15.2 KiB",
-                "2026-12-20T12:59:18Z"
+                "2026-12-21T08:12:53Z"
               ],
               [
                 "candidate_calling::delly",
@@ -2325,43 +2325,43 @@
                 "candidate_calling::delly",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "candidate_calling::delly",
                 "results/recal/SRR702070.bai",
                 "63.8 KiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "candidate_calling::delly",
                 "results/recal/SRR702070.bam",
                 "1.0 MiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "candidate_calling::delly",
                 "results/regions/human.hg38.delly_excluded.bed",
                 "82.4 KiB",
-                "2026-12-20T11:11:22Z"
+                "2026-12-21T06:25:26Z"
               ],
               [
                 "candidate_calling::filter_candidates_by_annotation_delly",
                 "results/candidate-calls/delly/SRR702070_group/SRR702070_group.0.annotated.bcf",
                 "2.2 KiB",
-                "2026-12-20T12:58:58Z"
+                "2026-12-21T08:12:33Z"
               ],
               [
                 "candidate_calling::filter_candidates_by_annotation_freebayes",
                 "results/candidate-calls/freebayes/SRR702070_group/SRR702070_group.0.annotated.bcf",
-                "22.7 KiB",
-                "2026-12-20T12:59:28Z"
+                "22.9 KiB",
+                "2026-12-21T08:13:03Z"
               ],
               [
                 "candidate_calling::fix_delly_calls",
                 "results/candidate-calls/delly/SRR702070_group/SRR702070_group.bcf",
                 "1.5 KiB",
-                "2026-12-20T12:58:26Z"
+                "2026-12-21T08:12:01Z"
               ],
               [
                 "candidate_calling::freebayes",
@@ -2373,145 +2373,145 @@
                 "candidate_calling::freebayes",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "candidate_calling::freebayes",
                 "results/recal/SRR702070.bai",
                 "63.8 KiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "candidate_calling::freebayes",
                 "results/recal/SRR702070.bam",
                 "1.0 MiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "candidate_calling::freebayes",
                 "results/regions/SRR702070_group.expanded_regions.filtered.bed",
                 "43 B",
-                "2026-12-20T12:58:52Z"
+                "2026-12-21T08:12:27Z"
               ],
               [
                 "candidate_calling::scatter_candidates_delly",
                 "results/candidate-calls/delly/SRR702070_group/SRR702070_group.no_bnds.bcf",
                 "1.6 KiB",
-                "2026-12-20T12:58:36Z"
+                "2026-12-21T08:12:12Z"
               ],
               [
                 "candidate_calling::scatter_candidates_freebayes",
                 "results/candidate-calls/freebayes/SRR702070_group/SRR702070_group.bcf",
-                "14.9 KiB",
-                "2026-12-20T12:59:03Z"
+                "15.0 KiB",
+                "2026-12-21T08:12:41Z"
               ],
               [
                 "filtering::bcf_index_fdr_BND",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.BND.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::bcf_index_fdr_DEL",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.DEL.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::bcf_index_fdr_DUP",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.DUP.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::bcf_index_fdr_INS",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.INS.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::bcf_index_fdr_INV",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.INV.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::bcf_index_fdr_MNV",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.MNV.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::bcf_index_fdr_REP",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.REP.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:38Z"
               ],
               [
                 "filtering::bcf_index_fdr_SNV",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.SNV.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:38Z"
               ],
               [
                 "filtering::bcf_index_filtered",
                 "results/calls/filtered/filtered_ann/SRR702070_group/some_id/SRR702070_group.variants.0.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:19Z"
+                "2026-12-21T08:15:05Z"
               ],
               [
                 "filtering::control_fdr_BND",
                 "results/calls/filtered/SRR702070_group/some_id/SRR702070_group.variants.filtered_ann.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:39Z"
+                "2026-12-21T08:15:25Z"
               ],
               [
                 "filtering::control_fdr_DEL",
                 "results/calls/filtered/SRR702070_group/some_id/SRR702070_group.variants.filtered_ann.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:39Z"
+                "2026-12-21T08:15:25Z"
               ],
               [
                 "filtering::control_fdr_DUP",
                 "results/calls/filtered/SRR702070_group/some_id/SRR702070_group.variants.filtered_ann.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:39Z"
+                "2026-12-21T08:15:25Z"
               ],
               [
                 "filtering::control_fdr_INS",
                 "results/calls/filtered/SRR702070_group/some_id/SRR702070_group.variants.filtered_ann.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:39Z"
+                "2026-12-21T08:15:25Z"
               ],
               [
                 "filtering::control_fdr_INV",
                 "results/calls/filtered/SRR702070_group/some_id/SRR702070_group.variants.filtered_ann.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:39Z"
+                "2026-12-21T08:15:25Z"
               ],
               [
                 "filtering::control_fdr_MNV",
                 "results/calls/filtered/SRR702070_group/some_id/SRR702070_group.variants.filtered_ann.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:39Z"
+                "2026-12-21T08:15:25Z"
               ],
               [
                 "filtering::control_fdr_REP",
                 "results/calls/filtered/SRR702070_group/some_id/SRR702070_group.variants.filtered_ann.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:39Z"
+                "2026-12-21T08:15:25Z"
               ],
               [
                 "filtering::control_fdr_SNV",
                 "results/calls/filtered/SRR702070_group/some_id/SRR702070_group.variants.filtered_ann.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:39Z"
+                "2026-12-21T08:15:25Z"
               ],
               [
                 "filtering::convert_phred_scores",
                 "results/final-calls/SRR702070_group/SRR702070_group.some_id.variants.fdr-controlled.bcf",
                 "7.8 KiB",
-                "2026-12-20T13:02:12Z"
+                "2026-12-21T08:16:02Z"
               ],
               [
                 "filtering::filter_by_annotation",
@@ -2523,127 +2523,127 @@
                 "filtering::filter_by_annotation",
                 "results/calls/db_annotated/SRR702070_group/SRR702070_group.variants.0.bcf",
                 "7.5 KiB",
-                "2026-12-20T13:01:00Z"
+                "2026-12-21T08:14:45Z"
               ],
               [
                 "filtering::filter_by_annotation",
                 "results/calls/db_annotated/SRR702070_group/SRR702070_group.variants.0.bcf.csi",
                 "80 B",
-                "2026-12-20T13:01:08Z"
+                "2026-12-21T08:14:55Z"
               ],
               [
                 "filtering::gather_calls",
                 "results/calls/filtered/filtered_ann/SRR702070_group/some_id/SRR702070_group.variants.0.bcf",
                 "7.7 KiB",
-                "2026-12-20T13:01:19Z"
+                "2026-12-21T08:15:05Z"
               ],
               [
                 "filtering::gather_calls",
                 "results/calls/filtered/filtered_ann/SRR702070_group/some_id/SRR702070_group.variants.0.bcf.csi",
                 "80 B",
-                "2026-12-20T13:01:29Z"
+                "2026-12-21T08:15:15Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.BND.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.BND.variants.bcf.csi",
                 "80 B",
-                "2026-12-20T13:02:02Z"
+                "2026-12-21T08:15:47Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.DEL.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.DEL.variants.bcf.csi",
                 "80 B",
-                "2026-12-20T13:02:02Z"
+                "2026-12-21T08:15:47Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.DUP.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.DUP.variants.bcf.csi",
                 "80 B",
-                "2026-12-20T13:02:02Z"
+                "2026-12-21T08:15:47Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.INS.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.INS.variants.bcf.csi",
                 "80 B",
-                "2026-12-20T13:02:02Z"
+                "2026-12-21T08:15:47Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.INV.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.INV.variants.bcf.csi",
                 "80 B",
-                "2026-12-20T13:02:02Z"
+                "2026-12-21T08:15:47Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.MNV.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:36Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.MNV.variants.bcf.csi",
                 "80 B",
-                "2026-12-20T13:02:02Z"
+                "2026-12-21T08:15:47Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.REP.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:38Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.REP.variants.bcf.csi",
                 "80 B",
-                "2026-12-20T13:02:02Z"
+                "2026-12-21T08:15:54Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.SNV.variants.bcf",
                 "7.9 KiB",
-                "2026-12-20T13:01:51Z"
+                "2026-12-21T08:15:38Z"
               ],
               [
                 "filtering::merge_calls",
                 "results/calls/fdr-controlled/SRR702070_group/some_id/SRR702070_group.SNV.variants.bcf.csi",
                 "80 B",
-                "2026-12-20T13:02:02Z"
+                "2026-12-21T08:15:54Z"
               ],
               [
                 "mapping::apply_bqsr",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.dict",
                 "30.7 KiB",
-                "2026-12-20T11:11:21Z"
+                "2026-12-21T06:25:26Z"
               ],
               [
                 "mapping::apply_bqsr",
@@ -2655,31 +2655,31 @@
                 "mapping::apply_bqsr",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "mapping::apply_bqsr",
                 "results/dedup/SRR702070.bai",
                 "63.7 KiB",
-                "2026-12-20T11:15:38Z"
+                "2026-12-21T06:29:22Z"
               ],
               [
                 "mapping::apply_bqsr",
                 "results/dedup/SRR702070.bam",
                 "451.2 KiB",
-                "2026-12-20T11:15:27Z"
+                "2026-12-21T06:29:13Z"
               ],
               [
                 "mapping::apply_bqsr",
                 "results/recal/SRR702070.grp",
                 "23.2 KiB",
-                "2026-12-20T12:57:55Z"
+                "2026-12-21T08:11:34Z"
               ],
               [
                 "mapping::bam_index_dedup",
                 "results/dedup/SRR702070.bam",
                 "451.2 KiB",
-                "2026-12-20T11:15:27Z"
+                "2026-12-21T06:29:13Z"
               ],
               [
                 "mapping::map_reads_vg",
@@ -2709,7 +2709,7 @@
                 "mapping::map_reads_vg",
                 "resources/pangenome.homo_sapiens.GRCh38.ref_paths.txt",
                 "363 B",
-                "2026-12-20T11:12:26Z"
+                "2026-12-21T06:26:37Z"
               ],
               [
                 "mapping::map_reads_vg",
@@ -2727,19 +2727,19 @@
                 "mapping::map_reads_vg",
                 "results/merged/SRR702070_R1.fastq.gz",
                 "257.7 KiB",
-                "2026-12-20T11:11:02Z"
+                "2026-12-21T06:25:07Z"
               ],
               [
                 "mapping::map_reads_vg",
                 "results/merged/SRR702070_R2.fastq.gz",
                 "257.5 KiB",
-                "2026-12-20T11:11:02Z"
+                "2026-12-21T06:25:07Z"
               ],
               [
                 "mapping::mark_duplicates",
                 "results/mapped/vg/SRR702070.sorted.bam",
-                "432.2 KiB",
-                "2026-12-20T11:15:13Z"
+                "432.3 KiB",
+                "2026-12-21T06:28:57Z"
               ],
               [
                 "mapping::merge_trimmed_fastqs_r1",
@@ -2756,14 +2756,14 @@
               [
                 "mapping::postprocess_vg_alignments",
                 "results/mapped/vg/SRR702070.raw.bam",
-                "714.9 KiB",
-                "2026-12-20T11:14:52Z"
+                "713.8 KiB",
+                "2026-12-21T06:28:33Z"
               ],
               [
                 "mapping::recalibrate_base_qualities",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.dict",
                 "30.7 KiB",
-                "2026-12-20T11:11:21Z"
+                "2026-12-21T06:25:26Z"
               ],
               [
                 "mapping::recalibrate_base_qualities",
@@ -2775,37 +2775,37 @@
                 "mapping::recalibrate_base_qualities",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "mapping::recalibrate_base_qualities",
                 "resources/variation.noiupac.vcf.gz",
                 "10.8 GiB",
-                "2026-12-20T12:52:26Z"
+                "2026-12-21T08:06:17Z"
               ],
               [
                 "mapping::recalibrate_base_qualities",
                 "resources/variation.noiupac.vcf.gz.tbi",
                 "2.5 MiB",
-                "2026-12-20T12:57:21Z"
+                "2026-12-21T08:11:04Z"
               ],
               [
                 "mapping::recalibrate_base_qualities",
                 "results/dedup/SRR702070.bai",
                 "63.7 KiB",
-                "2026-12-20T11:15:38Z"
+                "2026-12-21T06:29:22Z"
               ],
               [
                 "mapping::recalibrate_base_qualities",
                 "results/dedup/SRR702070.bam",
                 "451.2 KiB",
-                "2026-12-20T11:15:27Z"
+                "2026-12-21T06:29:13Z"
               ],
               [
                 "mapping::sort_alignments",
                 "results/mapped/vg/SRR702070.bam",
                 "4.7 MiB",
-                "2026-12-20T11:15:01Z"
+                "2026-12-21T06:28:47Z"
               ],
               [
                 "qc::fastqc_r1",
@@ -2823,43 +2823,43 @@
                 "qc::multiqc",
                 "results/qc/SRR702070.bam.idxstats",
                 "415 B",
-                "2026-12-20T12:58:26Z"
+                "2026-12-21T08:12:01Z"
               ],
               [
                 "qc::multiqc",
                 "results/qc/SRR702070.bam.stats",
                 "39.5 KiB",
-                "2026-12-20T12:58:26Z"
+                "2026-12-21T08:12:01Z"
               ],
               [
                 "qc::multiqc",
                 "results/qc/fastqc/SRR702070/lane1.fq1_fastqc.zip",
-                "283.0 KiB",
-                "2026-12-20T11:11:06Z"
+                "279.8 KiB",
+                "2026-12-21T06:25:11Z"
               ],
               [
                 "qc::multiqc",
                 "results/qc/fastqc/SRR702070/lane1.fq2_fastqc.zip",
-                "286.3 KiB",
-                "2026-12-20T11:11:08Z"
+                "282.1 KiB",
+                "2026-12-21T06:25:13Z"
               ],
               [
                 "qc::samtools_idxstats",
                 "results/recal/SRR702070.bai",
                 "63.8 KiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "qc::samtools_idxstats",
                 "results/recal/SRR702070.bam",
                 "1.0 MiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "qc::samtools_stats",
                 "results/recal/SRR702070.bam",
                 "1.0 MiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "ref::genome_dict",
@@ -2895,13 +2895,13 @@
                 "ref::tabix_noiupac",
                 "resources/variation.noiupac.vcf.gz",
                 "10.8 GiB",
-                "2026-12-20T12:52:26Z"
+                "2026-12-21T08:06:17Z"
               ],
               [
                 "ref::tabix_revel",
                 "resources/revel_scores.tsv.gz",
                 "594.4 MiB",
-                "2026-12-20T12:01:20Z"
+                "2026-12-21T07:15:31Z"
               ],
               [
                 "ref::tabix_variation",
@@ -2919,61 +2919,61 @@
                 "regions::build_sample_regions",
                 "resources/gene_annotation.bed",
                 "1.9 MiB",
-                "2026-12-20T11:11:28Z"
+                "2026-12-21T06:25:27Z"
               ],
               [
                 "regions::build_sample_regions",
                 "results/recal/SRR702070.bai",
                 "63.8 KiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "regions::build_sample_regions",
                 "results/recal/SRR702070.bam",
                 "1.0 MiB",
-                "2026-12-20T12:58:13Z"
+                "2026-12-21T08:11:49Z"
               ],
               [
                 "regions::filter_group_regions_expanded",
                 "resources/genome.dna.homo_sapiens.GRCh38.111.fasta.fai",
                 "6.3 KiB",
-                "2026-12-20T11:11:15Z"
+                "2026-12-21T06:25:22Z"
               ],
               [
                 "regions::filter_group_regions_expanded",
                 "results/regions/SRR702070_group.expanded_regions.bed",
                 "43 B",
-                "2026-12-20T12:58:41Z"
+                "2026-12-21T08:12:17Z"
               ],
               [
                 "regions::merge_covered_group_regions",
                 "results/regions/SRR702070_group/SRR702070.quantized.bed.gz",
                 "110 B",
-                "2026-12-20T12:58:28Z"
+                "2026-12-21T08:12:03Z"
               ],
               [
                 "regions::merge_expanded_group_regions",
                 "results/regions/SRR702070_group/SRR702070.quantized.bed.gz",
                 "110 B",
-                "2026-12-20T12:58:28Z"
+                "2026-12-21T08:12:03Z"
               ],
               [
                 "report::bedtools_merge",
                 "results/regions/SRR702070_group.covered_regions.bed",
                 "64 B",
-                "2026-12-20T12:58:41Z"
+                "2026-12-21T08:12:17Z"
               ],
               [
                 "report::bedtools_merge",
                 "results/regions/SRR702070_group/SRR702070.regions.bed.gz",
                 "839.5 KiB",
-                "2026-12-20T12:58:28Z"
+                "2026-12-21T08:12:03Z"
               ],
               [
                 "report::coverage_table",
                 "results/coverage/SRR702070_group/SRR702070.regions.filtered.bed",
                 "229 B",
-                "2026-12-20T12:58:52Z"
+                "2026-12-21T08:12:27Z"
               ],
               [
                 "report::datavzrd_coverage",
@@ -2991,7 +2991,7 @@
                 "report::datavzrd_coverage",
                 "results/coverage/SRR702070_group.csv",
                 "84 B",
-                "2026-12-20T12:59:02Z"
+                "2026-12-21T08:12:39Z"
               ],
               [
                 "report::datavzrd_variants_calls",
@@ -3015,43 +3015,43 @@
                 "report::datavzrd_variants_calls",
                 "results/tables/SRR702070_group/SRR702070_group.some_id.variants.postprocessed.fdr-controlled.parquet",
                 "13.4 KiB",
-                "2026-12-20T13:02:42Z"
+                "2026-12-21T08:16:33Z"
               ],
               [
                 "report::datavzrd_variants_calls",
                 "results/tables/oncoprints/all.some_id/color-domains.json",
                 "27 B",
-                "2026-12-20T13:02:54Z"
+                "2026-12-21T08:16:44Z"
               ],
               [
                 "report::datavzrd_variants_calls",
                 "results/tables/oncoprints/all.some_id/label_sortings/.completed",
                 "0 B",
-                "2026-12-20T13:02:54Z"
+                "2026-12-21T08:16:44Z"
               ],
               [
                 "report::prepare_oncoprint",
                 "results/tables/SRR702070_group/SRR702070_group.some_id.variants.postprocessed.fdr-controlled.parquet",
                 "13.4 KiB",
-                "2026-12-20T13:02:42Z"
+                "2026-12-21T08:16:33Z"
               ],
               [
                 "report::process_call_tables",
                 "results/tables/SRR702070_group/SRR702070_group.some_id.variants.fdr-controlled.parquet",
                 "6.3 KiB",
-                "2026-12-20T13:02:32Z"
+                "2026-12-21T08:16:23Z"
               ],
               [
                 "table::vembrane_table",
                 "results/final-calls/SRR702070_group/SRR702070_group.some_id.variants.fdr-controlled.normal-probs.bcf",
                 "8.0 KiB",
-                "2026-12-20T13:02:22Z"
+                "2026-12-21T08:16:13Z"
               ],
               [
                 "table::vembrane_table",
                 "results/scenarios/SRR702070_group.yaml",
                 "605 B",
-                "2026-12-20T11:11:02Z"
+                "2026-12-21T06:25:07Z"
               ]
             ]
           },
@@ -3082,7 +3082,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Platform",
@@ -3954,7 +3954,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Workflow File",
@@ -4735,6 +4735,314 @@
           [
             "Env lock trimming::get_sra",
             "conda|sha256:62e37db4c8d4f0222add09496e908914eb795a7643a9e01dfa2b160ea296bf72"
+          ],
+          [
+            "Selected backend annotation::annotate_variants",
+            "conda"
+          ],
+          [
+            "Selected backend annotation::annotate_vcfs",
+            "conda"
+          ],
+          [
+            "Selected backend annotation::bcf_index_db_annotated",
+            "conda"
+          ],
+          [
+            "Selected backend annotation::bcf_index_vep_annotated",
+            "conda"
+          ],
+          [
+            "Selected backend calling::bcf_index_delly",
+            "conda"
+          ],
+          [
+            "Selected backend calling::bcf_index_freebayes",
+            "conda"
+          ],
+          [
+            "Selected backend calling::bcftools_concat",
+            "conda"
+          ],
+          [
+            "Selected backend calling::sort_calls_delly",
+            "conda"
+          ],
+          [
+            "Selected backend calling::sort_calls_freebayes",
+            "conda"
+          ],
+          [
+            "Selected backend calling::varlociraptor_alignment_properties",
+            "conda"
+          ],
+          [
+            "Selected backend calling::varlociraptor_call_delly",
+            "conda"
+          ],
+          [
+            "Selected backend calling::varlociraptor_call_freebayes",
+            "conda"
+          ],
+          [
+            "Selected backend calling::varlociraptor_preprocess_delly",
+            "conda"
+          ],
+          [
+            "Selected backend calling::varlociraptor_preprocess_freebayes",
+            "conda"
+          ],
+          [
+            "Selected backend candidate_calling::annotate_candidate_variants_delly",
+            "conda"
+          ],
+          [
+            "Selected backend candidate_calling::annotate_candidate_variants_freebayes",
+            "conda"
+          ],
+          [
+            "Selected backend candidate_calling::delly",
+            "conda"
+          ],
+          [
+            "Selected backend candidate_calling::filter_candidates_by_annotation_delly",
+            "conda"
+          ],
+          [
+            "Selected backend candidate_calling::filter_candidates_by_annotation_freebayes",
+            "conda"
+          ],
+          [
+            "Selected backend candidate_calling::fix_delly_calls",
+            "conda"
+          ],
+          [
+            "Selected backend candidate_calling::freebayes",
+            "conda"
+          ],
+          [
+            "Selected backend candidate_calling::scatter_candidates_delly",
+            "conda"
+          ],
+          [
+            "Selected backend candidate_calling::scatter_candidates_freebayes",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::bcf_index_fdr_BND",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::bcf_index_fdr_DEL",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::bcf_index_fdr_DUP",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::bcf_index_fdr_INS",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::bcf_index_fdr_INV",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::bcf_index_fdr_MNV",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::bcf_index_fdr_REP",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::bcf_index_fdr_SNV",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::bcf_index_filtered",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::control_fdr_BND",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::control_fdr_DEL",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::control_fdr_DUP",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::control_fdr_INS",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::control_fdr_INV",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::control_fdr_MNV",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::control_fdr_REP",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::control_fdr_SNV",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::convert_phred_scores",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::filter_by_annotation",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::gather_calls",
+            "conda"
+          ],
+          [
+            "Selected backend filtering::merge_calls",
+            "conda"
+          ],
+          [
+            "Selected backend mapping::apply_bqsr",
+            "conda"
+          ],
+          [
+            "Selected backend mapping::bam_index_dedup",
+            "conda"
+          ],
+          [
+            "Selected backend mapping::map_reads_vg",
+            "conda"
+          ],
+          [
+            "Selected backend mapping::mark_duplicates",
+            "conda"
+          ],
+          [
+            "Selected backend mapping::postprocess_vg_alignments",
+            "conda"
+          ],
+          [
+            "Selected backend mapping::recalibrate_base_qualities",
+            "conda"
+          ],
+          [
+            "Selected backend mapping::sort_alignments",
+            "conda"
+          ],
+          [
+            "Selected backend qc::fastqc_r1",
+            "conda"
+          ],
+          [
+            "Selected backend qc::fastqc_r2",
+            "conda"
+          ],
+          [
+            "Selected backend qc::multiqc",
+            "conda"
+          ],
+          [
+            "Selected backend qc::samtools_idxstats",
+            "conda"
+          ],
+          [
+            "Selected backend qc::samtools_stats",
+            "conda"
+          ],
+          [
+            "Selected backend ref::genome_dict",
+            "conda"
+          ],
+          [
+            "Selected backend ref::genome_faidx",
+            "conda"
+          ],
+          [
+            "Selected backend ref::get_reference_paths",
+            "conda"
+          ],
+          [
+            "Selected backend ref::process_revel_scores",
+            "conda"
+          ],
+          [
+            "Selected backend ref::remove_iupac_codes",
+            "conda"
+          ],
+          [
+            "Selected backend ref::tabix_noiupac",
+            "conda"
+          ],
+          [
+            "Selected backend ref::tabix_revel",
+            "conda"
+          ],
+          [
+            "Selected backend ref::tabix_variation",
+            "conda"
+          ],
+          [
+            "Selected backend ref::transform_gene_annotations",
+            "conda"
+          ],
+          [
+            "Selected backend regions::build_sample_regions",
+            "conda"
+          ],
+          [
+            "Selected backend regions::download_delly_excluded_regions",
+            "conda"
+          ],
+          [
+            "Selected backend regions::filter_group_regions_expanded",
+            "conda"
+          ],
+          [
+            "Selected backend regions::merge_covered_group_regions",
+            "conda"
+          ],
+          [
+            "Selected backend regions::merge_expanded_group_regions",
+            "conda"
+          ],
+          [
+            "Selected backend report::bedtools_merge",
+            "conda"
+          ],
+          [
+            "Selected backend report::coverage_table",
+            "conda"
+          ],
+          [
+            "Selected backend report::datavzrd_coverage",
+            "conda"
+          ],
+          [
+            "Selected backend report::datavzrd_variants_calls",
+            "conda"
+          ],
+          [
+            "Selected backend report::prepare_oncoprint",
+            "conda"
+          ],
+          [
+            "Selected backend report::process_call_tables",
+            "conda"
+          ],
+          [
+            "Selected backend table::vembrane_table",
+            "conda"
           ]
         ]
       },
