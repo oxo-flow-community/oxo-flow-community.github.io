@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "tcga-mixcr Report",
-  "generated_at": "2026-12-20T11:01:05.579914624Z",
+  "generated_at": "2026-12-21T06:16:06.404455423Z",
   "workflow_name": "tcga-mixcr",
   "workflow_version": "0.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "41.0s",
+            "value": "42.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -67,7 +67,7 @@
           [
             "trust4_test_00000000-0000-0000-0000-000000000001",
             "success",
-            "1.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -193,8 +193,8 @@
           [
             "mixcr_test_00000000-0000-0000-0000-000000000001",
             "38.00s",
-            "494MB",
-            "19.0s",
+            "495MB",
+            "20.0s",
             "0"
           ],
           [
@@ -206,7 +206,7 @@
           ],
           [
             "trust4_test_00000000-0000-0000-0000-000000000001",
-            "1.00s",
+            "2.00s",
             "1MB",
             "1.0s",
             "0"
@@ -897,19 +897,19 @@
                 "cleanup_test_00000000-0000-0000-0000-000000000001",
                 "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.tsv",
                 "9.7 KiB",
-                "2026-12-20T11:00:51Z"
+                "2026-12-21T06:15:52Z"
               ],
               [
                 "standardize_test_00000000-0000-0000-0000-000000000001",
                 "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr.clones.tsv",
                 "8.3 KiB",
-                "2026-12-20T11:00:42Z"
+                "2026-12-21T06:15:43Z"
               ],
               [
                 "standardize_test_00000000-0000-0000-0000-000000000001",
                 "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.trust4_airr.tsv",
                 "38.8 KiB",
-                "2026-12-20T11:00:07Z"
+                "2026-12-21T06:15:07Z"
               ]
             ]
           },
@@ -940,7 +940,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Platform",
@@ -948,7 +948,7 @@
           ],
           [
             "Declared Rule Environments",
-            "system (4 rules)"
+            "pixi (4 rules)"
           ]
         ]
       },
@@ -992,7 +992,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Workflow File",
@@ -1029,6 +1029,22 @@
           [
             "Env lock trust4_test_00000000-0000-0000-0000-000000000001",
             "pixi|sha256:86103e8e905e24e367e4a80c152ec63f25dcabd5223bb9a670afe9e07e7a3147"
+          ],
+          [
+            "Selected backend cleanup_test_00000000-0000-0000-0000-000000000001",
+            "pixi"
+          ],
+          [
+            "Selected backend mixcr_test_00000000-0000-0000-0000-000000000001",
+            "pixi"
+          ],
+          [
+            "Selected backend standardize_test_00000000-0000-0000-0000-000000000001",
+            "pixi"
+          ],
+          [
+            "Selected backend trust4_test_00000000-0000-0000-0000-000000000001",
+            "pixi"
           ]
         ]
       },
@@ -1053,7 +1069,7 @@
             "shell",
             "0",
             "4",
-            "system",
+            "pixi",
             "t=4 m=64G"
           ],
           [
@@ -1061,7 +1077,7 @@
             "shell",
             "0",
             "4",
-            "system",
+            "pixi",
             "t=4 m=24G"
           ],
           [
@@ -1069,7 +1085,7 @@
             "shell",
             "2",
             "2",
-            "system",
+            "pixi",
             "t=1 m=4G"
           ],
           [
@@ -1077,7 +1093,7 @@
             "shell",
             "1",
             "1",
-            "system",
+            "pixi",
             "t=1 m=1G"
           ]
         ]
