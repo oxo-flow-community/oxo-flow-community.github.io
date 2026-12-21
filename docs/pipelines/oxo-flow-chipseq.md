@@ -8,7 +8,7 @@ description: "ChIP-seq: peak calling, QC and differential analysis — a nextflo
 <h1>ChIP-seq: peak calling, QC and differential analysis</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-chipseq" data-rating-coverage="default-path">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">chip-seq</span><span class="ox-tag">peaks</span><span class="ox-tag">epigenomics</span><span class="ox-tag">nf-core</span><span class="ox-tag">broad-peak</span><span class="ox-tag">narrow-peak</span><span class="ox-tag ox-more-item">consensus-peaks</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+1</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-chipseq" data-fleet-mode="full"></div>
-<p class="ox-desc">ChIP-seq peak calling, QC and differential analysis for paired-end reads: FastQC and Trim Galore read QC, BWA-MEM (default), Bowtie2, Chromap or STAR alignment, library merge and Picard mark-duplicates, BAMTools filtering against a blacklist with orphan-read removal, preseq and phantompeakqualtools library complexity QC, bigWig tracks and deepTools QC plots, MACS3 peak calling with input controls in broad (default) or narrow mode, HOMER peak annotation, FRiP scoring, consensus peaks across replicates (MACS3 merge, featureCounts quantification, DESeq2 QC), an IGV session and a MultiQC report. Optional multi-antibody mode (metadata_file + input_groups group_by meta.antibody) runs the consensus chain once per distinct antibody. Optional gated rules derive the gene-body BED from the GTF (GTF2BED), the blacklist-complement regions file, the chromosome sizes and FASTA index (CUSTOM_GETCHROMSIZES), and BWA / Bowtie2 / Chromap / STAR indexes from the reference FASTA.</p>
+<p class="ox-desc">ChIP-seq peak calling, QC and differential analysis for paired-end reads: FastQC and Trim Galore read QC, BWA-MEM (default), Bowtie2, Chromap or STAR alignment, library merge and Picard mark-duplicates, BAMTools filtering against a blacklist with orphan-read removal, preseq and phantompeakqualtools library complexity QC, bigWig tracks and deepTools QC plots, MACS3 peak calling with input controls in broad (default) or narrow mode, HOMER peak annotation, FRiP scoring, consensus peaks across replicates (MACS3 merge, featureCounts quantification, DESeq2 QC), an IGV session and a MultiQC report. Optional multi-antibody mode (metadata_file + input_groups group_by meta.antibody) runs the consensus chain once per distinct antibody. Optional gated rules derive the gene-body BED from the GTF (GTF2BED), the blacklist-complement regions file, the chromosome sizes and FASTA index (CUSTOM_GETCHROMSIZES), and BWA / Bowtie2 / Chromap / STAR indexes from the reference FASTA. Read QC and trimming fan out per library from library-keyed FASTQ inputs, and every skip toggle keeps the aligner/MultiQC/IGV DAG consistent (skipped branches leave report consumers runnable with empty inputs, as upstream).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-chipseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-chipseq</code></div>
 </div>
@@ -67,9 +67,9 @@ Runs the default path on the shipped fixtures — about 153 instances (212-rule 
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.17.0
+**Engine.** oxo-flow >= 0.36.1
 
-**Toolchain.** containers (Docker/Singularity) — pinned images
+**Toolchain.** conda environments (envs/*.yaml, fully version-pinned)
 
 **Requirements.**
 
@@ -77,11 +77,11 @@ Runs the default path on the shipped fixtures — about 153 instances (212-rule 
 - annotation GTF (gtf)
 - gene-body regions BED, derived upstream via GTF2BED (gene_bed, or derive with make_gene_bed=true)
 - chromosome sizes file (chrom_sizes, or derive with make_chrom_sizes=true)
-- blacklist regions BED (blacklist)
+- blacklist regions BED (blacklist; blacklist_mode="exclude" default for a true blacklist BED, or blacklist_mode="include" for include-regions such as the make_blacklist_regions output)
 - aligner index — BWA index directory (bwa_index: *.amb, *.ann, *.bwt, *.pac, *.sa); for aligner='bowtie2' a Bowtie2 index directory (bowtie2_index), for aligner='chromap' a Chromap index file (chromap_index), and for aligner='star' a STAR index directory (star_index). Each can be built from the FASTA with the matching make_bwa_index / make_bowtie2_index / make_chromap_index / make_star_index gated rule
-- raw paired-end FASTQ reads named raw/{pair_id}_R{1,2}.fastq.gz with sample metadata in [[pairs]] and ip_ids (multi-antibody runs add a metadata_file TSV with an antibody column; see README)
+- raw paired-end FASTQ reads per library: raw_dir/{pair_id}.{library}_R{1,2}.fastq.gz (the legacy raw_dir/{pair_id}_R{1,2}.fastq.gz pair is accepted only when library_ids has one entry), plus [[pairs]]/ip_ids metadata (multi-antibody runs add a metadata_file TSV with an antibody column; see README)
 - compute: up to 12 CPUs / 72 GB per rule (bwa_mem, bowtie2_align, star_align, trimgalore, star_genomegenerate); most rules request 6 CPUs / 36 GB
-- disk: several GB of pinned container images pulled by Docker/Singularity
+- disk: several GB of pinned conda environments provisioned from envs/*.yaml (pixi/conda), no containers required
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -599,7 +599,7 @@ Live evidence covers the default configuration (aligner=bwa, paired-end, narrow_
 - gated branches off by default
 - multi-antibody mode (profiles/multi_antibody.toml)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/0ead9ec1547f5b11f4904194c1c2460ba8c17bb2/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/7a30db7cbb0731c38eb110cc60c7c935ec81678d/README.md#fidelity).
 
 ## Fidelity
 

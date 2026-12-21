@@ -15,7 +15,7 @@ description: TCGA bulk RNA-seq TCR/BCR immune repertoire profiling (MiXCR + TRUS
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-immune-repertoire" data-rating-style="text">Fleet evidence</span></span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-immune-repertoire" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">4</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="4 CPUs / 48 GB per mixcr rule, 4 CPUs / 24 GB per trust4 rule; production runs 5 rules per node (20 CPUs, &lt;=48 GB each)">4 CPUs / 48 GB per mixcr rule, 4 CPUs / 24 GB per trust4 rule…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
@@ -51,7 +51,7 @@ Data-gated: MiXCR/TRUST4 need BAM inputs and the TRUST4 reference FASTAs (hg38_b
 
 **Engine.** oxo-flow >= 0.31.0
 
-**Toolchain.** pixi — mixcr 4.7.0, trust4 1.1.5, samtools
+**Toolchain.** pixi — mixcr 4.7.0, trust4 1.1.5, samtools 1.25, python 3.12.16 (pinned in pixi.toml + pixi.lock)
 
 **Requirements.**
 

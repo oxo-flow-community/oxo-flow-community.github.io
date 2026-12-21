@@ -1,6 +1,6 @@
 ---
 title: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse"
-description: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse — a snakemake workflow in genome-mining, 125 rules, 20 tools; run notes and fleet evidence included."
+description: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse — a snakemake workflow in genome-mining, 126 rules, 20 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-bgcflow</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMA
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-bgcflow" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">125</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">126</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 4 CPUs per rule (antiSMASH)">up to 4 CPUs per rule (antiSMASH)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -68,15 +68,15 @@ Needs input genomes and the antiSMASH database — see Requirements.
 
 **Engine.** oxo-flow >= 0.12.0
 
-**Toolchain.** conda envs — pinned versions (declared in main.oxoflow: envs/antismash.yaml, envs/prokka.yaml, envs/bgc_analytics.yaml; a few antiSMASH helper packages use unpinned ranges)
+**Toolchain.** conda envs — direct dependencies pinned to resolved versions across all repo env specs (pip deps pinned to exact versions or immutable VCS refs); default main path uses envs/antismash.yaml, envs/prokka.yaml, envs/bgc_analytics.yaml
 
 **Requirements.**
 
 - genome FASTA per genome at {config.raw_dir}/fasta/<genome_id>.fna (raw_dir defaults to test/fixtures/raw; .fna/.fasta/.fa accepted)
 - sample table config/samples.csv — columns genome_id,source,organism,genus,species,strain
 - network access on first run: antiSMASH databases (~several GB, into resources/antismash_db), GTDB bac120_metadata_r220.tsv fallback table, MIBiG JSON 3.1
-- optional: GTDB offline taxonomy TSVs via config.gtdb_tax_paths
-- compute: up to 4 CPUs per rule (prokka, antiSMASH); no explicit memory limits — antiSMASH dominates
+- optional offline/pre-staged mode: skip the antiSMASH DB download with skip_antismash_db_setup=true and a prepared DB at antismash_db_path; supply pre-staged MIBiG JSON via mibig_staged_json; GTDB offline taxonomy TSVs via gtdb_tax_paths + gtdb_offline=true
+- compute: default path up to 4 CPUs per rule (prokka, antiSMASH); optional branches use upstream thread requests (antismash_v6 4, checkm 16, gtdbtk 32); no explicit memory limits — antiSMASH dominates
 - disk: several GB for downloaded resources (antiSMASH DB, MIBiG) plus the data/ output tree
 
 ```bash
@@ -351,6 +351,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - prokka
 - format_gbk
 - antismash_db_setup
+- antismash_db_setup_v6
 - antismash
 - copy_antismash
 - bgc_count
@@ -423,7 +424,7 @@ Live verification (engine 0.14.1, conda envs) covered the S1/S2 mini-fixture def
 - resource-gated branches not live-run: gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo
 - metabase/warehouse chain (excluded from the main workflow; separate upstream entrypoints, toolchain verified separately)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/83d5b662ae761a20ecebd69b1b0e2ef880a19baa/README.md).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/d544fb915774a80445b9010b5d55a9dfee556992/README.md).
 
 ## Fidelity
 

@@ -69,11 +69,11 @@ Real sklearn `digits` data is committed under `test/fixtures/` — fully runnabl
 
 **Engine.** oxo-flow >= 0.12.0 (the report = caption annotations on 28 rules require >= 0.17.0 — the rule-captions report section; older engines ignore the key)
 
-**Toolchain.** conda envs — pinned versions (7 environments under envs/, created by conda/mamba)
+**Toolchain.** conda envs — exact linux-64 closures pinned in envs/*.yaml (7 environments under envs/; upstream-provenance .linux-64.pin.txt files bundled), created by conda/mamba
 
 **Requirements.**
 
-- per-sample omics matrix CSV and optional labels CSV ({config.data_dir}/{sample}_data.csv / _labels.csv), listed in [[sample_groups]] (the upstream-style config/annotation.csv holds the default fixture paths and is copied by annot_export as provenance); no reference genomes or index files needed (default fixtures: sklearn digits, 1797 samples x 64 features)
+- per-sample omics matrix CSV and required labels/metadata CSV ({config.data_dir}/{sample}_data.csv / _labels.csv), listed in [[sample_groups]] (the upstream-style config/annotation.csv holds the default fixture paths and is copied by annot_export as provenance); no reference genomes or index files needed (default fixtures: sklearn digits, 1797 samples x 64 features)
 - compute: up to 2 CPUs / 32 GB RAM per rule (defaults threads=2, mem_mb=32000; 7 plotting rules use 8 GB)
 - conda or mamba installed to build the 7 pinned environments on first run
 
@@ -393,7 +393,7 @@ Live evidence covers the default-parameters path (61 ported rules) on the bundle
 
 - plot_dimred_features_{pca,umap} (when-gated off by default; enable config.plot_dimred_features and supply features_to_plot)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-unsupervised/blob/ae03e024780b5e6a23f45a72505394990de821c3/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-unsupervised/blob/4252501bbdfd3653adc7279220396bedfa0f46df/README.md#test).
 
 ## Fidelity
 

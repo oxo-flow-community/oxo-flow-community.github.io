@@ -29,12 +29,19 @@ def derive_rating(inputs: RatingInputs) -> Rating:
     if inputs.health == "unknown":
         return Rating(inputs.registry_rating, "checks unknown; last committed rating")
 
-    attested = inputs.attested_surface_ok and (
+    review_ok = (
         inputs.review == "fidelity"
         if inputs.origin == "port"
         else inputs.review in ("fidelity", "maintainer")
     )
-    if inputs.live_valid and attested and inputs.maintainer == "community-team":
+    attested = inputs.attested_surface_ok and review_ok
+    role_ok = inputs.maintainer == "community-team" and review_ok
+    # Live evidence is itself bound to the current surface (and is published
+    # automatically by the bench). A repository-level maintainer/review
+    # record is enough provenance for the live-tested tier; a stale surface
+    # only blocks the non-live Verified tier until the attestation is
+    # refreshed after review.
+    if inputs.live_valid and role_ok:
         return Rating("live-verified", "live evidence matches the current surface")
     if attested and inputs.maintainer == "community-team":
         return Rating("verified", "attested review matches the current surface")

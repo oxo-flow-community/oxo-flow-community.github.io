@@ -15,7 +15,7 @@ description: "Fetching public sequencing data: FastQ download, metadata and samp
 <div>
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
-<div class="ox-kv"><span class="k">Rating</span><span class="v"><span class="ox-rating-pending" data-rating-badge="oxo-flow-fetchngs" data-rating-style="text">Fleet evidence</span></span></div>
+<div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-fetchngs" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">22</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 2 CPUs / 12 GB per rule (download)">up to 2 CPUs / 12 GB per rule (download)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
@@ -67,15 +67,15 @@ Downloads public data by SRA/ENA accessions (network required) — configure you
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.35.0 (tested with 0.35.0)
+**Engine.** oxo-flow >= 0.35.0 (tested with 0.36.1)
 
-**Toolchain.** containers (Docker) — pinned images (quay.io/biocontainers, community.wave.seqera.io and Seqera Wave images, identical to upstream)
+**Toolchain.** conda environments — content-addressed pinned specs under envs/*.yaml (bioconda/conda-forge; full installed closure pinned, seeded from the upstream nf-core/fetchngs 2.0.0 module environment.yml/conda-lock files), declared as `conda = "envs/<name>.yaml"` per rule; no container runtime required
 
 **Requirements.**
 
 - ids file: one SRA/ENA/DDBJ/GEO accession or PRIDE project id per line (config.input, default test/fixtures/ids.txt), kept in sync with the [[sample_groups]] sources (sra / pride); a --samples @sheet.tsv override replaces the domain without editing either
 - reference data: none — the workflow downloads data from public archives; no genome FASTA, annotation or indices required
-- network: outbound access to ENA over FTP (wget -t 5 -nv -w 5 --random-wait -c -T 60, 2 retries); the sratools branch needs NCBI SRA outbound access (prefetch/fasterq-dump) plus the NCBI locate endpoint (locate.ncbi.nlm.nih.gov) for md5 verification of checksum-less prefetch archives; the aspera branch needs ENA fasp on port 33001 and outbound internet at runtime (the 4.28.0 image downloads the ascp client via `ascli conf ascp install`); the fastq-dl branch queries ENA and downloads from ENA's own mirrors; the PRIDE branch reaches www.ebi.ac.uk and ftp.pride.ebi.ac.uk; --sample_names with GSM rows or geo_* fields also reaches NCBI E-utilities
+- network: outbound access to ENA over FTP (wget -t 5 -nv -w 5 --random-wait -c -T 60, 2 retries); the sratools branch needs NCBI SRA outbound access (prefetch/fasterq-dump) plus the NCBI locate endpoint (locate.ncbi.nlm.nih.gov) for md5 verification of checksum-less prefetch archives; the aspera branch needs ENA fasp on port 33001 and outbound internet at runtime (the 4.28.0 aspera-cli package downloads the ascp client via `ascli conf ascp install`); the fastq-dl branch queries ENA and downloads from ENA's own mirrors; the PRIDE branch reaches www.ebi.ac.uk and ftp.pride.ebi.ac.uk (each pridepy call bounded by pride_timeout_seconds, default 3600 s, because pridepy's internal HTTP clients lack timeouts); --sample_names with GSM rows or geo_* fields also reaches NCBI E-utilities
 - compute: up to 2 CPUs / 12 GB per rule (FTP 1 thread/1 GB, sra-tools conversion 2 threads/8 GB, fastq-dl 2 threads/12 GB, metadata 1 thread/6 GB); download and metadata rules carry 4 h time limits
 - disk: results/ngs/fastq/ grows with the downloaded FastQ files plus md5/ checksums; results/ngs/metadata/ holds the runinfo tables (raw, filtered, and fastq-dl tables); results/proteomics/files/<PXD>/ grows with the selected PRIDE files; samplesheet/ stays small
 
@@ -244,7 +244,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- --download_method aws (P2, optional download variant): not ported. Upstream stages per-run s3://sra-pub-run-odp/ objects with Nextflow's anonymous S3 filesystem (tests set aws.client.anonymous = true) and falls back per run when an object is missing. The pinned oxo-flow S3 backend is feature-gated and credential-only, and no upstream-pinned image bundles sra-tools with an S3 client, so a faithful branch would need a new composite container plus a per-run existence manifest. The default, sratools, aspera and fastq-dl paths are ported; see README.md.
+- --download_method aws (P2, optional download variant): not ported. Upstream stages per-run s3://sra-pub-run-odp/ objects with Nextflow's anonymous S3 filesystem (tests set aws.client.anonymous = true) and falls back per run when an object is missing. The pinned oxo-flow S3 backend is feature-gated and credential-only, and no upstream-pinned environment bundles sra-tools with an S3 client, so a faithful branch would need a new composite environment plus a per-run existence manifest. The default, sratools, aspera and fastq-dl paths are ported; see README.md.
 
 **Not applicable** (upstream-absent features, boilerplate, dead code, deliberate non-goals — see the excluded-key taxonomy in [Traitome/oxo-flow#267](https://github.com/Traitome/oxo-flow/issues/267))
 
