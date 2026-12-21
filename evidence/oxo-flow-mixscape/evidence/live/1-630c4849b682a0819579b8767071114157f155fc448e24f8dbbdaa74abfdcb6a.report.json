@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-mixscape Report",
-  "generated_at": "2026-12-20T10:55:33.667112358Z",
+  "generated_at": "2026-12-21T06:10:35.397052161Z",
   "workflow_name": "oxo-flow-mixscape",
   "workflow_version": "0.11.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "66.0s",
+            "value": "73.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,7 +49,7 @@
           [
             "annot_export",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
@@ -61,25 +61,25 @@
           [
             "env_export_lda",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "env_export_mixscape",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "lda_cohort_S1",
             "success",
-            "10.0s",
+            "11.0s",
             "0"
           ],
           [
             "lda_cohort_S2",
             "success",
-            "8.0s",
+            "11.0s",
             "0"
           ],
           [
@@ -97,13 +97,13 @@
           [
             "visualize_cohort_S1",
             "success",
-            "9.0s",
+            "10.0s",
             "0"
           ],
           [
             "visualize_cohort_S2",
             "success",
-            "9.0s",
+            "10.0s",
             "0"
           ]
         ]
@@ -125,7 +125,7 @@
         "rows": [
           [
             "annot_export",
-            "1.00s",
+            "0.00s",
             "1MB",
             "0.0s",
             "0"
@@ -139,30 +139,30 @@
           ],
           [
             "env_export_lda",
-            "5.00s",
+            "6.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "env_export_mixscape",
-            "5.00s",
+            "6.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "lda_cohort_S1",
-            "10.00s",
+            "11.00s",
             "1MB",
             "9.0s",
             "0"
           ],
           [
             "lda_cohort_S2",
-            "8.00s",
+            "11.00s",
             "1MB",
-            "6.0s",
+            "9.0s",
             "0"
           ],
           [
@@ -181,14 +181,14 @@
           ],
           [
             "visualize_cohort_S1",
-            "9.00s",
+            "10.00s",
             "1MB",
             "8.0s",
             "0"
           ],
           [
             "visualize_cohort_S2",
-            "9.00s",
+            "10.00s",
             "1MB",
             "8.0s",
             "0"
@@ -327,13 +327,13 @@
                 "lda_cohort_S1",
                 "results/mixscape_seurat/S1/ALL_object.rds",
                 "186.2 KiB",
-                "2026-12-20T10:55:11Z"
+                "2026-12-21T06:10:12Z"
               ],
               [
                 "lda_cohort_S2",
                 "results/mixscape_seurat/S2/ALL_object.rds",
                 "185.5 KiB",
-                "2026-12-20T10:55:11Z"
+                "2026-12-21T06:10:12Z"
               ],
               [
                 "mixscape_cohort_S1",
@@ -351,13 +351,13 @@
                 "visualize_cohort_S1",
                 "results/mixscape_seurat/S1/ALL_object.rds",
                 "186.2 KiB",
-                "2026-12-20T10:55:11Z"
+                "2026-12-21T06:10:12Z"
               ],
               [
                 "visualize_cohort_S2",
                 "results/mixscape_seurat/S2/ALL_object.rds",
                 "185.5 KiB",
-                "2026-12-20T10:55:11Z"
+                "2026-12-21T06:10:12Z"
               ]
             ]
           },
@@ -388,7 +388,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Platform",
@@ -465,7 +465,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Workflow File",
@@ -534,6 +534,42 @@
           [
             "Env lock visualize_cohort_S2",
             "conda|sha256:06f5bd4e3081115eb64afc908a0ec4198e862b315cb26bc8b36e9b98dff3bb95"
+          ],
+          [
+            "Selected backend config_export",
+            "conda"
+          ],
+          [
+            "Selected backend env_export_lda",
+            "conda"
+          ],
+          [
+            "Selected backend env_export_mixscape",
+            "conda"
+          ],
+          [
+            "Selected backend lda_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend lda_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend mixscape_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend mixscape_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend visualize_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend visualize_cohort_S2",
+            "conda"
           ]
         ]
       },
