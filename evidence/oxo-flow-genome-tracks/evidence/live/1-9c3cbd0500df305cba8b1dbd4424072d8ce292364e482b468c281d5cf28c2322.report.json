@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-genome-tracks Report",
-  "generated_at": "2026-12-20T16:35:49.402126298Z",
+  "generated_at": "2026-12-21T09:00:49.715656533Z",
   "workflow_name": "oxo-flow-genome-tracks",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "40.0s",
+            "value": "48.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -55,7 +55,7 @@
           [
             "annotate_genes",
             "success",
-            "0.0s",
+            "1.0s",
             "0"
           ],
           [
@@ -73,7 +73,7 @@
           [
             "coverage_cohort_untreated",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -109,37 +109,37 @@
           [
             "merge_sc_bams_sc_group_g1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "merge_sc_bams_sc_group_g2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "split_sc_bam_sc_sample_sc1_sc_group_g1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "split_sc_bam_sc_sample_sc1_sc_group_g2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "split_sc_bam_sc_sample_sc2_sc_group_g1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "split_sc_bam_sc_sample_sc2_sc_group_g2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -186,7 +186,7 @@
           ],
           [
             "annotate_genes",
-            "0.00s",
+            "1.00s",
             "1MB",
             "0.0s",
             "0"
@@ -207,7 +207,7 @@
           ],
           [
             "coverage_cohort_untreated",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -215,14 +215,14 @@
           [
             "coverage_sc_sc_group_g1",
             "3.00s",
-            "1MB",
+            "3MB",
             "3.0s",
             "0"
           ],
           [
             "coverage_sc_sc_group_g2",
             "2.00s",
-            "3MB",
+            "1MB",
             "3.0s",
             "0"
           ],
@@ -236,7 +236,7 @@
           [
             "merge_bams_cohort_treated",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -249,42 +249,42 @@
           ],
           [
             "merge_sc_bams_sc_group_g1",
-            "2.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "merge_sc_bams_sc_group_g2",
-            "2.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "split_sc_bam_sc_sample_sc1_sc_group_g1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "split_sc_bam_sc_sample_sc1_sc_group_g2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "split_sc_bam_sc_sample_sc2_sc_group_g1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "split_sc_bam_sc_sample_sc2_sc_group_g2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
@@ -299,7 +299,7 @@
           [
             "split_sc_bam_sinto_sc_sample_sc2",
             "3.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -538,25 +538,25 @@
                 "coverage_cohort_treated",
                 "results/genome_tracks/merged_bams/treated.bam",
                 "354 B",
-                "2026-12-20T16:35:05Z"
+                "2026-12-21T09:00:05Z"
               ],
               [
                 "coverage_cohort_untreated",
                 "results/genome_tracks/merged_bams/untreated.bam",
-                "417 B",
-                "2026-12-20T16:35:05Z"
+                "415 B",
+                "2026-12-21T09:00:05Z"
               ],
               [
                 "coverage_sc_sc_group_g1",
                 "results/genome_tracks/merged_bams/g1.bam",
                 "354 B",
-                "2026-12-20T16:35:27Z"
+                "2026-12-21T09:00:27Z"
               ],
               [
                 "coverage_sc_sc_group_g2",
                 "results/genome_tracks/merged_bams/g2.bam",
                 "392 B",
-                "2026-12-20T16:35:27Z"
+                "2026-12-21T09:00:27Z"
               ],
               [
                 "gene_list_export",
@@ -616,19 +616,19 @@
                 "split_sc_bam_sc_sample_sc1_sc_group_g1",
                 "results/genome_tracks/sc_sinto/sc1/_stage/input.bam.bai",
                 "96 B",
-                "2026-12-20T16:35:05Z"
+                "2026-12-21T09:00:05Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc1_sc_group_g1",
                 "results/genome_tracks/sc_sinto/sc1/g1.bam",
                 "235 B",
-                "2026-12-20T16:35:06Z"
+                "2026-12-21T09:00:06Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc1_sc_group_g1",
                 "results/genome_tracks/sc_sinto/sc1/g2.bam",
                 "235 B",
-                "2026-12-20T16:35:06Z"
+                "2026-12-21T09:00:06Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc1_sc_group_g2",
@@ -640,19 +640,19 @@
                 "split_sc_bam_sc_sample_sc1_sc_group_g2",
                 "results/genome_tracks/sc_sinto/sc1/_stage/input.bam.bai",
                 "96 B",
-                "2026-12-20T16:35:05Z"
+                "2026-12-21T09:00:05Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc1_sc_group_g2",
                 "results/genome_tracks/sc_sinto/sc1/g1.bam",
                 "235 B",
-                "2026-12-20T16:35:06Z"
+                "2026-12-21T09:00:06Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc1_sc_group_g2",
                 "results/genome_tracks/sc_sinto/sc1/g2.bam",
                 "235 B",
-                "2026-12-20T16:35:06Z"
+                "2026-12-21T09:00:06Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc2_sc_group_g1",
@@ -664,19 +664,19 @@
                 "split_sc_bam_sc_sample_sc2_sc_group_g1",
                 "results/genome_tracks/sc_sinto/sc2/_stage/input.bam.bai",
                 "96 B",
-                "2026-12-20T16:35:05Z"
+                "2026-12-21T09:00:05Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc2_sc_group_g1",
                 "results/genome_tracks/sc_sinto/sc2/g1.bam",
                 "235 B",
-                "2026-12-20T16:35:06Z"
+                "2026-12-21T09:00:06Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc2_sc_group_g1",
                 "results/genome_tracks/sc_sinto/sc2/g2.bam",
                 "233 B",
-                "2026-12-20T16:35:06Z"
+                "2026-12-21T09:00:06Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc2_sc_group_g2",
@@ -688,19 +688,19 @@
                 "split_sc_bam_sc_sample_sc2_sc_group_g2",
                 "results/genome_tracks/sc_sinto/sc2/_stage/input.bam.bai",
                 "96 B",
-                "2026-12-20T16:35:05Z"
+                "2026-12-21T09:00:05Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc2_sc_group_g2",
                 "results/genome_tracks/sc_sinto/sc2/g1.bam",
                 "235 B",
-                "2026-12-20T16:35:06Z"
+                "2026-12-21T09:00:06Z"
               ],
               [
                 "split_sc_bam_sc_sample_sc2_sc_group_g2",
                 "results/genome_tracks/sc_sinto/sc2/g2.bam",
                 "233 B",
-                "2026-12-20T16:35:06Z"
+                "2026-12-21T09:00:06Z"
               ],
               [
                 "split_sc_bam_sinto_sc_sample_sc1",
@@ -730,25 +730,25 @@
                 "ucsc_hub",
                 "results/genome_tracks/bigWigs/g1.bw",
                 "667 B",
-                "2026-12-20T16:35:37Z"
+                "2026-12-21T09:00:37Z"
               ],
               [
                 "ucsc_hub",
                 "results/genome_tracks/bigWigs/g2.bw",
                 "668 B",
-                "2026-12-20T16:35:37Z"
+                "2026-12-21T09:00:37Z"
               ],
               [
                 "ucsc_hub",
                 "results/genome_tracks/bigWigs/treated.bw",
                 "636 B",
-                "2026-12-20T16:35:17Z"
+                "2026-12-21T09:00:17Z"
               ],
               [
                 "ucsc_hub",
                 "results/genome_tracks/bigWigs/untreated.bw",
                 "648 B",
-                "2026-12-20T16:35:17Z"
+                "2026-12-21T09:00:17Z"
               ]
             ]
           },
@@ -779,7 +779,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Platform",
@@ -937,7 +937,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Workflow File",
@@ -1062,6 +1062,62 @@
           [
             "Env lock ucsc_hub",
             "system|unavailable"
+          ],
+          [
+            "Selected backend coverage_cohort_treated",
+            "conda"
+          ],
+          [
+            "Selected backend coverage_cohort_untreated",
+            "conda"
+          ],
+          [
+            "Selected backend coverage_sc_sc_group_g1",
+            "conda"
+          ],
+          [
+            "Selected backend coverage_sc_sc_group_g2",
+            "conda"
+          ],
+          [
+            "Selected backend merge_bams_cohort_treated",
+            "conda"
+          ],
+          [
+            "Selected backend merge_bams_cohort_untreated",
+            "conda"
+          ],
+          [
+            "Selected backend merge_sc_bams_sc_group_g1",
+            "conda"
+          ],
+          [
+            "Selected backend merge_sc_bams_sc_group_g2",
+            "conda"
+          ],
+          [
+            "Selected backend split_sc_bam_sc_sample_sc1_sc_group_g1",
+            "conda"
+          ],
+          [
+            "Selected backend split_sc_bam_sc_sample_sc1_sc_group_g2",
+            "conda"
+          ],
+          [
+            "Selected backend split_sc_bam_sc_sample_sc2_sc_group_g1",
+            "conda"
+          ],
+          [
+            "Selected backend split_sc_bam_sc_sample_sc2_sc_group_g2",
+            "conda"
+          ],
+          [
+            "Selected backend split_sc_bam_sinto_sc_sample_sc1",
+            "conda"
+          ],
+          [
+            "Selected backend split_sc_bam_sinto_sc_sample_sc2",
+            "conda"
           ]
         ]
       },
