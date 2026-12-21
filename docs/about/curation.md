@@ -35,8 +35,9 @@ The badge is an **evidence ladder**, not a check-status indicator: `dry-run`
 proves the graph and commands resolve, a live run proves the tools actually
 work end-to-end. A passing dry-run does **not** by itself award ◆: the tier also
 encodes who maintains/reviewed the repo. Author-maintained entries stay
-**Community** even when their checks pass; ◆/★ require community-team
-maintenance and a surface-bound attestation. Check health and per-check results
+**Community** even when their checks pass; ◆ requires community-team
+maintenance and ★ additionally requires an attestation matching the current
+surface. Check health and per-check results
 are shown on `/status/` and the fleet line. Bench-test verdicts are published on
 `/status/` as **operational** run results; the live-tested rating requires
 surface-bound evidence in the fleet store (the site repository's `evidence`
