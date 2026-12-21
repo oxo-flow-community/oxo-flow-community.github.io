@@ -76,7 +76,7 @@ def collect_state(runs_root: pathlib.Path, running: list[dict],
         "queue": queue,
         "disk_free_gb": disk_free,
         "load1": float(os.getloadavg()[0]),
-        "tests": collect_tests(runs_root, parked),
+        "tests": collect_tests(runs_root, parked, running=running_names),
     }
 
 
@@ -92,11 +92,11 @@ def _last_run(log_path: pathlib.Path) -> str:
     return "\n".join(buf)
 
 
-def _repo_test(log_path: pathlib.Path) -> dict | None:
+def _repo_test(log_path: pathlib.Path, running: bool = False) -> dict | None:
     window = _last_run(log_path)
     if not window:
         return None
-    verdict, exit_code, at = "fail", None, ""
+    verdict, exit_code, at = ("running" if running else "fail"), None, ""
     for line in window.splitlines():
         if "run end: exit=" in line:
             parts = line.split()
@@ -141,11 +141,13 @@ def repo_test(log_path: pathlib.Path) -> dict | None:
     return _repo_test(log_path)
 
 
-def collect_tests(runs_root: pathlib.Path, parked: set[str]) -> dict:
+def collect_tests(runs_root: pathlib.Path, parked: set[str],
+                  running: set[str] | None = None) -> dict:
     """Per-repo live-test status for the public heartbeat: verdict, when,
     and the engine's own root cause for the latest failure."""
     runs_root = pathlib.Path(runs_root)
     repos_root = runs_root / "repos"
+    active = running or set()
     tests: dict = {}
     if not repos_root.is_dir():
         return tests
@@ -153,7 +155,8 @@ def collect_tests(runs_root: pathlib.Path, parked: set[str]) -> dict:
         if not repo_dir.is_dir():
             continue
         repo = repo_dir.name
-        entry = _repo_test(runs_root / "logs" / f"{repo}.log")
+        entry = _repo_test(runs_root / "logs" / f"{repo}.log",
+                           running=repo in active)
         if entry is None:
             entry = {"verdict": "never_run"}
         if repo in parked:

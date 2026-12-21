@@ -35,6 +35,10 @@ PASS_LOG = (
     "=== 2026-12-11T05:40:00Z run start: main.oxoflow -j 4 ===\n"
     "=== 2026-12-11T05:42:00Z run end: exit=0 ===\n"
 )
+RUNNING_LOG = (
+    "=== 2026-12-11T05:40:00Z run start: main.oxoflow -j 4 ===\n"
+    "Cluster: submitting up to 45 jobs to slurm\n"
+)
 # A required rule fails, then the engine cancels its dependants (SIGTERM).
 # The cancelled rules log rule_failed last; the heartbeat must name the
 # required rule, not a victim.
@@ -63,10 +67,12 @@ def test_collect_tests_reports_verdicts_and_causes(tmp_path):
     (runs / "repos" / "broken").mkdir(parents=True)
     (runs / "repos" / "parked_repo").mkdir(parents=True)
     (runs / "repos" / "fresh").mkdir(parents=True)
+    (runs / "repos" / "active").mkdir(parents=True)
     (runs / "logs").mkdir()
     (runs / "logs" / "passing.log").write_text(PASS_LOG)
     (runs / "logs" / "broken.log").write_text(FAIL_LOG)
-    tests = collect_tests(runs, parked={"parked_repo"})
+    (runs / "logs" / "active.log").write_text(RUNNING_LOG)
+    tests = collect_tests(runs, parked={"parked_repo"}, running={"active"})
     assert tests["passing"]["verdict"] == "pass"
     assert tests["passing"]["at"].startswith("2026-12-11T05:42:00Z")
     broken = tests["broken"]
@@ -76,6 +82,11 @@ def test_collect_tests_reports_verdicts_and_causes(tmp_path):
     assert "Process exited with code 1" in broken["root_cause"]
     assert tests["parked_repo"]["verdict"] == "parked"
     assert tests["fresh"]["verdict"] == "never_run"
+    assert tests["active"]["verdict"] == "running"
+    assert "exit" not in tests["active"]
+    # A log whose run ended without a recorded verdict (killed/stalled) stays
+    # fail when no live lane claims the repo.
+    assert collect_tests(runs, parked=set())["active"]["verdict"] == "fail"
     heartbeat = build_heartbeat(
         now="2026-12-11T06:04:00Z", host="h", engine="0.35.0", state="online",
         lanes=[], queue=[], disk_free_gb=1, load1=0.0, tests=tests,

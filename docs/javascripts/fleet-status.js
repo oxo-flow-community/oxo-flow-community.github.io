@@ -124,8 +124,11 @@
         const values = Object.values(tests);
         const pass = values.filter(
           (test) => test && test.verdict === "pass").length;
+        const running = values.filter(
+          (test) => test && test.verdict === "running").length;
         el.innerHTML = `Bench test runs: <strong>${pass}/${values.length}</strong>` +
-          ' pass — operational verdicts, not the live-tested rating. ' +
+          ` pass${running ? ` (${running} running)` : ""}` +
+          ' — operational verdicts, not the live-tested rating. ' +
           '<a href="/status/">Status</a>';
         el.hidden = false;
       })

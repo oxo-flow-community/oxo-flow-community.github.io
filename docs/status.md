@@ -43,7 +43,7 @@ covered — fixture/profile overrides and branches the live run did not exercise
 — is recorded in each pipeline entry's **Live-test profile** on its catalog
 page. `fail` rows carry the failing
 rule and the engine's own root cause — the same signal the triage loop
-consumes. Raw snapshot:
+consumes; `running` marks an in-flight lane without a verdict yet. Raw snapshot:
 <a href="https://raw.githubusercontent.com/oxo-flow-community/oxo-flow-community.github.io/bench/bench.json">bench/bench.json</a>.
 
 <div id="ox-bench-tests" aria-live="polite">
