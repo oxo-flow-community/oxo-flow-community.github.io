@@ -159,14 +159,17 @@
 
   /* Live-test table: one row per catalog repo, from the heartbeat's tests
      section (published every 5 min on the bench branch). */
-  const TEST_ORDER = { fail: 0, parked: 1, never_run: 2, pass: 3 };
+  const TEST_ORDER = { fail: 0, running: 1, parked: 2, never_run: 3, pass: 4 };
   const TEST_BADGE = {
     pass: "ox-status-health--ok",
     fail: "ox-status-health--bad",
+    running: "ox-status-health--warn",
     parked: "ox-status-health--warn",
     never_run: "ox-status-health--warn",
   };
-  const TEST_GLYPH = { pass: "✔", fail: "✘", parked: "⏸", never_run: "…" };
+  const TEST_GLYPH = {
+    pass: "✔", fail: "✘", running: "↻", parked: "⏸", never_run: "…",
+  };
 
   function renderTests(bench) {
     const testsMount = document.getElementById("ox-bench-tests");
@@ -210,6 +213,7 @@
       "</tbody></table></div>" +
       `<p class="ox-status-hint">` +
       `${count("pass")} pass · ${count("fail")} fail · ` +
+      `${count("running")} running · ` +
       `${count("parked")} parked · ${count("never_run")} never run · ` +
       `published ${(bench.heartbeat_at || "unknown")} (every 5 min)</p>`;
   }

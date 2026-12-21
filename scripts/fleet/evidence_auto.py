@@ -101,8 +101,10 @@ def last_run_info(log_path: pathlib.Path) -> dict | None:
     """Verdict/exit plus start time of the last-run window.
 
     Verdict and exit come from bench.repo_test so the automation reads the
-    log exactly as the heartbeat does; the timestamp is parsed from the
-    window's `=== <ISO> run start:` line to anchor report selection.
+    log like the heartbeat; the heartbeat's collect_tests additionally
+    overlays a live lane as `running` (both skip in-flight runs here). The
+    timestamp is parsed from the window's `=== <ISO> run start:` line to
+    anchor report selection.
     """
     log_path = pathlib.Path(log_path)
     entry = repo_test(log_path)

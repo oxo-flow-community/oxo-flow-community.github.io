@@ -22,19 +22,27 @@ from scripts.fleet.publish import publish_status_tree  # noqa: E402
 
 
 def _running_lanes(runs_root: pathlib.Path) -> list[dict]:
-    proc = subprocess.run(["pgrep", "-af", "wf-run.sh"],
-                          capture_output=True, text=True)
+    # Count both the lane launcher and the lock holder: a killed wf-run.sh
+    # leaves its flock child running the engine in the repo (same rule as
+    # autolaunch.sh running_repos). Dedupe by repo so a normal lane with both
+    # processes appears once.
+    patterns = ("bash .*wf-run.sh", "flock --close .*oxo-run")
     lanes = []
-    for line in proc.stdout.splitlines():
-        pid, _, _ = line.partition(" ")
-        try:
-            cwd = os.readlink(f"/proc/{pid}/cwd")
-        except OSError:
-            continue
-        repo = lane_repo(cwd, runs_root)
-        if repo is None:
-            continue
-        lanes.append({"repo": repo, "pid": pid})
+    seen: set[str] = set()
+    for pattern in patterns:
+        proc = subprocess.run(["pgrep", "-af", pattern],
+                              capture_output=True, text=True)
+        for line in proc.stdout.splitlines():
+            pid, _, _ = line.partition(" ")
+            try:
+                cwd = os.readlink(f"/proc/{pid}/cwd")
+            except OSError:
+                continue
+            repo = lane_repo(cwd, runs_root)
+            if repo is None or repo in seen:
+                continue
+            lanes.append({"repo": repo, "pid": pid})
+            seen.add(repo)
     return lanes
 
 
