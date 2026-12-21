@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "bgcflow Report",
-  "generated_at": "2026-12-20T07:06:41.100743456Z",
+  "generated_at": "2026-12-21T06:01:47.530086486Z",
   "workflow_name": "bgcflow",
   "workflow_version": "1.1.2",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "118.0s",
+            "value": "109.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,25 +49,25 @@
           [
             "antismash_genomes_S1",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "antismash_genomes_S2",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "antismash_overview_gather",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "antismash_overview_genomes_S1",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -85,25 +85,25 @@
           [
             "bgc_count_genomes_S1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bgc_count_genomes_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "copy_antismash_genomes_S1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "copy_antismash_genomes_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -115,7 +115,7 @@
           [
             "copy_custom_fasta_genomes_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -127,7 +127,7 @@
           [
             "copy_mibig_table",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -139,7 +139,7 @@
           [
             "downstream_bgc_prep",
             "success",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -151,43 +151,43 @@
           [
             "extract_meta_prokka_genomes_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "fix_gtdb_taxonomy",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "format_gbk_genomes_S1",
             "success",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
             "format_gbk_genomes_S2",
             "success",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
             "get_mibig_table",
             "success",
-            "12.0s",
+            "10.0s",
             "0"
           ],
           [
             "gtdb_prep_genomes_S1",
             "success",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
             "gtdb_prep_genomes_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -199,7 +199,7 @@
           [
             "prokka_genomes_S2",
             "success",
-            "8.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -227,30 +227,30 @@
         "rows": [
           [
             "antismash_genomes_S1",
-            "5.00s",
-            "3MB",
+            "6.00s",
+            "1MB",
             "4.0s",
             "0"
           ],
           [
             "antismash_genomes_S2",
-            "5.00s",
-            "1MB",
+            "6.00s",
+            "3MB",
             "4.0s",
             "0"
           ],
           [
             "antismash_overview_gather",
-            "5.00s",
+            "4.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "antismash_overview_genomes_S1",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -264,33 +264,33 @@
             "antismash_summary",
             "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "bgc_count_genomes_S1",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "bgc_count_genomes_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "copy_antismash_genomes_S1",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "copy_antismash_genomes_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -304,7 +304,7 @@
           ],
           [
             "copy_custom_fasta_genomes_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -313,14 +313,14 @@
             "copy_log_changes",
             "4.00s",
             "1MB",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
             "copy_mibig_table",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -332,9 +332,9 @@
           ],
           [
             "downstream_bgc_prep",
-            "5.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -346,51 +346,51 @@
           ],
           [
             "extract_meta_prokka_genomes_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "fix_gtdb_taxonomy",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "format_gbk_genomes_S1",
-            "3.00s",
-            "1MB",
-            "2.0s",
-            "0"
-          ],
-          [
-            "format_gbk_genomes_S2",
-            "3.00s",
-            "1MB",
-            "2.0s",
-            "0"
-          ],
-          [
-            "get_mibig_table",
-            "12.00s",
-            "1MB",
-            "6.0s",
-            "0"
-          ],
-          [
-            "gtdb_prep_genomes_S1",
             "5.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
-            "gtdb_prep_genomes_S2",
-            "4.00s",
+            "format_gbk_genomes_S2",
+            "5.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
+            "0"
+          ],
+          [
+            "get_mibig_table",
+            "10.00s",
+            "1MB",
+            "6.0s",
+            "0"
+          ],
+          [
+            "gtdb_prep_genomes_S1",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "gtdb_prep_genomes_S2",
+            "3.00s",
+            "1MB",
+            "2.0s",
             "0"
           ],
           [
@@ -402,9 +402,9 @@
           ],
           [
             "prokka_genomes_S2",
-            "8.00s",
+            "7.00s",
             "3MB",
-            "8.0s",
+            "7.0s",
             "0"
           ]
         ]
@@ -1055,73 +1055,73 @@
                 "antismash_genomes_S1",
                 "data/interim/processed-genbank/S1.gbk",
                 "8.2 KiB",
-                "2026-12-20T07:02:39Z"
+                "2026-12-21T06:00:45Z"
               ],
               [
                 "antismash_genomes_S2",
                 "data/interim/processed-genbank/S2.gbk",
                 "6.9 KiB",
-                "2026-12-20T07:03:09Z"
+                "2026-12-21T06:00:45Z"
               ],
               [
                 "antismash_overview_gather",
                 "data/interim/antismash/7.1.0/S1_bgc_overview.json",
                 "2 B",
-                "2026-12-20T07:03:38Z"
+                "2026-12-21T06:01:09Z"
               ],
               [
                 "antismash_overview_gather",
                 "data/interim/antismash/7.1.0/S2_bgc_overview.json",
                 "2 B",
-                "2026-12-20T07:04:10Z"
+                "2026-12-21T06:01:09Z"
               ],
               [
                 "antismash_overview_genomes_S1",
                 "data/interim/antismash/7.1.0/S1/S1.json",
                 "8.5 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_overview_genomes_S2",
                 "data/interim/antismash/7.1.0/S2/S2.json",
                 "7.5 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/interim/antismash/7.1.0/S1_bgc_counts.json",
                 "36 B",
-                "2026-12-20T07:04:10Z"
+                "2026-12-21T06:01:11Z"
               ],
               [
                 "antismash_summary",
                 "data/interim/antismash/7.1.0/S2_bgc_counts.json",
                 "36 B",
-                "2026-12-20T07:04:40Z"
+                "2026-12-21T06:01:11Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S1/S1.gbk",
                 "8.3 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S1/S1.json",
                 "8.5 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S1/S1.zip",
                 "189.7 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S1/css",
                 "34 B",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
@@ -1133,49 +1133,49 @@
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S1/index.html",
                 "3.9 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S1/js",
                 "92 B",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S1/regions.js",
                 "183 B",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S1/svg",
                 "10 B",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S2/S2.gbk",
                 "7.1 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S2/S2.json",
                 "7.5 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S2/S2.zip",
                 "189.4 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S2/css",
                 "34 B",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
@@ -1187,91 +1187,91 @@
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S2/index.html",
                 "3.9 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S2/js",
                 "92 B",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S2/regions.js",
                 "186 B",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/antismash/7.1.0/S2/svg",
                 "10 B",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/log_changes/7.1.0/S1-change_log.json",
-                "284 B",
-                "2026-12-20T07:05:40Z"
+                "285 B",
+                "2026-12-21T06:01:25Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/log_changes/7.1.0/S2-change_log.json",
-                "290 B",
-                "2026-12-20T07:05:40Z"
+                "291 B",
+                "2026-12-21T06:01:25Z"
               ],
               [
                 "antismash_summary",
                 "data/processed/genomes/tables/df_regions_antismash_7.1.0.csv",
                 "7 B",
-                "2026-12-20T07:05:40Z"
+                "2026-12-21T06:01:25Z"
               ],
               [
                 "bgc_count_genomes_S1",
                 "data/interim/antismash/7.1.0/S1/S1.gbk",
                 "8.3 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "bgc_count_genomes_S2",
                 "data/interim/antismash/7.1.0/S2/S2.gbk",
                 "7.1 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "copy_antismash_genomes_S1",
                 "data/interim/antismash/7.1.0/S1/S1.gbk",
                 "8.3 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "copy_antismash_genomes_S1",
                 "data/interim/antismash/7.1.0/S1/S1.json",
                 "8.5 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "copy_antismash_genomes_S1",
                 "data/interim/antismash/7.1.0/S1/S1.zip",
                 "189.7 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "copy_antismash_genomes_S2",
                 "data/interim/antismash/7.1.0/S2/S2.gbk",
                 "7.1 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "copy_antismash_genomes_S2",
                 "data/interim/antismash/7.1.0/S2/S2.json",
                 "7.5 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "copy_antismash_genomes_S2",
                 "data/interim/antismash/7.1.0/S2/S2.zip",
                 "189.4 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "copy_custom_fasta_genomes_S1",
@@ -1288,140 +1288,140 @@
               [
                 "copy_log_changes",
                 "data/interim/bgcs/genomes/7.1.0/S1/S1-change_log.json",
-                "284 B",
-                "2026-12-20T07:05:10Z"
+                "285 B",
+                "2026-12-21T06:01:10Z"
               ],
               [
                 "copy_log_changes",
                 "data/interim/bgcs/genomes/7.1.0/S1/S1.gbk",
                 "8.3 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "copy_log_changes",
                 "data/interim/bgcs/genomes/7.1.0/S2/S2-change_log.json",
-                "290 B",
-                "2026-12-20T07:05:10Z"
+                "291 B",
+                "2026-12-21T06:01:10Z"
               ],
               [
                 "copy_log_changes",
                 "data/interim/bgcs/genomes/7.1.0/S2/S2.gbk",
                 "7.1 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "copy_log_changes",
                 "data/interim/bgcs/genomes/7.1.0/input_list.txt",
                 "78 B",
-                "2026-12-20T07:05:10Z"
+                "2026-12-21T06:01:10Z"
               ],
               [
                 "copy_mibig_table",
                 "resources/mibig/df_mibig_bgcs.csv",
                 "360.8 KiB",
-                "2026-12-20T07:00:48Z"
+                "2026-12-21T06:00:14Z"
               ],
               [
                 "csv_to_parquet",
                 "data/processed/genomes/tables/df_antismash_7.1.0_summary.csv",
                 "201 B",
-                "2026-12-20T07:06:09Z"
+                "2026-12-21T06:01:35Z"
               ],
               [
                 "csv_to_parquet",
                 "data/processed/genomes/tables/df_gtdb_meta.csv",
                 "357 B",
-                "2026-12-20T07:02:09Z"
+                "2026-12-21T06:00:17Z"
               ],
               [
                 "csv_to_parquet",
                 "data/processed/genomes/tables/df_mibig_bgcs.csv",
                 "360.8 KiB",
-                "2026-12-20T07:01:40Z"
+                "2026-12-21T06:00:22Z"
               ],
               [
                 "downstream_bgc_prep",
                 "data/interim/antismash/7.1.0/S1/S1.gbk",
                 "8.3 KiB",
-                "2026-12-20T07:03:11Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "downstream_bgc_prep",
                 "data/interim/antismash/7.1.0/S2/S2.gbk",
                 "7.1 KiB",
-                "2026-12-20T07:03:40Z"
+                "2026-12-21T06:00:58Z"
               ],
               [
                 "extract_meta_prokka_genomes_S1",
                 "data/interim/fasta/S1.fna",
                 "4.0 KiB",
-                "2026-12-20T07:00:09Z"
+                "2026-12-21T06:00:07Z"
               ],
               [
                 "extract_meta_prokka_genomes_S2",
                 "data/interim/fasta/S2.fna",
                 "4.0 KiB",
-                "2026-12-20T07:00:09Z"
+                "2026-12-21T06:00:07Z"
               ],
               [
                 "fix_gtdb_taxonomy",
                 "data/interim/gtdb/S1.json",
                 "364 B",
-                "2026-12-20T07:00:41Z"
+                "2026-12-21T06:00:07Z"
               ],
               [
                 "fix_gtdb_taxonomy",
                 "data/interim/gtdb/S2.json",
                 "364 B",
-                "2026-12-20T07:01:10Z"
+                "2026-12-21T06:00:07Z"
               ],
               [
                 "format_gbk_genomes_S1",
                 "data/interim/gtdb/S1.json",
                 "364 B",
-                "2026-12-20T07:00:41Z"
+                "2026-12-21T06:00:07Z"
               ],
               [
                 "format_gbk_genomes_S1",
                 "data/interim/prokka/S1/S1.gbk",
                 "7.9 KiB",
-                "2026-12-20T07:02:14Z"
+                "2026-12-21T06:00:33Z"
               ],
               [
                 "format_gbk_genomes_S2",
                 "data/interim/gtdb/S2.json",
                 "364 B",
-                "2026-12-20T07:01:10Z"
+                "2026-12-21T06:00:07Z"
               ],
               [
                 "format_gbk_genomes_S2",
                 "data/interim/prokka/S2/S2.gbk",
                 "6.7 KiB",
-                "2026-12-20T07:02:43Z"
+                "2026-12-21T06:00:33Z"
               ],
               [
                 "prokka_genomes_S1",
                 "data/interim/fasta/S1.fna",
                 "4.0 KiB",
-                "2026-12-20T07:00:09Z"
+                "2026-12-21T06:00:07Z"
               ],
               [
                 "prokka_genomes_S1",
                 "data/interim/prokka/S1/organism_info.txt",
                 "26 B",
-                "2026-12-20T07:01:10Z"
+                "2026-12-21T06:00:18Z"
               ],
               [
                 "prokka_genomes_S2",
                 "data/interim/fasta/S2.fna",
                 "4.0 KiB",
-                "2026-12-20T07:00:09Z"
+                "2026-12-21T06:00:07Z"
               ],
               [
                 "prokka_genomes_S2",
                 "data/interim/prokka/S2/organism_info.txt",
                 "24 B",
-                "2026-12-20T07:01:40Z"
+                "2026-12-21T06:00:18Z"
               ]
             ]
           },
@@ -1452,7 +1452,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Platform",
@@ -2119,7 +2119,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Workflow File",
@@ -2736,6 +2736,110 @@
           [
             "Env lock write_dependency_versions",
             "conda|sha256:65d6066f15863a99113aebbebf11ed2136b6b48e3d875c7082480e487c3df3ce"
+          ],
+          [
+            "Selected backend antismash_genomes_S1",
+            "conda"
+          ],
+          [
+            "Selected backend antismash_genomes_S2",
+            "conda"
+          ],
+          [
+            "Selected backend antismash_overview_gather",
+            "conda"
+          ],
+          [
+            "Selected backend antismash_overview_genomes_S1",
+            "conda"
+          ],
+          [
+            "Selected backend antismash_overview_genomes_S2",
+            "conda"
+          ],
+          [
+            "Selected backend antismash_summary",
+            "conda"
+          ],
+          [
+            "Selected backend bgc_count_genomes_S1",
+            "conda"
+          ],
+          [
+            "Selected backend bgc_count_genomes_S2",
+            "conda"
+          ],
+          [
+            "Selected backend copy_antismash_genomes_S1",
+            "conda"
+          ],
+          [
+            "Selected backend copy_antismash_genomes_S2",
+            "conda"
+          ],
+          [
+            "Selected backend copy_custom_fasta_genomes_S1",
+            "conda"
+          ],
+          [
+            "Selected backend copy_custom_fasta_genomes_S2",
+            "conda"
+          ],
+          [
+            "Selected backend copy_log_changes",
+            "conda"
+          ],
+          [
+            "Selected backend copy_mibig_table",
+            "conda"
+          ],
+          [
+            "Selected backend csv_to_parquet",
+            "conda"
+          ],
+          [
+            "Selected backend downstream_bgc_prep",
+            "conda"
+          ],
+          [
+            "Selected backend extract_meta_prokka_genomes_S1",
+            "conda"
+          ],
+          [
+            "Selected backend extract_meta_prokka_genomes_S2",
+            "conda"
+          ],
+          [
+            "Selected backend fix_gtdb_taxonomy",
+            "conda"
+          ],
+          [
+            "Selected backend format_gbk_genomes_S1",
+            "conda"
+          ],
+          [
+            "Selected backend format_gbk_genomes_S2",
+            "conda"
+          ],
+          [
+            "Selected backend get_mibig_table",
+            "conda"
+          ],
+          [
+            "Selected backend gtdb_prep_genomes_S1",
+            "conda"
+          ],
+          [
+            "Selected backend gtdb_prep_genomes_S2",
+            "conda"
+          ],
+          [
+            "Selected backend prokka_genomes_S1",
+            "conda"
+          ],
+          [
+            "Selected backend prokka_genomes_S2",
+            "conda"
           ]
         ]
       },
