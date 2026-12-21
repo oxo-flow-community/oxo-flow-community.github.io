@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-auto-sra-rnaseq-pipeline Report",
-  "generated_at": "2026-12-20T06:58:52.417230618Z",
+  "generated_at": "2026-12-21T05:56:37.776348871Z",
   "workflow_name": "oxo-flow-auto-sra-rnaseq-pipeline",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "2108.0s",
+            "value": "5404.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,55 +49,55 @@
           [
             "DGE_analysis",
             "success",
-            "12.0s",
+            "13.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Inf_1",
             "success",
-            "346.0s",
+            "875.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Inf_2",
             "success",
-            "364.0s",
+            "867.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Inf_3",
             "success",
-            "363.0s",
+            "867.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Uninf_1",
             "success",
-            "265.0s",
+            "866.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Uninf_2",
             "success",
-            "293.0s",
+            "867.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Uninf_3",
             "success",
-            "339.0s",
+            "867.0s",
             "0"
           ],
           [
             "bamtobw_cohort_HCT116_Inf_1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "bamtobw_cohort_HCT116_Inf_2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -127,19 +127,19 @@
           [
             "build_bam_index_cohort_HCT116_Inf_1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "build_bam_index_cohort_HCT116_Inf_2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "build_bam_index_cohort_HCT116_Inf_3",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -163,139 +163,139 @@
           [
             "combine_count",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "data_clean_pair_cohort_HCT116_Inf_1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "data_clean_pair_cohort_HCT116_Inf_2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "data_clean_pair_cohort_HCT116_Inf_3",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "data_clean_pair_cohort_HCT116_Uninf_1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "data_clean_pair_cohort_HCT116_Uninf_2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "data_clean_pair_cohort_HCT116_Uninf_3",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "get_sra",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Inf_1",
             "success",
-            "3.0s",
+            "7.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Inf_2",
             "success",
-            "3.0s",
+            "7.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Inf_3",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Uninf_1",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Uninf_2",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Uninf_3",
             "success",
-            "3.0s",
+            "7.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Inf_1",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Inf_2",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Inf_3",
             "success",
-            "3.0s",
+            "7.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Uninf_1",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Uninf_2",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Uninf_3",
             "success",
-            "3.0s",
+            "7.0s",
             "0"
           ],
           [
             "sra_dump_cohort_HCT116_Inf_1",
             "success",
-            "6.0s",
+            "8.0s",
             "0"
           ],
           [
             "sra_dump_cohort_HCT116_Inf_2",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "sra_dump_cohort_HCT116_Inf_3",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -313,7 +313,7 @@
           [
             "sra_dump_cohort_HCT116_Uninf_3",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ]
         ]
@@ -335,63 +335,63 @@
         "rows": [
           [
             "DGE_analysis",
-            "12.00s",
+            "13.00s",
             "1MB",
-            "11.0s",
+            "10.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Inf_1",
-            "346.00s",
-            "2292MB",
-            "377.0s",
+            "875.00s",
+            "2293MB",
+            "379.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Inf_2",
-            "364.00s",
-            "2290MB",
-            "402.0s",
+            "867.00s",
+            "2291MB",
+            "403.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Inf_3",
-            "363.00s",
-            "2290MB",
-            "429.0s",
+            "867.00s",
+            "2291MB",
+            "430.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Uninf_1",
-            "265.00s",
+            "866.00s",
             "2292MB",
             "264.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Uninf_2",
-            "293.00s",
+            "867.00s",
             "2291MB",
             "291.0s",
             "0"
           ],
           [
             "align_and_count_cohort_HCT116_Uninf_3",
-            "339.00s",
-            "2294MB",
+            "867.00s",
+            "2296MB",
             "488.0s",
             "0"
           ],
           [
             "bamtobw_cohort_HCT116_Inf_1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "bamtobw_cohort_HCT116_Inf_2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "4.0s",
             "0"
@@ -421,27 +421,27 @@
             "bamtobw_cohort_HCT116_Uninf_3",
             "3.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "build_bam_index_cohort_HCT116_Inf_1",
-            "2.00s",
-            "3MB",
+            "3.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "build_bam_index_cohort_HCT116_Inf_2",
-            "2.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "build_bam_index_cohort_HCT116_Inf_3",
-            "2.00s",
-            "3MB",
+            "3.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -468,163 +468,163 @@
           ],
           [
             "combine_count",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "data_clean_pair_cohort_HCT116_Inf_1",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "data_clean_pair_cohort_HCT116_Inf_2",
-            "3.00s",
-            "1MB",
-            "4.0s",
-            "0"
-          ],
-          [
-            "data_clean_pair_cohort_HCT116_Inf_3",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "data_clean_pair_cohort_HCT116_Uninf_1",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "data_clean_pair_cohort_HCT116_Uninf_2",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "data_clean_pair_cohort_HCT116_Uninf_3",
-            "3.00s",
-            "1MB",
-            "4.0s",
-            "0"
-          ],
-          [
-            "get_sra",
             "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
-            "merge_R1_data_cohort_HCT116_Inf_1",
+            "data_clean_pair_cohort_HCT116_Inf_2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_3",
+            "4.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_3",
+            "4.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "get_sra",
             "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_1",
+            "7.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Inf_2",
-            "3.00s",
+            "7.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Inf_3",
-            "3.00s",
+            "6.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Uninf_1",
-            "3.00s",
+            "6.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Uninf_2",
-            "3.00s",
+            "6.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R1_data_cohort_HCT116_Uninf_3",
-            "3.00s",
+            "7.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Inf_1",
-            "3.00s",
+            "6.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Inf_2",
-            "3.00s",
+            "6.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Inf_3",
-            "3.00s",
+            "7.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Uninf_1",
-            "3.00s",
+            "6.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Uninf_2",
-            "3.00s",
+            "6.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "merge_R2_data_cohort_HCT116_Uninf_3",
-            "3.00s",
+            "7.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "sra_dump_cohort_HCT116_Inf_1",
-            "6.00s",
+            "8.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "sra_dump_cohort_HCT116_Inf_2",
-            "5.00s",
+            "7.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "sra_dump_cohort_HCT116_Inf_3",
-            "6.00s",
+            "7.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -643,9 +643,9 @@
           ],
           [
             "sra_dump_cohort_HCT116_Uninf_3",
-            "6.00s",
+            "7.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ]
         ]
@@ -930,259 +930,259 @@
                 "DGE_analysis",
                 "03_merged_counts/HCT116_tiny.tsv",
                 "14.5 KiB",
-                "2026-12-20T06:55:09Z"
+                "2026-12-21T05:56:05Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Inf_1",
                 "01_clean_data/HCT116_Inf_1_R1.fq",
                 "26.1 MiB",
-                "2026-12-20T06:14:39Z"
+                "2026-12-21T05:41:07Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Inf_1",
                 "01_clean_data/HCT116_Inf_1_R2.fq",
                 "26.1 MiB",
-                "2026-12-20T06:14:39Z"
+                "2026-12-21T05:41:07Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Inf_2",
                 "01_clean_data/HCT116_Inf_2_R1.fq",
                 "26.5 MiB",
-                "2026-12-20T06:15:39Z"
+                "2026-12-21T05:41:10Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Inf_2",
                 "01_clean_data/HCT116_Inf_2_R2.fq",
                 "26.5 MiB",
-                "2026-12-20T06:15:39Z"
+                "2026-12-21T05:41:10Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Inf_3",
                 "01_clean_data/HCT116_Inf_3_R1.fq",
                 "28.4 MiB",
-                "2026-12-20T06:15:09Z"
+                "2026-12-21T05:41:10Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Inf_3",
                 "01_clean_data/HCT116_Inf_3_R2.fq",
                 "28.4 MiB",
-                "2026-12-20T06:15:09Z"
+                "2026-12-21T05:41:10Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Uninf_1",
                 "01_clean_data/HCT116_Uninf_1_R1.fq",
                 "19.2 MiB",
-                "2026-12-20T06:17:09Z"
+                "2026-12-21T05:41:09Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Uninf_1",
                 "01_clean_data/HCT116_Uninf_1_R2.fq",
                 "19.2 MiB",
-                "2026-12-20T06:17:09Z"
+                "2026-12-21T05:41:09Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Uninf_2",
                 "01_clean_data/HCT116_Uninf_2_R1.fq",
                 "20.1 MiB",
-                "2026-12-20T06:16:39Z"
+                "2026-12-21T05:41:10Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Uninf_2",
                 "01_clean_data/HCT116_Uninf_2_R2.fq",
                 "20.1 MiB",
-                "2026-12-20T06:16:39Z"
+                "2026-12-21T05:41:10Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Uninf_3",
                 "01_clean_data/HCT116_Uninf_3_R1.fq",
                 "34.6 MiB",
-                "2026-12-20T06:16:09Z"
+                "2026-12-21T05:41:10Z"
               ],
               [
                 "align_and_count_cohort_HCT116_Uninf_3",
                 "01_clean_data/HCT116_Uninf_3_R2.fq",
                 "34.6 MiB",
-                "2026-12-20T06:16:09Z"
+                "2026-12-21T05:41:10Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Inf_1",
                 "02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam",
                 "487.7 KiB",
-                "2026-12-20T06:23:22Z"
+                "2026-12-21T05:47:03Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Inf_1",
                 "02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam.bai",
                 "23.3 KiB",
-                "2026-12-20T06:52:08Z"
+                "2026-12-21T05:56:03Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Inf_2",
                 "02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam",
                 "240.6 KiB",
-                "2026-12-20T06:36:09Z"
+                "2026-12-21T05:47:28Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Inf_2",
                 "02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam.bai",
                 "23.4 KiB",
-                "2026-12-20T06:53:08Z"
+                "2026-12-21T05:56:03Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Inf_3",
                 "02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam",
                 "221.0 KiB",
-                "2026-12-20T06:29:39Z"
+                "2026-12-21T05:47:27Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Inf_3",
                 "02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam.bai",
                 "24.9 KiB",
-                "2026-12-20T06:52:38Z"
+                "2026-12-21T05:56:03Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Uninf_1",
                 "02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam",
                 "447.8 KiB",
-                "2026-12-20T06:52:01Z"
+                "2026-12-21T05:45:49Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Uninf_1",
                 "02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam.bai",
                 "26.0 KiB",
-                "2026-12-20T06:54:38Z"
+                "2026-12-21T05:56:03Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Uninf_2",
                 "02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam",
                 "337.4 KiB",
-                "2026-12-20T06:47:28Z"
+                "2026-12-21T05:46:16Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Uninf_2",
                 "02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam.bai",
                 "22.8 KiB",
-                "2026-12-20T06:54:08Z"
+                "2026-12-21T05:56:03Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Uninf_3",
                 "02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam",
                 "606.3 KiB",
-                "2026-12-20T06:42:15Z"
+                "2026-12-21T05:47:02Z"
               ],
               [
                 "bamtobw_cohort_HCT116_Uninf_3",
                 "02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam.bai",
                 "26.4 KiB",
-                "2026-12-20T06:53:38Z"
+                "2026-12-21T05:56:03Z"
               ],
               [
                 "build_bam_index_cohort_HCT116_Inf_1",
                 "02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam",
                 "487.7 KiB",
-                "2026-12-20T06:23:22Z"
+                "2026-12-21T05:47:03Z"
               ],
               [
                 "build_bam_index_cohort_HCT116_Inf_2",
                 "02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam",
                 "240.6 KiB",
-                "2026-12-20T06:36:09Z"
+                "2026-12-21T05:47:28Z"
               ],
               [
                 "build_bam_index_cohort_HCT116_Inf_3",
                 "02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam",
                 "221.0 KiB",
-                "2026-12-20T06:29:39Z"
+                "2026-12-21T05:47:27Z"
               ],
               [
                 "build_bam_index_cohort_HCT116_Uninf_1",
                 "02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam",
                 "447.8 KiB",
-                "2026-12-20T06:52:01Z"
+                "2026-12-21T05:45:49Z"
               ],
               [
                 "build_bam_index_cohort_HCT116_Uninf_2",
                 "02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam",
                 "337.4 KiB",
-                "2026-12-20T06:47:28Z"
+                "2026-12-21T05:46:16Z"
               ],
               [
                 "build_bam_index_cohort_HCT116_Uninf_3",
                 "02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam",
                 "606.3 KiB",
-                "2026-12-20T06:42:15Z"
+                "2026-12-21T05:47:02Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Inf_1",
                 "00_raw_data/HCT116_Inf_1_R1.fq",
                 "26.7 MiB",
-                "2026-12-20T06:08:39Z"
+                "2026-12-21T05:40:53Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Inf_1",
                 "00_raw_data/HCT116_Inf_1_R2.fq",
                 "26.7 MiB",
-                "2026-12-20T06:11:39Z"
+                "2026-12-21T05:40:53Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Inf_2",
                 "00_raw_data/HCT116_Inf_2_R1.fq",
                 "27.2 MiB",
-                "2026-12-20T06:09:39Z"
+                "2026-12-21T05:40:53Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Inf_2",
                 "00_raw_data/HCT116_Inf_2_R2.fq",
                 "27.2 MiB",
-                "2026-12-20T06:12:39Z"
+                "2026-12-21T05:40:53Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Inf_3",
                 "00_raw_data/HCT116_Inf_3_R1.fq",
                 "29.1 MiB",
-                "2026-12-20T06:09:09Z"
+                "2026-12-21T05:40:53Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Inf_3",
                 "00_raw_data/HCT116_Inf_3_R2.fq",
                 "29.1 MiB",
-                "2026-12-20T06:12:09Z"
+                "2026-12-21T05:40:53Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Uninf_1",
                 "00_raw_data/HCT116_Uninf_1_R1.fq",
                 "19.9 MiB",
-                "2026-12-20T06:11:09Z"
+                "2026-12-21T05:40:52Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Uninf_1",
                 "00_raw_data/HCT116_Uninf_1_R2.fq",
                 "19.9 MiB",
-                "2026-12-20T06:14:09Z"
+                "2026-12-21T05:40:52Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Uninf_2",
                 "00_raw_data/HCT116_Uninf_2_R1.fq",
                 "20.9 MiB",
-                "2026-12-20T06:10:39Z"
+                "2026-12-21T05:40:52Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Uninf_2",
                 "00_raw_data/HCT116_Uninf_2_R2.fq",
                 "20.9 MiB",
-                "2026-12-20T06:13:39Z"
+                "2026-12-21T05:40:52Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Uninf_3",
                 "00_raw_data/HCT116_Uninf_3_R1.fq",
                 "35.6 MiB",
-                "2026-12-20T06:10:09Z"
+                "2026-12-21T05:40:53Z"
               ],
               [
                 "data_clean_pair_cohort_HCT116_Uninf_3",
                 "00_raw_data/HCT116_Uninf_3_R2.fq",
                 "35.6 MiB",
-                "2026-12-20T06:13:09Z"
+                "2026-12-21T05:40:53Z"
               ],
               [
                 "get_sra",
@@ -1327,7 +1327,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Platform",
@@ -1645,7 +1645,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Workflow File",
@@ -1842,6 +1842,186 @@
           [
             "Env lock sra_dump_cohort_HCT116_Uninf_3",
             "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Selected backend DGE_analysis",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend combine_count",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend get_sra",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Uninf_3",
+            "conda"
           ]
         ]
       },
