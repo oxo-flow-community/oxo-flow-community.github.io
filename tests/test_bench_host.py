@@ -68,6 +68,37 @@ def test_publisher_defaults_without_bench_home(monkeypatch):
     assert mod.default_runs_root().endswith(os.sep + "oxo-bench" + os.sep + "runs")
 
 
+def test_publisher_running_lanes_counts_orphaned_flock(tmp_path, monkeypatch):
+    mod = _publisher_module()
+    runs = tmp_path / "runs"
+    orphan = runs / "repos" / "oxo-flow-orphan"
+    orphan.mkdir(parents=True)
+    calls = []
+
+    class Result:
+        def __init__(self, stdout):
+            self.stdout = stdout
+
+    def fake_run(cmd, **kwargs):
+        calls.append(cmd)
+        if "flock" in " ".join(cmd):
+            return Result("321 flock --close /x/oxo-run.lock bash -c x\n")
+        return Result("")
+
+    monkeypatch.setattr(mod.subprocess, "run", fake_run)
+
+    def fake_readlink(path):
+        if path == "/proc/321/cwd":
+            return str(orphan)
+        raise OSError(path)
+
+    monkeypatch.setattr(mod.os, "readlink", fake_readlink)
+    lanes = mod._running_lanes(runs)
+    assert lanes == [{"repo": "oxo-flow-orphan", "pid": "321"}]
+    assert any("flock" in " ".join(call) for call in calls)
+    assert any("wf-run.sh" in " ".join(call) for call in calls)
+
+
 def test_bootstrap_dry_run_writes_nothing(tmp_path):
     bench_home = tmp_path / "bench"
     env = dict(os.environ, BENCH_HOME=str(bench_home))

@@ -68,11 +68,14 @@ def test_collect_tests_reports_verdicts_and_causes(tmp_path):
     (runs / "repos" / "parked_repo").mkdir(parents=True)
     (runs / "repos" / "fresh").mkdir(parents=True)
     (runs / "repos" / "active").mkdir(parents=True)
+    (runs / "repos" / "active_nolog").mkdir(parents=True)
     (runs / "logs").mkdir()
     (runs / "logs" / "passing.log").write_text(PASS_LOG)
     (runs / "logs" / "broken.log").write_text(FAIL_LOG)
     (runs / "logs" / "active.log").write_text(RUNNING_LOG)
-    tests = collect_tests(runs, parked={"parked_repo"}, running={"active"})
+    tests = collect_tests(runs, parked={"parked_repo"},
+                          running={"active", "passing", "broken",
+                                   "active_nolog"})
     assert tests["passing"]["verdict"] == "pass"
     assert tests["passing"]["at"].startswith("2026-12-11T05:42:00Z")
     broken = tests["broken"]
@@ -84,6 +87,7 @@ def test_collect_tests_reports_verdicts_and_causes(tmp_path):
     assert tests["fresh"]["verdict"] == "never_run"
     assert tests["active"]["verdict"] == "running"
     assert "exit" not in tests["active"]
+    assert tests["active_nolog"]["verdict"] == "running"
     # A log whose run ended without a recorded verdict (killed/stalled) stays
     # fail when no live lane claims the repo.
     assert collect_tests(runs, parked=set())["active"]["verdict"] == "fail"
@@ -109,6 +113,7 @@ def test_collect_state_reads_logs_and_parked(tmp_path):
     assert state["lanes"][0]["rule"] == "quantification::salmon_quant"
     assert state["queue"] == ["r3"]
     assert state["disk_free_gb"] >= 0
+    assert state["tests"]["r1"]["verdict"] == "running"
 
 
 def test_lane_repo_selects_only_repo_dirs(tmp_path):

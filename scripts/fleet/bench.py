@@ -158,7 +158,7 @@ def collect_tests(runs_root: pathlib.Path, parked: set[str],
         entry = _repo_test(runs_root / "logs" / f"{repo}.log",
                            running=repo in active)
         if entry is None:
-            entry = {"verdict": "never_run"}
+            entry = {"verdict": "running" if repo in active else "never_run"}
         if repo in parked:
             entry["verdict"] = "parked"
             entry["parked"] = True
