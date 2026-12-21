@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "fetchngs Report",
-  "generated_at": "2026-12-20T15:54:11.729077643Z",
+  "generated_at": "2026-12-21T08:49:36.615674668Z",
   "workflow_name": "fetchngs",
   "workflow_version": "2.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "321.0s",
+            "value": "756.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -55,13 +55,13 @@
           [
             "combine_mappings",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "combine_samplesheets",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -73,19 +73,19 @@
           [
             "pride_download_pride_PXD000001",
             "success",
-            "216.0s",
+            "134.0s",
             "0"
           ],
           [
             "pride_files_metadata_pride_PXD000001",
             "success",
-            "10.0s",
+            "8.0s",
             "0"
           ],
           [
             "sra_apply_ownership_sra_DRR028935",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -97,13 +97,13 @@
           [
             "sra_apply_ownership_sra_SRR9984183",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "sra_fastq_ftp_sra_DRR028935",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -115,7 +115,7 @@
           [
             "sra_fastq_ftp_sra_SRR9984183",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -139,37 +139,37 @@
           [
             "sra_ids_to_runinfo_sra_DRR028935",
             "success",
-            "9.0s",
+            "180.0s",
             "0"
           ],
           [
             "sra_ids_to_runinfo_sra_ERR1160846",
             "success",
-            "7.0s",
+            "176.0s",
             "0"
           ],
           [
             "sra_ids_to_runinfo_sra_SRR9984183",
             "success",
-            "7.0s",
+            "178.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_DRR028935",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_ERR1160846",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_SRR9984183",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -193,13 +193,13 @@
           [
             "sra_runinfo_to_ftp_sra_SRR9984183",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "sra_to_samplesheet_sra_DRR028935",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -211,7 +211,7 @@
           [
             "sra_to_samplesheet_sra_SRR9984183",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ]
         ]
@@ -240,16 +240,16 @@
           ],
           [
             "combine_mappings",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "combine_samplesheets",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -261,23 +261,23 @@
           ],
           [
             "pride_download_pride_PXD000001",
-            "216.00s",
-            "147MB",
+            "134.00s",
+            "145MB",
             "4.0s",
             "0"
           ],
           [
             "pride_files_metadata_pride_PXD000001",
-            "10.00s",
+            "8.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "sra_apply_ownership_sra_DRR028935",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -289,16 +289,16 @@
           ],
           [
             "sra_apply_ownership_sra_SRR9984183",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "sra_fastq_ftp_sra_DRR028935",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -310,7 +310,7 @@
           ],
           [
             "sra_fastq_ftp_sra_SRR9984183",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -332,50 +332,50 @@
           [
             "sra_fastq_sratools_fallback_sra_SRR9984183",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "sra_ids_to_runinfo_sra_DRR028935",
-            "9.00s",
-            "1MB",
+            "180.00s",
+            "117MB",
             "3.0s",
             "0"
           ],
           [
             "sra_ids_to_runinfo_sra_ERR1160846",
-            "7.00s",
-            "1MB",
+            "176.00s",
+            "118MB",
             "3.0s",
             "0"
           ],
           [
             "sra_ids_to_runinfo_sra_SRR9984183",
-            "7.00s",
-            "1MB",
+            "178.00s",
+            "118MB",
             "3.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_DRR028935",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_ERR1160846",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_SRR9984183",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -401,16 +401,16 @@
           ],
           [
             "sra_runinfo_to_ftp_sra_SRR9984183",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "sra_to_samplesheet_sra_DRR028935",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -422,9 +422,9 @@
           ],
           [
             "sra_to_samplesheet_sra_SRR9984183",
-            "3.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ]
         ]
@@ -677,157 +677,157 @@
                 "combine_mappings",
                 ".fetchngs/sra_ids.txt",
                 "32 B",
-                "2026-12-20T15:50:05Z"
+                "2026-12-21T08:45:05Z"
               ],
               [
                 "combine_samplesheets",
                 ".fetchngs/sra_ids.txt",
                 "32 B",
-                "2026-12-20T15:50:05Z"
+                "2026-12-21T08:45:05Z"
               ],
               [
                 "multiqc_mappings_config",
                 ".fetchngs/sra_ids.txt",
                 "32 B",
-                "2026-12-20T15:50:05Z"
+                "2026-12-21T08:45:05Z"
               ],
               [
                 "pride_download_pride_PXD000001",
                 "results/proteomics/metadata/PXD000001.files.json",
                 "10.1 KiB",
-                "2026-12-20T15:50:22Z"
+                "2026-12-21T08:45:20Z"
               ],
               [
                 "sra_apply_ownership_sra_DRR028935",
                 ".fetchngs/run_owner.tsv",
                 "91 B",
-                "2026-12-20T15:50:41Z"
+                "2026-12-21T08:48:31Z"
               ],
               [
                 "sra_apply_ownership_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_ftp.tsv",
                 "1.7 KiB",
-                "2026-12-20T15:50:32Z"
+                "2026-12-21T08:48:22Z"
               ],
               [
                 "sra_apply_ownership_sra_ERR1160846",
                 ".fetchngs/run_owner.tsv",
                 "91 B",
-                "2026-12-20T15:50:41Z"
+                "2026-12-21T08:48:31Z"
               ],
               [
                 "sra_apply_ownership_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_ftp.tsv",
                 "1.3 KiB",
-                "2026-12-20T15:50:32Z"
+                "2026-12-21T08:48:22Z"
               ],
               [
                 "sra_apply_ownership_sra_SRR9984183",
                 ".fetchngs/run_owner.tsv",
                 "91 B",
-                "2026-12-20T15:50:41Z"
+                "2026-12-21T08:48:31Z"
               ],
               [
                 "sra_apply_ownership_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_ftp.tsv",
                 "1.5 KiB",
-                "2026-12-20T15:50:31Z"
+                "2026-12-21T08:48:21Z"
               ],
               [
                 "sra_fastq_ftp_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
                 "1.7 KiB",
-                "2026-12-20T15:50:51Z"
+                "2026-12-21T08:48:43Z"
               ],
               [
                 "sra_fastq_ftp_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
                 "1.3 KiB",
-                "2026-12-20T15:50:52Z"
+                "2026-12-21T08:48:43Z"
               ],
               [
                 "sra_fastq_ftp_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
                 "1.5 KiB",
-                "2026-12-20T15:50:52Z"
+                "2026-12-21T08:48:42Z"
               ],
               [
                 "sra_fastq_sratools_fallback_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
                 "1.7 KiB",
-                "2026-12-20T15:50:51Z"
+                "2026-12-21T08:48:43Z"
               ],
               [
                 "sra_fastq_sratools_fallback_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
                 "1.3 KiB",
-                "2026-12-20T15:50:52Z"
+                "2026-12-21T08:48:43Z"
               ],
               [
                 "sra_fastq_sratools_fallback_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
                 "1.5 KiB",
-                "2026-12-20T15:50:52Z"
+                "2026-12-21T08:48:42Z"
               ],
               [
                 "sra_prefetch_fallback_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
                 "1.7 KiB",
-                "2026-12-20T15:50:51Z"
+                "2026-12-21T08:48:43Z"
               ],
               [
                 "sra_prefetch_fallback_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
                 "1.3 KiB",
-                "2026-12-20T15:50:52Z"
+                "2026-12-21T08:48:43Z"
               ],
               [
                 "sra_prefetch_fallback_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
                 "1.5 KiB",
-                "2026-12-20T15:50:52Z"
+                "2026-12-21T08:48:42Z"
               ],
               [
                 "sra_run_ownership",
                 ".fetchngs/sra_ids.txt",
                 "32 B",
-                "2026-12-20T15:50:05Z"
+                "2026-12-21T08:45:05Z"
               ],
               [
                 "sra_runinfo_to_ftp_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo.tsv",
                 "1.4 KiB",
-                "2026-12-20T15:50:21Z"
+                "2026-12-21T08:48:12Z"
               ],
               [
                 "sra_runinfo_to_ftp_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo.tsv",
                 "1.2 KiB",
-                "2026-12-20T15:50:20Z"
+                "2026-12-21T08:48:09Z"
               ],
               [
                 "sra_runinfo_to_ftp_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo.tsv",
                 "1.3 KiB",
-                "2026-12-20T15:50:20Z"
+                "2026-12-21T08:48:11Z"
               ],
               [
                 "sra_to_samplesheet_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
                 "1.7 KiB",
-                "2026-12-20T15:50:51Z"
+                "2026-12-21T08:48:43Z"
               ],
               [
                 "sra_to_samplesheet_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
                 "1.3 KiB",
-                "2026-12-20T15:50:52Z"
+                "2026-12-21T08:48:43Z"
               ],
               [
                 "sra_to_samplesheet_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
                 "1.5 KiB",
-                "2026-12-20T15:50:52Z"
+                "2026-12-21T08:48:42Z"
               ]
             ]
           },
@@ -858,7 +858,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Platform",
@@ -1051,7 +1051,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Workflow File",
@@ -1184,6 +1184,118 @@
           [
             "Env lock sra_to_samplesheet_sra_SRR9984183",
             "conda|sha256:784c47bd9d4f429988307da444d722fd09b35d2ca3ae351cc92fa58b360d5581"
+          ],
+          [
+            "Selected backend check_ids",
+            "conda"
+          ],
+          [
+            "Selected backend combine_mappings",
+            "conda"
+          ],
+          [
+            "Selected backend combine_samplesheets",
+            "conda"
+          ],
+          [
+            "Selected backend multiqc_mappings_config",
+            "conda"
+          ],
+          [
+            "Selected backend pride_download_pride_PXD000001",
+            "conda"
+          ],
+          [
+            "Selected backend pride_files_metadata_pride_PXD000001",
+            "conda"
+          ],
+          [
+            "Selected backend sra_apply_ownership_sra_DRR028935",
+            "conda"
+          ],
+          [
+            "Selected backend sra_apply_ownership_sra_ERR1160846",
+            "conda"
+          ],
+          [
+            "Selected backend sra_apply_ownership_sra_SRR9984183",
+            "conda"
+          ],
+          [
+            "Selected backend sra_fastq_ftp_sra_DRR028935",
+            "conda"
+          ],
+          [
+            "Selected backend sra_fastq_ftp_sra_ERR1160846",
+            "conda"
+          ],
+          [
+            "Selected backend sra_fastq_ftp_sra_SRR9984183",
+            "conda"
+          ],
+          [
+            "Selected backend sra_fastq_sratools_fallback_sra_DRR028935",
+            "conda"
+          ],
+          [
+            "Selected backend sra_fastq_sratools_fallback_sra_ERR1160846",
+            "conda"
+          ],
+          [
+            "Selected backend sra_fastq_sratools_fallback_sra_SRR9984183",
+            "conda"
+          ],
+          [
+            "Selected backend sra_ids_to_runinfo_sra_DRR028935",
+            "conda"
+          ],
+          [
+            "Selected backend sra_ids_to_runinfo_sra_ERR1160846",
+            "conda"
+          ],
+          [
+            "Selected backend sra_ids_to_runinfo_sra_SRR9984183",
+            "conda"
+          ],
+          [
+            "Selected backend sra_prefetch_fallback_sra_DRR028935",
+            "conda"
+          ],
+          [
+            "Selected backend sra_prefetch_fallback_sra_ERR1160846",
+            "conda"
+          ],
+          [
+            "Selected backend sra_prefetch_fallback_sra_SRR9984183",
+            "conda"
+          ],
+          [
+            "Selected backend sra_run_ownership",
+            "conda"
+          ],
+          [
+            "Selected backend sra_runinfo_to_ftp_sra_DRR028935",
+            "conda"
+          ],
+          [
+            "Selected backend sra_runinfo_to_ftp_sra_ERR1160846",
+            "conda"
+          ],
+          [
+            "Selected backend sra_runinfo_to_ftp_sra_SRR9984183",
+            "conda"
+          ],
+          [
+            "Selected backend sra_to_samplesheet_sra_DRR028935",
+            "conda"
+          ],
+          [
+            "Selected backend sra_to_samplesheet_sra_ERR1160846",
+            "conda"
+          ],
+          [
+            "Selected backend sra_to_samplesheet_sra_SRR9984183",
+            "conda"
           ]
         ]
       },
