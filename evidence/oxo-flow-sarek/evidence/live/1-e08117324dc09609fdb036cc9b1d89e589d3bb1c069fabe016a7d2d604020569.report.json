@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-sarek Report",
-  "generated_at": "2026-12-20T16:15:25.042774960Z",
+  "generated_at": "2026-12-21T07:14:22.110908054Z",
   "workflow_name": "oxo-flow-sarek",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "1139.0s",
+            "value": "1013.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -61,13 +61,13 @@
           [
             "bwa_mem_cohort_test",
             "success",
-            "13.0s",
+            "7.0s",
             "0"
           ],
           [
             "bwa_mem_cohort_test2",
             "success",
-            "13.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -85,7 +85,7 @@
           [
             "fastqc_cohort_test",
             "success",
-            "7.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -109,7 +109,7 @@
           [
             "gatk_baserecalibrator_cohort_test",
             "success",
-            "12.0s",
+            "11.0s",
             "0"
           ],
           [
@@ -121,7 +121,7 @@
           [
             "gatk_cnnscorevariants_cohort_test",
             "success",
-            "10.0s",
+            "9.0s",
             "0"
           ],
           [
@@ -133,49 +133,49 @@
           [
             "gatk_filtervarianttranches_cohort_test",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "gatk_filtervarianttranches_cohort_test2",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "gatk_haplotypecaller_cohort_test",
             "success",
-            "411.0s",
+            "371.0s",
             "0"
           ],
           [
             "gatk_haplotypecaller_cohort_test2",
             "success",
-            "424.0s",
+            "372.0s",
             "0"
           ],
           [
             "gatk_markduplicates_cohort_test",
             "success",
-            "33.0s",
+            "25.0s",
             "0"
           ],
           [
             "gatk_markduplicates_cohort_test2",
             "success",
-            "33.0s",
+            "25.0s",
             "0"
           ],
           [
             "mosdepth_md_cohort_test",
             "success",
-            "11.0s",
+            "10.0s",
             "0"
           ],
           [
             "mosdepth_md_cohort_test2",
             "success",
-            "11.0s",
+            "10.0s",
             "0"
           ],
           [
@@ -193,19 +193,19 @@
           [
             "multiqc",
             "success",
-            "35.0s",
+            "34.0s",
             "0"
           ],
           [
             "samtools_stats_md_cohort_test",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "samtools_stats_md_cohort_test2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -289,16 +289,16 @@
           ],
           [
             "bwa_mem_cohort_test",
-            "13.00s",
+            "7.00s",
             "1MB",
-            "17.0s",
+            "15.0s",
             "0"
           ],
           [
             "bwa_mem_cohort_test2",
-            "13.00s",
+            "7.00s",
             "1MB",
-            "17.0s",
+            "15.0s",
             "0"
           ],
           [
@@ -312,12 +312,12 @@
             "fastp_cohort_test2",
             "4.00s",
             "1MB",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "fastqc_cohort_test",
-            "7.00s",
+            "6.00s",
             "3MB",
             "10.0s",
             "0"
@@ -340,12 +340,12 @@
             "gatk_applybqsr_cohort_test2",
             "10.00s",
             "3MB",
-            "14.0s",
+            "15.0s",
             "0"
           ],
           [
             "gatk_baserecalibrator_cohort_test",
-            "12.00s",
+            "11.00s",
             "3MB",
             "18.0s",
             "0"
@@ -353,76 +353,76 @@
           [
             "gatk_baserecalibrator_cohort_test2",
             "11.00s",
-            "1MB",
-            "17.0s",
+            "3MB",
+            "18.0s",
             "0"
           ],
           [
             "gatk_cnnscorevariants_cohort_test",
-            "10.00s",
-            "3MB",
+            "9.00s",
+            "1MB",
             "11.0s",
             "0"
           ],
           [
             "gatk_cnnscorevariants_cohort_test2",
             "9.00s",
-            "3MB",
+            "1MB",
             "11.0s",
             "0"
           ],
           [
             "gatk_filtervarianttranches_cohort_test",
-            "5.00s",
+            "6.00s",
             "3MB",
             "7.0s",
             "0"
           ],
           [
             "gatk_filtervarianttranches_cohort_test2",
-            "4.00s",
+            "5.00s",
             "3MB",
             "7.0s",
             "0"
           ],
           [
             "gatk_haplotypecaller_cohort_test",
-            "411.00s",
-            "2886MB",
-            "431.0s",
+            "371.00s",
+            "2570MB",
+            "392.0s",
             "0"
           ],
           [
             "gatk_haplotypecaller_cohort_test2",
-            "424.00s",
-            "2924MB",
-            "446.0s",
+            "372.00s",
+            "2873MB",
+            "393.0s",
             "0"
           ],
           [
             "gatk_markduplicates_cohort_test",
-            "33.00s",
-            "242MB",
-            "33.0s",
+            "25.00s",
+            "1MB",
+            "31.0s",
             "0"
           ],
           [
             "gatk_markduplicates_cohort_test2",
-            "33.00s",
-            "242MB",
-            "33.0s",
+            "25.00s",
+            "1MB",
+            "32.0s",
             "0"
           ],
           [
             "mosdepth_md_cohort_test",
-            "11.00s",
-            "3MB",
+            "10.00s",
+            "1MB",
             "9.0s",
             "0"
           ],
           [
             "mosdepth_md_cohort_test2",
-            "11.00s",
+            "10.00s",
             "1MB",
             "9.0s",
             "0"
@@ -430,7 +430,7 @@
           [
             "mosdepth_recal_cohort_test",
             "10.00s",
-            "1MB",
+            "3MB",
             "9.0s",
             "0"
           ],
@@ -443,21 +443,21 @@
           ],
           [
             "multiqc",
-            "35.00s",
-            "912MB",
+            "34.00s",
+            "895MB",
             "6.0s",
             "0"
           ],
           [
             "samtools_stats_md_cohort_test",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "samtools_stats_md_cohort_test2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1353,38 +1353,38 @@
               [
                 "bcftools_stats_cohort_test",
                 "results/variant_calling/haplotypecaller/test/test.haplotypecaller.filtered.vcf.gz",
-                "27.5 KiB",
-                "2026-12-20T16:14:18Z"
+                "27.6 KiB",
+                "2026-12-21T07:13:22Z"
               ],
               [
                 "bcftools_stats_cohort_test2",
                 "results/variant_calling/haplotypecaller/test2/test2.haplotypecaller.filtered.vcf.gz",
-                "27.5 KiB",
-                "2026-12-20T16:14:29Z"
+                "27.6 KiB",
+                "2026-12-21T07:13:25Z"
               ],
               [
                 "bwa_mem_cohort_test",
                 "results/preprocessing/fastp/test/0001.test-L1_R1.fastp.fastq.gz",
                 "1.3 MiB",
-                "2026-12-20T16:05:07Z"
+                "2026-12-21T07:05:09Z"
               ],
               [
                 "bwa_mem_cohort_test",
                 "results/preprocessing/fastp/test/0001.test-L1_R2.fastp.fastq.gz",
                 "1.4 MiB",
-                "2026-12-20T16:05:07Z"
+                "2026-12-21T07:05:09Z"
               ],
               [
                 "bwa_mem_cohort_test2",
                 "results/preprocessing/fastp/test2/0001.test2-L1_R1.fastp.fastq.gz",
                 "1.3 MiB",
-                "2026-12-20T16:05:07Z"
+                "2026-12-21T07:05:09Z"
               ],
               [
                 "bwa_mem_cohort_test2",
                 "results/preprocessing/fastp/test2/0001.test2-L1_R2.fastp.fastq.gz",
                 "1.4 MiB",
-                "2026-12-20T16:05:07Z"
+                "2026-12-21T07:05:09Z"
               ],
               [
                 "fastp_cohort_test",
@@ -1438,205 +1438,205 @@
                 "gatk_applybqsr_cohort_test",
                 "results/preprocessing/markduplicates/test/test.md.cram",
                 "1.7 MiB",
-                "2026-12-20T16:06:07Z"
+                "2026-12-21T07:05:56Z"
               ],
               [
                 "gatk_applybqsr_cohort_test",
                 "results/preprocessing/recal_table/test/test.recal.table",
                 "164.9 KiB",
-                "2026-12-20T16:06:26Z"
+                "2026-12-21T07:06:13Z"
               ],
               [
                 "gatk_applybqsr_cohort_test2",
                 "results/preprocessing/markduplicates/test2/test2.md.cram",
                 "1.7 MiB",
-                "2026-12-20T16:06:07Z"
+                "2026-12-21T07:05:56Z"
               ],
               [
                 "gatk_applybqsr_cohort_test2",
                 "results/preprocessing/recal_table/test2/test2.recal.table",
                 "164.9 KiB",
-                "2026-12-20T16:06:26Z"
+                "2026-12-21T07:06:13Z"
               ],
               [
                 "gatk_baserecalibrator_cohort_test",
                 "results/preprocessing/markduplicates/test/test.md.cram",
                 "1.7 MiB",
-                "2026-12-20T16:06:07Z"
+                "2026-12-21T07:05:56Z"
               ],
               [
                 "gatk_baserecalibrator_cohort_test2",
                 "results/preprocessing/markduplicates/test2/test2.md.cram",
                 "1.7 MiB",
-                "2026-12-20T16:06:07Z"
+                "2026-12-21T07:05:56Z"
               ],
               [
                 "gatk_cnnscorevariants_cohort_test",
                 "results/variant_calling/haplotypecaller/test/test.haplotypecaller.vcf.gz",
                 "26.8 KiB",
-                "2026-12-20T16:13:46Z"
+                "2026-12-21T07:12:54Z"
               ],
               [
                 "gatk_cnnscorevariants_cohort_test",
                 "results/variant_calling/haplotypecaller/test/test.haplotypecaller.vcf.gz.tbi",
-                "401 B",
-                "2026-12-20T16:13:46Z"
+                "403 B",
+                "2026-12-21T07:12:54Z"
               ],
               [
                 "gatk_cnnscorevariants_cohort_test2",
                 "results/variant_calling/haplotypecaller/test2/test2.haplotypecaller.vcf.gz",
                 "26.8 KiB",
-                "2026-12-20T16:14:00Z"
+                "2026-12-21T07:12:55Z"
               ],
               [
                 "gatk_cnnscorevariants_cohort_test2",
                 "results/variant_calling/haplotypecaller/test2/test2.haplotypecaller.vcf.gz.tbi",
                 "403 B",
-                "2026-12-20T16:14:00Z"
+                "2026-12-21T07:12:55Z"
               ],
               [
                 "gatk_filtervarianttranches_cohort_test",
                 "results/variant_calling/cnnscorevariants/test/test.cnn.vcf.gz",
                 "27.3 KiB",
-                "2026-12-20T16:14:02Z"
+                "2026-12-21T07:13:09Z"
               ],
               [
                 "gatk_filtervarianttranches_cohort_test",
                 "results/variant_calling/cnnscorevariants/test/test.cnn.vcf.gz.tbi",
-                "407 B",
-                "2026-12-20T16:14:02Z"
+                "409 B",
+                "2026-12-21T07:13:09Z"
               ],
               [
                 "gatk_filtervarianttranches_cohort_test2",
                 "results/variant_calling/cnnscorevariants/test2/test2.cnn.vcf.gz",
                 "27.3 KiB",
-                "2026-12-20T16:14:16Z"
+                "2026-12-21T07:13:14Z"
               ],
               [
                 "gatk_filtervarianttranches_cohort_test2",
                 "results/variant_calling/cnnscorevariants/test2/test2.cnn.vcf.gz.tbi",
                 "406 B",
-                "2026-12-20T16:14:16Z"
+                "2026-12-21T07:13:14Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_test",
                 "results/recalibrated/test/test.recal.cram",
                 "2.2 MiB",
-                "2026-12-20T16:06:46Z"
+                "2026-12-21T07:06:33Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_test2",
                 "results/recalibrated/test2/test2.recal.cram",
                 "2.2 MiB",
-                "2026-12-20T16:06:46Z"
+                "2026-12-21T07:06:33Z"
               ],
               [
                 "gatk_markduplicates_cohort_test",
                 "results/preprocessing/mapped/test/test.0001.bam",
                 "3.7 MiB",
-                "2026-12-20T16:05:28Z"
+                "2026-12-21T07:05:23Z"
               ],
               [
                 "gatk_markduplicates_cohort_test2",
                 "results/preprocessing/mapped/test2/test2.0001.bam",
                 "3.7 MiB",
-                "2026-12-20T16:05:28Z"
+                "2026-12-21T07:05:23Z"
               ],
               [
                 "mosdepth_md_cohort_test",
                 "results/preprocessing/markduplicates/test/test.md.cram",
                 "1.7 MiB",
-                "2026-12-20T16:06:07Z"
+                "2026-12-21T07:05:56Z"
               ],
               [
                 "mosdepth_md_cohort_test2",
                 "results/preprocessing/markduplicates/test2/test2.md.cram",
                 "1.7 MiB",
-                "2026-12-20T16:06:07Z"
+                "2026-12-21T07:05:56Z"
               ],
               [
                 "mosdepth_recal_cohort_test",
                 "results/recalibrated/test/test.recal.cram",
                 "2.2 MiB",
-                "2026-12-20T16:06:46Z"
+                "2026-12-21T07:06:33Z"
               ],
               [
                 "mosdepth_recal_cohort_test",
                 "results/recalibrated/test/test.recal.cram.crai",
                 "166 B",
-                "2026-12-20T16:06:46Z"
+                "2026-12-21T07:06:33Z"
               ],
               [
                 "mosdepth_recal_cohort_test2",
                 "results/recalibrated/test2/test2.recal.cram",
                 "2.2 MiB",
-                "2026-12-20T16:06:46Z"
+                "2026-12-21T07:06:33Z"
               ],
               [
                 "mosdepth_recal_cohort_test2",
                 "results/recalibrated/test2/test2.recal.cram.crai",
                 "168 B",
-                "2026-12-20T16:06:46Z"
+                "2026-12-21T07:06:33Z"
               ],
               [
                 "samtools_stats_md_cohort_test",
                 "results/preprocessing/markduplicates/test/test.md.cram",
                 "1.7 MiB",
-                "2026-12-20T16:06:07Z"
+                "2026-12-21T07:05:56Z"
               ],
               [
                 "samtools_stats_md_cohort_test2",
                 "results/preprocessing/markduplicates/test2/test2.md.cram",
                 "1.7 MiB",
-                "2026-12-20T16:06:07Z"
+                "2026-12-21T07:05:56Z"
               ],
               [
                 "samtools_stats_recal_cohort_test",
                 "results/recalibrated/test/test.recal.cram",
                 "2.2 MiB",
-                "2026-12-20T16:06:46Z"
+                "2026-12-21T07:06:33Z"
               ],
               [
                 "samtools_stats_recal_cohort_test2",
                 "results/recalibrated/test2/test2.recal.cram",
                 "2.2 MiB",
-                "2026-12-20T16:06:46Z"
+                "2026-12-21T07:06:33Z"
               ],
               [
                 "vcftools_filter_summary_cohort_test",
                 "results/variant_calling/haplotypecaller/test/test.haplotypecaller.filtered.vcf.gz",
-                "27.5 KiB",
-                "2026-12-20T16:14:18Z"
+                "27.6 KiB",
+                "2026-12-21T07:13:22Z"
               ],
               [
                 "vcftools_filter_summary_cohort_test2",
                 "results/variant_calling/haplotypecaller/test2/test2.haplotypecaller.filtered.vcf.gz",
-                "27.5 KiB",
-                "2026-12-20T16:14:29Z"
+                "27.6 KiB",
+                "2026-12-21T07:13:25Z"
               ],
               [
                 "vcftools_tstv_count_cohort_test",
                 "results/variant_calling/haplotypecaller/test/test.haplotypecaller.filtered.vcf.gz",
-                "27.5 KiB",
-                "2026-12-20T16:14:18Z"
+                "27.6 KiB",
+                "2026-12-21T07:13:22Z"
               ],
               [
                 "vcftools_tstv_count_cohort_test2",
                 "results/variant_calling/haplotypecaller/test2/test2.haplotypecaller.filtered.vcf.gz",
-                "27.5 KiB",
-                "2026-12-20T16:14:29Z"
+                "27.6 KiB",
+                "2026-12-21T07:13:25Z"
               ],
               [
                 "vcftools_tstv_qual_cohort_test",
                 "results/variant_calling/haplotypecaller/test/test.haplotypecaller.filtered.vcf.gz",
-                "27.5 KiB",
-                "2026-12-20T16:14:18Z"
+                "27.6 KiB",
+                "2026-12-21T07:13:22Z"
               ],
               [
                 "vcftools_tstv_qual_cohort_test2",
                 "results/variant_calling/haplotypecaller/test2/test2.haplotypecaller.filtered.vcf.gz",
-                "27.5 KiB",
-                "2026-12-20T16:14:29Z"
+                "27.6 KiB",
+                "2026-12-21T07:13:25Z"
               ]
             ]
           },
@@ -1667,7 +1667,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Platform",
@@ -2679,7 +2679,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.36.1+b6702d36"
+            "0.38.0"
           ],
           [
             "Workflow File",
@@ -5012,6 +5012,146 @@
           [
             "Env lock vcftools_tstv_qual_tiddit_cohort_test2",
             "conda|sha256:21432293172e7673170c3851253d28717e83948f9de1117b891d5fc8200151bc"
+          ],
+          [
+            "Selected backend bcftools_stats_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend bcftools_stats_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend bwa_mem_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend bwa_mem_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend fastp_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend fastp_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend fastqc_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend fastqc_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_applybqsr_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_applybqsr_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_baserecalibrator_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_baserecalibrator_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_cnnscorevariants_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_cnnscorevariants_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_filtervarianttranches_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_filtervarianttranches_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_haplotypecaller_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_haplotypecaller_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_markduplicates_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend gatk_markduplicates_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend mosdepth_md_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend mosdepth_md_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend mosdepth_recal_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend mosdepth_recal_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend multiqc",
+            "conda"
+          ],
+          [
+            "Selected backend samtools_stats_md_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend samtools_stats_md_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend samtools_stats_recal_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend samtools_stats_recal_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend vcftools_filter_summary_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend vcftools_filter_summary_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend vcftools_tstv_count_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend vcftools_tstv_count_cohort_test2",
+            "conda"
+          ],
+          [
+            "Selected backend vcftools_tstv_qual_cohort_test",
+            "conda"
+          ],
+          [
+            "Selected backend vcftools_tstv_qual_cohort_test2",
+            "conda"
           ]
         ]
       },
