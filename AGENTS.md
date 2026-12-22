@@ -107,6 +107,7 @@ bench host (BENCH_HOME):
   runs/logs/       per-repo run logs + cron logs
   etc/host.env     the ONLY per-host config (labels, python, node exec, launch mode)
   etc/bench-token  publisher token (0600)
+  etc/actions-token optional watchdog dispatch token (0600, Actions: write)
   etc/parked.txt   parked repos (supervisor-managed)
   etc/profiles/    per-repo launch args (<repo>.args), launch env files (<repo>.env), env-spec allowlists (<repo>.envs), prelaunch hooks (<repo>.pre)
   var/log/         publisher, sync, env-prebuild, autolaunch logs
@@ -118,8 +119,10 @@ bench host (BENCH_HOME):
 **Cron block** (installed/updated by `bootstrap.sh`; one tagged block):
 `publish-bench` and `lane-supervisor` and `autolaunch` every 5 min,
 `ff-site` every 15 min (merged site code reaches the host without a
-re-bootstrap), `publish-evidence` every 15 min, `sync-repos` hourly at :50,
-`env-prebuild` hourly at :10, `disk-watchdog` every 10 min.
+re-bootstrap), `publish-evidence` every 15 min, `dispatch-watch` every 30 min
+(host trigger for `automation-watch.yml`; workflow schedule is the host-down
+fallback), `sync-repos` hourly at :50, `env-prebuild` hourly at :10,
+`disk-watchdog` every 10 min.
 
 ## 4. The fully automated live-test loop
 

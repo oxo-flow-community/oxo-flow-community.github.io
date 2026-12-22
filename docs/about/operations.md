@@ -29,7 +29,8 @@ diff is expected. The `automation-alert` issue is the reminder queue for host
 silence, failing/parked/never-run live tests, stale/missing evidence,
 unhealthy fleet status, unparseable engine/release versions, or a newer
 oxo-flow release. The watchdog mentions
-`vars.WATCHDOG_MENTION` (default `ShixiangWang`). Host `sync-repos` bounds each
+`vars.WATCHDOG_MENTION` (default `ShixiangWang`); `vars.WATCHDOG_RUNNING_STALE_MINUTES`
+(default 120) sets the running-test timeout alert threshold. Host `sync-repos` bounds each
 network git command with `SYNC_GIT_TIMEOUT_SECS` (default 120s, override in
 `$BENCH_HOME/etc/host.env`) so one hung fetch cannot block the remaining
 repositories; a single-instance flock skips overlapping ticks. The watchdog
@@ -209,8 +210,9 @@ $BENCH_HOME/
   runs/logs/       per-repo and cron logs   (legacy: ~/community-runs/logs)
   etc/host.env     cluster configuration — the ONLY file to edit when moving hosts
   etc/bench-token  publisher token, 0600, never committed
+  etc/actions-token optional Actions:write token for watchdog dispatch, 0600
   etc/parked.txt   parked-repo list         (legacy: /tmp/parked.txt)
-  var/log/         publisher, supervisor, watchdog logs (legacy: /tmp/*.log, locks)
+  var/log/         publisher, supervisor, dispatch-watch, watchdog logs (legacy: /tmp/*.log, locks)
 ```
 
 Bring-up is one idempotent command, run from the checkout (`--dry-run` prints
@@ -239,6 +241,7 @@ The installed block calls the scripts from the checkout, so fast-forwarding
 50 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/sync-repos.sh
 10 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/env-prebuild.sh
 */15 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/publish-evidence.sh
+*/30 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/dispatch-watch.sh
 # END oxo-bench
 ```
 

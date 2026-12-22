@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import io
 import json
+import shutil
 import urllib.error
 from pathlib import Path
 
@@ -41,6 +42,7 @@ def test_dispatch_watch_posts_workflow_dispatch_without_printing_token(
         seen["auth"] = req.get_header("Authorization")
         seen["data"] = json.loads(req.data)
         seen["timeout"] = timeout
+        seen["headers"] = {k.lower(): v for k, v in req.header_items()}
         return _Response()
 
     monkeypatch.setattr(mod.urllib.request, "urlopen", fake_urlopen)
@@ -55,6 +57,10 @@ def test_dispatch_watch_posts_workflow_dispatch_without_printing_token(
     assert seen["method"] == "POST"
     assert seen["auth"] == "Bearer super-secret-token"
     assert seen["data"] == {"ref": "main"}
+    assert seen["timeout"] == 30
+    assert seen["headers"]["accept"] == "application/vnd.github+json"
+    assert seen["headers"]["content-type"] == "application/json"
+    assert "oxo-bench-dispatch-watch" in seen["headers"]["user-agent"]
 
 
 def test_dispatch_watch_falls_back_to_bench_token_and_reports_403(
@@ -68,7 +74,7 @@ def test_dispatch_watch_falls_back_to_bench_token_and_reports_403(
         assert req.get_header("Authorization") == "Bearer bench-token-value"
         raise urllib.error.HTTPError(
             req.full_url, 403, "Forbidden", {},
-            io.BytesIO(b'{"message":"Resource not accessible"}'))
+            io.BytesIO(b'{"message":"Resource not accessible bench-token-value"}'))
 
     monkeypatch.setattr(mod.urllib.request, "urlopen", fake_urlopen)
     rc = mod.main(["--bench-home", str(home), "--repo", "o/r"])
@@ -76,6 +82,42 @@ def test_dispatch_watch_falls_back_to_bench_token_and_reports_403(
     assert rc == 1
     assert "status=403" in out
     assert "bench-token-value" not in out
+    assert "[redacted]" in out
+
+
+def test_dispatch_watch_rejects_malformed_token_without_calling_api(
+        tmp_path, monkeypatch, capsys):
+    mod = _module()
+    home = tmp_path / "bench"
+    (home / "etc").mkdir(parents=True)
+    (home / "etc" / "actions-token").write_text(
+        "line1\nSUPERSECRET-TOKEN\n")
+    monkeypatch.setattr(
+        mod.urllib.request, "urlopen",
+        lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("called")))
+    rc = mod.main(["--bench-home", str(home), "--repo", "o/r"])
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "invalid characters" in out
+    assert "SUPERSECRET" not in out and "line1" not in out
+
+
+def test_dispatch_watch_generic_exception_hides_message(
+        tmp_path, monkeypatch, capsys):
+    mod = _module()
+    home = tmp_path / "bench"
+    (home / "etc").mkdir(parents=True)
+    (home / "etc" / "actions-token").write_text("secret-token-value\n")
+
+    def fail(*_a, **_k):
+        raise TimeoutError("Bearer secret-token-value timed out")
+
+    monkeypatch.setattr(mod.urllib.request, "urlopen", fail)
+    rc = mod.main(["--bench-home", str(home), "--repo", "o/r"])
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "TimeoutError" in out
+    assert "secret-token-value" not in out
 
 
 def test_dispatch_watch_skips_without_token(tmp_path, capsys):
@@ -93,7 +135,9 @@ def test_dispatch_watch_shell_wrapper_logs_result(tmp_path):
     bench = tmp_path / "bench"
     script = bench / "site" / "scripts" / "bench-host" / "dispatch_watch.py"
     script.parent.mkdir(parents=True)
-    script.write_text("print('fake-dispatch status=204')\n")
+    script.write_text(
+        "import sys\n"
+        "print('fake-dispatch status=204 ARGS ' + ' '.join(sys.argv[1:]))\n")
     env = dict(os.environ, BENCH_HOME=str(bench), BENCH_PYTHON="python3")
     proc = subprocess.run(
         ["bash", str(repo / "scripts" / "bench-host" / "dispatch-watch.sh")],
@@ -101,4 +145,48 @@ def test_dispatch_watch_shell_wrapper_logs_result(tmp_path):
     assert proc.returncode == 0
     log = (bench / "var" / "log" / "dispatch-watch.log").read_text()
     assert "fake-dispatch status=204" in log
+    assert "--bench-home" in log and str(bench) in log
+    assert "--repo" in log
     assert "exit=0" in log
+
+
+def test_dispatch_watch_wrapper_logs_failure_and_missing_script(tmp_path):
+    import os
+    import subprocess
+    repo = Path(__file__).resolve().parents[1]
+    bench = tmp_path / "bench"
+    env = dict(os.environ, BENCH_HOME=str(bench), BENCH_PYTHON="python3")
+    wrapper = str(repo / "scripts" / "bench-host" / "dispatch-watch.sh")
+    proc = subprocess.run(["bash", wrapper], env=env, capture_output=True,
+                          text=True, check=True)
+    assert proc.returncode == 0
+    log = (bench / "var" / "log" / "dispatch-watch.log").read_text()
+    assert "dispatch-watch.py missing" in log
+
+    script = bench / "site" / "scripts" / "bench-host" / "dispatch_watch.py"
+    script.parent.mkdir(parents=True)
+    script.write_text("import sys\nprint('failed')\nsys.exit(7)\n")
+    subprocess.run(["bash", wrapper], env=env, capture_output=True, text=True,
+                   check=True)
+    log = (bench / "var" / "log" / "dispatch-watch.log").read_text()
+    assert "failed" in log and "(exit=7)" in log
+
+
+def test_dispatch_watch_wrapper_never_logs_malformed_token(tmp_path):
+    import os
+    import subprocess
+    repo = Path(__file__).resolve().parents[1]
+    bench = tmp_path / "bench"
+    script = bench / "site" / "scripts" / "bench-host" / "dispatch_watch.py"
+    script.parent.mkdir(parents=True)
+    shutil.copy2(Path(__file__).resolve().parents[1] / "scripts" /
+                 "bench-host" / "dispatch_watch.py", script)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "actions-token").write_text("line1\nSUPERSECRET\n")
+    env = dict(os.environ, BENCH_HOME=str(bench), BENCH_PYTHON="python3")
+    subprocess.run(
+        ["bash", str(repo / "scripts" / "bench-host" / "dispatch-watch.sh")],
+        env=env, capture_output=True, text=True, check=True)
+    log = (bench / "var" / "log" / "dispatch-watch.log").read_text()
+    assert "invalid characters" in log
+    assert "SUPERSECRET" not in log and "line1" not in log

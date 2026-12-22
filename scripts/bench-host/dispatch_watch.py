@@ -16,12 +16,22 @@ import argparse
 import json
 import os
 import pathlib
+import re
 import sys
 import urllib.error
 import urllib.request
 
 DEFAULT_REPO = "oxo-flow-community/oxo-flow-community.github.io"
 DEFAULT_WORKFLOW = "automation-watch.yml"
+_TOKEN_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+
+
+def _redact(text: str, token: str) -> str:
+    """Never surface a token (or credential-like strings) in logs."""
+    cleaned = text.replace(token, "[redacted]") if token else text
+    cleaned = re.sub(r"gh[pousr]_[A-Za-z0-9_]+", "[redacted]", cleaned)
+    cleaned = re.sub(r"github_pat_[A-Za-z0-9_]+", "[redacted]", cleaned)
+    return cleaned
 
 
 def _token_file(bench_home: pathlib.Path, explicit: str | None) -> pathlib.Path | None:
@@ -58,9 +68,12 @@ def dispatch(*, repo: str, workflow: str, ref: str, token: str,
             detail = exc.read().decode("utf-8", "replace")[:200]
         except Exception:
             detail = ""
+        detail = _redact(detail, token)
         return exc.code, detail.replace("\n", " ").strip()
     except Exception as exc:
-        return None, f"{type(exc).__name__}: {exc}"
+        # Do not interpolate exception text: malformed header/token errors
+        # may echo the Authorization value.
+        return None, type(exc).__name__
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -92,6 +105,10 @@ def main(argv: list[str] | None = None) -> int:
     if not token:
         print(f"dispatch-watch: empty token file {token_path.name}; skipping")
         return 0
+    if not _TOKEN_RE.match(token):
+        print(f"dispatch-watch: ERROR token file {token_path.name} contains "
+              "invalid characters (whitespace/control/non-ASCII); refusing")
+        return 1
     status, detail = dispatch(
         repo=args.repo, workflow=args.workflow, ref=args.ref,
         token=token, api_url=args.api_url, timeout=args.timeout)

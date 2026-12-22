@@ -98,6 +98,27 @@ def test_bench_running_missing_or_stale_start_alerts():
     }
 
 
+def test_bench_running_unreadable_future_and_custom_threshold():
+    report = _evaluate(bench=_bench(tests={
+        "oxo-flow-a": {"verdict": "running", "started_at": "not-a-time"},
+        "oxo-flow-b": {"verdict": "running",
+                       "started_at": "2026-12-22T13:00:00+00:00"},
+    }))
+    assert _keys(report) == {
+        "bench-test-running-time:oxo-flow-a",
+        "bench-test-running-stale:oxo-flow-b",
+    }
+    report = _evaluate(
+        bench=_bench(tests={
+            "oxo-flow-a": {"verdict": "running",
+                           "started_at": "2026-12-22T11:00:00+00:00"},
+            "oxo-flow-b": {"verdict": "running",
+                           "started_at": "2026-12-22T11:50:00+00:00"},
+        }),
+        bench_running_stale_minutes=30)
+    assert _keys(report) == {"bench-test-running-stale:oxo-flow-a"}
+
+
 def test_bench_never_run_unknown_and_inconsistent_verdicts():
     report = _evaluate(bench=_bench(tests={
         "oxo-flow-a": {"verdict": "never_run"},
@@ -473,3 +494,5 @@ def test_automation_watch_workflow_shape():
     env = job["steps"][-1].get("env", {})
     assert "GITHUB_TOKEN" in env and "FLEET_TOKEN" in env
     assert "WATCHDOG_MENTION" in env
+    assert "WATCHDOG_RUNNING_STALE_MINUTES" in env
+    assert "--bench-running-stale-minutes" in text

@@ -11,6 +11,7 @@
 #     runs/logs/       per-repo run logs
 #     etc/host.env     cluster configuration (from host.env.example)
 #     etc/bench-token  publisher token, 0600 (never committed)
+#     etc/actions-token optional watchdog dispatch token, 0600 (Actions: write)
 #     etc/parked.txt   parked-repo list
 #     var/log/         publisher, supervisor, watchdog logs
 #   crontab: one tagged "# BEGIN oxo-bench" block; unrelated lines preserved.

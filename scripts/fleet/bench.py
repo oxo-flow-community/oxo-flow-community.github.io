@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import pathlib
+import re
 import shutil
 
 
@@ -89,21 +90,48 @@ def _last_run(log_path: pathlib.Path) -> str:
         return ""
     buf: list[str] = []
     for line in log_path.read_text(errors="replace").splitlines():
-        if "run start:" in line:
+        if _is_run_start(line):
             buf = []
         buf.append(line)
     return "\n".join(buf)
 
 
+_RUN_START_RE = re.compile(r"\brun start(?::|\s|$)")
+_RUN_ISO_RE = re.compile(
+    r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})"
+    r"(?:\.(\d+))?\s*(Z|[+-]\d{2}:?\d{2})?$"
+)
+
+
+def _is_run_start(line: str) -> bool:
+    return bool(_RUN_START_RE.search(line))
+
+
 def _run_started_at(window: str) -> str:
-    """Timestamp from the last "run start" line, empty when unavailable."""
+    """Validated timestamp from the last "run start" line, or empty."""
     for line in window.splitlines():
-        if "run start" in line:
-            token = line.strip()
-            if token.startswith("==="):
-                token = token[3:].strip()
-            if token:
-                return token.split()[0]
+        if not _is_run_start(line):
+            continue
+        before = line.split("run start", 1)[0].strip()
+        tokens = [tok.strip("=") for tok in before.split()]
+        tokens = [tok for tok in tokens if tok]
+        if not tokens:
+            continue
+        candidate = tokens[-1]
+        if (len(tokens) >= 2
+                and re.fullmatch(r"\d{4}-\d{2}-\d{2}", tokens[-2])
+                and candidate[:2].isdigit()):
+            candidate = f"{tokens[-2]} {candidate}"
+        match = _RUN_ISO_RE.match(candidate)
+        if not match:
+            continue
+        day, clock, fraction, offset = match.groups()
+        out = f"{day}T{clock}"
+        if fraction:
+            out += f".{fraction}"
+        if offset:
+            out += offset
+        return out
     return ""
 
 

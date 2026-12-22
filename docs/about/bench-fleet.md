@@ -79,7 +79,9 @@ autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
 compute                  wf-run → engine (slurm: driver on login host, one job
                          per rule; node: whole engine in one scheduler step)
 lane-supervisor (5 min)  parks stalled / 3×same-signature failures
-publish-bench (5 min)    heartbeat: lanes, queue, and the tests table
+publish-bench (5 min)    heartbeat: lanes, queue, tests table, started_at
+dispatch-watch (30 min)  host cron triggers automation-watch.yml
+                         (GitHub schedule is the host-down fallback)
 publish-evidence (15 min) passing run → surface-bound pair in the site
                          `evidence` branch → valid Live-tested badge
 ```

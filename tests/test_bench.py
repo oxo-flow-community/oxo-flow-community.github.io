@@ -134,3 +134,30 @@ def test_publish_bench_script_runs_directly():
         [sys.executable, "scripts/live-test/publish-bench.py", "--help"],
         check=True, capture_output=True,
     )
+
+
+def test_running_started_at_parses_real_and_legacy_formats(tmp_path):
+    runs = tmp_path / "runs"
+    (runs / "logs").mkdir(parents=True)
+    cases = {
+        "tz": ("=== 2026-12-22T18:25:02+08:00 run start: main ===\n",
+               "2026-12-22T18:25:02+08:00"),
+        "space": ("=== 2026-12-22 12:00:00+08:00 run start: main ===\n",
+                  "2026-12-22T12:00:00+08:00"),
+        "z": ("=== 2026-12-22T10:00:00Z run start: main ===\n",
+              "2026-12-22T10:00:00Z"),
+        "multi": ("=== 2026-12-22T10:00:00Z run start: main ===\n"
+                  "=== 2026-12-22T11:30:00Z run start: main ===\n",
+                  "2026-12-22T11:30:00Z"),
+    }
+    for name in list(cases) + ["notime"]:
+        (runs / "repos" / name).mkdir(parents=True)
+    for name, (log, _expected) in cases.items():
+        (runs / "logs" / f"{name}.log").write_text(log)
+    (runs / "logs" / "notime.log").write_text(
+        "=== run start: main ===\n")
+    tests = collect_tests(runs, parked=set(), running=set(cases) | {"notime"})
+    for name, (_log, expected) in cases.items():
+        assert tests[name]["verdict"] == "running"
+        assert tests[name]["started_at"] == expected, name
+    assert "started_at" not in tests["notime"]

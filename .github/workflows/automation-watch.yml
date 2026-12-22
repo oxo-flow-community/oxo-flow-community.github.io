@@ -39,10 +39,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
           WATCHDOG_MENTION: ${{ vars.WATCHDOG_MENTION || 'ShixiangWang' }}
+          WATCHDOG_RUNNING_STALE_MINUTES: ${{ vars.WATCHDOG_RUNNING_STALE_MINUTES || '120' }}
         run: |
           python -m scripts.fleet.automation_watch \
             --repo "$GITHUB_REPOSITORY" \
             --registry data/pipelines.json \
             --bench /tmp/bench.json \
             --fleet /tmp/fleet.json \
-            --mention "${WATCHDOG_MENTION:-}"
+            --mention "${WATCHDOG_MENTION:-}" \
+            --bench-running-stale-minutes "${WATCHDOG_RUNNING_STALE_MINUTES:-120}"
