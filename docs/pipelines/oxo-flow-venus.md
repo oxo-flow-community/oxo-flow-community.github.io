@@ -8,7 +8,7 @@ description: "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and sig
 <h1>Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-venus">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">tumor-multi-omics</span><span class="ox-tag">wgs</span><span class="ox-tag">wes</span><span class="ox-tag">somatic-calling</span><span class="ox-tag">mutect2</span><span class="ox-tag">copy-number-analysis</span><span class="ox-tag ox-more-item">structural-variants</span><span class="ox-tag ox-more-item">msi</span><span class="ox-tag ox-more-item">mutational-signatures</span><span class="ox-tag ox-more-item">bulk-rna-seq</span><span class="ox-tag ox-more-item">single-cell-rna-seq</span><span class="ox-tag ox-more-item">ecdna</span><span class="ox-tag ox-more-item">neoantigen</span><span class="ox-tag ox-more-item">clinical-report</span><span class="ox-tag ox-more-item">hla</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+9</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-venus" data-fleet-mode="full"></div>
-<p class="ox-desc">Tumor multi-omics pipeline covering the full path from raw FASTQ to a cohort clinical report with an auto-generated methods section. DNA chain: BWA-MEM2 alignment with MarkDuplicates and BQSR, Mutect2 somatic SNV/indel calling in paired and tumor-only modes with orientation-bias filtering, CNVkit copy-number profiles, ASCAT purity/ploidy fits, AmpliconSuite ecDNA classification, Manta SVs, MSIsensor MSI and in-house SBS96/COSMIC signature fits, annotated with vep-rs and tiered by CIViC-based clinical interpretation. RNA chain: two-pass STAR + featureCounts bulk RNA-seq with fusion screening, dnbc4tools single-cell counting, and SpecHLA -&gt; VEP -&gt; pVACseq/pVACfuse neoantigen prediction. Cohort reports (TMB, clinical evidence tables, MSI/frameshift and ICB pages) aggregate exactly the runs that executed, per the engine rule_runs checkpoint.</p>
+<p class="ox-desc">Tumor multi-omics pipeline covering the path from raw FASTQ to a cohort clinical report with an auto-generated methods section. DNA chain: BWA-MEM2 alignment with MarkDuplicates and BQSR, Mutect2 somatic SNV/indel calling in paired and tumor-only modes with orientation-bias filtering, CNVkit copy-number profiles, ASCAT purity/ploidy fits, AmpliconSuite ecDNA classification, Manta SVs, MSIsensor MSI, in-house SBS96/COSMIC signature fits, vep-rs annotation and CIViC-based clinical interpretation. RNA chain: two-pass STAR + featureCounts bulk RNA-seq with fusion screening, dnbc4tools single-cell counting, and an opt-in SpecHLA -&gt; VEP -&gt; pVACseq/pVACfuse neoantigen module (run_neoantigen=true, requires the opt-in pvac environment with a local BigMHC checkout; default false). Cross-sample contamination is estimated with VerifyBamID2 (run_verifybamid2=true by default). Cohort reports (TMB, clinical evidence tables, MSI/frameshift and ICB pages) aggregate exactly the runs that executed, per the engine rule_runs checkpoint.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#preview-the-plan">▶ Preview the plan</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-venus" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow pull gh:WangLabCSU/oxo-flow-venus &amp;&amp; oxo-flow dry-run oxo-flow-venus/venus.oxoflow</code></div>
 </div>
@@ -49,16 +49,17 @@ Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheet
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.24 (README Requirements; the [engine] disk-pressure guard additionally needs engine commit a456c796+ — oxo-flow PR #845)
+**Engine.** oxo-flow >= 0.24 (workflow features); tested and CI-pinned at v0.36.1 (includes the [engine] disk-pressure guard).
 
-**Toolchain.** pixi — pinned per-rule environments in envs/*/pixi.toml with a tracked pixi.lock for every module (20/20); materialized at envs/<module>/.pixi/envs/default at run time
+**Toolchain.** pixi — pinned per-rule environments in envs/*/pixi.toml with a tracked pixi.lock for every module; materialized at envs/<module>/.pixi/envs/default by scripts/bootstrap_envs.sh. The neoantigen pvac environment is opt-in because its BigMHC dependency requires a local checkout
 
 **Requirements.**
 
-- Linux x86-64
-- Reference data (exact keys in venus.oxoflow [config]): GRCh38 FASTA with UCSC-style chr-prefixed contigs (chr1..chrX, chrM) + BWA-MEM2 index, STAR index + GENCODE GTF, GATK resource bundle (dbsnp/mills/gnomad/PoN), vep-rs binary + JSON cache, single-cell reference for dnbc4tools, CNVkit normal reference for tumor-only CNV
-- pixi on PATH (workflow environments materialize per module at envs/<module>/.pixi/envs/default)
-- cohort inputs: raw/{sample}_R1.fastq.gz / _R2.fastq.gz in the run workdir; cohort declared in config/pairs.tsv (homogeneous cohort: all pairs paired or all tumor-only; mixed cohorts are unsupported and fail aggregation) and config/groups.tsv (assay column drives the wgs/rnaseq/scrna per-sample gating)
+- Linux x86-64; tested/CI-pinned oxo-flow v0.36.1; pixi on PATH.
+- Run scripts/bootstrap_envs.sh to materialize the default module environments (pvac is opt-in: supply envs/pvac/refdata/bigmhc_src, run scripts/prepare_bigmhc_shim.sh to write refdata/bin/bigmhc_predict, and run scripts/bootstrap_envs.sh pvac before --arg run_neoantigen=true).
+- Reference data (exact keys in venus.oxoflow [config]): GRCh38 FASTA with UCSC-style chr-prefixed contigs + BWA-MEM2 index, STAR index + GENCODE GTF, GATK resource bundle (dbsnp/mills/gnomad/PoN), vep-rs binary + JSON cache, single-cell reference for dnbc4tools, CNVkit normal reference for tumor-only CNV, ASCAT G1000 hg38 reference set, AmpliconSuite ecDNA data repo (aa_data_repo), clinical knowledgebases (CIViC + ClinVar), VerifyBamID2 binary + 1000G SVD panel for contamination QC; portable sources, download/build steps and verification (checksums where upstream publishes them) are in docs/refdata.md.
+- Cohort inputs: raw/{sample}_R1.fastq.gz / _R2.fastq.gz in the run workdir; homogeneous cohort declared in config/pairs.tsv (all pairs paired or all tumor-only; set tumor_only=true for tumor-only) and config/groups.tsv (assay column drives wgs/rnaseq/scrna gating).
+- Default gates: run_ecdna=true, run_ascat=true, run_verifybamid2=true, run_neoantigen=false (opt-in pvac/BigMHC), run_bqsr=true; disable or enable via --arg KEY=value.
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -503,7 +504,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-venus.svg?v=7e343d9047" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-venus.svg?v=7e343d9047" alt="oxo-flow-venus pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-venus — Tumor multi-omics pipeline covering the full path from raw FASTQ to a cohort clinical report with an auto-generated methods section.</p>
+<p class="ox-dag-caption">figure · oxo-flow-venus — Tumor multi-omics pipeline covering the path from raw FASTQ to a cohort clinical report with an auto-generated methods section.</p>
 
 </div>
 </details>

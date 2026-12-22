@@ -8,7 +8,7 @@ description: Metagenome assembly, binning and taxonomic classification — a nex
 <h1>Metagenome assembly, binning and taxonomic classification</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-mag" data-rating-coverage="default-path">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">metagenomics</span><span class="ox-tag">assembly</span><span class="ox-tag">binning</span><span class="ox-tag">taxonomy</span><span class="ox-tag">nf-core</span><span class="ox-tag">gtdbtk</span><span class="ox-tag ox-more-item">busco</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+1</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-mag" data-fleet-mode="full"></div>
-<p class="ox-desc">Turn paired-end metagenomic reads into quality-checked, taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, GTDB-Tk classification with a combined summary, PROKKA annotation, ALE evaluation and a final MultiQC report. The default short-read path of nf-core/mag, faithfully ported with the same tool versions and commands. Optional upstream branches are ported as when-gated rules, all off by default: host read removal (config.host_fasta), read normalization (config.bbnorm), adapterremoval/trimmomatic clipping (config.clip_tool), DAS Tool bin refinement (config.refine_bins_dastool), CheckM bin QC (config.run_checkm), CheckM2 bin QC (config.run_checkm2), GUNC contamination QC (config.run_gunc), Tiara domain classification (config.bin_domain_classification), CAT/BAT bin classification (config.cat_db), virus identification with geNomad (config.run_virus_identification) and eukaryotic gene prediction with MetaEuk (config.metaeuk_mmseqs_db and/or config.metaeuk_db). The config.bbnorm branch swaps the assembly rules to exclusive plain-input twins (spades_bbnorm/megahit_bbnorm, same outputs); remaining optional=any rules carry real static anchor inputs so clean-tree plans stay runnable under oxo-flow 0.38 (#1667) as well as 0.36.1.</p>
+<p class="ox-desc">Turn paired-end metagenomic reads into quality-checked, assembled, binned and taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, PROKKA annotation, ALE evaluation, optional GTDB-Tk classification and a final MultiQC report. The default short-read path of nf-core/mag 5.5.0 is ported with the same tool versions and equivalent analysis steps, invoked through oxo-flow; GTDB-Tk is off by default (run_gtdbtk=false) because its GTDB R232 reference package is ~100 GB user-provided data. Optional upstream branches (host read removal, bbnorm normalization, adapterremoval/trimmomatic clipping, DAS Tool refinement, CheckM/CheckM2/GUNC, Tiara, CAT/BAT, geNomad, long-read assembly/QC, ancient DNA, MetaEuk and BIgMAG) are ported as when-gated rules, all off by default. The ALE rules require a one-time pinned source build via scripts/build_ale.sh into the workflow&#x27;s content-addressed conda environment.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-mag" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-mag</code></div>
 </div>
@@ -67,19 +67,19 @@ Download the GTDB-Tk database (~100 GB), set `config.gtdb_db`, then run — the 
 
 ## Installation
 
-**Engine.** oxo-flow v0.36.1 (pinned in CI; requires >= 0.17.0)
+**Engine.** oxo-flow >= 0.17.0 (validated on v0.36.1, CI-pinned)
 
-**Toolchain.** conda envs — pinned
+**Toolchain.** conda envs — pinned (envs/*.yaml, versions pinned to the upstream nf-core/mag 5.5.0 module environments; conda or mamba required; oxo-flow auto-creates content-addressed <name>-<hash8> envs on first use; ALE binaries require the one-time scripts/build_ale.sh source build; no container layer)
 
 **Requirements.**
 
-- input: paired-end reads as {sample}_R1.fastq.gz / {sample}_R2.fastq.gz in config.input_dir (default test/fixtures/raw); mixed-layout cohorts (single-end, interleaved) and multi-lane samples via config.reads_sheet — a samplesheet TSV with sample, reads_1, reads_2, reads_layout
+- input: paired-end reads as {sample}_R1.fastq.gz / {sample}_R2.fastq.gz in config.input_dir (default test/fixtures/raw; default mode expects sample ids S1/S2); mixed-layout cohorts (single-end, interleaved), custom sample names and multi-lane samples via config.reads_sheet — a samplesheet TSV with sample, reads_1, reads_2, reads_layout[, lane_base] — with [workflow] metadata_file, reads_sheet, [[sample_groups]] and cohort_samples kept in sync (metadata_file is parse-time and not --arg-overridable)
 - compute: up to 12 CPUs / 140 GB RAM per rule (SPAdes 10 CPUs/72 GB/24 h; GTDB-Tk classifywf 2 CPUs/140 GB/12 h; defaults 1 thread/6 GB)
-- reference: GTDB-Tk database — download gtdbtk_data.tar.gz (~100 GB) or unpacked directory and set config.gtdb_db (oxo-flow cannot download it mid-run)
+- reference (optional; GTDB-Tk classification is off by default): enable with run_gtdbtk=true and gtdb_db=/path/gtdbtk_r232_data.tar.gz (GTDB R232 reference package expected by pinned GTDB-Tk 2.7.2, ~100 GB, tarball or unpacked directory; oxo-flow cannot download it mid-run)
 - reference: phiX genome FASTA bundled in the repo (assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz) — no download needed
 - reference (optional): host genome FASTA for config.host_fasta (host read removal branch); CheckM lineage database comes with the conda env (config.run_checkm branch, ~1.1 GB unpacked); Tiara downloads its model on first run (config.bin_domain_classification branch)
-- reference (optional, per gated branch): CheckM2 database — checkm2 database --download (~8 GB, config.run_checkm2); GUNC reference database — gunc download_db (~21 GB, config.run_gunc); CAT-nr database — CAT_pack download + prepare, archive or unpacked directory with db/ and tax/ subdirectories (config.cat_db); geNomad database — genomad download-database (~10 GB, config.run_virus_identification); each branch fails fast with a clear message when its database is not set
-- software: conda or mamba with the pinned envs/*.yaml environments (one per tool, no container layer)
+- reference (optional, per gated branch): CheckM2 database — checkm2 database --download (~10 GB, config.run_checkm2); GUNC reference database — gunc download_db (~21 GB, config.run_gunc); CAT-nr database — CAT_pack download + prepare, archive or unpacked directory with db/ and tax/ subdirectories (~35 GB, config.cat_db); geNomad database — genomad download-database (~10 GB, config.run_virus_identification); MetaEuk MMseqs/FASTA databases for config.metaeuk_mmseqs_db/config.metaeuk_db; each branch fails fast with a clear message when its database is not set
+- software: conda or mamba with the pinned envs/*.yaml environments (one per tool, no container layer; oxo-flow env list / env check inspect readiness); ALE binaries must be built once with scripts/build_ale.sh into the content-addressed ale-<hash8> environment
 - optional: disk — hundreds of GB for real datasets (GTDB-Tk database plus per-sample assemblies and bins)
 
 ```bash
@@ -573,7 +573,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-mag.svg?v=1f8cabe861" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-mag.svg?v=1f8cabe861" alt="oxo-flow-mag pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-mag — Turn paired-end metagenomic reads into quality-checked, taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, GTDB-Tk classification with a combined summary, PROKKA annotation, ALE evaluation and a final MultiQC report.</p>
+<p class="ox-dag-caption">figure · oxo-flow-mag — Turn paired-end metagenomic reads into quality-checked, assembled, binned and taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, PROKKA annotation, ALE evaluation, optional GTDB-Tk classification and a final MultiQC report.</p>
 
 </div>
 </details>
@@ -968,7 +968,7 @@ Live verification ran on real metagenome reference data with run_gtdbtk=false, p
 - remaining when-gated branches beyond the live queue (validate/lint/dry-run only)
 - default run on real metagenome data with run_gtdbtk=true at production scale
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/0d32bd578aef97c379bb6324acaba1e85befb34c/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/5f9a5a3b84bc3e6ef8592274804a03814f727a45/README.md#test).
 
 ## Fidelity
 
