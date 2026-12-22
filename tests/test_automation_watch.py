@@ -1,0 +1,310 @@
+from __future__ import annotations
+
+import datetime
+import json
+import pathlib
+
+from scripts.fleet import automation_watch as watch
+
+
+NOW = datetime.datetime(2026, 12, 22, 12, 0, tzinfo=datetime.timezone.utc)
+
+
+def _bench(**overrides):
+    data = {
+        "schema_version": 2,
+        "heartbeat_at": "2026-12-22T11:55:00+00:00",
+        "host": "bench-host",
+        "engine": "0.38.0",
+        "state": "online",
+        "lanes": [],
+        "disk_free_gb": 100,
+        "load1": 0.5,
+        "tests": {
+            "oxo-flow-a": {"verdict": "pass", "exit": 0,
+                           "at": "2026-12-22T10:00:00+08:00"},
+            "oxo-flow-b": {"verdict": "pass", "exit": 0,
+                           "at": "2026-12-22T10:00:00+08:00"},
+        },
+    }
+    data.update(overrides)
+    return data
+
+
+def _fleet(**overrides):
+    entry = {
+        "name": "oxo-flow-a",
+        "health": "ok",
+        "live": {"state": "valid", "evidence": {}},
+        "checks": {"validate": {"state": "pass"},
+                   "lint": {"state": "pass"},
+                   "dry_run": {"state": "pass"}},
+    }
+    data = {
+        "schema_version": 1,
+        "generated_at": "2026-12-22T08:00:00Z",
+        "engine": {"version": "0.38.0"},
+        "entries": [
+            entry,
+            dict(entry, name="oxo-flow-b"),
+        ],
+    }
+    data.update(overrides)
+    return data
+
+
+def _evaluate(bench=None, fleet=None, latest="v0.38.0", **kw):
+    return watch.evaluate(
+        registry_names=["oxo-flow-a", "oxo-flow-b"],
+        bench=_bench() if bench is None else bench,
+        fleet=_fleet() if fleet is None else fleet,
+        latest_engine_tag=latest, now=NOW, **kw)
+
+
+def _keys(report):
+    return {alert["key"] for alert in report["alerts"]}
+
+
+def test_healthy_snapshot_has_no_alerts():
+    report = _evaluate()
+    assert report["ok"] is True
+    assert report["alerts"] == []
+    assert report["entry_count"] == 2
+    body = watch.render_issue_body(report, mention="ShixiangWang")
+    assert "All automated bench/watchdog checks are passing" in body
+    assert "Attention: @ShixiangWang" in body
+    assert watch.parse_issue_keys(body) == []
+
+
+def test_bench_missing_stale_offline_and_bad_timestamp():
+    assert "bench-missing" in _keys(_evaluate(bench={}))
+    stale = _bench(heartbeat_at="2026-12-22T11:00:00+00:00")
+    assert "bench-heartbeat-stale" in _keys(_evaluate(bench=stale))
+    offline = _bench(state="offline")
+    assert "bench-offline" in _keys(_evaluate(bench=offline))
+    unreadable = _bench(heartbeat_at="not-a-time")
+    assert "bench-heartbeat-unreadable" in _keys(_evaluate(bench=unreadable))
+
+
+def test_bench_tests_fail_missing_and_running():
+    tests = {
+        "oxo-flow-a": {"verdict": "fail", "exit": 1, "at": "x"},
+        "oxo-flow-b": {"verdict": "running", "exit": None, "at": "x"},
+    }
+    report = _evaluate(bench=_bench(tests=tests))
+    assert _keys(report) == {"bench-test-fail:oxo-flow-a"}
+    report = _evaluate(bench=_bench(tests={
+        "oxo-flow-a": {"verdict": "pass", "exit": 0, "at": "x"}}))
+    assert _keys(report) == {"bench-test-missing:oxo-flow-b"}
+
+
+def test_status_missing_stale_health_live_and_entries():
+    assert "status-missing" in _keys(_evaluate(fleet={}))
+    slow = _fleet(generated_at="2026-12-20T00:00:00Z")
+    assert "status-stale" in _keys(_evaluate(fleet=slow))
+
+    fleet = _fleet()
+    fleet["entries"][0]["health"] = "fail"
+    fleet["entries"][0]["checks"]["dry_run"] = {"state": "fail"}
+    fleet["entries"][1]["live"] = {"state": "stale"}
+    report = _evaluate(fleet=fleet)
+    assert _keys(report) == {"status-health:oxo-flow-a",
+                             "status-live:oxo-flow-b"}
+    detail = next(a["detail"] for a in report["alerts"]
+                  if a["key"] == "status-health:oxo-flow-a")
+    assert "dry_run=fail" in detail
+
+    fleet = _fleet()
+    fleet["entries"] = [fleet["entries"][0]]
+    report = _evaluate(fleet=fleet)
+    assert _keys(report) == {"status-entry-missing:oxo-flow-b"}
+
+
+def test_engine_release_and_version_drift():
+    report = _evaluate(latest="v0.39.0")
+    assert _keys(report) == {"engine-release:v0.39.0"}
+    assert "0.38.0" in report["alerts"][0]["detail"]
+    assert _evaluate(latest="v0.38.0")["ok"] is True
+    assert _evaluate(latest="v0.37.9")["ok"] is True
+    assert _evaluate(latest="not-a-version")["ok"] is True
+
+    fleet = _fleet(engine={"version": "0.37.0"})
+    report = _evaluate(fleet=fleet)
+    assert _keys(report) == {"engine-version-drift"}
+
+
+def test_render_and_parse_markers_and_transitions():
+    report = _evaluate(
+        bench=_bench(heartbeat_at="2026-12-22T10:00:00+00:00"),
+        latest="v0.39.0")
+    body = watch.render_issue_body(report, mention="@ShixiangWang")
+    assert "Attention: @ShixiangWang" in body
+    keys = watch.parse_issue_keys(body)
+    assert keys == sorted(_keys(report))
+    assert watch.parse_issue_keys("no marker") is None
+    assert watch.parse_issue_keys(
+        "<!-- automation-watch-keys: [bad] -->") is None
+    comment = watch.transition_comment(
+        ["new-key"], ["old-key"],
+        {"new-key": {"title": "New title"}}, "2026-12-22T12:00:00Z")
+    assert "`new-key`: New title" in comment
+    assert "`old-key`" in comment
+    mention_comment = watch.transition_comment(
+        ["new-key"], [], {"new-key": {"title": "New"}},
+        "2026-12-22T12:00:00Z", mention="ShixiangWang")
+    assert "Attention: @ShixiangWang" in mention_comment
+    assert "Attention:" not in watch.transition_comment(
+        [], ["old-key"], {}, "2026-12-22T12:00:00Z", mention="ShixiangWang")
+
+
+class FakeGitHub:
+    def __init__(self, issues=None):
+        self.issues = list(issues or [])
+        self.events = []
+        self._next = max([int(i["number"]) for i in self.issues] or [0]) + 1
+
+    def list_issues(self, repo, label):
+        self.events.append(("list", repo, label))
+        return [dict(i) for i in self.issues if i.get("state", "open") == "open"]
+
+    def ensure_label(self, repo, label):
+        self.events.append(("label", repo, label))
+
+    def create_issue(self, repo, title, body, labels=None):
+        self.events.append(("create", repo, title, labels))
+        issue = {"number": self._next, "title": title, "body": body,
+                 "state": "open", "labels": labels or []}
+        self._next += 1
+        self.issues.append(issue)
+        return issue
+
+    def update_issue(self, repo, number, body):
+        self.events.append(("update", repo, number))
+        for issue in self.issues:
+            if int(issue["number"]) == int(number):
+                issue["body"] = body
+                return issue
+        raise AssertionError(f"missing issue {number}")
+
+    def comment_issue(self, repo, number, body):
+        self.events.append(("comment", repo, number, body))
+
+    def close_issue(self, repo, number):
+        self.events.append(("close", repo, number))
+        for issue in self.issues:
+            if int(issue["number"]) == int(number):
+                issue["state"] = "closed"
+
+
+def test_sync_issue_create_update_transition_and_close():
+    gh = FakeGitHub()
+    alert_report = _evaluate(
+        bench=_bench(heartbeat_at="2026-12-22T10:00:00+00:00"))
+    result = watch.sync_issue(gh, "o/r", alert_report, mention="ShixiangWang")
+    assert result.startswith("created issue #1")
+    assert ("label", "o/r", "automation-alert") in gh.events
+    create = [e for e in gh.events if e[0] == "create"][0]
+    assert create[3] == ["automation-alert"]
+    assert gh.issues[0]["body"].count("bench-heartbeat-stale") >= 1
+
+    gh.events.clear()
+    watch.sync_issue(gh, "o/r", alert_report)
+    assert any(e[0] == "update" for e in gh.events)
+    assert not any(e[0] == "comment" for e in gh.events)
+
+    gh.events.clear()
+    new_report = _evaluate(
+        bench=_bench(heartbeat_at="2026-12-22T10:00:00+00:00"),
+        latest="v0.39.0")
+    watch.sync_issue(gh, "o/r", new_report)
+    comments = [e for e in gh.events if e[0] == "comment"]
+    assert comments and "engine-release:v0.39.0" in comments[0][3]
+
+    gh.events.clear()
+    result = watch.sync_issue(gh, "o/r", _evaluate())
+    assert result.startswith("closed recovered issue(s): #1")
+    assert gh.issues[0]["state"] == "closed"
+    comments = [e for e in gh.events if e[0] == "comment"]
+    assert "All automated bench watchdog checks are passing again" in comments[0][3]
+
+
+def test_sync_issue_all_clear_no_issue_and_duplicates_closed():
+    gh = FakeGitHub()
+    assert watch.sync_issue(gh, "o/r", _evaluate()) == "all clear (no open issue)"
+    assert gh.events == [("list", "o/r", "automation-alert")]
+
+    gh = FakeGitHub([
+        {"number": 3, "body": "old", "state": "open"},
+        {"number": 4, "body": "dup", "state": "open"},
+    ])
+    alert_report = _evaluate(bench={})
+    watch.sync_issue(gh, "o/r", alert_report)
+    assert gh.issues[1]["state"] == "closed"
+    assert any(e[0] == "close" and e[2] == 4 for e in gh.events)
+
+
+def test_cli_dry_run(tmp_path, capsys):
+    registry = tmp_path / "pipelines.json"
+    registry.write_text(json.dumps([{"name": "oxo-flow-a"},
+                                    {"name": "oxo-flow-b"}]))
+    bench = tmp_path / "bench.json"
+    bench.write_text(json.dumps(_bench()))
+    fleet = tmp_path / "fleet.json"
+    fleet.write_text(json.dumps(_fleet()))
+    release = tmp_path / "release.json"
+    release.write_text(json.dumps({"tag_name": "v0.38.0"}))
+    rc = watch.main([
+        "--repo", "o/r", "--registry", str(registry),
+        "--bench", str(bench), "--fleet", str(fleet),
+        "--latest-release", str(release),
+        "--now", "2026-12-22T12:00:00Z", "--dry-run",
+        "--mention", "ShixiangWang",
+    ])
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "alerts=0" in out
+    assert "All automated bench/watchdog checks are passing" in out
+    assert "Attention: @ShixiangWang" in out
+
+
+def test_cli_bad_registry_returns_2(tmp_path, capsys):
+    rc = watch.main(["--repo", "o/r", "--registry", str(tmp_path / "nope"),
+                     "--dry-run"])
+    assert rc == 2
+    assert "cannot read registry" in capsys.readouterr().err
+
+
+def test_automation_watch_workflow_shape():
+    import yaml
+    wf = yaml.safe_load(pathlib.Path(
+        ".github/workflows/automation-watch.yml").read_text())
+    triggers = wf.get("on") or wf.get(True)
+    assert "schedule" in triggers and "workflow_dispatch" in triggers
+    assert wf["permissions"]["issues"] == "write"
+    assert wf["permissions"]["contents"] == "read"
+    job = wf["jobs"]["watch"]
+    text = " ".join(step.get("run", "") for step in job["steps"])
+    assert "contents/bench.json?ref=bench" in text
+    assert "contents/fleet.json?ref=status" in text
+    assert "python -m scripts.fleet.automation_watch" in text
+    env = job["steps"][-1].get("env", {})
+    assert "GITHUB_TOKEN" in env and "WATCHDOG_MENTION" in env
+
+
+def test_auto_merge_workflow_shape():
+    import yaml
+    wf = yaml.safe_load(pathlib.Path(
+        ".github/workflows/auto-merge-sync.yml").read_text())
+    triggers = wf.get("on") or wf.get(True)
+    assert triggers["workflow_run"]["workflows"] == ["pr-checks"]
+    job = wf["jobs"]["merge"]
+    condition = job["if"]
+    assert "bot/registry-sync" in condition
+    assert "conclusion == 'success'" in condition
+    assert "head_repository.full_name == github.repository" in condition
+    step = job["steps"][0]
+    assert "SYNC_TOKEN" in step["env"]["GH_TOKEN"]
+    script = step["run"]
+    assert "gh pr merge" in script
+    assert "--match-head-commit" in script
+    assert "static tests" in script

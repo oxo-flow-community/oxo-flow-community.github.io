@@ -6,7 +6,9 @@
 # cleans up only its own partial copy (the directory did not exist before
 # the attempt). Repos with a live wf-run are not fast-forwarded mid-run.
 # Cron: hourly (see bootstrap.sh). Egress on bench hosts is flaky: each
-# clone/fetch retries a few times before deferring to the next tick.
+# clone/fetch retries a few times before deferring to the next tick, and
+# every network git command is bounded (SYNC_GIT_TIMEOUT_SECS, default 120)
+# so one hung connection cannot block the remaining repositories.
 # Docs: docs/about/operations.md "Bench heartbeat".
 set -u
 
@@ -18,7 +20,16 @@ LOG="$LOG_DIR/sync-repos.log"
 DRY=0
 [ "${1:-}" = "--dry-run" ] && DRY=1
 PY="${BENCH_PYTHON:-python3}"
+GIT_TIMEOUT_SECS="${SYNC_GIT_TIMEOUT_SECS:-120}"
 if [ "$DRY" = 0 ]; then mkdir -p "$LOG_DIR" "$REPOS"; fi
+
+run_git_limited() {
+  if command -v timeout >/dev/null 2>&1; then
+    timeout -k 10 "$GIT_TIMEOUT_SECS" "$@"
+  else
+    "$@"
+  fi
+}
 
 log() {
   if [ "$DRY" = 1 ]; then echo "[sync-repos] $*"
@@ -63,7 +74,7 @@ while read -r name url; do
     if [ "$DRY" = 1 ]; then log "+ re-clone empty debris $dest"; continue; fi
     log "WARN $name: empty clone (no commits) — re-cloning"
     rm -rf "$dest"
-    if git clone --quiet "$url" "$dest" 2>/dev/null && has_commits "$dest"; then
+    if run_git_limited git clone --quiet "$url" "$dest" 2>/dev/null && has_commits "$dest"; then
       CLONED=$((CLONED + 1)); log "re-cloned $name"
     else
       rm -rf "$dest"
@@ -77,7 +88,7 @@ while read -r name url; do
     if [ "$DRY" = 1 ]; then log "+ ff $dest"; continue; fi
     ok=0
     for i in 1 2 3; do
-      if git -C "$dest" fetch --quiet origin 2>/dev/null \
+      if run_git_limited git -C "$dest" fetch --quiet origin 2>/dev/null \
          && { git -C "$dest" merge --ff-only --quiet origin/HEAD 2>/dev/null \
               || git -C "$dest" merge --ff-only --quiet origin/main 2>/dev/null; }; then
         ok=1; break
@@ -93,7 +104,7 @@ while read -r name url; do
   else
     ok=0
     for i in 1 2 3; do
-      if git clone --quiet "$url" "$dest" 2>/dev/null && has_commits "$dest"; then
+      if run_git_limited git clone --quiet "$url" "$dest" 2>/dev/null && has_commits "$dest"; then
         ok=1; break
       fi
       # dest did not exist before this tick: any content now is our debris.

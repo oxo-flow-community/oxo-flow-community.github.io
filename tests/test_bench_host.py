@@ -687,6 +687,43 @@ def test_sync_repos_recovers_hijacked_empty_clone(tmp_path):
     assert "ff failed" not in log_text2
 
 
+def test_sync_repos_bounds_network_git_calls(tmp_path):
+    """A hung egress fetch must not block every remaining repo: network git
+    commands run under timeout -k 10 $SYNC_GIT_TIMEOUT_SECS."""
+    bench = tmp_path / "bench"
+    site = bench / "site"
+    (site / "data").mkdir(parents=True)
+    seed = tmp_path / "seed"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(seed)], check=True)
+    (seed / "main.oxoflow").write_text("# wf\n")
+    subprocess.run(["git", "-C", str(seed), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(seed), "-c", "user.email=t@t",
+                    "-c", "user.name=t", "commit", "-qm", "seed"], check=True)
+    (site / "data" / "pipelines.json").write_text(json.dumps([
+        {"name": "oxo-flow-mag", "repo_url": str(seed)},
+    ]))
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    calls = tmp_path / "timeout-calls"
+    (shim / "timeout").write_text(
+        "#!/bin/bash\n"
+        'printf "%s\\n" "$*" >> "$TIMEOUT_CALLS"\n'
+        "shift 3\n"
+        'exec "$@"\n'
+    )
+    (shim / "timeout").chmod(0o755)
+    (shim / "pgrep").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "pgrep").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
+               TIMEOUT_CALLS=str(calls), SYNC_GIT_TIMEOUT_SECS="7")
+    subprocess.run(["bash", str(BENCH_HOST / "sync-repos.sh")],
+                   cwd=REPO, env=env, capture_output=True, text=True, check=True)
+    recorded = calls.read_text()
+    assert "-k 10 7 git clone --quiet" in recorded
+    assert (bench / "runs" / "repos" / "oxo-flow-mag" / "main.oxoflow").exists()
+
+
 def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     """Regression (fleet rollout): launches failed exit=127 because the
     engine was not on PATH — autolaunch must hand wf-run an explicit

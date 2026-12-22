@@ -14,7 +14,9 @@ standard is in [Live testing](live-testing.md).
 | When | What runs | Where to look |
 |---|---|---|
 | Daily 05:17 UTC | `fleet.yml` verifies every registry entry and publishes `status` | Actions → fleet; `/status/` |
-| Daily 06:30 UTC | `sync-registry.yml` syncs repository metadata; opens a PR only on changes | Actions → sync-registry; open PRs |
+| Daily 06:30 UTC | `sync-registry.yml` syncs repository metadata; opens/updates a PR on changes | Actions → sync-registry; open PRs |
+| On green `pr-checks` for `bot/registry-sync` | `auto-merge-sync.yml` merges the sync PR (SYNC_TOKEN) and deletes the branch | Actions → auto-merge-sync; deploy |
+| Every 30 minutes | `automation-watch.yml` checks bench heartbeat, live-test verdicts, status freshness/health/live evidence, and new oxo-flow releases; maintains one `automation-alert` issue (creates/updates, comments on transitions, closes on recovery) | Actions → automation-watch; issues label `automation-alert` |
 | Every push to `main` | `deploy.yml` drift gate, engine spot-check, Pages deploy, smoke test | Actions → deploy |
 | Every 5 minutes | bench server publishes `bench.json` | `/status/` bench panel; `bench` branch |
 | Every 15 minutes | bench server fast-forwards its `site/` checkout to `origin/main` | `var/log/ff-site.log` |
@@ -23,8 +25,13 @@ standard is in [Live testing](live-testing.md).
 
 A typical maintainer loop is: merge a workflow/registry PR → let `deploy.yml`
 build it → let the next fleet run (or dispatch one) verify it → check
-`/status/` and the pipeline page → merge the next sync PR if its diff is
-expected.
+`/status/` and the pipeline page. Registry sync PRs merge themselves once
+`pr-checks` is green; the `automation-alert` issue is the reminder queue for
+host silence, failing live tests, stale/missing evidence, unhealthy fleet
+status, or a newer oxo-flow release. The watchdog mentions
+`vars.WATCHDOG_MENTION` (default `ShixiangWang`). Host `sync-repos` bounds each
+network git command with `SYNC_GIT_TIMEOUT_SECS` (default 120s) so one hung
+fetch cannot block the remaining repositories.
 
 ## Add a workflow
 
@@ -162,9 +169,9 @@ matrix is generated from the registry.
 | Secret | Scope | Used by |
 |---|---|---|
 | `FLEET_TOKEN` | fine-grained, public-repository read | fleet plan/aggregate, sync metadata fetch |
-| `SYNC_TOKEN` | this site repo: contents read/write, pull requests read/write | `sync-registry.yml` (`GH_TOKEN` for the bot PR) |
+| `SYNC_TOKEN` | this site repo: contents read/write, pull requests read/write | `sync-registry.yml` (`GH_TOKEN` for the bot PR); `auto-merge-sync.yml` (merge so deploy triggers) |
 | `BENCH_TOKEN` | this site repo: contents read/write | bench server heartbeat; `bench-check.yml` |
-| `GITHUB_TOKEN` | workflow-scoped, granted per job | fleet status-branch publish |
+| `GITHUB_TOKEN` | workflow-scoped, granted per job | fleet status-branch publish; automation-watch issue alerts (needs `issues: write` in that workflow) |
 | `WORKFLOWHUB_TOKEN` | WorkflowHub registration only | DOI registration, not fleet |
 
 `FLEET_TOKEN` must have access to the engine repository, every catalog workflow

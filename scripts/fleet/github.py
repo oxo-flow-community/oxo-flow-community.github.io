@@ -121,3 +121,8 @@ class GitHub:
     def comment_issue(self, repo: str, number: int, body: str) -> dict:
         return self.request("POST", f"/repos/{repo}/issues/{number}/comments",
                             {"body": body})
+
+    def close_issue(self, repo: str, number: int,
+                    state_reason: str = "completed") -> dict:
+        return self.request("PATCH", f"/repos/{repo}/issues/{number}",
+                            {"state": "closed", "state_reason": state_reason})
