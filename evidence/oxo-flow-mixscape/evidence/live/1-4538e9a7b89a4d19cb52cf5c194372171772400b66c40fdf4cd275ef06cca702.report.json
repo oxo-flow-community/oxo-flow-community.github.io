@@ -1,0 +1,744 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "oxo-flow-mixscape Report",
+  "generated_at": "2026-12-22T19:02:34.707956822Z",
+  "workflow_name": "oxo-flow-mixscape",
+  "workflow_version": "0.11.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "10 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "8",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "63.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "annot_export",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "config_export",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "env_export_lda",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "env_export_mixscape",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "lda_cohort_S1",
+            "success",
+            "9.0s",
+            "0"
+          ],
+          [
+            "lda_cohort_S2",
+            "success",
+            "9.0s",
+            "0"
+          ],
+          [
+            "mixscape_cohort_S1",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "mixscape_cohort_S2",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "visualize_cohort_S1",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "visualize_cohort_S2",
+            "success",
+            "8.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "annot_export",
+            "1.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "config_export",
+            "2.00s",
+            "1MB",
+            "1.0s",
+            "0"
+          ],
+          [
+            "env_export_lda",
+            "6.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "env_export_mixscape",
+            "6.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "lda_cohort_S1",
+            "9.00s",
+            "1MB",
+            "8.0s",
+            "0"
+          ],
+          [
+            "lda_cohort_S2",
+            "9.00s",
+            "1MB",
+            "8.0s",
+            "0"
+          ],
+          [
+            "mixscape_cohort_S1",
+            "7.00s",
+            "3MB",
+            "8.0s",
+            "0"
+          ],
+          [
+            "mixscape_cohort_S2",
+            "7.00s",
+            "3MB",
+            "13.0s",
+            "0"
+          ],
+          [
+            "visualize_cohort_S1",
+            "8.00s",
+            "1MB",
+            "7.0s",
+            "0"
+          ],
+          [
+            "visualize_cohort_S2",
+            "8.00s",
+            "1MB",
+            "7.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "oxo-flow-mixscape"
+          ],
+          [
+            "Version",
+            "0.11.0"
+          ],
+          [
+            "Total Rules",
+            "8"
+          ],
+          [
+            "Detected Domain",
+            "Generic"
+          ],
+          [
+            "Description",
+            "Pooled CRISPR perturbation analysis with Seurat Mixscape (port of epigen/mixscape_seurat v2.0.3)"
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "annotation, antibody_capture, assay, cps_split_by_col, data_dir, fine_mode, gene_col, grna_col, grna_split_symbol, lda_npcs, lfc_th, mem, min_cells, min_de_genes, mixscape_split_by_col, n_neighbors, ndims, nt_term, paired_pairs_count, paired_pairs_list, project_name, prtb_type, result_path, samples_cohort, samples_list, threads, variable_features_only"
+          ],
+          [
+            "Samples",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "mixscape_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && conda run --no-capture-output -n seurat_mixscape-695b6be0 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mixscape_seurat/S1'\\'' '\\''results/mixscape_seurat/S1/plots'\\''\nRscript scripts/mixscape.R test/fixtures/data/S1.rds results/mixscape_seurat/S1/ALL_object.rds \"SCT\" \"0\" \"-\" \"gRNAcall\" \"KOcall\" \"NonTargeting\" \"30\" \"40\" \"\" \"FALSE\" \"0.1\" \"\" \"5\" \"5\" \"KO\" \"10\"\n'"
+          ],
+          [
+            "mixscape_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && conda run --no-capture-output -n seurat_mixscape-695b6be0 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mixscape_seurat/S2'\\'' '\\''results/mixscape_seurat/S2/plots'\\''\nRscript scripts/mixscape.R test/fixtures/data/S2.rds results/mixscape_seurat/S2/ALL_object.rds \"SCT\" \"0\" \"-\" \"gRNAcall\" \"KOcall\" \"NonTargeting\" \"30\" \"40\" \"\" \"FALSE\" \"0.1\" \"\" \"5\" \"5\" \"KO\" \"10\"\n'"
+          ],
+          [
+            "lda_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && conda run --no-capture-output -n seurat_lda-6c134891 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mixscape_seurat/S1'\\'' '\\''results/mixscape_seurat/S1/plots'\\''\nRscript scripts/lda.R results/mixscape_seurat/S1/ALL_object.rds \"SCT\" \"KOcall\" \"NonTargeting\" \"KO\" \"0.1\" \"10\"\n'"
+          ],
+          [
+            "lda_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && conda run --no-capture-output -n seurat_lda-6c134891 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mixscape_seurat/S2'\\'' '\\''results/mixscape_seurat/S2/plots'\\''\nRscript scripts/lda.R results/mixscape_seurat/S2/ALL_object.rds \"SCT\" \"KOcall\" \"NonTargeting\" \"KO\" \"0.1\" \"10\"\n'"
+          ],
+          [
+            "visualize_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && conda run --no-capture-output -n seurat_mixscape-695b6be0 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mixscape_seurat/S1/plots'\\''\nRscript scripts/visualize.R results/mixscape_seurat/S1/ALL_object.rds \"KOcall\" \"NonTargeting\" \"KO\" \"\" \"\" \"\"'"
+          ],
+          [
+            "visualize_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && conda run --no-capture-output -n seurat_mixscape-695b6be0 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mixscape_seurat/S2/plots'\\''\nRscript scripts/visualize.R results/mixscape_seurat/S2/ALL_object.rds \"KOcall\" \"NonTargeting\" \"KO\" \"\" \"\" \"\"'"
+          ],
+          [
+            "visualize_antibody",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "env_export_mixscape",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && conda run --no-capture-output -n seurat_mixscape-695b6be0 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mixscape_seurat/envs'\\''\nconda env export > results/mixscape_seurat/envs/seurat_mixscape.yaml'"
+          ],
+          [
+            "env_export_lda",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && conda run --no-capture-output -n seurat_lda-6c134891 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mixscape_seurat/envs'\\''\nconda env export > results/mixscape_seurat/envs/seurat_lda.yaml'"
+          ],
+          [
+            "config_export",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && conda run --no-capture-output -n config_export-0d2d5973 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/mixscape_seurat/configs'\\''\npython scripts/export_config.py \"32000\" \"1\" \"test/fixtures/annotation.csv\" \"results\" \"myCROPseq\" \"-\" \"SCT\" \"0\" \"gRNAcall\" \"KOcall\" \"NonTargeting\" \"30\" \"40\" \"\" \"FALSE\" \"0.1\" \"\" \"5\" \"5\" \"KO\" \"10\" \"\" \"results/mixscape_seurat/configs/myCROPseq_config.yaml\"'"
+          ],
+          [
+            "annot_export",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape' && mkdir -p 'results/mixscape_seurat/configs'\ncp test/fixtures/annotation.csv results/mixscape_seurat/configs/myCROPseq_annot.csv"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "annot_export",
+                "test/fixtures/annotation.csv",
+                "68 B",
+                "2026-12-12T17:05:33Z"
+              ],
+              [
+                "lda_cohort_S1",
+                "results/mixscape_seurat/S1/ALL_object.rds",
+                "186.2 KiB",
+                "2026-12-22T19:01:30Z"
+              ],
+              [
+                "lda_cohort_S2",
+                "results/mixscape_seurat/S2/ALL_object.rds",
+                "185.5 KiB",
+                "2026-12-22T19:01:31Z"
+              ],
+              [
+                "mixscape_cohort_S1",
+                "test/fixtures/data/S1.rds",
+                "77.8 KiB",
+                "2026-12-18T12:54:16Z"
+              ],
+              [
+                "mixscape_cohort_S2",
+                "test/fixtures/data/S2.rds",
+                "79.1 KiB",
+                "2026-12-18T12:54:16Z"
+              ],
+              [
+                "visualize_cohort_S1",
+                "results/mixscape_seurat/S1/ALL_object.rds",
+                "186.2 KiB",
+                "2026-12-22T19:01:30Z"
+              ],
+              [
+                "visualize_cohort_S2",
+                "results/mixscape_seurat/S2/ALL_object.rds",
+                "185.5 KiB",
+                "2026-12-22T19:01:31Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.38.0"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (7 rules), system (1 rule)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "S1",
+          "S2"
+        ],
+        "rows": [
+          [
+            "annot_export",
+            "-",
+            "-"
+          ],
+          [
+            "config_export",
+            "-",
+            "-"
+          ],
+          [
+            "env_export_lda",
+            "-",
+            "-"
+          ],
+          [
+            "env_export_mixscape",
+            "-",
+            "-"
+          ],
+          [
+            "lda",
+            "success",
+            "success"
+          ],
+          [
+            "mixscape",
+            "success",
+            "success"
+          ],
+          [
+            "visualize",
+            "success",
+            "success"
+          ],
+          [
+            "visualize_antibody",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.38.0"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:bac7c8415e21e75aa01585f9f4786137ae6bf125110fb67761bae18f8acb4116"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "30ef10cdf7a574229c9e0a47549f360372146198"
+          ],
+          [
+            "Env lock annot_export",
+            "system|unavailable"
+          ],
+          [
+            "Env lock config_export",
+            "conda|sha256:c9f7f443d2168a8bbf96d72df9db6e7d550c6f1f8620595b0ae170fb718952f5"
+          ],
+          [
+            "Env lock env_export_lda",
+            "conda|sha256:1f86a3e375adb1ea16cce3fde637e2d99778a7c1af7bdbb00580ad3460c65f55"
+          ],
+          [
+            "Env lock env_export_mixscape",
+            "conda|sha256:06f5bd4e3081115eb64afc908a0ec4198e862b315cb26bc8b36e9b98dff3bb95"
+          ],
+          [
+            "Env lock lda_cohort_S1",
+            "conda|sha256:1f86a3e375adb1ea16cce3fde637e2d99778a7c1af7bdbb00580ad3460c65f55"
+          ],
+          [
+            "Env lock lda_cohort_S2",
+            "conda|sha256:1f86a3e375adb1ea16cce3fde637e2d99778a7c1af7bdbb00580ad3460c65f55"
+          ],
+          [
+            "Env lock mixscape_cohort_S1",
+            "conda|sha256:06f5bd4e3081115eb64afc908a0ec4198e862b315cb26bc8b36e9b98dff3bb95"
+          ],
+          [
+            "Env lock mixscape_cohort_S2",
+            "conda|sha256:06f5bd4e3081115eb64afc908a0ec4198e862b315cb26bc8b36e9b98dff3bb95"
+          ],
+          [
+            "Env lock visualize_antibody_cohort_S1",
+            "conda|sha256:06f5bd4e3081115eb64afc908a0ec4198e862b315cb26bc8b36e9b98dff3bb95"
+          ],
+          [
+            "Env lock visualize_antibody_cohort_S2",
+            "conda|sha256:06f5bd4e3081115eb64afc908a0ec4198e862b315cb26bc8b36e9b98dff3bb95"
+          ],
+          [
+            "Env lock visualize_cohort_S1",
+            "conda|sha256:06f5bd4e3081115eb64afc908a0ec4198e862b315cb26bc8b36e9b98dff3bb95"
+          ],
+          [
+            "Env lock visualize_cohort_S2",
+            "conda|sha256:06f5bd4e3081115eb64afc908a0ec4198e862b315cb26bc8b36e9b98dff3bb95"
+          ],
+          [
+            "Selected backend config_export",
+            "conda"
+          ],
+          [
+            "Selected backend env_export_lda",
+            "conda"
+          ],
+          [
+            "Selected backend env_export_mixscape",
+            "conda"
+          ],
+          [
+            "Selected backend lda_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend lda_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend mixscape_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend mixscape_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend visualize_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend visualize_cohort_S2",
+            "conda"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "mixscape",
+            "shell",
+            "1",
+            "6",
+            "conda",
+            "t=8 m=32000M"
+          ],
+          [
+            "lda",
+            "shell",
+            "1",
+            "7",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "visualize",
+            "script",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "visualize_antibody",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=32000M"
+          ],
+          [
+            "env_export_mixscape",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "env_export_lda",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "config_export",
+            "script",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=1000M"
+          ],
+          [
+            "annot_export",
+            "shell",
+            "1",
+            "1",
+            "system",
+            "t=1 m=1000M"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "mixscape",
+            "oxo-flow-mixscape:mixscape",
+            "conda",
+            "conda_file=envs/seurat_mixscape.yaml, conda_file_sha256=sha256:695b6be08cb77465992d2a2b91e5efd81771f2e9426549fdac04e85ca3e3bbae, conda_env=seurat_mixscape",
+            "-"
+          ],
+          [
+            "lda",
+            "oxo-flow-mixscape:lda",
+            "conda",
+            "conda_file=envs/seurat_lda.yaml, conda_file_sha256=sha256:6c134891f32741ef40320ce36c0a38a0c70bb85187eefc107313b0fe8daa8820, conda_env=seurat_lda",
+            "-"
+          ],
+          [
+            "visualize",
+            "oxo-flow-mixscape:visualize",
+            "conda",
+            "conda_file=envs/seurat_mixscape.yaml, conda_file_sha256=sha256:695b6be08cb77465992d2a2b91e5efd81771f2e9426549fdac04e85ca3e3bbae, conda_env=seurat_mixscape",
+            "-"
+          ],
+          [
+            "visualize_antibody",
+            "oxo-flow-mixscape:visualize_antibody",
+            "conda",
+            "conda_file=envs/seurat_mixscape.yaml, conda_file_sha256=sha256:695b6be08cb77465992d2a2b91e5efd81771f2e9426549fdac04e85ca3e3bbae, conda_env=seurat_mixscape",
+            "-"
+          ],
+          [
+            "env_export_mixscape",
+            "oxo-flow-mixscape:env_export_mixscape",
+            "conda",
+            "conda_file=envs/seurat_mixscape.yaml, conda_file_sha256=sha256:695b6be08cb77465992d2a2b91e5efd81771f2e9426549fdac04e85ca3e3bbae, conda_env=seurat_mixscape",
+            "-"
+          ],
+          [
+            "env_export_lda",
+            "oxo-flow-mixscape:env_export_lda",
+            "conda",
+            "conda_file=envs/seurat_lda.yaml, conda_file_sha256=sha256:6c134891f32741ef40320ce36c0a38a0c70bb85187eefc107313b0fe8daa8820, conda_env=seurat_lda",
+            "-"
+          ],
+          [
+            "config_export",
+            "oxo-flow-mixscape:config_export",
+            "conda",
+            "conda_file=envs/config_export.yaml, conda_file_sha256=sha256:0d2d597364df05fdf5f3cb8092154624dfb37a9e0fdc6697cd2314c7c253b7c0, conda_env=config_export",
+            "-"
+          ],
+          [
+            "annot_export",
+            "oxo-flow-mixscape:annot_export",
+            "system",
+            "-",
+            "system environment — no software versions are declared for this rule"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-mixscape/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "30ef10cdf7a574229c9e0a47549f360372146198"
+}
