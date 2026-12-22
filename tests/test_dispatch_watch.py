@@ -126,7 +126,7 @@ def test_dispatch_watch_redacts_http_body_before_truncation(
     mod = _module()
     home = tmp_path / "bench"
     (home / "etc").mkdir(parents=True)
-    token = "a" * 250
+    token = "".join(f"seg{i:03d}_" for i in range(40))
     (home / "etc" / "actions-token").write_text(token + "\n")
 
     def fake_urlopen(req, timeout=0):
@@ -140,7 +140,57 @@ def test_dispatch_watch_redacts_http_body_before_truncation(
     assert rc == 1
     assert "status=403" in out
     assert token not in out
+    assert "seg000_" not in out and "seg010_" not in out
     assert "[redacted]" in out
+
+
+def test_dispatch_watch_explicit_token_file_length_and_body_read_error(
+        tmp_path, monkeypatch, capsys):
+    mod = _module()
+    home = tmp_path / "bench"
+    home.mkdir(parents=True)
+    explicit = tmp_path / "my-token"
+    explicit.write_text("explicit-token-value\n")
+    seen = {}
+
+    def ok_urlopen(req, timeout=0):
+        seen["auth"] = req.get_header("Authorization")
+        return _Response()
+
+    monkeypatch.setattr(mod.urllib.request, "urlopen", ok_urlopen)
+    rc = mod.main(["--bench-home", str(home), "--token-file", str(explicit),
+                   "--repo", "o/r"])
+    out = capsys.readouterr().out
+    assert rc == 0 and "status=204" in out
+    assert seen["auth"] == "Bearer explicit-token-value"
+
+    long_token = "b" * 513
+    explicit.write_text(long_token + "\n")
+    rc = mod.main(["--bench-home", str(home), "--token-file", str(explicit),
+                   "--repo", "o/r"])
+    out = capsys.readouterr().out
+    assert rc == 1 and "invalid characters or length" in out
+    assert long_token not in out
+
+    explicit.write_text("normal-token\n")
+
+    class BadBody:
+        def read(self, *_args):
+            raise OSError("body read failed")
+
+        def close(self):
+            pass
+
+    def bad_http(req, timeout=0):
+        raise urllib.error.HTTPError(
+            req.full_url, 403, "Forbidden", {}, BadBody())
+
+    monkeypatch.setattr(mod.urllib.request, "urlopen", bad_http)
+    rc = mod.main(["--bench-home", str(home), "--token-file", str(explicit),
+                   "--repo", "o/r"])
+    out = capsys.readouterr().out
+    assert rc == 1 and "status=403" in out
+    assert "normal-token" not in out
 
 
 def test_dispatch_watch_handles_non_utf8_empty_and_unreadable_tokens(
@@ -249,3 +299,59 @@ def test_dispatch_watch_wrapper_never_logs_malformed_token(tmp_path):
     log = (bench / "var" / "log" / "dispatch-watch.log").read_text()
     assert "invalid characters" in log
     assert "SUPERSECRET" not in log and "line1" not in log
+
+
+def test_dispatch_watch_wrapper_redacts_403_and_non_utf8_logs(tmp_path):
+    import http.server
+    import os
+    import subprocess
+    import threading
+    repo = Path(__file__).resolve().parents[1]
+    bench = tmp_path / "bench"
+    script = bench / "site" / "scripts" / "bench-host" / "dispatch_watch.py"
+    script.parent.mkdir(parents=True)
+    shutil.copy2(repo / "scripts" / "bench-host" / "dispatch_watch.py", script)
+    (bench / "etc").mkdir(parents=True)
+    token = "wrapper-secret-token-0123456789"
+    (bench / "etc" / "actions-token").write_text(token + "\n")
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", "0"))
+            self.rfile.read(length)
+            body = json.dumps({"message": f"denied {token}"}).encode()
+            self.send_response(403)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *_args):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        (bench / "etc" / "host.env").write_text(
+            f"GITHUB_API_URL=http://127.0.0.1:{server.server_port}\n")
+        env = dict(os.environ, BENCH_HOME=str(bench), BENCH_PYTHON="python3")
+        subprocess.run(
+            ["bash", str(repo / "scripts" / "bench-host" /
+                         "dispatch-watch.sh")],
+            env=env, capture_output=True, text=True, check=True)
+        log = (bench / "var" / "log" / "dispatch-watch.log").read_text()
+        assert "status=403" in log
+        assert "[redacted]" in log
+        assert token not in log
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    (bench / "etc" / "actions-token").write_bytes(b"\xff\xfeSECRET\n")
+    subprocess.run(
+        ["bash", str(repo / "scripts" / "bench-host" / "dispatch-watch.sh")],
+        env=dict(os.environ, BENCH_HOME=str(bench), BENCH_PYTHON="python3"),
+        capture_output=True, text=True, check=True)
+    log = (bench / "var" / "log" / "dispatch-watch.log").read_text()
+    assert "not valid UTF-8" in log
+    assert "SECRET" not in log

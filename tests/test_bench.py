@@ -165,14 +165,23 @@ def test_running_started_at_parses_real_and_legacy_formats(tmp_path):
 
 def test_rule_stdout_containing_run_start_not_treated_as_new_run(tmp_path):
     runs = tmp_path / "runs"
-    (runs / "repos" / "r").mkdir(parents=True)
+    (runs / "repos" / "failed").mkdir(parents=True)
+    (runs / "repos" / "active").mkdir(parents=True)
     (runs / "logs").mkdir()
-    (runs / "logs" / "r.log").write_text(
+    (runs / "logs" / "failed.log").write_text(
         "=== 2026-12-22T18:25:02+08:00 run start: main ===\n"
+        'INFO {"event":"rule_failed","rule":"quant","exit_code":1}\n'
+        "Root Cause: Process exited with code 1\n"
         "pre-run start check passed\n"
-        "=== 2026-12-22T18:30:00+08:00 run end: exit=0 ===\n")
+        "=== 2026-12-22T18:30:00+08:00 run end: exit=1 ===\n")
+    (runs / "logs" / "active.log").write_text(
+        "=== 2026-12-22T18:25:02+08:00 run start: main ===\n"
+        "pre-run start check passed\n")
     tests = collect_tests(runs, parked=set())
-    assert tests["r"]["verdict"] == "pass"
-    assert tests["r"]["at"] == "2026-12-22T18:30:00+08:00"
-    running = collect_tests(runs, parked=set(), running={"r"})
-    assert running["r"]["verdict"] == "pass"
+    assert tests["failed"]["verdict"] == "fail"
+    assert tests["failed"]["at"] == "2026-12-22T18:30:00+08:00"
+    assert tests["failed"]["failed_rule"] == "quant"
+    assert "Process exited with code 1" in tests["failed"]["root_cause"]
+    running = collect_tests(runs, parked=set(), running={"active"})
+    assert running["active"]["verdict"] == "running"
+    assert running["active"]["started_at"] == "2026-12-22T18:25:02+08:00"

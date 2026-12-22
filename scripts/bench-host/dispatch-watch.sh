@@ -8,12 +8,14 @@
 # grant Actions: write to $BENCH_HOME/etc/bench-token.
 # Docs: docs/about/operations.md.
 set -u
+umask 077
 
 BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
 if [ -r "$BENCH_HOME/etc/host.env" ]; then
   # shellcheck disable=SC1091
   . "$BENCH_HOME/etc/host.env"
 fi
+if [ -n "${GITHUB_API_URL:-}" ]; then export GITHUB_API_URL; fi
 LOG_DIR="$BENCH_HOME/var/log"
 LOG="$LOG_DIR/dispatch-watch.log"
 PY="${BENCH_PYTHON:-python3}"
