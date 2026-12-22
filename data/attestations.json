@@ -394,11 +394,11 @@
       "surface_version": 1
     },
     "oxo-flow-venus": {
-      "approved_rating": "community",
-      "maintainer": "author",
-      "review": null,
-      "reviewed_at": "2026-12-21",
-      "reviewed_commit": "37555a4116e0f8a7bdc9c9422b3da2e9f3bcf6d2",
+      "approved_rating": "live-verified",
+      "maintainer": "community-team",
+      "review": "maintainer",
+      "reviewed_at": "2026-12-23",
+      "reviewed_commit": "b18ba3a02d5db19c0713f70b105d7bcbd1e170b6",
       "source": {
         "license": "Apache-2.0",
         "repo": "WangLabCSU/oxo-flow-venus",
@@ -406,7 +406,7 @@
         "tag": "v0.5.0",
         "url": "https://github.com/WangLabCSU/oxo-flow-venus"
       },
-      "surface_hash": "sha256:5c98f08048701eebb313f383d3f91df350bb91fa93b8be7397e538184a9ce0f4",
+      "surface_hash": "sha256:2a61c68996983509b2c77dd683c35722ebccf4d5952a68b08dbef8b1125f14c9",
       "surface_version": 1
     },
     "oxo-flow-viralrecon": {

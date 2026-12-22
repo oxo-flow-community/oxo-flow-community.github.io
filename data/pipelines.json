@@ -4957,7 +4957,7 @@
   "name": "oxo-flow-venus",
   "title": "Tumor multi-omics WGS/WES: somatic SNV/indel, CNV, SV, MSI and signature analysis with bulk/scRNA-seq cohort clinical reporting",
   "origin": "original",
-  "rating": "community",
+  "rating": "live-verified",
   "engine": "oxo-flow",
   "source": {
    "repo": "WangLabCSU/oxo-flow-venus",
@@ -5123,9 +5123,9 @@
   "quickstart_note": "Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheets). Dry-run validates the DAG without compute; committed `tests/` parse and cross-check the shipped workflow fragments and pixi environments.",
   "compute": "up to 22 threads / 64 GB per rule (ascat_paired); 16 threads / 64 GB for bwa_mem2, star_align, scrna_count and ampliconsuite; whole-cohort runs need the full WGS/WES + RNA FASTQ set and GB-to-TB scratch under .oxo-flow/",
   "repo_head": {
-   "sha": "37555a4116e0f8a7bdc9c9422b3da2e9f3bcf6d2",
+   "sha": "b18ba3a02d5db19c0713f70b105d7bcbd1e170b6",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-23"
  }
 ]
