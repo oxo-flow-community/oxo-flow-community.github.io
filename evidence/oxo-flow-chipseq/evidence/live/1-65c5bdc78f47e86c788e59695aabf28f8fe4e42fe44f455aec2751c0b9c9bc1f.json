@@ -8,6 +8,6 @@
   "fixture": "test/fixtures",
   "exit": 0,
   "report_path": "evidence/live/1-65c5bdc78f47e86c788e59695aabf28f8fe4e42fe44f455aec2751c0b9c9bc1f.report.json",
-  "report_sha256": "7d9dcac1ba37511a0cea3794d2f44aaf9c2f13f322085a77f95529219ca2e7cc",
+  "report_sha256": "fb679edfeb066d4dc375210aa3c0ccfcf78b1a6d909cfa26eeb9223234eb109d",
   "operator": "oxo-bench-fleet"
 }
