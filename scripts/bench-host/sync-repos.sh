@@ -9,7 +9,8 @@
 # clone/fetch retries a few times before deferring to the next tick, and
 # every network git command is bounded (SYNC_GIT_TIMEOUT_SECS, default 120,
 # configurable in $BENCH_HOME/etc/host.env) so one hung connection cannot
-# block the remaining repositories.
+# block the remaining repositories; a fallback watchdog bounds commands on
+# hosts without timeout/gtimeout, and flock prevents overlapping hourly ticks.
 # Docs: docs/about/operations.md "Bench heartbeat".
 set -u
 
@@ -26,15 +27,59 @@ DRY=0
 [ "${1:-}" = "--dry-run" ] && DRY=1
 PY="${BENCH_PYTHON:-python3}"
 GIT_TIMEOUT_SECS="${SYNC_GIT_TIMEOUT_SECS:-120}"
-if [ "$DRY" = 0 ]; then mkdir -p "$LOG_DIR" "$REPOS"; fi
+if [ "$DRY" = 0 ]; then
+  mkdir -p "$LOG_DIR" "$REPOS"
+  if command -v flock >/dev/null 2>&1; then
+    LOCK="$BENCH_HOME/var/sync-repos.lock"
+    exec 8>>"$LOCK"
+    if ! flock -n 8; then
+      echo "$(date -Is) $(hostname) another sync-repos holds the lock; skipping" >>"$LOG"
+      exit 0
+    fi
+  fi
+fi
 
 run_git_limited() {
   if command -v timeout >/dev/null 2>&1; then
-    timeout -k 10 "$GIT_TIMEOUT_SECS" "$@"
-  else
-    "$@"
+    timeout -k 10 "$GIT_TIMEOUT_SECS" "$@" 8>&-
+    return $?
   fi
+  if command -v gtimeout >/dev/null 2>&1; then
+    gtimeout -k 10 "$GIT_TIMEOUT_SECS" "$@" 8>&-
+    return $?
+  fi
+  "$PY" - "$GIT_TIMEOUT_SECS" "$@" 8>&- <<'PYFALLBACK'
+import os
+import signal
+import subprocess
+import sys
+
+limit = float(sys.argv[1])
+cmd = sys.argv[2:]
+try:
+    proc = subprocess.Popen(cmd, start_new_session=True)
+except OSError as exc:
+    print(exc, file=sys.stderr)
+    sys.exit(127)
+try:
+    sys.exit(proc.wait(timeout=limit))
+except subprocess.TimeoutExpired:
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+    except OSError:
+        pass
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except OSError:
+            pass
+        proc.wait()
+    sys.exit(124)
+PYFALLBACK
 }
+
 
 log() {
   if [ "$DRY" = 1 ]; then echo "[sync-repos] $*"

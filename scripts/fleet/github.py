@@ -1,6 +1,7 @@
 """Minimal GitHub REST client for cross-repo public reads and issue updates."""
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.request
@@ -51,7 +52,7 @@ class GitHub:
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     raw = resp.read()
-                    return json.loads(raw) if raw else {}
+                return json.loads(raw) if raw else {}
             except urllib.error.HTTPError as exc:
                 if exc.code >= 500 and attempt == 0:
                     continue
@@ -64,6 +65,12 @@ class GitHub:
                 if attempt == 0:
                     continue
                 raise GitHubError(str(exc)) from exc
+            except (TimeoutError, OSError, http.client.HTTPException,
+                    json.JSONDecodeError, UnicodeDecodeError) as exc:
+                if attempt == 0:
+                    continue
+                raise GitHubError(
+                    f"{type(exc).__name__}: {exc}") from exc
         raise GitHubError("request failed after retry")
 
     def get(self, path: str):

@@ -33,11 +33,11 @@ def _parse_ts(value) -> datetime.datetime | None:
         text = text[:-1] + "+00:00"
     try:
         parsed = datetime.datetime.fromisoformat(text)
-    except ValueError:
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=datetime.timezone.utc)
+        return parsed.astimezone(datetime.timezone.utc)
+    except (ValueError, OverflowError):
         return None
-    if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=datetime.timezone.utc)
-    return parsed.astimezone(datetime.timezone.utc)
 
 
 def _parse_version(value) -> Version | None:
@@ -69,6 +69,10 @@ def evaluate(*, registry_names: list[str], bench, fleet,
     if now.tzinfo is None:
         now = now.replace(tzinfo=datetime.timezone.utc)
     now = now.astimezone(datetime.timezone.utc)
+    registry_names = sorted({
+        name for name in registry_names
+        if isinstance(name, str) and name
+    })
     alerts: list[dict] = []
     bench_engine = None
     status_engine = None
@@ -144,17 +148,34 @@ def evaluate(*, registry_names: list[str], bench, fleet,
                         "`$BENCH_HOME/runs/logs/<repo>.log`; fix the failure, "
                         "unpark the repo, and rerun."))
                     continue
-                failed = verdict == "fail" or (
-                    verdict not in ("pass", "running")
-                    and exit_code not in (0, None))
-                if failed:
+                if verdict == "running":
+                    continue
+                if verdict == "never_run":
+                    alerts.append(_alert(
+                        f"bench-test-never-run:{name}", "warning",
+                        f"Live test has never run for {name}",
+                        f"verdict=never_run at={item.get('at') or '—'}",
+                        "Check sync-repos, the autolaunch env-check gate, and "
+                        "whether the repo is parked; launch a run when fixed."))
+                    continue
+                if verdict == "pass" and exit_code == 0:
+                    continue
+                if verdict in ("fail", "pass"):
                     alerts.append(_alert(
                         f"bench-test-fail:{name}", "warning",
                         f"Live test is failing for {name}",
-                        f"verdict={verdict or '—'} exit={exit_code} "
+                        f"verdict={verdict} exit={exit_code} "
                         f"at={item.get('at') or '—'}",
                         "Open /status/ and the repo's last-run log under "
                         "`$BENCH_HOME/runs/logs/<repo>.log`; fix or unpark, then rerun."))
+                    continue
+                alerts.append(_alert(
+                    f"bench-test-unknown:{name}", "warning",
+                    f"Live test verdict is unknown for {name}",
+                    f"verdict={verdict or '—'} exit={exit_code} "
+                    f"at={item.get('at') or '—'}",
+                    "Inspect bench.json generation and the repo's last-run log; "
+                    "fix the record and rerun."))
 
     if not isinstance(fleet, dict) or not fleet:
         alerts.append(_alert(
@@ -193,9 +214,11 @@ def evaluate(*, registry_names: list[str], bench, fleet,
                 "Inspect the fleet aggregate job and previous status branch."))
         else:
             by_name = {
-                entry.get("name"): entry
+                entry["name"]: entry
                 for entry in entries
-                if isinstance(entry, dict) and entry.get("name")
+                if isinstance(entry, dict)
+                and isinstance(entry.get("name"), str)
+                and entry["name"]
             }
             for name in sorted(registry_names):
                 entry = by_name.get(name)
@@ -242,6 +265,28 @@ def evaluate(*, registry_names: list[str], bench, fleet,
 
     bench_version = _parse_version(bench_engine)
     status_version = _parse_version(status_engine)
+    if (isinstance(bench_engine, str) and bench_engine.strip()
+            and bench_version is None):
+        alerts.append(_alert(
+            "bench-engine-unparseable", "warning",
+            "Bench engine version is not a comparable release version",
+            f"bench engine={bench_engine!r} is not PEP 440 parseable; "
+            "engine drift and release checks are disabled.",
+            "Set BENCH_ENGINE_VERSION to a release version such as 0.38.0 "
+            "(not a git-describe string) in etc/host.env."))
+    if isinstance(status_engine, str) and status_engine.strip() and status_version is None:
+        alerts.append(_alert(
+            "status-engine-unparseable", "warning",
+            "Fleet status engine version is not comparable",
+            f"status engine={status_engine!r} is not PEP 440 parseable; "
+            "engine drift checking is disabled.",
+            "Inspect the fleet status engine resolution and status branch."))
+    if isinstance(fleet, dict) and fleet and status_engine is None:
+        alerts.append(_alert(
+            "status-engine-missing", "warning",
+            "Fleet status has no engine version",
+            "fleet.json has no readable engine.version.",
+            "Inspect the fleet aggregate step and status branch."))
     if bench_version and status_version and bench_version != status_version:
         alerts.append(_alert(
             "engine-version-drift", "warning",
@@ -257,6 +302,15 @@ def evaluate(*, registry_names: list[str], bench, fleet,
             "(or GitHub API availability); otherwise release-drift reminders "
             "are blind."))
     latest_version = _parse_version(latest_engine_tag)
+    if (isinstance(latest_engine_tag, str) and latest_engine_tag.strip()
+            and latest_version is None):
+        alerts.append(_alert(
+            "engine-release-unparseable", "warning",
+            "Latest oxo-flow release tag is not comparable",
+            f"latest release tag={latest_engine_tag!r} is not PEP 440 "
+            "parseable; release drift checking is disabled.",
+            "Check upstream tag format and update automation_watch version "
+            "parsing if needed."))
     if bench_version and latest_version and latest_version > bench_version:
         alerts.append(_alert(
             f"engine-release:{latest_engine_tag}", "warning",
@@ -489,8 +543,12 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(registry, list):
         print("ERROR registry is not a list", file=sys.stderr)
         return 2
-    names = [entry.get("name") for entry in registry
-             if isinstance(entry, dict) and entry.get("name")]
+    names = []
+    for entry in registry:
+        if isinstance(entry, dict):
+            name = entry.get("name")
+            if isinstance(name, str) and name:
+                names.append(name)
     bench = _load_json(args.bench)
     fleet = _load_json(args.fleet)
     token = (args.token or os.environ.get("GITHUB_TOKEN")
@@ -520,8 +578,13 @@ def main(argv: list[str] | None = None) -> int:
         print("ERROR --token or GITHUB_TOKEN is required unless --dry-run",
               file=sys.stderr)
         return 2
-    result = sync_issue(GitHub(token), args.repo, report,
-                        mention=args.mention or None)
+    try:
+        result = sync_issue(GitHub(token), args.repo, report,
+                            mention=args.mention or None)
+    except GitHubError as exc:
+        print(f"ERROR automation-watch issue sync failed: {exc}",
+              file=sys.stderr)
+        return 1
     print(f"automation-watch: {result}")
     return 0
 

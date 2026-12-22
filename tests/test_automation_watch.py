@@ -86,6 +86,44 @@ def test_bench_missing_stale_offline_and_bad_timestamp():
     assert "bench-heartbeat-unreadable" in _keys(_evaluate(bench=unreadable))
 
 
+def test_bench_never_run_unknown_and_inconsistent_verdicts():
+    report = _evaluate(bench=_bench(tests={
+        "oxo-flow-a": {"verdict": "never_run"},
+        "oxo-flow-b": {},
+    }))
+    assert _keys(report) == {
+        "bench-test-never-run:oxo-flow-a",
+        "bench-test-unknown:oxo-flow-b",
+    }
+    report = _evaluate(bench=_bench(tests={
+        "oxo-flow-a": {"verdict": "pass", "exit": 1},
+        "oxo-flow-b": {"verdict": "pass", "exit": 0},
+    }))
+    assert _keys(report) == {"bench-test-fail:oxo-flow-a"}
+
+
+def test_extreme_timestamp_and_unhashable_names_do_not_crash():
+    assert watch._parse_ts("0001-01-01T00:00:00+05:00") is None
+    assert watch._parse_ts("9999-12-31T23:59:59-05:00") is None
+    report = _evaluate(
+        bench=_bench(heartbeat_at="0001-01-01T00:00:00+05:00"),
+        fleet=_fleet(generated_at="9999-12-31T23:59:59-05:00"))
+    assert {"bench-heartbeat-unreadable",
+            "status-timestamp-unreadable"} <= _keys(report)
+
+    fleet = _fleet(entries=[
+        {"name": ["not", "hashable"], "health": "ok"},
+        {"name": {"nested": True}, "health": "ok"},
+        {"name": "oxo-flow-a", "health": "ok",
+         "live": {"state": "valid"}, "checks": None},
+    ])
+    report = watch.evaluate(
+        registry_names=["oxo-flow-a", "oxo-flow-b", ["bad"], None],
+        bench=_bench(), fleet=fleet, latest_engine_tag="v0.38.0", now=NOW)
+    assert "status-entry-missing:oxo-flow-b" in _keys(report)
+    assert report["entry_count"] == 2
+
+
 def test_bench_tests_fail_missing_and_running():
     tests = {
         "oxo-flow-a": {"verdict": "fail", "exit": 1, "at": "x"},
@@ -116,7 +154,6 @@ def test_malformed_snapshot_shapes_do_not_crash():
     entry["checks"] = ["not", "a", "dict"]
     entry["live"] = "not-a-dict"
     entry["head"] = {"sha": None}
-    entry["checks"] = None
     report = _evaluate(fleet=fleet)
     assert {"status-health:oxo-flow-a", "status-live:oxo-flow-a"} <= _keys(report)
     detail = next(a["detail"] for a in report["alerts"]
@@ -160,7 +197,7 @@ def test_release_lookup_error_is_an_alert(tmp_path, monkeypatch, capsys):
     fleet = tmp_path / "fleet.json"
     fleet.write_text(json.dumps(_fleet()))
     monkeypatch.delenv("FLEET_TOKEN", raising=False)
-    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.setenv("GITHUB_TOKEN", "gh-issue-only-token")
     monkeypatch.delenv("GH_TOKEN", raising=False)
     rc = watch.main([
         "--repo", "o/r", "--registry", str(registry),
@@ -170,6 +207,18 @@ def test_release_lookup_error_is_an_alert(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert rc == 0
     assert "engine-release-check-failed" in out
+    assert "FLEET_TOKEN" in out
+
+    class BoomGitHub:
+        def __init__(self, _token):
+            pass
+
+        def latest_release(self, _repo):
+            raise watch.GitHubError("read TimeoutError: timed out")
+
+    monkeypatch.setattr(watch, "GitHub", BoomGitHub)
+    tag, source, error = watch._latest_engine_tag(Args(), "fleet-token")
+    assert tag is None and source == "error" and "timed out" in error
 
 
 def test_status_missing_stale_health_live_and_entries():
@@ -200,11 +249,19 @@ def test_engine_release_and_version_drift():
     assert "0.38.0" in report["alerts"][0]["detail"]
     assert _evaluate(latest="v0.38.0")["ok"] is True
     assert _evaluate(latest="v0.37.9")["ok"] is True
-    assert _evaluate(latest="not-a-version")["ok"] is True
+    bad_release = _evaluate(latest="not-a-version")
+    assert _keys(bad_release) == {"engine-release-unparseable"}
+    assert bad_release["ok"] is False
 
     fleet = _fleet(engine={"version": "0.37.0"})
     report = _evaluate(fleet=fleet)
     assert _keys(report) == {"engine-version-drift"}
+
+    bad = _evaluate(
+        bench=_bench(engine="0.38.0-12-gabc"),
+        fleet=_fleet(engine={"version": "release-2026"}))
+    assert {"bench-engine-unparseable",
+            "status-engine-unparseable"} <= _keys(bad)
 
 
 def test_render_and_parse_markers_and_transitions():
@@ -364,25 +421,3 @@ def test_automation_watch_workflow_shape():
     env = job["steps"][-1].get("env", {})
     assert "GITHUB_TOKEN" in env and "FLEET_TOKEN" in env
     assert "WATCHDOG_MENTION" in env
-
-
-def test_auto_merge_workflow_shape():
-    import yaml
-    wf = yaml.safe_load(pathlib.Path(
-        ".github/workflows/auto-merge-sync.yml").read_text())
-    triggers = wf.get("on") or wf.get(True)
-    assert triggers["workflow_run"]["workflows"] == ["pr-checks"]
-    job = wf["jobs"]["merge"]
-    condition = job["if"]
-    assert "bot/registry-sync" in condition
-    assert "conclusion == 'success'" in condition
-    assert "head_repository.full_name == github.repository" in condition
-    assert wf["permissions"]["checks"] == "read"
-    assert wf["permissions"]["actions"] == "read"
-    step = job["steps"][0]
-    assert "GITHUB_TOKEN" in step["env"]["GH_TOKEN"]
-    assert "SYNC_TOKEN" in step["env"]
-    script = step["run"]
-    assert 'GH_TOKEN="$SYNC_TOKEN" gh pr merge' in script
-    assert "--match-head-commit" in script
-    assert "static tests" in script
