@@ -660,7 +660,7 @@ Live evidence covers the default amplicon path on the shipped fixtures. Because 
 - default Nextclade dataset download (get_nextclade_dataset with empty nextclade_dataset)
 - gated branches: bcftools caller, ivar consensus, metagenomic (wgs) protocol, alternative assemblers, MarkDuplicates, plasmidID, kraken2/freyja/pangolin DB downloads, additional annotation, gz-reference gunzip steps, nanopore ARTIC chain
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/062b66b6e5cc5e279dccbbefa0804d94b10390d0/README.md#3-requirements).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/8db49b15a19812904338f493e40895f7e09d67b7/README.md#3-requirements).
 
 ## Fidelity
 

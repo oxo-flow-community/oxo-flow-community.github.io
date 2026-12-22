@@ -703,7 +703,7 @@ The default-path live run exercised the 35 scheduled default rules against a sta
 - VEP annotation (vep_cache_ready=false; cache unstaged)
 - gated callers and CNV branches off by default (e.g. joint germline VQSR, ASCAT, Control-FREEC, CNVkit, MuSE, MSIsensor-pro, LoFreq, Varlociraptor, scatter_gatk)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-sarek/blob/88062858071184894f7746f84c4bc90ce893b1ab/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-sarek/blob/000dceb8eec6d2b8cd0081c3d869625b0163d514/README.md#test).
 
 ## Fidelity
 

@@ -245,7 +245,7 @@ Live verification on the bench covered the paired default path and the single-en
 
 - main_encode.oxoflow (validate + dry-run only; live run requires pre-downloaded ENCODE FASTQs)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/blob/67a4dec6a931b67c35d95a4e60a66455668fb707/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/blob/4a2a17516446f050a5dcdb30ee697d3f2542a047/README.md#test).
 
 ## Fidelity
 

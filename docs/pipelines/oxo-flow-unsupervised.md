@@ -393,7 +393,7 @@ Live evidence covers the default-parameters path (61 ported rules) on the bundle
 
 - plot_dimred_features_{pca,umap} (when-gated off by default; enable config.plot_dimred_features and supply features_to_plot)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-unsupervised/blob/4252501bbdfd3653adc7279220396bedfa0f46df/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-unsupervised/blob/8992cf357db94e12d8d58a82825e72204131b1ab/README.md#test).
 
 ## Fidelity
 

@@ -335,7 +335,7 @@ A full default-config paired-end live run on 2026-12-15 (engine 0.35.1, bench-sl
 - hg38-scale resources (synthetic fixture only; QC flags are LOW_COUNTS)
 - current surface re-verification after the fixture read-length change (the 2026-12-15 run predates it)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/a6a612a6c5414459dc1a5a1fcdc4fe7a80fa620e/README.md#verification).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/caef5fd4ab93f16cf794b0c951b63430f93f46b0/README.md#verification).
 
 ## Fidelity
 

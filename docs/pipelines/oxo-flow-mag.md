@@ -1,6 +1,6 @@
 ---
 title: Metagenome assembly, binning and taxonomic classification
-description: Metagenome assembly, binning and taxonomic classification — a nextflow workflow in metagenomics, 387 rules, 36 tools; run notes and fleet evidence included.
+description: Metagenome assembly, binning and taxonomic classification — a nextflow workflow in metagenomics, 389 rules, 36 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-mag</span></div>
 <div class="ox-detail-cols">
@@ -8,7 +8,7 @@ description: Metagenome assembly, binning and taxonomic classification — a nex
 <h1>Metagenome assembly, binning and taxonomic classification</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-mag" data-rating-coverage="default-path">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">metagenomics</span><span class="ox-tag">assembly</span><span class="ox-tag">binning</span><span class="ox-tag">taxonomy</span><span class="ox-tag">nf-core</span><span class="ox-tag">gtdbtk</span><span class="ox-tag ox-more-item">busco</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+1</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-mag" data-fleet-mode="full"></div>
-<p class="ox-desc">Turn paired-end metagenomic reads into quality-checked, taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, GTDB-Tk classification with a combined summary, PROKKA annotation, ALE evaluation and a final MultiQC report. The default short-read path of nf-core/mag, faithfully ported with the same tool versions and commands. Optional upstream branches are ported as when-gated rules, all off by default: host read removal (config.host_fasta), read normalization (config.bbnorm), adapterremoval/trimmomatic clipping (config.clip_tool), DAS Tool bin refinement (config.refine_bins_dastool), CheckM bin QC (config.run_checkm), CheckM2 bin QC (config.run_checkm2), GUNC contamination QC (config.run_gunc), Tiara domain classification (config.bin_domain_classification), CAT/BAT bin classification (config.cat_db), virus identification with geNomad (config.run_virus_identification) and eukaryotic gene prediction with MetaEuk (config.metaeuk_mmseqs_db and/or config.metaeuk_db).</p>
+<p class="ox-desc">Turn paired-end metagenomic reads into quality-checked, taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, GTDB-Tk classification with a combined summary, PROKKA annotation, ALE evaluation and a final MultiQC report. The default short-read path of nf-core/mag, faithfully ported with the same tool versions and commands. Optional upstream branches are ported as when-gated rules, all off by default: host read removal (config.host_fasta), read normalization (config.bbnorm), adapterremoval/trimmomatic clipping (config.clip_tool), DAS Tool bin refinement (config.refine_bins_dastool), CheckM bin QC (config.run_checkm), CheckM2 bin QC (config.run_checkm2), GUNC contamination QC (config.run_gunc), Tiara domain classification (config.bin_domain_classification), CAT/BAT bin classification (config.cat_db), virus identification with geNomad (config.run_virus_identification) and eukaryotic gene prediction with MetaEuk (config.metaeuk_mmseqs_db and/or config.metaeuk_db). The config.bbnorm branch swaps the assembly rules to exclusive plain-input twins (spades_bbnorm/megahit_bbnorm, same outputs); remaining optional=any rules carry real static anchor inputs so clean-tree plans stay runnable under oxo-flow 0.38 (#1667) as well as 0.36.1.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-mag" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-mag</code></div>
 </div>
@@ -16,7 +16,7 @@ description: Metagenome assembly, binning and taxonomic classification — a nex
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-mag" data-rating-style="text" data-rating-coverage="default-path">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">387</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">389</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 140 GB per rule (defaults 1 thread / 6 GB)">up to 12 CPUs / 140 GB per rule (defaults 1 thread / 6 GB)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -968,7 +968,7 @@ Live verification ran on real metagenome reference data with run_gtdbtk=false, p
 - remaining when-gated branches beyond the live queue (validate/lint/dry-run only)
 - default run on real metagenome data with run_gtdbtk=true at production scale
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/f75ed5a6b1ff2985966035bc5881335f888df9ab/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/0d32bd578aef97c379bb6324acaba1e85befb34c/README.md#test).
 
 ## Fidelity
 

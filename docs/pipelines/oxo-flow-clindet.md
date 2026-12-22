@@ -71,7 +71,7 @@ Needs clinical sequencing inputs — see Requirements.
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.16.0
+**Engine.** oxo-flow >= 0.38.0
 
 **Toolchain.** conda envs (envs/*.yaml) for every tool/computational rule (default WES, opt-in BQSR, WGS, RNA, CaVEMan; the six all* aggregators, CM_cnv touch-only and two site-provided sansa rules declare no env): gatk4, vardict, muse, lofreq, freebayes, varscan, strelka2, manta, clindet_vep, delly, svaba, arriba; CaVEMan wrapper/post-processing/core binaries have no bioconda/conda-forge packages and are built from pinned upstream sources by envs/caveman.post-deploy.sh; VEP cache installed via the clindet_vep env post-deploy
 
@@ -790,7 +790,7 @@ Published bench evidence (2026-12-15, oxo-flow 0.35.1, exit 0) covers the defaul
 - opt-in CNV (cnv_enabled=true)
 - WGS tree (run_type=wgs) and RNA tree (run_type=rna); legacy evidence only
 
-Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-clindet/blob/f97361089abb4f1b6084bf71f4b41d67f8047bfe/README.md#live-verification).
+Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-clindet/blob/dc135b49e367acd76a03fac2d4d3238cf281c2ad/README.md#live-verification).
 
 ## Fidelity
 

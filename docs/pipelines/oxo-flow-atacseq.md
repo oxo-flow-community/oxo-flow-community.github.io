@@ -68,7 +68,7 @@ Needs reference genome and peak-calling inputs — see Requirements.
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.36.1 (tested floor; validated on 0.36.1+b6702d36). Uses optional="any" alternative inputs (0.16.0), input_groups (0.17.0), the optional="any" when-gated-producer pruning fix (0.21.2), and expand_inputs gather-pruning behavior (0.32.0); older engines are unsupported. input_groups is active on supported engines; merged-replicate instances run only when merged_samples is non-empty and skip_merge_replicates=false.
+**Engine.** oxo-flow >= 0.36.1 (tested floor; validated on 0.38.0 (CI-pinned; originally 0.36.1+b6702d36)). Uses optional="any" alternative inputs (0.16.0), input_groups (0.17.0), the optional="any" when-gated-producer pruning fix (0.21.2), and expand_inputs gather-pruning behavior (0.32.0); older engines are unsupported. input_groups is active on supported engines; merged-replicate instances run only when merged_samples is non-empty and skip_merge_replicates=false. Relative and absolute config.out_dir (inside or outside the workdir) are supported: input_groups patterns use a zero-width **/ prefix for absolute producer matching, symlink rules resolve absolute inputs, and multiqc runs in scratch with a results symlink plus relative-target cleanup (engine E011-safe).
 
 **Toolchain.** pinned conda envs (envs/*.yaml) for all 53 rules — tool versions mirror the upstream biocontainers tags (multi-tool mulled images decomposed into the tools each rule invokes); envs are created by the engine on first use and pre-built login-side by the bench
 
@@ -495,7 +495,7 @@ Live evidence covers the default single-end aligner=bwa main path only: 15 rules
 - preseq, Picard metrics, ataqv, peak-QC plots, IGV, consensus peaks/DESeq2 and R QC plots
 - merged-replicate analysis over _REP replicate sample groups (merge_replicates)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-atacseq/blob/da0a665203be960989f18d812fc266e0691dc57b/README.md#gated-branches).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-atacseq/blob/e48324c15a0249e368d149af583b1bacf88e4bd3/README.md#gated-branches).
 
 ## Fidelity
 

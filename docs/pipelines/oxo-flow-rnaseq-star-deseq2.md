@@ -67,7 +67,7 @@ Needs reference genome, annotation and reads — see Requirements.
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.17.0 (the scatter-script substitution used by pca, per-unit fastp_adapters/fastp_extra lookup, the SRA auto-feed {meta.*} binding, and the report = caption annotations all need >= 0.17.0; live-test fleet pins v0.36.1)
+**Engine.** oxo-flow >= 0.17.0 (the scatter-script substitution used by pca, per-unit fastp_adapters/fastp_extra lookup, the SRA auto-feed {meta.*} binding, and the report = caption annotations all need >= 0.17.0; validated/CI-pinned on v0.38.0)
 
 **Toolchain.** conda envs — pinned
 
@@ -383,7 +383,7 @@ The live run executes the default path on the synthetic fixture kit with operato
 - online biomaRt gene-symbol annotation (gene_symbol_map empty by default)
 - gated branches off by default: bwa_index, genome_faidx, fastp_se, get_sra
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2/blob/a62d72f93c8a6ef3550df22d012d3bce77b8e26e/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2/blob/2fdb74c51fca9971c58f8c91e4f621a96152dad7/README.md#fidelity).
 
 ## Fidelity
 

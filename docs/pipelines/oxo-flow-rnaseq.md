@@ -1,6 +1,6 @@
 ---
 title: "RNA-seq: alignment, quantification and QC"
-description: "RNA-seq: alignment, quantification and QC — a nextflow workflow in transcriptomics, 177 rules, 48 tools; run notes and fleet evidence included."
+description: "RNA-seq: alignment, quantification and QC — a nextflow workflow in transcriptomics, 178 rules, 48 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-rnaseq</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "RNA-seq: alignment, quantification and QC — a nextflow workflow 
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-rnaseq" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">177</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">178</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule (STAR align)">up to 12 CPUs / 72 GB per rule (STAR align)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -69,7 +69,7 @@ The default config ships with `test/fixtures/` so the plan previews with no data
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.36.1
+**Engine.** oxo-flow >= 0.38.0 (validated on 0.38.0, CI-pinned)
 
 **Toolchain.** conda envs — pinned (envs/*.yaml, versions pinned to the upstream nf-core/rnaseq 3.28.0 module environments; requires conda or mamba)
 
@@ -664,6 +664,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - trim_skip_passthrough_umi
 - trimgalore
 - trimgalore_umi
+- trimmed_read_gate
 - tx2gene
 - tx2gene_pseudo
 - tx2gene_rsem
@@ -675,7 +676,6 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- chain-wide per-sample min_trimmed_reads drop (alignment, quantification and downstream steps remain scheduled for samples below the threshold; only the fastqc_filtered_* QC rules gate on the active filtered-read source R2 count via reads_count >= config.min_trimmed_reads, bypassed under skip_trimming, see README fidelity row 5)
 - auto strandedness inference without a [workflow] metadata_file column (no Salmon --libType A inference run; auto/empty cells fall back to config.strandedness, unresolved auto/empty uses the unstranded else-branch, and the MultiQC strand check compares each sample's resolved effective value, see README fidelity row 1)
 - umi_discard_read 1/2 (upstream UMITOOLS_EXTRACT read-discard option that drops R1 or R2 after UMI extraction; this paired-end port fails closed for non-zero values instead of dropping a mate, see README fidelity row 15)
 - --use_gpu_ribodetector flag (the port always runs ribodetector_cpu, see README fidelity row 29)
@@ -695,7 +695,7 @@ The live bench profile supplies a pre-built STAR index through the star_index co
 - gated branches off by default: UMI, pseudo-alignment (salmon/kallisto), RSEM/HISAT2/bowtie2_salmon, rRNA-removal variants, contaminant screening
 - current 3.28.0 surface live re-verification (historical live runs predate the re-port)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/b3a140831f90500c4eec8aa6e3ba06a105511d90/README.md#running-on-your-own-data).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/bae5af820e42fa4269f9d782ac57f4b6cc2c245a/README.md#running-on-your-own-data).
 
 ## Fidelity
 

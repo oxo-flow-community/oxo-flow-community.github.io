@@ -809,7 +809,7 @@ Live verification in the README records branch execution checks (oxo-flow 0.35.0
 - upstream mouse test_taps dataset and riker PDF/RNA/BigWig extras (excluded)
 - upstream-container byte-comparison runs (live checks are execution checks against the bundled fixture)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-methylseq/blob/270cf1e2674d92fd1f18e858a84719796a9024c2/README.md#phase-2-live-verification).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-methylseq/blob/331e46870740e8df0e44ff5e7b342875b809f4ab/README.md#phase-2-live-verification).
 
 ## Fidelity
 
