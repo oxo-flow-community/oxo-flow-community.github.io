@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "tcga-mixcr Report",
+  "generated_at": "2026-12-22T21:32:26.103741073Z",
+  "workflow_name": "tcga-mixcr",
+  "workflow_version": "0.1.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "4/4 succeeded",
+            "status": "pass",
+            "description": "All tasks completed"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "4",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "38.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "cleanup_test_00000000-0000-0000-0000-000000000001",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "mixcr_test_00000000-0000-0000-0000-000000000001",
+            "success",
+            "37.0s",
+            "0"
+          ],
+          [
+            "standardize_test_00000000-0000-0000-0000-000000000001",
+            "success",
+            "0.0s",
+            "0"
+          ],
+          [
+            "trust4_test_00000000-0000-0000-0000-000000000001",
+            "success",
+            "1.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "cleanup_test_00000000-0000-0000-0000-000000000001",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "mixcr_test_00000000-0000-0000-0000-000000000001",
+            "37.00s",
+            "493MB",
+            "15.0s",
+            "0"
+          ],
+          [
+            "standardize_test_00000000-0000-0000-0000-000000000001",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "trust4_test_00000000-0000-0000-0000-000000000001",
+            "1.00s",
+            "3MB",
+            "0.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "tcga-mixcr"
+          ],
+          [
+            "Version",
+            "0.1.0"
+          ],
+          [
+            "Total Rules",
+            "4"
+          ],
+          [
+            "Detected Domain",
+            "Generic"
+          ],
+          [
+            "Description",
+            "TCGA RNA-seq TCR/BCR profiling with MiXCR + TRUST4"
+          ],
+          [
+            "Author",
+            "Shixiang Wang (wangshx@csu.edu.cn)"
+          ],
+          [
+            "Config Variables",
+            "paired_pairs_count, paired_pairs_list, samples_list, samples_test, trust4_bcrtcr_fa, trust4_imgt_fa"
+          ],
+          [
+            "Samples",
+            "1"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "mixcr_test_00000000-0000-0000-0000-000000000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001'\\''\nPREFIX=results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr\n# Clean everything this rule may have written before: MiXCR appends to\n# *report.txt/json, and a stale .clones_*.tsv would be merged into the new\n# clones.tsv. Remove the sentinel first so a failed re-run can never look\n# complete.\nrm -f $PREFIX.done $PREFIX.clones.tsv $PREFIX.clones_*.tsv $PREFIX.clones_.tsv $PREFIX.*.report.json $PREFIX.*.report.txt $PREFIX.qc.json $PREFIX.readinfo.tsv $PREFIX.alignments.vdjca $PREFIX.partial_assemblies.clna $PREFIX.contigs.clns\nmkdir -p results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001 tmp/00000000-0000-0000-0000-000000000001/mixcr\n# Keep scratch inside the project: /tmp is often a small root partition and\n# MiXCR'\\''s JVM temp on big samples can fill it. Use a workdir-relative path\n# (shard workflows run under shards/shardN/) and a per-rule subdirectory so\n# concurrent mixcr/trust4 rules for the same sample never share scratch.\nexport TMPDIR=$PWD/tmp/00000000-0000-0000-0000-000000000001/mixcr\nmkdir -p \"$TMPDIR\"\n# Give the JVM an explicit heap ceiling and keep java.io.tmpdir inside the\n# project. -Xmx must be an argument: the MiXCR launcher appends its own -Xmx\n# when none is present, overriding JAVA_TOOL_OPTIONS.\nexport JAVA_TOOL_OPTIONS=\"-Djava.io.tmpdir=$TMPDIR -XX:-UsePerfData\"\n# Genomic BAM only: the GDC chimeric BAM is a strict subset of the genomic\n# BAM; merging both double-counts reads. See docs/scientific_rationale.md.\nRAW_BAM=test/fixtures/example.bam\n# Primary-alignment-only filter (standard practice; Bolotin 2017): secondary\n# (0x100) and supplementary (0x800) records are extra alignments of the same\n# physical read and could inflate clonotype counts.\nsamtools view -@ 4 -b -F 0x900 -o \"$TMPDIR\"/primary.bam \"$RAW_BAM\"\n# Record read length and layout (TCGA mixes 76 bp single-end and 48 bp\n# paired-end; both affect extraction efficiency). Toggle pipefail around the\n# capture because `head -1` closes the pipe and samtools exits with SIGPIPE.\nset +o pipefail\nFIRST_REC=$(samtools view -F 0x904 \"$RAW_BAM\" 2>/dev/null | head -1)\nset -o pipefail\n{\n  if [ -n \"$FIRST_REC\" ]; then\n    printf '\\''%s\n'\\'' \"$FIRST_REC\" | awk -v s=\"00000000-0000-0000-0000-000000000001\" '\\''BEGIN{OFS=\"\t\"}{print s, length($10), (($2 % 2 == 1)?\"paired-end\":\"single-end\"), $2}'\\''\n  else\n    printf '\\''00000000-0000-0000-0000-000000000001\tNA\tNA\tNA\n'\\''\n  fi\n} > results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr.readinfo.tsv\nmixcr -Xmx40g analyze rna-seq --species hsa --assemble-longest-contigs --force-overwrite -t 4 \"$TMPDIR\"/primary.bam $PREFIX 2>&1 | tee -a logs/00000000-0000-0000-0000-000000000001.mixcr.log\n# MiXCR rna-seq exports one clones file PER CHAIN (<prefix>.clones_IGH.tsv,\n# ..._TRA.tsv, ...). Merge them into the single declared <prefix>.clones.tsv\n# with a chain column appended (variable per-sample chain sets cannot be\n# declared as oxo-flow outputs; the merged file is the tracked artifact).\nshopt -s nullglob\nparts=( $PREFIX.clones_*.tsv )\nif [ ${#parts[@]} -eq 0 ]; then\n  # ZERO-CLONOTYPE SAMPLE (verified on real zero-clone samples: assemble\n  # report \"Final clonotype count: 0\"): a low-immune sample can yield no clones at all.\n  # That is valid biology, not a failure — emit header-only tables so\n  # downstream stages run and the sample records \"no repertoire\".\n  echo \"WARN: mixcr produced no per-chain clones exports (zero clonotypes) — writing empty tables\"\n  cp scripts/templates/mixcr_clones_header.tsv $PREFIX.clones.tsv\n  [ -e $PREFIX.qc.json ] || echo '\\''[]'\\'' > $PREFIX.qc.json\nelse\n  { head -1 \"${parts[0]}\" | sed '\\''s/$/\tchain/'\\'';\n    for f in \"${parts[@]}\"; do\n      ch=$(basename \"$f\" .tsv); ch=${ch##*.clones_}\n      # an empty chain suffix means the clone could not be assigned to one\n      # locus (chimeric/ambiguous V-J); file it as \"ambiguous\" instead of\n      # guessing a chain from its V gene prefix\n      if [ -z \"$ch\" ]; then ch=\"ambiguous\"; fi\n      tail -n +2 \"$f\" | sed \"s/$/\t$ch/\"\n    done; } > $PREFIX.clones.tsv\nfi\n# Record rule generation parameters in the sentinel so downstream metrics can\n# distinguish table generations.\necho \"mixcr-v2 genomic-only threads=4 xmx=40g $(date -Is)\" > $PREFIX.done\n# Reclaim this rule'\\''s scratch immediately (10-20 GB/sample).\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "trust4_test_00000000-0000-0000-0000-000000000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001'\\''\nP=results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.trust4\n# Remove all old outputs and scratch before launch: a rerun that exits 0\n# without writing (zero-clone) or writes only part of the tables must never\n# expose stale files to the `[ -s \"$f\" ]` checks and sentinel below.\nrm -f -- \"$P.done\" \"$P\"_*\nmkdir -p results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001 tmp/00000000-0000-0000-0000-000000000001/trust4\nexport TMPDIR=$PWD/tmp/00000000-0000-0000-0000-000000000001/trust4\nmkdir -p \"$TMPDIR\"\nEXTRA=\"\"\n# run-trust4 reads only the first -b input; pass the genomic BAM once.\nrun-trust4 -b \"test/fixtures/example.bam\" $EXTRA -f \"reference/trust4/hg38_bcrtcr.fa\" --ref \"reference/trust4/human_IMGT+C.fa\" -o \"$P\" -t 4 --clean 1 --abnormalUnmapFlag 2>&1 | tee -a logs/00000000-0000-0000-0000-000000000001.trust4.log\n# ZERO-CLONOTYPE SAMPLE tolerance (same rationale as the mixcr rule): TRUST4\n# writes no AIRR file when nothing is assembled. Emit header-only outputs so\n# the sample is recorded as \"no repertoire\" instead of failing the workflow.\nfor f in \"$P\"_cdr3.out \"$P\"_report.tsv \"$P\"_airr.tsv; do\n  [ -s \"$f\" ] || { echo \"WARN: trust4 produced no/empty $f — writing header-only stub\"; }\ndone\n[ -s \"$P\"_airr.tsv ] || cp scripts/templates/trust4_airr_header.tsv \"$P\"_airr.tsv\n[ -s \"$P\"_cdr3.out ] || : > \"$P\"_cdr3.out\n[ -s \"$P\"_report.tsv ] || : > \"$P\"_report.tsv\n# TRUST4 leaves *_toassemble.fq / *_assembly.fa behind when a run is\n# interrupted; at production scale (~100-200 MB each x 2,781 samples) they\n# would silently fill results/. Declared outputs are kept.\nrm -f \"$P\"_toassemble.fq \"$P\"_assembly.fa\necho \"$(date -Is) ok\" > \"$P.done\"\nrm -rf \"$TMPDIR\"\n'"
+          ],
+          [
+            "standardize_test_00000000-0000-0000-0000-000000000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001'\\''\nrm -f results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.done; python scripts/standardize_clonotypes.py --mixcr results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr.clones.tsv --trust4-airr results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.trust4_airr.tsv --barcode FIXTURE-AA-0001-01A-01R-0000-01 --cancer TEST --output results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.tsv && echo \"$(date -Is) ok\" > results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.done'"
+          ],
+          [
+            "cleanup_test_00000000-0000-0000-0000-000000000001",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire' && pixi run --manifest-path pixi.toml bash -c 'set -euo pipefail; [ -f $HOME/.config/tcga-mixcr/env ] && . $HOME/.config/tcga-mixcr/env || { echo '\\''license env missing'\\''; exit 1; }\nmkdir -p '\\''results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001'\\''\n# Scratch (primary.bam) is 10-20 GB per sample; each rule that materialises\n# a large transient file cleans it up itself.\n# Validate the sample identifier BEFORE interpolating it into any path: a\n# value like `../x` or `a/b` must never widen the recursive rm below to a\n# directory outside tmp/. Only one safe path component is accepted (UUID /\n# TCGA-style names); `.`, `..`, leading dot/dash and all separators are refused.\nSAMPLE=\"00000000-0000-0000-0000-000000000001\"\ncase \"$SAMPLE\" in\n  '\\'''\\''|.|..|.*|-*|*[!A-Za-z0-9._-]*)\n    echo \"refusing unsafe sample name: '\\''$SAMPLE'\\''\" >&2; exit 1 ;;\nesac\n# Clear the previous completion marker so a failed re-run cannot look clean.\nrm -f \"results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.tmp_cleaned\"\n# Integrity gate: never delete a sample'\\''s scratch unless its unified table\n# carries the canonical header (a truncated file must not pass as complete).\nhead -1 results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.tsv | grep -q '\\''^barcode_28'\\'' || { echo \"unified header missing — keeping scratch\" >&2; exit 1; }\nD=\"tmp/$SAMPLE\"\ncase \"$D\" in\n  \"tmp/$SAMPLE\") rm -rf -- \"$D\" ;;\n  *) echo \"refusing to delete unexpected path: $D\" >&2; exit 1 ;;\nesac\necho \"$(date -Is) removed $D\" > \"results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.tmp_cleaned\"\n'"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "cleanup_test_00000000-0000-0000-0000-000000000001",
+                "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.unified.tsv",
+                "9.7 KiB",
+                "2026-12-22T21:31:55Z"
+              ],
+              [
+                "standardize_test_00000000-0000-0000-0000-000000000001",
+                "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.mixcr.clones.tsv",
+                "8.3 KiB",
+                "2026-12-22T21:31:02Z"
+              ],
+              [
+                "standardize_test_00000000-0000-0000-0000-000000000001",
+                "results/TEST/FIXTURE-AA-0001/00000000-0000-0000-0000-000000000001/FIXTURE-AA-0001-01A-01R-0000-01.trust4_airr.tsv",
+                "38.8 KiB",
+                "2026-12-22T21:31:26Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.38.0"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "pixi (4 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "00000000-0000-0000-0000-000000000001"
+        ],
+        "rows": [
+          [
+            "cleanup",
+            "success"
+          ],
+          [
+            "mixcr",
+            "success"
+          ],
+          [
+            "standardize",
+            "success"
+          ],
+          [
+            "trust4",
+            "success"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.38.0"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:fcf0fc659f9e26226957105c1d3966ac20d64fb0954aa4b8db1ca4072fbb96be"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "0a87a4a70d8ce53ec78087d05f1c26ff5256257f"
+          ],
+          [
+            "Env lock cleanup_test_00000000-0000-0000-0000-000000000001",
+            "pixi|sha256:86103e8e905e24e367e4a80c152ec63f25dcabd5223bb9a670afe9e07e7a3147"
+          ],
+          [
+            "Env lock mixcr_test_00000000-0000-0000-0000-000000000001",
+            "pixi|sha256:86103e8e905e24e367e4a80c152ec63f25dcabd5223bb9a670afe9e07e7a3147"
+          ],
+          [
+            "Env lock standardize_test_00000000-0000-0000-0000-000000000001",
+            "pixi|sha256:86103e8e905e24e367e4a80c152ec63f25dcabd5223bb9a670afe9e07e7a3147"
+          ],
+          [
+            "Env lock trust4_test_00000000-0000-0000-0000-000000000001",
+            "pixi|sha256:86103e8e905e24e367e4a80c152ec63f25dcabd5223bb9a670afe9e07e7a3147"
+          ],
+          [
+            "Selected backend cleanup_test_00000000-0000-0000-0000-000000000001",
+            "pixi"
+          ],
+          [
+            "Selected backend mixcr_test_00000000-0000-0000-0000-000000000001",
+            "pixi"
+          ],
+          [
+            "Selected backend standardize_test_00000000-0000-0000-0000-000000000001",
+            "pixi"
+          ],
+          [
+            "Selected backend trust4_test_00000000-0000-0000-0000-000000000001",
+            "pixi"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "mixcr",
+            "shell",
+            "0",
+            "4",
+            "pixi",
+            "t=4 m=64G"
+          ],
+          [
+            "trust4",
+            "shell",
+            "0",
+            "4",
+            "pixi",
+            "t=4 m=24G"
+          ],
+          [
+            "standardize",
+            "shell",
+            "2",
+            "2",
+            "pixi",
+            "t=1 m=4G"
+          ],
+          [
+            "cleanup",
+            "shell",
+            "1",
+            "1",
+            "pixi",
+            "t=1 m=1G"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "mixcr",
+            "tcga-mixcr:mixcr",
+            "pixi",
+            "pixi_manifest=pixi.toml, pixi_manifest_sha256=sha256:e952c4b65fd50af0c4181c94e59882078fd3e872b55c280f231637d6dcc98761",
+            "-"
+          ],
+          [
+            "trust4",
+            "tcga-mixcr:trust4",
+            "pixi",
+            "pixi_manifest=pixi.toml, pixi_manifest_sha256=sha256:e952c4b65fd50af0c4181c94e59882078fd3e872b55c280f231637d6dcc98761",
+            "-"
+          ],
+          [
+            "standardize",
+            "tcga-mixcr:standardize",
+            "pixi",
+            "pixi_manifest=pixi.toml, pixi_manifest_sha256=sha256:e952c4b65fd50af0c4181c94e59882078fd3e872b55c280f231637d6dcc98761",
+            "-"
+          ],
+          [
+            "cleanup",
+            "tcga-mixcr:cleanup",
+            "pixi",
+            "pixi_manifest=pixi.toml, pixi_manifest_sha256=sha256:e952c4b65fd50af0c4181c94e59882078fd3e872b55c280f231637d6dcc98761",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-immune-repertoire/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "0a87a4a70d8ce53ec78087d05f1c26ff5256257f"
+}
