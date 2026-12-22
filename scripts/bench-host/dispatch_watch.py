@@ -92,11 +92,18 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     home = pathlib.Path(args.bench_home)
-    token_path = _token_file(home, args.token_file)
-    if token_path is None:
-        print(f"dispatch-watch: no token file under {home}/etc/"
-              "(actions-token or bench-token); skipping")
-        return 0
+    if args.token_file:
+        token_path = pathlib.Path(args.token_file)
+        if not token_path.is_file():
+            print(f"dispatch-watch: ERROR token file not found: "
+                  f"{args.token_file}")
+            return 1
+    else:
+        token_path = _token_file(home, None)
+        if token_path is None:
+            print(f"dispatch-watch: no token file under {home}/etc/"
+                  "(actions-token or bench-token); skipping")
+            return 0
     try:
         token = token_path.read_bytes().decode("utf-8").strip()
     except OSError as exc:

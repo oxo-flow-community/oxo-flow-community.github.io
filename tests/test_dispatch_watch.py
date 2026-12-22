@@ -191,6 +191,12 @@ def test_dispatch_watch_explicit_token_file_length_and_body_read_error(
     out = capsys.readouterr().out
     assert rc == 1 and "status=403" in out
     assert "normal-token" not in out
+    assert "body read failed" not in out
+
+    rc = mod.main(["--bench-home", str(home), "--repo", "o/r",
+                   "--token-file", str(tmp_path / "missing-token")])
+    out = capsys.readouterr().out
+    assert rc == 1 and "token file not found" in out
 
 
 def test_dispatch_watch_handles_non_utf8_empty_and_unreadable_tokens(
@@ -250,9 +256,12 @@ def test_dispatch_watch_shell_wrapper_logs_result(tmp_path):
     env = dict(os.environ, BENCH_HOME=str(bench), BENCH_PYTHON="python3")
     proc = subprocess.run(
         ["bash", str(repo / "scripts" / "bench-host" / "dispatch-watch.sh")],
-        env=env, capture_output=True, text=True, check=True)
+        env=env, capture_output=True, text=True, check=True,
+        preexec_fn=lambda: os.umask(0o022))
     assert proc.returncode == 0
-    log = (bench / "var" / "log" / "dispatch-watch.log").read_text()
+    log_path = bench / "var" / "log" / "dispatch-watch.log"
+    assert (log_path.stat().st_mode & 0o777) == 0o600
+    log = log_path.read_text()
     assert "fake-dispatch status=204" in log
     assert "--bench-home" in log and str(bench) in log
     assert "--repo" in log
