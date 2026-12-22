@@ -397,8 +397,8 @@
       "approved_rating": "live-verified",
       "maintainer": "community-team",
       "review": "maintainer",
-      "reviewed_at": "2026-12-22",
-      "reviewed_commit": "6d0fb9dc909af08a7dc46983a15115f7e8675af3",
+      "reviewed_at": "2026-12-23",
+      "reviewed_commit": "b18ba3a02d5db19c0713f70b105d7bcbd1e170b6",
       "source": {
         "license": "Apache-2.0",
         "repo": "WangLabCSU/oxo-flow-venus",
