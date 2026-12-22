@@ -60,6 +60,7 @@ def _alert(key: str, severity: str, title: str, detail: str,
 
 def evaluate(*, registry_names: list[str], bench, fleet,
              latest_engine_tag: str | None,
+             latest_release_error: str | None = None,
              now: datetime.datetime | None = None,
              bench_stale_minutes: float = 30.0,
              status_stale_hours: float = 36.0) -> dict:
@@ -133,6 +134,16 @@ def evaluate(*, registry_names: list[str], bench, fleet,
                     continue
                 verdict = str(item.get("verdict") or "")
                 exit_code = item.get("exit")
+                if verdict == "parked":
+                    alerts.append(_alert(
+                        f"bench-test-parked:{name}", "warning",
+                        f"Live test is parked for {name}",
+                        f"verdict=parked at={item.get('at') or '—'}; "
+                        "parked repos stop consuming compute until fixed.",
+                        "Open /status/ and the repo's last-run log under "
+                        "`$BENCH_HOME/runs/logs/<repo>.log`; fix the failure, "
+                        "unpark the repo, and rerun."))
+                    continue
                 failed = verdict == "fail" or (
                     verdict not in ("pass", "running")
                     and exit_code not in (0, None))
@@ -170,7 +181,9 @@ def evaluate(*, registry_names: list[str], bench, fleet,
                     f"(age {status_age_hours:.1f} h; threshold "
                     f"{status_stale_hours:g} h).",
                     "Dispatch the site `fleet` workflow and inspect its logs."))
-        status_engine = (fleet.get("engine") or {}).get("version")
+        fleet_engine = fleet.get("engine")
+        status_engine = (fleet_engine.get("version")
+                         if isinstance(fleet_engine, dict) else None)
         entries = fleet.get("entries")
         if not isinstance(entries, list):
             alerts.append(_alert(
@@ -196,7 +209,10 @@ def evaluate(*, registry_names: list[str], bench, fleet,
                 health = entry.get("health")
                 if health != "ok":
                     failed_checks = []
-                    for check_name, check in (entry.get("checks") or {}).items():
+                    checks = entry.get("checks")
+                    if not isinstance(checks, dict):
+                        checks = {}
+                    for check_name, check in checks.items():
                         if isinstance(check, dict) and check.get("state") not in (
                                 "pass", "skipped"):
                             failed_checks.append(
@@ -210,13 +226,17 @@ def evaluate(*, registry_names: list[str], bench, fleet,
                         detail,
                         "Open /status/ and the latest fleet workflow logs; "
                         "fix the workflow or refresh its verdict."))
-                live = (entry.get("live") or {}).get("state")
+                live_data = entry.get("live")
+                live = live_data.get("state") if isinstance(live_data, dict) else None
+                head = entry.get("head")
+                head_sha = (head.get("sha") if isinstance(head, dict)
+                            and isinstance(head.get("sha"), str) else "")
                 if live != "valid":
                     alerts.append(_alert(
                         f"status-live:{name}", "warning",
                         f"Live evidence is {live!r} for {name}",
                         f"Current surface evidence state: {live!r} "
-                        f"(head={(entry.get('head') or {}).get('sha', '')[:12]}).",
+                        f"(head={head_sha[:12]}).",
                         "Check the bench live run and evidence branch; "
                         "rerun the repo and publish evidence, then refresh fleet."))
 
@@ -228,6 +248,14 @@ def evaluate(*, registry_names: list[str], bench, fleet,
             "Bench and fleet-status engine versions differ",
             f"bench={bench_engine} status={status_engine}",
             "Refresh the fleet status branch after a host engine update."))
+    if latest_release_error:
+        alerts.append(_alert(
+            "engine-release-check-failed", "warning",
+            "Latest oxo-flow release could not be checked",
+            str(latest_release_error),
+            "Verify the FLEET_TOKEN secret can read Traitome/oxo-flow "
+            "(or GitHub API availability); otherwise release-drift reminders "
+            "are blind."))
     latest_version = _parse_version(latest_engine_tag)
     if bench_version and latest_version and latest_version > bench_version:
         alerts.append(_alert(
@@ -248,6 +276,7 @@ def evaluate(*, registry_names: list[str], bench, fleet,
         "bench_engine": bench_engine,
         "status_engine": status_engine,
         "latest_engine": latest_engine_tag,
+        "latest_release_error": latest_release_error,
         "bench_heartbeat_at": bench.get("heartbeat_at")
         if isinstance(bench, dict) else None,
         "bench_age_minutes": bench_age_min,
@@ -403,22 +432,33 @@ def _load_json(path: str | None):
         return None
     try:
         return json.loads(pathlib.Path(path).read_text())
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return None
 
 
-def _latest_engine_tag(args, token: str | None) -> tuple[str | None, str]:
+def _latest_engine_tag(args, release_token: str | None
+                       ) -> tuple[str | None, str, str | None]:
     if args.latest_release:
         release = _load_json(args.latest_release)
         tag = release.get("tag_name") if isinstance(release, dict) else None
-        return tag, "file"
+        if not isinstance(tag, str) or not tag.strip():
+            return None, "file", (
+                f"release file {args.latest_release} has no tag_name")
+        return tag.strip(), "file", None
+    if not release_token:
+        return None, "error", (
+            "cross-repo release lookup requires FLEET_TOKEN")
     try:
-        release = GitHub(token).latest_release("Traitome/oxo-flow")
+        release = GitHub(release_token).latest_release("Traitome/oxo-flow")
     except GitHubError as exc:
         print(f"WARN latest release lookup failed: {exc}", file=sys.stderr)
-        return None, "error"
+        return None, "error", str(exc)
     tag = release.get("tag_name") if isinstance(release, dict) else None
-    return tag, "api"
+    if not isinstance(tag, str) or not tag.strip():
+        return None, "error", (
+            "latest release lookup returned no release; check FLEET_TOKEN "
+            "access to Traitome/oxo-flow")
+    return tag.strip(), "api", None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -435,11 +475,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--now", help="ISO time override (for testing)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--token")
+    parser.add_argument("--release-token",
+                        help="token for cross-repo release lookup "
+                             "(default: $FLEET_TOKEN)")
     args = parser.parse_args(argv)
 
     try:
         registry = json.loads(pathlib.Path(args.registry).read_text())
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         print(f"ERROR cannot read registry {args.registry}: {exc}",
               file=sys.stderr)
         return 2
@@ -451,15 +494,19 @@ def main(argv: list[str] | None = None) -> int:
     bench = _load_json(args.bench)
     fleet = _load_json(args.fleet)
     token = (args.token or os.environ.get("GITHUB_TOKEN")
-             or os.environ.get("GH_TOKEN") or os.environ.get("FLEET_TOKEN"))
-    latest_tag, _source = _latest_engine_tag(args, token)
+             or os.environ.get("GH_TOKEN"))
+    release_token = (args.release_token
+                     or os.environ.get("FLEET_TOKEN"))
+    latest_tag, _source, release_error = _latest_engine_tag(
+        args, release_token)
     now = _parse_ts(args.now) if args.now else None
     if args.now and now is None:
         print(f"ERROR invalid --now value: {args.now}", file=sys.stderr)
         return 2
     report = evaluate(
         registry_names=names, bench=bench, fleet=fleet,
-        latest_engine_tag=latest_tag, now=now,
+        latest_engine_tag=latest_tag, latest_release_error=release_error,
+        now=now,
         bench_stale_minutes=args.bench_stale_minutes,
         status_stale_hours=args.status_stale_hours)
     print(f"automation-watch: checked_at={report['checked_at']} "

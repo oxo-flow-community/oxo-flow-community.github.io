@@ -8,6 +8,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  checks: read
+  actions: read
 
 concurrency:
   group: auto-merge-sync
@@ -25,8 +27,11 @@ jobs:
     steps:
       - name: Verify registry-sync PR and merge after green checks
         env:
-          # SYNC_TOKEN (not GITHUB_TOKEN) so the merge push triggers deploy.
-          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          # Read checks/PRs with workflow-scoped GITHUB_TOKEN; use SYNC_TOKEN
+          # only for the merge so the push triggers deploy and does not rely
+          # on fine-grained PAT read scopes.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
           REPO: ${{ github.repository }}
           RUN_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
@@ -67,12 +72,12 @@ jobs:
               exit 1
             fi
           done
-          gh pr merge "$number" --repo "$REPO" --merge \
+          GH_TOKEN="$SYNC_TOKEN" gh pr merge "$number" --repo "$REPO" --merge \
             --match-head-commit "$head_sha"
           branch_sha=$(gh api "repos/$REPO/git/ref/heads/bot/registry-sync" \
             --jq .object.sha 2>/dev/null || true)
           if [ "$branch_sha" = "$head_sha" ]; then
-            gh api -X DELETE "repos/$REPO/git/refs/heads/bot/registry-sync" \
-              >/dev/null || true
+            GH_TOKEN="$SYNC_TOKEN" gh api -X DELETE \
+              "repos/$REPO/git/refs/heads/bot/registry-sync" >/dev/null || true
           fi
           echo "Merged registry-sync PR #$number at $head_sha."

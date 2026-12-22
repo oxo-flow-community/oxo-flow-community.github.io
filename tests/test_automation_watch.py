@@ -98,6 +98,80 @@ def test_bench_tests_fail_missing_and_running():
     assert _keys(report) == {"bench-test-missing:oxo-flow-b"}
 
 
+def test_bench_parked_entries_are_alerted():
+    report = _evaluate(bench=_bench(tests={
+        "oxo-flow-a": {"verdict": "parked", "parked": True,
+                       "exit": None, "at": "2026-12-22T10:00:00+08:00"},
+        "oxo-flow-b": {"verdict": "pass", "exit": 0, "at": "x"},
+    }))
+    assert _keys(report) == {"bench-test-parked:oxo-flow-a"}
+    assert "parked" in report["alerts"][0]["title"].lower()
+
+
+def test_malformed_snapshot_shapes_do_not_crash():
+    fleet = _fleet()
+    fleet["engine"] = ["not", "a", "dict"]
+    entry = fleet["entries"][0]
+    entry["health"] = "fail"
+    entry["checks"] = ["not", "a", "dict"]
+    entry["live"] = "not-a-dict"
+    entry["head"] = {"sha": None}
+    entry["checks"] = None
+    report = _evaluate(fleet=fleet)
+    assert {"status-health:oxo-flow-a", "status-live:oxo-flow-a"} <= _keys(report)
+    detail = next(a["detail"] for a in report["alerts"]
+                  if a["key"] == "status-live:oxo-flow-a")
+    assert "head=)." in detail
+
+    fleet = _fleet()
+    fleet["entries"][0]["live"] = {"state": "stale"}
+    fleet["entries"][0]["head"] = None
+    assert "status-live:oxo-flow-a" in _keys(_evaluate(fleet=fleet))
+
+    assert "status-missing" in _keys(_evaluate(fleet=["bad"]))
+    assert "bench-missing" in _keys(_evaluate(bench=["bad"]))
+    assert _evaluate(fleet=dict(_fleet(), entries=[
+        "bad", {"name": "oxo-flow-a", "health": "ok", "live": None,
+                "checks": None},
+    ]))["alerts"]
+
+
+def test_load_json_rejects_invalid_utf8(tmp_path):
+    path = tmp_path / "bad.json"
+    path.write_bytes(b"\xff\xfe\x00")
+    assert watch._load_json(str(path)) is None
+
+
+def test_release_lookup_error_is_an_alert(tmp_path, monkeypatch, capsys):
+    report = _evaluate(latest=None, latest_release_error="FLEET_TOKEN missing")
+    assert _keys(report) == {"engine-release-check-failed"}
+    assert "FLEET_TOKEN missing" in report["alerts"][0]["detail"]
+
+    class Args:
+        latest_release = None
+    tag, source, error = watch._latest_engine_tag(Args(), None)
+    assert tag is None and source == "error" and "FLEET_TOKEN" in error
+
+    registry = tmp_path / "pipelines.json"
+    registry.write_text(json.dumps([{"name": "oxo-flow-a"},
+                                    {"name": "oxo-flow-b"}]))
+    bench = tmp_path / "bench.json"
+    bench.write_text(json.dumps(_bench()))
+    fleet = tmp_path / "fleet.json"
+    fleet.write_text(json.dumps(_fleet()))
+    monkeypatch.delenv("FLEET_TOKEN", raising=False)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("GH_TOKEN", raising=False)
+    rc = watch.main([
+        "--repo", "o/r", "--registry", str(registry),
+        "--bench", str(bench), "--fleet", str(fleet),
+        "--now", "2026-12-22T12:00:00Z", "--dry-run",
+    ])
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "engine-release-check-failed" in out
+
+
 def test_status_missing_stale_health_live_and_entries():
     assert "status-missing" in _keys(_evaluate(fleet={}))
     slow = _fleet(generated_at="2026-12-20T00:00:00Z")
@@ -288,7 +362,8 @@ def test_automation_watch_workflow_shape():
     assert "contents/fleet.json?ref=status" in text
     assert "python -m scripts.fleet.automation_watch" in text
     env = job["steps"][-1].get("env", {})
-    assert "GITHUB_TOKEN" in env and "WATCHDOG_MENTION" in env
+    assert "GITHUB_TOKEN" in env and "FLEET_TOKEN" in env
+    assert "WATCHDOG_MENTION" in env
 
 
 def test_auto_merge_workflow_shape():
@@ -302,9 +377,12 @@ def test_auto_merge_workflow_shape():
     assert "bot/registry-sync" in condition
     assert "conclusion == 'success'" in condition
     assert "head_repository.full_name == github.repository" in condition
+    assert wf["permissions"]["checks"] == "read"
+    assert wf["permissions"]["actions"] == "read"
     step = job["steps"][0]
-    assert "SYNC_TOKEN" in step["env"]["GH_TOKEN"]
+    assert "GITHUB_TOKEN" in step["env"]["GH_TOKEN"]
+    assert "SYNC_TOKEN" in step["env"]
     script = step["run"]
-    assert "gh pr merge" in script
+    assert 'GH_TOKEN="$SYNC_TOKEN" gh pr merge' in script
     assert "--match-head-commit" in script
     assert "static tests" in script

@@ -714,13 +714,16 @@ def test_sync_repos_bounds_network_git_calls(tmp_path):
     (shim / "timeout").chmod(0o755)
     (shim / "pgrep").write_text("#!/bin/bash\nexit 1\n")
     (shim / "pgrep").chmod(0o755)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "host.env").write_text("SYNC_GIT_TIMEOUT_SECS=9\n")
     env = dict(os.environ, BENCH_HOME=str(bench),
                PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
-               TIMEOUT_CALLS=str(calls), SYNC_GIT_TIMEOUT_SECS="7")
+               TIMEOUT_CALLS=str(calls))
+    env.pop("SYNC_GIT_TIMEOUT_SECS", None)
     subprocess.run(["bash", str(BENCH_HOST / "sync-repos.sh")],
                    cwd=REPO, env=env, capture_output=True, text=True, check=True)
     recorded = calls.read_text()
-    assert "-k 10 7 git clone --quiet" in recorded
+    assert "-k 10 9 git clone --quiet" in recorded
     assert (bench / "runs" / "repos" / "oxo-flow-mag" / "main.oxoflow").exists()
 
 

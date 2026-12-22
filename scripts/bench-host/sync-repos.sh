@@ -7,12 +7,17 @@
 # the attempt). Repos with a live wf-run are not fast-forwarded mid-run.
 # Cron: hourly (see bootstrap.sh). Egress on bench hosts is flaky: each
 # clone/fetch retries a few times before deferring to the next tick, and
-# every network git command is bounded (SYNC_GIT_TIMEOUT_SECS, default 120)
-# so one hung connection cannot block the remaining repositories.
+# every network git command is bounded (SYNC_GIT_TIMEOUT_SECS, default 120,
+# configurable in $BENCH_HOME/etc/host.env) so one hung connection cannot
+# block the remaining repositories.
 # Docs: docs/about/operations.md "Bench heartbeat".
 set -u
 
 BENCH_HOME="${BENCH_HOME:-$HOME/oxo-bench}"
+if [ -r "$BENCH_HOME/etc/host.env" ]; then
+  # shellcheck disable=SC1090
+  . "$BENCH_HOME/etc/host.env"
+fi
 SITE="$BENCH_HOME/site"
 REPOS="$BENCH_HOME/runs/repos"
 LOG_DIR="$BENCH_HOME/var/log"

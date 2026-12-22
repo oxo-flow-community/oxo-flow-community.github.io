@@ -37,6 +37,7 @@ jobs:
       - name: Evaluate and sync automation alert issue
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
           WATCHDOG_MENTION: ${{ vars.WATCHDOG_MENTION || 'ShixiangWang' }}
         run: |
           python -m scripts.fleet.automation_watch \

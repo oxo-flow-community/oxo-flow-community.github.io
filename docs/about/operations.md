@@ -30,8 +30,11 @@ build it → let the next fleet run (or dispatch one) verify it → check
 host silence, failing live tests, stale/missing evidence, unhealthy fleet
 status, or a newer oxo-flow release. The watchdog mentions
 `vars.WATCHDOG_MENTION` (default `ShixiangWang`). Host `sync-repos` bounds each
-network git command with `SYNC_GIT_TIMEOUT_SECS` (default 120s) so one hung
-fetch cannot block the remaining repositories.
+network git command with `SYNC_GIT_TIMEOUT_SECS` (default 120s, override in
+`$BENCH_HOME/etc/host.env`) so one hung fetch cannot block the remaining
+repositories. The watchdog uses `FLEET_TOKEN` for the cross-repository
+Traitome/oxo-flow release lookup and reports a lookup failure as an alert
+instead of silently skipping the release check.
 
 ## Add a workflow
 
@@ -168,10 +171,10 @@ matrix is generated from the registry.
 
 | Secret | Scope | Used by |
 |---|---|---|
-| `FLEET_TOKEN` | fine-grained, public-repository read | fleet plan/aggregate, sync metadata fetch |
+| `FLEET_TOKEN` | fine-grained, public-repository read | fleet plan/aggregate, sync metadata fetch, automation-watch release lookup |
 | `SYNC_TOKEN` | this site repo: contents read/write, pull requests read/write | `sync-registry.yml` (`GH_TOKEN` for the bot PR); `auto-merge-sync.yml` (merge so deploy triggers) |
 | `BENCH_TOKEN` | this site repo: contents read/write | bench server heartbeat; `bench-check.yml` |
-| `GITHUB_TOKEN` | workflow-scoped, granted per job | fleet status-branch publish; automation-watch issue alerts (needs `issues: write` in that workflow) |
+| `GITHUB_TOKEN` | workflow-scoped, granted per job | fleet status-branch publish; automation-watch issue alerts (`issues: write`); auto-merge-sync PR/check reads (`checks: read`, `actions: read`) |
 | `WORKFLOWHUB_TOKEN` | WorkflowHub registration only | DOI registration, not fleet |
 
 `FLEET_TOKEN` must have access to the engine repository, every catalog workflow
