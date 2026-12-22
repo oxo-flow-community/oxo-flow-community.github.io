@@ -607,7 +607,7 @@ The offline bench profile gates off the taxonomy and QIIME2 layers; the live run
 - dada2_taxonomy and dada2_taxonomy_its (assignTaxonomy + addSpecies, including chunked taxonomy)
 - all QIIME2 rules (qiime2_inasv, qiime2_intax, qiime2_barplot, ...)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-ampliseq/blob/ba7d58abbdbc1248a29cee9e3ed5f62d673c4833/README.md#live-test-scope-and-offline-profile).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-ampliseq/blob/2563f71bfc112ae6fbfe242c58c854e6b1ec9b6a/README.md#live-test-scope-and-offline-profile).
 
 ## Fidelity
 

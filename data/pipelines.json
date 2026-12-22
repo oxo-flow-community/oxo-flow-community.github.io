@@ -194,6 +194,7 @@
    "trim_skip_passthrough_umi",
    "trimgalore",
    "trimgalore_umi",
+   "trimmed_read_gate",
    "tx2gene",
    "tx2gene_pseudo",
    "tx2gene_rsem",
@@ -204,13 +205,12 @@
    "umitools_prepareforrsem"
   ],
   "excluded": [
-   "chain-wide per-sample min_trimmed_reads drop (alignment, quantification and downstream steps remain scheduled for samples below the threshold; only the fastqc_filtered_* QC rules gate on the active filtered-read source R2 count via reads_count >= config.min_trimmed_reads, bypassed under skip_trimming, see README fidelity row 5)",
    "auto strandedness inference without a [workflow] metadata_file column (no Salmon --libType A inference run; auto/empty cells fall back to config.strandedness, unresolved auto/empty uses the unstranded else-branch, and the MultiQC strand check compares each sample's resolved effective value, see README fidelity row 1)",
    "umi_discard_read 1/2 (upstream UMITOOLS_EXTRACT read-discard option that drops R1 or R2 after UMI extraction; this paired-end port fails closed for non-zero values instead of dropping a mate, see README fidelity row 15)",
    "--use_gpu_ribodetector flag (the port always runs ribodetector_cpu, see README fidelity row 29)",
    "contaminant_screening_input = unmapped (upstream STAR Unmapped.out reads; the port reads post-trim reads via contaminant_screening_input = trimmed and fails closed on other values, see README fidelity row 30)"
   ],
-  "rule_count": 177,
+  "rule_count": 178,
   "tools": [
    "bbmap",
    "bedtools",
@@ -263,7 +263,7 @@
   ],
   "description": "End-to-end bulk RNA-seq analysis for paired-end reads: fq lint and FastQC raw-read QC, TrimGalore adapter/quality trimming (including the UMI-extraction path), STAR, HISAT2 and Bowtie2-transcriptome (bowtie2_salmon) alignment with the BBSplit / SortMeRNA / Bowtie2 / Ribodetector rRNA-filtered read variants, Picard MarkDuplicates or UMI-tools / UMICollapse dedup (genome and transcriptome chains), Salmon quantification in alignment mode (STAR and Bowtie2 orig_bams, raw and UMI-prepared) and pseudo-alignment mode (Salmon or Kallisto), RSEM alignment-mode quantification with per-sample results and merged count tables, tximport-merged gene/transcript count tables with SummarizedExperiment R objects, StringTie reference-guided assembly and quantification, featureCounts gene counts with biotype tables, RSeQC / dupRadar / Qualimap QC, DESeq2 sample-level QC (PCA, sample distances, size factors) per quantification branch, strand-specific bigWig tracks, and one final MultiQC report with the nf-core/rnaseq custom content (fail_trimmed / fail_mapped tables, strandedness checks, software versions). A faithful port of the nf-core/rnaseq 3.28.0 default star_salmon path plus the star_rsem, hisat2, bowtie2_salmon, with_umi, salmon-pseudo, kallisto-pseudo and ribodetector rRNA-removal branches — same tools, same versions, same commands.",
   "installation": {
-   "engine": "oxo-flow >= 0.36.1",
+   "engine": "oxo-flow >= 0.38.0 (validated on 0.38.0, CI-pinned)",
    "toolchain": "conda envs — pinned (envs/*.yaml, versions pinned to the upstream nf-core/rnaseq 3.28.0 module environments; requires conda or mamba)",
    "requirements": [
     "paired-end FASTQ reads: reads_dir/<sample>_R1.fastq.gz + _R2.fastq.gz, cohort declared in [[sample_groups]]",
@@ -305,10 +305,10 @@
   },
   "updated": "2026-11-20",
   "repo_head": {
-   "sha": "b3a140831f90500c4eec8aa6e3ba06a105511d90",
+   "sha": "bae5af820e42fa4269f9d782ac57f4b6cc2c245a",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-sarek",
@@ -611,10 +611,10 @@
   },
   "updated": "2026-11-20",
   "repo_head": {
-   "sha": "88062858071184894f7746f84c4bc90ce893b1ab",
+   "sha": "000dceb8eec6d2b8cd0081c3d869625b0163d514",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-scrnaseq",
@@ -1154,7 +1154,7 @@
   "excluded": [
    "seqtk mergepe --mergemergedreads pair merge (upstream SEQTK_MERGEPE) — not ported; the separate multi-lane merge is ported via concat_lane_mate (CAT_FASTQ semantics), per the README"
   ],
-  "rule_count": 387,
+  "rule_count": 389,
   "tools": [
    "adapterremoval",
    "ale",
@@ -1193,7 +1193,7 @@
    "tiara",
    "trimmomatic"
   ],
-  "description": "Turn paired-end metagenomic reads into quality-checked, taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, GTDB-Tk classification with a combined summary, PROKKA annotation, ALE evaluation and a final MultiQC report. The default short-read path of nf-core/mag, faithfully ported with the same tool versions and commands. Optional upstream branches are ported as when-gated rules, all off by default: host read removal (config.host_fasta), read normalization (config.bbnorm), adapterremoval/trimmomatic clipping (config.clip_tool), DAS Tool bin refinement (config.refine_bins_dastool), CheckM bin QC (config.run_checkm), CheckM2 bin QC (config.run_checkm2), GUNC contamination QC (config.run_gunc), Tiara domain classification (config.bin_domain_classification), CAT/BAT bin classification (config.cat_db), virus identification with geNomad (config.run_virus_identification) and eukaryotic gene prediction with MetaEuk (config.metaeuk_mmseqs_db and/or config.metaeuk_db).",
+  "description": "Turn paired-end metagenomic reads into quality-checked, taxonomically classified draft genomes: FastQC and fastp QC with phiX removal, SPAdes and MEGAHIT assembly, QUAST and Prodigal assessment, bowtie2 mapping, binning with six binners (MetaBAT2, MaxBin2, CONCOCT, COMEBin, MetaBinner, SemiBin2), BUSCO bin QC, GTDB-Tk classification with a combined summary, PROKKA annotation, ALE evaluation and a final MultiQC report. The default short-read path of nf-core/mag, faithfully ported with the same tool versions and commands. Optional upstream branches are ported as when-gated rules, all off by default: host read removal (config.host_fasta), read normalization (config.bbnorm), adapterremoval/trimmomatic clipping (config.clip_tool), DAS Tool bin refinement (config.refine_bins_dastool), CheckM bin QC (config.run_checkm), CheckM2 bin QC (config.run_checkm2), GUNC contamination QC (config.run_gunc), Tiara domain classification (config.bin_domain_classification), CAT/BAT bin classification (config.cat_db), virus identification with geNomad (config.run_virus_identification) and eukaryotic gene prediction with MetaEuk (config.metaeuk_mmseqs_db and/or config.metaeuk_db). The config.bbnorm branch swaps the assembly rules to exclusive plain-input twins (spades_bbnorm/megahit_bbnorm, same outputs); remaining optional=any rules carry real static anchor inputs so clean-tree plans stay runnable under oxo-flow 0.38 (#1667) as well as 0.36.1.",
   "installation": {
    "engine": "oxo-flow v0.36.1 (pinned in CI; requires >= 0.17.0)",
    "toolchain": "conda envs — pinned",
@@ -1240,10 +1240,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2281.1"
   },
   "repo_head": {
-   "sha": "f75ed5a6b1ff2985966035bc5881335f888df9ab",
+   "sha": "0d32bd578aef97c379bb6324acaba1e85befb34c",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-ampliseq",
@@ -1452,10 +1452,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2282.1"
   },
   "repo_head": {
-   "sha": "ba7d58abbdbc1248a29cee9e3ed5f62d673c4833",
+   "sha": "2563f71bfc112ae6fbfe242c58c854e6b1ec9b6a",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-chipseq",
@@ -1595,7 +1595,7 @@
   ],
   "description": "ChIP-seq peak calling, QC and differential analysis for paired-end reads: FastQC and Trim Galore read QC, BWA-MEM (default), Bowtie2, Chromap or STAR alignment, library merge and Picard mark-duplicates, BAMTools filtering against a blacklist with orphan-read removal, preseq and phantompeakqualtools library complexity QC, bigWig tracks and deepTools QC plots, MACS3 peak calling with input controls in broad (default) or narrow mode, HOMER peak annotation, FRiP scoring, consensus peaks across replicates (MACS3 merge, featureCounts quantification, DESeq2 QC), an IGV session and a MultiQC report. Optional multi-antibody mode (metadata_file + input_groups group_by meta.antibody) runs the consensus chain once per distinct antibody. Optional gated rules derive the gene-body BED from the GTF (GTF2BED), the blacklist-complement regions file, the chromosome sizes and FASTA index (CUSTOM_GETCHROMSIZES), and BWA / Bowtie2 / Chromap / STAR indexes from the reference FASTA. Read QC and trimming fan out per library from library-keyed FASTQ inputs, and every skip toggle keeps the aligner/MultiQC/IGV DAG consistent (skipped branches leave report consumers runnable with empty inputs, as upstream).",
   "installation": {
-   "engine": "oxo-flow >= 0.36.1",
+   "engine": "oxo-flow >= 0.38.0",
    "toolchain": "conda environments (envs/*.yaml, fully version-pinned)",
    "requirements": [
     "genome FASTA (fasta; a FASTA index fai is only required with make_star_index)",
@@ -1640,10 +1640,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2283.1"
   },
   "repo_head": {
-   "sha": "7a30db7cbb0731c38eb110cc60c7c935ec81678d",
+   "sha": "628d75f02e1a85d5e0764b10b9634913287ba51a",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-atacseq",
@@ -1749,7 +1749,7 @@
   ],
   "description": "ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report. The default plan is the upstream single-end aligner=bwa main path (15 rules, 29 rule instances for the fixture cohort) — the scope of the fleet's live-verified run. The 38 further non-default rule names — paired-end, Bowtie2/Chromap/STAR aligners (including the declared Chromap index builder and preflight path-collision guard), prepare_genome convenience rules (gffread/gunzip/untar), reference preparation, khmer genome-size auto-estimation (config.macs_gsize = \"\"), mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV, R QC plots, and the merged-replicate analysis over _REP\\d+ sample groups (53 total) — run only when their config keys are enabled and are covered offline by validate/lint/dry-run and CI.",
   "installation": {
-   "engine": "oxo-flow >= 0.36.1 (tested floor; validated on 0.36.1+b6702d36). Uses optional=\"any\" alternative inputs (0.16.0), input_groups (0.17.0), the optional=\"any\" when-gated-producer pruning fix (0.21.2), and expand_inputs gather-pruning behavior (0.32.0); older engines are unsupported. input_groups is active on supported engines; merged-replicate instances run only when merged_samples is non-empty and skip_merge_replicates=false.",
+   "engine": "oxo-flow >= 0.36.1 (tested floor; validated on 0.38.0 (CI-pinned; originally 0.36.1+b6702d36)). Uses optional=\"any\" alternative inputs (0.16.0), input_groups (0.17.0), the optional=\"any\" when-gated-producer pruning fix (0.21.2), and expand_inputs gather-pruning behavior (0.32.0); older engines are unsupported. input_groups is active on supported engines; merged-replicate instances run only when merged_samples is non-empty and skip_merge_replicates=false. Relative and absolute config.out_dir (inside or outside the workdir) are supported: input_groups patterns use a zero-width **/ prefix for absolute producer matching, symlink rules resolve absolute inputs, and multiqc runs in scratch with a results symlink plus relative-target cleanup (engine E011-safe).",
    "toolchain": "pinned conda envs (envs/*.yaml) for all 53 rules — tool versions mirror the upstream biocontainers tags (multi-tool mulled images decomposed into the tools each rule invokes); envs are created by the engine on first use and pre-built login-side by the bench",
    "requirements": [
     "reference data: genome FASTA plus a writable .fai path (config.fai; defaults beside the fixture FASTA), BWA index prefix (.amb/.ann/.bwt/.pac/.sa), chrom sizes file, GTF annotation, gene BED, TSS BED (optional blacklist BED); alt-aligner indexes for aligner=bowtie2/chromap/star (Chromap index is built once by alt::chromap_index when aligner=chromap)",
@@ -1791,10 +1791,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2284.1"
   },
   "repo_head": {
-   "sha": "da0a665203be960989f18d812fc266e0691dc57b",
+   "sha": "e48324c15a0249e368d149af583b1bacf88e4bd3",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-methylseq",
@@ -2050,10 +2050,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2285.1"
   },
   "repo_head": {
-   "sha": "270cf1e2674d92fd1f18e858a84719796a9024c2",
+   "sha": "331e46870740e8df0e44ff5e7b342875b809f4ab",
    "ref": "main"
   },
-  "synced_at": "2026-12-21",
+  "synced_at": "2026-12-22",
   "not_applicable": [
    "Parabricks fq2bammeth/fq2bam GPU alignment path (gpu profile; PARABRICKS_FQ2BAMMETH/PARABRICKS_FQ2BAM, updated to 4.8.0-1 upstream): not portable — NVIDIA Parabricks is a commercial GPU-licensed accelerator binary with no conda pin, outside the port's conda-portable tooling model; the conda-portable bwameth CPU path is ported and is the default"
   ],
@@ -2443,10 +2443,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2287.1"
   },
   "repo_head": {
-   "sha": "062b66b6e5cc5e279dccbbefa0804d94b10390d0",
+   "sha": "8db49b15a19812904338f493e40895f7e09d67b7",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-eager",
@@ -2491,6 +2491,7 @@
    "dedup_passthrough",
    "dedup_passthrough_filtered",
    "eigenstrat_snp_coverage",
+   "eigenstrat_snp_coverage_single",
    "endor_spy",
    "fastp",
    "fastqc",
@@ -2499,6 +2500,7 @@
    "genotyping_freebayes",
    "genotyping_hc",
    "genotyping_pileupcaller",
+   "genotyping_pileupcaller_single",
    "genotyping_ug",
    "genotyping_ug_rg",
    "hostremoval_input_fastq",
@@ -2552,7 +2554,7 @@
    "vcf2genome"
   ],
   "excluded": [],
-  "rule_count": 75,
+  "rule_count": 77,
   "tools": [
    "fastqc",
    "adapterremoval",
@@ -2576,7 +2578,7 @@
    "rename",
    "python"
   ],
-  "description": "Ancient DNA (aDNA) analysis in one run: FastQC raw QC, optional fastp poly-G filtering (2-colour chemistry), AdapterRemoval adapter clipping and paired-end read merging, BWA aln mapping with ancient-DNA parameters, picard MarkDuplicates (or DeDup) deduplication, preseq library-complexity curves, DamageProfiler damage estimation, Qualimap BAM QC, optional pileupCaller genotyping with eigenstrat SNP coverage, optional metagenomic screening of the unmapped reads (bbduk entropy complexity filter, MALT or kraken2 classification with kraken_parse/kraken_merge tables, MaltExtract aDNA evaluation), and a final MultiQC report — the default processing path pinned to the nf-core/eager 2.5.3 tool versions in the single conda environment envs/eager.yaml (the upstream environment.yml package pins verbatim; env name normalized to eager; MALT 0.61 and HOPs 0.35 included); scientific defaults are aligned to upstream nextflow.config (documented fixture/input-model deviations only); all shells resolve input/config paths via a root-path helper so absolute raw_reads_dir/fasta/input_bam/pileupcaller/anno/kraken/malt/maltextract paths are not corrupted; all mappers share the canonical mapping-read staging results/mapping_reads/{sample}_R{1,2}.fastq.gz and canonical mapped-BAM output results/mapping/bwa/{sample}_PE.mapped.bam (+ .bai); skip_adapterremoval and skip_deduplication pass through/route to consistent producers, hostremoval passes upstream -merged on collapsed reads, post-AR trimming feeds mapping/QC, circulargenerator indexes the real elongated FASTA reference_<ext>.fa while keeping reference.fa + changed-sequence marker for RealignSAMFile (matches target names by substring like real 1.93.5 and elongates all matches as upstream does; missing targets fail fast via the marker/FASTA check); UG+MultiVCFAnalyzer routes through RG-replaced BAMs; ANGSD uses per-sample scratch filelists, declares .arg + .glf.gz outputs, and fails fast on unsupported angsd_glformat values (binary/text or numeric 1/4 write .glf.gz; beagle/2 would write .beagle.gz); bcftools_stats defaults on (upstream true) with auto VCF source selection; genotyping reference inputs are declared and pileupcaller passes only validated BAM positionals (reference via -f) and declares the 3 outputs real pileupCaller 1.5.2 writes (.snp/.geno/.ind); per-rule scratch dirs with EXIT traps isolate bam_trim (skips udg_type=full; selects double/single x half/none clip values and softclip), bedtools_coverage, endor_spy, nuclear_contamination, sexdeterrmine, kraken tar-db unpack and other branches; nuclear_contamination uses upstream samtools index + angsd counts + contamination with bundled assets/angsd_resources/HapMapChrX.gz, and print_nuclear_contamination runs bundled scripts/print_x_contamination.py; sexdeterrmine runs upstream samtools depth | sexdeterrmine with *_<strandedness>strand.bam staging; mtnucratio expects real 0.7 outputs <bam>.mtnucratio + <bam>.mtnucratiomtnuc.json, uses substring @SQ matching, and fails closed instead of writing empty fake-green outputs; pmdtools_masked consumes the masked reference and both pmdtools rules honor udg_type/platypus/large_ref; mapdamage rules clear stale outputs and failure-clean; optional PATH helper branches (endorS.py, extract_map_reads.py) are gated off by default and fail fast when the helper is absent.",
+  "description": "Ancient DNA (aDNA) analysis in one run: FastQC raw QC, optional fastp poly-G filtering (2-colour chemistry), AdapterRemoval adapter clipping and paired-end read merging, BWA aln mapping with ancient-DNA parameters, picard MarkDuplicates (or DeDup) deduplication, preseq library-complexity curves, DamageProfiler damage estimation, Qualimap BAM QC, optional pileupCaller genotyping with eigenstrat SNP coverage, optional metagenomic screening of the unmapped reads (bbduk entropy complexity filter, MALT or kraken2 classification with kraken_parse/kraken_merge tables, MaltExtract aDNA evaluation), and a final MultiQC report — the default processing path pinned to the nf-core/eager 2.5.3 tool versions in the single conda environment envs/eager.yaml (the upstream environment.yml package pins verbatim; env name normalized to eager; MALT 0.61 and HOPs 0.35 included); scientific defaults are aligned to upstream nextflow.config (documented fixture/input-model deviations only); all shells resolve input/config paths via a root-path helper so absolute raw_reads_dir/fasta/input_bam/pileupcaller/anno/kraken/malt/maltextract paths are not corrupted; all mappers share the canonical mapping-read staging results/mapping_reads/{sample}_R{1,2}.fastq.gz and canonical mapped-BAM output results/mapping/bwa/{sample}_PE.mapped.bam (+ .bai); skip_adapterremoval and skip_deduplication pass through/route to consistent producers, hostremoval passes upstream -merged on collapsed reads, post-AR trimming feeds mapping/QC, circulargenerator indexes the real elongated FASTA reference_<ext>.fa while keeping reference.fa + changed-sequence marker for RealignSAMFile (matches target names by substring like real 1.93.5 and elongates all matches as upstream does; missing targets fail fast via the marker/FASTA check); UG+MultiVCFAnalyzer routes through RG-replaced BAMs; ANGSD uses per-sample scratch filelists, declares .arg + .glf.gz outputs, and fails fast on unsupported angsd_glformat values (binary/text or numeric 1/4 write .glf.gz; beagle/2 would write .beagle.gz); bcftools_stats defaults on (upstream true) with auto VCF source selection; genotyping reference inputs are declared and pileupcaller passes only validated BAM positionals (reference via -f) and declares the 3 outputs real pileupCaller 1.5.2 writes (.snp/.geno/.ind); single_stranded=true runs the exclusive single-stranded genotyping/eigenstrat twins with --singleStrandMode, transition filtering suppressed, and pileupcaller.single/single_eigenstrat_coverage outputs; MultiQC stages every upstream module input with fail-closed per-sample checks (missing active-module inputs fail instead of masked cp || true; branch modules flagstat_filtered, mapping/bt2, mapdamage, sexdeterrmine, mutnucratio, endorspy, multivcfanalyzer, nuclear_contamination and bcftools_stats included); per-rule scratch dirs with EXIT traps isolate bam_trim (skips udg_type=full; selects double/single x half/none clip values and softclip), bedtools_coverage, endor_spy, nuclear_contamination, sexdeterrmine, kraken tar-db unpack and other branches; nuclear_contamination uses upstream samtools index + angsd counts + contamination with bundled assets/angsd_resources/HapMapChrX.gz, and print_nuclear_contamination runs bundled scripts/print_x_contamination.py; sexdeterrmine runs upstream samtools depth | sexdeterrmine with *_<strandedness>strand.bam staging; mtnucratio expects real 0.7 outputs <bam>.mtnucratio + <bam>.mtnucratiomtnuc.json, uses substring @SQ matching, and fails closed instead of writing empty fake-green outputs; pmdtools_masked consumes the masked reference and both pmdtools rules honor udg_type/platypus/large_ref; mapdamage rules clear stale outputs and failure-clean; optional PATH helper branches (endorS.py, extract_map_reads.py) are gated off by default and fail fast when the helper is absent.",
   "installation": {
    "engine": "oxo-flow >= 0.12.0 (the gated multi-lane mode — run_lanemerge=true — additionally requires oxo-flow >= 0.16.0 with input_groups support, Traitome/oxo-flow#231; on older engines the gate is inert and the default single-pair path is unchanged)",
    "toolchain": "conda — single pinned environment from envs/eager.yaml (the upstream nf-core/eager 2.5.3 environment.yml package pins verbatim; env name normalized to eager for oxo-flow env naming) for the default processing path (16 rule instances per sample in the default plan); optional branches use upstream env tools (angsd, contamination, samtools, sexdeterrmine) plus bundled scripts/print_x_contamination.py and assets/angsd_resources/HapMapChrX.gz; endor_spy and hostremoval extract_map_reads.py resolve upstream helpers from PATH and fail fast if absent; the engine creates the env on first use",
@@ -2586,7 +2588,7 @@
     "optional — BAM input: set bam_input=true and input_bam=<path to one BAM>. Default is the BAM pass-through: indexinputbam copies the BAM to results/mapping/bwa/<sample>_PE.mapped.bam (+ .bai, samtools index -c when large_ref=true) and the whole downstream BAM chain (flagstat, dedup, preseq, ...) consumes it unchanged. Alternatively run_convertinputbam=true routes through convert_bam, which extracts a paired-end FASTQ pair (results/convert_bam/<sample>_R{1,2}.fastq.gz, via samtools collate | samtools fastq -1/-2) staged into results/read_input/ and consumed by FastQC, fastp (when the poly-G gate is on) and AdapterRemoval. Note {config.input_bam} is ONE path used per sample of the cohort — point it at a per-sample BAM or run one sample at a time. Unmapped-only BAMs (no @SQ lines) work; mapped BAMs are handled the same way",
     "optional — multi-lane input: name the pairs <sample>_L<lane>_R1.fastq.gz / _R2.fastq.gz (lane-tagged, as in upstream's TSV mode) and set run_lanemerge=true: the lanemerge rules concatenate the per-lane pairs of each sample into one merged pair (results/lanemerging/) staged into results/read_input/ for AdapterRemoval, mapping and hostremoval_input_fastq. All selected samples must be lane-tagged in this mode; convert mode (bam_input + run_convertinputbam) takes precedence over run_lanemerge. Requires oxo-flow >= 0.16.0 (input_groups, Traitome/oxo-flow#231)",
     "multi-library samples: upstream eager runs the whole chain per LIBRARY and merges the per-library BAMs at the end (library_merge / additional_library_merge). The port keys everything by sample (ONE library per sample); to analyse multiple libraries of one sample, declare each library as its own sample (e.g. S1_LIB1, S1_LIB2) or pre-merge the per-library FASTQs/BAMs upstream of the port. A per-sample merge after per-library processing was model-checked against oxo-flow 0.17.2 (2026-09-07) and would require re-keying the whole chain per {sample}_{library} — a sizable model change, see the metadata not_applicable entry for the probe evidence",
-    "optional — pileupCaller genotyping (run_genotyping=true genotyping_tool='pileupcaller') requires pileupcaller_snpfile and pileupcaller_bedfile; pileupcaller_method (randomHaploid|randomDiploid|majorityCall) and pileupcaller_transitions_mode (AllSites|SkipTransitions|TransitionsMissing) are wired; genotyping_source other than raw fails fast; writes results/genotyping/pileupcaller.double.{snp,geno,ind}",
+    "optional — pileupCaller genotyping (run_genotyping=true genotyping_tool='pileupcaller') requires pileupcaller_snpfile and pileupcaller_bedfile; pileupcaller_method (randomHaploid|randomDiploid|majorityCall) and pileupcaller_transitions_mode (AllSites|SkipTransitions|TransitionsMissing) are wired; genotyping_source other than raw fails fast; writes results/genotyping/pileupcaller.double.{snp,geno,ind} (single_stranded=true selects the single-stranded contract: pileupCaller --singleStrandMode with transition filtering suppressed, outputs pileupcaller.single.{snp,geno,ind} and single_eigenstrat_coverage.txt/_mqc.json; both twins fail closed on missing inputs)",
     "optional — metagenomic screening (run_metagenomic_screening=true, bam_unmapped_type='fastq') requires metagenomic_tool='kraken' with a kraken2_db (kraken2 database directory or .tar.gz bundle, unpacked by the kraken rule) or metagenomic_tool='malt' with a malt_db (MALT database directory); maltextract additionally requires maltextract_taxon_list and maltextract_ncbifiles. The full MALT chain is live-verified (2026-09-08, bioinfo-wsx): DB built with in-container `malt-build -i genome_acc.fa -o malt-db2 -s1 -t 4 -mh 100 -v` + an accession→taxid map pointing AC00001/AC00002 at 9606; `--memoryMode map` is REQUIRED (--memoryMode load OOMs on a 600 Mb index); engine-verbatim full run reaches malt ✓ (run-malt7.out, ✓ malt 17.9s, -mq 100) and the chain v6 evidence run (percent min-support 0.01, autos-off MaltExtract) produced the AMPS overview heatmap (heatmap_overview_Wevid.pdf/tsv/json) with all 3 damage gates passing",
     "compute: up to 4 CPUs / 8 GB RAM per rule (bwa_aln: 4 threads / 8G; kraken: 4 threads / 8G — upstream's mc_huge label is 32 cpus / 256 GB, tune via CLI overrides; reference-index and MultiQC rules up to 8 GB; base default 1 CPU / 7 GB / 24 h)",
     "conda to run the pinned environment from envs/eager.yaml (the engine invokes the conda binary; mamba alone is not substituted; no Docker/Singularity needed on the default path; not needed for validate / lint / dry-run)",
@@ -2622,10 +2624,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2288.1"
   },
   "repo_head": {
-   "sha": "84a28c540b87beaeb88831ba808f9e1587632627",
+   "sha": "d5eaa5250aa1efa9d5d3c9df1560ef94f06b5762",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-fetchngs",
@@ -2691,7 +2693,7 @@
    "aspera-cli",
    "pridepy"
   ],
-  "description": "Fetch metadata and raw data from public databases: SRA/ENA/DDBJ/GEO sequencing runs and PRIDE proteomics projects. Given a list of database identifiers — run accessions (SRR/ERR/DRR), experiments, studies, biosamples, GEO series, or PRIDE project ids (PXD) — the pipeline retrieves ENA run metadata, downloads FastQ files (FTP by default, or sra-tools/Aspera/fastq-dl; link-less runs fall back to sra-tools like upstream), validates FTP/Aspera downloads against their ENA md5 sums and sra-tools archives with vdb-validate, and auto-creates a samplesheet plus sample id-mappings and a MultiQC mappings config under ngs/, ready for downstream nf-core pipelines (including the mag 5.x, detaxizer and viralmetagenome samplesheet formats). Overlapping accessions are deduplicated like upstream .unique(). PRIDE project files are listed and downloaded under proteomics/. Optional --sample_names names runs from templates, with an NCBI GEO lookup and a report.",
+  "description": "Fetch metadata and raw data from public databases: SRA/ENA/DDBJ/GEO sequencing runs and PRIDE proteomics projects. Given a list of database identifiers — run accessions (SRR/ERR/DRR), experiments, studies, biosamples, GEO series, or PRIDE project ids (PXD) — the pipeline retrieves ENA run metadata, downloads FastQ files (FTP by default, or sra-tools/Aspera/fastq-dl; link-less runs fall back to sra-tools like upstream), validates FTP/Aspera downloads against their ENA md5 sums and sra-tools archives with vdb-validate, and auto-creates a samplesheet plus sample id-mappings and a MultiQC mappings config under ngs/, ready for downstream nf-core pipelines (including the mag 5.x, detaxizer and viralmetagenome samplesheet formats). Every file-producing download rule declares a per-instance completion manifest (ngs/manifests/<sample>.<rule>.tsv; PRIDE proteomics/manifests/<sample>.pride_download.tsv) listing the verified/produced paths, byte sizes and integrity tokens, written atomically after success so unchanged samples are skipped; all inline rule shells and shared download scripts run under `set -euo pipefail`. Overlapping accessions are deduplicated like upstream .unique(). PRIDE project files are listed and downloaded under proteomics/. Optional --sample_names names runs from templates, with an NCBI GEO lookup and a report.",
   "installation": {
    "engine": "oxo-flow >= 0.35.0 (tested with 0.36.1)",
    "toolchain": "conda environments — content-addressed pinned specs under envs/*.yaml (bioconda/conda-forge; full installed closure pinned, seeded from the upstream nf-core/fetchngs 2.0.0 module environment.yml/conda-lock files), declared as `conda = \"envs/<name>.yaml\"` per rule; no container runtime required",
@@ -2700,7 +2702,7 @@
     "reference data: none — the workflow downloads data from public archives; no genome FASTA, annotation or indices required",
     "network: outbound access to ENA over FTP (wget -t 5 -nv -w 5 --random-wait -c -T 60, 2 retries); the sratools branch needs NCBI SRA outbound access (prefetch/fasterq-dump) plus the NCBI locate endpoint (locate.ncbi.nlm.nih.gov) for md5 verification of checksum-less prefetch archives; the aspera branch needs ENA fasp on port 33001 and outbound internet at runtime (the 4.28.0 aspera-cli package downloads the ascp client via `ascli conf ascp install`); the fastq-dl branch queries ENA and downloads from ENA's own mirrors; the PRIDE branch reaches www.ebi.ac.uk and ftp.pride.ebi.ac.uk (each pridepy call bounded by pride_timeout_seconds, default 3600 s, because pridepy's internal HTTP clients lack timeouts); --sample_names with GSM rows or geo_* fields also reaches NCBI E-utilities",
     "compute: up to 2 CPUs / 12 GB per rule (FTP 1 thread/1 GB, sra-tools conversion 2 threads/8 GB, fastq-dl 2 threads/12 GB, metadata 1 thread/6 GB); download and metadata rules carry 4 h time limits",
-    "disk: results/ngs/fastq/ grows with the downloaded FastQ files plus md5/ checksums; results/ngs/metadata/ holds the runinfo tables (raw, filtered, and fastq-dl tables); results/proteomics/files/<PXD>/ grows with the selected PRIDE files; samplesheet/ stays small"
+    "disk: results/ngs/fastq/ grows with the downloaded FastQ files plus md5/ checksums; results/ngs/metadata/ holds the runinfo tables (raw, filtered, and fastq-dl tables); results/ngs/manifests/ and results/proteomics/manifests/ hold the small per-instance completion manifests; results/proteomics/files/<PXD>/ grows with the selected PRIDE files; samplesheet/ stays small"
    ]
   },
   "repo_url": "https://github.com/oxo-flow-community/oxo-flow-fetchngs",
@@ -2725,10 +2727,10 @@
    "deprecated --skip_fastq_download alias: upstream 2.0.0 keeps the old name only as a hidden deprecated parameter that accepts false. The port does not declare it; use --skip_download."
   ],
   "repo_head": {
-   "sha": "b95e69dd8321a943b98729b1d764d85e9148e600",
+   "sha": "f7af224319e954a47bdcc3ca8b5d7256049bec06",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-rnaseq-star-deseq2",
@@ -2809,7 +2811,7 @@
   ],
   "description": "End-to-end RNA-seq differential-expression analysis with STAR and DESeq2: Ensembl reference download over HTTPS (URLs derived from ref_species/ref_release/ref_build), fastp trimming, STAR alignment with gene counts, RSeQC QC + MultiQC, count matrix with technical-replicate collapse, Ensembl biomaRt gene-symbol annotation, and DESeq2 (normalized counts, PCA plots, per-contrast results with ashr shrinkage and MA plots). Every tool is pinned to an exact conda version for reproducibility (curl included). Per-unit upstream semantics are ported via the engine metadata binding: the units sheet doubles as the metadata table, so per-unit fastp_adapters/fastp_extra overrides and per-unit SRA accessions (the get_sra auto-feed) resolve per unit with the global config as fallback. Config keys are wired end-to-end: samples_file and diffexp_model feed deseq2_init (validated, fail-closed), pca_variables drives the PCA scatter rule, and the multi-contrast contrast_variables/contrast_levels lists are indexed per contrast id. Non-default upstream branches are config-gated and off by default: SRA download (get_sra), single-end mode (fastp_se + star_align_se), raw-read alignment (trimming_activate = false), bwa index and samtools faidx.",
   "installation": {
-   "engine": "oxo-flow >= 0.17.0 (the scatter-script substitution used by pca, per-unit fastp_adapters/fastp_extra lookup, the SRA auto-feed {meta.*} binding, and the report = caption annotations all need >= 0.17.0; live-test fleet pins v0.36.1)",
+   "engine": "oxo-flow >= 0.17.0 (the scatter-script substitution used by pca, per-unit fastp_adapters/fastp_extra lookup, the SRA auto-feed {meta.*} binding, and the report = caption annotations all need >= 0.17.0; validated/CI-pinned on v0.38.0)",
    "toolchain": "conda envs — pinned",
    "requirements": [
     "paired-end FASTQ reads per config/units.tsv (raw/<unit-key>_R1.fastq.gz / _R2.fastq.gz) and sample conditions in config/samples.tsv",
@@ -2851,10 +2853,10 @@
    "Snakemake report artifacts — the per-rule caption half IS ported: fastp_pe/fastp_se/pca_*/deseq2 carry `report = \"…\"` annotations (engine 0.17.0+, rendered by the engine's rule-captions report section), translating the StaticText content of upstream workflow/report/fastp.rst, pca.rst, diffexp.rst. The remaining machinery (workflow-level `report:` directive, snakemake --report sphinx HTML book with figures embedded) is Snakemake-specific reporting infrastructure, not analysis logic — covered by the engine-native report (`oxo-flow report`, html/md/pdf) which renders execution state and rule captions natively."
   ],
   "repo_head": {
-   "sha": "a62d72f93c8a6ef3550df22d012d3bce77b8e26e",
+   "sha": "2fdb74c51fca9971c58f8c91e4f621a96152dad7",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-varlociraptor",
@@ -2981,7 +2983,9 @@
    "filter_candidates_by_annotation_delly",
    "filter_candidates_by_annotation_freebayes",
    "filter_group_regions_covered",
+   "filter_group_regions_covered_targets",
    "filter_group_regions_expanded",
+   "filter_group_regions_expanded_targets",
    "filter_offtarget_variants_delly",
    "filter_offtarget_variants_freebayes",
    "filter_primerless_reads",
@@ -3045,6 +3049,7 @@
    "primer_to_bed",
    "primer_to_bed_paired",
    "process_call_tables",
+   "process_call_tables_population",
    "process_fusion_call_tables",
    "process_revel_scores",
    "recalibrate_base_qualities",
@@ -3057,8 +3062,10 @@
    "samtools_idxstats",
    "samtools_stats",
    "scatter_candidates_delly",
+   "scatter_candidates_delly_targets",
    "scatter_candidates_freebayes",
    "scatter_candidates_freebayes_atomized",
+   "scatter_candidates_freebayes_targets",
    "somalier_extract",
    "somalier_find_sites",
    "somalier_groups",
@@ -3098,7 +3105,7 @@
    "taxonomic profiling with ganon2 (upstream v6.13.0: workflow/rules/taxonomic_profiling.smk, the ganon 2.4.4 env, plot/postprocess scripts and the taxonomy schema section) — not ported; this optional branch is deferred. The same upstream commit also changed the gated trimming rules from Snakemake temp() to pipe() outputs and added vegafusion/vl-convert-python to envs/pystats.yaml for the ganon plot. oxo-flow has no Snakemake pipe() output equivalent (its `pipe = true` stages remote inputs), so the trimmed-FASTQ pipe optimization is engine-inapplicable and the port's gated fastp rules keep regular outputs; the pystats additions ride with the deferred ganon plot.",
    "benchmarking (CHM1/CHM13): the executable CHM-eval kit and sample download chain (chm_eval_sample -> chm_namesort -> chm_to_fastq, chm_eval_kit, chromosome_map) is targeted, but the chm sample group vertical slice (chm reads through mapping -> calling -> control_fdr) is not ported; gather_benchmark_calls, rename_chromosomes and chm_eval retain orphan inputs and are intentionally not targets (documented boundary, not a verified path)."
   ],
-  "rule_count": 209,
+  "rule_count": 214,
   "tools": [
    "altair",
    "arriba",
@@ -3189,10 +3196,10 @@
   },
   "updated": "2026-12-12",
   "repo_head": {
-   "sha": "ee997e59a78cab95b58c6a44556a7ba3754078e8",
+   "sha": "b9120265f4f26dc93bf54fc2bba24b24308306be",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-snparcher",
@@ -3356,7 +3363,7 @@
   ],
   "description": "Variant calling for non-model organisms: paired FASTQ reads (or SRA accessions, or external BAMs) are trimmed and filtered with fastp, aligned with BWA-MEM, optionally duplicate-marked with sambamba, and called to per-sample gVCFs with GATK HaplotypeCaller or DeepVariant (low-coverage defaults: -ploidy 2, --min-pruning 1). Optional upstream branches are gated by config keys: joint genotyping (GenomicsDBImport + GenotypeGVCFs, or GLnexus for DeepVariant), GATK hard variant filtration, callable-sites BED (mosdepth/clam coverage + genmap mappability), the postprocess module (clean SNP/indel call sets), the qc module (PLINK PCA/relatedness, ADMIXTURE, interactive dashboard), and a cohort QC metrics report. Two runtime-fan-out branches are ported with the engine's output_pattern primitive (oxo-flow >= 0.17): interval scatter (per-interval gVCF calling and per-shard joint genotyping) and the per-region bcftools caller; both default off. Long-contig (CSI) VCF indexing is selected explicitly by long_contig_mode: false (default, TBI) or true (CSI for references with any contig > 512 Mb / 536,870,911 bp); auto and non-boolean/non-string TOML values fail fast in validate_long_contig_mode because engine 0.36.1 evaluates cluster when gates once at plan time before runtime selection (engine issue #1627; related #1625); the postprocess module (basic/strict filtering, clean SNP/indel sets) follows the same CSI twin pattern.",
   "installation": {
-   "engine": "oxo-flow >= 0.12.0 (use >= 0.29.0 for fastp/genmap temporary-output parity; older sweeps delete fastp's JSON. GenomicsDB archives stay gated by the short/long twins, README deviation 18. Interval-scatter/bcftools branches need output_pattern >= 0.17; cluster/SLURM runs need an explicit long_contig_mode=false or true (auto and non-boolean/non-string values fail fast; default false; engine issue #1627); CI and verification use the checksum-verified v0.36.1 release asset)",
+   "engine": "oxo-flow >= 0.12.0 (use >= 0.29.0 for fastp/genmap temporary-output parity; older sweeps delete fastp's JSON. GenomicsDB archives stay gated by the short/long twins, README deviation 18. Interval-scatter/bcftools branches need output_pattern >= 0.17; cluster/SLURM runs need an explicit long_contig_mode=false or true (auto and non-boolean/non-string values fail fast; default false; engine issue #1627); CI and verification use the checksum-verified v0.38.0 release asset)",
    "toolchain": "conda envs — exact-pinned direct dependencies (fastp 1.3.6, bwa 0.7.19, samtools 1.24, gatk4 4.6.2.0, picard 3.5.0, sambamba 1.0.1, sra-tools 3.2.1, mosdepth 0.3.3, vcftools 0.1.16, bcftools 1.23.1 (1.24 in GATK env, 1.25 in GLnexus env), bedtools 2.31.1, clam 1.1.4, genmap 1.3.0, glnexus 1.4.1, htslib 1.25, plink2 2.0.0b1.post4, plink 1.90, admixture 1.3.0, python 3.12.16 (gatk env also pins python 3.10.22 for interval_list_tools.py), pandas 2.3.3, numpy 2.5.5, zarr 3.4.2, coreutils 9.12, R 4.5.3 stack; conda-forge + bioconda; linux-64 dry-run solved at audit time); DeepVariant 1.10.0 branch uses envs/deepvariant.yaml (official prebuilt binaries + models fetched at env build from Google's public GCS bucket, pinned by generation/md5; Python 3.10.14, TensorFlow 2.16.1, tf-keras 2.16.0, Keras 3.5.0, JAX/jaxlib 0.4.30, etils/intervaltree/ml_collections/psutil and the upstream runtime pins; samtools/bcftools 1.15.1, parallel, unzip). The prebuilt 1.10.0 native modules require GLIBC >= 2.34, so the opt-in DeepVariant branch cannot execute on the glibc 2.28 bench host; the env fails fast with an explicit message and must run on a glibc >= 2.34 host or a source build for the host glibc.",
    "requirements": [
     "reference genome FASTA (plain or gzip), passed as reference_source at run time — bgzip-compressed and indexed by the workflow itself (no pre-built indices)",
@@ -3396,10 +3403,10 @@
   },
   "updated": "2026-12-14",
   "repo_head": {
-   "sha": "cb2e375c4afc71e017d7a68dc68aac20b28726ca",
+   "sha": "38f4a10b41dc6fcafea6754b3ef1addd81ba7e69",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-enrichment",
@@ -3493,7 +3500,7 @@
    "bioconductor-rtracklayer",
    "bioconductor-org.hs.eg.db"
   ],
-  "description": "Run the region set and gene set enrichment analysis (LOLA, rGREAT, pycisTarget, RcisTarget, GSEApy ORA and preranked GSEA) on the bundled Corces demo dataset. The default rule graph is static blocks for the demo's two feature-set groups (ATAC, RNA) and databases (Azimuth_2023, Reactome, LOLACore): feature-set paths inside those group slots come from [config] in main.oxoflow, while different groups or additional databases require editing the module blocks; config/annotation.csv is exported for reproducibility but is not read to build the DAG. Every tool applies its own multiple-test correction; the workflow produces per-set enrichment plots, per-group summary plots, and reproducibility exports (configs/ and envs/). Official port of epigen/enrichment_analysis v3.0.1 with tool versions and commands pinned to the source; audit fixes preserve LOLA's Fisher odds ratio and stage a per-process scratch LOLA database so reference DBs stay untouched (read-only/concurrency-safe), mark legitimate zero-row/zero-byte outputs and fail closed on unmarked/truncated inputs, export runtime-effective config from the engine checkpoint with config-change rerun invalidation, parse GSEApy overlap strings explicitly, fail closed on unsupported database extensions, and pass pycisTarget annotations in its CLI's space-separated form. The optional pycisTarget branch is disabled by default and not end-to-end live-verified.",
+  "description": "Run the region set and gene set enrichment analysis (LOLA, rGREAT, pycisTarget, RcisTarget, GSEApy ORA and preranked GSEA) on the bundled Corces demo dataset. The default rule graph is static blocks for the demo's two feature-set groups (ATAC, RNA) and databases (Azimuth_2023, Reactome, LOLACore): feature-set paths inside those group slots come from [config] in main.oxoflow, while different groups or additional databases require editing the module blocks; config/annotation.csv is exported for reproducibility but is not read to build the DAG. Every tool applies its own multiple-test correction; the workflow produces per-set enrichment plots, per-group summary plots, and reproducibility exports (configs/ and envs/). Official port of epigen/enrichment_analysis v3.0.1 with tool versions and commands pinned to the source; audit fixes preserve LOLA's Fisher odds ratio and stage a per-process scratch LOLA database so reference DBs stay untouched (read-only/concurrency-safe), mark legitimate zero-row/zero-byte outputs and fail closed on unmarked/truncated inputs, export runtime-effective config from the engine checkpoint with config-change rerun invalidation, parse GSEApy overlap strings explicitly, fail closed on unsupported database extensions, and pass pycisTarget annotations in its CLI's space-separated form. The optional motif branches — pycisTarget and RcisTarget — are disabled by default (their user-provided database/annotation paths are empty) and neither is end-to-end live-verified; the live-verified default path covers LOLA, GREAT and GSEApy ORA/preranked.",
   "installation": {
    "engine": "oxo-flow >= 0.17.0 (report annotations; older engines ignore them; main.oxoflow declares min_version 0.11.0)",
    "toolchain": "conda envs — pinned (conda/mamba at runtime; five environments declared in main.oxoflow, exact version pins: upstream pins plus pinned live-path additions)",
@@ -3505,7 +3512,7 @@
     "gene-set databases for GSEApy ORA: Azimuth_2023.json and ReactomePathways.gmt (db_Azimuth_2023, db_Reactome)",
     "LOLA region database for the genome of interest (e.g. LOLACore hg38; lola_db_LOLACore; label LOLACore is fixed)",
     "pycisTarget cisTarget rankings (.feather, pycistarget_db) and motif annotation table (path_to_motif_annotations), optional; both empty by default; output/label directory follows pycistarget_db_label, default hg38_screen_v10clust; annotations_to_use is a space-separated list of annotation columns; branch disabled by default and not end-to-end live-verified",
-    "RcisTarget gene-motif rankings (.feather) and motif-to-TF annotation table (optional; both empty by default; output label hg38_500bp_up_100bp_down_v10clust is fixed)",
+    "RcisTarget gene-motif rankings (.feather) and motif-to-TF annotation table (optional; both empty by default; output label hg38_500bp_up_100bp_down_v10clust is fixed); branch disabled by default and not end-to-end live-verified",
     "compute: up to 10 CPUs and 32 GB RAM per rule (defaults: 1 thread / 32 GB per rule; pycisTarget uses 10 threads as upstream)",
     "disk: modest — enrichment tables, per-set plots, and pycisTarget HDF5 outputs (a few GB)"
    ]
@@ -3537,10 +3544,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2293.1"
   },
   "repo_head": {
-   "sha": "a5b651e50db56a8e9c6af477551b49c9fef8a0ff",
+   "sha": "ec927979edc8dda9c087331d6e550efd92716c72",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-genome-tracks",
@@ -3588,10 +3595,11 @@
    "config_export",
    "env_export_pygenometracks",
    "env_export_sinto",
-   "env_export_igv_reports"
+   "env_export_igv_reports",
+   "validate_bulk_samples"
   ],
   "excluded": [],
-  "rule_count": 17,
+  "rule_count": 18,
   "tools": [
    "samtools",
    "deeptools",
@@ -3609,9 +3617,9 @@
     "sample annotation CSV with a group column (sample_annotation; group values drive merge/coverage/hub fan-out)",
     "gene list CSV with gene_region,ymax columns (gene_list; gene symbols or chr:start-end regions)",
     "genome BED for gene annotation (genome_bed, plain or gzipped; 12-column UCSC layout expected, e.g. ref.bed.gz; header/blank lines skipped, malformed rows fail clearly); no genome FASTA or annotation GTF required",
-    "single-cell samples (optional): one CB-tagged BAM per sc sample at <sc_bam_dir>/<sc_id>.bam + a 2-column barcode TSV (barcode<TAB>group, no header) at <sc_metadata>/<sc_id>.tsv; group values of TSV col 2 must be declared in config.sc_groups and [[values]] sc_group, and config.sc_samples must list the same ids as [[values]] sc_sample (merge_sc_bams builds exact inputs from it)",
+    "single-cell samples (optional): one CB-tagged BAM per sc sample at <sc_bam_dir>/<sc_id>.bam + a 2-column barcode TSV (barcode<TAB>group, no header) at <sc_metadata>/<sc_id>.tsv; group values of TSV col 2 must be declared in config.sc_groups and [[values]] sc_group, and config.sc_samples must list the same ids as [[values]] sc_sample (merge_sc_bams builds exact inputs from it); sc group names must be disjoint from bulk group names across all [[sample_groups]] entries and runtime --samples sheets/filters (merge_sc_bams/coverage_sc/bulk merge_bams/coverage reconcile declared and engine-rendered runtime sample lists via scripts/export_config.py --runtime-bulk-samples/--sc-group-names, fail closed before deleting shared outputs on a collision, pair_id/bulk-sample overlap, duplicate identifiers, runtime pair/sample ambiguity or undeclared runtime pair IDs; a sc_group or bulk sample equal to a pair ID fails closed (including targeted sc runs and runtime sheets adding all pair IDs, even when the rendered name set equals the baseline union); validate_bulk_samples validates every selected bulk sample before guarded rules run; baseline pair IDs in samples_list are not bulk samples; extracted-shell fallback accepts only canonical sorted baseline overlap and fails closed otherwise; sc_enabled=false skips the bulk-side sc-group guard); external --workdir runs link declared main.oxoflow/scripts/export_config.py inputs",
     "compute: up to 4 CPUs / 4 GB per rule (samtools merge, bamCoverage and sinto filterbarcodes at threads=4/4000M); helper rules and the per-group split_sc_bam publisher need 1 CPU / 1 GB; igv_report is fixed at the upstream 8000 MB minimum",
-    "conda/mamba to build the pinned environments (pyGenomeTracks: samtools 1.19.2, deepTools 3.5.5, pyGenomeTracks 3.8, python 3.10.13, seaborn 0.12.2, pybedtools 0.10.0, gff2bed 1.0.3, pytest 8.3.5, gtracks 1.12.6 via pip --require-hashes with wheel/sdist sha256 lock; sinto: sinto 0.10.0, samtools 1.18, python 3.10.8, setuptools 80.9.0; igv-reports 1.14.1 / python 3.8.19 / pysam 0.22.0 for the opt-in IGV report); helper rules need only a system python3",
+    "conda/mamba to build the pinned environments (pyGenomeTracks: samtools 1.19.2, deepTools 3.5.5, pyGenomeTracks 3.8, python 3.10.13, seaborn 0.12.2, pybedtools 0.10.0, gff2bed 1.0.3, pytest 8.3.5, gtracks 1.12.6 via pip --require-hashes with wheel/sdist sha256 lock; sinto: sinto 0.10.0, samtools 1.18, python 3.10.8, setuptools 80.9.0; igv-reports 1.14.1 / python 3.8.19 / pysam 0.22.0 for the opt-in IGV report); helper rules need only a system python3 (3.8+; config_export uses tomllib on 3.11+ and an embedded stdlib TOML reader for [config] on older pythons that supports arrays of tables/quoted+dotted keys/inline tables/multiline strings/strict numbers, preserves lone-CR/CRLF rejection parity, and fails closed with line/column errors on invalid TOML; its --bulk-samples/--runtime-bulk-samples/--sc-group-names modes reconcile explicit and runtime sample/sc-group lists for the collision guards)",
     "disk: results/ for merged BAMs, bigWigs, track plots, the UCSC hub, single-cell split staging (sc_sinto/) and the IGV report"
    ]
   },
@@ -3639,10 +3647,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2294.1"
   },
   "repo_head": {
-   "sha": "0a09d52516d4c558038585bfbca19e48c549caad",
+   "sha": "b8b605d61188cc9da1de994603eaf9ea66389fb4",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-mixscape",
@@ -3766,74 +3774,142 @@
    "snakemake"
   ],
   "scope": [
-   "copy_custom_fasta",
-   "gtdb_prep",
-   "extract_meta_prokka",
-   "prokka",
-   "format_gbk",
+   "alleleome",
+   "amrfinder_gather",
+   "amrfinderplus",
+   "annotate_bigfam_hits",
+   "antismash",
+   "antismash_colourmap",
    "antismash_db_setup",
    "antismash_db_setup_v6",
-   "antismash",
-   "copy_antismash",
-   "bgc_count",
    "antismash_overview",
-   "fix_gtdb_taxonomy",
-   "downstream_bgc_prep",
    "antismash_overview_gather",
-   "copy_log_changes",
    "antismash_summary",
-   "get_mibig_table",
-   "copy_mibig_table",
-   "csv_to_parquet",
-   "seqfu_stats",
-   "seqfu_combine",
-   "mash",
-   "mash_convert",
-   "fastani",
-   "fastani_convert",
-   "install_checkm",
-   "checkm",
-   "install_gtdbtk",
-   "gtdbtk",
-   "install_amrfinder",
-   "amrfinderplus",
-   "amrfinder_gather",
-   "roary",
-   "roary_out",
-   "install_eggnog",
-   "eggnog",
-   "gecco",
-   "cblaster_genome_db",
-   "arts",
-   "bigscape",
    "antismash_v6",
-   "prokka_gbk",
-   "copy_custom_genbank",
-   "genbank_to_fna",
-   "ncbi_genome_download",
-   "write_dependency_versions",
-   "install_bigslice",
-   "bigslice_prep",
-   "bigslice",
-   "fetch_bigslice_db",
-   "query_bigslice",
-   "summarize_bigslice_query",
-   "annotate_bigfam_hits",
-   "install_automlst_wrapper",
-   "prep_automlst_gbk",
+   "arts",
    "automlst_wrapper",
    "automlst_wrapper_out",
-   "deeptfactor_setup",
+   "bgc_count",
+   "bigscape",
+   "bigslice",
+   "bigslice_prep",
+   "cblaster_genome_db",
+   "checkm",
+   "clinker",
+   "clinker_extract",
+   "clinker_gene_functions",
+   "copy_antismash",
+   "copy_custom_fasta",
+   "copy_custom_genbank",
+   "copy_log_changes",
+   "copy_mibig_table",
+   "create_diamond_db",
+   "csv_to_parquet",
    "deeptfactor",
+   "deeptfactor_setup",
+   "deeptfactor_summary",
    "deeptfactor_to_json",
-   "deeptfactor_summary"
+   "downstream_bgc_prep",
+   "eggnog",
+   "extract_meta_prokka",
+   "fastani",
+   "fastani_convert",
+   "fetch_bigslice_db",
+   "fix_gtdb_taxonomy",
+   "format_gbk",
+   "gecco",
+   "genbank_to_fna",
+   "get_mibig_table",
+   "get_project_metadata",
+   "getphylo",
+   "getphylo_prep",
+   "gtdb_prep",
+   "gtdbtk",
+   "install_amrfinder",
+   "install_automlst_wrapper",
+   "install_bigslice",
+   "install_checkm",
+   "install_eggnog",
+   "install_gtdbtk",
+   "install_interproscan",
+   "install_lsabgc_db",
+   "interproscan",
+   "lsabgc_autoanalyze",
+   "lsabgc_prepare",
+   "lsabgc_prepare_tax",
+   "lsabgc_ready",
+   "mash",
+   "mash_convert",
+   "minimap2",
+   "mlst",
+   "mmseq_all",
+   "mmseqs2",
+   "mmseqs2_annotate_cog",
+   "mmseqs2_easy_cluster",
+   "mmseqs2_extract",
+   "mmseqs2_extract_cog",
+   "ncbi_genome_download",
+   "ppanggolin_BGC",
+   "ppanggolin_bgc_prep",
+   "ppanggolin_genome",
+   "ppanggolin_genome_borders",
+   "ppanggolin_genome_draw_spots",
+   "ppanggolin_genome_draw_tile_plot",
+   "ppanggolin_genome_draw_tile_plot_nocloud",
+   "ppanggolin_genome_draw_ucurve",
+   "ppanggolin_genome_families",
+   "ppanggolin_genome_gene_pres_abs",
+   "ppanggolin_genome_gexf",
+   "ppanggolin_genome_modules",
+   "ppanggolin_genome_partitions",
+   "ppanggolin_genome_projection",
+   "ppanggolin_genome_roary",
+   "ppanggolin_genome_roary_borders",
+   "ppanggolin_genome_roary_draw_spots",
+   "ppanggolin_genome_roary_draw_tile_plot",
+   "ppanggolin_genome_roary_draw_tile_plot_nocloud",
+   "ppanggolin_genome_roary_draw_ucurve",
+   "ppanggolin_genome_roary_families",
+   "ppanggolin_genome_roary_gene_pres_abs",
+   "ppanggolin_genome_roary_gexf",
+   "ppanggolin_genome_roary_modules",
+   "ppanggolin_genome_roary_partitions",
+   "ppanggolin_genome_roary_projection",
+   "ppanggolin_genome_roary_spot_modules",
+   "ppanggolin_genome_roary_write_regions",
+   "ppanggolin_genome_roary_write_spots",
+   "ppanggolin_genome_roary_write_stats",
+   "ppanggolin_genome_spot_modules",
+   "ppanggolin_genome_write_regions",
+   "ppanggolin_genome_write_spots",
+   "ppanggolin_genome_write_stats",
+   "prep_automlst_gbk",
+   "prep_clinker",
+   "prep_gbk_mmseqs2",
+   "prepare_aa_interproscan",
+   "prepare_aa_mmseqs2",
+   "prepare_alleleome",
+   "prepare_alleleome_fasta",
+   "prokka",
+   "prokka_gbk",
+   "query_bigslice",
+   "refseq_masher",
+   "roary",
+   "roary_out",
+   "seqfu_combine",
+   "seqfu_stats",
+   "summarize_bigslice_query",
+   "write_dependency_versions"
   ],
   "excluded": [
-   "metabase_install / metabase_duckdb_plugin / build_warehouse — metabase.smk + build-database.smk are not in the main Snakefile; upstream runs them via its own entrypoint `workflow/Metabase` / `workflow/Database` (`snakemake --snakefile workflow/<Name>`), which has no oxo-flow port — note there is **no** wrapper CLI: `workflow/bgcflow/bgcflow/cli.py` is a console-script stub and the README's `bgcflow build report` is unimplemented; the warehouse branch additionally needs a live Metabase server + credentials. LIVE-VERIFIED 2026-09-08 (bioinfo-wsx): upstream Metabase v0.49.6 jar (363MB) + duckdb driver 0.2.8 (66MB) downloaded from the pinned URLs, server booted with the upstream env vars (java 17, -Xms2g), /api/setup succeeded with the upstream setup params, a duckdb warehouse registered via engine=duckdb/database_file (details key must be `database_file`, not `db` — the `db` key raises a driver NPE), table sync + /api/dataset SQL + a saved card all ran against the warehouse. See README 'Metabase live verification' and issue #4",
-   "patric_genome_download / download_patric_tables / extract_patric_meta — download endpoint ftp.patricbrc.org is dead: PATRIC was decommissioned in 2023 (merged into BV-BRC); verified 550 / connection refused 2026-08-06",
-   "report rules (copy_readme, copy_template_notebook, mkdocs_py_report, mkdocs_rpy_report, copy_template_rnotebook) — upstream `report.smk` has no entrypoint include at all (the advertised `bgcflow build report` CLI is unimplemented upstream); no pipeline gate to mirror",
-   "Upstream subworkflow entrypoints with no oxo-flow coverage: PPanGGOLiN (`workflow/ppanggolin`, 26 rules incl. ppanggolin_roary), LsABGC (`workflow/lsabgc`, 5), Alleleome (`workflow/Alleleome`, 3), BGC comparison (`workflow/BGC`, 19: clinker / interproscan / mmseqs2 / getphylo / downstream_bgc_prep_selection), Database extras (6: antismash_json_extract / build_dna_sequences_table / build_regions_table / build_cdss_table / get_dbt_template / build_database) + antismash_db_duckdb — none reachable from the main Snakefile entrypoint, none ported",
-   "Upstream rules acknowledged group-wise in the README fidelity table without ported counterparts: checkm_out, gtdbtk_fna_fail + evaluate_gtdbtk_input, prokka_db_setup, bigscape_no_mibig + bigscape_to_cytoscape + copy_bigscape (install_bigscape group), arts_extract + 7 arts_* combine/final rules (install pydude... group), roary_reassign_pangene_categories + eggnog_roary + eggnog_roary_result_copy + deeptfactor_roary + diamond_roary, cblaster_bgc_db, antismash_sideload_gecco + gecco_aggregate — see the README fidelity table for the full list"
+   "Group-level upstream gaps (fidelity-table rows): arts_extract, arts_allhits_combine, arts_bgctable_combine, arts_coretable_combine, arts_final, arts_knownhits_combine, checkm_out, gtdbtk_fna_fail, evaluate_gtdbtk_input, install_bigscape, bigscape_no_mibig, bigscape_to_cytoscape, copy_bigscape_zip, copy_bigscape, roary_reassign_pangene_categories, eggnog_roary, eggnog_roary_result_copy, deeptfactor_roary, diamond_roary, cblaster_bgc_db, antismash_sideload_gecco, gecco_aggregate — ARTS extraction plus its 5 combine/final report rules, CheckM output, GTDB-Tk input evaluation, BiG-SCAPE no-MIBiG/cytoscape/copy variants, Roary cross-tool copies, cblaster MIBiG DB, and GECCO report rules; see README fidelity table.",
+   "Prokka upstream rules with no ported counterpart: rnammer_setup, prokka_db_setup, copy_prokka_gbk — RNAmmer resource test, Prokka reference-DB setup, and processed-GenBank copy to data/processed; the port's metadata config still echoes upstream's processed-GenBank final-output declaration.",
+   "GenBank conversion upstream rules with no ported counterpart: genbank_to_faa, extract_meta_genbank, genbank_to_gff, copy_converted_gbk, summarize_converted_gbk — only the custom-GBK copy and GBK-to-FNA conversion are ported.",
+   "NCBI / PATRIC upstream rules with no ported counterpart: extract_ncbi_information, download_patric_tables, extract_patric_meta, patric_genome_download — NCBI extraction and PATRIC download/meta rules (the PATRIC endpoint is dead; verified 550/connection refused 2026-08-06).",
+   "Report upstream rules with no ported counterpart: copy_readme, copy_template_notebook, copy_template_rnotebook, mkdocs_py_report, mkdocs_rpy_report — upstream report assembly/notebook copy; upstream reaches them through the separate workflow/Report Snakemake entrypoint (which includes rules/report.smk), not the main Snakefile; not ported (the advertised bgcflow build report CLI is an unimplemented stub).",
+   "downstream_bgc_prep_selection (upstream workflow/rules/bgc_selection.smk, workflow/BGC peppy multi-project entrypoint) is NOT ported; the port's main-path single-project BGC prep rule is the equivalent (same helper scripts and datasets.tsv registry).",
+   "Database subworkflow extras with no oxo-flow coverage: antismash_db_duckdb, antismash_json_extract, build_cdss_table, build_database, build_dna_sequences_table, build_regions_table, build_warehouse, get_dbt_template — not reachable from the main Snakefile entrypoint, none ported.",
+   "Metabase server/DuckDB-driver upstream rules with no oxo-flow port: metabase_install, metabase_duckdb_plugin — separate workflow/Metabase entrypoint; no wrapper CLI. LIVE-VERIFIED 2026-09-08 (bioinfo-wsx): upstream Metabase v0.49.6 jar (363MB) + duckdb driver 0.2.8 (66MB) downloaded from pinned URLs, server booted with upstream env vars (java 17, -Xms2g), /api/setup succeeded, a duckdb warehouse registered via engine=duckdb/database_file (details key must be database_file, not db), table sync + /api/dataset SQL + saved card ran. See README 'Metabase live verification' and issue #4"
   ],
   "rule_count": 126,
   "tools": [
@@ -3894,10 +3970,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2296.1"
   },
   "repo_head": {
-   "sha": "d544fb915774a80445b9010b5d55a9dfee556992",
+   "sha": "998a7d4597cf949990d46edb57ed8ea536656933",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-unsupervised",
@@ -4058,10 +4134,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2297.1"
   },
   "repo_head": {
-   "sha": "4252501bbdfd3653adc7279220396bedfa0f46df",
+   "sha": "8992cf357db94e12d8d58a82825e72204131b1ab",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-circrna",
@@ -4079,7 +4155,7 @@
    "circrna-finder",
    "ensemble"
   ],
-  "description": "Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of calls supported by at least two distinct methods. Indexes and conda environments are built automatically on first run from a single reference_dir; samples are auto-discovered from raw/ with no CSV.",
+  "description": "Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of same-strand calls supported by at least two distinct methods. Indexes and conda environments are built automatically on first run from a single reference_dir; samples are auto-discovered from raw/ with no CSV.",
   "scope": [
    "aggregate",
    "aggregate_dataset",
@@ -4139,10 +4215,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2298.1"
   },
   "repo_head": {
-   "sha": "92fb3e803f9512ffa40f3ffac8ed2b8c4adee7ac",
+   "sha": "db282c346ef94c117cc6657b76edf5e164981350",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-clindet",
@@ -4427,7 +4503,7 @@
    "R >= 4.4 (knitr, data.table, gpgr via post-deploy)"
   ],
   "installation": {
-   "engine": "oxo-flow >= 0.16.0",
+   "engine": "oxo-flow >= 0.38.0",
    "toolchain": "conda envs (envs/*.yaml) for every tool/computational rule (default WES, opt-in BQSR, WGS, RNA, CaVEMan; the six all* aggregators, CM_cnv touch-only and two site-provided sansa rules declare no env): gatk4, vardict, muse, lofreq, freebayes, varscan, strelka2, manta, clindet_vep, delly, svaba, arriba; CaVEMan wrapper/post-processing/core binaries have no bioconda/conda-forge packages and are built from pinned upstream sources by envs/caveman.post-deploy.sh; VEP cache installed via the clindet_vep env post-deploy",
    "requirements": [
     "Reference data: genome FASTA + .fai + .dict, target BED, dbSNP / Mills indels / gnomAD VCFs (paths in [config])",
@@ -4509,10 +4585,10 @@
    }
   ],
   "repo_head": {
-   "sha": "f97361089abb4f1b6084bf71f4b41d67f8047bfe",
+   "sha": "dc135b49e367acd76a03fac2d4d3238cf281c2ad",
    "ref": "main"
   },
-  "synced_at": "2026-12-21",
+  "synced_at": "2026-12-22",
   "updated": "2026-12-12"
  },
  {
@@ -4610,10 +4686,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2300.1"
   },
   "repo_head": {
-   "sha": "67a4dec6a931b67c35d95a4e60a66455668fb707",
+   "sha": "4a2a17516446f050a5dcdb30ee697d3f2542a047",
    "ref": "main"
   },
-  "synced_at": "2026-12-21"
+  "synced_at": "2026-12-22"
  },
  {
   "name": "oxo-flow-tcasia",
@@ -4806,10 +4882,10 @@
   "quickstart": "oxo-flow run main.oxoflow",
   "quickstart_note": "Rated ◆ — CI proves `validate` + `dry-run` green with the released engine, but this workflow has **not** run end-to-end on reference data yet. Check the plan before spending compute: `oxo-flow dry-run oxo-flow-erv/main.oxoflow` after fetching the repo (see Installation). Expect rough edges — report them via the issue link in the footer.",
   "repo_head": {
-   "sha": "a6a612a6c5414459dc1a5a1fcdc4fe7a80fa620e",
+   "sha": "caef5fd4ab93f16cf794b0c951b63430f93f46b0",
    "ref": "main"
   },
-  "synced_at": "2026-12-21",
+  "synced_at": "2026-12-22",
   "fidelity_md": "Ported at upstream `main@9075e96` (15 commits after the original `main@02ae748`\npin). The three commits after the previous pin — `8c313db` (config/preflight),\n`9dee9fb` (excluded external-counts import) and `9075e96` (docs) — changed no\nported rule. `-O` (upstream `44a6673`), the SQuIRE runtime patch and the\nfour-tool long/QC/subfamily products were already present. The one\noutput-schema gap — the aggregation column was named `group` — is fixed here to\nmatch upstream's `cohort`.\n\nThe 2026-12 review also corrected the ERV family default: five names in the\nsource dictionary have an uncertain RepeatMasker family (`ERV1?` or `ERVL?`),\nso filtering only the four certain families produced 545 subfamilies / 689,691\nloci instead of the canonical 550 / 693,078. The default now passes all six\nfamilies (see Tools table).\n\n| Upstream rule (Snakemake) | oxo-flow rule | Tool (version) | Notes |\n|---|---|---|---|\n| `fastp` | `alignment::fastp_pe` / `fastp_se` | fastp 0.23.4 | same flags; the port splits paired/single-end and gates on `layout` (upstream branches on `fq2`) |\n| `star_align` | `alignment::star_align_pe` / `star_align_se` | STAR 2.7.7a | same flags; upstream pins `--limitBAMsortRAM` (~39 GB), the port passes it only when `star_limit_bam_sort_ram > 0` |\n| `samtools_sort` | `alignment::samtools_sort` | samtools 1.15 | same `sort -m 2G` + index in one rule |\n| `gene_counts` | `alignment::featurecounts_pe` / `featurecounts_se` | subread 2.0.1 | same flags incl. `-O` (upstream `44a6673`; a read counts for every gene it overlaps); `-p` only for paired-end, `-s 0` explicit |\n| `build_locus_gtf` | `annotation::build_locus_gtf` | python 3.10 | six-family filter instead of the 550-name dictionary (see Deviations); one rmsk fragment = one locus |\n| `build_full_locus_map` | `annotation::build_full_locus_map` | python 3.10 | identical |\n| `squire_clean_folder` | `annotation::squire_clean_folder` | python 3.10 | identical clean_folder written from the unfiltered repeat map, not SQuIRE's native `Build` output |\n| `annotation_check` | — | — | diagnostic overlap report over the private provirus GTF; not ported (the port does not depend on that GTF) |\n| `ervmap_import` | `ervmap::ervmap_normalize` | python 3.10 | port computes ERVmap instead of importing; same normalized provirus table with subfamily |\n| `ervmap_provirus_map` | `annotation::ervmap_annotate` | python 3.10 | max-overlap assignment to rmsk fragments instead of the private `int_model` catalog |\n| — (new) | `annotation::ervmap_bed_sorted` | bedtools 2.31.1 | contig-name guard + BED sort into BAM order |\n| `telescope_assign` | `telescope::telescope_assign` | telescope 1.0.3 + samtools 1.18 | identical command; `--attribute` is not passed (its default `locus` equals `gene_id`) |\n| `tetranscripts_locus` | `tetranscripts::tetranscripts_count` | TEtranscripts 2.2.3 | identical command |\n| `squire_count` | `squire::squire_count` | SQuIRE 0.9.9.92 | same `Count` call on `annotation/squire_clean`; conda instead of the container; `squire_patch` mirrors the shipped upstream patch (`6adb30e`) |\n| `aggregate_shard` + `aggregate_expression` | `aggregate::aggregate_sample` + `merge_aggregate` | python 3.10 | port shards per sample (finer than the upstream per-cohort shard), then merges; both write the upstream `cohort` column |\n| `export_standard` | — | — | excluded; upstream writes seven standard CSVs (including `telescope_subf_standard.csv`, `73fbced`), while the unified long table is the deliverable here; its telescope subfamily rows already carry the same sums |\n| `merge_gene_counts` / `compute_gene_factors` | — | — | excluded; gene counts stay per sample. Upstream's per-cohort median-ratio factors (`3a153c2`) belong to this excluded layer |\n| `import_external_gene_counts` | — | — | excluded (precomputed cohort matrices are out of scope). Upstream `9dee9fb` makes the importer fail on an unparseable cell; that hardening is not ported because this workflow ships no importer and never reads an external matrix |\n| `squire_map` | — | — | excluded (would rebuild a STAR index per sample) |\n| `rule all` | — (DAG targets) | — | every output above is a default target of the chained DAG |",
   "coverage": "Refreshed to upstream main@9075e96: the three commits since the previous pin changed no ported rule (config/preflight, the excluded external-counts importer, and docs). The audit also corrected the ERV family default so the canonical 693,078 loci / 550 subfamilies are reproduced (the four certain families alone give 689,691/545; the five ERV1?/ERVL? dictionary subfamilies are now included). 22 rules; validate/lint/dry-run green and the test suite passes, including a family-filter regression test. Rating remains Dry-run verified: no fidelity attestation or surface-bound live evidence exists for this port yet.",
   "live_profile": {
@@ -4870,10 +4946,10 @@
   "repo_url": "https://github.com/oxo-flow-community/oxo-flow-immune-repertoire",
   "license": "Apache-2.0",
   "repo_head": {
-   "sha": "3e535e35f001caf64d5f4610b1bd76b9ace749ad",
+   "sha": "43faa848c8baa6d5d9a5084f86d4e5fcf38caf93",
    "ref": "main"
   },
-  "synced_at": "2026-12-21",
+  "synced_at": "2026-12-22",
   "excluded": [],
   "rule_count": 4
  },

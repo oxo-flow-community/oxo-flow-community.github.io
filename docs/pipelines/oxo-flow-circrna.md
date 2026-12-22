@@ -8,7 +8,7 @@ description: "circRNA detection: four callers with ensemble aggregation — a ox
 <h1>circRNA detection: four callers with ensemble aggregation</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-circrna" data-rating-coverage="full-line">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">circrna</span><span class="ox-tag">ciriquant</span><span class="ox-tag">circexplorer2</span><span class="ox-tag">find-circ</span><span class="ox-tag">circrna-finder</span><span class="ox-tag">ensemble</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-circrna" data-fleet-mode="full"></div>
-<p class="ox-desc">Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of calls supported by at least two distinct methods. Indexes and conda environments are built automatically on first run from a single reference_dir; samples are auto-discovered from raw/ with no CSV.</p>
+<p class="ox-desc">Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of same-strand calls supported by at least two distinct methods. Indexes and conda environments are built automatically on first run from a single reference_dir; samples are auto-discovered from raw/ with no CSV.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-circrna" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:WangLabCSU/oxo-flow-circrna -j 16</code></div>
 </div>
@@ -120,7 +120,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-circrna.svg?v=f2a8884590" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-circrna.svg?v=f2a8884590" alt="oxo-flow-circrna pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-circrna — Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of calls supported by at least two distinct methods.</p>
+<p class="ox-dag-caption">figure · oxo-flow-circrna — Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of same-strand calls supported by at least two distinct methods.</p>
 
 </div>
 </details>
@@ -157,7 +157,7 @@ Live evidence covers the default-parameters path on the shipped synthetic fixtur
 
 - full-scale RNA-seq caller behaviour (CIRIquant statistical filters are designed for full-scale data)
 
-Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-circrna/blob/92fb3e803f9512ffa40f3ffac8ed2b8c4adee7ac/README.md#test).
+Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-circrna/blob/db282c346ef94c117cc6657b76edf5e164981350/README.md#test).
 
 ## Links
 

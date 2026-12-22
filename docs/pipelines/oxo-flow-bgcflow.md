@@ -345,75 +345,143 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **In scope**
 
-- copy_custom_fasta
-- gtdb_prep
-- extract_meta_prokka
-- prokka
-- format_gbk
+- alleleome
+- amrfinder_gather
+- amrfinderplus
+- annotate_bigfam_hits
+- antismash
+- antismash_colourmap
 - antismash_db_setup
 - antismash_db_setup_v6
-- antismash
-- copy_antismash
-- bgc_count
 - antismash_overview
-- fix_gtdb_taxonomy
-- downstream_bgc_prep
 - antismash_overview_gather
-- copy_log_changes
 - antismash_summary
-- get_mibig_table
-- copy_mibig_table
-- csv_to_parquet
-- seqfu_stats
-- seqfu_combine
-- mash
-- mash_convert
-- fastani
-- fastani_convert
-- install_checkm
-- checkm
-- install_gtdbtk
-- gtdbtk
-- install_amrfinder
-- amrfinderplus
-- amrfinder_gather
-- roary
-- roary_out
-- install_eggnog
-- eggnog
-- gecco
-- cblaster_genome_db
-- arts
-- bigscape
 - antismash_v6
-- prokka_gbk
-- copy_custom_genbank
-- genbank_to_fna
-- ncbi_genome_download
-- write_dependency_versions
-- install_bigslice
-- bigslice_prep
-- bigslice
-- fetch_bigslice_db
-- query_bigslice
-- summarize_bigslice_query
-- annotate_bigfam_hits
-- install_automlst_wrapper
-- prep_automlst_gbk
+- arts
 - automlst_wrapper
 - automlst_wrapper_out
-- deeptfactor_setup
+- bgc_count
+- bigscape
+- bigslice
+- bigslice_prep
+- cblaster_genome_db
+- checkm
+- clinker
+- clinker_extract
+- clinker_gene_functions
+- copy_antismash
+- copy_custom_fasta
+- copy_custom_genbank
+- copy_log_changes
+- copy_mibig_table
+- create_diamond_db
+- csv_to_parquet
 - deeptfactor
-- deeptfactor_to_json
+- deeptfactor_setup
 - deeptfactor_summary
+- deeptfactor_to_json
+- downstream_bgc_prep
+- eggnog
+- extract_meta_prokka
+- fastani
+- fastani_convert
+- fetch_bigslice_db
+- fix_gtdb_taxonomy
+- format_gbk
+- gecco
+- genbank_to_fna
+- get_mibig_table
+- get_project_metadata
+- getphylo
+- getphylo_prep
+- gtdb_prep
+- gtdbtk
+- install_amrfinder
+- install_automlst_wrapper
+- install_bigslice
+- install_checkm
+- install_eggnog
+- install_gtdbtk
+- install_interproscan
+- install_lsabgc_db
+- interproscan
+- lsabgc_autoanalyze
+- lsabgc_prepare
+- lsabgc_prepare_tax
+- lsabgc_ready
+- mash
+- mash_convert
+- minimap2
+- mlst
+- mmseq_all
+- mmseqs2
+- mmseqs2_annotate_cog
+- mmseqs2_easy_cluster
+- mmseqs2_extract
+- mmseqs2_extract_cog
+- ncbi_genome_download
+- ppanggolin_BGC
+- ppanggolin_bgc_prep
+- ppanggolin_genome
+- ppanggolin_genome_borders
+- ppanggolin_genome_draw_spots
+- ppanggolin_genome_draw_tile_plot
+- ppanggolin_genome_draw_tile_plot_nocloud
+- ppanggolin_genome_draw_ucurve
+- ppanggolin_genome_families
+- ppanggolin_genome_gene_pres_abs
+- ppanggolin_genome_gexf
+- ppanggolin_genome_modules
+- ppanggolin_genome_partitions
+- ppanggolin_genome_projection
+- ppanggolin_genome_roary
+- ppanggolin_genome_roary_borders
+- ppanggolin_genome_roary_draw_spots
+- ppanggolin_genome_roary_draw_tile_plot
+- ppanggolin_genome_roary_draw_tile_plot_nocloud
+- ppanggolin_genome_roary_draw_ucurve
+- ppanggolin_genome_roary_families
+- ppanggolin_genome_roary_gene_pres_abs
+- ppanggolin_genome_roary_gexf
+- ppanggolin_genome_roary_modules
+- ppanggolin_genome_roary_partitions
+- ppanggolin_genome_roary_projection
+- ppanggolin_genome_roary_spot_modules
+- ppanggolin_genome_roary_write_regions
+- ppanggolin_genome_roary_write_spots
+- ppanggolin_genome_roary_write_stats
+- ppanggolin_genome_spot_modules
+- ppanggolin_genome_write_regions
+- ppanggolin_genome_write_spots
+- ppanggolin_genome_write_stats
+- prep_automlst_gbk
+- prep_clinker
+- prep_gbk_mmseqs2
+- prepare_aa_interproscan
+- prepare_aa_mmseqs2
+- prepare_alleleome
+- prepare_alleleome_fasta
+- prokka
+- prokka_gbk
+- query_bigslice
+- refseq_masher
+- roary
+- roary_out
+- seqfu_combine
+- seqfu_stats
+- summarize_bigslice_query
+- write_dependency_versions
 
 **Excluded**
 
-- metabase_install / metabase_duckdb_plugin / build_warehouse — metabase.smk + build-database.smk are not in the main Snakefile; upstream runs them via its own entrypoint `workflow/Metabase` / `workflow/Database` (`snakemake --snakefile workflow/<Name>`), which has no oxo-flow port — note there is **no** wrapper CLI: `workflow/bgcflow/bgcflow/cli.py` is a console-script stub and the README's `bgcflow build report` is unimplemented; the warehouse branch additionally needs a live Metabase server + credentials. LIVE-VERIFIED 2026-09-08 (bioinfo-wsx): upstream Metabase v0.49.6 jar (363MB) + duckdb driver 0.2.8 (66MB) downloaded from the pinned URLs, server booted with the upstream env vars (java 17, -Xms2g), /api/setup succeeded with the upstream setup params, a duckdb warehouse registered via engine=duckdb/database_file (details key must be `database_file`, not `db` — the `db` key raises a driver NPE), table sync + /api/dataset SQL + a saved card all ran against the warehouse. See README 'Metabase live verification' and issue #4
-- patric_genome_download / download_patric_tables / extract_patric_meta — download endpoint ftp.patricbrc.org is dead: PATRIC was decommissioned in 2023 (merged into BV-BRC); verified 550 / connection refused 2026-08-06
-- report rules (copy_readme, copy_template_notebook, mkdocs_py_report, mkdocs_rpy_report, copy_template_rnotebook) — upstream `report.smk` has no entrypoint include at all (the advertised `bgcflow build report` CLI is unimplemented upstream); no pipeline gate to mirror
-- Upstream subworkflow entrypoints with no oxo-flow coverage: PPanGGOLiN (`workflow/ppanggolin`, 26 rules incl. ppanggolin_roary), LsABGC (`workflow/lsabgc`, 5), Alleleome (`workflow/Alleleome`, 3), BGC comparison (`workflow/BGC`, 19: clinker / interproscan / mmseqs2 / getphylo / downstream_bgc_prep_selection), Database extras (6: antismash_json_extract / build_dna_sequences_table / build_regions_table / build_cdss_table / get_dbt_template / build_database) + antismash_db_duckdb — none reachable from the main Snakefile entrypoint, none ported
-- Upstream rules acknowledged group-wise in the README fidelity table without ported counterparts: checkm_out, gtdbtk_fna_fail + evaluate_gtdbtk_input, prokka_db_setup, bigscape_no_mibig + bigscape_to_cytoscape + copy_bigscape (install_bigscape group), arts_extract + 7 arts_* combine/final rules (install pydude... group), roary_reassign_pangene_categories + eggnog_roary + eggnog_roary_result_copy + deeptfactor_roary + diamond_roary, cblaster_bgc_db, antismash_sideload_gecco + gecco_aggregate — see the README fidelity table for the full list
+- Group-level upstream gaps (fidelity-table rows): arts_extract, arts_allhits_combine, arts_bgctable_combine, arts_coretable_combine, arts_final, arts_knownhits_combine, checkm_out, gtdbtk_fna_fail, evaluate_gtdbtk_input, install_bigscape, bigscape_no_mibig, bigscape_to_cytoscape, copy_bigscape_zip, copy_bigscape, roary_reassign_pangene_categories, eggnog_roary, eggnog_roary_result_copy, deeptfactor_roary, diamond_roary, cblaster_bgc_db, antismash_sideload_gecco, gecco_aggregate — ARTS extraction plus its 5 combine/final report rules, CheckM output, GTDB-Tk input evaluation, BiG-SCAPE no-MIBiG/cytoscape/copy variants, Roary cross-tool copies, cblaster MIBiG DB, and GECCO report rules; see README fidelity table.
+- Prokka upstream rules with no ported counterpart: rnammer_setup, prokka_db_setup, copy_prokka_gbk — RNAmmer resource test, Prokka reference-DB setup, and processed-GenBank copy to data/processed; the port's metadata config still echoes upstream's processed-GenBank final-output declaration.
+- GenBank conversion upstream rules with no ported counterpart: genbank_to_faa, extract_meta_genbank, genbank_to_gff, copy_converted_gbk, summarize_converted_gbk — only the custom-GBK copy and GBK-to-FNA conversion are ported.
+- NCBI / PATRIC upstream rules with no ported counterpart: extract_ncbi_information, download_patric_tables, extract_patric_meta, patric_genome_download — NCBI extraction and PATRIC download/meta rules (the PATRIC endpoint is dead; verified 550/connection refused 2026-08-06).
+- Report upstream rules with no ported counterpart: copy_readme, copy_template_notebook, copy_template_rnotebook, mkdocs_py_report, mkdocs_rpy_report — upstream report assembly/notebook copy; upstream reaches them through the separate workflow/Report Snakemake entrypoint (which includes rules/report.smk), not the main Snakefile; not ported (the advertised bgcflow build report CLI is an unimplemented stub).
+- downstream_bgc_prep_selection (upstream workflow/rules/bgc_selection.smk, workflow/BGC peppy multi-project entrypoint) is NOT ported; the port's main-path single-project BGC prep rule is the equivalent (same helper scripts and datasets.tsv registry).
+- Database subworkflow extras with no oxo-flow coverage: antismash_db_duckdb, antismash_json_extract, build_cdss_table, build_database, build_dna_sequences_table, build_regions_table, build_warehouse, get_dbt_template — not reachable from the main Snakefile entrypoint, none ported.
+- Metabase server/DuckDB-driver upstream rules with no oxo-flow port: metabase_install, metabase_duckdb_plugin — separate workflow/Metabase entrypoint; no wrapper CLI. LIVE-VERIFIED 2026-09-08 (bioinfo-wsx): upstream Metabase v0.49.6 jar (363MB) + duckdb driver 0.2.8 (66MB) downloaded from pinned URLs, server booted with upstream env vars (java 17, -Xms2g), /api/setup succeeded, a duckdb warehouse registered via engine=duckdb/database_file (details key must be database_file, not db), table sync + /api/dataset SQL + saved card ran. See README 'Metabase live verification' and issue #4
 
 ## Live-test profile
 
@@ -424,7 +492,7 @@ Live verification (engine 0.14.1, conda envs) covered the S1/S2 mini-fixture def
 - resource-gated branches not live-run: gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo
 - metabase/warehouse chain (excluded from the main workflow; separate upstream entrypoints, toolchain verified separately)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/d544fb915774a80445b9010b5d55a9dfee556992/README.md).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/998a7d4597cf949990d46edb57ed8ea536656933/README.md).
 
 ## Fidelity
 

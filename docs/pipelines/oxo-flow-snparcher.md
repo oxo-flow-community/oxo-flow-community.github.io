@@ -68,7 +68,7 @@ Set your reference genome as shown; preview with `oxo-flow dry-run oxo-flow-snpa
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.12.0 (use >= 0.29.0 for fastp/genmap temporary-output parity; older sweeps delete fastp's JSON. GenomicsDB archives stay gated by the short/long twins, README deviation 18. Interval-scatter/bcftools branches need output_pattern >= 0.17; cluster/SLURM runs need an explicit long_contig_mode=false or true (auto and non-boolean/non-string values fail fast; default false; engine issue #1627); CI and verification use the checksum-verified v0.36.1 release asset)
+**Engine.** oxo-flow >= 0.12.0 (use >= 0.29.0 for fastp/genmap temporary-output parity; older sweeps delete fastp's JSON. GenomicsDB archives stay gated by the short/long twins, README deviation 18. Interval-scatter/bcftools branches need output_pattern >= 0.17; cluster/SLURM runs need an explicit long_contig_mode=false or true (auto and non-boolean/non-string values fail fast; default false; engine issue #1627); CI and verification use the checksum-verified v0.38.0 release asset)
 
 **Toolchain.** conda envs — exact-pinned direct dependencies (fastp 1.3.6, bwa 0.7.19, samtools 1.24, gatk4 4.6.2.0, picard 3.5.0, sambamba 1.0.1, sra-tools 3.2.1, mosdepth 0.3.3, vcftools 0.1.16, bcftools 1.23.1 (1.24 in GATK env, 1.25 in GLnexus env), bedtools 2.31.1, clam 1.1.4, genmap 1.3.0, glnexus 1.4.1, htslib 1.25, plink2 2.0.0b1.post4, plink 1.90, admixture 1.3.0, python 3.12.16 (gatk env also pins python 3.10.22 for interval_list_tools.py), pandas 2.3.3, numpy 2.5.5, zarr 3.4.2, coreutils 9.12, R 4.5.3 stack; conda-forge + bioconda; linux-64 dry-run solved at audit time); DeepVariant 1.10.0 branch uses envs/deepvariant.yaml (official prebuilt binaries + models fetched at env build from Google's public GCS bucket, pinned by generation/md5; Python 3.10.14, TensorFlow 2.16.1, tf-keras 2.16.0, Keras 3.5.0, JAX/jaxlib 0.4.30, etils/intervaltree/ml_collections/psutil and the upstream runtime pins; samtools/bcftools 1.15.1, parallel, unzip). The prebuilt 1.10.0 native modules require GLIBC >= 2.34, so the opt-in DeepVariant branch cannot execute on the glibc 2.28 bench host; the env fails fast with an explicit message and must run on a glibc >= 2.34 host or a source build for the host glibc.
 
@@ -518,7 +518,7 @@ The README Live verification section records focused live runs on gated branches
 - DeepVariant branch (variant_tool=deepvariant; needs a docker backend)
 - current v2.3.1 surface full live re-verification (historical live bench runs predate the refresh)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-snparcher/blob/cb2e375c4afc71e017d7a68dc68aac20b28726ca/README.md#live-verification).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-snparcher/blob/38f4a10b41dc6fcafea6754b3ef1addd81ba7e69/README.md#live-verification).
 
 ## Fidelity
 

@@ -1,6 +1,6 @@
 ---
 title: Small and structural variant calling with Varlociraptor
-description: Small and structural variant calling with Varlociraptor — a snakemake workflow in genomics, 209 rules, 46 tools; run notes and fleet evidence included.
+description: Small and structural variant calling with Varlociraptor — a snakemake workflow in genomics, 214 rules, 46 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-varlociraptor</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: Small and structural variant calling with Varlociraptor — a snake
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-varlociraptor" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">209</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">214</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 64 CPUs / 32 GB per rule (freebayes candidates 48 threads; vg giraffe 64 threads)">up to 64 CPUs / 32 GB per rule (freebayes candidates 48 threa…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -391,7 +391,9 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - filter_candidates_by_annotation_delly
 - filter_candidates_by_annotation_freebayes
 - filter_group_regions_covered
+- filter_group_regions_covered_targets
 - filter_group_regions_expanded
+- filter_group_regions_expanded_targets
 - filter_offtarget_variants_delly
 - filter_offtarget_variants_freebayes
 - filter_primerless_reads
@@ -455,6 +457,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - primer_to_bed
 - primer_to_bed_paired
 - process_call_tables
+- process_call_tables_population
 - process_fusion_call_tables
 - process_revel_scores
 - recalibrate_base_qualities
@@ -467,8 +470,10 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - samtools_idxstats
 - samtools_stats
 - scatter_candidates_delly
+- scatter_candidates_delly_targets
 - scatter_candidates_freebayes
 - scatter_candidates_freebayes_atomized
+- scatter_candidates_freebayes_targets
 - somalier_extract
 - somalier_find_sites
 - somalier_groups
@@ -525,7 +530,7 @@ The published live bench run (2026-12-15, oxo-flow 0.35.1, exit 0) covered the d
 - reference downloads and pangenome autoindex (gated off by the offline profile; index outputs pre-staged)
 - gated branch modules and opt-in modes (fusions, target_regions, umi_read, datatype=rna, consensus_activate, sample_swaps_activate, calling_atomize, non-default caller flags)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-varlociraptor/blob/ee997e59a78cab95b58c6a44556a7ba3754078e8/README.md#offline--air-gapped-deployment-bench-profile).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-varlociraptor/blob/b9120265f4f26dc93bf54fc2bba24b24308306be/README.md#offline--air-gapped-deployment-bench-profile).
 
 ## Fidelity
 

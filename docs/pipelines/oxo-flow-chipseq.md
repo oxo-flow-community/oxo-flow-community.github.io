@@ -67,7 +67,7 @@ Runs the default path on the shipped fixtures — about 153 instances (212-rule 
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.36.1
+**Engine.** oxo-flow >= 0.38.0
 
 **Toolchain.** conda environments (envs/*.yaml, fully version-pinned)
 
@@ -599,7 +599,7 @@ Live evidence covers the default configuration (aligner=bwa, paired-end, narrow_
 - gated branches off by default
 - multi-antibody mode (profiles/multi_antibody.toml)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/7a30db7cbb0731c38eb110cc60c7c935ec81678d/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/628d75f02e1a85d5e0764b10b9634913287ba51a/README.md#fidelity).
 
 ## Fidelity
 
