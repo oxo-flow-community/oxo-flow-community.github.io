@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import pathlib
+import re
 import shutil
 
 
@@ -53,10 +54,13 @@ def collect_state(runs_root: pathlib.Path, running: list[dict],
     lanes = []
     for item in running:
         repo = item["repo"]
+        log_path = runs_root / "logs" / f"{repo}.log"
+        started_at = item.get("started_at") or _run_started_at(
+            _last_run(log_path))
         lanes.append({
             "repo": repo,
-            "rule": _last_rule(runs_root / "logs" / f"{repo}.log"),
-            "started_at": item.get("started_at"),
+            "rule": _last_rule(log_path),
+            "started_at": started_at or None,
         })
     repos_dir = runs_root / "repos"
     names = sorted(p.name for p in repos_dir.iterdir() if p.is_dir()) \
@@ -86,10 +90,51 @@ def _last_run(log_path: pathlib.Path) -> str:
         return ""
     buf: list[str] = []
     for line in log_path.read_text(errors="replace").splitlines():
-        if "run start:" in line:
+        if _is_run_start(line):
             buf = []
         buf.append(line)
     return "\n".join(buf)
+
+
+_RUN_START_RE = re.compile(
+    r"^\s*===\s+(?:\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}"
+    r"(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?\s+)?run start(?::|\s|$)")
+_RUN_ISO_RE = re.compile(
+    r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})"
+    r"(?:\.(\d+))?\s*(Z|[+-]\d{2}:?\d{2})?$"
+)
+
+
+def _is_run_start(line: str) -> bool:
+    return bool(_RUN_START_RE.search(line))
+
+
+def _run_started_at(window: str) -> str:
+    """Validated timestamp from the last "run start" line, or empty."""
+    for line in window.splitlines():
+        if not _is_run_start(line):
+            continue
+        before = line.split("run start", 1)[0].strip()
+        tokens = [tok.strip("=") for tok in before.split()]
+        tokens = [tok for tok in tokens if tok]
+        if not tokens:
+            continue
+        candidate = tokens[-1]
+        if (len(tokens) >= 2
+                and re.fullmatch(r"\d{4}-\d{2}-\d{2}", tokens[-2])
+                and candidate[:2].isdigit()):
+            candidate = f"{tokens[-2]} {candidate}"
+        match = _RUN_ISO_RE.match(candidate)
+        if not match:
+            continue
+        day, clock, fraction, offset = match.groups()
+        out = f"{day}T{clock}"
+        if fraction:
+            out += f".{fraction}"
+        if offset:
+            out += offset
+        return out
+    return ""
 
 
 def _repo_test(log_path: pathlib.Path, running: bool = False) -> dict | None:
@@ -104,6 +149,10 @@ def _repo_test(log_path: pathlib.Path, running: bool = False) -> dict | None:
             exit_code = int(line.rsplit("exit=", 1)[1].split()[0])
             verdict = "pass" if exit_code == 0 else "fail"
     entry: dict = {"verdict": verdict, "at": at}
+    if verdict == "running":
+        started_at = _run_started_at(window)
+        if started_at:
+            entry["started_at"] = started_at
     if exit_code is not None:
         entry["exit"] = exit_code
     failed_rule = ""

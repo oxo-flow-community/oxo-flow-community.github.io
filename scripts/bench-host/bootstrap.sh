@@ -11,6 +11,7 @@
 #     runs/logs/       per-repo run logs
 #     etc/host.env     cluster configuration (from host.env.example)
 #     etc/bench-token  publisher token, 0600 (never committed)
+#     etc/actions-token optional watchdog dispatch token, 0600 (Actions: write)
 #     etc/parked.txt   parked-repo list
 #     var/log/         publisher, supervisor, watchdog logs
 #   crontab: one tagged "# BEGIN oxo-bench" block; unrelated lines preserved.
@@ -98,6 +99,7 @@ NEW_BLOCK="$CRON_BEGIN
 50 * * * * BENCH_HOME=$BENCH_HOME /bin/bash $BENCH_HOME/site/scripts/bench-host/sync-repos.sh
 10 * * * * BENCH_HOME=$BENCH_HOME /bin/bash $BENCH_HOME/site/scripts/bench-host/env-prebuild.sh
 */15 * * * * BENCH_HOME=$BENCH_HOME /bin/bash $BENCH_HOME/site/scripts/bench-host/publish-evidence.sh
+*/30 * * * * BENCH_HOME=$BENCH_HOME /bin/bash $BENCH_HOME/site/scripts/bench-host/dispatch-watch.sh
 $CRON_END"
 
 CURRENT_CRON="$(crontab -l 2>/dev/null || true)"
@@ -109,7 +111,8 @@ if [ "$DRY" = 0 ]; then
              -e 'live-test/disk-watchdog\.sh' -e 'bench-host/autolaunch\.sh' \
              -e 'bench-host/ff-site\.sh' \
              -e 'bench-host/sync-repos\.sh' -e 'bench-host/env-prebuild\.sh' \
-             -e 'bench-host/publish-evidence\.sh' || true)"
+             -e 'bench-host/publish-evidence\.sh' \
+             -e 'bench-host/dispatch-watch\.sh' || true)"
   printf '%s\n%s\n' "$CLEANED" "$NEW_BLOCK" | crontab -
   note "crontab updated (tagged block installed; unrelated lines preserved)"
 else

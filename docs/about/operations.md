@@ -15,7 +15,7 @@ standard is in [Live testing](live-testing.md).
 |---|---|---|
 | Daily 05:17 UTC | `fleet.yml` verifies every registry entry and publishes `status` | Actions → fleet; `/status/` |
 | Daily 06:30 UTC | `sync-registry.yml` syncs repository metadata; opens a PR only on changes | Actions → sync-registry; open PRs |
-| Every 30 minutes | `automation-watch.yml` checks bench heartbeat, live-test verdicts, status freshness/health/live evidence, and new oxo-flow releases; maintains one `automation-alert` issue (creates/updates, comments on transitions, closes on recovery) | Actions → automation-watch; issues label `automation-alert` |
+| Every 30 minutes | `automation-watch.yml` checks bench heartbeat, live-test verdicts (including stale running jobs), status freshness/health/live evidence, and new oxo-flow releases; maintains one `automation-alert` issue (creates/updates, comments on transitions, closes on recovery). Host cron `dispatch-watch.sh` dispatches the workflow while the host is online; the workflow's own schedule is the host-down fallback | Actions → automation-watch; issues label `automation-alert`; host `var/log/dispatch-watch.log` |
 | Every push to `main` | `deploy.yml` drift gate, engine spot-check, Pages deploy, smoke test | Actions → deploy |
 | Every 5 minutes | bench server publishes `bench.json` | `/status/` bench panel; `bench` branch |
 | Every 15 minutes | bench server fast-forwards its `site/` checkout to `origin/main` | `var/log/ff-site.log` |
@@ -29,7 +29,8 @@ diff is expected. The `automation-alert` issue is the reminder queue for host
 silence, failing/parked/never-run live tests, stale/missing evidence,
 unhealthy fleet status, unparseable engine/release versions, or a newer
 oxo-flow release. The watchdog mentions
-`vars.WATCHDOG_MENTION` (default `ShixiangWang`). Host `sync-repos` bounds each
+`vars.WATCHDOG_MENTION` (default `ShixiangWang`); `vars.WATCHDOG_RUNNING_STALE_MINUTES`
+(default 120) sets the running-test timeout alert threshold. Host `sync-repos` bounds each
 network git command with `SYNC_GIT_TIMEOUT_SECS` (default 120s, override in
 `$BENCH_HOME/etc/host.env`) so one hung fetch cannot block the remaining
 repositories; a single-instance flock skips overlapping ticks. The watchdog
@@ -174,7 +175,7 @@ matrix is generated from the registry.
 |---|---|---|
 | `FLEET_TOKEN` | fine-grained, public-repository read | fleet plan/aggregate, sync metadata fetch, automation-watch release lookup |
 | `SYNC_TOKEN` | this site repo: contents read/write, pull requests read/write | `sync-registry.yml` (`GH_TOKEN` for the bot PR) |
-| `BENCH_TOKEN` | this site repo: contents read/write | bench server heartbeat; `bench-check.yml` |
+| `BENCH_TOKEN` | this site repo: contents read/write (optional Actions write for watchdog dispatch) | bench server heartbeat; `bench-check.yml`; host-cron `dispatch-watch.sh` fallback token |
 | `GITHUB_TOKEN` | workflow-scoped, granted per job | fleet status-branch publish; automation-watch issue alerts (`issues: write`) |
 | `WORKFLOWHUB_TOKEN` | WorkflowHub registration only | DOI registration, not fleet |
 
@@ -186,7 +187,12 @@ limit. Never paste a token into chat, a commit, or a workflow file; set it with
 `gh secret set <NAME>` in the repository settings.
 
 The bench host has no Actions checkout credentials, so its cron exports
-`BENCH_TOKEN` directly. The `bench-check.yml` probe deliberately disables
+`BENCH_TOKEN` directly. For reliable watchdog dispatch, create
+`$BENCH_HOME/etc/actions-token` (`0600`) with `Actions: write` on this
+repository, or grant `Actions: write` to `$BENCH_TOKEN`; `dispatch-watch.sh`
+falls back to `etc/bench-token` and logs a 403 without printing the token.
+GitHub Actions `schedule` events have been observed arriving hours late, so
+host cron is the primary 30-minute trigger while the host is online. The `bench-check.yml` probe deliberately disables
 checkout credentials so the publisher supplies exactly one Authorization
 header.
 
@@ -204,8 +210,9 @@ $BENCH_HOME/
   runs/logs/       per-repo and cron logs   (legacy: ~/community-runs/logs)
   etc/host.env     cluster configuration — the ONLY file to edit when moving hosts
   etc/bench-token  publisher token, 0600, never committed
+  etc/actions-token optional Actions:write token for watchdog dispatch, 0600
   etc/parked.txt   parked-repo list         (legacy: /tmp/parked.txt)
-  var/log/         publisher, supervisor, watchdog logs (legacy: /tmp/*.log, locks)
+  var/log/         publisher, supervisor, dispatch-watch, watchdog logs (legacy: /tmp/*.log, locks)
 ```
 
 Bring-up is one idempotent command, run from the checkout (`--dry-run` prints
@@ -234,6 +241,7 @@ The installed block calls the scripts from the checkout, so fast-forwarding
 50 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/sync-repos.sh
 10 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/env-prebuild.sh
 */15 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/publish-evidence.sh
+*/30 * * * * BENCH_HOME=/home/me/oxo-bench /bin/bash /home/me/oxo-bench/site/scripts/bench-host/dispatch-watch.sh
 # END oxo-bench
 ```
 
