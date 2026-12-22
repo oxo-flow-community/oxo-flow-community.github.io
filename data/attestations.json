@@ -394,11 +394,11 @@
       "surface_version": 1
     },
     "oxo-flow-venus": {
-      "approved_rating": "community",
-      "maintainer": "author",
-      "review": null,
-      "reviewed_at": "2026-12-21",
-      "reviewed_commit": "37555a4116e0f8a7bdc9c9422b3da2e9f3bcf6d2",
+      "approved_rating": "live-verified",
+      "maintainer": "community-team",
+      "review": "maintainer",
+      "reviewed_at": "2026-12-22",
+      "reviewed_commit": "0351bf8538ac80f9ee17d13f01905433f4475e58",
       "source": {
         "license": "Apache-2.0",
         "repo": "WangLabCSU/oxo-flow-venus",
