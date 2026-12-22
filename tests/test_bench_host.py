@@ -568,6 +568,52 @@ def test_autolaunch_skips_occupied_lane_and_picks_other(tmp_path):
     assert "oxo-flow-failed" not in proc.stdout  # same lane 1 skipped
 
 
+def test_autolaunch_scales_with_bench_max_lanes(tmp_path):
+    """BENCH_MAX_LANES raises the concurrency bound and the lane planner
+    spreads launches across distinct lanes (oxo-flow-a/b/c/d hash to lanes
+    2/3/0/1 under BENCH_MAX_LANES=4)."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    for name in ("oxo-flow-a", "oxo-flow-b", "oxo-flow-c", "oxo-flow-d"):
+        d = repos / name
+        d.mkdir(parents=True)
+        (d / "main.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+
+    env = dict(os.environ, BENCH_HOME=str(bench), BENCH_MAX_LANES="4")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    planned = [ln for ln in proc.stdout.splitlines() if "+ launch" in ln]
+    assert len(planned) == 4, proc.stdout
+    for repo in ("oxo-flow-a", "oxo-flow-b", "oxo-flow-c", "oxo-flow-d"):
+        assert any(repo in ln for ln in planned), proc.stdout
+
+
+def test_autolaunch_invalid_bench_max_lanes_falls_back_to_two(tmp_path):
+    """A non-numeric, zero, or out-of-range lane count falls back to 2."""
+    bench = tmp_path / "bench"
+    repos = bench / "runs" / "repos"
+    for name in ("oxo-flow-a", "oxo-flow-b", "oxo-flow-c", "oxo-flow-d"):
+        d = repos / name
+        d.mkdir(parents=True)
+        (d / "main.oxoflow").write_text("# wf\n")
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "parked.txt").write_text("")
+
+    for raw in ("bogus", "0", "65", "-1", "9" * 20):
+        env = dict(os.environ, BENCH_HOME=str(bench),
+                   BENCH_MAX_LANES=raw)
+        proc = subprocess.run(
+            ["bash", str(BENCH_HOST / "autolaunch.sh"), "--dry-run"],
+            cwd=REPO, env=env, capture_output=True, text=True, check=True,
+        )
+        planned = [ln for ln in proc.stdout.splitlines() if "+ launch" in ln]
+        assert len(planned) == 2, (raw, proc.stdout)
+
+
 def test_autolaunch_skips_lane_held_by_running_repo(tmp_path):
     """A running repo reserves its lane; the next candidate on that lane is
     skipped and a candidate on the free lane is planned instead."""
@@ -757,13 +803,14 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     (shim / "setsid").chmod(0o755)
     fake_wf_run.write_text(
         "#!/bin/bash\n"
-        f'printf \'OXO_BIN=%s BENCH_HOME=%s\\n\' "$OXO_BIN" "$BENCH_HOME" '
-        f'>> "{record}"\n'
+        f'printf \'OXO_BIN=%s BENCH_HOME=%s LANES=%s\\n\' "$OXO_BIN" "$BENCH_HOME" '
+        f'"$BENCH_MAX_LANES" >> "{record}"\n'
         "exit 0\n"
     )
 
     env = dict(os.environ, BENCH_HOME=str(bench),
                PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    env.pop("BENCH_MAX_LANES", None)
     subprocess.run(
         ["bash", str(BENCH_HOST / "autolaunch.sh")],
         cwd=REPO, env=env, capture_output=True, text=True, check=True,
@@ -774,6 +821,15 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     oxo = line.split("OXO_BIN=")[1].split(" ")[0]
     assert oxo == str(bench / "site" / "scripts" / "bench-host" / "oxo-node")
     assert f"BENCH_HOME={bench}" in line
+    assert line.endswith("LANES=2")
+    # host.env lane configuration reaches wf-run on the next launch.
+    (bench / "etc" / "host.env").write_text("BENCH_MAX_LANES=4\n")
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    time.sleep(2)
+    assert record.read_text().splitlines()[-1].endswith("LANES=4")
 
 
 def _launch_env_shims(tmp_path):
@@ -2106,6 +2162,58 @@ def test_wf_run_forces_full_computation_with_rerun(tmp_path):
     assert "--rerun" in argv
     assert argv[argv.index("--profile") + 1] == "bench-slurm"
 
+@pytest.mark.skipif(shutil.which("flock") is None, reason="needs flock(1)")
+def test_wf_run_lane_lock_follows_bench_max_lanes(tmp_path):
+    """Lane locks scale with BENCH_MAX_LANES (from env or host.env): repo
+    oxo-flow-a hashes to lane 2 of 4 (oxo-run3.lock) but lane 0 of 2
+    (oxo-run.lock); invalid values fall back to 2 lanes."""
+    runs = tmp_path / "runs"
+    repo = runs / "repos" / "oxo-flow-a"
+    repo.mkdir(parents=True)
+    fake = tmp_path / "fake-oxo"
+    fake.write_text("#!/bin/bash\nexit 0\n")
+    fake.chmod(0o755)
+    log = tmp_path / "flock.log"
+    shims = _wf_run_shims(tmp_path, flock_log=log)
+
+    base_env = dict(os.environ, BENCH_HOME=str(tmp_path), RUNS_ROOT=str(runs),
+                    OXO_BIN=str(fake), OXO_PATH_PREPEND="",
+                    PATH=f"{shims}{os.pathsep}{os.environ['PATH']}")
+
+    def lock_for(extra_env, host_env=None):
+        if log.exists():
+            log.unlink()
+        homedir = tmp_path / "home"
+        (homedir / "etc").mkdir(parents=True, exist_ok=True)
+        host_env_file = homedir / "etc" / "host.env"
+        if host_env is not None:
+            host_env_file.write_text(host_env)
+        elif host_env_file.exists():
+            host_env_file.unlink()
+        env = dict(base_env, BENCH_HOME=str(homedir), **extra_env)
+        proc = subprocess.run(
+            ["bash", str(REPO / "scripts" / "live-test" / "wf-run.sh"),
+             "main.oxoflow"],
+            cwd=repo, env=env, capture_output=True, text=True,
+        )
+        assert proc.returncode == 0, (proc.stdout, proc.stderr)
+        return log.read_text().splitlines()[-1]
+
+    assert lock_for({"BENCH_MAX_LANES": "4"}) == str(runs / "oxo-run3.lock")
+    assert lock_for({"BENCH_MAX_LANES": "04"}) == str(runs / "oxo-run3.lock")
+    assert lock_for({}) == str(runs / "oxo-run.lock")
+    assert lock_for({"BENCH_MAX_LANES": "0"}) == str(runs / "oxo-run.lock")
+    assert lock_for({"BENCH_MAX_LANES": "65"}) == str(runs / "oxo-run.lock")
+    assert lock_for({"BENCH_MAX_LANES": "9" * 20}) == str(
+        runs / "oxo-run.lock")
+    assert lock_for({}, host_env="BENCH_MAX_LANES=4\n") == str(
+        runs / "oxo-run3.lock")
+    assert lock_for({}, host_env="BENCH_MAX_LANES=\n") == str(
+        runs / "oxo-run.lock")
+    assert lock_for({}, host_env="BENCH_MAX_LANES=nope\n") == str(
+        runs / "oxo-run.lock")
+
+
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
 def test_wf_run_clears_stale_checkpoint_and_reports_before_engine(tmp_path):
     """A historical failed checkpoint must not contaminate the new report:
@@ -2247,11 +2355,15 @@ def test_wf_run_cleanup_failure_fails_closed(tmp_path):
     assert "run end: exit=125" in log
 
 
-def _wf_run_shims(tmp_path, *, fail_rm_on: str | None = None) -> pathlib.Path:
+def _wf_run_shims(tmp_path, *, fail_rm_on: str | None = None,
+                  flock_log: pathlib.Path | None = None) -> pathlib.Path:
     """Portable flock/rm shims for wf-run cleanup tests."""
     shims = tmp_path / "wf-shims"
     shims.mkdir(exist_ok=True)
     flock = shims / "flock"
+    record = ""
+    if flock_log is not None:
+        record = f'printf \'%s\\n\' "$lock" >> "{flock_log}"\n'
     flock.write_text(
         "#!/bin/bash\n"
         "while [ $# -gt 0 ]; do\n"
@@ -2262,6 +2374,7 @@ def _wf_run_shims(tmp_path, *, fail_rm_on: str | None = None) -> pathlib.Path:
         "  esac\n"
         "done\n"
         'lock="$1"; shift\n'
+        + record +
         'exec "$@"\n'
     )
     flock.chmod(0o755)

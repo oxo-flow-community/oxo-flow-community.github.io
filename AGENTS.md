@@ -134,7 +134,8 @@ env-prebuild (hourly)    build every declared spec at the HASHED name runs
                          section-aware pin audit (channels/pip skipped);
                          pixi.toml via pixi install; single-instance flock;
                          content-keyed marker keeps re-runs cheap
-autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
+autolaunch (5 min)       never-run → failed → oldest-green; ≤BENCH_MAX_LANES
+                         lanes (host.env, default 2);
                          env-check gate (bounded, timeout 120); per-repo
                          args from etc/profiles/<repo>.args; optional
                          <repo>.pre hook before launch; optional <repo>.env
