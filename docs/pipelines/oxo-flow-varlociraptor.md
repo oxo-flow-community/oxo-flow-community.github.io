@@ -8,7 +8,7 @@ description: Small and structural variant calling with Varlociraptor — a snake
 <h1>Small and structural variant calling with Varlociraptor</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-varlociraptor">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">variant-calling</span><span class="ox-tag">structural-variants</span><span class="ox-tag">varlociraptor</span><span class="ox-tag">vg</span><span class="ox-tag">freebayes</span><span class="ox-tag">delly</span><span class="ox-tag ox-more-item">pangenome</span><span class="ox-tag ox-more-item">snakemake-workflows</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-varlociraptor" data-fleet-mode="full"></div>
-<p class="ox-desc">Scenario-driven somatic small and structural variant calling with Varlociraptor: paired-end DNA reads are aligned against the 1000 Genomes human pangenome with vg giraffe (datatype = &quot;rna&quot; routes to STAR), QC&#x27;d with FastQC/MultiQC, covered with mosdepth, and used for freebayes and delly candidate calling (the vembrane candidate filter keeps MODERATE and HIGH impact variants since v6.12.0); Varlociraptor then estimates alignment properties and calls variants under a tumor scenario (events somatic_tumor_high + somatic_tumor_medium, FDR 0.05; the default event list dropped <code>present</code> in v6.13.0 and an optional as_artifact list can reclassify events), FDR is controlled per variant type (SNV/INS/DEL/MNV/BND/INV/DUP/REP) with merge and phred decoding, and the calls are annotated with VEP (LoFtool/REVEL plugins) and dbSNFP/dbSNP, filtered, turned into a 35-column variant table (including SWISSPROT for the AlphaMissense linkout) (plus the fusions table joined with arriba annotations, when the group calls fusions) with oncoprint label-sorting and ProtVar/DECIPHER/AlphaMissense linkouts, and rendered as interactive datavzrd variant, fusion-call and gene-coverage reports. Somalier sample-swap plots are ported but opt-in (config.sample_swaps_activate, default false). All reference data (GRCh38 FASTA and GTF, VEP cache/plugins, REVEL scores, known-variants VCFs, HPRC pangenome graph) is downloaded automatically into resources/.</p>
+<p class="ox-desc">Scenario-driven somatic small and structural variant calling with Varlociraptor for paired-end DNA reads: reads are aligned to the 1000 Genomes human pangenome with vg giraffe (or STAR for datatype = &quot;rna&quot;), QC&#x27;d with FastQC/MultiQC and mosdepth, and called with freebayes and delly before Varlociraptor tumor-scenario calling, FDR control over 8 variant types, VEP/dbSNP annotation, filtering, a 35-column variant table (or fusions table), and interactive datavzrd variant, fusion-call and gene-coverage reports. Sample id, group name, alias, platform, purity and the gated branch switches are config keys, so a new dataset needs only config overrides; all reference data downloads into resources/ by default, with pre-staged offline options. Optional gated modules cover trimming, primers, MAF export, population-db filtering, plugins, benchmarking, linear-reference bwa alignment, consensus calling, burden/signatures, fusion calling, testcase rendering and somalier sample-swap plots.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-varlociraptor" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-varlociraptor</code></div>
 </div>
@@ -68,16 +68,16 @@ Needs reference data — see Requirements; preview with `oxo-flow dry-run oxo-fl
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.12.0
+**Engine.** oxo-flow >= 0.17.0 (first release with {config.*} expansion in rule envvars; metadata/scenario startup path verified on v0.17.0; CI-pinned and acceptance-tested on v0.35.0; validated on 0.38.0)
 
-**Toolchain.** conda envs — pinned versions (no containers)
+**Toolchain.** conda envs — pinned conda YAML specs (envs/*.yaml, one env per tool pin set; no containers); conda or mamba required; oxo-flow auto-creates content-addressed envs on first use
 
 **Requirements.**
 
-- paired-end FASTQ reads at reads_dir/SRR702070_1.fastq.gz / reads_dir/SRR702070_2.fastq.gz — the current port freezes sample id SRR702070 and group name SRR702070_group in rule paths (see README for the rename sweep); [[sample_groups]] declares that one tumor sample group and its calling metadata; fixtures bundled for dry-run
-- reference data: downloaded automatically into resources/ by default — GRCh38 primary assembly FASTA (Ensembl release 111) + .fai/.dict, Ensembl release 111 GTF, VEP cache and plugins (release 111), REVEL scores, Ensembl known-variants VCFs, HPRC v1.1 human pangenome graph; offline/air-gapped hosts can stage them under BENCH_HOME/refdata/ and pass skip_ref_downloads=true, skip_pangenome_autoindex=true (pre-built Giraffe indexes), delly_excluded_regions and datavzrd_spells_dir — see README
+- paired-end FASTQ reads at reads_dir/<sample_id>_1.fastq.gz and reads_dir/<sample_id>_2.fastq.gz (default fixture sample_id SRR702070, group_name SRR702070_group, sample_alias tumor, sample_platform ILLUMINA, sample_purity 1.0; one tumor sample per group). Override sample_id, group_name, reads_dir, sample_alias, sample_platform, sample_purity, datatype, umi_read and calling via --arg or main.oxoflow; metadata::validate_metadata fails closed on identifiers outside ^[A-Za-z0-9_][A-Za-z0-9_-]*$ (leading hyphens rejected for CLI safety), sample_platform outside the upstream enum plus DNBSEQ/MGI extensions, purity outside [0,1], unsupported enums or mismatched population_db_alias; fixtures bundled for dry-run
+- reference data: downloaded automatically into resources/ by default — GRCh38 primary assembly FASTA (Ensembl release 111) + .fai/.dict, Ensembl release 111 GTF, VEP cache and plugins (release 111), REVEL scores, Ensembl known-variants VCFs, HPRC v1.1 human pangenome graph, and delly's excluded-regions BED from pinned commit c985b9fc51de8dcd058cc053c564b5de9fe912a6; for offline/air-gapped hosts stage references under any REFDATA_DIR and pass skip_ref_downloads=true, skip_pangenome_autoindex=true (pre-built Giraffe indexes), delly_excluded_regions and datavzrd_spells_dir — see README
 - compute: up to 24 threads / 32 GB per rule on the default path (freebayes candidate calling 24 threads with a 24-way parallel split and bcftools 23 threads; vg giraffe mapping 24 threads / samtools view 23 threads; pangenome autoindex 24 threads; samtools sort 16 threads/32G; Varlociraptor calling 8G; consensus/bam-name sorting 16 threads/64G when the gated branches are on)
-- tools: conda envs with pinned versions (envs/*.yaml, one env per tool pin set); conda/mamba required at runtime; envs/vep.yaml pins ensembl-vep 115.2 with the Ensembl release 111 cache/plugins (upstream v6.13.1 wrapper pairing)
+- tools: pinned conda envs (envs/*.yaml, one env per tool pin set; no containers); conda or mamba required; envs/vep.yaml pins ensembl-vep=115.2 with the Ensembl release 111 cache/plugins (upstream v6.13.1 wrapper pairing); host python3 is required for metadata::validate_metadata (standard library only) and calling::render_scenario (plus PyYAML for scenario validation on every run, default and custom)
 - disk: tens of GB of reference downloads under resources/ (~44 GB compressed / ~50 GB unpacked: pangenome graph, VEP cache, known-variants VCFs; plus ~46 GB for pre-built pangenome Giraffe indexes) and results/ for BAMs, BCFs, tables and reports
 
 ```bash
@@ -277,7 +277,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-varlociraptor.svg?v=a4b2037492" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-varlociraptor.svg?v=a4b2037492" alt="oxo-flow-varlociraptor pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-varlociraptor — Scenario-driven somatic small and structural variant calling with Varlociraptor: paired-end DNA reads are aligned against the 1000 Genomes human pangenome with vg giraffe (datatype = &quot;rna&quot; routes to STAR), QC&#x27;d with FastQC/MultiQC, covered with mosdepth, and used for freebayes and delly candidate calling (the vembrane candidate filter keeps MODERATE and HIGH impact variants since v6.12.0); Varlociraptor then estimates alignment properties and calls variants under a tumor scenario (events somatic_tumor_high + somatic_tumor_medium, FDR 0.05; the default event list dropped `present` in v6.13.0 and an optional as_artifact list can reclassify events), FDR is controlled per variant type (SNV/INS/DEL/MNV/BND/INV/DUP/REP) with merge and phred decoding, and the calls are annotated with VEP (LoFtool/REVEL plugins) and dbSNFP/dbSNP, filtered, turned into a 35-column variant table (including SWISSPROT for the AlphaMissense linkout) (plus the fusions table joined with arriba annotations, when the group calls fusions) with oncoprint label-sorting and ProtVar/DECIPHER/AlphaMissense linkouts, and rendered as interactive datavzrd variant, fusion-call and gene-coverage reports.</p>
+<p class="ox-dag-caption">figure · oxo-flow-varlociraptor — Scenario-driven somatic small and structural variant calling with Varlociraptor for paired-end DNA reads: reads are aligned to the 1000 Genomes human pangenome with vg giraffe (or STAR for datatype = &quot;rna&quot;), QC&#x27;d with FastQC/MultiQC and mosdepth, and called with freebayes and delly before Varlociraptor tumor-scenario calling, FDR control over 8 variant types, VEP/dbSNP annotation, filtering, a 35-column variant table (or fusions table), and interactive datavzrd variant, fusion-call and gene-coverage reports.</p>
 
 </div>
 </details>
@@ -496,6 +496,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - testcase_freebayes
 - transform_gene_annotations
 - trim_primers
+- validate_metadata
 - varlociraptor_alignment_properties
 - varlociraptor_call_arriba
 - varlociraptor_call_delly
@@ -530,7 +531,7 @@ The published live bench run (2026-12-15, oxo-flow 0.35.1, exit 0) covered the d
 - reference downloads and pangenome autoindex (gated off by the offline profile; index outputs pre-staged)
 - gated branch modules and opt-in modes (fusions, target_regions, umi_read, datatype=rna, consensus_activate, sample_swaps_activate, calling_atomize, non-default caller flags)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-varlociraptor/blob/b9120265f4f26dc93bf54fc2bba24b24308306be/README.md#offline--air-gapped-deployment-bench-profile).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-varlociraptor/blob/60e6bc8928cfe016345c1de0ccfecbf88ff44935/README.md#offline--air-gapped-deployment-bench-profile).
 
 ## Fidelity
 

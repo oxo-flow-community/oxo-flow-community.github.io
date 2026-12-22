@@ -1,12 +1,12 @@
 ---
 title: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse"
-description: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse — a snakemake workflow in genome-mining, 126 rules, 20 tools; run notes and fleet evidence included."
+description: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse — a oxo-flow workflow in genome-mining, 126 rules, 20 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-bgcflow</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMASH and data warehouse</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-bgcflow">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">bgc</span><span class="ox-tag">secondary-metabolites</span><span class="ox-tag">antismash</span><span class="ox-tag">genome-mining</span><span class="ox-tag">prokka</span><span class="ox-tag">gtdb</span><span class="ox-tag ox-more-item">mibig</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-bgcflow">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">bgc</span><span class="ox-tag">secondary-metabolites</span><span class="ox-tag">antismash</span><span class="ox-tag">genome-mining</span><span class="ox-tag">prokka</span><span class="ox-tag">gtdb</span><span class="ox-tag ox-more-item">mibig</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-bgcflow" data-fleet-mode="full"></div>
 <p class="ox-desc">End-to-end biosynthetic gene cluster (BGC) analysis of user-provided bacterial genomes: prokka annotation, antiSMASH 7 secondary-metabolite mining with automated database setup, per-genome BGC counts and overview tables, GTDB taxonomy lookup, MIBiG reference table download, BigSCAPE-compatible comparison preparation (symlinks, taxonomy, dataset registry, visualization mapping), and conversion of all result tables into a parquet data warehouse — ready for downstream comparison and exploration.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -18,7 +18,7 @@ description: "Biosynthetic gene cluster (BGC) genome mining: annotation, antiSMA
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-bgcflow" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">126</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 4 CPUs per rule (antiSMASH)">up to 4 CPUs per rule (antiSMASH)</span></span></div>
-<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
+<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">genome-mining</span></div>
 <div class="ox-kv"><span class="k">Source</span><span class="v"><a href="https://github.com/NBChub/bgcflow">NBChub/bgcflow</a></span></div>
@@ -66,17 +66,17 @@ Needs input genomes and the antiSMASH database — see Requirements.
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.12.0
+**Engine.** oxo-flow >= 0.38.0 (tested with 0.38.0; CI-pinned release asset with SHA-256; main.oxoflow declares min_version 0.38.0)
 
 **Toolchain.** conda envs — direct dependencies pinned to resolved versions across all repo env specs (pip deps pinned to exact versions or immutable VCS refs); default main path uses envs/antismash.yaml, envs/prokka.yaml, envs/bgc_analytics.yaml
 
 **Requirements.**
 
 - genome FASTA per genome at {config.raw_dir}/fasta/<genome_id>.fna (raw_dir defaults to test/fixtures/raw; .fna/.fasta/.fa accepted)
-- sample table config/samples.csv — columns genome_id,source,organism,genus,species,strain
+- sample table config/samples.csv — columns genome_id,source,organism,genus,species,strain,closest_placement_reference (closest GTDB/NCBI reference accession used for taxonomy lookup; column required, value may be empty); [[sample_groups]] samples and config.samples_list must match the genome_id rows (the table does not create the sample fan-out)
 - network access on first run: antiSMASH databases (~several GB, into resources/antismash_db), GTDB bac120_metadata_r220.tsv fallback table, MIBiG JSON 3.1
 - optional offline/pre-staged mode: skip the antiSMASH DB download with skip_antismash_db_setup=true and a prepared DB at antismash_db_path; supply pre-staged MIBiG JSON via mibig_staged_json; GTDB offline taxonomy TSVs via gtdb_tax_paths + gtdb_offline=true
-- compute: default path up to 4 CPUs per rule (prokka, antiSMASH); optional branches use upstream thread requests (antismash_v6 4, checkm 16, gtdbtk 32); no explicit memory limits — antiSMASH dominates
+- compute: default path up to 4 CPUs per rule (prokka, antiSMASH); optional branches use upstream thread requests (antismash_v6 4, checkm 16, gtdbtk 32); no explicit memory limits — antiSMASH dominates memory and should be given scheduler headroom or a [rules.resources] memory declaration on memory-limited hosts
 - disk: several GB for downloaded resources (antiSMASH DB, MIBiG) plus the data/ output tree
 
 ```bash
@@ -481,7 +481,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - Report upstream rules with no ported counterpart: copy_readme, copy_template_notebook, copy_template_rnotebook, mkdocs_py_report, mkdocs_rpy_report — upstream report assembly/notebook copy; upstream reaches them through the separate workflow/Report Snakemake entrypoint (which includes rules/report.smk), not the main Snakefile; not ported (the advertised bgcflow build report CLI is an unimplemented stub).
 - downstream_bgc_prep_selection (upstream workflow/rules/bgc_selection.smk, workflow/BGC peppy multi-project entrypoint) is NOT ported; the port's main-path single-project BGC prep rule is the equivalent (same helper scripts and datasets.tsv registry).
 - Database subworkflow extras with no oxo-flow coverage: antismash_db_duckdb, antismash_json_extract, build_cdss_table, build_database, build_dna_sequences_table, build_regions_table, build_warehouse, get_dbt_template — not reachable from the main Snakefile entrypoint, none ported.
-- Metabase server/DuckDB-driver upstream rules with no oxo-flow port: metabase_install, metabase_duckdb_plugin — separate workflow/Metabase entrypoint; no wrapper CLI. LIVE-VERIFIED 2026-09-08 (bioinfo-wsx): upstream Metabase v0.49.6 jar (363MB) + duckdb driver 0.2.8 (66MB) downloaded from pinned URLs, server booted with upstream env vars (java 17, -Xms2g), /api/setup succeeded, a duckdb warehouse registered via engine=duckdb/database_file (details key must be database_file, not db), table sync + /api/dataset SQL + saved card ran. See README 'Metabase live verification' and issue #4
+- Metabase server/DuckDB-driver upstream rules with no oxo-flow port: metabase_install, metabase_duckdb_plugin — separate workflow/Metabase entrypoint; no wrapper CLI. Upstream toolchain notes: Metabase v0.49.6 jar (363MB) + DuckDB driver 0.2.8 (66MB); server boots with upstream env vars (java 17, -Xms2g); register a real .duckdb database via engine=duckdb and details key database_file (not db). See docs/verification.md.
 
 ## Live-test profile
 
@@ -492,7 +492,7 @@ Live verification (engine 0.14.1, conda envs) covered the S1/S2 mini-fixture def
 - resource-gated branches not live-run: gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo
 - metabase/warehouse chain (excluded from the main workflow; separate upstream entrypoints, toolchain verified separately)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/998a7d4597cf949990d46edb57ed8ea536656933/README.md).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/55c45d6d7fd6ed220db543d6d49007e7c587489f/README.md).
 
 ## Fidelity
 

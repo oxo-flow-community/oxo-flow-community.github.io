@@ -8,7 +8,7 @@ description: "circRNA detection: four callers with ensemble aggregation — a ox
 <h1>circRNA detection: four callers with ensemble aggregation</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-circrna" data-rating-coverage="full-line">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Original</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">circrna</span><span class="ox-tag">ciriquant</span><span class="ox-tag">circexplorer2</span><span class="ox-tag">find-circ</span><span class="ox-tag">circrna-finder</span><span class="ox-tag">ensemble</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-circrna" data-fleet-mode="full"></div>
-<p class="ox-desc">Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of same-strand calls supported by at least two distinct methods. Indexes and conda environments are built automatically on first run from a single reference_dir; samples are auto-discovered from raw/ with no CSV.</p>
+<p class="ox-desc">Circular RNA detection with four independent callers (CIRIquant, CIRCexplorer2, find_circ, circRNA_finder) and ensemble aggregation of same-strand calls supported by at least two distinct methods. hg38-only reference (genome.fa, genes.gtf, hg38_ref.txt); indexes and conda environments are built automatically on first run; samples are auto-discovered from raw/ with no CSV.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/WangLabCSU/oxo-flow-circrna" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:WangLabCSU/oxo-flow-circrna -j 16</code></div>
 </div>
@@ -62,15 +62,15 @@ Set `reference_dir` in `circrna.oxoflow` and place FASTQ pairs in `raw/`; indexe
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.36.1
+**Engine.** oxo-flow >= 0.36.1 (tested with 0.36.1 and 0.37.0; CI matrix pins both; the README install command pins the v0.36.1 asset with SHA-256)
 
 **Toolchain.** conda envs — one per tool (envs/*.yaml, tool versions pinned)
 
 **Requirements.**
 
-- reference_dir with genome.fa, genes.gtf, hg38_ref.txt
+- hg38-only reference_dir with required genome.fa, genes.gtf and hg38_ref.txt (CIRCexplorer2 UCSC genePred; genome.fa.fai optional); missing bwa/bowtie2/hisat2/star indexes are auto-built
 - paired FASTQ per sample in raw/ (<sample>_1.fastq.gz / <sample>_2.fastq.gz)
-- compute: up to 8 threads / 32 GB per rule
+- compute: up to 8 threads per rule; default memory 16 GB per rule, with ciriquant and circrna_finder pinning 32 GB each
 - conda or mamba to create the pinned per-rule environments on first run
 
 ```bash
@@ -157,7 +157,7 @@ Live evidence covers the default-parameters path on the shipped synthetic fixtur
 
 - full-scale RNA-seq caller behaviour (CIRIquant statistical filters are designed for full-scale data)
 
-Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-circrna/blob/db282c346ef94c117cc6657b76edf5e164981350/README.md#test).
+Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-circrna/blob/96fedb81d411f0cdd209ccfaa99bb707cc9ffb55/README.md#test).
 
 ## Links
 

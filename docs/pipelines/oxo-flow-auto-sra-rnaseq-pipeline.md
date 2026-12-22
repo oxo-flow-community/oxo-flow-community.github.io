@@ -1,12 +1,12 @@
 ---
 title: "SRA-powered RNA-seq: .sra archives to differential expression"
-description: "SRA-powered RNA-seq: .sra archives to differential expression — a snakemake workflow in transcriptomics, 13 rules, 9 tools; run notes and fleet evidence included."
+description: "SRA-powered RNA-seq: .sra archives to differential expression — a oxo-flow workflow in transcriptomics, 13 rules, 9 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-auto-sra-rnaseq-pipeline</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>SRA-powered RNA-seq: .sra archives to differential expression</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-auto-sra-rnaseq-pipeline">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">bigwig</span><span class="ox-tag">deseq2</span><span class="ox-tag">differential-expression</span><span class="ox-tag">encode</span><span class="ox-tag">fasterq-dump</span><span class="ox-tag">fastp</span><span class="ox-tag ox-more-item">rna-seq</span><span class="ox-tag ox-more-item">sra</span><span class="ox-tag ox-more-item">star</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+3</button></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-auto-sra-rnaseq-pipeline">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">bigwig</span><span class="ox-tag">deseq2</span><span class="ox-tag">differential-expression</span><span class="ox-tag">encode</span><span class="ox-tag">fasterq-dump</span><span class="ox-tag">fastp</span><span class="ox-tag ox-more-item">rna-seq</span><span class="ox-tag ox-more-item">sra</span><span class="ox-tag ox-more-item">star</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+3</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-auto-sra-rnaseq-pipeline" data-fleet-mode="full"></div>
 <p class="ox-desc">Automated RNA-seq analysis from locally downloaded SRA archives to differential expression results: verify and symlink .sra files, fasterq-dump conversion to FASTQ, read merging across multiple SRR runs per sample, fastp trimming, STAR alignment with gene counts, BAM indexing, BPM-normalized bigWig signal tracks, a merged count matrix, and DESeq2 differential analysis with ashr shrinkage. Every tool is pinned to an exact conda version for reproducibility. Paired- and single-end samples are routed per sample via metadata (sample-group metadata + wildcard-scoped when predicates), and a second entry point (main_encode.oxoflow) covers the upstream ENCODE execution path.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -18,7 +18,7 @@ description: "SRA-powered RNA-seq: .sra archives to differential expression — 
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-auto-sra-rnaseq-pipeline" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">13</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 20 threads / 10 GB per rule (align_and_count)">up to 20 threads / 10 GB per rule (align_and_count)</span></span></div>
-<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
+<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">transcriptomics</span></div>
 <div class="ox-kv"><span class="k">Source</span><span class="v"><a href="https://github.com/xuzhougeng/auto_sra_rnaseq_pipeline">xuzhougeng/auto_sra_rnaseq_pipeline</a></span></div>
@@ -66,17 +66,17 @@ Downloads public data by accessions (network required); `--resume-failed` retrie
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.15.0 (cluster path requires no localrule/lifecycle hooks in engine 0.36; optional failure-email hook is not declared pending engine support for cluster lifecycle hooks, Traitome/oxo-flow#1599)
+**Engine.** oxo-flow >= 0.38.0 (tested with 0.38.0; CI-pinned release asset with SHA-256; single-end routing needs >= 0.15.0; the upstream failure-email hook is not declared pending engine support for cluster lifecycle hooks, Traitome/oxo-flow#1599)
 
 **Toolchain.** conda envs — pinned
 
 **Requirements.**
 
-- Reference data: STAR index dir and GTF (config index / GTF, e.g. GRCh38)
-- Pre-downloaded .sra files at <sra_data_path>/<SRR>/<SRR>.sra, one metadata TSV row per sample (GSM) with columns: Dataset GSE GSM gene method celline group group_name type platform SRR paired
+- Reference data: STAR index dir and matching GTF (config index / GTF, e.g. GRCh38), and effective_genome_size in bp for bamCoverage BPM normalization (default human GRCh38 2913022398); DGE expects Ensembl ENSG gene IDs
+- Pre-downloaded .sra files at <sra_data_path>/<SRR>/<SRR>.sra and one metadata TSV row per sample (GSM); columns: Dataset GSE GSM gene method celline group group_name type platform SRR paired; SRR joins multiple runs with srr_separator; paired must be PAIRED or SINGLE; group must contain treat and control
 - Sample list in [[sample_groups]] (cohort for PAIRED, single for SINGLE) and config db_id must match the metadata file (see README Usage)
 - ENCODE path (main_encode.oxoflow): pre-downloaded FASTQs in 00_raw_data/ and metadata with sample / R1_file_accession / R2_file_accession / runtype columns
-- Compute: up to 20 threads / 10 GB per rule (align_and_count); 8 (data_clean_pair); 10 (bamtobw); 4 (build_bam_index)
+- Compute: up to 20 threads / 10 GB per rule (align_and_count); 8 (data_clean_pair); 10 (bamtobw); 4 (build_bam_index); at most 2 concurrent STAR alignments, merges and dumps; align 24h and dump 1h time limits
 - Disk: FASTQ, BAM and bigWig intermediates — several tens of GB for a typical cohort
 
 ```bash
@@ -245,7 +245,7 @@ Live verification on the bench covered the paired default path and the single-en
 
 - main_encode.oxoflow (validate + dry-run only; live run requires pre-downloaded ENCODE FASTQs)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/blob/4a2a17516446f050a5dcdb30ee697d3f2542a047/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/blob/d58fb9059c069cdc1046a86ce917bded0b7e705f/README.md#test).
 
 ## Fidelity
 

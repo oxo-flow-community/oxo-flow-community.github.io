@@ -8,7 +8,7 @@ description: "RNA-seq: alignment, quantification and QC — a nextflow workflow 
 <h1>RNA-seq: alignment, quantification and QC</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-rnaseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">rna-seq</span><span class="ox-tag">star</span><span class="ox-tag">hisat2</span><span class="ox-tag">salmon</span><span class="ox-tag">rsem</span><span class="ox-tag">transcriptomics</span><span class="ox-tag ox-more-item">nf-core</span><span class="ox-tag ox-more-item">gene-expression</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-rnaseq" data-fleet-mode="full"></div>
-<p class="ox-desc">End-to-end bulk RNA-seq analysis for paired-end reads: fq lint and FastQC raw-read QC, TrimGalore adapter/quality trimming (including the UMI-extraction path), STAR, HISAT2 and Bowtie2-transcriptome (bowtie2_salmon) alignment with the BBSplit / SortMeRNA / Bowtie2 / Ribodetector rRNA-filtered read variants, Picard MarkDuplicates or UMI-tools / UMICollapse dedup (genome and transcriptome chains), Salmon quantification in alignment mode (STAR and Bowtie2 orig_bams, raw and UMI-prepared) and pseudo-alignment mode (Salmon or Kallisto), RSEM alignment-mode quantification with per-sample results and merged count tables, tximport-merged gene/transcript count tables with SummarizedExperiment R objects, StringTie reference-guided assembly and quantification, featureCounts gene counts with biotype tables, RSeQC / dupRadar / Qualimap QC, DESeq2 sample-level QC (PCA, sample distances, size factors) per quantification branch, strand-specific bigWig tracks, and one final MultiQC report with the nf-core/rnaseq custom content (fail_trimmed / fail_mapped tables, strandedness checks, software versions). A faithful port of the nf-core/rnaseq 3.28.0 default star_salmon path plus the star_rsem, hisat2, bowtie2_salmon, with_umi, salmon-pseudo, kallisto-pseudo and ribodetector rRNA-removal branches — same tools, same versions, same commands.</p>
+<p class="ox-desc">End-to-end bulk RNA-seq analysis for paired-end reads: FastQC/fq lint, TrimGalore trimming, STAR alignment, Picard duplicate marking, Salmon alignment-mode and pseudo-alignment quantification (Salmon/Kallisto), tximport gene/transcript tables with SummarizedExperiment objects, StringTie assembly, featureCounts, RSeQC/dupRadar/Qualimap and DESeq2 QC, strand-specific bigWig tracks, and a MultiQC report. The default path mirrors nf-core/rnaseq 3.28.0 (star_salmon), with optional branches for star_rsem, HISAT2, bowtie2_salmon, UMI deduplication, BBSplit, rRNA removal, contaminant screening and pseudo-alignment. Same tool versions and equivalent analysis steps, invoked through oxo-flow.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-rnaseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-rnaseq</code></div>
 </div>
@@ -71,18 +71,18 @@ The default config ships with `test/fixtures/` so the plan previews with no data
 
 **Engine.** oxo-flow >= 0.38.0 (validated on 0.38.0, CI-pinned)
 
-**Toolchain.** conda envs — pinned (envs/*.yaml, versions pinned to the upstream nf-core/rnaseq 3.28.0 module environments; requires conda or mamba)
+**Toolchain.** conda envs — pinned (envs/*.yaml, versions pinned to the upstream nf-core/rnaseq 3.28.0 module environments; requires conda or mamba; oxo-flow auto-creates content-addressed envs on first use)
 
 **Requirements.**
 
 - paired-end FASTQ reads: reads_dir/<sample>_R1.fastq.gz + _R2.fastq.gz, cohort declared in [[sample_groups]]
-- reference genome FASTA (uncompressed)
-- gene annotation GTF
+- reference genome FASTA (plain or .gz)
+- gene annotation GTF (plain or .gz)
 - transcriptome FASTA (Salmon alignment-mode quant + the bowtie2/salmon/kallisto index builders); empty config key = derived from fasta + gtf by prepare_genome::transcript_fasta (RSEM)
 - 12-column gene BED (RSeQC input); empty config key = derived from the GTF by prepare_genome::gene_bed (ea-utils gtf2bed)
 - UCSC chrom.sizes file; empty config key = derived from the fasta by prepare_genome::chrom_sizes (samtools faidx)
 - branch indexes (STAR / HISAT2 / RSEM / Salmon / Bowtie2 / Kallisto) are auto-built by when-gated builder rules from the configured reference artifacts (STAR from processed genome.fa + gtf.processed.gtf, including additional_fasta transgenes) when the config key is empty; alternatively set config.star_index / hisat2_index / rsem_index / salmon_index / bowtie2_index / kallisto_index to your own index directories
-- compute: up to 12 CPUs / 200 GB per rule (UMI dedup); STAR align 12 CPUs / 72 GB; most rules run on 6 CPUs / 36 GB or 1 CPU / 6 GB
+- compute: STAR align 12 CPUs / 72 GB on the default path; UMI UMICollapse dedup and the HISAT2 index builder request 12 CPUs / 200 GB; most rules run on 6 CPUs / 36 GB or 1 CPU / 6 GB
 - conda or mamba to create the pinned per-rule environments (envs/)
 
 ```bash
@@ -480,7 +480,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-rnaseq.svg?v=f462a4c466" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-rnaseq.svg?v=f462a4c466" alt="oxo-flow-rnaseq pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-rnaseq — End-to-end bulk RNA-seq analysis for paired-end reads: fq lint and FastQC raw-read QC, TrimGalore adapter/quality trimming (including the UMI-extraction path), STAR, HISAT2 and Bowtie2-transcriptome (bowtie2_salmon) alignment with the BBSplit / SortMeRNA / Bowtie2 / Ribodetector rRNA-filtered read variants, Picard MarkDuplicates or UMI-tools / UMICollapse dedup (genome and transcriptome chains), Salmon quantification in alignment mode (STAR and Bowtie2 orig_bams, raw and UMI-prepared) and pseudo-alignment mode (Salmon or Kallisto), RSEM alignment-mode quantification with per-sample results and merged count tables, tximport-merged gene/transcript count tables with SummarizedExperiment R objects, StringTie reference-guided assembly and quantification, featureCounts gene counts with biotype tables, RSeQC / dupRadar / Qualimap QC, DESeq2 sample-level QC (PCA, sample distances, size factors) per quantification branch, strand-specific bigWig tracks, and one final MultiQC report with the nf-core/rnaseq custom content (fail_trimmed / fail_mapped tables, strandedness checks, software versions).</p>
+<p class="ox-dag-caption">figure · oxo-flow-rnaseq — End-to-end bulk RNA-seq analysis for paired-end reads: FastQC/fq lint, TrimGalore trimming, STAR alignment, Picard duplicate marking, Salmon alignment-mode and pseudo-alignment quantification (Salmon/Kallisto), tximport gene/transcript tables with SummarizedExperiment objects, StringTie assembly, featureCounts, RSeQC/dupRadar/Qualimap and DESeq2 QC, strand-specific bigWig tracks, and a MultiQC report.</p>
 
 </div>
 </details>
@@ -676,10 +676,10 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **Excluded**
 
-- auto strandedness inference without a [workflow] metadata_file column (no Salmon --libType A inference run; auto/empty cells fall back to config.strandedness, unresolved auto/empty uses the unstranded else-branch, and the MultiQC strand check compares each sample's resolved effective value, see README fidelity row 1)
-- umi_discard_read 1/2 (upstream UMITOOLS_EXTRACT read-discard option that drops R1 or R2 after UMI extraction; this paired-end port fails closed for non-zero values instead of dropping a mate, see README fidelity row 15)
-- --use_gpu_ribodetector flag (the port always runs ribodetector_cpu, see README fidelity row 29)
-- contaminant_screening_input = unmapped (upstream STAR Unmapped.out reads; the port reads post-trim reads via contaminant_screening_input = trimmed and fails closed on other values, see README fidelity row 30)
+- auto strandedness inference without a [workflow] metadata_file column (no Salmon --libType A inference run; auto/empty cells fall back to config.strandedness, and an unresolved auto/empty value uses the unstranded else-branch; the MultiQC strand check compares each sample's resolved effective value)
+- umi_discard_read 1/2 (upstream UMITOOLS_EXTRACT read-discard option that drops R1 or R2 after UMI extraction; this paired-end port fails closed for non-zero values instead of dropping a mate)
+- --use_gpu_ribodetector flag (the port always runs ribodetector_cpu)
+- contaminant_screening_input = unmapped (upstream STAR Unmapped.out reads; the port reads post-trim reads via contaminant_screening_input = trimmed and fails closed on other values)
 
 ## Live-test profile
 
@@ -695,7 +695,7 @@ The live bench profile supplies a pre-built STAR index through the star_index co
 - gated branches off by default: UMI, pseudo-alignment (salmon/kallisto), RSEM/HISAT2/bowtie2_salmon, rRNA-removal variants, contaminant screening
 - current 3.28.0 surface live re-verification (historical live runs predate the re-port)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/bae5af820e42fa4269f9d782ac57f4b6cc2c245a/README.md#running-on-your-own-data).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/9fbb39098ef0e19e6f31244385824da524d9e6cf/README.md#running-on-your-own-data).
 
 ## Fidelity
 

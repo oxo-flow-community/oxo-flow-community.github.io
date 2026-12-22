@@ -1,14 +1,14 @@
 ---
-title: "Amplicon sequencing (16S/ITS): DADA2 denoising, taxonomy assignment, QIIME2 diversity/ANCOM, PICRUSt, SBDI export, phyloseq/TSE objects and QC"
-description: "Amplicon sequencing (16S/ITS): DADA2 denoising, taxonomy assignment, QIIME2 diversity/ANCOM, PICRUSt, SBDI export, phyloseq/TSE objects and QC — a nextflow workflow in amplicon, 100 rules, 27 tools; run notes and fleet evidence included."
+title: "Amplicon sequencing (16S/ITS): DADA2, taxonomy and QIIME2"
+description: "Amplicon sequencing (16S/ITS): DADA2, taxonomy and QIIME2 — a nextflow workflow in amplicon, 100 rules, 27 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-ampliseq</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
-<h1>Amplicon sequencing (16S/ITS): DADA2 denoising, taxonomy assignment, QIIME2 diversity/ANCOM, PICRUSt, SBDI export, phyloseq/TSE objects and QC</h1>
+<h1>Amplicon sequencing (16S/ITS): DADA2, taxonomy and QIIME2</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-ampliseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">amplicon</span><span class="ox-tag">16s</span><span class="ox-tag">its</span><span class="ox-tag">dada2</span><span class="ox-tag">qiime2</span><span class="ox-tag">picrust</span><span class="ox-tag ox-more-item">sbdi</span><span class="ox-tag ox-more-item">phyloseq</span><span class="ox-tag ox-more-item">nf-core</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+3</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-ampliseq" data-fleet-mode="full"></div>
-<p class="ox-desc">Amplicon sequencing analysis (16S/ITS) that takes raw paired-end reads through FastQC quality control, cutadapt primer trimming (incl. the illumina_pe_readthrough (upstream 3.0.0 rename of illumina_pe_its) read-through pass), DADA2 denoising (quality profiles, filterAndTrim, learnErrors, denoise, chimera removal, read tracking, optional multi-run merge), taxonomy assignment against the SBDI-GTDB reference (or the ITS-cut length-filtered branch) plus alternative classification chains (phylogenetic placement of the PPLACE tree pair, Kraken2, SINTAX and VSEARCH LCA — each feeding the QIIME2 taxonomy slot, phyloseq/TreeSummarizedExperiment objects and the summary report), multi-region OTU picking via the SIDLE workflow over a custom full-length reference (per-region trim/extract/align + database/count/taxonomy/fragment reconstruction and optional SEPP tree insertion, replacing the DADA2 table and QIIME2 taxonomy/tree downstream), a QIIME2 taxa barplot over sample metadata, optional QIIME2 downstream analyses (phylogenetic tree — replaced by the grafted placement tree on the PPLACE branch —, alpha/beta diversity, abundance table exports, ANCOM/ANCOM-BC/ANCOM-BC2, classifier training/prediction), optional PICRUSt2 functional predictions, an overall summary table and a MultiQC report. Optional post-analysis branches cover the SBDI Sweden biodiversity submission export (event/dna/emof/asv-table/annotation tables), phyloseq and TreeSummarizedExperiment R objects per classification tool, and an Rmd-based HTML summary report (results/summary_report/summary_report.html) that aggregates QC plots, DADA2 stats, taxonomy references and the optional branch artifacts into one self-contained document.</p>
+<p class="ox-desc">Amplicon sequencing analysis (16S/ITS) from raw paired-end reads: FastQC, cutadapt primer trimming and summary, DADA2 quality profiling, automatic truncation, filterAndTrim, error learning, denoising, paired-end merging, chimera removal, read tracking and optional multi-run merge, taxonomy assignment against the SBDI-GTDB reference (assignTaxonomy + addSpecies) or ITS-extracted ASVs, an overall read-tracking summary and MultiQC. Optional branches cover QIIME2 import/barplot/diversity/ANCOM/classifier (gated by run_qiime2, off by default), alternative taxonomy chains (PPLACE, Kraken2, SINTAX, VSEARCH LCA), SIDLE multi-region OTU picking, PICRUSt2, SBDI export, phyloseq/TreeSummarizedExperiment objects and an HTML summary report. Same tool versions and equivalent analysis steps, invoked through oxo-flow.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-ampliseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-ampliseq</code></div>
 </div>
@@ -69,17 +69,18 @@ Default config runs the DADA2 path (denoising, taxonomy against the auto-downloa
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.36.1
+**Engine.** oxo-flow >= 0.36.1 (tested with the upstream v0.36.1 release build, tag commit 31233c53; CI pins the x86_64 Linux v0.36.1 release tarball, SHA-256 bd5bd067a211aea105c5c8ddb33ab4e17fa243f7a1b9669b13aed504775b158f); conda or mamba required; no container runtime required
 
-**Toolchain.** conda environments (envs/*.yaml); system-backend curl for download_taxonomy_db
+**Toolchain.** pinned conda environments (envs/*.yaml) for every rule except the system-backend download_taxonomy_db (host curl/gzip); oxo-flow auto-creates content-addressed envs (<stem>-<hash8>) on first use; QIIME2 uses the large envs/qiime2.yaml environment; no Docker/Singularity required
 
 **Requirements.**
 
-- raw paired-end FASTQ reads per sample (raw/<sample>_R1.fastq.gz / _R2.fastq.gz) plus a sample groups file (default test/fixtures/groups.tsv)
-- sample metadata TSV for the QIIME2 analyses (config metadata_file, default test/fixtures/metadata.tsv); the SBDI-GTDB taxonomy reference database is downloaded automatically
-- compute: up to 10 CPUs / 20 GB per rule (dada2_denoising with 48h limit, dada2_taxonomy/dada2_taxonomy_its/qiime2_preptax/qiime2_classify with 24h limits); the QIIME2 rules need the large conda qiime2 amplicon environment (multi-hundred-package env built from the QIIME2 channel), picrust needs 10 CPUs / 50 GB
-- host: conda/mamba (no Docker or Singularity runtime needed; every rule except the system-backend download_taxonomy_db uses envs/*.yaml, and download_taxonomy_db uses host curl), curl and gzip for the taxonomy-database download rule, and network access to figshare / data.qiime2.org
-- optional: disk for intermediates/ and results/ plus the auto-downloaded SBDI-GTDB reference database and SILVA classifier inputs
+- input: paired-end reads at <raw_dir>/<sample>_R1.fastq.gz and <raw_dir>/<sample>_R2.fastq.gz; sample cohort in a groups TSV (name<TAB>samples, comma-separated sample IDs) via [workflow] sample_groups_file or --samples @groups.tsv; fixture samples S1,S2
+- metadata: sample metadata TSV (config metadata_file) with a sample column matching sample IDs plus grouping columns for QIIME2/phyloseq; fixture default test/fixtures/metadata.tsv
+- taxonomy reference: SBDI-GTDB R11-RS232-1 only, downloaded from figshare by download_taxonomy_db; output names and format script are fixed to that reference; host curl/gzip and figshare network access required
+- compute: up to 10 CPUs / 20 GB per rule for DADA2 and QIIME2 rules; picrust 10 CPUs / 50 GB; SIDLE reconstruction up to 16 GB
+- network/disk: figshare access for the default taxonomy download; QIIME2 URL-channel access to build envs/qiime2.yaml; disk for intermediates/, results/, downloaded reference and conda environments; no Docker/Singularity required
+- QIIME2: gated by run_qiime2=true (default false); large multi-hundred-package conda env (QIIME2 2026.1 amplicon channel), auto-created as qiime2-<hash8> on first use or prebuilt with conda env create -n qiime2-<hash8> -f envs/qiime2.yaml
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -464,7 +465,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-ampliseq.svg?v=96c80ad65a" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-ampliseq.svg?v=96c80ad65a" alt="oxo-flow-ampliseq pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-ampliseq — Amplicon sequencing analysis (16S/ITS) that takes raw paired-end reads through FastQC quality control, cutadapt primer trimming (incl.</p>
+<p class="ox-dag-caption">figure · oxo-flow-ampliseq — Amplicon sequencing analysis (16S/ITS) from raw paired-end reads: FastQC, cutadapt primer trimming and summary, DADA2 quality profiling, automatic truncation, filterAndTrim, error learning, denoising, paired-end merging, chimera removal, read tracking and optional multi-run merge, taxonomy assignment against the SBDI-GTDB reference (assignTaxonomy + addSpecies) or ITS-extracted ASVs, an overall read-tracking summary and MultiQC.</p>
 
 </div>
 </details>
@@ -607,7 +608,7 @@ The offline bench profile gates off the taxonomy and QIIME2 layers; the live run
 - dada2_taxonomy and dada2_taxonomy_its (assignTaxonomy + addSpecies, including chunked taxonomy)
 - all QIIME2 rules (qiime2_inasv, qiime2_intax, qiime2_barplot, ...)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-ampliseq/blob/2563f71bfc112ae6fbfe242c58c854e6b1ec9b6a/README.md#live-test-scope-and-offline-profile).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-ampliseq/blob/d27b262aef6f4f9549f1dc14f0c12add7be7c4d5/README.md#live-test-scope-and-offline-profile).
 
 ## Fidelity
 

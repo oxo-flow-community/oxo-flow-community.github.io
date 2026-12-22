@@ -1,14 +1,14 @@
 ---
 title: "Unsupervised analysis of omics matrices: PCA, UMAP, clustering and validation"
-description: "Unsupervised analysis of omics matrices: PCA, UMAP, clustering and validation — a snakemake workflow in other, 61 rules, 34 tools; run notes and fleet evidence included."
+description: "Unsupervised analysis of omics matrices: PCA, UMAP, clustering and validation — a oxo-flow workflow in other, 61 rules, 34 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-unsupervised</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Unsupervised analysis of omics matrices: PCA, UMAP, clustering and validation</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-unsupervised" data-rating-coverage="default-path">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">unsupervised-learning</span><span class="ox-tag">pca</span><span class="ox-tag">umap</span><span class="ox-tag">densmap</span><span class="ox-tag">leiden</span><span class="ox-tag">clustering</span><span class="ox-tag ox-more-item">cluster-validation</span><span class="ox-tag ox-more-item">heatmap</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+3</button></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-unsupervised" data-rating-coverage="default-path">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">unsupervised-learning</span><span class="ox-tag">pca</span><span class="ox-tag">umap</span><span class="ox-tag">densmap</span><span class="ox-tag">leiden</span><span class="ox-tag">clustering</span><span class="ox-tag ox-more-item">cluster-validation</span><span class="ox-tag ox-more-item">heatmap</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+3</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-unsupervised" data-fleet-mode="full"></div>
-<p class="ox-desc">Unsupervised analysis of omics matrices: PCA, UMAP and densMAP embeddings (2D/3D), distance matrices, hierarchical clustering heatmaps, Leiden clustering across partition types and resolutions, clustree analysis, external and internal cluster validation with TOPSIS ranking, static and interactive visualizations, per-feature dimred scatter plots (when-gated), and resolved-environment snapshots. A verified port of the default-parameter path of epigen/unsupervised_analysis v4.0.2 (Snakemake); all 61 rules and tool versions are pinned to the upstream release.</p>
+<p class="ox-desc">Unsupervised analysis of omics matrices: PCA, UMAP and densMAP embeddings (2D/3D), distance matrices, hierarchical clustering heatmaps, Leiden clustering across partition types and resolutions, clustree analysis, external and internal cluster validation with TOPSIS ranking, static and interactive visualizations, per-feature dimred scatter plots (when-gated), and resolved-environment snapshots. A port of the default-parameter path of epigen/unsupervised_analysis v4.0.2 (Snakemake); all 61 rules and tool versions are pinned to the upstream release.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-unsupervised" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-unsupervised</code></div>
 </div>
@@ -18,7 +18,7 @@ description: "Unsupervised analysis of omics matrices: PCA, UMAP, clustering and
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-unsupervised" data-rating-style="text" data-rating-coverage="default-path">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">61</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 2 CPUs / 32 GB per rule">up to 2 CPUs / 32 GB per rule</span></span></div>
-<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
+<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">other</span></div>
 <div class="ox-kv"><span class="k">Source</span><span class="v"><a href="https://github.com/epigen/unsupervised_analysis">epigen/unsupervised_analysis</a></span></div>
@@ -67,13 +67,13 @@ Real sklearn `digits` data is committed under `test/fixtures/` — fully runnabl
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.12.0 (the report = caption annotations on 28 rules require >= 0.17.0 — the rule-captions report section; older engines ignore the key)
+**Engine.** oxo-flow >= 0.36.1 (tested with 0.36.1; CI-pinned release asset with SHA-256; the report = caption annotations on 28 rules need >= 0.17.0 — the rule-captions report section)
 
 **Toolchain.** conda envs — exact linux-64 closures pinned in envs/*.yaml (7 environments under envs/; upstream-provenance .linux-64.pin.txt files bundled), created by conda/mamba
 
 **Requirements.**
 
-- per-sample omics matrix CSV and required labels/metadata CSV ({config.data_dir}/{sample}_data.csv / _labels.csv), listed in [[sample_groups]] (the upstream-style config/annotation.csv holds the default fixture paths and is copied by annot_export as provenance); no reference genomes or index files needed (default fixtures: sklearn digits, 1797 samples x 64 features)
+- per-sample omics matrix CSV and required labels/metadata CSV ({config.data_dir}/{sample}_data.csv / _labels.csv), listed in [[sample_groups]] (matrix first column = row IDs: observation IDs when samples_by_features=1, feature IDs when samples_by_features=0; samples_by_features=1 means rows are samples x feature columns, 0 means rows are features x sample columns and the matrix is transposed on read so observation IDs are the column headers; label row IDs must match the observation IDs and include every metadata_of_interest column; the upstream-style config/annotation.csv holds the default fixture paths and is copied by annot_export as provenance but does not drive the rule graph); no reference genomes or index files needed (default fixtures: sklearn digits, 1797 samples x 64 features)
 - compute: up to 2 CPUs / 32 GB RAM per rule (defaults threads=2, mem_mb=32000; 7 plotting rules use 8 GB)
 - conda or mamba installed to build the 7 pinned environments on first run
 
@@ -393,7 +393,7 @@ Live evidence covers the default-parameters path (61 ported rules) on the bundle
 
 - plot_dimred_features_{pca,umap} (when-gated off by default; enable config.plot_dimred_features and supply features_to_plot)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-unsupervised/blob/8992cf357db94e12d8d58a82825e72204131b1ab/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-unsupervised/blob/fc236b350f1510b66194236fbd5866d7ca909b8c/README.md#test).
 
 ## Fidelity
 

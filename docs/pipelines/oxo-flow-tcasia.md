@@ -1,14 +1,14 @@
 ---
 title: Paired-end RNA-seq alignment and four-caller alternative-splicing analysis
-description: Paired-end RNA-seq alignment and four-caller alternative-splicing analysis — a snakemake workflow in transcriptomics, 17 rules, 11 tools; run notes and fleet evidence included.
+description: Paired-end RNA-seq alignment and four-caller alternative-splicing analysis — a oxo-flow workflow in transcriptomics, 17 rules, 11 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-tcasia</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>Paired-end RNA-seq alignment and four-caller alternative-splicing analysis</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-tcasia" data-rating-coverage="full-line">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">alternative-splicing</span><span class="ox-tag">rna-seq</span><span class="ox-tag">rmats</span><span class="ox-tag">majiq</span><span class="ox-tag">suppa2</span><span class="ox-tag">spladder</span><span class="ox-tag ox-more-item">star</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-tcasia" data-rating-coverage="full-line">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">alternative-splicing</span><span class="ox-tag">rna-seq</span><span class="ox-tag">rmats</span><span class="ox-tag">majiq</span><span class="ox-tag">suppa2</span><span class="ox-tag">spladder</span><span class="ox-tag ox-more-item">star</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+2</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-tcasia" data-fleet-mode="full"></div>
-<p class="ox-desc">Paired-end RNA-seq from FASTQ to per-sample alternative-splicing calls: reads are trimmed with fastp, aligned with two-pass STAR and counted per gene with featureCounts; each sample&#x27;s splicing is then quantified independently with four callers — rMATS, MAJIQ (with Voila export), SUPPA2 (via Salmon transcript quantification) and SplAdder. The alignment and AS-calling stages are one chained DAG (run one stage with -t alignment / -t as_calling). G4 audit hardening (2026-12-20): runtime envs are exact conda/pip closures (envs/*.lock.yml with closure-manifest.json exact audit and optional live --solve); star_align and the star_index_dir builder declare 40G memory; the auto-built STAR index passes --sjdbOverhang (read_len - 1) and FASTA-scaled --genomeSAindexNbases, validates both in genomeParameters.txt, and STAR/rMATS/MAJIQ reject leading-zero/octal and invalid read_len values fail-closed.</p>
+<p class="ox-desc">Paired-end RNA-seq from FASTQ to per-sample alternative-splicing calls: reads are trimmed with fastp, aligned with two-pass STAR and counted per gene with featureCounts; each sample&#x27;s splicing is then quantified independently with four callers — rMATS, MAJIQ (with Voila export, gated on run_majiq; enabling it requires an academic license file for the MAJIQ tools), SUPPA2 (via Salmon transcript quantification) and SplAdder. The alignment and AS-calling stages are one chained DAG (run one stage with -t alignment / -t as_calling). Runtime environments are exact conda/pip closures (envs/*.lock.yml with closure-manifest.json); star_align and the star_index_dir builder declare 40G memory; the auto-built STAR index passes --sjdbOverhang (read_len - 1) and FASTA-scaled --genomeSAindexNbases, validates both in genomeParameters.txt, and STAR/rMATS/MAJIQ reject leading-zero/octal and invalid read_len values fail-closed.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-tcasia" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-tcasia</code></div>
 </div>
@@ -18,7 +18,7 @@ description: Paired-end RNA-seq alignment and four-caller alternative-splicing a
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-tcasia" data-rating-style="text" data-rating-coverage="full-line">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">17</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 10 threads per rule (STAR / rMATS)">up to 10 threads per rule (STAR / rMATS)</span></span></div>
-<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
+<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">transcriptomics</span></div>
 <div class="ox-kv"><span class="k">Source</span><span class="v"><a href="https://github.com/OncoHarmony-Network/TCASIA_pipeline">OncoHarmony-Network/TCASIA_pipeline</a></span></div>
@@ -66,9 +66,9 @@ Needs raw FASTQs and reference data — see Requirements.
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.14.0 (CI validated on v0.36.1)
+**Engine.** oxo-flow >= 0.14.0 (CI pins the v0.36.1 release asset and verifies its SHA-256; test/run.sh defaults OXO=oxo-flow and does not enforce an engine version; {effective_threads}/{effective_memory_mb} placeholders and [references.environment] require >= 0.14.0)
 
-**Toolchain.** conda envs — exact lockfiles (envs/*.lock.yml) with locked versions (fastp 0.23.4, STAR 2.7.7a, samtools 1.13/1.15.1, subread 2.0.1, salmon 1.10.3, suppa 2.3, perl 5.32.1, rMATS 4.3.0, MAJIQ 2.5, SplAdder 3.1.1; conda-forge + bioconda; exact pip closures and commit-pinned MAJIQ/SplAdder git sources; envs/upstream/*.yaml direct-pin sources + envs/closure-manifest.json exact audit)
+**Toolchain.** conda envs — exact lockfiles (envs/*.lock.yml) with locked versions (fastp 0.23.4, STAR 2.7.7a, samtools 1.13/1.15.1, subread 2.0.1, salmon 1.10.3, suppa 2.3, perl 5.32.1, rMATS 4.3.0, MAJIQ 2.5, SplAdder 3.1.1; conda-forge + bioconda; exact pip closures and commit-pinned MAJIQ/SplAdder git sources; envs/upstream/*.yaml direct-pin sources + envs/closure-manifest.json)
 
 **Requirements.**
 
@@ -286,7 +286,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-tcasia.svg?v=4e3835de04" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-tcasia.svg?v=4e3835de04" alt="oxo-flow-tcasia pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-tcasia — Paired-end RNA-seq from FASTQ to per-sample alternative-splicing calls: reads are trimmed with fastp, aligned with two-pass STAR and counted per gene with featureCounts; each sample&#x27;s splicing is then quantified independently with four callers — rMATS, MAJIQ (with Voila export), SUPPA2 (via Salmon transcript quantification) and SplAdder.</p>
+<p class="ox-dag-caption">figure · oxo-flow-tcasia — Paired-end RNA-seq from FASTQ to per-sample alternative-splicing calls: reads are trimmed with fastp, aligned with two-pass STAR and counted per gene with featureCounts; each sample&#x27;s splicing is then quantified independently with four callers — rMATS, MAJIQ (with Voila export, gated on run_majiq; enabling it requires an academic license file for the MAJIQ tools), SUPPA2 (via Salmon transcript quantification) and SplAdder.</p>
 
 </div>
 </details>
@@ -337,7 +337,7 @@ The live run uses the shipped 75 bp synthetic fixture kit with the fixture read-
 - upstream PE150 read length (read_len=150 default)
 - real GRCh38 + GENCODE v34 reference kit beyond the shipped fixture paths
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-tcasia/blob/bf67f558bc90d1b1727c8c387c0e897ce677be4a/README.md#3-requirements).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-tcasia/blob/5defddf308e111e175f5fda0080caf243f63e6a5/README.md#3-requirements).
 
 ## Fidelity
 

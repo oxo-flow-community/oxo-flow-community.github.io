@@ -1,12 +1,12 @@
 ---
 title: ERV / transposable-element quantification with four tools on one annotation
-description: ERV / transposable-element quantification with four tools on one annotation — a snakemake workflow in transcriptomics, 22 rules, 10 tools; run notes and fleet evidence included.
+description: ERV / transposable-element quantification with four tools on one annotation — a oxo-flow workflow in transcriptomics, 22 rules, 10 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-erv</span></div>
 <div class="ox-detail-cols">
 <div class="ox-detail-main">
 <h1>ERV / transposable-element quantification with four tools on one annotation</h1>
-<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-erv">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">erv</span><span class="ox-tag">transposable-elements</span><span class="ox-tag">rna-seq</span><span class="ox-tag">ervmap</span><span class="ox-tag">telescope</span><span class="ox-tag">squire</span><span class="ox-tag ox-more-item">tetranscripts</span><span class="ox-tag ox-more-item">star</span><span class="ox-tag ox-more-item">featurecounts</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
+<div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-erv">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span><span class=ox-tag-sep></span><span class="ox-tag">erv</span><span class="ox-tag">transposable-elements</span><span class="ox-tag">rna-seq</span><span class="ox-tag">ervmap</span><span class="ox-tag">telescope</span><span class="ox-tag">squire</span><span class="ox-tag ox-more-item">tetranscripts</span><span class="ox-tag ox-more-item">star</span><span class="ox-tag ox-more-item">featurecounts</span><span class="ox-tag ox-more-item">snakemake</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-erv" data-fleet-mode="full"></div>
 <p class="ox-desc">RNA-seq from FASTQ to a comparable ERV expression table. fastp trims the reads; STAR aligns the trimmed reads; four published tools then quantify endogenous retroviruses on one RepeatMasker-derived annotation, all from the same trimmed read set (ERVmap at provirus level from the official 3,220-provirus BED with its own strict-unique STAR alignment + bedtools coverage, Telescope and TEtranscripts at locus level on the shared coordinate-sorted STAR BAM, SQuIRE at locus and subfamily level on the same BAM). The ERV definition passes the four certain RepeatMasker ERV families plus the uncertain ERV1?/ERVL? families, reproducing the source dictionary&#x27;s 693,078 primary-assembly loci / 550 subfamilies; featureCounts gives gene counts from the same BAM; the aggregation layer writes a unified long table, per-sample QC and per-subfamily cross-tool evidence from the explicit config.aggregate_samples manifest (stale per-sample tables from removed samples/cohorts are deleted and excluded). Sample groups (cohorts) are a first-class directory level, and ERVmap is computed here instead of imported, with guards for the BED chromosome-name and contig-order pitfalls; locus GTF/exon/map rows follow the FASTA index contig order. The SQuIRE clean_folder and fetch names are fixed to hg38; paired- and single-end layouts are both supported.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
@@ -18,7 +18,7 @@ description: ERV / transposable-element quantification with four tools on one an
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-erv" data-rating-style="text">Fleet evidence</span></span></div>
 <div class="ox-kv"><span class="k">Rules</span><span class="v">22</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v">—</span></div>
-<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span></span></div>
+<div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--native"><span class="dot" aria-hidden="true"></span>oxo-flow native</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
 <div class="ox-kv"><span class="k">Domain</span><span class="v">transcriptomics</span></div>
 <div class="ox-kv"><span class="k">Source</span><span class="v"><a href="https://github.com/SunPast/ERV-pipeline">SunPast/ERV-pipeline</a></span></div>
@@ -52,15 +52,15 @@ Rated ◆ — CI proves `validate` + `dry-run` green with the released engine, b
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.13.1
+**Engine.** oxo-flow >= 0.13.1 (tested with 0.36.1; CI-pinned release asset with SHA-256; compat.yml tests the latest release; main.oxoflow declares min_version 0.13.1)
 
 **Toolchain.** conda envs — exact version pins (fastp 0.23.4, STAR 2.7.7a, samtools 1.15.1, samtools 1.18 for Telescope, subread 2.0.1, bedtools 2.31.1, telescope 1.0.3, numpy 1.23.5, tetranscripts 2.2.3, python 3.10.8; SQuIRE 0.9.9.92 at commit 885bf4d39cdb98c13036a9019bad12c52f4fd790 with python 2.7.15, bedtools 2.25.0, samtools 1.15.1, stringtie 1.3.3b, pyfaidx 0.5.9.5, six 1.16.0, pip 20.0.2, plus the complete urllib3[secure] pip closure: urllib3 1.25.8, certifi 2019.9.11, cryptography 2.8, cffi 1.14.0, pycparser 2.19, enum34 1.1.10, idna 2.9, ipaddress 1.0.18, pyOpenSSL 19.1.0, PySocks 1.7.1; conda-forge + bioconda)
 
 **Requirements.**
 
-- GRCh38/hg38 genome FASTA, GENCODE GTF, UCSC hg38_rmsk.txt and the official ERVmap BED with a chr prefix (3,220 proviruses)
-- reads at reads_dir/<sample>_1.fastq.gz (+ _2.fastq.gz for layout = "pe") for every sample in [[sample_groups]]
-- compute: up to 10 threads per rule (STAR), 32 GB for STAR
+- GRCh38/hg38 genome FASTA, GENCODE GTF, UCSC hg38_rmsk.txt and the official ERVmap BED with a chr prefix (3,220 proviruses); the auto-built star_index_dir [[references]] builder follows [config] (source genome_fa, --sjdbGTFfile gene_gtf, output star_index_dir/genomeParameters.txt, parameters star_sjdb_overhang, star_genome_sa_index_nbases and star_build_threads; defaults 99/6/8 are fixture-sized), so for real hg38 set star_sjdb_overhang = read length - 1 (e.g. 149), star_genome_sa_index_nbases = 14 and a larger star_build_threads, or pre-build a STAR 2.7.7a index containing genomeParameters.txt at star_index_dir (the builder is then skipped, also under --rerun)
+- reads at reads_dir/<sample>_1.fastq.gz (+ _2.fastq.gz for layout = "pe") for every sample in [[sample_groups]]; aggregate_samples (comma-separated GROUP/SAMPLE list) must stay in sync with [[sample_groups]]; squire_read_length must match the reads (default 100 matches the 100 bp fixtures; upstream source default 36)
+- compute: up to 10 threads per rule (STAR), 32 GB for STAR and ERVmap STAR; STAR reference builder 8 threads / 16 GB (see README scheduler resources)
 - conda or mamba at runtime to create the exact-pinned envs/*.yaml environments
 
 ```bash
@@ -335,7 +335,7 @@ A full default-config paired-end live run on 2026-12-15 (engine 0.35.1, bench-sl
 - hg38-scale resources (synthetic fixture only; QC flags are LOW_COUNTS)
 - current surface re-verification after the fixture read-length change (the 2026-12-15 run predates it)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/caef5fd4ab93f16cf794b0c951b63430f93f46b0/README.md#verification).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/2e1aa274c72998b381b0500fcb2deeae02b0b9fb/README.md#verification).
 
 ## Fidelity
 
