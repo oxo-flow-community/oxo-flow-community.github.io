@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import io
 import json
+import pathlib
 import shutil
 import urllib.error
 from pathlib import Path
@@ -118,6 +119,64 @@ def test_dispatch_watch_generic_exception_hides_message(
     assert rc == 1
     assert "TimeoutError" in out
     assert "secret-token-value" not in out
+
+
+def test_dispatch_watch_redacts_http_body_before_truncation(
+        tmp_path, monkeypatch, capsys):
+    mod = _module()
+    home = tmp_path / "bench"
+    (home / "etc").mkdir(parents=True)
+    token = "a" * 250
+    (home / "etc" / "actions-token").write_text(token + "\n")
+
+    def fake_urlopen(req, timeout=0):
+        body = ("x" * 50 + token + "y" * 300).encode()
+        raise urllib.error.HTTPError(
+            req.full_url, 403, "Forbidden", {}, io.BytesIO(body))
+
+    monkeypatch.setattr(mod.urllib.request, "urlopen", fake_urlopen)
+    rc = mod.main(["--bench-home", str(home), "--repo", "o/r"])
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "status=403" in out
+    assert token not in out
+    assert "[redacted]" in out
+
+
+def test_dispatch_watch_handles_non_utf8_empty_and_unreadable_tokens(
+        tmp_path, monkeypatch, capsys):
+    mod = _module()
+    home = tmp_path / "bench"
+    etc = home / "etc"
+    etc.mkdir(parents=True)
+    token_file = etc / "actions-token"
+    token_file.write_bytes(b"\xff\xfeSECRET\n")
+    rc = mod.main(["--bench-home", str(home), "--repo", "o/r"])
+    out = capsys.readouterr().out
+    assert rc == 1 and "not valid UTF-8" in out
+    assert "SECRET" not in out
+
+    token_file.write_text("")
+    rc = mod.main(["--bench-home", str(home), "--repo", "o/r"])
+    out = capsys.readouterr().out
+    assert rc == 0 and "empty token file actions-token" in out
+
+    token_file.write_text("TOKEN-CONTENT\n")
+    monkeypatch.setattr(
+        pathlib.Path, "read_bytes",
+        lambda _self: (_ for _ in ()).throw(PermissionError("denied")))
+    rc = mod.main(["--bench-home", str(home), "--repo", "o/r"])
+    out = capsys.readouterr().out
+    assert rc == 1 and "PermissionError" in out
+    assert "TOKEN-CONTENT" not in out
+
+
+def test_redact_known_credential_patterns_without_exact_token():
+    mod = _module()
+    assert mod._redact("ghp_abc123DEF", "other") == "[redacted]"
+    assert mod._redact("github_pat_abc_123", "other") == "[redacted]"
+    assert mod._redact("prefix secret suffix", "secret") == \
+        "prefix [redacted] suffix"
 
 
 def test_dispatch_watch_skips_without_token(tmp_path, capsys):

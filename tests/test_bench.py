@@ -161,3 +161,18 @@ def test_running_started_at_parses_real_and_legacy_formats(tmp_path):
         assert tests[name]["verdict"] == "running"
         assert tests[name]["started_at"] == expected, name
     assert "started_at" not in tests["notime"]
+
+
+def test_rule_stdout_containing_run_start_not_treated_as_new_run(tmp_path):
+    runs = tmp_path / "runs"
+    (runs / "repos" / "r").mkdir(parents=True)
+    (runs / "logs").mkdir()
+    (runs / "logs" / "r.log").write_text(
+        "=== 2026-12-22T18:25:02+08:00 run start: main ===\n"
+        "pre-run start check passed\n"
+        "=== 2026-12-22T18:30:00+08:00 run end: exit=0 ===\n")
+    tests = collect_tests(runs, parked=set())
+    assert tests["r"]["verdict"] == "pass"
+    assert tests["r"]["at"] == "2026-12-22T18:30:00+08:00"
+    running = collect_tests(runs, parked=set(), running={"r"})
+    assert running["r"]["verdict"] == "pass"

@@ -65,11 +65,11 @@ def dispatch(*, repo: str, workflow: str, ref: str, token: str,
             return response.status, ""
     except urllib.error.HTTPError as exc:
         try:
-            detail = exc.read().decode("utf-8", "replace")[:200]
+            raw = exc.read(65536).decode("utf-8", "replace")
         except Exception:
-            detail = ""
-        detail = _redact(detail, token)
-        return exc.code, detail.replace("\n", " ").strip()
+            raw = ""
+        detail = _redact(raw, token).replace("\n", " ").strip()[:200]
+        return exc.code, detail
     except Exception as exc:
         # Do not interpolate exception text: malformed header/token errors
         # may echo the Authorization value.
@@ -98,16 +98,22 @@ def main(argv: list[str] | None = None) -> int:
               "(actions-token or bench-token); skipping")
         return 0
     try:
-        token = token_path.read_text().strip()
+        token = token_path.read_bytes().decode("utf-8").strip()
     except OSError as exc:
-        print(f"dispatch-watch: cannot read token file: {exc}")
+        print(f"dispatch-watch: cannot read token file {token_path.name}: "
+              f"{type(exc).__name__}")
+        return 1
+    except UnicodeDecodeError:
+        print(f"dispatch-watch: ERROR token file {token_path.name} is not "
+              "valid UTF-8/ASCII; refusing")
         return 1
     if not token:
         print(f"dispatch-watch: empty token file {token_path.name}; skipping")
         return 0
-    if not _TOKEN_RE.match(token):
+    if len(token) > 512 or not _TOKEN_RE.match(token):
         print(f"dispatch-watch: ERROR token file {token_path.name} contains "
-              "invalid characters (whitespace/control/non-ASCII); refusing")
+              "invalid characters or length (whitespace/control/non-ASCII); "
+              "refusing")
         return 1
     status, detail = dispatch(
         repo=args.repo, workflow=args.workflow, ref=args.ref,

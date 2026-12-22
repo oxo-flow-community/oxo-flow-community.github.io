@@ -96,7 +96,9 @@ def _last_run(log_path: pathlib.Path) -> str:
     return "\n".join(buf)
 
 
-_RUN_START_RE = re.compile(r"\brun start(?::|\s|$)")
+_RUN_START_RE = re.compile(
+    r"^\s*===\s+(?:\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}"
+    r"(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?\s+)?run start(?::|\s|$)")
 _RUN_ISO_RE = re.compile(
     r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})"
     r"(?:\.(\d+))?\s*(Z|[+-]\d{2}:?\d{2})?$"

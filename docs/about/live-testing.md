@@ -384,7 +384,9 @@ equivalent to:
 ```
 
 The token (`BENCH_TOKEN`) is a fine-grained token with `contents:write` on the site
-repository only, and lives in `$BENCH_HOME/etc/bench-token` on the host — never in a
+repository only (and optionally `Actions: write` for the host-cron watchdog
+dispatch; a dedicated `$BENCH_HOME/etc/actions-token` is preferred), and lives in
+`$BENCH_HOME/etc/bench-token` on the host — never in a
 chat, commit, or workflow file.
 
 **Engine upgrades are re-verification events.** When a new engine release lands,
