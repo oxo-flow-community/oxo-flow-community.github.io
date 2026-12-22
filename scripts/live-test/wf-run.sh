@@ -1,6 +1,6 @@
 #!/bin/bash
 # wf-run.sh <workflow-file> [engine args...]
-# Runs one workflow through the oxo-flow CLI under a two-lane file lock,
+# Runs one workflow through the oxo-flow CLI under a lane file lock,
 # appending a "run start"/"run end: exit=N" verdict pair to the repo log.
 #
 # Every call passes --rerun: a live test is a complete run of the workflow's
@@ -14,10 +14,12 @@
 # report reflects only this run. Cleanup is path-guarded and fails closed
 # (exit 125) rather than running over an unsafe or uncleaned state.
 #
-# Lanes: each repository hashes to lane 0 or 1 (cksum % 2); runners wait
-# on flock, so a long queue forms a FIFO and at most 2 repos execute at
-# once. Memory (not CPU) is the constraint on 4 GB boxes — do not raise
-# the lane count casually.
+# Lanes: each repository hashes to a lane (cksum % BENCH_MAX_LANES; default
+# 2, valid 1-64); runners wait on that lane's flock, so at most
+# BENCH_MAX_LANES repos execute at once and same-lane runners form a FIFO.
+# Lane 0 uses oxo-run.lock; lane k uses oxo-run<k+1>.lock. Raise the count in
+# host.env only when the scheduler has spare capacity (in slurm mode the
+# per-rule [resources] still bound what actually runs on the nodes).
 #
 # Env: BENCH_HOME (default: ~/oxo-bench — the unified bench root), OXO_BIN
 # (default: oxo-flow on PATH; bench hosts point it at
@@ -35,8 +37,24 @@ LOGDIR="$RUNS_ROOT/logs"
 mkdir -p "$LOGDIR"
 LOG="$LOGDIR/$REPO_NAME.log"
 echo "=== $(date -Is) run start: $WF_BASE $* ===" | tee -a "$LOG"
-LANE=$(echo "$REPO_NAME" | cksum | awk '{print $1 % 2}')
-if [ "$LANE" = "0" ]; then LOCK="$RUNS_ROOT/oxo-run.lock"; else LOCK="$RUNS_ROOT/oxo-run2.lock"; fi
+# Lane count comes from host.env (the single per-host config) so direct
+# callers and autolaunch agree on lane numbering; autolaunch also passes
+# BENCH_MAX_LANES explicitly. Invalid values fall back to 2.
+if [ -r "$BENCH_HOME/etc/host.env" ]; then
+  # shellcheck disable=SC1091
+  . "$BENCH_HOME/etc/host.env"
+fi
+LANES_RAW="${BENCH_MAX_LANES:-2}"
+case "$LANES_RAW" in ''|*[!0-9]*) LANES_RAW=2 ;; esac
+LANES=$((10#$LANES_RAW))
+if [ "$LANES" -lt 1 ] || [ "$LANES" -gt 64 ]; then LANES=2; fi
+LANE=$(echo "$REPO_NAME" | cksum | awk -v n="$LANES" '{print $1 % n}')
+case "$LANE" in ''|*[!0-9]*) LANE=0 ;; esac
+if [ "$LANE" = "0" ]; then
+  LOCK="$RUNS_ROOT/oxo-run.lock"
+else
+  LOCK="$RUNS_ROOT/oxo-run$((LANE + 1)).lock"
+fi
 flock --close "$LOCK" bash -c '
 set -u
 PATH_PREPEND="$1"; OXO="$2"; WF="$3"; shift 3

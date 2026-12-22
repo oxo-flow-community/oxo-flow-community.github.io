@@ -65,7 +65,9 @@ mirrors lagging on branch refs). The reliable patterns, in order:
 ## Server sizing notes (from the 2026-08 campaign)
 
 - 4 vCPU / 3.7 GB RAM + 6 GB swap runs every catalog workflow except
-  user-data-gated steps; 2 lanes is the right concurrency.
+  user-data-gated steps; 2 lanes is the right concurrency on such a box
+  (cluster bench hosts can set `BENCH_MAX_LANES` in `host.env` when the
+  scheduler has spare capacity).
 - Docker images on a 20 GB data disk via a containerd-store symlink;
   ~19 GB free after pruning suffices for the biggest pulls (Cell
   Ranger ~5 GB).

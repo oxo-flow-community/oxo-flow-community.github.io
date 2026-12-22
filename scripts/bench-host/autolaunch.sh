@@ -28,9 +28,11 @@
 #      FAIL priority below still retries it.
 #   3. Priority: never-run first, then last-verdict-failed, then
 #      longest-since-green (verdict ISO timestamps sort lexicographically).
-#   4. Launch at most (2 - running) repos so at most 2 wf-run processes ever
-#      exist — the two-lane flock stays the hard concurrency bound. Each run
-#      is profiled -j 4 --max-threads 8 (the cu02 step is 8 threads / 32 GB).
+#   4. Launch at most (BENCH_MAX_LANES - running) repos (BENCH_MAX_LANES from
+#      host.env, default 2, valid 1-64) so no more than that many wf-run
+#      processes ever execute — the per-lane flock stays the hard concurrency
+#      bound. Each run is profiled -j 4 --max-threads 8 (the cu02 step is
+#      8 threads / 32 GB).
 #   5. Workflow file discovery: <short-name>.oxoflow, else main.oxoflow,
 #      else skip with a log line (no guessing).
 # `--dry-run` prints the same launch/skip decisions and starts nothing; it
@@ -146,7 +148,10 @@ LOG_DIR="$BENCH_HOME/var/log"
 LOG="$LOG_DIR/autolaunch.log"
 DRY=0
 [ "${1:-}" = "--dry-run" ] && DRY=1
-MAX_LANES=2
+MAX_LANES_RAW="${BENCH_MAX_LANES:-2}"
+case "$MAX_LANES_RAW" in ''|*[!0-9]*) MAX_LANES_RAW=2 ;; esac
+MAX_LANES=$((10#$MAX_LANES_RAW))
+if [ "$MAX_LANES" -lt 1 ] || [ "$MAX_LANES" -gt 64 ]; then MAX_LANES=2; fi
 # -j 4 only: the threads/memory cap belongs to BENCH_LAUNCH_ARGS (host.env).
 # The engine rejects duplicate --max-threads flags with exit=2, so the cap
 # must come from exactly one place.
@@ -261,8 +266,8 @@ repo_head() {  # <repo>: checkout HEAD, "-" when unavailable (not a git repo)
     || printf '%s' "-"
 }
 
-repo_lane() {  # <repo>: same lane hash wf-run.sh uses (cksum % 2)
-  echo "$1" | cksum | awk '{print $1 % 2}'
+repo_lane() {  # <repo>: same lane hash wf-run.sh uses (cksum % MAX_LANES)
+  echo "$1" | cksum | awk -v n="$MAX_LANES" '{print $1 % n}'
 }
 
 state_line() {  # <repo>: its test-state line, empty when never launched
@@ -410,9 +415,9 @@ done
 N_RUN=$((MAX_LANES - N_RUNNING))
 TAB=$(printf '\t')
 # Reserve the lanes of repos already running. wf-run.sh hashes each repo name
-# to lane 0/1; launching a second repo onto an occupied lane only queues it
-# behind the lane lock while the other lane idles, and the drainer then counts
-# both as running (observed: chipseq+ampliseq, sarek+atacseq collisions).
+# to lane 0..MAX_LANES-1; launching a second repo onto an occupied lane only
+# queues it behind the lane lock while other lanes idle, and the drainer then
+# counts both as running (observed: chipseq+ampliseq, sarek+atacseq collisions).
 OCCUPIED_LANES=""
 for r in $RUNNING; do
   OCCUPIED_LANES="$OCCUPIED_LANES $(repo_lane "$r")"
@@ -489,15 +494,18 @@ while IFS="$TAB" read -r _prio _ts repo wf args; do
       launch_script="$SITE/scripts/live-test/wf-run.sh"
       bench_home="$BENCH_HOME"
       oxo_bin="$OXO_BIN"
+      launch_lanes="$MAX_LANES"
       set -a
       # shellcheck disable=SC1090
       . "$envfile"
       set +a
       exec env BENCH_HOME="$bench_home" OXO_BIN="$oxo_bin" \
+        BENCH_MAX_LANES="$launch_lanes" \
         setsid nohup bash "$launch_script" "$launch_wf" $launch_args
     ) </dev/null >/dev/null 2>&1 9>&- &
   else
     BENCH_HOME="$BENCH_HOME" OXO_BIN="$OXO_BIN" \
+      BENCH_MAX_LANES="$MAX_LANES" \
       setsid nohup bash "$SITE/scripts/live-test/wf-run.sh" "$wf" $args \
       </dev/null >/dev/null 2>&1 9>&- &
   fi

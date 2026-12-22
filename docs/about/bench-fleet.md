@@ -74,7 +74,8 @@ sync-repos (hourly)      catalog → runs/repos (clone/ff; never deletes)
 env-prebuild (hourly)    stage every declared env spec login-side
                          (built at the content-hash names runs resolve;
                          pin-audited via check_env_pins.py)
-autolaunch (5 min)       never-run → failed → oldest-green; ≤2 lanes;
+autolaunch (5 min)       never-run → failed → oldest-green; ≤BENCH_MAX_LANES
+                         lanes (host.env, default 2);
                          --skip-env-setup gated on env readiness
 compute                  wf-run → engine (slurm: driver on login host, one job
                          per rule; node: whole engine in one scheduler step)

@@ -45,10 +45,13 @@ to get there.
    workflow *except* the user-data-gated steps; that is deliberate — a
    small box exposes resource bugs a big one hides. Anything smaller
    than 2 GB starts failing for the wrong reasons.
-- **Two lanes, strict.** Run at most 2 repositories concurrently.
-   Beyond that, memory contention (conda solver + R + JVM peaks) kills
-   unrelated runs and wastes the whole queue. The harness scripts
-   enforce this with file locks.
+- **Lane budget.** Run at most `BENCH_MAX_LANES` repositories concurrently
+   (default 2). On a small 4 vCPU / 4 GB box keep 2: beyond that, memory
+   contention (conda solver + R + JVM peaks) kills unrelated runs and wastes
+   the whole queue. On a cluster bench with spare scheduler capacity (e.g.
+   `slurm` mode, where per-rule resources are enforced by Slurm), raise
+   `BENCH_MAX_LANES` in `host.env`. The harness enforces the bound with
+   per-lane file locks.
 - **Mirror neutrality.** A workflow repository must work against both
    international sources and CN mirrors — pins go in the repo, mirror
    choice goes in the environment. Test-environment proxy or mirror
@@ -206,8 +209,11 @@ The `scripts/live-test/` harness (documented in the [skill
 reference](https://github.com/oxo-flow-community/oxo-flow-community.github.io/blob/main/skills/live-test/references/harness-scripts.md)) runs
 the queue:
 
-- **2 lanes** via `flock` on two lock files — blocked runners form a
-  FIFO; only two repositories execute at any moment.
+- **`BENCH_MAX_LANES` lanes (default 2)** via `flock` on one lock file per
+  lane — blocked runners form a FIFO; only that many repositories execute at
+  any moment (`wf-run.sh` hashes repo names with
+  `cksum % BENCH_MAX_LANES`; lane 0 uses `oxo-run.lock`, lane k uses
+  `oxo-run<k+1>.lock`).
 - **Fresh report per run** — before invoking the engine, `wf-run.sh`
   clears stale `.oxo-flow/checkpoint.json`, its `.status` marker, and older
   `.oxo-flow/reports/report-*.json` files under the lane lock, so a report
@@ -369,8 +375,9 @@ branch every five minutes, and — with the automation lines in the same cron
 block — also keeps the whole catalog under live test by itself: hourly
 `sync-repos.sh` clones/fast-forwards every workflow in `data/pipelines.json`
 into `runs/repos/`, and the five-minute `autolaunch.sh` drainer launches
-never-run, then failed, then stale-green repos (≤2 concurrent lanes, parked
-repos excluded, the supervisor keeps park/unpark decisions). Repos are skipped
+never-run, then failed, then stale-green repos (`BENCH_MAX_LANES` concurrent
+lanes, default 2, parked repos excluded, the supervisor keeps park/unpark
+decisions). Repos are skipped
 as already verified only when their last verdict is green and newer than the
 recorded launch, their HEAD and `BENCH_ENGINE_VERSION` are unchanged, and the
 launch is younger than `BENCH_FULL_PASS_DAYS` (default 30 days);

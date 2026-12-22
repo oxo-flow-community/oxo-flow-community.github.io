@@ -261,7 +261,10 @@ site's `evidence` branch (idempotent, flocked, bounded git calls; the workflow
 clones stay pristine); and `autolaunch.sh`
 drains the queue every five minutes:
 never-run repos first, then last-failed, then longest-since-green, at most
-two concurrent runs (the two-lane `flock` is the hard bound), never touching
+`BENCH_MAX_LANES` concurrent runs (default 2; the per-lane `flock` is the hard
+bound; set `BENCH_MAX_LANES` in `host.env` to match the cluster's available
+resources — in `slurm` mode the scheduler still enforces per-rule resources),
+never touching
 parked or already-running repos, never launching a repo whose root has no
 `<short-name>.oxoflow` / `main.oxoflow` to run, and passing
 `--skip-env-setup` only when the engine reports every environment ready (a
@@ -277,7 +280,8 @@ workflow that cannot pass its live test stops consuming compute until fixed
 and `requeue-one.sh` brings it back.
 
 `host.env` carries everything cluster-specific — label and engine version
-published in the heartbeat, the Python used by the publisher, and how to
+published in the heartbeat, the Python used by the publisher, `BENCH_MAX_LANES`
+(concurrent workflow lanes, default 2), and how to
 start one engine step on the compute node (`BENCH_NODE_EXEC`, e.g.
 `srun -p cu -w cu02 -n1 -c 8 --mem=32G -t 180`; empty = run on the login
 node). `scripts/bench-host/publish-bench.sh` is the publisher wrapper — it
@@ -325,8 +329,8 @@ Upgrading the engine is a host operation, not a site change:
    as a backup) and set `BENCH_ENGINE_VERSION` in `etc/host.env` to the new
    version.
 3. Watch the next `autolaunch` tick: an engine-version mismatch is a launch
-   reason, so every non-parked repo is requeued with `--rerun` (two lanes at a
-   time). `publish-bench` starts reporting the new version; `publish-evidence`
+   reason, so every non-parked repo is requeued with `--rerun` (up to
+   `BENCH_MAX_LANES` lanes at a time; default 2). `publish-bench` starts reporting the new version; `publish-evidence`
    logs `engine log version <old> != BENCH_ENGINE_VERSION <new>` and skips
    pre-upgrade logs until a fresh pass writes a new pair. No environment
    rebuild is triggered by an engine change alone (`env-prebuild` keys on the
@@ -444,11 +448,12 @@ without editing its checkout:
   probed or built.
 
 `autolaunch.sh` also plans lanes, not just slots: it skips a candidate whose
-lane (`cksum % 2` of the repo name, the same hash `wf-run.sh` uses) is
-already occupied by a running repo or already reserved in the same tick.
-Launching two repos that hash to one lane only parks the second behind the
-lane lock while the other lane idles, and the drainer then counts both as
-running.
+lane (`cksum % BENCH_MAX_LANES` of the repo name, the same hash `wf-run.sh`
+uses; lane 0 locks `runs/oxo-run.lock`, lane k locks
+`runs/oxo-run<k+1>.lock`) is already occupied by a running repo or already
+reserved in the same tick. Launching two repos that hash to one lane only
+parks the second behind the lane lock while other lanes idle, and the drainer
+then counts both as running.
 
 ## Local checks before pushing
 

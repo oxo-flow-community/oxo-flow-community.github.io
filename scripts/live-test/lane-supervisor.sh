@@ -1,5 +1,5 @@
 #!/bin/bash
-# lane-supervisor.sh — keep the 2-lane queue flowing (run every 5 min via cron).
+# lane-supervisor.sh — keep the lane queue flowing (run every 5 min via cron).
 #
 # Rules:
 # 1. A repo whose run produced NO new rule-activity line for 30 min
