@@ -7,6 +7,7 @@ import pathlib
 
 from scripts.fleet.evidence import load_live_store
 from scripts.fleet.surface import compute_surface
+from tests.helpers import healthy_report
 
 PAIR = {
     "schema_version": 1,
@@ -19,8 +20,10 @@ PAIR = {
 
 
 def _stage(store: pathlib.Path, repo: str, repo_tree: pathlib.Path,
-           surface_hash: str, *, report_body: bytes = b"report-v1") -> None:
+           surface_hash: str, *, report_body: bytes | None = None) -> None:
     dest = store / repo / "evidence" / "live"
+    if report_body is None:
+        report_body = (json.dumps(healthy_report()) + "\n").encode("utf-8")
     dest.mkdir(parents=True, exist_ok=True)
     report = dest / "1-abc.report.json"
     report.write_bytes(report_body)
@@ -84,6 +87,27 @@ def test_reader_path_matches_publisher_layout(tmp_path):
     s = Surface(version=1, hash="sha256:cc4c3d9b", files=())
     live = load_live_store(branch_root / "evidence", "oxo-flow-x", s)
     assert live["state"] == "valid"
+
+
+def test_store_rejects_contaminated_report_even_with_matching_hash(tmp_path):
+    store = tmp_path / "store"
+    bad = healthy_report()
+    bad["sections"][1]["content"]["rows"].append(
+        ["stale::failed", "failed", "-", "1"])
+    _stage(store, "oxo-flow-x", tmp_path, "sha256:cc4c3d9b",
+           report_body=json.dumps(bad).encode("utf-8"))
+    from scripts.fleet.surface import Surface
+    s = Surface(version=1, hash="sha256:cc4c3d9b", files=())
+    assert load_live_store(store, "oxo-flow-x", s)["state"] == "stale"
+
+
+def test_store_rejects_malformed_report_json(tmp_path):
+    store = tmp_path / "store"
+    _stage(store, "oxo-flow-x", tmp_path, "sha256:cc4c3d9b",
+           report_body=b"{not valid json")
+    from scripts.fleet.surface import Surface
+    s = Surface(version=1, hash="sha256:cc4c3d9b", files=())
+    assert load_live_store(store, "oxo-flow-x", s)["state"] == "stale"
 
 
 def _load_publisher():

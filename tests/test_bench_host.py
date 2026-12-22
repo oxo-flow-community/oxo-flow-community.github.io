@@ -2060,6 +2060,180 @@ def test_wf_run_forces_full_computation_with_rerun(tmp_path):
     assert argv[argv.index("--profile") + 1] == "bench-slurm"
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+def test_wf_run_clears_stale_checkpoint_and_reports_before_engine(tmp_path):
+    """A historical failed checkpoint must not contaminate the new report:
+    wf-run removes checkpoint files (and old reports) under the lane lock,
+    preserving unrelated files and never deleting outside .oxo-flow."""
+    repo = tmp_path / "repo"
+    oxo = repo / ".oxo-flow"
+    (oxo / "reports").mkdir(parents=True)
+    (oxo / "logs").mkdir()
+    stale = {"failed_rules": ["stale::failed"], "rule_runs": {}}
+    (oxo / "checkpoint.json").write_text(json.dumps(stale))
+    (oxo / "checkpoint.json.status").write_text("failed\n")
+    (oxo / "reports" / "report-2026-old.json").write_text("{}\n")
+    (oxo / "reports" / "notes.txt").write_text("keep-reports\n")
+    (oxo / "workflow_hash").write_text("hash-1\n")
+    (oxo / "logs" / "keep.log").write_text("keep-log\n")
+    (repo / "keep.txt").write_text("tracked\n")
+    (repo / "results").mkdir()
+    (repo / "results" / "out.txt").write_text("result\n")
+    outside = tmp_path / "outside.txt"
+    outside.write_text("outside\n")
+    (oxo / "reports" / "report-link.json").symlink_to(outside)
+
+    observe = tmp_path / "observe"
+    observe.mkdir()
+    engine = tmp_path / "fake-oxo"
+    engine.write_text("""#!/bin/bash
+set -u
+obs="${WF_OBSERVE_DIR:?}"
+if [ -e .oxo-flow/checkpoint.json ]; then echo present > "$obs/checkpoint_seen"; else echo absent > "$obs/checkpoint_seen"; fi
+if [ -e .oxo-flow/checkpoint.json.status ]; then echo present > "$obs/status_seen"; else echo absent > "$obs/status_seen"; fi
+printf '%s\\n' "$@" > "$obs/argv.txt"
+mkdir -p .oxo-flow/reports
+if [ -f .oxo-flow/checkpoint.json ]; then
+  cat > .oxo-flow/reports/report-new.json <<'JSON'
+{"schema_version": 1, "sections": [
+ {"title": "Dashboard", "id": "dashboard", "content": {"type": "QcIndicatorGroup", "items": [{"label": "Pipeline Status", "value": "1 failed, 0 succeeded", "status": "warn", "description": "1 tasks failed"}]}},
+ {"title": "Execution Status", "id": "execution-status", "content": {"type": "Table", "headers": ["Rule", "Status", "Wall Time", "Exit Code"], "rows": [["stale::failed", "failed", "-", "1"]]}}
+]}
+JSON
+else
+  cat > .oxo-flow/reports/report-new.json <<'JSON'
+{"schema_version": 1, "sections": [
+ {"title": "Dashboard", "id": "dashboard", "content": {"type": "QcIndicatorGroup", "items": [{"label": "Pipeline Status", "value": "1 task succeeded", "status": "info", "description": "No failures recorded"}]}},
+ {"title": "Execution Status", "id": "execution-status", "content": {"type": "Table", "headers": ["Rule", "Status", "Wall Time", "Exit Code"], "rows": [["align::s1", "success", "1.0s", "0"]]}}
+]}
+JSON
+fi
+printf '{"failed_rules": [], "current": true}\\n' > .oxo-flow/checkpoint.json
+exit 0
+""")
+    engine.chmod(0o755)
+    shims = _wf_run_shims(tmp_path)
+    runs = tmp_path / "runs"
+    env = dict(os.environ, BENCH_HOME=str(tmp_path), RUNS_ROOT=str(runs),
+               OXO_BIN=str(engine), OXO_PATH_PREPEND="",
+               WF_OBSERVE_DIR=str(observe),
+               PATH=f"{shims}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(REPO / "scripts" / "live-test" / "wf-run.sh"),
+         "main.oxoflow"],
+        cwd=repo, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, (proc.stdout, proc.stderr)
+    assert (observe / "checkpoint_seen").read_text().strip() == "absent"
+    assert (observe / "status_seen").read_text().strip() == "absent"
+    assert "--rerun" in (observe / "argv.txt").read_text().splitlines()
+    from scripts.fleet.evidence import report_problems
+    reports = list((oxo / "reports").glob("report-*.json"))
+    assert [path.name for path in reports] == ["report-new.json"]
+    assert report_problems(reports[0]) == []
+    checkpoint = (oxo / "checkpoint.json").read_text()
+    assert "stale::failed" not in checkpoint
+    assert json.loads(checkpoint)["failed_rules"] == []
+    # Unrelated files inside and outside .oxo-flow survive.
+    assert (repo / "keep.txt").read_text() == "tracked\n"
+    assert (repo / "results" / "out.txt").read_text() == "result\n"
+    assert (oxo / "workflow_hash").read_text() == "hash-1\n"
+    assert (oxo / "logs" / "keep.log").read_text() == "keep-log\n"
+    assert (oxo / "reports" / "notes.txt").read_text() == "keep-reports\n"
+    assert outside.read_text() == "outside\n"
+    assert not (oxo / "checkpoint.json.status").exists()
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+def test_wf_run_refuses_symlinked_oxo_flow_and_fails_closed(tmp_path):
+    outside = tmp_path / "outside-oxo"
+    outside.mkdir()
+    (outside / "checkpoint.json").write_text('{"failed_rules": ["keep"]}\n')
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / ".oxo-flow").symlink_to(outside, target_is_directory=True)
+    marker = tmp_path / "engine-ran"
+    engine = tmp_path / "fake-oxo"
+    engine.write_text(f"#!/bin/bash\necho ran > '{marker}'\nexit 0\n")
+    engine.chmod(0o755)
+    shims = _wf_run_shims(tmp_path)
+    runs = tmp_path / "runs"
+    env = dict(os.environ, BENCH_HOME=str(tmp_path), RUNS_ROOT=str(runs),
+               OXO_BIN=str(engine), OXO_PATH_PREPEND="",
+               PATH=f"{shims}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(REPO / "scripts" / "live-test" / "wf-run.sh"),
+         "main.oxoflow"],
+        cwd=repo, env=env, capture_output=True, text=True,
+    )
+    assert not marker.exists(), "engine must not run on unsafe cleanup"
+    assert (outside / "checkpoint.json").read_text() == \
+        '{"failed_rules": ["keep"]}\n'
+    log = (runs / "logs" / "repo.log").read_text()
+    assert "refusing to clean unsafe .oxo-flow" in log
+    assert "run end: exit=125" in log
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+def test_wf_run_cleanup_failure_fails_closed(tmp_path):
+    repo = tmp_path / "repo"
+    oxo = repo / ".oxo-flow"
+    oxo.mkdir(parents=True)
+    (oxo / "checkpoint.json").write_text('{"failed_rules": ["stale"]}\n')
+    marker = tmp_path / "engine-ran"
+    engine = tmp_path / "fake-oxo"
+    engine.write_text(f"#!/bin/bash\necho ran > '{marker}'\nexit 0\n")
+    engine.chmod(0o755)
+    shims = _wf_run_shims(tmp_path, fail_rm_on="checkpoint.json")
+    runs = tmp_path / "runs"
+    env = dict(os.environ, BENCH_HOME=str(tmp_path), RUNS_ROOT=str(runs),
+               OXO_BIN=str(engine), OXO_PATH_PREPEND="",
+               PATH=f"{shims}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(REPO / "scripts" / "live-test" / "wf-run.sh"),
+         "main.oxoflow"],
+        cwd=repo, env=env, capture_output=True, text=True,
+    )
+    assert not marker.exists(), "engine must not run after cleanup failure"
+    assert (oxo / "checkpoint.json").exists()
+    log = (runs / "logs" / "repo.log").read_text()
+    assert "failed to remove stale .oxo-flow/checkpoint.json" in log
+    assert "run end: exit=125" in log
+
+
+def _wf_run_shims(tmp_path, *, fail_rm_on: str | None = None) -> pathlib.Path:
+    """Portable flock/rm shims for wf-run cleanup tests."""
+    shims = tmp_path / "wf-shims"
+    shims.mkdir(exist_ok=True)
+    flock = shims / "flock"
+    flock.write_text(
+        "#!/bin/bash\n"
+        "while [ $# -gt 0 ]; do\n"
+        '  case "$1" in\n'
+        "    --close|--nonblock|-n) shift ;;\n"
+        "    --) shift; break ;;\n"
+        "    *) break ;;\n"
+        "  esac\n"
+        "done\n"
+        'lock="$1"; shift\n'
+        'exec "$@"\n'
+    )
+    flock.chmod(0o755)
+    if fail_rm_on is not None:
+        real_rm = shutil.which("rm")
+        assert real_rm
+        rm = shims / "rm"
+        rm.write_text(
+            "#!/bin/bash\n"
+            'for arg in "$@"; do\n'
+            f'  case "$arg" in *{fail_rm_on}*) echo "simulated rm failure" >&2; exit 1 ;; esac\n'
+            "done\n"
+            f'exec "{real_rm}" "$@"\n'
+        )
+        rm.chmod(0o755)
+    return shims
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
 def test_env_prebuild_skips_parked_repos(tmp_path):
     """Parked repos stop consuming compute (directive 8): env-prebuild must
     not attempt their specs (an unresolvable parked spec once held the

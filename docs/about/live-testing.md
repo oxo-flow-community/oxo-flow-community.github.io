@@ -208,10 +208,11 @@ the queue:
 
 - **2 lanes** via `flock` on two lock files — blocked runners form a
   FIFO; only two repositories execute at any moment.
-- **Resume-aware requeues** — a runner keeps `.oxo-flow` when the
-  workflow files are unchanged (the engine's input manifests then
-  invalidate exactly the affected rules); a changed workflow wipes and
-  restarts.
+- **Fresh report per run** — before invoking the engine, `wf-run.sh`
+  clears stale `.oxo-flow/checkpoint.json`, its `.status` marker, and older
+  `.oxo-flow/reports/report-*.json` files under the lane lock, so a report
+  bound to the current surface reflects only the current run and cannot carry
+  historical failed rules; cleanup is path-guarded and fails closed.
 - **A supervisor** parks repositories that stall (>30 min without rule
   activity) or fail three times with the same signature — parked repos
   stay out until a fix lands.
@@ -461,8 +462,15 @@ pair idempotently, using the same
 and bounded git timeouts as the heartbeat publisher.
 
 The fleet accepts the evidence only when the schema and surface hash match the
-current workflow, `exit == 0`, the engine/date fields are present, and the report
-hash verifies. A stale entry shows `stale <date>`, not a green badge. Manual
+current workflow, `exit == 0`, the engine/date fields are present, the report
+hash verifies, and the report is failure-free: Execution Status contains only
+`success` rows (exit `0`) and `skipped (when false)` rows (exit `-`), Dashboard
+Pipeline Status does not report failed tasks, Failure Diagnosis is absent or
+empty, and top-level `failed_rules` is empty. Malformed report JSON fails
+closed. The live runner clears `.oxo-flow/checkpoint.json`, its `.status`
+marker, and old engine reports before each run so historical failed rules
+cannot be folded into a current report. A stale or unclean entry shows
+`stale <date>`, not a green badge. Manual
 publication into the same store is still available:
 
 ```bash
