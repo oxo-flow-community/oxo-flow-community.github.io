@@ -1,0 +1,3290 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "oxo-flow-atacseq Report",
+  "generated_at": "2026-12-22T19:44:49.943537744Z",
+  "workflow_name": "oxo-flow-atacseq",
+  "workflow_version": "2.1.2",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "29 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "53",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "141.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "bamtools_filter_cohort_S1",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "bamtools_filter_cohort_S2",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bedtools_genomecov_S1",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "bedtools_genomecov_S2",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_cohort_S1",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_cohort_S2",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "deeptools_plots_S1",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "deeptools_plots_S2",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "frip_score_S1",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "frip_score_S2",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "homer_annotatepeaks_S1",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "homer_annotatepeaks_S2",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "macs2_callpeak_S1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "macs2_callpeak_S2",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "success",
+            "19.0s",
+            "0"
+          ],
+          [
+            "picard_markduplicates_cohort_S1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "picard_markduplicates_cohort_S2",
+            "success",
+            "5.0s",
+            "0"
+          ],
+          [
+            "picard_mergesamfiles_cohort_S1",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "picard_mergesamfiles_cohort_S2",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "plotfingerprint_S1",
+            "success",
+            "29.0s",
+            "0"
+          ],
+          [
+            "plotfingerprint_S2",
+            "success",
+            "27.0s",
+            "0"
+          ],
+          [
+            "samtools_sort_stats_cohort_S1",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "samtools_sort_stats_cohort_S2",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "trimgalore_cohort_S1",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "trimgalore_cohort_S2",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_S1",
+            "success",
+            "1.0s",
+            "0"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_S2",
+            "success",
+            "1.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "bamtools_filter_cohort_S1",
+            "1.00s",
+            "3MB",
+            "1.0s",
+            "0"
+          ],
+          [
+            "bamtools_filter_cohort_S2",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bedtools_genomecov_S1",
+            "1.00s",
+            "3MB",
+            "1.0s",
+            "0"
+          ],
+          [
+            "bedtools_genomecov_S2",
+            "2.00s",
+            "3MB",
+            "1.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_cohort_S1",
+            "1.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bwa_mem_cohort_S2",
+            "1.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "deeptools_plots_S1",
+            "5.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "deeptools_plots_S2",
+            "5.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S1",
+            "4.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "2.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "frip_score_S1",
+            "1.00s",
+            "3MB",
+            "1.0s",
+            "0"
+          ],
+          [
+            "frip_score_S2",
+            "2.00s",
+            "3MB",
+            "1.0s",
+            "0"
+          ],
+          [
+            "homer_annotatepeaks_S1",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "homer_annotatepeaks_S2",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "macs2_callpeak_S1",
+            "3.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "macs2_callpeak_S2",
+            "2.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "19.00s",
+            "3MB",
+            "14.0s",
+            "0"
+          ],
+          [
+            "picard_markduplicates_cohort_S1",
+            "4.00s",
+            "3MB",
+            "8.0s",
+            "0"
+          ],
+          [
+            "picard_markduplicates_cohort_S2",
+            "5.00s",
+            "3MB",
+            "9.0s",
+            "0"
+          ],
+          [
+            "picard_mergesamfiles_cohort_S1",
+            "2.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "picard_mergesamfiles_cohort_S2",
+            "2.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "plotfingerprint_S1",
+            "29.00s",
+            "3MB",
+            "221.0s",
+            "0"
+          ],
+          [
+            "plotfingerprint_S2",
+            "27.00s",
+            "3MB",
+            "214.0s",
+            "0"
+          ],
+          [
+            "samtools_sort_stats_cohort_S1",
+            "2.00s",
+            "3MB",
+            "1.0s",
+            "0"
+          ],
+          [
+            "samtools_sort_stats_cohort_S2",
+            "1.00s",
+            "3MB",
+            "1.0s",
+            "0"
+          ],
+          [
+            "trimgalore_cohort_S1",
+            "6.00s",
+            "3MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "trimgalore_cohort_S2",
+            "6.00s",
+            "3MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_S1",
+            "1.00s",
+            "1MB",
+            "1.0s",
+            "0"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_S2",
+            "1.00s",
+            "1MB",
+            "1.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "oxo-flow-atacseq"
+          ],
+          [
+            "Version",
+            "2.1.2"
+          ],
+          [
+            "Total Rules",
+            "53"
+          ],
+          [
+            "Detected Domain",
+            "Epigenomics"
+          ],
+          [
+            "Description",
+            "ATAC-seq peak calling and QC — FastQC → Trim Galore → BWA-MEM → markdup/filter → MACS2 → QC plots → MultiQC (port of nf-core/atacseq 2.1.2)"
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "aligner, blacklist, bowtie2_index, broad_cutoff, bwa_index, bwa_index_src, chrom_sizes, chromap_index, deseq2_vst, fai, fingerprint_bins, fragment_size, gene_bed, gene_bed_src, gff, gtf, gtf_src, keep_dups, keep_mito, keep_multi_map, macs_gsize, merged_samples, min_reps_consensus, min_trimmed_reads, mito_name, multiqc_custom_peaks, narrow_peak, out_dir, paired, paired_pairs_count, paired_pairs_list, picard_xmx_gb, prepare_reference, raw_blacklist, raw_dir, read_length, reference, samples_cohort, samples_list, save_trimmed, skip_ataqv, skip_consensus_peaks, skip_deseq2_qc, skip_fastqc, skip_igv, skip_merge_replicates, skip_multiqc, skip_peak_annotation, skip_peak_qc, skip_picard_metrics, skip_plot_fingerprint, skip_plot_profile, skip_preseq, skip_qc, skip_trimming, star_index, tss_bed, tss_bed_src"
+          ],
+          [
+            "Samples",
+            "2"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "fastqc_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n fastqc-8601f191 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc'\\'' '\\''results/fastqc/zips'\\''\nset -euo pipefail\n. scripts/stage_input_link.sh\n# fastqc and trimgalore run concurrently in the shared workdir; stage the\n# link atomically at the current input (stale raw_dir links are replaced).\nstage_input_link \"S1.fastq.gz\" \"test/fixtures/raw/S1.fastq.gz\" \"fastqc\"\nmkdir -p results/fastqc/zips\nfastqc \\\n    --quiet \\\n    --threads 6 \\\n    -o results/fastqc \\\n    S1.fastq.gz\nmv -f results/fastqc/S1_fastqc.zip results/fastqc/zips/\n'"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n fastqc-8601f191 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/fastqc'\\'' '\\''results/fastqc/zips'\\''\nset -euo pipefail\n. scripts/stage_input_link.sh\n# fastqc and trimgalore run concurrently in the shared workdir; stage the\n# link atomically at the current input (stale raw_dir links are replaced).\nstage_input_link \"S2.fastq.gz\" \"test/fixtures/raw/S2.fastq.gz\" \"fastqc\"\nmkdir -p results/fastqc/zips\nfastqc \\\n    --quiet \\\n    --threads 6 \\\n    -o results/fastqc \\\n    S2.fastq.gz\nmv -f results/fastqc/S2_fastqc.zip results/fastqc/zips/\n'"
+          ],
+          [
+            "trimgalore_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n trim-galore-9b55b3d1 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/trimgalore'\\'' '\\''results/trimgalore/fastqc'\\'' '\\''results/trimgalore/fastqc/zips'\\'' '\\''results/trimgalore/logs'\\''\nset -euo pipefail\n. scripts/stage_input_link.sh\n# fastqc and trimgalore run concurrently in the shared workdir; stage the\n# link atomically at the current input (stale raw_dir links are replaced).\nstage_input_link \"S1.fastq.gz\" \"test/fixtures/raw/S1.fastq.gz\" \"trimgalore\"\nmkdir -p results/trimgalore/fastqc/zips results/trimgalore/logs\ntrim_galore \\\n    --fastqc \\\n    --cores 8 \\\n    --gzip \\\n    S1.fastq.gz\nmv -f S1_trimmed.fq.gz results/trimgalore/\nmv -f S1_trimmed_fastqc.html results/trimgalore/fastqc/\nmv -f S1_trimmed_fastqc.zip results/trimgalore/fastqc/zips/\nmv -f S1.fastq.gz_trimming_report.txt results/trimgalore/logs/\n'"
+          ],
+          [
+            "trimgalore_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n trim-galore-9b55b3d1 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/trimgalore'\\'' '\\''results/trimgalore/fastqc'\\'' '\\''results/trimgalore/fastqc/zips'\\'' '\\''results/trimgalore/logs'\\''\nset -euo pipefail\n. scripts/stage_input_link.sh\n# fastqc and trimgalore run concurrently in the shared workdir; stage the\n# link atomically at the current input (stale raw_dir links are replaced).\nstage_input_link \"S2.fastq.gz\" \"test/fixtures/raw/S2.fastq.gz\" \"trimgalore\"\nmkdir -p results/trimgalore/fastqc/zips results/trimgalore/logs\ntrim_galore \\\n    --fastqc \\\n    --cores 8 \\\n    --gzip \\\n    S2.fastq.gz\nmv -f S2_trimmed.fq.gz results/trimgalore/\nmv -f S2_trimmed_fastqc.html results/trimgalore/fastqc/\nmv -f S2_trimmed_fastqc.zip results/trimgalore/fastqc/zips/\nmv -f S2.fastq.gz_trimming_report.txt results/trimgalore/logs/\n'"
+          ],
+          [
+            "bwa_mem_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bwa-samtools-c83073d7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/library'\\''\nset -euo pipefail\nSM=$(echo S1 | sed '\\''s/_T[0-9]*$//'\\'')\n# Select the aligned reads: trimmed (default) or raw when skip_trimming=true\n# (upstream FASTQ_FASTQC_UMITOOLS_TRIMGALORE emits the raw reads unchanged).\nif [ \"false\" = \"true\" ]; then\n    READS=\"test/fixtures/raw/S1.fastq.gz\"\nelse\n    READS=\"results/trimgalore/S1_trimmed.fq.gz\"\nfi\n[ -s \"$READS\" ] || { echo \"bwa_mem: selected reads missing/empty for S1: $READS (skip_trimming=false)\" >&2; exit 1; }\n# Select the BWA index prefix: canonical extracted prefix when a tar source\n# is configured, otherwise the pre-built config.bwa_index prefix.\nif [ -n \"\" ]; then\n    BWA_INDEX=\"results/genome/index/bwa/index.fa\"\nelse\n    BWA_INDEX=\"test/fixtures/genome/genome.fa\"\nfi\nfor ext in amb ann bwt pac sa; do\n    [ -s \"${BWA_INDEX}.${ext}\" ] || { echo \"bwa_mem: missing BWA index component ${BWA_INDEX}.${ext} for S1\" >&2; exit 1; }\ndone\nRG=\"@RG\\tID:S1\\tSM:$SM\\tPL:ILLUMINA\\tLB:S1\\tPU:1\"\n[ -n \"$SM\" ] || { echo \"bwa_mem: empty read-group SM for S1\" >&2; exit 1; }\nbwa mem \\\n    -M \\\n    -R \"$RG\" \\\n    -t 12 \\\n    \"$BWA_INDEX\" \\\n    \"$READS\" \\\n    | samtools view -bh -F 0x0100 -O BAM -o results/bwa/library/S1.Lb.bam -\n[ -s results/bwa/library/S1.Lb.bam ] || { echo \"bwa_mem: empty BAM for S1\" >&2; exit 1; }\n'"
+          ],
+          [
+            "bwa_mem_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bwa-samtools-c83073d7 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/library'\\''\nset -euo pipefail\nSM=$(echo S2 | sed '\\''s/_T[0-9]*$//'\\'')\n# Select the aligned reads: trimmed (default) or raw when skip_trimming=true\n# (upstream FASTQ_FASTQC_UMITOOLS_TRIMGALORE emits the raw reads unchanged).\nif [ \"false\" = \"true\" ]; then\n    READS=\"test/fixtures/raw/S2.fastq.gz\"\nelse\n    READS=\"results/trimgalore/S2_trimmed.fq.gz\"\nfi\n[ -s \"$READS\" ] || { echo \"bwa_mem: selected reads missing/empty for S2: $READS (skip_trimming=false)\" >&2; exit 1; }\n# Select the BWA index prefix: canonical extracted prefix when a tar source\n# is configured, otherwise the pre-built config.bwa_index prefix.\nif [ -n \"\" ]; then\n    BWA_INDEX=\"results/genome/index/bwa/index.fa\"\nelse\n    BWA_INDEX=\"test/fixtures/genome/genome.fa\"\nfi\nfor ext in amb ann bwt pac sa; do\n    [ -s \"${BWA_INDEX}.${ext}\" ] || { echo \"bwa_mem: missing BWA index component ${BWA_INDEX}.${ext} for S2\" >&2; exit 1; }\ndone\nRG=\"@RG\\tID:S2\\tSM:$SM\\tPL:ILLUMINA\\tLB:S2\\tPU:1\"\n[ -n \"$SM\" ] || { echo \"bwa_mem: empty read-group SM for S2\" >&2; exit 1; }\nbwa mem \\\n    -M \\\n    -R \"$RG\" \\\n    -t 12 \\\n    \"$BWA_INDEX\" \\\n    \"$READS\" \\\n    | samtools view -bh -F 0x0100 -O BAM -o results/bwa/library/S2.Lb.bam -\n[ -s results/bwa/library/S2.Lb.bam ] || { echo \"bwa_mem: empty BAM for S2\" >&2; exit 1; }\n'"
+          ],
+          [
+            "samtools_sort_stats_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n samtools-39f447ef bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/library'\\'' '\\''results/bwa/library/samtools_stats'\\''\nset -euo pipefail\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/samtools_sort_stats.S1.XXXXXX\")\ncleanup_samtools_sort_stats() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_samtools_sort_stats EXIT\nexport TMPDIR=\"$SCRATCH\"\nrm -f results/bwa/library/S1.Lb.sorted.bam results/bwa/library/S1.Lb.sorted.bam.bai results/bwa/library/samtools_stats/S1.Lb.sorted.bam.stats results/bwa/library/samtools_stats/S1.Lb.sorted.bam.flagstat results/bwa/library/samtools_stats/S1.Lb.sorted.bam.idxstats\n# Merge-scope guard: refresh allowed sample markers and prune stale merged\n# pseudo-sample artifacts before any input_groups consumer can run (those\n# rules depend_on samtools_sort_stats and gate on the marker).\n. scripts/merge_scope.sh\nMERGE_SCOPE_MERGED=\"\"\nif [ \"false\" = \"true\" ]; then\n    MERGE_SCOPE_MERGED=\"\"\nfi\nmerge_scope_prepare \"results\" \"S1,S2\" \"$MERGE_SCOPE_MERGED\" \".oxo-flow/merge_scope\"\nsamtools sort \\\n    -@ 6 \\\n    -o results/bwa/library/S1.Lb.sorted.bam \\\n    -T \"$SCRATCH/sort\" \\\n    results/bwa/library/S1.Lb.bam\n[ -s results/bwa/library/S1.Lb.sorted.bam ] || { echo \"samtools_sort_stats: empty sorted BAM for S1\" >&2; exit 1; }\n\nsamtools \\\n    index \\\n    -@ 5 \\\n    results/bwa/library/S1.Lb.sorted.bam\n[ -s results/bwa/library/S1.Lb.sorted.bam.bai ] || { echo \"samtools_sort_stats: missing index for S1\" >&2; exit 1; }\n\nsamtools \\\n    stats \\\n    --threads 6 \\\n    --reference test/fixtures/genome/genome.fa \\\n    results/bwa/library/S1.Lb.sorted.bam \\\n    > results/bwa/library/samtools_stats/S1.Lb.sorted.bam.stats\n[ -s results/bwa/library/samtools_stats/S1.Lb.sorted.bam.stats ] || { echo \"samtools_sort_stats: empty stats for S1\" >&2; exit 1; }\n\nsamtools \\\n    flagstat \\\n    --threads 6 \\\n    results/bwa/library/S1.Lb.sorted.bam \\\n    > results/bwa/library/samtools_stats/S1.Lb.sorted.bam.flagstat\n[ -s results/bwa/library/samtools_stats/S1.Lb.sorted.bam.flagstat ] || { echo \"samtools_sort_stats: empty flagstat for S1\" >&2; exit 1; }\n\nsamtools idxstats results/bwa/library/S1.Lb.sorted.bam \\\n    > results/bwa/library/samtools_stats/S1.Lb.sorted.bam.idxstats\n[ -s results/bwa/library/samtools_stats/S1.Lb.sorted.bam.idxstats ] || { echo \"samtools_sort_stats: empty idxstats for S1\" >&2; exit 1; }\n'"
+          ],
+          [
+            "samtools_sort_stats_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n samtools-39f447ef bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/library'\\'' '\\''results/bwa/library/samtools_stats'\\''\nset -euo pipefail\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/samtools_sort_stats.S2.XXXXXX\")\ncleanup_samtools_sort_stats() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_samtools_sort_stats EXIT\nexport TMPDIR=\"$SCRATCH\"\nrm -f results/bwa/library/S2.Lb.sorted.bam results/bwa/library/S2.Lb.sorted.bam.bai results/bwa/library/samtools_stats/S2.Lb.sorted.bam.stats results/bwa/library/samtools_stats/S2.Lb.sorted.bam.flagstat results/bwa/library/samtools_stats/S2.Lb.sorted.bam.idxstats\n# Merge-scope guard: refresh allowed sample markers and prune stale merged\n# pseudo-sample artifacts before any input_groups consumer can run (those\n# rules depend_on samtools_sort_stats and gate on the marker).\n. scripts/merge_scope.sh\nMERGE_SCOPE_MERGED=\"\"\nif [ \"false\" = \"true\" ]; then\n    MERGE_SCOPE_MERGED=\"\"\nfi\nmerge_scope_prepare \"results\" \"S1,S2\" \"$MERGE_SCOPE_MERGED\" \".oxo-flow/merge_scope\"\nsamtools sort \\\n    -@ 6 \\\n    -o results/bwa/library/S2.Lb.sorted.bam \\\n    -T \"$SCRATCH/sort\" \\\n    results/bwa/library/S2.Lb.bam\n[ -s results/bwa/library/S2.Lb.sorted.bam ] || { echo \"samtools_sort_stats: empty sorted BAM for S2\" >&2; exit 1; }\n\nsamtools \\\n    index \\\n    -@ 5 \\\n    results/bwa/library/S2.Lb.sorted.bam\n[ -s results/bwa/library/S2.Lb.sorted.bam.bai ] || { echo \"samtools_sort_stats: missing index for S2\" >&2; exit 1; }\n\nsamtools \\\n    stats \\\n    --threads 6 \\\n    --reference test/fixtures/genome/genome.fa \\\n    results/bwa/library/S2.Lb.sorted.bam \\\n    > results/bwa/library/samtools_stats/S2.Lb.sorted.bam.stats\n[ -s results/bwa/library/samtools_stats/S2.Lb.sorted.bam.stats ] || { echo \"samtools_sort_stats: empty stats for S2\" >&2; exit 1; }\n\nsamtools \\\n    flagstat \\\n    --threads 6 \\\n    results/bwa/library/S2.Lb.sorted.bam \\\n    > results/bwa/library/samtools_stats/S2.Lb.sorted.bam.flagstat\n[ -s results/bwa/library/samtools_stats/S2.Lb.sorted.bam.flagstat ] || { echo \"samtools_sort_stats: empty flagstat for S2\" >&2; exit 1; }\n\nsamtools idxstats results/bwa/library/S2.Lb.sorted.bam \\\n    > results/bwa/library/samtools_stats/S2.Lb.sorted.bam.idxstats\n[ -s results/bwa/library/samtools_stats/S2.Lb.sorted.bam.idxstats ] || { echo \"samtools_sort_stats: empty idxstats for S2\" >&2; exit 1; }\n'"
+          ],
+          [
+            "picard_mergesamfiles_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n picard-samtools-3e0be85e bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library'\\''\nset -euo pipefail\n# Absolute-safe source resolution: config.out_dir may be absolute (common on\n# HPC); prefixing an absolute input with $PWD produced a dangling\n# $PWD//abs/path symlink.\ncase \"results/bwa/library/S1.Lb.sorted.bam\" in\n    /*) SRC=\"results/bwa/library/S1.Lb.sorted.bam\" ;;\n    *)  SRC=\"$PWD/results/bwa/library/S1.Lb.sorted.bam\" ;;\nesac\nln -sf \"$SRC\" \"results/bwa/merged_library/S1.mLb.sorted.bam\"\n[ -e \"results/bwa/merged_library/S1.mLb.sorted.bam\" ] || { echo \"picard_mergesamfiles: dangling symlink for S1\" >&2; exit 1; }\n'"
+          ],
+          [
+            "picard_mergesamfiles_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n picard-samtools-3e0be85e bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library'\\''\nset -euo pipefail\n# Absolute-safe source resolution: config.out_dir may be absolute (common on\n# HPC); prefixing an absolute input with $PWD produced a dangling\n# $PWD//abs/path symlink.\ncase \"results/bwa/library/S2.Lb.sorted.bam\" in\n    /*) SRC=\"results/bwa/library/S2.Lb.sorted.bam\" ;;\n    *)  SRC=\"$PWD/results/bwa/library/S2.Lb.sorted.bam\" ;;\nesac\nln -sf \"$SRC\" \"results/bwa/merged_library/S2.mLb.sorted.bam\"\n[ -e \"results/bwa/merged_library/S2.mLb.sorted.bam\" ] || { echo \"picard_mergesamfiles: dangling symlink for S2\" >&2; exit 1; }\n'"
+          ],
+          [
+            "picard_markduplicates_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n picard-samtools-3e0be85e bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library'\\'' '\\''results/bwa/merged_library/picard_metrics'\\'' '\\''results/bwa/merged_library/samtools_stats'\\''\nset -euo pipefail\nXMX=$(( 8 * 1024 ))\n# Per-instance Picard scratch (one instance per sample; a shared repo-root\n# tmp/ dir is cross-sample scratch).\nPICARD_TMP=$(mktemp -d \"${TMPDIR:-/tmp}/picard_markduplicates.S1.XXXXXX\")\ncleanup_picard_tmp() { rm -rf \"$PICARD_TMP\"; }\ntrap cleanup_picard_tmp EXIT\npicard \\\n    -Xmx${XMX}M \\\n    MarkDuplicates \\\n    --ASSUME_SORTED true \\\n    --REMOVE_DUPLICATES false \\\n    --VALIDATION_STRINGENCY LENIENT \\\n    --TMP_DIR \"$PICARD_TMP\" \\\n    --INPUT results/bwa/merged_library/S1.mLb.sorted.bam \\\n    --OUTPUT results/bwa/merged_library/S1.mLb.mkD.sorted.bam \\\n    --REFERENCE_SEQUENCE test/fixtures/genome/genome.fa \\\n    --METRICS_FILE results/bwa/merged_library/picard_metrics/S1.mLb.mkD.sorted.MarkDuplicates.metrics.txt\n\nsamtools \\\n    index \\\n    -@ 5 \\\n    results/bwa/merged_library/S1.mLb.mkD.sorted.bam\n\nsamtools \\\n    stats \\\n    --threads 6 \\\n    --reference test/fixtures/genome/genome.fa \\\n    results/bwa/merged_library/S1.mLb.mkD.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S1.mLb.mkD.sorted.bam.stats\n\nsamtools \\\n    flagstat \\\n    --threads 6 \\\n    results/bwa/merged_library/S1.mLb.mkD.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S1.mLb.mkD.sorted.bam.flagstat\n\nsamtools idxstats results/bwa/merged_library/S1.mLb.mkD.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S1.mLb.mkD.sorted.bam.idxstats\n'"
+          ],
+          [
+            "picard_markduplicates_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n picard-samtools-3e0be85e bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library'\\'' '\\''results/bwa/merged_library/picard_metrics'\\'' '\\''results/bwa/merged_library/samtools_stats'\\''\nset -euo pipefail\nXMX=$(( 8 * 1024 ))\n# Per-instance Picard scratch (one instance per sample; a shared repo-root\n# tmp/ dir is cross-sample scratch).\nPICARD_TMP=$(mktemp -d \"${TMPDIR:-/tmp}/picard_markduplicates.S2.XXXXXX\")\ncleanup_picard_tmp() { rm -rf \"$PICARD_TMP\"; }\ntrap cleanup_picard_tmp EXIT\npicard \\\n    -Xmx${XMX}M \\\n    MarkDuplicates \\\n    --ASSUME_SORTED true \\\n    --REMOVE_DUPLICATES false \\\n    --VALIDATION_STRINGENCY LENIENT \\\n    --TMP_DIR \"$PICARD_TMP\" \\\n    --INPUT results/bwa/merged_library/S2.mLb.sorted.bam \\\n    --OUTPUT results/bwa/merged_library/S2.mLb.mkD.sorted.bam \\\n    --REFERENCE_SEQUENCE test/fixtures/genome/genome.fa \\\n    --METRICS_FILE results/bwa/merged_library/picard_metrics/S2.mLb.mkD.sorted.MarkDuplicates.metrics.txt\n\nsamtools \\\n    index \\\n    -@ 5 \\\n    results/bwa/merged_library/S2.mLb.mkD.sorted.bam\n\nsamtools \\\n    stats \\\n    --threads 6 \\\n    --reference test/fixtures/genome/genome.fa \\\n    results/bwa/merged_library/S2.mLb.mkD.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S2.mLb.mkD.sorted.bam.stats\n\nsamtools \\\n    flagstat \\\n    --threads 6 \\\n    results/bwa/merged_library/S2.mLb.mkD.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S2.mLb.mkD.sorted.bam.flagstat\n\nsamtools idxstats results/bwa/merged_library/S2.mLb.mkD.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S2.mLb.mkD.sorted.bam.idxstats\n'"
+          ],
+          [
+            "bamtools_filter_cohort_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bamtools-samtools-ab378e86 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library'\\'' '\\''results/bwa/merged_library/samtools_stats'\\''\nset -euo pipefail\nBLACKLIST=\"\"\nif [ -n \"\" ] || [ -n \"\" ]; then\n    INCLUDE_BED=\"results/genome/genome.fa.include_regions.bed\"\n    [ -s \"$INCLUDE_BED\" ] || { echo \"bamtools_filter: include-regions BED missing/empty: $INCLUDE_BED (mito::genome_blacklist_regions did not produce it)\" >&2; exit 1; }\n    BLACKLIST=\"-L $INCLUDE_BED\"\nelif [ -n \"\" ]; then\n    [ -s \"\" ] || { echo \"bamtools_filter: configured blacklist BED missing/empty: \" >&2; exit 1; }\n    BLACKLIST=\"-L \"\nfi\n# Upstream BAMTOOLS_FILTER ext.args gates duplicate and multi-mapper removal:\n#   params.keep_dups ? '\\'''\\'' : '\\''-F 0x0400'\\''\n#   params.keep_multi_map ? '\\'''\\'' : '\\''-q 1'\\''\nFILTER_ARGS=\"-F 0x004\"\n[ \"false\" = \"true\" ] || FILTER_ARGS=\"$FILTER_ARGS -F 0x0400\"\n[ \"false\" = \"true\" ] || FILTER_ARGS=\"$FILTER_ARGS -q 1\"\nsamtools view \\\n    $FILTER_ARGS \\\n    $BLACKLIST \\\n    -b results/bwa/merged_library/S1.mLb.mkD.sorted.bam \\\n    | bamtools filter \\\n        -out results/bwa/merged_library/S1.mLb.clN.sorted.bam \\\n        -script assets/bamtools_filter_se.json\n[ -s results/bwa/merged_library/S1.mLb.clN.sorted.bam ] || { echo \"bamtools_filter: empty filtered BAM for S1\" >&2; exit 1; }\n\nsamtools \\\n    index \\\n    -@ 5 \\\n    results/bwa/merged_library/S1.mLb.clN.sorted.bam\n\nsamtools \\\n    stats \\\n    --threads 6 \\\n    --reference test/fixtures/genome/genome.fa \\\n    results/bwa/merged_library/S1.mLb.clN.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.stats\n\nsamtools \\\n    flagstat \\\n    --threads 6 \\\n    results/bwa/merged_library/S1.mLb.clN.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.flagstat\n\nsamtools idxstats results/bwa/merged_library/S1.mLb.clN.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.idxstats\n'"
+          ],
+          [
+            "bamtools_filter_cohort_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bamtools-samtools-ab378e86 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library'\\'' '\\''results/bwa/merged_library/samtools_stats'\\''\nset -euo pipefail\nBLACKLIST=\"\"\nif [ -n \"\" ] || [ -n \"\" ]; then\n    INCLUDE_BED=\"results/genome/genome.fa.include_regions.bed\"\n    [ -s \"$INCLUDE_BED\" ] || { echo \"bamtools_filter: include-regions BED missing/empty: $INCLUDE_BED (mito::genome_blacklist_regions did not produce it)\" >&2; exit 1; }\n    BLACKLIST=\"-L $INCLUDE_BED\"\nelif [ -n \"\" ]; then\n    [ -s \"\" ] || { echo \"bamtools_filter: configured blacklist BED missing/empty: \" >&2; exit 1; }\n    BLACKLIST=\"-L \"\nfi\n# Upstream BAMTOOLS_FILTER ext.args gates duplicate and multi-mapper removal:\n#   params.keep_dups ? '\\'''\\'' : '\\''-F 0x0400'\\''\n#   params.keep_multi_map ? '\\'''\\'' : '\\''-q 1'\\''\nFILTER_ARGS=\"-F 0x004\"\n[ \"false\" = \"true\" ] || FILTER_ARGS=\"$FILTER_ARGS -F 0x0400\"\n[ \"false\" = \"true\" ] || FILTER_ARGS=\"$FILTER_ARGS -q 1\"\nsamtools view \\\n    $FILTER_ARGS \\\n    $BLACKLIST \\\n    -b results/bwa/merged_library/S2.mLb.mkD.sorted.bam \\\n    | bamtools filter \\\n        -out results/bwa/merged_library/S2.mLb.clN.sorted.bam \\\n        -script assets/bamtools_filter_se.json\n[ -s results/bwa/merged_library/S2.mLb.clN.sorted.bam ] || { echo \"bamtools_filter: empty filtered BAM for S2\" >&2; exit 1; }\n\nsamtools \\\n    index \\\n    -@ 5 \\\n    results/bwa/merged_library/S2.mLb.clN.sorted.bam\n\nsamtools \\\n    stats \\\n    --threads 6 \\\n    --reference test/fixtures/genome/genome.fa \\\n    results/bwa/merged_library/S2.mLb.clN.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.stats\n\nsamtools \\\n    flagstat \\\n    --threads 6 \\\n    results/bwa/merged_library/S2.mLb.clN.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.flagstat\n\nsamtools idxstats results/bwa/merged_library/S2.mLb.clN.sorted.bam \\\n    > results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.idxstats\n'"
+          ],
+          [
+            "merge_replicates",
+            "set -euo pipefail\nXMX=$(( {config.picard_xmx_gb} * 1024 ))\n# {input} renders the input_groups BAM list first, then the declared\n# reference inputs; keep only the per-replicate BAM files. If input_groups\n# did not populate the BAMs only the reference inputs remain — fail fast\n# with the upgrade hint.\nINPUT_FLAGS=\"\"\nBAM_COUNT=0\nfor path in {input}; do\n    case \"$path\" in\n        *.mLb.clN.sorted.bam)\n            [ -s \"$path\" ] || { echo \"merge_replicates: per-replicate BAM missing/empty for '{sample}': $path\" >&2; exit 1; }\n            INPUT_FLAGS=\"$INPUT_FLAGS --INPUT $path\"\n            BAM_COUNT=$((BAM_COUNT + 1))\n            ;;\n    esac\ndone\nif [ \"$BAM_COUNT\" -eq 0 ]; then\n    echo \"merge_replicates: no per-replicate BAMs for '{sample}' — input_groups did not populate {input}; oxo-flow >= 0.36.1 is required\" >&2\n    exit 1\nfi\n# Per-instance Picard scratch (one instance per merged sample). Merge and\n# duplicate-mark in scratch, then publish atomically so an interrupted rerun\n# never leaves a half-written canonical BAM.\nMERGE_TMP=$(mktemp -d \"${TMPDIR:-/tmp}/merge_replicates.{sample}.XXXXXX\")\ncleanup_merge_tmp() { rm -rf \"$MERGE_TMP\"; }\ntrap cleanup_merge_tmp EXIT\nMERGED_RAW=\"$MERGE_TMP/{sample}.mLb.merged.bam\"\nMERGED_CLN=\"$MERGE_TMP/{sample}.mLb.clN.sorted.bam\"\nMERGED_METRICS=\"$MERGE_TMP/{sample}.mLb.clN.sorted.MarkDuplicates.metrics.txt\"\npicard \\\n    -Xmx${XMX}M \\\n    MergeSamFiles \\\n    --SORT_ORDER coordinate \\\n    --VALIDATION_STRINGENCY LENIENT \\\n    --TMP_DIR \"$MERGE_TMP\" \\\n    $INPUT_FLAGS \\\n    --OUTPUT \"$MERGED_RAW\"\n[ -s \"$MERGED_RAW\" ] || { echo \"merge_replicates: empty merged BAM for '{sample}'\" >&2; exit 1; }\n# Upstream MERGED_REPLICATE_MARKDUPLICATES_PICARD: re-run MarkDuplicates on\n# the merged BAM with --REMOVE_DUPLICATES true (duplicates across replicate\n# libraries are only visible after merging).\npicard \\\n    -Xmx${XMX}M \\\n    MarkDuplicates \\\n    --ASSUME_SORTED true \\\n    --REMOVE_DUPLICATES true \\\n    --VALIDATION_STRINGENCY LENIENT \\\n    --TMP_DIR \"$MERGE_TMP\" \\\n    --INPUT \"$MERGED_RAW\" \\\n    --OUTPUT \"$MERGED_CLN\" \\\n    --REFERENCE_SEQUENCE {config.reference} \\\n    --METRICS_FILE \"$MERGED_METRICS\"\n[ -s \"$MERGED_CLN\" ] || { echo \"merge_replicates: empty duplicate-marked BAM for '{sample}'\" >&2; exit 1; }\n[ -s \"$MERGED_METRICS\" ] || { echo \"merge_replicates: empty MarkDuplicates metrics for '{sample}'\" >&2; exit 1; }\nmkdir -p {config.out_dir}/bwa/merged_library/picard_metrics {config.out_dir}/bwa/merged_library/samtools_stats\nmv -f \"$MERGED_CLN\" {config.out_dir}/bwa/merged_library/{sample}.mLb.clN.sorted.bam\nmv -f \"$MERGED_METRICS\" {config.out_dir}/bwa/merged_library/picard_metrics/{sample}.mLb.clN.sorted.MarkDuplicates.metrics.txt\n\nsamtools \\\n    index \\\n    -@ 5 \\\n    {config.out_dir}/bwa/merged_library/{sample}.mLb.clN.sorted.bam\n\nsamtools \\\n    stats \\\n    --threads {threads} \\\n    --reference {config.reference} \\\n    {config.out_dir}/bwa/merged_library/{sample}.mLb.clN.sorted.bam \\\n    > {config.out_dir}/bwa/merged_library/samtools_stats/{sample}.mLb.clN.sorted.bam.stats\n\nsamtools \\\n    flagstat \\\n    --threads {threads} \\\n    {config.out_dir}/bwa/merged_library/{sample}.mLb.clN.sorted.bam \\\n    > {config.out_dir}/bwa/merged_library/samtools_stats/{sample}.mLb.clN.sorted.bam.flagstat\n\nsamtools idxstats {config.out_dir}/bwa/merged_library/{sample}.mLb.clN.sorted.bam \\\n    > {config.out_dir}/bwa/merged_library/samtools_stats/{sample}.mLb.clN.sorted.bam.idxstats\n (declared template — no execution record)"
+          ],
+          [
+            "macs2_callpeak_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n macs2-998c5dc0 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/macs2/broad_peak'\\''\nset -euo pipefail\n# Clear stale declared outputs FIRST, before any early-exit validation, so a\n# gated rejection (narrow_peak, missing khmer estimate) or a failed tool call\n# never leaves old peaks looking like fresh results.\nrm -f results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.broadPeak \\\n      results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.gappedPeak \\\n      results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.xls\n# Narrow peaks are not supported by this port: every downstream consumer\n# (HOMER, FRiP, QC plots, consensus, DESeq2, IGV, MultiQC) is broadPeak-only.\n# Reject rather than silently emit broad peaks under a narrow_peak=true config.\nif [ \"false\" = \"true\" ]; then\n    echo \"macs2_callpeak: config.narrow_peak=true is not supported by this port (broad peaks only; downstream rules are broadPeak-specific) — set narrow_peak=false or run upstream nf-core/atacseq\" >&2\n    exit 1\nfi\n# config.macs_gsize = \"\" routes the genome size through the khmer estimate\n# (ref::khmer_uniquekmers); a fixed value is used as-is (upstream\n# `if (!params.macs_gsize)` wiring).\nif [ -n \"2.7e9\" ]; then\n    GSIZE=\"2.7e9\"\nelse\n    [ -s results/genome/kmers.txt ] || { echo \"macs2_callpeak: missing khmer genome-size estimate results/genome/kmers.txt\" >&2; exit 1; }\n    GSIZE=$(cat results/genome/kmers.txt)\n    [ -n \"$GSIZE\" ] || { echo \"macs2_callpeak: empty khmer genome-size estimate\" >&2; exit 1; }\nfi\n\n# Upstream MACS2_CALLPEAK selects BAM for single-end data and BAMPE for\n# paired-end data (meta.single_end ? '\\''BAM'\\'' : '\\''BAMPE'\\'').\nFORMAT=\"BAM\"\n[ \"false\" = \"true\" ] && FORMAT=\"BAMPE\"\nmacs2 \\\n    callpeak \\\n    --keep-dup all \\\n    --nomodel \\\n    --broad \\\n    --broad-cutoff 0.1 \\\n    --gsize $GSIZE \\\n    --format $FORMAT \\\n    --name S1.mLb.clN \\\n    --treatment results/bwa/merged_library/S1.mLb.clN.sorted.bam\n\nmv S1.mLb.clN_peaks.broadPeak results/bwa/merged_library/macs2/broad_peak/\nmv S1.mLb.clN_peaks.gappedPeak results/bwa/merged_library/macs2/broad_peak/\nmv S1.mLb.clN_peaks.xls results/bwa/merged_library/macs2/broad_peak/\n'"
+          ],
+          [
+            "macs2_callpeak_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n macs2-998c5dc0 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/macs2/broad_peak'\\''\nset -euo pipefail\n# Clear stale declared outputs FIRST, before any early-exit validation, so a\n# gated rejection (narrow_peak, missing khmer estimate) or a failed tool call\n# never leaves old peaks looking like fresh results.\nrm -f results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.broadPeak \\\n      results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.gappedPeak \\\n      results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.xls\n# Narrow peaks are not supported by this port: every downstream consumer\n# (HOMER, FRiP, QC plots, consensus, DESeq2, IGV, MultiQC) is broadPeak-only.\n# Reject rather than silently emit broad peaks under a narrow_peak=true config.\nif [ \"false\" = \"true\" ]; then\n    echo \"macs2_callpeak: config.narrow_peak=true is not supported by this port (broad peaks only; downstream rules are broadPeak-specific) — set narrow_peak=false or run upstream nf-core/atacseq\" >&2\n    exit 1\nfi\n# config.macs_gsize = \"\" routes the genome size through the khmer estimate\n# (ref::khmer_uniquekmers); a fixed value is used as-is (upstream\n# `if (!params.macs_gsize)` wiring).\nif [ -n \"2.7e9\" ]; then\n    GSIZE=\"2.7e9\"\nelse\n    [ -s results/genome/kmers.txt ] || { echo \"macs2_callpeak: missing khmer genome-size estimate results/genome/kmers.txt\" >&2; exit 1; }\n    GSIZE=$(cat results/genome/kmers.txt)\n    [ -n \"$GSIZE\" ] || { echo \"macs2_callpeak: empty khmer genome-size estimate\" >&2; exit 1; }\nfi\n\n# Upstream MACS2_CALLPEAK selects BAM for single-end data and BAMPE for\n# paired-end data (meta.single_end ? '\\''BAM'\\'' : '\\''BAMPE'\\'').\nFORMAT=\"BAM\"\n[ \"false\" = \"true\" ] && FORMAT=\"BAMPE\"\nmacs2 \\\n    callpeak \\\n    --keep-dup all \\\n    --nomodel \\\n    --broad \\\n    --broad-cutoff 0.1 \\\n    --gsize $GSIZE \\\n    --format $FORMAT \\\n    --name S2.mLb.clN \\\n    --treatment results/bwa/merged_library/S2.mLb.clN.sorted.bam\n\nmv S2.mLb.clN_peaks.broadPeak results/bwa/merged_library/macs2/broad_peak/\nmv S2.mLb.clN_peaks.gappedPeak results/bwa/merged_library/macs2/broad_peak/\nmv S2.mLb.clN_peaks.xls results/bwa/merged_library/macs2/broad_peak/\n'"
+          ],
+          [
+            "homer_annotatepeaks_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n homer-0dfcacbe bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/macs2/broad_peak'\\''\nset -euo pipefail\nGTF=\"test/fixtures/genome/genes.gtf\"\n[ -s \"$GTF\" ] || { echo \"homer_annotatepeaks: GTF missing/empty for '\\''S1'\\'': $GTF\" >&2; exit 1; }\nannotatePeaks.pl \\\n    results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.broadPeak \\\n    test/fixtures/genome/genome.fa \\\n    -gid \\\n    -gtf \"$GTF\" \\\n    -cpu 6 \\\n    > results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.annotatePeaks.txt\n'"
+          ],
+          [
+            "homer_annotatepeaks_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n homer-0dfcacbe bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/macs2/broad_peak'\\''\nset -euo pipefail\nGTF=\"test/fixtures/genome/genes.gtf\"\n[ -s \"$GTF\" ] || { echo \"homer_annotatepeaks: GTF missing/empty for '\\''S2'\\'': $GTF\" >&2; exit 1; }\nannotatePeaks.pl \\\n    results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.broadPeak \\\n    test/fixtures/genome/genome.fa \\\n    -gid \\\n    -gtf \"$GTF\" \\\n    -cpu 6 \\\n    > results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.annotatePeaks.txt\n'"
+          ],
+          [
+            "homer_annotatepeaks_gff",
+            "set -euo pipefail\nGTF=\"{config.out_dir}/genome/index/ref.gtf\"\n[ -s \"$GTF\" ] || { echo \"homer_annotatepeaks_gff: GFFREAD GTF missing/empty for '{sample}': $GTF\" >&2; exit 1; }\nannotatePeaks.pl \\\n    {input[0]} \\\n    {config.reference} \\\n    -gid \\\n    -gtf \"$GTF\" \\\n    -cpu {threads} \\\n    > {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "frip_score_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bedtools-samtools-949ee8af bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/macs2/broad_peak/qc'\\''\nset -euo pipefail\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/frip_score.S1.XXXXXX\")\ncleanup_frip_scratch() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_frip_scratch EXIT\nrm -f results/bwa/merged_library/macs2/broad_peak/qc/S1.FRiP.txt\nREADS_IN_PEAKS=$(intersectBed -a results/bwa/merged_library/S1.mLb.clN.sorted.bam -b $(printf '\\''%s\\n'\\'' results/bwa/merged_library/S1.mLb.clN.sorted.bam results/bwa/merged_library/S1.mLb.clN.sorted.bam results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.broadPeak | tail -1) -bed -c -f 0.20 | awk -F '\\''\\t'\\'' '\\''{sum += $NF} END {print sum}'\\'')\n# Keep the flagstat in per-rule scratch: writing it beside the shared input\n# BAM left an undeclared sidecar in results/ (stale artifacts, MultiQC scans).\nsamtools flagstat results/bwa/merged_library/S1.mLb.clN.sorted.bam > \"$SCRATCH/flagstat.txt\"\nMAPPED=$(grep '\\''mapped ('\\'' \"$SCRATCH/flagstat.txt\" | grep -v \"primary\" | awk '\\''{print $1; exit}'\\'')\n[ -n \"$MAPPED\" ] || { echo \"frip_score: no mapped read count for S1\" >&2; exit 1; }\nprintf '\\''%s'\\'' \"$MAPPED\" | grep -Eq '\\''^[0-9]+$'\\'' || { echo \"frip_score: invalid mapped count '\\''$MAPPED'\\'' for S1\" >&2; exit 1; }\n[ \"$MAPPED\" -gt 0 ] || { echo \"frip_score: zero mapped reads for S1\" >&2; exit 1; }\nawk -v a=\"$READS_IN_PEAKS\" -v m=\"$MAPPED\" -v OFS='\\''\\t'\\'' '\\''BEGIN { print \"S1\", a/m }'\\'' > \"$SCRATCH/frip.txt\"\n[ -s \"$SCRATCH/frip.txt\" ] || { echo \"frip_score: empty FRiP output for S1\" >&2; exit 1; }\nmv \"$SCRATCH/frip.txt\" results/bwa/merged_library/macs2/broad_peak/qc/S1.FRiP.txt\n[ -s results/bwa/merged_library/macs2/broad_peak/qc/S1.FRiP.txt ] || { echo \"frip_score: published FRiP output missing or empty: results/bwa/merged_library/macs2/broad_peak/qc/S1.FRiP.txt\" >&2; exit 1; }\n'"
+          ],
+          [
+            "frip_score_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bedtools-samtools-949ee8af bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/macs2/broad_peak/qc'\\''\nset -euo pipefail\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/frip_score.S2.XXXXXX\")\ncleanup_frip_scratch() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_frip_scratch EXIT\nrm -f results/bwa/merged_library/macs2/broad_peak/qc/S2.FRiP.txt\nREADS_IN_PEAKS=$(intersectBed -a results/bwa/merged_library/S2.mLb.clN.sorted.bam -b $(printf '\\''%s\\n'\\'' results/bwa/merged_library/S2.mLb.clN.sorted.bam results/bwa/merged_library/S2.mLb.clN.sorted.bam results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.broadPeak | tail -1) -bed -c -f 0.20 | awk -F '\\''\\t'\\'' '\\''{sum += $NF} END {print sum}'\\'')\n# Keep the flagstat in per-rule scratch: writing it beside the shared input\n# BAM left an undeclared sidecar in results/ (stale artifacts, MultiQC scans).\nsamtools flagstat results/bwa/merged_library/S2.mLb.clN.sorted.bam > \"$SCRATCH/flagstat.txt\"\nMAPPED=$(grep '\\''mapped ('\\'' \"$SCRATCH/flagstat.txt\" | grep -v \"primary\" | awk '\\''{print $1; exit}'\\'')\n[ -n \"$MAPPED\" ] || { echo \"frip_score: no mapped read count for S2\" >&2; exit 1; }\nprintf '\\''%s'\\'' \"$MAPPED\" | grep -Eq '\\''^[0-9]+$'\\'' || { echo \"frip_score: invalid mapped count '\\''$MAPPED'\\'' for S2\" >&2; exit 1; }\n[ \"$MAPPED\" -gt 0 ] || { echo \"frip_score: zero mapped reads for S2\" >&2; exit 1; }\nawk -v a=\"$READS_IN_PEAKS\" -v m=\"$MAPPED\" -v OFS='\\''\\t'\\'' '\\''BEGIN { print \"S2\", a/m }'\\'' > \"$SCRATCH/frip.txt\"\n[ -s \"$SCRATCH/frip.txt\" ] || { echo \"frip_score: empty FRiP output for S2\" >&2; exit 1; }\nmv \"$SCRATCH/frip.txt\" results/bwa/merged_library/macs2/broad_peak/qc/S2.FRiP.txt\n[ -s results/bwa/merged_library/macs2/broad_peak/qc/S2.FRiP.txt ] || { echo \"frip_score: published FRiP output missing or empty: results/bwa/merged_library/macs2/broad_peak/qc/S2.FRiP.txt\" >&2; exit 1; }\n'"
+          ],
+          [
+            "bedtools_genomecov_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bedtools-1c3a9ea6 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/bigwig'\\'' '\\''results/bwa/merged_library/bigwig/scale'\\''\nset -euo pipefail\n\n# Per-instance private scratch: one instance runs per sample and instances\n# execute concurrently in the shared workdir, so a fixed tmp.bg interleaves\n# between samples (live failure: \"Differing number of BED fields\").\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/genomecov.S1.XXXXXX\")\ncleanup_genomecov_scratch() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_genomecov_scratch EXIT\n\nSCALE_FACTOR=$(grep '\\''[0-9] mapped ('\\'' $(printf '\\''%s\\n'\\'' results/bwa/merged_library/S1.mLb.clN.sorted.bam results/bwa/merged_library/S1.mLb.clN.sorted.bam results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.flagstat | tail -1) | awk '\\''{print 1000000/$1}'\\'')\n[ -n \"$SCALE_FACTOR\" ] || { echo \"bedtools_genomecov: empty scale factor for S1\" >&2; exit 1; }\necho $SCALE_FACTOR > results/bwa/merged_library/bigwig/scale/S1.mLb.clN.scale_factor.txt\n\nbedtools \\\n    genomecov \\\n    -ibam results/bwa/merged_library/S1.mLb.clN.sorted.bam \\\n    -bg \\\n    -scale $SCALE_FACTOR \\\n    -fs 200 \\\n> \"$SCRATCH/tmp.bg\"\n[ -s \"$SCRATCH/tmp.bg\" ] || { echo \"bedtools_genomecov: empty coverage for S1\" >&2; exit 1; }\n\nbedtools sort -i \"$SCRATCH/tmp.bg\" > results/bwa/merged_library/bigwig/S1.mLb.clN.bedGraph\n[ -s results/bwa/merged_library/bigwig/S1.mLb.clN.bedGraph ] || { echo \"bedtools_genomecov: empty bedGraph for S1\" >&2; exit 1; }\n'"
+          ],
+          [
+            "bedtools_genomecov_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bedtools-1c3a9ea6 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/bigwig'\\'' '\\''results/bwa/merged_library/bigwig/scale'\\''\nset -euo pipefail\n\n# Per-instance private scratch: one instance runs per sample and instances\n# execute concurrently in the shared workdir, so a fixed tmp.bg interleaves\n# between samples (live failure: \"Differing number of BED fields\").\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/genomecov.S2.XXXXXX\")\ncleanup_genomecov_scratch() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_genomecov_scratch EXIT\n\nSCALE_FACTOR=$(grep '\\''[0-9] mapped ('\\'' $(printf '\\''%s\\n'\\'' results/bwa/merged_library/S2.mLb.clN.sorted.bam results/bwa/merged_library/S2.mLb.clN.sorted.bam results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.flagstat | tail -1) | awk '\\''{print 1000000/$1}'\\'')\n[ -n \"$SCALE_FACTOR\" ] || { echo \"bedtools_genomecov: empty scale factor for S2\" >&2; exit 1; }\necho $SCALE_FACTOR > results/bwa/merged_library/bigwig/scale/S2.mLb.clN.scale_factor.txt\n\nbedtools \\\n    genomecov \\\n    -ibam results/bwa/merged_library/S2.mLb.clN.sorted.bam \\\n    -bg \\\n    -scale $SCALE_FACTOR \\\n    -fs 200 \\\n> \"$SCRATCH/tmp.bg\"\n[ -s \"$SCRATCH/tmp.bg\" ] || { echo \"bedtools_genomecov: empty coverage for S2\" >&2; exit 1; }\n\nbedtools sort -i \"$SCRATCH/tmp.bg\" > results/bwa/merged_library/bigwig/S2.mLb.clN.bedGraph\n[ -s results/bwa/merged_library/bigwig/S2.mLb.clN.bedGraph ] || { echo \"bedtools_genomecov: empty bedGraph for S2\" >&2; exit 1; }\n'"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bedgraphtobigwig-b9ef0c67 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/bigwig'\\''\nset -euo pipefail\nbedGraphToBigWig \\\n    results/bwa/merged_library/bigwig/S1.mLb.clN.bedGraph \\\n    test/fixtures/genome/genome.fa.sizes \\\n    results/bwa/merged_library/bigwig/S1.mLb.clN.bigWig\n[ -s results/bwa/merged_library/bigwig/S1.mLb.clN.bigWig ] || { echo \"ucsc_bedgraphtobigwig: empty bigWig for S1\" >&2; exit 1; }\n'"
+          ],
+          [
+            "ucsc_bedgraphtobigwig_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n bedgraphtobigwig-b9ef0c67 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/bigwig'\\''\nset -euo pipefail\nbedGraphToBigWig \\\n    results/bwa/merged_library/bigwig/S2.mLb.clN.bedGraph \\\n    test/fixtures/genome/genome.fa.sizes \\\n    results/bwa/merged_library/bigwig/S2.mLb.clN.bigWig\n[ -s results/bwa/merged_library/bigwig/S2.mLb.clN.bigWig ] || { echo \"ucsc_bedgraphtobigwig: empty bigWig for S2\" >&2; exit 1; }\n'"
+          ],
+          [
+            "deeptools_plots_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n deeptools-cac74aa3 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/deeptools/plotprofile'\\''\nset -euo pipefail\ncomputeMatrix \\\n    scale-regions \\\n    --regionsFileName test/fixtures/genome/gene.bed \\\n    --scoreFileName results/bwa/merged_library/bigwig/S1.mLb.clN.bigWig \\\n    --outFileName results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.scale_regions.computeMatrix.mat.gz \\\n    --outFileNameMatrix results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.scale_regions.computeMatrix.vals.mat.tab \\\n    --numberOfProcessors 12 \\\n    --regionBodyLength 1000 \\\n    --beforeRegionStartLength 3000 \\\n    --afterRegionStartLength 3000 \\\n    --missingDataAsZero \\\n    --skipZeros \\\n    --smartLabels\n\ncomputeMatrix \\\n    reference-point \\\n    --regionsFileName test/fixtures/genome/tss.bed \\\n    --scoreFileName results/bwa/merged_library/bigwig/S1.mLb.clN.bigWig \\\n    --outFileName results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.reference_point.computeMatrix.mat.gz \\\n    --outFileNameMatrix results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.reference_point.computeMatrix.vals.mat.tab \\\n    --numberOfProcessors 12 \\\n    --missingDataAsZero \\\n    --skipZeros \\\n    --smartLabels \\\n    --upstream 3000 \\\n    --downstream 3000\n\nplotProfile \\\n    --matrixFile results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.reference_point.computeMatrix.mat.gz \\\n    --outFileName results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.reference_point.plotProfile.pdf \\\n    --outFileNameData results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.reference_point.plotProfile.tab\n\nplotHeatmap \\\n    --matrixFile results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.scale_regions.computeMatrix.mat.gz \\\n    --outFileName results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.scale_regions.plotHeatmap.pdf \\\n    --outFileNameMatrix results/bwa/merged_library/deeptools/plotprofile/S1.mLb.clN.scale_regions.plotHeatmap.mat.tab\n'"
+          ],
+          [
+            "deeptools_plots_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n deeptools-cac74aa3 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/deeptools/plotprofile'\\''\nset -euo pipefail\ncomputeMatrix \\\n    scale-regions \\\n    --regionsFileName test/fixtures/genome/gene.bed \\\n    --scoreFileName results/bwa/merged_library/bigwig/S2.mLb.clN.bigWig \\\n    --outFileName results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.scale_regions.computeMatrix.mat.gz \\\n    --outFileNameMatrix results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.scale_regions.computeMatrix.vals.mat.tab \\\n    --numberOfProcessors 12 \\\n    --regionBodyLength 1000 \\\n    --beforeRegionStartLength 3000 \\\n    --afterRegionStartLength 3000 \\\n    --missingDataAsZero \\\n    --skipZeros \\\n    --smartLabels\n\ncomputeMatrix \\\n    reference-point \\\n    --regionsFileName test/fixtures/genome/tss.bed \\\n    --scoreFileName results/bwa/merged_library/bigwig/S2.mLb.clN.bigWig \\\n    --outFileName results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.reference_point.computeMatrix.mat.gz \\\n    --outFileNameMatrix results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.reference_point.computeMatrix.vals.mat.tab \\\n    --numberOfProcessors 12 \\\n    --missingDataAsZero \\\n    --skipZeros \\\n    --smartLabels \\\n    --upstream 3000 \\\n    --downstream 3000\n\nplotProfile \\\n    --matrixFile results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.reference_point.computeMatrix.mat.gz \\\n    --outFileName results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.reference_point.plotProfile.pdf \\\n    --outFileNameData results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.reference_point.plotProfile.tab\n\nplotHeatmap \\\n    --matrixFile results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.scale_regions.computeMatrix.mat.gz \\\n    --outFileName results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.scale_regions.plotHeatmap.pdf \\\n    --outFileNameMatrix results/bwa/merged_library/deeptools/plotprofile/S2.mLb.clN.scale_regions.plotHeatmap.mat.tab\n'"
+          ],
+          [
+            "plotfingerprint_S1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n deeptools-cac74aa3 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/deeptools/plotfingerprint'\\''\nset -euo pipefail\nplotFingerprint \\\n    --skipZeros \\\n    --numberOfSamples 500000 \\\n    --labels S1.mLb.clN \\\n    --extendReads 200 \\\n    --bamfiles results/bwa/merged_library/S1.mLb.clN.sorted.bam \\\n    --plotFile results/bwa/merged_library/deeptools/plotfingerprint/S1.mLb.clN.plotFingerprint.pdf \\\n    --outRawCounts results/bwa/merged_library/deeptools/plotfingerprint/S1.mLb.clN.plotFingerprint.raw.txt \\\n    --outQualityMetrics results/bwa/merged_library/deeptools/plotfingerprint/S1.mLb.clN.plotFingerprint.qcmetrics.txt \\\n    --numberOfProcessors 12\n'"
+          ],
+          [
+            "plotfingerprint_S2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n deeptools-cac74aa3 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/bwa/merged_library/deeptools/plotfingerprint'\\''\nset -euo pipefail\nplotFingerprint \\\n    --skipZeros \\\n    --numberOfSamples 500000 \\\n    --labels S2.mLb.clN \\\n    --extendReads 200 \\\n    --bamfiles results/bwa/merged_library/S2.mLb.clN.sorted.bam \\\n    --plotFile results/bwa/merged_library/deeptools/plotfingerprint/S2.mLb.clN.plotFingerprint.pdf \\\n    --outRawCounts results/bwa/merged_library/deeptools/plotfingerprint/S2.mLb.clN.plotFingerprint.raw.txt \\\n    --outQualityMetrics results/bwa/merged_library/deeptools/plotfingerprint/S2.mLb.clN.plotFingerprint.qcmetrics.txt \\\n    --numberOfProcessors 12\n'"
+          ],
+          [
+            "multiqc",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq' && conda run --no-capture-output -n multiqc-ed086bfe bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''results/multiqc'\\''\nset -euo pipefail\n# Run MultiQC in private scratch: the config'\\''s path_filters target the\n# ./results/... layout, so expose config.out_dir as `results` there (the\n# symlink is followed by MultiQC'\\''s directory walk). This makes absolute and\n# external out_dir scan identically to the default relative `results`.\nMQ_TMP=$(mktemp -d \"${TMPDIR:-/tmp}/multiqc.XXXXXX\")\ncleanup_multiqc_tmp() { rm -rf \"$MQ_TMP\"; }\ntrap cleanup_multiqc_tmp EXIT\nln -sf \"$PWD/assets/multiqc_config.yml\" \"$MQ_TMP/multiqc_config.yml\"\ncase \"results\" in\n    /*) MQ_OUT=\"results\" ;;\n    *)  MQ_OUT=\"$PWD/results\" ;;\nesac\nln -sfn \"$MQ_OUT\" \"$MQ_TMP/results\"\n( cd \"$MQ_TMP\" && multiqc -f . )\n[ -s \"$MQ_TMP/multiqc_report.html\" ] || { echo \"multiqc: report not produced\" >&2; exit 1; }\n\n# Fail closed before the relative-target cleanup below if out_dir is root/home.\ncase \"results\" in\n    \"\"|\"/\"|\"~\"|\"~\"/*)\n        echo \"multiqc: refusing unsafe config.out_dir for cleanup: '\\''results'\\''\" >&2\n        exit 1 ;;\nesac\nmkdir -p \"results/multiqc\"\n# re-run safe: the engine re-runs this rule in place on config invalidation,\n# and mv refuses to replace directories the previous run left behind. cd into\n# the target first so cleanup uses relative names: absolute out_dir may sit\n# outside the run workdir, where engine E011 blocks recursive rm on absolute\n# paths; these relative targets are the two fixed MultiQC dirs inside the\n# verified target directory.\n( cd \"results/multiqc\" && rm -rf multiqc_data multiqc_plots )\nmv \"$MQ_TMP/multiqc_report.html\" \"results/multiqc/\"\nmv \"$MQ_TMP/multiqc_data\" \"results/multiqc/\"\nif [ -d \"$MQ_TMP/multiqc_plots\" ]; then mv \"$MQ_TMP/multiqc_plots\" \"results/multiqc/\"; fi\n'"
+          ],
+          [
+            "pe::fastqc_pe",
+            "set -euo pipefail\n. scripts/stage_input_link.sh\n# fastqc_pe and trimgalore_pe run concurrently in the shared workdir; stage\n# the links atomically at the current inputs (stale raw_dir links replaced).\nstage_input_link \"{sample}_1.fastq.gz\" \"{input[0]}\" \"fastqc_pe\"\nstage_input_link \"{sample}_2.fastq.gz\" \"{input[1]}\" \"fastqc_pe\"\nmkdir -p {config.out_dir}/fastqc/zips\nfastqc \\\n    --quiet \\\n    --threads {threads} \\\n    -o {config.out_dir}/fastqc \\\n    {sample}_1.fastq.gz \\\n    {sample}_2.fastq.gz\nmv -f {config.out_dir}/fastqc/{sample}_1_fastqc.zip {config.out_dir}/fastqc/{sample}_2_fastqc.zip {config.out_dir}/fastqc/zips/\n (declared template — no execution record)"
+          ],
+          [
+            "pe::trimgalore_pe",
+            "set -euo pipefail\n. scripts/stage_input_link.sh\n# fastqc_pe and trimgalore_pe run concurrently in the shared workdir; stage\n# the links atomically at the current inputs (stale raw_dir links replaced).\nstage_input_link \"{sample}_1.fastq.gz\" \"{input[0]}\" \"trimgalore_pe\"\nstage_input_link \"{sample}_2.fastq.gz\" \"{input[1]}\" \"trimgalore_pe\"\nmkdir -p {config.out_dir}/trimgalore/fastqc/zips {config.out_dir}/trimgalore/logs\ntrim_galore \\\n    --fastqc \\\n    --cores 8 \\\n    --paired \\\n    --gzip \\\n    {sample}_1.fastq.gz \\\n    {sample}_2.fastq.gz\nmv -f {sample}_1_val_1.fq.gz {sample}_2_val_2.fq.gz {config.out_dir}/trimgalore/\nmv -f {sample}_1_val_1_fastqc.html {sample}_2_val_2_fastqc.html {config.out_dir}/trimgalore/fastqc/\nmv -f {sample}_1_val_1_fastqc.zip {sample}_2_val_2_fastqc.zip {config.out_dir}/trimgalore/fastqc/zips/\nmv -f {sample}_1.fastq.gz_trimming_report.txt {sample}_2.fastq.gz_trimming_report.txt {config.out_dir}/trimgalore/logs/\n (declared template — no execution record)"
+          ],
+          [
+            "pe::bwa_mem_pe",
+            "set -euo pipefail\nSM=$(echo {sample} | sed 's/_T[0-9]*$//')\nif [ \"{config.skip_trimming}\" = \"true\" ]; then\n    R1=\"{config.raw_dir}/{sample}_1.fastq.gz\"\n    R2=\"{config.raw_dir}/{sample}_2.fastq.gz\"\nelse\n    R1=\"{config.out_dir}/trimgalore/{sample}_1_val_1.fq.gz\"\n    R2=\"{config.out_dir}/trimgalore/{sample}_2_val_2.fq.gz\"\nfi\n[ -s \"$R1\" ] || { echo \"bwa_mem_pe: selected R1 missing/empty for {sample}: $R1 (skip_trimming={config.skip_trimming})\" >&2; exit 1; }\n[ -s \"$R2\" ] || { echo \"bwa_mem_pe: selected R2 missing/empty for {sample}: $R2 (skip_trimming={config.skip_trimming})\" >&2; exit 1; }\nif [ -n \"{config.bwa_index_src}\" ]; then\n    BWA_INDEX=\"{config.out_dir}/genome/index/bwa/index.fa\"\nelse\n    BWA_INDEX=\"{config.bwa_index}\"\nfi\nfor ext in amb ann bwt pac sa; do\n    [ -s \"${BWA_INDEX}.${ext}\" ] || { echo \"bwa_mem_pe: missing BWA index component ${BWA_INDEX}.${ext} for {sample}\" >&2; exit 1; }\ndone\nRG=\"@RG\\tID:{sample}\\tSM:$SM\\tPL:ILLUMINA\\tLB:{sample}\\tPU:1\"\n[ -n \"$SM\" ] || { echo \"bwa_mem_pe: empty read-group SM for {sample}\" >&2; exit 1; }\nbwa mem \\\n    -M \\\n    -R \"$RG\" \\\n    -t {threads} \\\n    \"$BWA_INDEX\" \\\n    \"$R1\" \\\n    \"$R2\" \\\n    | samtools view -bh -F 0x0100 -O BAM -o {config.out_dir}/bwa/library/{sample}.Lb.bam -\n[ -s {config.out_dir}/bwa/library/{sample}.Lb.bam ] || { echo \"bwa_mem_pe: empty BAM for {sample}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "pe::bamtools_filter_pe",
+            "set -euo pipefail\nBLACKLIST=\"\"\nif [ -n \"{config.mito_name}\" ] || [ -n \"{config.raw_blacklist}\" ]; then\n    INCLUDE_BED=\"{config.out_dir}/genome/genome.fa.include_regions.bed\"\n    [ -s \"$INCLUDE_BED\" ] || { echo \"bamtools_filter_pe: include-regions BED missing/empty: $INCLUDE_BED (mito::genome_blacklist_regions did not produce it)\" >&2; exit 1; }\n    BLACKLIST=\"-L $INCLUDE_BED\"\nelif [ -n \"{config.blacklist}\" ]; then\n    [ -s \"{config.blacklist}\" ] || { echo \"bamtools_filter_pe: configured blacklist BED missing/empty: {config.blacklist}\" >&2; exit 1; }\n    BLACKLIST=\"-L {config.blacklist}\"\nfi\n# Upstream BAMTOOLS_FILTER ext.args gates duplicate and multi-mapper removal:\n#   params.keep_dups ? '' : '-F 0x0400'\n#   params.keep_multi_map ? '' : '-q 1'\nFILTER_ARGS=\"-F 0x004 -F 0x0008 -f 0x001\"\n[ \"{config.keep_dups}\" = \"true\" ] || FILTER_ARGS=\"$FILTER_ARGS -F 0x0400\"\n[ \"{config.keep_multi_map}\" = \"true\" ] || FILTER_ARGS=\"$FILTER_ARGS -q 1\"\nsamtools view \\\n    $FILTER_ARGS \\\n    $BLACKLIST \\\n    -b {config.out_dir}/bwa/merged_library/{sample}.mLb.mkD.sorted.bam \\\n    | bamtools filter \\\n        -out {config.out_dir}/bwa/merged_library/{sample}.mLb.flT.sorted.bam \\\n        -script assets/bamtools_filter_pe.json\n[ -s {config.out_dir}/bwa/merged_library/{sample}.mLb.flT.sorted.bam ] || { echo \"bamtools_filter_pe: empty filtered BAM for {sample}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "pe::pe_name_sort_remove_orphans",
+            "set -euo pipefail\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/pe_name_sort_remove_orphans.{sample}.XXXXXX\")\ncleanup_pe_sort_orphans() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_pe_sort_orphans EXIT\nexport TMPDIR=\"$SCRATCH\"\nrm -f {output[0]} {output[1]} {output[2]} {output[3]} {output[4]}\nmkdir -p {config.out_dir}/bwa/merged_library/samtools_stats\nsamtools sort \\\n    -n \\\n    -@ {threads} \\\n    -o \"$SCRATCH/{sample}.mLb.flT.name_sorted.bam\" \\\n    -T \"$SCRATCH/name_sort\" \\\n    {config.out_dir}/bwa/merged_library/{sample}.mLb.flT.sorted.bam\n[ -s \"$SCRATCH/{sample}.mLb.flT.name_sorted.bam\" ] || { echo \"pe_name_sort_remove_orphans: empty name-sorted BAM for {sample}\" >&2; exit 1; }\n\npython3 scripts/bampe_rm_orphan.py \\\n    \"$SCRATCH/{sample}.mLb.flT.name_sorted.bam\" \\\n    \"$SCRATCH/{sample}.mLb.clN.orphan_removed.bam\" \\\n    --only_fr_pairs\n[ -s \"$SCRATCH/{sample}.mLb.clN.orphan_removed.bam\" ] || { echo \"pe_name_sort_remove_orphans: empty orphan-removed BAM for {sample}\" >&2; exit 1; }\n\nsamtools sort \\\n    -@ {threads} \\\n    -o {output[0]} \\\n    -T \"$SCRATCH/coord_sort\" \\\n    \"$SCRATCH/{sample}.mLb.clN.orphan_removed.bam\"\n[ -s {output[0]} ] || { echo \"pe_name_sort_remove_orphans: empty filtered BAM for {sample}\" >&2; exit 1; }\n\nsamtools \\\n    index \\\n    -@ 5 \\\n    {output[0]}\n[ -s {output[1]} ] || { echo \"pe_name_sort_remove_orphans: missing index for {sample}\" >&2; exit 1; }\n\nsamtools \\\n    stats \\\n    --threads {threads} \\\n    --reference {config.reference} \\\n    {output[0]} \\\n    > {output[2]}\n[ -s {output[2]} ] || { echo \"pe_name_sort_remove_orphans: empty stats for {sample}\" >&2; exit 1; }\n\nsamtools \\\n    flagstat \\\n    --threads {threads} \\\n    {output[0]} \\\n    > {output[3]}\n[ -s {output[3]} ] || { echo \"pe_name_sort_remove_orphans: empty flagstat for {sample}\" >&2; exit 1; }\n\nsamtools idxstats {output[0]} \\\n    > {output[4]}\n[ -s {output[4]} ] || { echo \"pe_name_sort_remove_orphans: empty idxstats for {sample}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "pe::bedtools_genomecov_pe",
+            "set -euo pipefail\n\n# Per-instance private scratch: one instance runs per sample and instances\n# execute concurrently in the shared workdir, so a fixed tmp.bg interleaves\n# between samples (the paired sibling of main.oxoflow bedtools_genomecov).\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/genomecov_pe.{sample}.XXXXXX\")\ncleanup_genomecov_pe_scratch() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_genomecov_pe_scratch EXIT\n\nSCALE_FACTOR=$(grep '[0-9] mapped (' $(printf '%s\\n' {input} | tail -1) | awk '{print 1000000/$1}')\n[ -n \"$SCALE_FACTOR\" ] || { echo \"bedtools_genomecov_pe: empty scale factor for {sample}\" >&2; exit 1; }\necho $SCALE_FACTOR > {config.out_dir}/bwa/merged_library/bigwig/scale/{sample}.mLb.clN.scale_factor.txt\n\nbedtools \\\n    genomecov \\\n    -ibam {input[0]} \\\n    -bg \\\n    -scale $SCALE_FACTOR \\\n    -pc \\\n> \"$SCRATCH/tmp.bg\"\n[ -s \"$SCRATCH/tmp.bg\" ] || { echo \"bedtools_genomecov_pe: empty coverage for {sample}\" >&2; exit 1; }\n\nbedtools sort -i \"$SCRATCH/tmp.bg\" > {config.out_dir}/bwa/merged_library/bigwig/{sample}.mLb.clN.bedGraph\n[ -s {config.out_dir}/bwa/merged_library/bigwig/{sample}.mLb.clN.bedGraph ] || { echo \"bedtools_genomecov_pe: empty bedGraph for {sample}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "pe::plotfingerprint_pe",
+            "set -euo pipefail\nplotFingerprint \\\n    --skipZeros \\\n    --numberOfSamples {config.fingerprint_bins} \\\n    --labels {sample}.mLb.clN \\\n    --bamfiles {input[0]} \\\n    --plotFile {config.out_dir}/bwa/merged_library/deeptools/plotfingerprint/{sample}.mLb.clN.plotFingerprint.pdf \\\n    --outRawCounts {config.out_dir}/bwa/merged_library/deeptools/plotfingerprint/{sample}.mLb.clN.plotFingerprint.raw.txt \\\n    --outQualityMetrics {config.out_dir}/bwa/merged_library/deeptools/plotfingerprint/{sample}.mLb.clN.plotFingerprint.qcmetrics.txt \\\n    --numberOfProcessors {threads}\n (declared template — no execution record)"
+          ],
+          [
+            "pe::multiqc_pe",
+            "set -euo pipefail\n# See main.oxoflow `multiqc`: private scratch with results -> config.out_dir\n# so the config's ./results path_filters work for relative and absolute out_dir.\nMQ_TMP=$(mktemp -d \"${TMPDIR:-/tmp}/multiqc_pe.XXXXXX\")\ncleanup_multiqc_tmp() { rm -rf \"$MQ_TMP\"; }\ntrap cleanup_multiqc_tmp EXIT\nln -sf \"$PWD/assets/multiqc_config.yml\" \"$MQ_TMP/multiqc_config.yml\"\ncase \"{config.out_dir}\" in\n    /*) MQ_OUT=\"{config.out_dir}\" ;;\n    *)  MQ_OUT=\"$PWD/{config.out_dir}\" ;;\nesac\nln -sfn \"$MQ_OUT\" \"$MQ_TMP/results\"\n( cd \"$MQ_TMP\" && multiqc -f . )\n[ -s \"$MQ_TMP/multiqc_report.html\" ] || { echo \"multiqc_pe: report not produced\" >&2; exit 1; }\n\n# Fail closed before the relative-target cleanup below if out_dir is root/home.\ncase \"{config.out_dir}\" in\n    \"\"|\"/\"|\"~\"|\"~\"/*)\n        echo \"multiqc_pe: refusing unsafe config.out_dir for cleanup: '{config.out_dir}'\" >&2\n        exit 1 ;;\nesac\nmkdir -p \"{config.out_dir}/multiqc\"\n# re-run safe: relative targets inside the verified target dir avoid E011 on\n# absolute out_dir outside the workdir.\n( cd \"{config.out_dir}/multiqc\" && rm -rf multiqc_data multiqc_plots )\nmv \"$MQ_TMP/multiqc_report.html\" \"{config.out_dir}/multiqc/\"\nmv \"$MQ_TMP/multiqc_data\" \"{config.out_dir}/multiqc/\"\nif [ -d \"$MQ_TMP/multiqc_plots\" ]; then mv \"$MQ_TMP/multiqc_plots\" \"{config.out_dir}/multiqc/\"; fi\n (declared template — no execution record)"
+          ],
+          [
+            "alt::bowtie2_align",
+            "set -euo pipefail\nSM=$(echo {sample} | sed 's/_T[0-9]*$//')\nif [ \"{config.skip_trimming}\" = \"true\" ]; then\n    READS=\"{config.raw_dir}/{sample}.fastq.gz\"\nelse\n    READS=\"{config.out_dir}/trimgalore/{sample}_trimmed.fq.gz\"\nfi\n[ -s \"$READS\" ] || { echo \"bowtie2_align: selected reads missing/empty for {sample}: $READS\" >&2; exit 1; }\nfor suffix in 1.bt2 2.bt2 3.bt2 4.bt2 rev.1.bt2 rev.2.bt2; do\n    [ -s \"{config.bowtie2_index}.${suffix}\" ] || { echo \"bowtie2_align: missing index file {config.bowtie2_index}.${suffix}\" >&2; exit 1; }\ndone\nmkdir -p {config.out_dir}/bwa/library/log\nbowtie2 \\\n    -x {config.bowtie2_index} \\\n    -U \"$READS\" \\\n    --threads {threads} \\\n    --rg-id {sample} \\\n    --rg SM:$SM \\\n    --rg PL:ILLUMINA \\\n    --rg LB:{sample} \\\n    --rg PU:1 \\\n    2> {config.out_dir}/bwa/library/log/{sample}.bowtie2.log \\\n    | samtools view \\\n        -bh \\\n        -o {config.out_dir}/bwa/library/{sample}.Lb.bam -\n[ -s {config.out_dir}/bwa/library/{sample}.Lb.bam ] || { echo \"bowtie2_align: empty BAM for {sample}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "alt::chromap_index",
+            "set -euo pipefail\n[ -n \"{config.chromap_index}\" ] || { echo \"chromap_index: config.chromap_index is empty\" >&2; exit 1; }\nif [ \"{config.chromap_index}\" = \"{config.reference}\" ]; then\n    echo \"error: chromap_index must differ from reference (chromap -i overwrites -o)\" >&2\n    exit 1\nfi\n[ -s \"{config.reference}\" ] || { echo \"chromap_index: reference FASTA missing/empty: {config.reference}\" >&2; exit 1; }\n# A staged prebuilt index that is at least as new as the reference is reused;\n# otherwise build in per-rule scratch and publish through a sibling temp file\n# so no concurrent reader can observe a partially written index.\nif [ -s \"{config.chromap_index}\" ] && [ ! \"{config.reference}\" -nt \"{config.chromap_index}\" ]; then\n    exit 0\nfi\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/chromap_index.XXXXXX\")\nTMP_INDEX=\"{config.chromap_index}.tmp.$$\"\ncleanup_chromap_index() { rm -rf \"$SCRATCH\"; rm -f \"$TMP_INDEX\"; }\ntrap cleanup_chromap_index EXIT\nmkdir -p \"$(dirname {config.chromap_index})\"\nchromap -i -t {threads} -r {config.reference} -o \"$SCRATCH/genome.index\"\n[ -s \"$SCRATCH/genome.index\" ] || { echo \"chromap_index: empty index for {config.reference}\" >&2; exit 1; }\ncp \"$SCRATCH/genome.index\" \"$TMP_INDEX\"\nmv -f \"$TMP_INDEX\" \"{config.chromap_index}\"\n[ -s \"{config.chromap_index}\" ] || { echo \"chromap_index: failed to publish {config.chromap_index}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "alt::chromap_align",
+            "set -euo pipefail\nif [ \"{config.skip_trimming}\" = \"true\" ]; then\n    READS=\"{config.raw_dir}/{sample}.fastq.gz\"\nelse\n    READS=\"{config.out_dir}/trimgalore/{sample}_trimmed.fq.gz\"\nfi\n[ -s \"$READS\" ] || { echo \"chromap_align: selected reads missing/empty for {sample}: $READS\" >&2; exit 1; }\n[ -n \"{config.chromap_index}\" ] || { echo \"chromap_align: config.chromap_index is empty\" >&2; exit 1; }\nif [ \"{config.chromap_index}\" = \"{config.reference}\" ]; then\n    echo \"error: chromap_index must differ from reference (chromap -i overwrites -o)\" >&2\n    exit 1\nfi\n[ -s \"{config.chromap_index}\" ] || { echo \"chromap_align: chromap index missing/empty (run alt::chromap_index): {config.chromap_index}\" >&2; exit 1; }\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/chromap_align.{sample}.XXXXXX\")\ncleanup_chromap_align() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_chromap_align EXIT\nexport TMPDIR=\"$SCRATCH\"\nchromap \\\n    -l 2000 \\\n    --Tn5-shift \\\n    --low-mem \\\n    --SAM \\\n    -t {threads} \\\n    -x {config.chromap_index} \\\n    -r {config.reference} \\\n    -1 \"$READS\" \\\n    -o \"$SCRATCH/{sample}.sam\"\n[ -s \"$SCRATCH/{sample}.sam\" ] || { echo \"chromap_align: empty SAM for {sample}\" >&2; exit 1; }\n\nsamtools view \\\n    -bh \\\n    -@ {threads} \\\n    -o {config.out_dir}/bwa/library/{sample}.Lb.bam \\\n    \"$SCRATCH/{sample}.sam\"\n[ -s {config.out_dir}/bwa/library/{sample}.Lb.bam ] || { echo \"chromap_align: empty BAM for {sample}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "alt::star_align",
+            "set -euo pipefail\nif [ \"{config.skip_trimming}\" = \"true\" ]; then\n    READS=\"{config.raw_dir}/{sample}.fastq.gz\"\nelse\n    READS=\"{config.out_dir}/trimgalore/{sample}_trimmed.fq.gz\"\nfi\n[ -s \"$READS\" ] || { echo \"star_align: selected reads missing/empty for {sample}: $READS\" >&2; exit 1; }\nfor f in Genome SA SAindex; do\n    [ -e \"{config.star_index}/${f}\" ] || { echo \"star_align: missing STAR index component {config.star_index}/${f}\" >&2; exit 1; }\ndone\nSTAR \\\n    --genomeDir {config.star_index} \\\n    --readFilesIn \"$READS\" \\\n    --runThreadN {threads} \\\n    --outFileNamePrefix {sample}. \\\n    --outSAMtype BAM Unsorted \\\n    --outSAMattrRGline ID:{sample} 'SM:{sample}' \\\n    --runMode alignReads \\\n    --alignIntronMax 1 \\\n    --alignEndsType EndToEnd \\\n    --readFilesCommand zcat \\\n    --runRNGseed 0 \\\n    --outSAMattributes NH HI AS NM MD\n\nmkdir -p {config.out_dir}/bwa/library/log\nmv -f {sample}.Aligned.out.bam {config.out_dir}/bwa/library/{sample}.Lb.bam\nmv -f {sample}.Log.final.out {sample}.Log.out {sample}.Log.progress.out {config.out_dir}/bwa/library/log/\n[ -s {config.out_dir}/bwa/library/{sample}.Lb.bam ] || { echo \"star_align: empty BAM for {sample}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "ref::bwa_index",
+            "set -euo pipefail\nmkdir -p $(dirname {config.bwa_index})\nbwa \\\n    index \\\n    -p {config.bwa_index} \\\n    {config.reference}\n (declared template — no execution record)"
+          ],
+          [
+            "ref::config_path_guard",
+            "set -euo pipefail\nARGS=(--reference \"{config.reference}\")\nif [ \"{config.prepare_reference}\" = \"true\" ]; then\n    ARGS+=(--fai \"{config.fai}\" --chrom-sizes \"{config.chrom_sizes}\")\nfi\nif [ \"{config.paired}\" != \"true\" ] && [ \"{config.aligner}\" = \"chromap\" ] && [ -n \"{config.chromap_index}\" ]; then\n    ARGS+=(--chromap-index \"{config.chromap_index}\")\nfi\npython3 scripts/check_path_collisions.py \"${ARGS[@]}\"\n (declared template — no execution record)"
+          ],
+          [
+            "ref::custom_getchromsizes",
+            "set -euo pipefail\ncase \"{config.reference}\" in\n    /*) REF=\"{config.reference}\" ;;\n    *)  REF=\"$PWD/{config.reference}\" ;;\nesac\n[ -s \"$REF\" ] || { echo \"custom_getchromsizes: reference FASTA missing/empty: $REF\" >&2; exit 1; }\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/custom_getchromsizes.XXXXXX\")\ncleanup_getchromsizes() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_getchromsizes EXIT\n# Stage a symlink in per-rule scratch: samtools faidx writes the .fai beside\n# the symlink in scratch, so a read-only reference directory is never touched.\nln -s \"$REF\" \"$SCRATCH/genome.fa\"\nsamtools faidx \"$SCRATCH/genome.fa\"\n[ -s \"$SCRATCH/genome.fa.fai\" ] || { echo \"custom_getchromsizes: samtools faidx produced no .fai\" >&2; exit 1; }\ncut -f 1,2 \"$SCRATCH/genome.fa.fai\" > \"$SCRATCH/chrom.sizes\"\n[ -s \"$SCRATCH/chrom.sizes\" ] || { echo \"custom_getchromsizes: empty chrom sizes\" >&2; exit 1; }\nmkdir -p \"$(dirname {config.fai})\" \"$(dirname {config.chrom_sizes})\"\nrm -f {config.fai} {config.chrom_sizes}\nmv \"$SCRATCH/genome.fa.fai\" {config.fai}\nmv \"$SCRATCH/chrom.sizes\" {config.chrom_sizes}\n (declared template — no execution record)"
+          ],
+          [
+            "ref::khmer_uniquekmers",
+            "set -euo pipefail\nmkdir -p $(dirname {config.out_dir}/genome/kmers.txt)\nunique-kmers.py \\\n    -k {config.read_length} \\\n    -R report.txt \\\n    {config.reference}\n\n# Parse `number: <estimate>` from the khmer report regardless of spacing and\n# fail closed if the estimate is absent or non-numeric (macs2_callpeak cats\n# this file as --gsize when config.macs_gsize is empty).\nawk '/^number:/ { sub(/^number:[[:space:]]*/, \"\"); print; found=1; exit } END { if (!found) exit 1 }' report.txt > {config.out_dir}/genome/kmers.txt\n[ -s {config.out_dir}/genome/kmers.txt ] || { echo \"khmer_uniquekmers: no number line in report.txt\" >&2; exit 1; }\nGSIZE_EST=$(cat {config.out_dir}/genome/kmers.txt)\ncase \"$GSIZE_EST\" in\n    ''|*[!0-9.]*) echo \"khmer_uniquekmers: non-numeric genome-size estimate: $GSIZE_EST\" >&2; exit 1 ;;\nesac\n (declared template — no execution record)"
+          ],
+          [
+            "ref::gunzip_gtf",
+            "set -euo pipefail\nmkdir -p $(dirname {config.gtf})\ngzip -cd {config.gtf_src} > {config.gtf}\n (declared template — no execution record)"
+          ],
+          [
+            "ref::gffread",
+            "set -euo pipefail\nmkdir -p {config.out_dir}/genome/index\ngffread {config.gff} --keep-exon-attrs -F -T -o {config.out_dir}/genome/index/ref.gtf\n[ -s {config.out_dir}/genome/index/ref.gtf ] || { echo \"gffread: empty GTF output for {config.gff}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "ref::untar_bwa_index",
+            "set -euo pipefail\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/untar_bwa_index.XXXXXX\")\ncleanup_untar_scratch() { rm -rf \"$SCRATCH\"; }\ntrap cleanup_untar_scratch EXIT\ntar -xzf {config.bwa_index_src} -C \"$SCRATCH\"\nAMB_COUNT=$(find \"$SCRATCH\" -type f -name '*.amb' | wc -l | tr -d ' ')\n[ \"$AMB_COUNT\" -eq 1 ] || { echo \"untar_bwa_index: expected exactly one .amb in {config.bwa_index_src}, found $AMB_COUNT\" >&2; exit 1; }\nAMB=$(find \"$SCRATCH\" -type f -name '*.amb')\nPREFIX=\"${AMB%.amb}\"\nmkdir -p {config.out_dir}/genome/index/bwa\nfor ext in amb ann bwt pac sa; do\n    SRC=\"${PREFIX}.${ext}\"\n    DEST=\"{config.out_dir}/genome/index/bwa/index.fa.${ext}\"\n    [ -s \"$SRC\" ] || { echo \"untar_bwa_index: archive missing BWA index component $SRC\" >&2; exit 1; }\n    cp -f \"$SRC\" \"${DEST}.tmp.$$\"\n    mv -f \"${DEST}.tmp.$$\" \"$DEST\"\ndone\nfor ext in amb ann bwt pac sa; do\n    [ -s \"{config.out_dir}/genome/index/bwa/index.fa.${ext}\" ] || { echo \"untar_bwa_index: canonical output missing after extract: index.fa.${ext}\" >&2; exit 1; }\ndone\n (declared template — no execution record)"
+          ],
+          [
+            "ref::gunzip_gene_bed",
+            "set -euo pipefail\nmkdir -p $(dirname {config.gene_bed})\ngzip -cd {config.gene_bed_src} > {config.gene_bed}\n (declared template — no execution record)"
+          ],
+          [
+            "ref::gunzip_tss_bed",
+            "set -euo pipefail\nmkdir -p $(dirname {config.tss_bed})\ngzip -cd {config.tss_bed_src} > {config.tss_bed}\n (declared template — no execution record)"
+          ],
+          [
+            "mito::genome_blacklist_regions",
+            "set -euo pipefail\n# Rule is single-instance (no sample wildcard), so fixed scratch names in the\n# workdir are safe; the trap removes them on failure and mv publishes atomically.\nTMP_BED=include_regions.tmp.bed\nTMP_OUT=include_regions.filtered.tmp.bed\ntrap 'rm -f \"$TMP_BED\" \"$TMP_OUT\"' EXIT\nif [ -n \"{config.raw_blacklist}\" ]; then\n    sortBed -i {config.raw_blacklist} -g {config.chrom_sizes} \\\n        | complementBed -i stdin -g {config.chrom_sizes} \\\n        > \"$TMP_BED\"\nelse\n    awk '{print $1, 0, $2}' OFS='\\t' {config.chrom_sizes} > \"$TMP_BED\"\nfi\n[ -s \"$TMP_BED\" ] || { echo \"genome_blacklist_regions: empty include-regions BED\" >&2; exit 1; }\nif [ -n \"{config.mito_name}\" ] && [ \"{config.keep_mito}\" != \"true\" ]; then\n    awk -v m=\"{config.mito_name}\" '$1 !~ m {print $0}' \"$TMP_BED\" > \"$TMP_OUT\"\n    [ -s \"$TMP_OUT\" ] || { echo \"genome_blacklist_regions: empty include-regions BED after mito filter\" >&2; exit 1; }\n    mv \"$TMP_OUT\" {output[0]}\nelse\n    mv \"$TMP_BED\" {output[0]}\nfi\n (declared template — no execution record)"
+          ],
+          [
+            "cons::macs2_consensus",
+            "set -euo pipefail\n# Use the declared expand_inputs (config.samples_list) — never a directory\n# glob: in merged-replicate mode the glob also matches the merged\n# pseudo-sample peak sets, double-counting the same libraries.\nPEAK_FILES=$(printf '%s\\n' {input} | sort)\nN_PEAKS=$(printf '%s\\n' \"$PEAK_FILES\" | grep -c . || true)\n[ \"$N_PEAKS\" -ge 2 ] || { echo \"macs2_consensus: requires >= 2 sample peak files, got $N_PEAKS\" >&2; exit 1; }\nfor p in $PEAK_FILES; do\n    [ -s \"$p\" ] || { echo \"macs2_consensus: peak file missing/empty: $p\" >&2; exit 1; }\ndone\nSAMPLES=$(printf '%s\\n' $PEAK_FILES | sed 's|.*/||; s/_peaks\\.broadPeak$//' | tr '\\n' ',' | sed 's/,$//')\n\nsort -k1,1 -k2,2n $PEAK_FILES \\\n    | mergeBed -c 2,3,4,5,6,7,8,9 -o collapse,collapse,collapse,collapse,collapse,collapse,collapse,collapse \\\n    > consensus_peaks.mLb.clN.txt\n[ -s consensus_peaks.mLb.clN.txt ] || { echo \"macs2_consensus: empty merged interval file\" >&2; exit 1; }\n\nscripts/macs2_merged_expand.py \\\n    consensus_peaks.mLb.clN.txt \\\n    \"$SAMPLES\" \\\n    consensus_peaks.mLb.clN.boolean.txt \\\n    --min_replicates {config.min_reps_consensus}\n[ -s consensus_peaks.mLb.clN.boolean.txt ] || { echo \"macs2_consensus: boolean matrix not produced\" >&2; exit 1; }\n\nawk -v FS='\\t' -v OFS='\\t' 'FNR > 1 { print $1, $2, $3, $4, \"0\", \"+\" }' consensus_peaks.mLb.clN.boolean.txt > consensus_peaks.mLb.clN.bed\n\necho -e \"GeneID\\tChr\\tStart\\tEnd\\tStrand\" > consensus_peaks.mLb.clN.saf\nawk -v FS='\\t' -v OFS='\\t' 'FNR > 1 { print $4, $1, $2, $3, \"+\" }' consensus_peaks.mLb.clN.boolean.txt >> consensus_peaks.mLb.clN.saf\n\nscripts/plot_peak_intersect.r \\\n    -i consensus_peaks.mLb.clN.boolean.intersect.txt \\\n    -o consensus_peaks.mLb.clN.boolean.intersect.plot.pdf\n[ -s consensus_peaks.mLb.clN.boolean.intersect.plot.pdf ] || { echo \"macs2_consensus: UpSet plot not produced\" >&2; exit 1; }\n\nmkdir -p {config.out_dir}/bwa/merged_library/macs2/broad_peak/consensus\nmv -f consensus_peaks.mLb.clN.txt consensus_peaks.mLb.clN.boolean.txt consensus_peaks.mLb.clN.bed consensus_peaks.mLb.clN.saf consensus_peaks.mLb.clN.boolean.intersect.txt consensus_peaks.mLb.clN.boolean.intersect.plot.pdf {config.out_dir}/bwa/merged_library/macs2/broad_peak/consensus/\n (declared template — no execution record)"
+          ],
+          [
+            "cons::homer_annotatepeaks_consensus",
+            "set -euo pipefail\nGTF=\"{config.gtf}\"\n[ -s \"$GTF\" ] || { echo \"homer_annotatepeaks_consensus: GTF missing/empty: $GTF\" >&2; exit 1; }\nannotatePeaks.pl \\\n    {input[0]} \\\n    {config.reference} \\\n    -gid \\\n    -gtf \"$GTF\" \\\n    -cpu {threads} \\\n    > {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "cons::homer_annotatepeaks_consensus_gff",
+            "set -euo pipefail\nGTF=\"{config.out_dir}/genome/index/ref.gtf\"\n[ -s \"$GTF\" ] || { echo \"homer_annotatepeaks_consensus_gff: GFFREAD GTF missing/empty: $GTF\" >&2; exit 1; }\nannotatePeaks.pl \\\n    {input[0]} \\\n    {config.reference} \\\n    -gid \\\n    -gtf \"$GTF\" \\\n    -cpu {threads} \\\n    > {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "cons::subread_featurecounts",
+            "set -euo pipefail\nPAIRED=\"\"\n[ \"{config.paired}\" = \"true\" ] && PAIRED=\"-p\"\n\n# Quantify ONLY the declared config.samples_list BAMs from {input} (the SAF\n# input is filtered out). In merged-replicate mode a `ls *.mLb.clN.sorted.bam`\n# glob would also pick up the merged pseudo-sample BAMs (and stale files from\n# retired samples), double-counting libraries.\nBAMS=\"\"\nfor path in {input}; do\n    case \"$path\" in\n        *.mLb.clN.sorted.bam)\n            [ -s \"$path\" ] || { echo \"subread_featurecounts: BAM missing/empty: $path\" >&2; exit 1; }\n            BAMS=\"$BAMS $(basename \"$path\")\"\n            ;;\n    esac\ndone\nBAMS=$(printf '%s\\n' $BAMS | sort)\nBAM_COUNT=$(printf '%s\\n' \"$BAMS\" | grep -c . || true)\nEXPECTED=$(printf '%s\\n' \"{config.samples_list}\" | tr ',' '\\n' | sed '/^[[:space:]]*$/d' | wc -l | tr -d ' ')\n[ \"$BAM_COUNT\" -eq \"$EXPECTED\" ] || { echo \"subread_featurecounts: expected $EXPECTED sample BAMs from config.samples_list, got $BAM_COUNT\" >&2; exit 1; }\nDUPS=$(printf '%s\\n' $BAMS | sort | uniq -d)\n[ -z \"$DUPS\" ] || { echo \"subread_featurecounts: duplicate sample BAMs: $DUPS\" >&2; exit 1; }\n\n# cd + BARE bam names: featureCounts names its count columns after the\n# paths it is given, and full relative paths survive the downstream\n# deseq2_qc.r --sample_suffix strip ('size_factors/results/...' write\n# failure, live-verified) — upstream passes bare names. -a/-o are\n# $PWD-absolute so the cd cannot break them.\ncd {config.out_dir}/bwa/merged_library\nfeatureCounts \\\n    -F SAF \\\n    -O \\\n    --fracOverlap 0.2 \\\n    $PAIRED \\\n    -T {threads} \\\n    -a $PWD/macs2/broad_peak/consensus/consensus_peaks.mLb.clN.saf \\\n    -s 0 \\\n    -o $PWD/macs2/broad_peak/consensus/consensus_peaks.mLb.clN.featureCounts.txt \\\n    $BAMS\n[ -s $PWD/macs2/broad_peak/consensus/consensus_peaks.mLb.clN.featureCounts.txt ] || { echo \"subread_featurecounts: counts table not produced\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "cons::deseq2_qc",
+            "set -euo pipefail\nVST=\"\"\n[ \"{config.deseq2_vst}\" = \"true\" ] && VST=\"--vst TRUE\"\n\nscripts/deseq2_qc.r \\\n    --count_file {config.out_dir}/bwa/merged_library/macs2/broad_peak/consensus/consensus_peaks.mLb.clN.featureCounts.txt \\\n    --outdir ./ \\\n    --outprefix consensus_peaks.mLb.clN \\\n    --cores {threads} \\\n    --id_col 1 \\\n    --sample_suffix '.mLb.clN.sorted.bam' \\\n    --count_col 7 \\\n    $VST\n\nsed 's/deseq2_pca/deseq2_pca_1/g' < assets/multiqc/merged_library_deseq2_pca_header.txt > tmp.txt\nsed -i -e 's/DESeq2 /consensus_peaks DESeq2 /g' tmp.txt\ncat tmp.txt consensus_peaks.mLb.clN.pca.vals.txt > consensus_peaks.mLb.clN.pca.vals_mqc.tsv\n\nsed 's/deseq2_clustering/deseq2_clustering_1/g' < assets/multiqc/merged_library_deseq2_clustering_header.txt > tmp.txt\nsed -i -e 's/DESeq2 /consensus_peaks DESeq2 /g' tmp.txt\ncat tmp.txt consensus_peaks.mLb.clN.sample.dists.txt > consensus_peaks.mLb.clN.sample.dists_mqc.tsv\n\nmkdir -p {config.out_dir}/bwa/merged_library/macs2/broad_peak/consensus/deseq2\nmv consensus_peaks.mLb.clN.dds.RData consensus_peaks.mLb.clN.rds consensus_peaks.mLb.clN.plots.pdf consensus_peaks.mLb.clN.pca.vals.txt consensus_peaks.mLb.clN.sample.dists.txt consensus_peaks.mLb.clN.pca.vals_mqc.tsv consensus_peaks.mLb.clN.sample.dists_mqc.tsv R_sessionInfo.log {config.out_dir}/bwa/merged_library/macs2/broad_peak/consensus/deseq2/\n (declared template — no execution record)"
+          ],
+          [
+            "qce::preseq_lcextrap",
+            "set -euo pipefail\nPE=\"\"\n[ \"{config.paired}\" = \"true\" ] && PE=\"-pe\"\npreseq \\\n    lc_extrap \\\n    -verbose \\\n    -bam \\\n    -seed 1 \\\n    $PE \\\n    -output {output[0]} \\\n    {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "qce::picard_collectmultiplemetrics",
+            "set -euo pipefail\nXMX=$(( {config.picard_xmx_gb} * 1024 ))\n# Per-instance Picard scratch (one instance per sample).\nPICARD_TMP=$(mktemp -d \"${TMPDIR:-/tmp}/picard_collectmultiplemetrics.{sample}.XXXXXX\")\ncleanup_collect_tmp() { rm -rf \"$PICARD_TMP\"; }\ntrap cleanup_collect_tmp EXIT\npicard \\\n    -Xmx${XMX}M \\\n    CollectMultipleMetrics \\\n    --VALIDATION_STRINGENCY LENIENT \\\n    --TMP_DIR \"$PICARD_TMP\" \\\n    --INPUT {config.out_dir}/bwa/merged_library/{sample}.mLb.clN.sorted.bam \\\n    --OUTPUT {config.out_dir}/bwa/merged_library/picard_metrics/{sample}.mLb.clN.CollectMultipleMetrics \\\n    --REFERENCE_SEQUENCE {config.reference}\n\nmkdir -p {config.out_dir}/bwa/merged_library/picard_metrics/pdf\nmv {config.out_dir}/bwa/merged_library/picard_metrics/{sample}.mLb.clN.CollectMultipleMetrics.*.pdf {config.out_dir}/bwa/merged_library/picard_metrics/pdf/\n (declared template — no execution record)"
+          ],
+          [
+            "qce::get_autosomes",
+            "set -euo pipefail\nscripts/get_autosomes.py \\\n    {input[0]} \\\n    {output[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "qce::ataqv",
+            "set -euo pipefail\nMITO=\"\"\n[ -n \"{config.mito_name}\" ] && MITO=\"--mitochondrial-reference-name {config.mito_name}\"\nataqv \\\n    --ignore-read-groups \\\n    $MITO \\\n    --peak-file {input[2]} \\\n    --tss-file {config.tss_bed} \\\n    --autosomal-reference-file {input[3]} \\\n    --metrics-file {config.out_dir}/bwa/merged_library/ataqv/broad_peak/{sample}.ataqv.json \\\n    --threads {threads} \\\n    --name {sample} \\\n    NA \\\n    {input[0]}\n (declared template — no execution record)"
+          ],
+          [
+            "qce::mkarv",
+            "set -euo pipefail\nmkdir -p jsons {config.out_dir}/bwa/merged_library/ataqv/broad_peak/html\nrm -f jsons/*\nLINKED=0\nfor j in {input}; do\n    [ -s \"$j\" ] || { echo \"mkarv: ataqv JSON missing/empty: $j\" >&2; exit 1; }\n    # absolute target: a relative target resolves against jsons/, not the\n    # workdir root (broken link -> 'metrics file not found'); -f keeps the\n    # re-run safe. Absolute-safe: config.out_dir may itself be absolute, so\n    # never prefix an absolute input with $PWD.\n    case \"$j\" in\n        /*) JABS=\"$j\" ;;\n        *)  JABS=\"$PWD/$j\" ;;\n    esac\n    ln -sf \"$JABS\" jsons/\n    LINKED=$((LINKED + 1))\ndone\n[ \"$LINKED\" -gt 0 ] || { echo \"mkarv: no ataqv JSON inputs\" >&2; exit 1; }\nmkarv \\\n    --concurrency {threads} \\\n    --force \\\n    ./html/ \\\n    jsons/*\n[ -s html/index.html ] || { echo \"mkarv: html/index.html not produced\" >&2; exit 1; }\ncp -r html/* {config.out_dir}/bwa/merged_library/ataqv/broad_peak/html/\n (declared template — no execution record)"
+          ],
+          [
+            "qce::plot_macs2_qc",
+            "set -euo pipefail\n# Drive the QC plots from the declared config.samples_list inputs only — a\n# directory glob would also pick up merged-replicate pseudo-samples (and\n# stale files from retired samples).\nrm -f macs2_peak.mLb.clN.summary.txt macs2_peak.mLb.clN.plots.pdf\nPEAKS=\"\"\nfor p in {input}; do\n    [ -s \"$p\" ] || { echo \"plot_macs2_qc: peak file missing/empty: $p\" >&2; exit 1; }\n    PEAKS=\"$PEAKS $p\"\ndone\nPEAKS=$(printf '%s\\n' $PEAKS | sort)\n[ -n \"$PEAKS\" ] || { echo \"plot_macs2_qc: no peak files\" >&2; exit 1; }\nPEAK_CSV=$(printf '%s\\n' $PEAKS | tr '\\n' ',' | sed 's/,$//')\nSAMPLES=$(printf '%s\\n' $PEAKS | sed 's|.*/||; s/_peaks\\.broadPeak$//' | tr '\\n' ',' | sed 's/,$//')\nscripts/plot_macs2_qc.r \\\n    -i \"$PEAK_CSV\" \\\n    -s \"$SAMPLES\" \\\n    -o ./ \\\n    -p macs2_peak.mLb.clN\n[ -s macs2_peak.mLb.clN.summary.txt ] || { echo \"plot_macs2_qc: summary not produced\" >&2; exit 1; }\n[ -s macs2_peak.mLb.clN.plots.pdf ] || { echo \"plot_macs2_qc: plots PDF not produced\" >&2; exit 1; }\n\nmkdir -p {config.out_dir}/bwa/merged_library/macs2/broad_peak/qc\nmv -f macs2_peak.mLb.clN.summary.txt macs2_peak.mLb.clN.plots.pdf {config.out_dir}/bwa/merged_library/macs2/broad_peak/qc/\n (declared template — no execution record)"
+          ],
+          [
+            "qce::plot_homer_annotatepeaks",
+            "set -euo pipefail\n# Drive the plots from the declared config.samples_list annotation inputs\n# (never a directory glob that would include merged-replicate pseudo-samples\n# or stale annotations from retired samples).\nrm -f macs2_annotatePeaks.mLb.clN.summary.txt macs2_annotatePeaks.mLb.clN.plots.pdf macs2_annotatePeaks.mLb.clN.summary_mqc.tsv\nANNOS=\"\"\nfor a in {input}; do\n    [ -s \"$a\" ] || { echo \"plot_homer_annotatepeaks: annotation missing/empty: $a\" >&2; exit 1; }\n    ANNOS=\"$ANNOS $a\"\ndone\nANNOS=$(printf '%s\\n' $ANNOS | sort)\n[ -n \"$ANNOS\" ] || { echo \"plot_homer_annotatepeaks: no annotation files\" >&2; exit 1; }\nANNO_CSV=$(printf '%s\\n' $ANNOS | tr '\\n' ',' | sed 's/,$//')\nSAMPLES=$(printf '%s\\n' $ANNOS | sed 's|.*/||; s/_peaks\\.annotatePeaks\\.txt$//' | tr '\\n' ',' | sed 's/,$//')\nscripts/plot_homer_annotatepeaks.r \\\n    -i \"$ANNO_CSV\" \\\n    -s \"$SAMPLES\" \\\n    -p macs2_annotatePeaks.mLb.clN \\\n    -o ./\n[ -s macs2_annotatePeaks.mLb.clN.summary.txt ] || { echo \"plot_homer_annotatepeaks: summary not produced\" >&2; exit 1; }\n[ -s macs2_annotatePeaks.mLb.clN.plots.pdf ] || { echo \"plot_homer_annotatepeaks: plots PDF not produced\" >&2; exit 1; }\ncat assets/multiqc/merged_library_peak_annotation_header.txt macs2_annotatePeaks.mLb.clN.summary.txt > macs2_annotatePeaks.mLb.clN.summary_mqc.tsv\n\nmkdir -p {config.out_dir}/bwa/merged_library/macs2/broad_peak/qc\nmv -f macs2_annotatePeaks.mLb.clN.summary.txt macs2_annotatePeaks.mLb.clN.plots.pdf macs2_annotatePeaks.mLb.clN.summary_mqc.tsv {config.out_dir}/bwa/merged_library/macs2/broad_peak/qc/\n (declared template — no execution record)"
+          ],
+          [
+            "qce::multiqc_custom_peaks",
+            "set -euo pipefail\ncat {input[0]} | wc -l | awk -v OFS='\\t' '{ print \"{sample}\", $1 }' | cat assets/multiqc/merged_library_peak_count_header.txt - > {output[0]}\ncat assets/multiqc/merged_library_frip_score_header.txt $(printf '%s\\n' {input} | tail -1) > {output[1]}\n[ -s {output[0]} ] || { echo \"multiqc_custom_peaks: empty peak-count TSV for {sample}\" >&2; exit 1; }\n[ -s {output[1]} ] || { echo \"multiqc_custom_peaks: empty FRiP TSV for {sample}\" >&2; exit 1; }\n (declared template — no execution record)"
+          ],
+          [
+            "qce::igv",
+            "set -euo pipefail\nRUNDIR=$PWD\nmkdir -p {config.out_dir}/igv/broad_peak\ncd {config.out_dir}\nBIGWIG_LIST=igv/broad_peak/mLb_bigwig.igv.txt\nPEAK_LIST=igv/broad_peak/mLb_peaks.igv.txt\nBED_LIST=igv/broad_peak/mLb_bed.igv.txt\n: > \"$BIGWIG_LIST\"\n: > \"$PEAK_LIST\"\n: > \"$BED_LIST\"\nPREFIX=\"{config.out_dir}/\"\nadd_track() {\n    rel=\"$1\"\n    [ -s \"$rel\" ] || { echo \"igv: missing/empty track in {config.out_dir}: $rel\" >&2; exit 1; }\n    case \"$rel\" in\n        *.bigWig) printf '%s\\t0,0,178\\n' \"$rel\" >> \"$BIGWIG_LIST\" ;;\n        *.broadPeak) printf '%s\\t0,0,178\\n' \"$rel\" >> \"$PEAK_LIST\" ;;\n        *) echo \"igv: unexpected track type: $rel\" >&2; exit 1 ;;\n    esac\n}\nfor f in {input}; do\n    case \"$f\" in\n        \"$PREFIX\"*) rel=\"${f#$PREFIX}\" ;;\n        *) rel=\"$f\" ;;\n    esac\n    add_track \"$rel\"\ndone\n# Merged-replicate tracks only when the merge branch is active.\nif [ \"{config.skip_merge_replicates}\" != \"true\" ] && [ -n \"{config.merged_samples}\" ]; then\n    for s in $(printf '%s' \"{config.merged_samples}\" | tr ',' ' '); do\n        [ -n \"$s\" ] || continue\n        add_track \"bwa/merged_library/bigwig/${s}.mLb.clN.bigWig\"\n        add_track \"bwa/merged_library/macs2/broad_peak/${s}.mLb.clN_peaks.broadPeak\"\n    done\nfi\n# Consensus BED only when consensus peaks are enabled; do not read a stale\n# consensus directory left by an earlier run when the branch is off.\nif [ \"{config.skip_consensus_peaks}\" != \"true\" ]; then\n    BED=\"bwa/merged_library/macs2/broad_peak/consensus/consensus_peaks.mLb.clN.bed\"\n    [ -s \"$BED\" ] || { echo \"igv: consensus BED missing/empty despite skip_consensus_peaks=false: $BED\" >&2; exit 1; }\n    printf '%s\\t0,0,0\\n' \"$BED\" >> \"$BED_LIST\"\nfi\nsort -u -o \"$BIGWIG_LIST\" \"$BIGWIG_LIST\"\nsort -u -o \"$PEAK_LIST\" \"$PEAK_LIST\"\nsort -u -o \"$BED_LIST\" \"$BED_LIST\"\ncat \"$BIGWIG_LIST\" \"$PEAK_LIST\" \"$BED_LIST\" > igv/broad_peak/igv_files.txt\n[ -s igv/broad_peak/igv_files.txt ] || { echo \"igv: no tracks collected\" >&2; exit 1; }\n\nGENOME_REL=$(python3 -c \"import os; print(os.path.relpath('{config.reference}', '{config.out_dir}/igv/broad_peak'))\")\npython3 $RUNDIR/scripts/igv_files_to_session.py \\\n    igv/broad_peak/igv_session.xml \\\n    igv/broad_peak/igv_files.txt \\\n    \"$GENOME_REL\" \\\n    --path_prefix '../../'\n (declared template — no execution record)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "bamtools_filter_cohort_S1",
+                "assets/bamtools_filter_se.json",
+                "153 B",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bamtools_filter_cohort_S1",
+                "results/bwa/merged_library/S1.mLb.mkD.sorted.bam",
+                "389.2 KiB",
+                "2026-12-22T19:35:29Z"
+              ],
+              [
+                "bamtools_filter_cohort_S1",
+                "results/bwa/merged_library/S1.mLb.mkD.sorted.bam.bai",
+                "488 B",
+                "2026-12-22T19:35:29Z"
+              ],
+              [
+                "bamtools_filter_cohort_S2",
+                "assets/bamtools_filter_se.json",
+                "153 B",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bamtools_filter_cohort_S2",
+                "results/bwa/merged_library/S2.mLb.mkD.sorted.bam",
+                "388.6 KiB",
+                "2026-12-22T19:35:59Z"
+              ],
+              [
+                "bamtools_filter_cohort_S2",
+                "results/bwa/merged_library/S2.mLb.mkD.sorted.bam.bai",
+                "488 B",
+                "2026-12-22T19:36:00Z"
+              ],
+              [
+                "bedtools_genomecov_S1",
+                "results/bwa/merged_library/S1.mLb.clN.sorted.bam",
+                "335.8 KiB",
+                "2026-12-22T19:36:26Z"
+              ],
+              [
+                "bedtools_genomecov_S1",
+                "results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.flagstat",
+                "467 B",
+                "2026-12-22T19:36:26Z"
+              ],
+              [
+                "bedtools_genomecov_S2",
+                "results/bwa/merged_library/S2.mLb.clN.sorted.bam",
+                "335.3 KiB",
+                "2026-12-22T19:36:57Z"
+              ],
+              [
+                "bedtools_genomecov_S2",
+                "results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.flagstat",
+                "467 B",
+                "2026-12-22T19:36:57Z"
+              ],
+              [
+                "bwa_mem_cohort_S1",
+                "results/trimgalore/S1_trimmed.fq.gz",
+                "488.2 KiB",
+                "2026-12-22T19:31:29Z"
+              ],
+              [
+                "bwa_mem_cohort_S1",
+                "test/fixtures/genome/genome.fa.amb",
+                "11 B",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S1",
+                "test/fixtures/genome/genome.fa.ann",
+                "96 B",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S1",
+                "test/fixtures/genome/genome.fa.bwt",
+                "410.2 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S1",
+                "test/fixtures/genome/genome.fa.pac",
+                "102.5 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S1",
+                "test/fixtures/genome/genome.fa.sa",
+                "205.1 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S1",
+                "test/fixtures/raw/S1.fastq.gz",
+                "466.1 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S2",
+                "results/trimgalore/S2_trimmed.fq.gz",
+                "487.6 KiB",
+                "2026-12-22T19:31:59Z"
+              ],
+              [
+                "bwa_mem_cohort_S2",
+                "test/fixtures/genome/genome.fa.amb",
+                "11 B",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S2",
+                "test/fixtures/genome/genome.fa.ann",
+                "96 B",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S2",
+                "test/fixtures/genome/genome.fa.bwt",
+                "410.2 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S2",
+                "test/fixtures/genome/genome.fa.pac",
+                "102.5 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S2",
+                "test/fixtures/genome/genome.fa.sa",
+                "205.1 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "bwa_mem_cohort_S2",
+                "test/fixtures/raw/S2.fastq.gz",
+                "465.9 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "deeptools_plots_S1",
+                "results/bwa/merged_library/bigwig/S1.mLb.clN.bigWig",
+                "307.0 KiB",
+                "2026-12-22T19:40:26Z"
+              ],
+              [
+                "deeptools_plots_S1",
+                "test/fixtures/genome/gene.bed",
+                "7.1 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "deeptools_plots_S1",
+                "test/fixtures/genome/tss.bed",
+                "7.1 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "deeptools_plots_S2",
+                "results/bwa/merged_library/bigwig/S2.mLb.clN.bigWig",
+                "307.2 KiB",
+                "2026-12-22T19:41:56Z"
+              ],
+              [
+                "deeptools_plots_S2",
+                "test/fixtures/genome/gene.bed",
+                "7.1 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "deeptools_plots_S2",
+                "test/fixtures/genome/tss.bed",
+                "7.1 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "fastqc_cohort_S1",
+                "test/fixtures/raw/S1.fastq.gz",
+                "466.1 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "fastqc_cohort_S2",
+                "test/fixtures/raw/S2.fastq.gz",
+                "465.9 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "frip_score_S1",
+                "results/bwa/merged_library/S1.mLb.clN.sorted.bam",
+                "335.8 KiB",
+                "2026-12-22T19:36:26Z"
+              ],
+              [
+                "frip_score_S1",
+                "results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.broadPeak",
+                "17.7 KiB",
+                "2026-12-22T19:37:57Z"
+              ],
+              [
+                "frip_score_S2",
+                "results/bwa/merged_library/S2.mLb.clN.sorted.bam",
+                "335.3 KiB",
+                "2026-12-22T19:36:57Z"
+              ],
+              [
+                "frip_score_S2",
+                "results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.broadPeak",
+                "18.2 KiB",
+                "2026-12-22T19:39:27Z"
+              ],
+              [
+                "homer_annotatepeaks_S1",
+                "results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.broadPeak",
+                "17.7 KiB",
+                "2026-12-22T19:37:57Z"
+              ],
+              [
+                "homer_annotatepeaks_S1",
+                "test/fixtures/genome/genes.gtf",
+                "23.0 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "homer_annotatepeaks_S1",
+                "test/fixtures/genome/genome.fa",
+                "417.0 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "homer_annotatepeaks_S2",
+                "results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.broadPeak",
+                "18.2 KiB",
+                "2026-12-22T19:39:27Z"
+              ],
+              [
+                "homer_annotatepeaks_S2",
+                "test/fixtures/genome/genes.gtf",
+                "23.0 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "homer_annotatepeaks_S2",
+                "test/fixtures/genome/genome.fa",
+                "417.0 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "macs2_callpeak_S1",
+                "results/bwa/merged_library/S1.mLb.clN.sorted.bam",
+                "335.8 KiB",
+                "2026-12-22T19:36:26Z"
+              ],
+              [
+                "macs2_callpeak_S2",
+                "results/bwa/merged_library/S2.mLb.clN.sorted.bam",
+                "335.3 KiB",
+                "2026-12-22T19:36:57Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/library/samtools_stats/S1.Lb.sorted.bam.flagstat",
+                "467 B",
+                "2026-12-22T19:33:26Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/library/samtools_stats/S1.Lb.sorted.bam.idxstats",
+                "65 B",
+                "2026-12-22T19:33:26Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/library/samtools_stats/S1.Lb.sorted.bam.stats",
+                "17.2 KiB",
+                "2026-12-22T19:33:26Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/library/samtools_stats/S2.Lb.sorted.bam.flagstat",
+                "467 B",
+                "2026-12-22T19:33:56Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/library/samtools_stats/S2.Lb.sorted.bam.idxstats",
+                "65 B",
+                "2026-12-22T19:33:56Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/library/samtools_stats/S2.Lb.sorted.bam.stats",
+                "17.3 KiB",
+                "2026-12-22T19:33:56Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/bigwig/S1.mLb.clN.bigWig",
+                "307.0 KiB",
+                "2026-12-22T19:40:26Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/bigwig/S2.mLb.clN.bigWig",
+                "307.2 KiB",
+                "2026-12-22T19:41:56Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.broadPeak",
+                "17.7 KiB",
+                "2026-12-22T19:37:57Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.broadPeak",
+                "18.2 KiB",
+                "2026-12-22T19:39:27Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/picard_metrics/S1.mLb.mkD.sorted.MarkDuplicates.metrics.txt",
+                "1.8 KiB",
+                "2026-12-22T19:35:29Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/picard_metrics/S2.mLb.mkD.sorted.MarkDuplicates.metrics.txt",
+                "1.8 KiB",
+                "2026-12-22T19:35:59Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.flagstat",
+                "467 B",
+                "2026-12-22T19:36:26Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.idxstats",
+                "63 B",
+                "2026-12-22T19:36:26Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.stats",
+                "16.7 KiB",
+                "2026-12-22T19:36:26Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S1.mLb.mkD.sorted.bam.flagstat",
+                "473 B",
+                "2026-12-22T19:35:29Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S1.mLb.mkD.sorted.bam.idxstats",
+                "65 B",
+                "2026-12-22T19:35:29Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S1.mLb.mkD.sorted.bam.stats",
+                "17.2 KiB",
+                "2026-12-22T19:35:29Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.flagstat",
+                "467 B",
+                "2026-12-22T19:36:57Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.idxstats",
+                "63 B",
+                "2026-12-22T19:36:57Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.stats",
+                "16.9 KiB",
+                "2026-12-22T19:36:57Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S2.mLb.mkD.sorted.bam.flagstat",
+                "473 B",
+                "2026-12-22T19:36:00Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S2.mLb.mkD.sorted.bam.idxstats",
+                "65 B",
+                "2026-12-22T19:36:00Z"
+              ],
+              [
+                "multiqc",
+                "results/bwa/merged_library/samtools_stats/S2.mLb.mkD.sorted.bam.stats",
+                "17.3 KiB",
+                "2026-12-22T19:36:00Z"
+              ],
+              [
+                "picard_markduplicates_cohort_S1",
+                "results/bwa/merged_library/S1.mLb.sorted.bam",
+                "349.4 KiB",
+                "2026-12-22T19:33:26Z"
+              ],
+              [
+                "picard_markduplicates_cohort_S1",
+                "test/fixtures/genome/genome.fa",
+                "417.0 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "picard_markduplicates_cohort_S1",
+                "test/fixtures/genome/genome.fa.fai",
+                "80 B",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "picard_markduplicates_cohort_S2",
+                "results/bwa/merged_library/S2.mLb.sorted.bam",
+                "348.8 KiB",
+                "2026-12-22T19:33:56Z"
+              ],
+              [
+                "picard_markduplicates_cohort_S2",
+                "test/fixtures/genome/genome.fa",
+                "417.0 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "picard_markduplicates_cohort_S2",
+                "test/fixtures/genome/genome.fa.fai",
+                "80 B",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "picard_mergesamfiles_cohort_S1",
+                "results/bwa/library/S1.Lb.sorted.bam",
+                "349.4 KiB",
+                "2026-12-22T19:33:26Z"
+              ],
+              [
+                "picard_mergesamfiles_cohort_S2",
+                "results/bwa/library/S2.Lb.sorted.bam",
+                "348.8 KiB",
+                "2026-12-22T19:33:56Z"
+              ],
+              [
+                "plotfingerprint_S1",
+                "results/bwa/merged_library/S1.mLb.clN.sorted.bam",
+                "335.8 KiB",
+                "2026-12-22T19:36:26Z"
+              ],
+              [
+                "plotfingerprint_S1",
+                "results/bwa/merged_library/S1.mLb.clN.sorted.bam.bai",
+                "488 B",
+                "2026-12-22T19:36:26Z"
+              ],
+              [
+                "plotfingerprint_S2",
+                "results/bwa/merged_library/S2.mLb.clN.sorted.bam",
+                "335.3 KiB",
+                "2026-12-22T19:36:57Z"
+              ],
+              [
+                "plotfingerprint_S2",
+                "results/bwa/merged_library/S2.mLb.clN.sorted.bam.bai",
+                "488 B",
+                "2026-12-22T19:36:57Z"
+              ],
+              [
+                "samtools_sort_stats_cohort_S1",
+                "results/bwa/library/S1.Lb.bam",
+                "673.7 KiB",
+                "2026-12-22T19:32:26Z"
+              ],
+              [
+                "samtools_sort_stats_cohort_S1",
+                "test/fixtures/genome/genome.fa",
+                "417.0 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "samtools_sort_stats_cohort_S2",
+                "results/bwa/library/S2.Lb.bam",
+                "673.1 KiB",
+                "2026-12-22T19:32:56Z"
+              ],
+              [
+                "samtools_sort_stats_cohort_S2",
+                "test/fixtures/genome/genome.fa",
+                "417.0 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "trimgalore_cohort_S1",
+                "test/fixtures/raw/S1.fastq.gz",
+                "466.1 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "trimgalore_cohort_S2",
+                "test/fixtures/raw/S2.fastq.gz",
+                "465.9 KiB",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "ucsc_bedgraphtobigwig_S1",
+                "results/bwa/merged_library/bigwig/S1.mLb.clN.bedGraph",
+                "885.4 KiB",
+                "2026-12-22T19:37:26Z"
+              ],
+              [
+                "ucsc_bedgraphtobigwig_S1",
+                "test/fixtures/genome/genome.fa.sizes",
+                "35 B",
+                "2026-12-12T17:14:41Z"
+              ],
+              [
+                "ucsc_bedgraphtobigwig_S2",
+                "results/bwa/merged_library/bigwig/S2.mLb.clN.bedGraph",
+                "891.2 KiB",
+                "2026-12-22T19:38:56Z"
+              ],
+              [
+                "ucsc_bedgraphtobigwig_S2",
+                "test/fixtures/genome/genome.fa.sizes",
+                "35 B",
+                "2026-12-12T17:14:41Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.38.0"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (53 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Metrics",
+      "id": "metrics",
+      "content": {
+        "type": "Text",
+        "text": "QC metrics parsed from tool output files in the working directory."
+      },
+      "subsections": [
+        {
+          "title": "flagstat — S1.Lb.sorted.bam",
+          "id": "metrics-flagstat-S1-Lb-sorted-bam",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "mapped_rate",
+                "1.00",
+                "✅ Pass"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "total_reads",
+                "23404",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "flagstat — S1.mLb.clN.sorted.bam",
+          "id": "metrics-flagstat-S1-mLb-clN-sorted-bam",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "mapped_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "mapped_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "total_reads",
+                "20016",
+                "—"
+              ],
+              [
+                "total_reads",
+                "20016",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "flagstat — S1.mLb.mkD.sorted.bam",
+          "id": "metrics-flagstat-S1-mLb-mkD-sorted-bam",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "mapped_rate",
+                "1.00",
+                "✅ Pass"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "total_reads",
+                "23404",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "flagstat — S2.Lb.sorted.bam",
+          "id": "metrics-flagstat-S2-Lb-sorted-bam",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "mapped_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "total_reads",
+                "23394",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "flagstat — S2.mLb.clN.sorted.bam",
+          "id": "metrics-flagstat-S2-mLb-clN-sorted-bam",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "mapped_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "mapped_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "total_reads",
+                "20004",
+                "—"
+              ],
+              [
+                "total_reads",
+                "20004",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "flagstat — S2.mLb.mkD.sorted.bam",
+          "id": "metrics-flagstat-S2-mLb-mkD-sorted-bam",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "mapped_rate",
+                "1",
+                "✅ Pass"
+              ],
+              [
+                "properly_paired_rate",
+                "0",
+                "—"
+              ],
+              [
+                "total_reads",
+                "23394",
+                "—"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Scan Notes",
+          "id": "metrics-scan-notes",
+          "content": {
+            "type": "Text",
+            "text": "1 file matched known tool patterns but failed to parse"
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "S1",
+          "S2"
+        ],
+        "rows": [
+          [
+            "alt::bowtie2_align",
+            "-",
+            "-"
+          ],
+          [
+            "alt::chromap_align",
+            "-",
+            "-"
+          ],
+          [
+            "alt::chromap_index",
+            "-",
+            "-"
+          ],
+          [
+            "alt::star_align",
+            "-",
+            "-"
+          ],
+          [
+            "bamtools_filter",
+            "success",
+            "success"
+          ],
+          [
+            "bedtools_genomecov",
+            "-",
+            "-"
+          ],
+          [
+            "bwa_mem",
+            "success",
+            "success"
+          ],
+          [
+            "cons::deseq2_qc",
+            "-",
+            "-"
+          ],
+          [
+            "cons::homer_annotatepeaks_consensus",
+            "-",
+            "-"
+          ],
+          [
+            "cons::homer_annotatepeaks_consensus_gff",
+            "-",
+            "-"
+          ],
+          [
+            "cons::macs2_consensus",
+            "-",
+            "-"
+          ],
+          [
+            "cons::subread_featurecounts",
+            "-",
+            "-"
+          ],
+          [
+            "deeptools_plots",
+            "-",
+            "-"
+          ],
+          [
+            "fastqc",
+            "success",
+            "success"
+          ],
+          [
+            "frip_score",
+            "-",
+            "-"
+          ],
+          [
+            "homer_annotatepeaks",
+            "-",
+            "-"
+          ],
+          [
+            "homer_annotatepeaks_gff",
+            "-",
+            "-"
+          ],
+          [
+            "macs2_callpeak",
+            "-",
+            "-"
+          ],
+          [
+            "merge_replicates",
+            "-",
+            "-"
+          ],
+          [
+            "mito::genome_blacklist_regions",
+            "-",
+            "-"
+          ],
+          [
+            "multiqc",
+            "-",
+            "-"
+          ],
+          [
+            "pe::bamtools_filter_pe",
+            "-",
+            "-"
+          ],
+          [
+            "pe::bedtools_genomecov_pe",
+            "-",
+            "-"
+          ],
+          [
+            "pe::bwa_mem_pe",
+            "-",
+            "-"
+          ],
+          [
+            "pe::fastqc_pe",
+            "-",
+            "-"
+          ],
+          [
+            "pe::multiqc_pe",
+            "-",
+            "-"
+          ],
+          [
+            "pe::pe_name_sort_remove_orphans",
+            "-",
+            "-"
+          ],
+          [
+            "pe::plotfingerprint_pe",
+            "-",
+            "-"
+          ],
+          [
+            "pe::trimgalore_pe",
+            "-",
+            "-"
+          ],
+          [
+            "picard_markduplicates",
+            "success",
+            "success"
+          ],
+          [
+            "picard_mergesamfiles",
+            "success",
+            "success"
+          ],
+          [
+            "plotfingerprint",
+            "-",
+            "-"
+          ],
+          [
+            "qce::ataqv",
+            "-",
+            "-"
+          ],
+          [
+            "qce::get_autosomes",
+            "-",
+            "-"
+          ],
+          [
+            "qce::igv",
+            "-",
+            "-"
+          ],
+          [
+            "qce::mkarv",
+            "-",
+            "-"
+          ],
+          [
+            "qce::multiqc_custom_peaks",
+            "-",
+            "-"
+          ],
+          [
+            "qce::picard_collectmultiplemetrics",
+            "-",
+            "-"
+          ],
+          [
+            "qce::plot_homer_annotatepeaks",
+            "-",
+            "-"
+          ],
+          [
+            "qce::plot_macs2_qc",
+            "-",
+            "-"
+          ],
+          [
+            "qce::preseq_lcextrap",
+            "-",
+            "-"
+          ],
+          [
+            "ref::bwa_index",
+            "-",
+            "-"
+          ],
+          [
+            "ref::config_path_guard",
+            "-",
+            "-"
+          ],
+          [
+            "ref::custom_getchromsizes",
+            "-",
+            "-"
+          ],
+          [
+            "ref::gffread",
+            "-",
+            "-"
+          ],
+          [
+            "ref::gunzip_gene_bed",
+            "-",
+            "-"
+          ],
+          [
+            "ref::gunzip_gtf",
+            "-",
+            "-"
+          ],
+          [
+            "ref::gunzip_tss_bed",
+            "-",
+            "-"
+          ],
+          [
+            "ref::khmer_uniquekmers",
+            "-",
+            "-"
+          ],
+          [
+            "ref::untar_bwa_index",
+            "-",
+            "-"
+          ],
+          [
+            "samtools_sort_stats",
+            "success",
+            "success"
+          ],
+          [
+            "trimgalore",
+            "success",
+            "success"
+          ],
+          [
+            "ucsc_bedgraphtobigwig",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.38.0"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:5959dc267a947c092b7cdbfd61b48bdc3c17741c9a6e778888a1c4972eacc855"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "6f5cf4f611bfc1ad24979d2e74f1e5f8d4cd1fd5"
+          ],
+          [
+            "Env lock alt::bowtie2_align_cohort_S1",
+            "conda|sha256:9b8ab20676c4e8521f2f87b58c4a7608b74472ea869fcae4a1e1722c0bfe28ef"
+          ],
+          [
+            "Env lock alt::bowtie2_align_cohort_S2",
+            "conda|sha256:9b8ab20676c4e8521f2f87b58c4a7608b74472ea869fcae4a1e1722c0bfe28ef"
+          ],
+          [
+            "Env lock alt::chromap_align_cohort_S1",
+            "conda|sha256:8ca0130e9ce7008b412b914e67a982f8a84db4e9c5fe38702539c84bc23e00c5"
+          ],
+          [
+            "Env lock alt::chromap_align_cohort_S2",
+            "conda|sha256:8ca0130e9ce7008b412b914e67a982f8a84db4e9c5fe38702539c84bc23e00c5"
+          ],
+          [
+            "Env lock alt::chromap_index",
+            "conda|sha256:8ca0130e9ce7008b412b914e67a982f8a84db4e9c5fe38702539c84bc23e00c5"
+          ],
+          [
+            "Env lock alt::star_align_cohort_S1",
+            "conda|sha256:e83d38df3c8fd7dbcc1db484d22dae10fcbab321fce45e0d9f896932da08b209"
+          ],
+          [
+            "Env lock alt::star_align_cohort_S2",
+            "conda|sha256:e83d38df3c8fd7dbcc1db484d22dae10fcbab321fce45e0d9f896932da08b209"
+          ],
+          [
+            "Env lock bamtools_filter_cohort_S1",
+            "conda|sha256:4a51af857ba8345be941c761890bb3dda7c727891105013d73e59c01aa76981c"
+          ],
+          [
+            "Env lock bamtools_filter_cohort_S2",
+            "conda|sha256:4a51af857ba8345be941c761890bb3dda7c727891105013d73e59c01aa76981c"
+          ],
+          [
+            "Env lock bedtools_genomecov_S1",
+            "conda|sha256:982815500494fe228501304a2517962d7e1847405bd8553d543d9ca6a0678b49"
+          ],
+          [
+            "Env lock bedtools_genomecov_S2",
+            "conda|sha256:982815500494fe228501304a2517962d7e1847405bd8553d543d9ca6a0678b49"
+          ],
+          [
+            "Env lock bwa_mem_cohort_S1",
+            "conda|sha256:648f08400e15880b3de6a15dc37c8e44ea86d839f294c87e75779b3c06b6a428"
+          ],
+          [
+            "Env lock bwa_mem_cohort_S2",
+            "conda|sha256:648f08400e15880b3de6a15dc37c8e44ea86d839f294c87e75779b3c06b6a428"
+          ],
+          [
+            "Env lock cons::deseq2_qc",
+            "conda|sha256:2e98c84ceb0c9f14b6415b698819828fab6836a8ebd4db30474b2c7b56b6317d"
+          ],
+          [
+            "Env lock cons::homer_annotatepeaks_consensus",
+            "conda|sha256:23c44b3faf71af6294e5cfd5a50c50a5fa6f08725bcdc6d718ffe28ef72842e9"
+          ],
+          [
+            "Env lock cons::homer_annotatepeaks_consensus_gff",
+            "conda|sha256:23c44b3faf71af6294e5cfd5a50c50a5fa6f08725bcdc6d718ffe28ef72842e9"
+          ],
+          [
+            "Env lock cons::macs2_consensus",
+            "conda|sha256:f7f00d3a7db3808102c81fcaab7132bf5ba1957a189ba6241acbf05f15700ac8"
+          ],
+          [
+            "Env lock cons::subread_featurecounts",
+            "conda|sha256:ff5b1a9af3b6c0b6c4e4b287e4385b5398a585967608dde7d8e329a8682d0b6b"
+          ],
+          [
+            "Env lock deeptools_plots_S1",
+            "conda|sha256:f8b5e3fcf1e756338adb1061d551a3cc9dc3bee5c1e2e31c8a8a7bf5f3dd40e2"
+          ],
+          [
+            "Env lock deeptools_plots_S2",
+            "conda|sha256:f8b5e3fcf1e756338adb1061d551a3cc9dc3bee5c1e2e31c8a8a7bf5f3dd40e2"
+          ],
+          [
+            "Env lock fastqc_cohort_S1",
+            "conda|sha256:59a58f6a7253753ca9df0e8a1ea0203976736639770d4ad0f14f8f02849272f1"
+          ],
+          [
+            "Env lock fastqc_cohort_S2",
+            "conda|sha256:59a58f6a7253753ca9df0e8a1ea0203976736639770d4ad0f14f8f02849272f1"
+          ],
+          [
+            "Env lock frip_score_S1",
+            "conda|sha256:d7148cca2eff76657a41a8eb35e9e19aa1a30a50c15b10e29b26c74d80c4110a"
+          ],
+          [
+            "Env lock frip_score_S2",
+            "conda|sha256:d7148cca2eff76657a41a8eb35e9e19aa1a30a50c15b10e29b26c74d80c4110a"
+          ],
+          [
+            "Env lock homer_annotatepeaks_S1",
+            "conda|sha256:23c44b3faf71af6294e5cfd5a50c50a5fa6f08725bcdc6d718ffe28ef72842e9"
+          ],
+          [
+            "Env lock homer_annotatepeaks_S2",
+            "conda|sha256:23c44b3faf71af6294e5cfd5a50c50a5fa6f08725bcdc6d718ffe28ef72842e9"
+          ],
+          [
+            "Env lock homer_annotatepeaks_gff_S1",
+            "conda|sha256:23c44b3faf71af6294e5cfd5a50c50a5fa6f08725bcdc6d718ffe28ef72842e9"
+          ],
+          [
+            "Env lock homer_annotatepeaks_gff_S2",
+            "conda|sha256:23c44b3faf71af6294e5cfd5a50c50a5fa6f08725bcdc6d718ffe28ef72842e9"
+          ],
+          [
+            "Env lock macs2_callpeak_S1",
+            "conda|sha256:c1547513af729cd59af2b332f4a19121844df4eb8aac21373bd65c3f172c8c67"
+          ],
+          [
+            "Env lock macs2_callpeak_S2",
+            "conda|sha256:c1547513af729cd59af2b332f4a19121844df4eb8aac21373bd65c3f172c8c67"
+          ],
+          [
+            "Env lock mito::genome_blacklist_regions",
+            "conda|sha256:982815500494fe228501304a2517962d7e1847405bd8553d543d9ca6a0678b49"
+          ],
+          [
+            "Env lock multiqc",
+            "conda|sha256:8f1cdb3680d780ec8cd10a58cc6e1dd8a62e451e4bae520d1ee3a48ef5396d5b"
+          ],
+          [
+            "Env lock pe::bamtools_filter_pe_cohort_S1",
+            "conda|sha256:4a51af857ba8345be941c761890bb3dda7c727891105013d73e59c01aa76981c"
+          ],
+          [
+            "Env lock pe::bamtools_filter_pe_cohort_S2",
+            "conda|sha256:4a51af857ba8345be941c761890bb3dda7c727891105013d73e59c01aa76981c"
+          ],
+          [
+            "Env lock pe::bedtools_genomecov_pe_S1",
+            "conda|sha256:982815500494fe228501304a2517962d7e1847405bd8553d543d9ca6a0678b49"
+          ],
+          [
+            "Env lock pe::bedtools_genomecov_pe_S2",
+            "conda|sha256:982815500494fe228501304a2517962d7e1847405bd8553d543d9ca6a0678b49"
+          ],
+          [
+            "Env lock pe::bwa_mem_pe_cohort_S1",
+            "conda|sha256:648f08400e15880b3de6a15dc37c8e44ea86d839f294c87e75779b3c06b6a428"
+          ],
+          [
+            "Env lock pe::bwa_mem_pe_cohort_S2",
+            "conda|sha256:648f08400e15880b3de6a15dc37c8e44ea86d839f294c87e75779b3c06b6a428"
+          ],
+          [
+            "Env lock pe::fastqc_pe_cohort_S1",
+            "conda|sha256:59a58f6a7253753ca9df0e8a1ea0203976736639770d4ad0f14f8f02849272f1"
+          ],
+          [
+            "Env lock pe::fastqc_pe_cohort_S2",
+            "conda|sha256:59a58f6a7253753ca9df0e8a1ea0203976736639770d4ad0f14f8f02849272f1"
+          ],
+          [
+            "Env lock pe::multiqc_pe",
+            "conda|sha256:8f1cdb3680d780ec8cd10a58cc6e1dd8a62e451e4bae520d1ee3a48ef5396d5b"
+          ],
+          [
+            "Env lock pe::pe_name_sort_remove_orphans_cohort_S1",
+            "conda|sha256:ede18353a310da0ac4e4df097917adfc0c63305f565e7ddba1b2fb2f59670b5f"
+          ],
+          [
+            "Env lock pe::pe_name_sort_remove_orphans_cohort_S2",
+            "conda|sha256:ede18353a310da0ac4e4df097917adfc0c63305f565e7ddba1b2fb2f59670b5f"
+          ],
+          [
+            "Env lock pe::plotfingerprint_pe_S1",
+            "conda|sha256:f8b5e3fcf1e756338adb1061d551a3cc9dc3bee5c1e2e31c8a8a7bf5f3dd40e2"
+          ],
+          [
+            "Env lock pe::plotfingerprint_pe_S2",
+            "conda|sha256:f8b5e3fcf1e756338adb1061d551a3cc9dc3bee5c1e2e31c8a8a7bf5f3dd40e2"
+          ],
+          [
+            "Env lock pe::trimgalore_pe_cohort_S1",
+            "conda|sha256:8f9cb907279002b0a7deba48ebe8c99c16292c0f46a625a8fd18354c9d01e9f0"
+          ],
+          [
+            "Env lock pe::trimgalore_pe_cohort_S2",
+            "conda|sha256:8f9cb907279002b0a7deba48ebe8c99c16292c0f46a625a8fd18354c9d01e9f0"
+          ],
+          [
+            "Env lock picard_markduplicates_cohort_S1",
+            "conda|sha256:b2a8d2c3de79328b2c5a57ba66cc6e04f6c9e00b4cea66b833dbafe67c68162d"
+          ],
+          [
+            "Env lock picard_markduplicates_cohort_S2",
+            "conda|sha256:b2a8d2c3de79328b2c5a57ba66cc6e04f6c9e00b4cea66b833dbafe67c68162d"
+          ],
+          [
+            "Env lock picard_mergesamfiles_cohort_S1",
+            "conda|sha256:b2a8d2c3de79328b2c5a57ba66cc6e04f6c9e00b4cea66b833dbafe67c68162d"
+          ],
+          [
+            "Env lock picard_mergesamfiles_cohort_S2",
+            "conda|sha256:b2a8d2c3de79328b2c5a57ba66cc6e04f6c9e00b4cea66b833dbafe67c68162d"
+          ],
+          [
+            "Env lock plotfingerprint_S1",
+            "conda|sha256:f8b5e3fcf1e756338adb1061d551a3cc9dc3bee5c1e2e31c8a8a7bf5f3dd40e2"
+          ],
+          [
+            "Env lock plotfingerprint_S2",
+            "conda|sha256:f8b5e3fcf1e756338adb1061d551a3cc9dc3bee5c1e2e31c8a8a7bf5f3dd40e2"
+          ],
+          [
+            "Env lock qce::ataqv_cohort_S1",
+            "conda|sha256:569d3d3e9dc404440314989fc97d6731f73ec00a40fe20ded8d8afba7ab5e14a"
+          ],
+          [
+            "Env lock qce::ataqv_cohort_S2",
+            "conda|sha256:569d3d3e9dc404440314989fc97d6731f73ec00a40fe20ded8d8afba7ab5e14a"
+          ],
+          [
+            "Env lock qce::get_autosomes",
+            "conda|sha256:46049f039ec269b9a10b0e6d1de5c5c8de26576c4ec8f7be809d5617d46489a0"
+          ],
+          [
+            "Env lock qce::igv",
+            "conda|sha256:46049f039ec269b9a10b0e6d1de5c5c8de26576c4ec8f7be809d5617d46489a0"
+          ],
+          [
+            "Env lock qce::mkarv",
+            "conda|sha256:569d3d3e9dc404440314989fc97d6731f73ec00a40fe20ded8d8afba7ab5e14a"
+          ],
+          [
+            "Env lock qce::multiqc_custom_peaks_S1",
+            "conda|sha256:84a6432b14bc6b346ba2a139e1b55ea8f2d70cbea476f6b27ab74a2f01609767"
+          ],
+          [
+            "Env lock qce::multiqc_custom_peaks_S2",
+            "conda|sha256:84a6432b14bc6b346ba2a139e1b55ea8f2d70cbea476f6b27ab74a2f01609767"
+          ],
+          [
+            "Env lock qce::picard_collectmultiplemetrics_cohort_S1",
+            "conda|sha256:b2a8d2c3de79328b2c5a57ba66cc6e04f6c9e00b4cea66b833dbafe67c68162d"
+          ],
+          [
+            "Env lock qce::picard_collectmultiplemetrics_cohort_S2",
+            "conda|sha256:b2a8d2c3de79328b2c5a57ba66cc6e04f6c9e00b4cea66b833dbafe67c68162d"
+          ],
+          [
+            "Env lock qce::plot_homer_annotatepeaks",
+            "conda|sha256:db80ea4bc0a2a0b7d40a3ce8a7f74b95122f025406bc071d1e878b5988346190"
+          ],
+          [
+            "Env lock qce::plot_macs2_qc",
+            "conda|sha256:db80ea4bc0a2a0b7d40a3ce8a7f74b95122f025406bc071d1e878b5988346190"
+          ],
+          [
+            "Env lock qce::preseq_lcextrap_cohort_S1",
+            "conda|sha256:0e303b8a17fca17568b59a3c0e4c05f1004754f717df627e8e66e8e97203f9a3"
+          ],
+          [
+            "Env lock qce::preseq_lcextrap_cohort_S2",
+            "conda|sha256:0e303b8a17fca17568b59a3c0e4c05f1004754f717df627e8e66e8e97203f9a3"
+          ],
+          [
+            "Env lock ref::bwa_index",
+            "conda|sha256:648f08400e15880b3de6a15dc37c8e44ea86d839f294c87e75779b3c06b6a428"
+          ],
+          [
+            "Env lock ref::config_path_guard",
+            "conda|sha256:46049f039ec269b9a10b0e6d1de5c5c8de26576c4ec8f7be809d5617d46489a0"
+          ],
+          [
+            "Env lock ref::custom_getchromsizes",
+            "conda|sha256:a5f11dc8738967159a4fb46ecdc136c32e738b5aa8bce6bd29237c23d85104a5"
+          ],
+          [
+            "Env lock ref::gffread",
+            "conda|sha256:48ecf29a86f0ceedb11df5351da1e938d35401a8888b98fff08b815f01373106"
+          ],
+          [
+            "Env lock ref::gunzip_gene_bed",
+            "conda|sha256:84a6432b14bc6b346ba2a139e1b55ea8f2d70cbea476f6b27ab74a2f01609767"
+          ],
+          [
+            "Env lock ref::gunzip_gtf",
+            "conda|sha256:84a6432b14bc6b346ba2a139e1b55ea8f2d70cbea476f6b27ab74a2f01609767"
+          ],
+          [
+            "Env lock ref::gunzip_tss_bed",
+            "conda|sha256:84a6432b14bc6b346ba2a139e1b55ea8f2d70cbea476f6b27ab74a2f01609767"
+          ],
+          [
+            "Env lock ref::khmer_uniquekmers",
+            "conda|sha256:2c2a1dc0fd6fa94f02bfa14b1e192047d401ce105322e4dc4204b61d2f7397dd"
+          ],
+          [
+            "Env lock ref::untar_bwa_index",
+            "conda|sha256:84a6432b14bc6b346ba2a139e1b55ea8f2d70cbea476f6b27ab74a2f01609767"
+          ],
+          [
+            "Env lock samtools_sort_stats_cohort_S1",
+            "conda|sha256:a5f11dc8738967159a4fb46ecdc136c32e738b5aa8bce6bd29237c23d85104a5"
+          ],
+          [
+            "Env lock samtools_sort_stats_cohort_S2",
+            "conda|sha256:a5f11dc8738967159a4fb46ecdc136c32e738b5aa8bce6bd29237c23d85104a5"
+          ],
+          [
+            "Env lock trimgalore_cohort_S1",
+            "conda|sha256:8f9cb907279002b0a7deba48ebe8c99c16292c0f46a625a8fd18354c9d01e9f0"
+          ],
+          [
+            "Env lock trimgalore_cohort_S2",
+            "conda|sha256:8f9cb907279002b0a7deba48ebe8c99c16292c0f46a625a8fd18354c9d01e9f0"
+          ],
+          [
+            "Env lock ucsc_bedgraphtobigwig_S1",
+            "conda|sha256:8dbfbd2ebc5a3662a2e3f42f994baf3b980b4df331fb99cc05baeed6d8986233"
+          ],
+          [
+            "Env lock ucsc_bedgraphtobigwig_S2",
+            "conda|sha256:8dbfbd2ebc5a3662a2e3f42f994baf3b980b4df331fb99cc05baeed6d8986233"
+          ],
+          [
+            "Selected backend bamtools_filter_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend bamtools_filter_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend bedtools_genomecov_S1",
+            "conda"
+          ],
+          [
+            "Selected backend bedtools_genomecov_S2",
+            "conda"
+          ],
+          [
+            "Selected backend bwa_mem_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend bwa_mem_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend deeptools_plots_S1",
+            "conda"
+          ],
+          [
+            "Selected backend deeptools_plots_S2",
+            "conda"
+          ],
+          [
+            "Selected backend fastqc_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend fastqc_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend frip_score_S1",
+            "conda"
+          ],
+          [
+            "Selected backend frip_score_S2",
+            "conda"
+          ],
+          [
+            "Selected backend homer_annotatepeaks_S1",
+            "conda"
+          ],
+          [
+            "Selected backend homer_annotatepeaks_S2",
+            "conda"
+          ],
+          [
+            "Selected backend macs2_callpeak_S1",
+            "conda"
+          ],
+          [
+            "Selected backend macs2_callpeak_S2",
+            "conda"
+          ],
+          [
+            "Selected backend multiqc",
+            "conda"
+          ],
+          [
+            "Selected backend picard_markduplicates_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend picard_markduplicates_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend picard_mergesamfiles_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend picard_mergesamfiles_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend plotfingerprint_S1",
+            "conda"
+          ],
+          [
+            "Selected backend plotfingerprint_S2",
+            "conda"
+          ],
+          [
+            "Selected backend samtools_sort_stats_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend samtools_sort_stats_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend trimgalore_cohort_S1",
+            "conda"
+          ],
+          [
+            "Selected backend trimgalore_cohort_S2",
+            "conda"
+          ],
+          [
+            "Selected backend ucsc_bedgraphtobigwig_S1",
+            "conda"
+          ],
+          [
+            "Selected backend ucsc_bedgraphtobigwig_S2",
+            "conda"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "fastqc",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "trimgalore",
+            "shell",
+            "1",
+            "4",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "bwa_mem",
+            "shell",
+            "12",
+            "1",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "samtools_sort_stats",
+            "shell",
+            "2",
+            "5",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "picard_mergesamfiles",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "picard_markduplicates",
+            "shell",
+            "3",
+            "6",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "bamtools_filter",
+            "shell",
+            "3",
+            "5",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "merge_replicates",
+            "shell",
+            "2",
+            "6",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "macs2_callpeak",
+            "shell",
+            "1",
+            "3",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "homer_annotatepeaks",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "homer_annotatepeaks_gff",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "frip_score",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "bedtools_genomecov",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "ucsc_bedgraphtobigwig",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "deeptools_plots",
+            "shell",
+            "3",
+            "8",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "plotfingerprint",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "multiqc",
+            "shell",
+            "0",
+            "3",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "pe::fastqc_pe",
+            "shell",
+            "2",
+            "4",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "pe::trimgalore_pe",
+            "shell",
+            "2",
+            "8",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "pe::bwa_mem_pe",
+            "shell",
+            "14",
+            "1",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "pe::bamtools_filter_pe",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "pe::pe_name_sort_remove_orphans",
+            "shell",
+            "1",
+            "5",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "pe::bedtools_genomecov_pe",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "pe::plotfingerprint_pe",
+            "shell",
+            "2",
+            "3",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "pe::multiqc_pe",
+            "shell",
+            "0",
+            "3",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "alt::bowtie2_align",
+            "shell",
+            "8",
+            "2",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "alt::chromap_index",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "alt::chromap_align",
+            "shell",
+            "4",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "alt::star_align",
+            "shell",
+            "5",
+            "4",
+            "conda",
+            "t=12 m=72G"
+          ],
+          [
+            "ref::bwa_index",
+            "shell",
+            "1",
+            "5",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "ref::config_path_guard",
+            "shell",
+            "0",
+            "0",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "ref::custom_getchromsizes",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "ref::khmer_uniquekmers",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "ref::gunzip_gtf",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "ref::gffread",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "ref::untar_bwa_index",
+            "shell",
+            "1",
+            "5",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "ref::gunzip_gene_bed",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "ref::gunzip_tss_bed",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "mito::genome_blacklist_regions",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "cons::macs2_consensus",
+            "shell",
+            "0",
+            "5",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "cons::homer_annotatepeaks_consensus",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "cons::homer_annotatepeaks_consensus_gff",
+            "shell",
+            "3",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "cons::subread_featurecounts",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "cons::deseq2_qc",
+            "shell",
+            "1",
+            "8",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "qce::preseq_lcextrap",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "qce::picard_collectmultiplemetrics",
+            "shell",
+            "3",
+            "8",
+            "conda",
+            "t=1 m=36G"
+          ],
+          [
+            "qce::get_autosomes",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "qce::ataqv",
+            "shell",
+            "5",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "qce::mkarv",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "qce::plot_macs2_qc",
+            "shell",
+            "0",
+            "2",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "qce::plot_homer_annotatepeaks",
+            "shell",
+            "0",
+            "3",
+            "conda",
+            "t=6 m=36G"
+          ],
+          [
+            "qce::multiqc_custom_peaks",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=1 m=6G"
+          ],
+          [
+            "qce::igv",
+            "shell",
+            "0",
+            "5",
+            "conda",
+            "t=1 m=6G"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "fastqc",
+            "oxo-flow-atacseq:fastqc",
+            "conda",
+            "conda_file=envs/fastqc.yaml, conda_file_sha256=sha256:8601f1914223f5d01f1ba0c482531bec6aeac010734d3df8ce4a1771200dc79f, conda_env=fastqc",
+            "-"
+          ],
+          [
+            "trimgalore",
+            "oxo-flow-atacseq:trimgalore",
+            "conda",
+            "conda_file=envs/trim-galore.yaml, conda_file_sha256=sha256:9b55b3d10f1a0119e97e2df5116adb46f4d1a4f4bcef68f1f83b5673edf6ae99, conda_env=trim-galore",
+            "-"
+          ],
+          [
+            "bwa_mem",
+            "oxo-flow-atacseq:bwa_mem",
+            "conda",
+            "conda_file=envs/bwa-samtools.yaml, conda_file_sha256=sha256:c83073d755a5f9ba11c2d842eb1473f56937231db42cd0b78c67cb5338126df5, conda_env=bwa-samtools",
+            "-"
+          ],
+          [
+            "samtools_sort_stats",
+            "oxo-flow-atacseq:samtools_sort_stats",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:39f447efc175e13b03d78a733ad341012a96c9c711cfef94be97505864220e34, conda_env=samtools",
+            "-"
+          ],
+          [
+            "picard_mergesamfiles",
+            "oxo-flow-atacseq:picard_mergesamfiles",
+            "conda",
+            "conda_file=envs/picard-samtools.yaml, conda_file_sha256=sha256:3e0be85e808e7f69c45c3b96d45bf1824d723bb046bcea4942252ff0e96e2293, conda_env=picard-samtools",
+            "-"
+          ],
+          [
+            "picard_markduplicates",
+            "oxo-flow-atacseq:picard_markduplicates",
+            "conda",
+            "conda_file=envs/picard-samtools.yaml, conda_file_sha256=sha256:3e0be85e808e7f69c45c3b96d45bf1824d723bb046bcea4942252ff0e96e2293, conda_env=picard-samtools",
+            "-"
+          ],
+          [
+            "bamtools_filter",
+            "oxo-flow-atacseq:bamtools_filter",
+            "conda",
+            "conda_file=envs/bamtools-samtools.yaml, conda_file_sha256=sha256:ab378e86dc7d80ebacfeb28896205fb901d258a2c7d18c47077b631ef4abf5b6, conda_env=bamtools-samtools",
+            "-"
+          ],
+          [
+            "merge_replicates",
+            "oxo-flow-atacseq:merge_replicates",
+            "conda",
+            "conda_file=envs/picard-samtools.yaml, conda_file_sha256=sha256:3e0be85e808e7f69c45c3b96d45bf1824d723bb046bcea4942252ff0e96e2293, conda_env=picard-samtools",
+            "-"
+          ],
+          [
+            "macs2_callpeak",
+            "oxo-flow-atacseq:macs2_callpeak",
+            "conda",
+            "conda_file=envs/macs2.yaml, conda_file_sha256=sha256:998c5dc0a1b281883a2e6e54a96ea09ac9d8c1d36762dbff897cc5c5fdd477af, conda_env=macs2",
+            "-"
+          ],
+          [
+            "homer_annotatepeaks",
+            "oxo-flow-atacseq:homer_annotatepeaks",
+            "conda",
+            "conda_file=envs/homer.yaml, conda_file_sha256=sha256:0dfcacbe00df465d4a06e262e3478b740fd76d7f0cf7198bb745ebb409ea0799, conda_env=homer",
+            "-"
+          ],
+          [
+            "homer_annotatepeaks_gff",
+            "oxo-flow-atacseq:homer_annotatepeaks_gff",
+            "conda",
+            "conda_file=envs/homer.yaml, conda_file_sha256=sha256:0dfcacbe00df465d4a06e262e3478b740fd76d7f0cf7198bb745ebb409ea0799, conda_env=homer",
+            "-"
+          ],
+          [
+            "frip_score",
+            "oxo-flow-atacseq:frip_score",
+            "conda",
+            "conda_file=envs/bedtools-samtools.yaml, conda_file_sha256=sha256:949ee8af64dd74db57c7a42f3c569c4c898b2ed1300c5cb4d05b3d06f4803d00, conda_env=bedtools-samtools",
+            "-"
+          ],
+          [
+            "bedtools_genomecov",
+            "oxo-flow-atacseq:bedtools_genomecov",
+            "conda",
+            "conda_file=envs/bedtools.yaml, conda_file_sha256=sha256:1c3a9ea643a96cdab17d4209780951a7f9b6d4d87dfc56ef819e165d100c3cea, conda_env=bedtools",
+            "-"
+          ],
+          [
+            "ucsc_bedgraphtobigwig",
+            "oxo-flow-atacseq:ucsc_bedgraphtobigwig",
+            "conda",
+            "conda_file=envs/bedgraphtobigwig.yaml, conda_file_sha256=sha256:b9ef0c67a640e27a8bc61530ca6861d8826b69efabddaec59721476ba40db833, conda_env=bedgraphtobigwig",
+            "-"
+          ],
+          [
+            "deeptools_plots",
+            "oxo-flow-atacseq:deeptools_plots",
+            "conda",
+            "conda_file=envs/deeptools.yaml, conda_file_sha256=sha256:cac74aa3e7979c98c6cc281e8f933831b2ad14fa53845c0fcc403a51ac183ff1, conda_env=deeptools",
+            "-"
+          ],
+          [
+            "plotfingerprint",
+            "oxo-flow-atacseq:plotfingerprint",
+            "conda",
+            "conda_file=envs/deeptools.yaml, conda_file_sha256=sha256:cac74aa3e7979c98c6cc281e8f933831b2ad14fa53845c0fcc403a51ac183ff1, conda_env=deeptools",
+            "-"
+          ],
+          [
+            "multiqc",
+            "oxo-flow-atacseq:multiqc",
+            "conda",
+            "conda_file=envs/multiqc.yaml, conda_file_sha256=sha256:ed086bfe811109a1ef2794dda3afca8b14d5c2709ee2fadf4c89e459edf00d97, conda_env=multiqc",
+            "-"
+          ],
+          [
+            "pe::fastqc_pe",
+            "oxo-flow-atacseq:pe::fastqc_pe",
+            "conda",
+            "conda_file=envs/fastqc.yaml, conda_file_sha256=sha256:8601f1914223f5d01f1ba0c482531bec6aeac010734d3df8ce4a1771200dc79f, conda_env=fastqc",
+            "-"
+          ],
+          [
+            "pe::trimgalore_pe",
+            "oxo-flow-atacseq:pe::trimgalore_pe",
+            "conda",
+            "conda_file=envs/trim-galore.yaml, conda_file_sha256=sha256:9b55b3d10f1a0119e97e2df5116adb46f4d1a4f4bcef68f1f83b5673edf6ae99, conda_env=trim-galore",
+            "-"
+          ],
+          [
+            "pe::bwa_mem_pe",
+            "oxo-flow-atacseq:pe::bwa_mem_pe",
+            "conda",
+            "conda_file=envs/bwa-samtools.yaml, conda_file_sha256=sha256:c83073d755a5f9ba11c2d842eb1473f56937231db42cd0b78c67cb5338126df5, conda_env=bwa-samtools",
+            "-"
+          ],
+          [
+            "pe::bamtools_filter_pe",
+            "oxo-flow-atacseq:pe::bamtools_filter_pe",
+            "conda",
+            "conda_file=envs/bamtools-samtools.yaml, conda_file_sha256=sha256:ab378e86dc7d80ebacfeb28896205fb901d258a2c7d18c47077b631ef4abf5b6, conda_env=bamtools-samtools",
+            "-"
+          ],
+          [
+            "pe::pe_name_sort_remove_orphans",
+            "oxo-flow-atacseq:pe::pe_name_sort_remove_orphans",
+            "conda",
+            "conda_file=envs/pysam-samtools.yaml, conda_file_sha256=sha256:217642917f70321abbaf5fa60e610abffc3bcf126bc1161916211878d9460f0c, conda_env=pysam-samtools",
+            "-"
+          ],
+          [
+            "pe::bedtools_genomecov_pe",
+            "oxo-flow-atacseq:pe::bedtools_genomecov_pe",
+            "conda",
+            "conda_file=envs/bedtools.yaml, conda_file_sha256=sha256:1c3a9ea643a96cdab17d4209780951a7f9b6d4d87dfc56ef819e165d100c3cea, conda_env=bedtools",
+            "-"
+          ],
+          [
+            "pe::plotfingerprint_pe",
+            "oxo-flow-atacseq:pe::plotfingerprint_pe",
+            "conda",
+            "conda_file=envs/deeptools.yaml, conda_file_sha256=sha256:cac74aa3e7979c98c6cc281e8f933831b2ad14fa53845c0fcc403a51ac183ff1, conda_env=deeptools",
+            "-"
+          ],
+          [
+            "pe::multiqc_pe",
+            "oxo-flow-atacseq:pe::multiqc_pe",
+            "conda",
+            "conda_file=envs/multiqc.yaml, conda_file_sha256=sha256:ed086bfe811109a1ef2794dda3afca8b14d5c2709ee2fadf4c89e459edf00d97, conda_env=multiqc",
+            "-"
+          ],
+          [
+            "alt::bowtie2_align",
+            "oxo-flow-atacseq:alt::bowtie2_align",
+            "conda",
+            "conda_file=envs/bowtie2-samtools.yaml, conda_file_sha256=sha256:f0bf6a55a0018365d8ced93b79711321382e162209cdc2fce77e6305c091b21d, conda_env=bowtie2-samtools",
+            "-"
+          ],
+          [
+            "alt::chromap_index",
+            "oxo-flow-atacseq:alt::chromap_index",
+            "conda",
+            "conda_file=envs/chromap-samtools.yaml, conda_file_sha256=sha256:c1ed12e93856b391a354f4d74c3ef67cf6a5d22ca3cc192c7810c533aa557677, conda_env=chromap-samtools",
+            "-"
+          ],
+          [
+            "alt::chromap_align",
+            "oxo-flow-atacseq:alt::chromap_align",
+            "conda",
+            "conda_file=envs/chromap-samtools.yaml, conda_file_sha256=sha256:c1ed12e93856b391a354f4d74c3ef67cf6a5d22ca3cc192c7810c533aa557677, conda_env=chromap-samtools",
+            "-"
+          ],
+          [
+            "alt::star_align",
+            "oxo-flow-atacseq:alt::star_align",
+            "conda",
+            "conda_file=envs/star.yaml, conda_file_sha256=sha256:92d2580167d345a4db63bb8b0215bdd3162383d7df89c3645cdfe82cad5101f2, conda_env=star",
+            "-"
+          ],
+          [
+            "ref::bwa_index",
+            "oxo-flow-atacseq:ref::bwa_index",
+            "conda",
+            "conda_file=envs/bwa-samtools.yaml, conda_file_sha256=sha256:c83073d755a5f9ba11c2d842eb1473f56937231db42cd0b78c67cb5338126df5, conda_env=bwa-samtools",
+            "-"
+          ],
+          [
+            "ref::config_path_guard",
+            "oxo-flow-atacseq:ref::config_path_guard",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:331d39aaf2ff40d582fd8575f7fb3dd45183ea6a30b907ca32d8189acd9ebe76, conda_env=python",
+            "-"
+          ],
+          [
+            "ref::custom_getchromsizes",
+            "oxo-flow-atacseq:ref::custom_getchromsizes",
+            "conda",
+            "conda_file=envs/samtools.yaml, conda_file_sha256=sha256:39f447efc175e13b03d78a733ad341012a96c9c711cfef94be97505864220e34, conda_env=samtools",
+            "-"
+          ],
+          [
+            "ref::khmer_uniquekmers",
+            "oxo-flow-atacseq:ref::khmer_uniquekmers",
+            "conda",
+            "conda_file=envs/khmer.yaml, conda_file_sha256=sha256:8aff099ead06fca5bd8a305d1bed73a9442c0d674915886f9680b386cb85246a, conda_env=khmer",
+            "-"
+          ],
+          [
+            "ref::gunzip_gtf",
+            "oxo-flow-atacseq:ref::gunzip_gtf",
+            "conda",
+            "conda_file=envs/core.yaml, conda_file_sha256=sha256:512192615703c121f3b05447d679e09bfa74bc0384723913f89e95e90ea1afe1, conda_env=core",
+            "-"
+          ],
+          [
+            "ref::gffread",
+            "oxo-flow-atacseq:ref::gffread",
+            "conda",
+            "conda_file=envs/gffread.yaml, conda_file_sha256=sha256:67dc1bac34a61b3c9a9b08b7e73b74b895ab089384dd5eb3beb00bb469d8de5a, conda_env=gffread",
+            "-"
+          ],
+          [
+            "ref::untar_bwa_index",
+            "oxo-flow-atacseq:ref::untar_bwa_index",
+            "conda",
+            "conda_file=envs/core.yaml, conda_file_sha256=sha256:512192615703c121f3b05447d679e09bfa74bc0384723913f89e95e90ea1afe1, conda_env=core",
+            "-"
+          ],
+          [
+            "ref::gunzip_gene_bed",
+            "oxo-flow-atacseq:ref::gunzip_gene_bed",
+            "conda",
+            "conda_file=envs/core.yaml, conda_file_sha256=sha256:512192615703c121f3b05447d679e09bfa74bc0384723913f89e95e90ea1afe1, conda_env=core",
+            "-"
+          ],
+          [
+            "ref::gunzip_tss_bed",
+            "oxo-flow-atacseq:ref::gunzip_tss_bed",
+            "conda",
+            "conda_file=envs/core.yaml, conda_file_sha256=sha256:512192615703c121f3b05447d679e09bfa74bc0384723913f89e95e90ea1afe1, conda_env=core",
+            "-"
+          ],
+          [
+            "mito::genome_blacklist_regions",
+            "oxo-flow-atacseq:mito::genome_blacklist_regions",
+            "conda",
+            "conda_file=envs/bedtools.yaml, conda_file_sha256=sha256:1c3a9ea643a96cdab17d4209780951a7f9b6d4d87dfc56ef819e165d100c3cea, conda_env=bedtools",
+            "-"
+          ],
+          [
+            "cons::macs2_consensus",
+            "oxo-flow-atacseq:cons::macs2_consensus",
+            "conda",
+            "conda_file=envs/macs2-consensus.yaml, conda_file_sha256=sha256:d5623aad0e2862167eca32a17adf57f3ad19e94f26d6e6838eb4ff879e59e6d7, conda_env=macs2-consensus",
+            "-"
+          ],
+          [
+            "cons::homer_annotatepeaks_consensus",
+            "oxo-flow-atacseq:cons::homer_annotatepeaks_consensus",
+            "conda",
+            "conda_file=envs/homer.yaml, conda_file_sha256=sha256:0dfcacbe00df465d4a06e262e3478b740fd76d7f0cf7198bb745ebb409ea0799, conda_env=homer",
+            "-"
+          ],
+          [
+            "cons::homer_annotatepeaks_consensus_gff",
+            "oxo-flow-atacseq:cons::homer_annotatepeaks_consensus_gff",
+            "conda",
+            "conda_file=envs/homer.yaml, conda_file_sha256=sha256:0dfcacbe00df465d4a06e262e3478b740fd76d7f0cf7198bb745ebb409ea0799, conda_env=homer",
+            "-"
+          ],
+          [
+            "cons::subread_featurecounts",
+            "oxo-flow-atacseq:cons::subread_featurecounts",
+            "conda",
+            "conda_file=envs/subread.yaml, conda_file_sha256=sha256:2233efe3edc19247e8d5474ea8984825cf74fd74fa2d2926015746a386b6778e, conda_env=subread",
+            "-"
+          ],
+          [
+            "cons::deseq2_qc",
+            "oxo-flow-atacseq:cons::deseq2_qc",
+            "conda",
+            "conda_file=envs/deseq2.yaml, conda_file_sha256=sha256:ba78977b7ad63ff88d8136d858a84d7d2405da9f1911860fe2abf3f5cad912c5, conda_env=deseq2",
+            "-"
+          ],
+          [
+            "qce::preseq_lcextrap",
+            "oxo-flow-atacseq:qce::preseq_lcextrap",
+            "conda",
+            "conda_file=envs/preseq.yaml, conda_file_sha256=sha256:0b6113f30d26eb85a56d1df0992b35f68b2f80951f87b5e226ad6981b5b60807, conda_env=preseq",
+            "-"
+          ],
+          [
+            "qce::picard_collectmultiplemetrics",
+            "oxo-flow-atacseq:qce::picard_collectmultiplemetrics",
+            "conda",
+            "conda_file=envs/picard-samtools.yaml, conda_file_sha256=sha256:3e0be85e808e7f69c45c3b96d45bf1824d723bb046bcea4942252ff0e96e2293, conda_env=picard-samtools",
+            "-"
+          ],
+          [
+            "qce::get_autosomes",
+            "oxo-flow-atacseq:qce::get_autosomes",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:331d39aaf2ff40d582fd8575f7fb3dd45183ea6a30b907ca32d8189acd9ebe76, conda_env=python",
+            "-"
+          ],
+          [
+            "qce::ataqv",
+            "oxo-flow-atacseq:qce::ataqv",
+            "conda",
+            "conda_file=envs/ataqv.yaml, conda_file_sha256=sha256:c540ffdea4fabae4c088636455066dc0067e32d24af331e0babd78b1e50b2edf, conda_env=ataqv",
+            "-"
+          ],
+          [
+            "qce::mkarv",
+            "oxo-flow-atacseq:qce::mkarv",
+            "conda",
+            "conda_file=envs/ataqv.yaml, conda_file_sha256=sha256:c540ffdea4fabae4c088636455066dc0067e32d24af331e0babd78b1e50b2edf, conda_env=ataqv",
+            "-"
+          ],
+          [
+            "qce::plot_macs2_qc",
+            "oxo-flow-atacseq:qce::plot_macs2_qc",
+            "conda",
+            "conda_file=envs/r-macs2-qc.yaml, conda_file_sha256=sha256:6147e755e2c588311db7879a3f97bb05a2e381eb9c512a7b0bab46361c48803c, conda_env=r-macs2-qc",
+            "-"
+          ],
+          [
+            "qce::plot_homer_annotatepeaks",
+            "oxo-flow-atacseq:qce::plot_homer_annotatepeaks",
+            "conda",
+            "conda_file=envs/r-macs2-qc.yaml, conda_file_sha256=sha256:6147e755e2c588311db7879a3f97bb05a2e381eb9c512a7b0bab46361c48803c, conda_env=r-macs2-qc",
+            "-"
+          ],
+          [
+            "qce::multiqc_custom_peaks",
+            "oxo-flow-atacseq:qce::multiqc_custom_peaks",
+            "conda",
+            "conda_file=envs/core.yaml, conda_file_sha256=sha256:512192615703c121f3b05447d679e09bfa74bc0384723913f89e95e90ea1afe1, conda_env=core",
+            "-"
+          ],
+          [
+            "qce::igv",
+            "oxo-flow-atacseq:qce::igv",
+            "conda",
+            "conda_file=envs/python.yaml, conda_file_sha256=sha256:331d39aaf2ff40d582fd8575f7fb3dd45183ea6a30b907ca32d8189acd9ebe76, conda_env=python",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Aggregate Metrics",
+      "id": "aggregate-metrics",
+      "content": {
+        "type": "Text",
+        "text": "Cross-tool sample matrix and custom content from the working directory."
+      },
+      "subsections": [
+        {
+          "title": "Sample Matrix",
+          "id": "aggregate-sample-matrix",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Sample",
+              "flagstat.total_reads",
+              "flagstat.mapped_rate",
+              "flagstat.properly_paired_rate",
+              "flagstat.total_reads[2]",
+              "flagstat.mapped_rate[2]",
+              "flagstat.properly_paired_rate[2]"
+            ],
+            "rows": [
+              [
+                "S1.Lb.sorted.bam",
+                "23404",
+                "1.00",
+                "0",
+                "-",
+                "-",
+                "-"
+              ],
+              [
+                "S1.mLb.clN.sorted.bam",
+                "20016",
+                "1",
+                "0",
+                "20016",
+                "1",
+                "0"
+              ],
+              [
+                "S1.mLb.mkD.sorted.bam",
+                "23404",
+                "1.00",
+                "0",
+                "-",
+                "-",
+                "-"
+              ],
+              [
+                "S2.Lb.sorted.bam",
+                "23394",
+                "1",
+                "0",
+                "-",
+                "-",
+                "-"
+              ],
+              [
+                "S2.mLb.clN.sorted.bam",
+                "20004",
+                "1",
+                "0",
+                "20004",
+                "1",
+                "0"
+              ],
+              [
+                "S2.mLb.mkD.sorted.bam",
+                "23394",
+                "1",
+                "0",
+                "-",
+                "-",
+                "-"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Scan Notes",
+          "id": "aggregate-scan-notes",
+          "content": {
+            "type": "Text",
+            "text": "1 file matched known tool patterns but failed to parse"
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "6f5cf4f611bfc1ad24979d2e74f1e5f8d4cd1fd5"
+}
