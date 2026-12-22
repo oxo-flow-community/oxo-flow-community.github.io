@@ -3,10 +3,12 @@
 # Kill every existing wf-run entry for the repo, then launch exactly one.
 #
 # RESUME mode: when the workflow file's content is unchanged since the
-# previous launch, keep .oxo-flow (checkpoint) so the retry resumes;
-# a changed workflow wipes state. NOTE: this hashes the main workflow
-# file only — if an INCLUDED module changed but the main file did not,
-# force a clean restart by deleting .oxo-flow and results first.
+# previous launch, keep results and .oxo-flow metadata; wf-run.sh still
+# clears the engine checkpoint and old reports before every run so each
+# report reflects only the current run. A changed workflow wipes state.
+# NOTE: this hashes the main workflow file only — if an INCLUDED module
+# changed but the main file did not, force a clean restart by deleting
+# .oxo-flow and results first.
 set -u
 REPO="$1"; shift
 WF="${1:-main.oxoflow}"; shift || true

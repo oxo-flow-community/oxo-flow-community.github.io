@@ -12,7 +12,11 @@ import tempfile
 from datetime import date, datetime, timezone
 
 from scripts.fleet.bench import last_run_window, repo_test
-from scripts.fleet.evidence import build_evidence, store_has_current
+from scripts.fleet.evidence import (
+    build_evidence,
+    report_problems,
+    store_has_current,
+)
 from scripts.fleet.publish import GIT_TIMEOUT, publish_file_tree
 from scripts.fleet.surface import compute_surface
 
@@ -132,8 +136,9 @@ def select_run_report(repo_dir: pathlib.Path,
                       ended_at: float | None = None
                       ) -> tuple[pathlib.Path | None, str]:
     """Pick the single report JSON produced by the last run, or explain why
-    we cannot (absent, ambiguous, or not JSON). Bounded to the run window so
-    a report from an earlier run cannot be reused."""
+    we cannot (absent, ambiguous, invalid JSON, or contaminated by failed
+    tasks). Bounded to the run window so a report from an earlier run cannot
+    be reused."""
     if started_at is None:
         return None, "no run start timestamp"
     reports_dir = pathlib.Path(repo_dir) / ".oxo-flow" / "reports"
@@ -160,6 +165,12 @@ def select_run_report(repo_dir: pathlib.Path,
         return None, "report is not valid JSON"
     if not isinstance(payload, dict):
         return None, "report is not a JSON object"
+    problems = report_problems(payload)
+    if problems:
+        detail = "; ".join(problems[:3])
+        if len(problems) > 3:
+            detail += f"; ... ({len(problems)} problems)"
+        return None, f"report is not failure-free: {detail}"
     return report, "ok"
 
 

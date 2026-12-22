@@ -119,7 +119,10 @@ passing run's pair automatically to the fleet store (the site repository's
 `evidence` branch, `evidence/<repo>/evidence/live/`); see
 [Live testing](live-testing.md). The fleet accepts a pair when its schema and
 surface hash match the current workflow, `exit == 0`, the engine/date fields are
-present, and the report SHA-256 verifies; the bench publisher additionally
+present, the report SHA-256 verifies, and the bound report is failure-free
+(Execution Status has only `success`/skipped rows with exit 0/`-`, no Dashboard
+failed-task status, no Failure Diagnosis entries, and no top-level
+`failed_rules`); the bench publisher additionally
 requires the pair to be current for the clone's checked-out commit and the
 host's `BENCH_ENGINE_VERSION`.
 

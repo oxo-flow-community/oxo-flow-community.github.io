@@ -18,7 +18,7 @@ from scripts.fleet.evidence_auto import (
 )
 from scripts.fleet.publish import publish_file_tree
 from scripts.fleet.surface import compute_surface
-from tests.helpers import make_mini_repo
+from tests.helpers import healthy_report, make_mini_repo
 
 
 def _git(repo, *args, check=True):
@@ -75,7 +75,7 @@ def _stage_pass_log(runs, name, *, exit_code=0, when=None, head=None,
     reports = repo_dir / ".oxo-flow" / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     report = reports / "report-1.json"
-    report.write_text(json.dumps({"rules": [], "ok": True}) + "\n")
+    report.write_text(json.dumps(healthy_report()) + "\n")
     os.utime(report, (when.timestamp(), when.timestamp()))
     return report, start, when
 
@@ -394,6 +394,81 @@ def test_store_has_current_rejects_pairs_the_fleet_reader_stales(tmp_path):
                                      "0.35.1")
         decision = decide_repo(**kwargs)
         assert decision["action"] == "publish"
+
+
+def test_decide_and_select_reject_contaminated_current_run_report(tmp_path):
+    runs = tmp_path / "runs"
+    repo, head = _git_repo(tmp_path, runs=runs)
+    report, start, when = _stage_pass_log(runs, repo.name, head=head)
+    bad = healthy_report()
+    bad["sections"][1]["content"]["rows"].append(
+        ["peaks::macs3_callpeak_C1_REP1", "failed", "-", "1"])
+    report.write_text(json.dumps(bad) + "\n")
+    os.utime(report, (when.timestamp(), when.timestamp()))
+    selected, reason = select_run_report(repo, start.timestamp(),
+                                         when.timestamp())
+    assert selected is None and "failure-free" in reason
+    assert "failed" in reason
+    decision = decide_repo(
+        repo=repo.name, repo_dir=repo,
+        log_path=runs / "logs" / f"{repo.name}.log",
+        store_root=None, engine="0.35.1")
+    assert decision["action"] == "skip" and decision["warn"]
+    assert "failure-free" in decision["reason"]
+    assert "failed" in decision["reason"]
+
+
+def test_run_auto_evidence_skips_contaminated_report_with_warning(tmp_path):
+    bench = tmp_path / "bench"
+    runs = bench / "runs"
+    bare, site = _bare_and_site(tmp_path)
+    repo, head = _git_repo(tmp_path, runs=runs)
+    report, start, when = _stage_pass_log(runs, repo.name, head=head)
+    bad = healthy_report()
+    bad["failed_rules"] = ["stale::rule"]
+    report.write_text(json.dumps(bad) + "\n")
+    os.utime(report, (when.timestamp(), when.timestamp()))
+    park = bench / "etc" / "parked.txt"
+    park.parent.mkdir(parents=True)
+    park.write_text("")
+    logs: list[str] = []
+    counts = run_auto_evidence(
+        runs_root=runs, park_file=park, site_checkout=site,
+        engine="0.35.1", token="dummy-token", log=logs.append)
+    assert counts["skipped"] == 1 and counts["published"] == 0, logs
+    assert any(line.startswith("WARN ") and "failure-free" in line
+               for line in logs), logs
+    assert subprocess.run(
+        ["git", "-C", str(bare), "rev-parse", "--verify", "--quiet",
+         "evidence"], capture_output=True).returncode != 0
+
+
+def test_store_has_current_rejects_unclean_store_report(tmp_path):
+    from scripts.fleet.evidence import load_live_store
+
+    runs = tmp_path / "runs"
+    repo, head = _git_repo(tmp_path, runs=runs)
+    report, _, _ = _stage_pass_log(runs, repo.name, head=head)
+    surface = compute_surface(repo)
+    store = tmp_path / "store"
+    pair = _write_store_pair(store, repo.name, surface, head, report)
+    report_copy = pair.with_name(pair.stem + ".report.json")
+    bad = healthy_report()
+    bad["sections"][1]["content"]["rows"].append(
+        ["stale::failed", "failed", "-", "1"])
+    report_copy.write_text(json.dumps(bad) + "\n")
+    data = json.loads(pair.read_text())
+    data["report_sha256"] = hashlib.sha256(
+        report_copy.read_bytes()).hexdigest()
+    pair.write_text(json.dumps(data, indent=2) + "\n")
+    assert not store_has_current(store, repo.name, surface, head, "0.35.1")
+    assert load_live_store(store / "evidence", repo.name,
+                           surface)["state"] == "stale"
+    decision = decide_repo(
+        repo=repo.name, repo_dir=repo,
+        log_path=runs / "logs" / f"{repo.name}.log",
+        store_root=store, engine="0.35.1")
+    assert decision["action"] == "publish"
 
 
 def test_surface_at_head_archives_exact_sha_not_current_head(tmp_path):

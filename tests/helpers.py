@@ -114,6 +114,41 @@ def fake_engine_script(path: pathlib.Path, default_mode: str = "pass") -> pathli
     return path
 
 
+def healthy_report(*, skipped: bool = False) -> dict:
+    """A minimal failure-free engine report (Dashboard + Execution Status)."""
+    rows = [["align::sample", "success", "1.0s", "0"]]
+    if skipped:
+        rows.append(["qc::optional", "skipped (when false)", "-", "-"])
+    return {
+        "schema_version": 1,
+        "command": "report",
+        "sections": [
+            {
+                "title": "Dashboard",
+                "id": "dashboard",
+                "content": {
+                    "type": "QcIndicatorGroup",
+                    "items": [{
+                        "label": "Pipeline Status",
+                        "value": "1 task succeeded",
+                        "status": "info",
+                        "description": "No failures recorded",
+                    }],
+                },
+            },
+            {
+                "title": "Execution Status",
+                "id": "execution-status",
+                "content": {
+                    "type": "Table",
+                    "headers": ["Rule", "Status", "Wall Time", "Exit Code"],
+                    "rows": rows,
+                },
+            },
+        ],
+    }
+
+
 def make_repo_with_evidence(tmp_path: pathlib.Path) -> pathlib.Path:
     """A mini repo with one valid live-evidence pair bound to its surface."""
     from scripts.fleet.surface import compute_surface
@@ -124,7 +159,7 @@ def make_repo_with_evidence(tmp_path: pathlib.Path) -> pathlib.Path:
     live = repo / "evidence" / "live"
     live.mkdir(parents=True)
     report = live / f"{surface.version}-{hex_hash}.report.json"
-    report.write_text('{"rules": []}\n')
+    report.write_text(json.dumps(healthy_report()) + "\n")
     write_json(
         live / f"{surface.version}-{hex_hash}.json",
         {
