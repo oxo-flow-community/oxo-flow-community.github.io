@@ -86,6 +86,18 @@ def test_bench_missing_stale_offline_and_bad_timestamp():
     assert "bench-heartbeat-unreadable" in _keys(_evaluate(bench=unreadable))
 
 
+def test_bench_running_missing_or_stale_start_alerts():
+    report = _evaluate(bench=_bench(tests={
+        "oxo-flow-a": {"verdict": "running", "exit": None, "at": "x"},
+        "oxo-flow-b": {"verdict": "running", "exit": None, "at": "x",
+                       "started_at": "2026-12-22T09:00:00+00:00"},
+    }))
+    assert _keys(report) == {
+        "bench-test-running-time:oxo-flow-a",
+        "bench-test-running-stale:oxo-flow-b",
+    }
+
+
 def test_bench_never_run_unknown_and_inconsistent_verdicts():
     report = _evaluate(bench=_bench(tests={
         "oxo-flow-a": {"verdict": "never_run"},
@@ -140,7 +152,8 @@ def test_extreme_timestamp_and_unhashable_names_do_not_crash():
 def test_bench_tests_fail_missing_and_running():
     tests = {
         "oxo-flow-a": {"verdict": "fail", "exit": 1, "at": "x"},
-        "oxo-flow-b": {"verdict": "running", "exit": None, "at": "x"},
+        "oxo-flow-b": {"verdict": "running", "exit": None, "at": "x",
+                       "started_at": "2026-12-22T11:50:00+00:00"},
     }
     report = _evaluate(bench=_bench(tests=tests))
     assert _keys(report) == {"bench-test-fail:oxo-flow-a"}

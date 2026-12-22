@@ -64,7 +64,8 @@ def evaluate(*, registry_names: list[str], bench, fleet,
              registry_total: int | None = None,
              now: datetime.datetime | None = None,
              bench_stale_minutes: float = 30.0,
-             status_stale_hours: float = 36.0) -> dict:
+             status_stale_hours: float = 36.0,
+             bench_running_stale_minutes: float = 120.0) -> dict:
     """Return a structured watchdog report (no network or mutation)."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     if now.tzinfo is None:
@@ -166,6 +167,27 @@ def evaluate(*, registry_names: list[str], bench, fleet,
                         "unpark the repo, and rerun."))
                     continue
                 if verdict == "running":
+                    started_raw = item.get("started_at")
+                    started = _parse_ts(started_raw)
+                    if started is None:
+                        alerts.append(_alert(
+                            f"bench-test-running-time:{name}", "warning",
+                            f"Live test is running without a readable start time for {name}",
+                            f"started_at={started_raw!r}",
+                            "Check publish-bench emits started_at in bench.json "
+                            "and inspect the repo's last-run log."))
+                    else:
+                        age_min = (now - started).total_seconds() / 60.0
+                        if (age_min > bench_running_stale_minutes
+                                or age_min < -5):
+                            alerts.append(_alert(
+                                f"bench-test-running-stale:{name}", "warning",
+                                f"Live test has been running too long for {name}",
+                                f"started_at={started_raw} (age {age_min:.0f} min; "
+                                f"threshold {bench_running_stale_minutes:g} min).",
+                                "Inspect Slurm queue/log under "
+                                "`$BENCH_HOME/runs/logs/<repo>.log`; cancel/requeue "
+                                "only your own stuck jobs and rerun."))
                     continue
                 if verdict == "never_run":
                     alerts.append(_alert(
@@ -545,6 +567,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mention", default="")
     parser.add_argument("--bench-stale-minutes", type=float, default=30.0)
     parser.add_argument("--status-stale-hours", type=float, default=36.0)
+    parser.add_argument("--bench-running-stale-minutes", type=float,
+                        default=120.0)
     parser.add_argument("--now", help="ISO time override (for testing)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--token")
@@ -588,7 +612,8 @@ def main(argv: list[str] | None = None) -> int:
         latest_engine_tag=latest_tag, latest_release_error=release_error,
         registry_total=len(registry), now=now,
         bench_stale_minutes=args.bench_stale_minutes,
-        status_stale_hours=args.status_stale_hours)
+        status_stale_hours=args.status_stale_hours,
+        bench_running_stale_minutes=args.bench_running_stale_minutes)
     print(f"automation-watch: checked_at={report['checked_at']} "
           f"alerts={len(report['alerts'])}")
     for alert in report["alerts"]:

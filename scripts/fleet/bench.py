@@ -53,10 +53,13 @@ def collect_state(runs_root: pathlib.Path, running: list[dict],
     lanes = []
     for item in running:
         repo = item["repo"]
+        log_path = runs_root / "logs" / f"{repo}.log"
+        started_at = item.get("started_at") or _run_started_at(
+            _last_run(log_path))
         lanes.append({
             "repo": repo,
-            "rule": _last_rule(runs_root / "logs" / f"{repo}.log"),
-            "started_at": item.get("started_at"),
+            "rule": _last_rule(log_path),
+            "started_at": started_at or None,
         })
     repos_dir = runs_root / "repos"
     names = sorted(p.name for p in repos_dir.iterdir() if p.is_dir()) \
@@ -92,6 +95,18 @@ def _last_run(log_path: pathlib.Path) -> str:
     return "\n".join(buf)
 
 
+def _run_started_at(window: str) -> str:
+    """Timestamp from the last "run start" line, empty when unavailable."""
+    for line in window.splitlines():
+        if "run start" in line:
+            token = line.strip()
+            if token.startswith("==="):
+                token = token[3:].strip()
+            if token:
+                return token.split()[0]
+    return ""
+
+
 def _repo_test(log_path: pathlib.Path, running: bool = False) -> dict | None:
     window = _last_run(log_path)
     if not window:
@@ -104,6 +119,10 @@ def _repo_test(log_path: pathlib.Path, running: bool = False) -> dict | None:
             exit_code = int(line.rsplit("exit=", 1)[1].split()[0])
             verdict = "pass" if exit_code == 0 else "fail"
     entry: dict = {"verdict": verdict, "at": at}
+    if verdict == "running":
+        started_at = _run_started_at(window)
+        if started_at:
+            entry["started_at"] = started_at
     if exit_code is not None:
         entry["exit"] = exit_code
     failed_rule = ""

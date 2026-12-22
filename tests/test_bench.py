@@ -86,6 +86,7 @@ def test_collect_tests_reports_verdicts_and_causes(tmp_path):
     assert tests["parked_repo"]["verdict"] == "parked"
     assert tests["fresh"]["verdict"] == "never_run"
     assert tests["active"]["verdict"] == "running"
+    assert tests["active"]["started_at"] == "2026-12-11T05:40:00Z"
     assert "exit" not in tests["active"]
     assert tests["active_nolog"]["verdict"] == "running"
     # A log whose run ended without a recorded verdict (killed/stalled) stays
@@ -111,6 +112,7 @@ def test_collect_state_reads_logs_and_parked(tmp_path):
                           parked={"r2"})
     assert state["lanes"][0]["repo"] == "r1"
     assert state["lanes"][0]["rule"] == "quantification::salmon_quant"
+    assert state["lanes"][0]["started_at"] == "2026-12-11T06:00:00Z"
     assert state["queue"] == ["r3"]
     assert state["disk_free_gb"] >= 0
     assert state["tests"]["r1"]["verdict"] == "running"

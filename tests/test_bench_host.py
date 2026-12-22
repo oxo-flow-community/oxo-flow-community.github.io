@@ -31,6 +31,7 @@ SHELL_SCRIPTS = [
     BENCH_HOST / "sync-repos.sh",
     BENCH_HOST / "env-prebuild.sh",
     BENCH_HOST / "publish-evidence.sh",
+    BENCH_HOST / "dispatch-watch.sh",
     REPO / "scripts" / "live-test" / "wf-run.sh",
     REPO / "scripts" / "live-test" / "lane-supervisor.sh",
     REPO / "scripts" / "live-test" / "queue-report.sh",
@@ -614,7 +615,8 @@ def test_bootstrap_cron_block_has_all_lines():
                    "bench-host/ff-site.sh",
                    "bench-host/sync-repos.sh",
                    "bench-host/env-prebuild.sh",
-                   "bench-host/publish-evidence.sh"):
+                   "bench-host/publish-evidence.sh",
+                   "bench-host/dispatch-watch.sh"):
         assert f"/bin/bash $BENCH_HOME/site/scripts/{marker}" in text
 
 
@@ -1839,6 +1841,7 @@ def test_cron_block_targets_repo_scripts(tmp_path):
         "site/scripts/bench-host/publish-bench.sh",
         "site/scripts/live-test/lane-supervisor.sh",
         "site/scripts/live-test/disk-watchdog.sh",
+        "site/scripts/bench-host/dispatch-watch.sh",
     ):
         assert rel in text
     assert "BENCH_HOME=$BENCH_HOME" in text  # cron exports the resolved root
