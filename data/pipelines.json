@@ -5123,7 +5123,7 @@
   "quickstart_note": "Data-gated tumor multi-omics pipeline (WGS/WES + bulk/scRNA inputs, cohort sheets). Dry-run validates the DAG without compute; committed `tests/` parse and cross-check the shipped workflow fragments and pixi environments.",
   "compute": "up to 22 threads / 64 GB per rule (ascat_paired); 16 threads / 64 GB for bwa_mem2, star_align, scrna_count and ampliconsuite; whole-cohort runs need the full WGS/WES + RNA FASTQ set and GB-to-TB scratch under .oxo-flow/",
   "repo_head": {
-   "sha": "0351bf8538ac80f9ee17d13f01905433f4475e58",
+   "sha": "6d0fb9dc909af08a7dc46983a15115f7e8675af3",
    "ref": "main"
   },
   "synced_at": "2026-12-22"
