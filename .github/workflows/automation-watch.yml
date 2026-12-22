@@ -1,0 +1,48 @@
+name: automation-watch
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: automation-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-fleet.txt
+      - name: Fetch bench and status snapshots
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          ( gh api "repos/$GITHUB_REPOSITORY/contents/bench.json?ref=bench" \
+              --jq .content | base64 -d > /tmp/bench.json ) \
+            || echo '{}' > /tmp/bench.json
+          ( gh api "repos/$GITHUB_REPOSITORY/contents/fleet.json?ref=status" \
+              --jq .content | base64 -d > /tmp/fleet.json ) \
+            || echo '{}' > /tmp/fleet.json
+      - name: Evaluate and sync automation alert issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
+          WATCHDOG_MENTION: ${{ vars.WATCHDOG_MENTION || 'ShixiangWang' }}
+        run: |
+          python -m scripts.fleet.automation_watch \
+            --repo "$GITHUB_REPOSITORY" \
+            --registry data/pipelines.json \
+            --bench /tmp/bench.json \
+            --fleet /tmp/fleet.json \
+            --mention "${WATCHDOG_MENTION:-}"

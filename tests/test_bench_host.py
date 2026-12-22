@@ -687,6 +687,46 @@ def test_sync_repos_recovers_hijacked_empty_clone(tmp_path):
     assert "ff failed" not in log_text2
 
 
+def test_sync_repos_bounds_network_git_calls(tmp_path):
+    """A hung egress fetch must not block every remaining repo: network git
+    commands run under timeout -k 10 $SYNC_GIT_TIMEOUT_SECS."""
+    bench = tmp_path / "bench"
+    site = bench / "site"
+    (site / "data").mkdir(parents=True)
+    seed = tmp_path / "seed"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(seed)], check=True)
+    (seed / "main.oxoflow").write_text("# wf\n")
+    subprocess.run(["git", "-C", str(seed), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(seed), "-c", "user.email=t@t",
+                    "-c", "user.name=t", "commit", "-qm", "seed"], check=True)
+    (site / "data" / "pipelines.json").write_text(json.dumps([
+        {"name": "oxo-flow-mag", "repo_url": str(seed)},
+    ]))
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    calls = tmp_path / "timeout-calls"
+    (shim / "timeout").write_text(
+        "#!/bin/bash\n"
+        'printf "%s\\n" "$*" >> "$TIMEOUT_CALLS"\n'
+        "shift 3\n"
+        'exec "$@"\n'
+    )
+    (shim / "timeout").chmod(0o755)
+    (shim / "pgrep").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "pgrep").chmod(0o755)
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "host.env").write_text("SYNC_GIT_TIMEOUT_SECS=9\n")
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
+               TIMEOUT_CALLS=str(calls))
+    env.pop("SYNC_GIT_TIMEOUT_SECS", None)
+    subprocess.run(["bash", str(BENCH_HOST / "sync-repos.sh")],
+                   cwd=REPO, env=env, capture_output=True, text=True, check=True)
+    recorded = calls.read_text()
+    assert "-k 10 9 git clone --quiet" in recorded
+    assert (bench / "runs" / "repos" / "oxo-flow-mag" / "main.oxoflow").exists()
+
+
 def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     """Regression (fleet rollout): launches failed exit=127 because the
     engine was not on PATH — autolaunch must hand wf-run an explicit
@@ -2590,3 +2630,110 @@ def test_supervisor_stall_ignores_activity_before_last_run(tmp_path):
     finally:
         stop.write_text("")
         child.wait(timeout=30)
+
+
+def test_sync_repos_does_not_share_stdin_with_git(tmp_path):
+    """Network git commands must not consume the inventory heredoc."""
+    bench = tmp_path / "bench"
+    site = bench / "site"
+    (site / "data").mkdir(parents=True)
+    names = [f"oxo-flow-r{i}" for i in range(1, 4)]
+    (site / "data" / "pipelines.json").write_text(json.dumps([
+        {"name": name, "repo_url": f"https://example.com/{name}.git"}
+        for name in names
+    ]))
+    for name in names:
+        dest = bench / "runs" / "repos" / name
+        (dest / ".git").mkdir(parents=True)
+        (dest / "keep.txt").write_text("keep\n")
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    calls = tmp_path / "git-calls"
+    (shim / "git").write_text(
+        "#!/bin/bash\n"
+        'printf "%s\\n" "$*" >> "$GIT_CALLS"\n'
+        "read -r _line || true\n"
+        "exit 0\n"
+    )
+    (shim / "git").chmod(0o755)
+    (shim / "timeout").write_text(
+        "#!/bin/bash\nshift 3\nexec \"$@\"\n"
+    )
+    (shim / "timeout").chmod(0o755)
+    (shim / "pgrep").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "pgrep").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}",
+               GIT_CALLS=str(calls))
+    subprocess.run(["bash", str(BENCH_HOST / "sync-repos.sh")],
+                   cwd=REPO, env=env, capture_output=True, text=True, check=True)
+    log = (bench / "var" / "log" / "sync-repos.log").read_text()
+    assert "updated=3" in log
+    recorded = calls.read_text().splitlines()
+    for name in names:
+        assert any(name in line and "fetch --quiet origin" in line
+                   for line in recorded), name
+
+
+def test_sync_repos_flock_skip_branch(tmp_path):
+    bench = tmp_path / "bench"
+    site = bench / "site"
+    (site / "data").mkdir(parents=True)
+    (site / "data" / "pipelines.json").write_text(json.dumps([
+        {"name": "oxo-flow-a", "repo_url": "https://example.com/a.git"},
+    ]))
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "flock").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "flock").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               BENCH_PYTHON=sys.executable,
+               PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(BENCH_HOST / "sync-repos.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True)
+    assert proc.returncode == 0
+    log = (bench / "var" / "log" / "sync-repos.log").read_text()
+    assert "another sync-repos holds the lock; skipping" in log
+
+
+def test_sync_repos_python_fallback_bounds_hanging_git(tmp_path):
+    """Without timeout/gtimeout the Python watchdog still bounds git."""
+    bench = tmp_path / "bench"
+    site = bench / "site"
+    (site / "data").mkdir(parents=True)
+    (site / "data" / "pipelines.json").write_text(json.dumps([
+        {"name": "oxo-flow-hang", "repo_url": "https://example.com/h.git"},
+    ]))
+    (bench / "etc").mkdir(parents=True)
+    (bench / "etc" / "host.env").write_text("SYNC_GIT_TIMEOUT_SECS=0.5\n")
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    for tool in ("mkdir", "rm", "ls", "grep", "date", "hostname", "readlink"):
+        real = shutil.which(tool)
+        assert real, tool
+        (shim / tool).symlink_to(real)
+    (shim / "sleep").write_text("#!/bin/bash\nexit 0\n")
+    (shim / "sleep").chmod(0o755)
+    (shim / "pgrep").write_text("#!/bin/bash\nexit 1\n")
+    (shim / "pgrep").chmod(0o755)
+    calls = tmp_path / "git-calls"
+    (shim / "git").write_text(
+        "#!/bin/bash\n"
+        'printf "%s\\n" "$*" >> "$GIT_CALLS"\n'
+        'exec "$BENCH_PYTHON" -c "import time; time.sleep(30)"\n'
+    )
+    (shim / "git").chmod(0o755)
+    env = dict(os.environ, BENCH_HOME=str(bench),
+               BENCH_PYTHON=sys.executable,
+               GIT_CALLS=str(calls),
+               PATH=str(shim))
+    started = time.monotonic()
+    bash_bin = shutil.which("bash") or "/bin/bash"
+    subprocess.run([bash_bin, str(BENCH_HOST / "sync-repos.sh")],
+                   cwd=REPO, env=env, capture_output=True, text=True, check=True)
+    elapsed = time.monotonic() - started
+    assert elapsed < 8, elapsed
+    assert len(calls.read_text().splitlines()) == 3
+    log = (bench / "var" / "log" / "sync-repos.log").read_text()
+    assert "clone failed after 3 tries" in log
