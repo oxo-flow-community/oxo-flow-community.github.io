@@ -603,7 +603,7 @@ def test_autolaunch_invalid_bench_max_lanes_falls_back_to_two(tmp_path):
     (bench / "etc").mkdir(parents=True)
     (bench / "etc" / "parked.txt").write_text("")
 
-    for raw in ("bogus", "0", "65", "-1"):
+    for raw in ("bogus", "0", "65", "-1", "9" * 20):
         env = dict(os.environ, BENCH_HOME=str(bench),
                    BENCH_MAX_LANES=raw)
         proc = subprocess.run(
@@ -803,13 +803,14 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     (shim / "setsid").chmod(0o755)
     fake_wf_run.write_text(
         "#!/bin/bash\n"
-        f'printf \'OXO_BIN=%s BENCH_HOME=%s\\n\' "$OXO_BIN" "$BENCH_HOME" '
-        f'>> "{record}"\n'
+        f'printf \'OXO_BIN=%s BENCH_HOME=%s LANES=%s\\n\' "$OXO_BIN" "$BENCH_HOME" '
+        f'"$BENCH_MAX_LANES" >> "{record}"\n'
         "exit 0\n"
     )
 
     env = dict(os.environ, BENCH_HOME=str(bench),
                PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+    env.pop("BENCH_MAX_LANES", None)
     subprocess.run(
         ["bash", str(BENCH_HOST / "autolaunch.sh")],
         cwd=REPO, env=env, capture_output=True, text=True, check=True,
@@ -820,6 +821,15 @@ def test_autolaunch_hands_engine_launcher_to_wf_run(tmp_path):
     oxo = line.split("OXO_BIN=")[1].split(" ")[0]
     assert oxo == str(bench / "site" / "scripts" / "bench-host" / "oxo-node")
     assert f"BENCH_HOME={bench}" in line
+    assert line.endswith("LANES=2")
+    # host.env lane configuration reaches wf-run on the next launch.
+    (bench / "etc" / "host.env").write_text("BENCH_MAX_LANES=4\n")
+    subprocess.run(
+        ["bash", str(BENCH_HOST / "autolaunch.sh")],
+        cwd=REPO, env=env, capture_output=True, text=True, check=True,
+    )
+    time.sleep(2)
+    assert record.read_text().splitlines()[-1].endswith("LANES=4")
 
 
 def _launch_env_shims(tmp_path):
@@ -2190,7 +2200,12 @@ def test_wf_run_lane_lock_follows_bench_max_lanes(tmp_path):
         return log.read_text().splitlines()[-1]
 
     assert lock_for({"BENCH_MAX_LANES": "4"}) == str(runs / "oxo-run3.lock")
+    assert lock_for({"BENCH_MAX_LANES": "04"}) == str(runs / "oxo-run3.lock")
     assert lock_for({}) == str(runs / "oxo-run.lock")
+    assert lock_for({"BENCH_MAX_LANES": "0"}) == str(runs / "oxo-run.lock")
+    assert lock_for({"BENCH_MAX_LANES": "65"}) == str(runs / "oxo-run.lock")
+    assert lock_for({"BENCH_MAX_LANES": "9" * 20}) == str(
+        runs / "oxo-run.lock")
     assert lock_for({}, host_env="BENCH_MAX_LANES=4\n") == str(
         runs / "oxo-run3.lock")
     assert lock_for({}, host_env="BENCH_MAX_LANES=\n") == str(

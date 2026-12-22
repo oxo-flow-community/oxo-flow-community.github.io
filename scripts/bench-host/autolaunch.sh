@@ -150,6 +150,13 @@ DRY=0
 [ "${1:-}" = "--dry-run" ] && DRY=1
 MAX_LANES_RAW="${BENCH_MAX_LANES:-2}"
 case "$MAX_LANES_RAW" in ''|*[!0-9]*) MAX_LANES_RAW=2 ;; esac
+# Strip leading zeros and bound the digit length first: bash 3.2 wraps
+# out-of-range integers silently, so a huge operator typo must fall back
+# to the default instead of becoming an arbitrary lane count.
+while :; do
+  case "$MAX_LANES_RAW" in 0?*) MAX_LANES_RAW=${MAX_LANES_RAW#0} ;; *) break ;; esac
+done
+case "$MAX_LANES_RAW" in ''|???*) MAX_LANES_RAW=2 ;; esac
 MAX_LANES=$((10#$MAX_LANES_RAW))
 if [ "$MAX_LANES" -lt 1 ] || [ "$MAX_LANES" -gt 64 ]; then MAX_LANES=2; fi
 # -j 4 only: the threads/memory cap belongs to BENCH_LAUNCH_ARGS (host.env).

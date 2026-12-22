@@ -46,6 +46,13 @@ if [ -r "$BENCH_HOME/etc/host.env" ]; then
 fi
 LANES_RAW="${BENCH_MAX_LANES:-2}"
 case "$LANES_RAW" in ''|*[!0-9]*) LANES_RAW=2 ;; esac
+# Strip leading zeros and bound the digit length first: bash 3.2 wraps
+# out-of-range integers silently, so a huge operator typo must fall back
+# to the default instead of becoming an arbitrary lane count.
+while :; do
+  case "$LANES_RAW" in 0?*) LANES_RAW=${LANES_RAW#0} ;; *) break ;; esac
+done
+case "$LANES_RAW" in ''|???*) LANES_RAW=2 ;; esac
 LANES=$((10#$LANES_RAW))
 if [ "$LANES" -lt 1 ] || [ "$LANES" -gt 64 ]; then LANES=2; fi
 LANE=$(echo "$REPO_NAME" | cksum | awk -v n="$LANES" '{print $1 % n}')

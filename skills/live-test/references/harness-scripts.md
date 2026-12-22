@@ -13,7 +13,7 @@ No mirror or proxy configuration lives here.
 
 | Script | Role | Invocation |
 |---|---|---|
-| `wf-run.sh` | one workflow through the CLI under a 2-lane `flock`; appends `run start` / `run end: exit=N` verdicts to `$RUNS_ROOT/logs/<repo>.log` | launched by requeue-one; or `bash wf-run.sh main.oxoflow -j 2 [overrides…]` from the repo dir |
+| `wf-run.sh` | one workflow through the CLI under a lane `flock`; appends `run start` / `run end: exit=N` verdicts to `$RUNS_ROOT/logs/<repo>.log` | launched by requeue-one; or `bash wf-run.sh main.oxoflow -j 2 [overrides…]` from the repo dir |
 | `requeue-one.sh` | clear the repo from `parked.txt` and its stale `parked-sig.txt` entry, kill its runners, relaunch one; resume-aware via `.oxo-flow/workflow_hash` | `bash requeue-one.sh <repo> [wf] [overrides…]` |
 | `lane-supervisor.sh` | parks stalled (30 min silent) or 3×same-signature-failing repos | cron every 5 min |
 | `disk-watchdog.sh` | prunes dangling docker images only; reports fullness | cron every 10 min |
@@ -26,10 +26,13 @@ No mirror or proxy configuration lives here.
   exit 0 is the only pass; the engine additionally writes
   `.oxo-flow/reports/report-*.json` on success — that is the review
   artifact.
-- **Lanes**: `cksum(repo) % 2` picks the lock file; runners block on
-  `flock`, so the queue is a FIFO and at most 2 repositories execute
-  at once. Do not raise the lane count on small-memory boxes — the
-  binding constraint is RAM, not CPU.
+- **Lanes**: `cksum(repo) % BENCH_MAX_LANES` picks the lock file
+  (`oxo-run.lock` for lane 0, `oxo-run<k+1>.lock` for lane k; default 2
+  lanes, configurable 1-64 in `host.env`); runners block on `flock`, so
+  the queue is a FIFO and at most `BENCH_MAX_LANES` repositories execute
+  at once. Keep 2 on small-memory boxes — the binding constraint there is
+  RAM, not CPU. Raise it only when the scheduler has spare capacity (e.g.
+  `slurm` mode, where per-rule resources are enforced).
 - **Resume**: `requeue-one.sh` keeps `.oxo-flow` when the *main*
   workflow file is unchanged; the engine's input manifests then
   invalidate exactly the affected rules. If an included module changed
