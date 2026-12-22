@@ -102,6 +102,19 @@ def test_bench_never_run_unknown_and_inconsistent_verdicts():
     assert _keys(report) == {"bench-test-fail:oxo-flow-a"}
 
 
+def test_empty_or_malformed_registry_alerts():
+    report = watch.evaluate(
+        registry_names=[], bench=_bench(), fleet=_fleet(),
+        latest_engine_tag="v0.38.0", now=NOW, registry_total=0)
+    assert _keys(report) == {"registry-empty"}
+    assert report["ok"] is False
+
+    report = watch.evaluate(
+        registry_names=["oxo-flow-a"], bench=_bench(), fleet=_fleet(),
+        latest_engine_tag="v0.38.0", now=NOW, registry_total=3)
+    assert "registry-malformed" in _keys(report)
+
+
 def test_extreme_timestamp_and_unhashable_names_do_not_crash():
     assert watch._parse_ts("0001-01-01T00:00:00+05:00") is None
     assert watch._parse_ts("9999-12-31T23:59:59-05:00") is None
@@ -262,6 +275,10 @@ def test_engine_release_and_version_drift():
         fleet=_fleet(engine={"version": "release-2026"}))
     assert {"bench-engine-unparseable",
             "status-engine-unparseable"} <= _keys(bad)
+    for malformed in ("", "   ", 0, 0.38, False, [], {}):
+        report = _evaluate(fleet=_fleet(engine={"version": malformed}))
+        assert "status-engine-missing" in _keys(report), malformed
+        assert report["ok"] is False
 
 
 def test_render_and_parse_markers_and_transitions():
@@ -405,6 +422,27 @@ def test_cli_bad_registry_returns_2(tmp_path, capsys):
     assert "cannot read registry" in capsys.readouterr().err
 
 
+def test_cli_empty_registry_is_not_all_clear(tmp_path, capsys):
+    registry = tmp_path / "pipelines.json"
+    registry.write_text("[]")
+    bench = tmp_path / "bench.json"
+    bench.write_text(json.dumps(_bench()))
+    fleet = tmp_path / "fleet.json"
+    fleet.write_text(json.dumps(_fleet()))
+    release = tmp_path / "release.json"
+    release.write_text(json.dumps({"tag_name": "v0.38.0"}))
+    rc = watch.main([
+        "--repo", "o/r", "--registry", str(registry),
+        "--bench", str(bench), "--fleet", str(fleet),
+        "--latest-release", str(release),
+        "--now", "2026-12-22T12:00:00Z", "--dry-run",
+    ])
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "registry-empty" in out
+    assert "All automated bench/watchdog checks are passing" not in out
+
+
 def test_automation_watch_workflow_shape():
     import yaml
     wf = yaml.safe_load(pathlib.Path(
@@ -417,6 +455,7 @@ def test_automation_watch_workflow_shape():
     text = " ".join(step.get("run", "") for step in job["steps"])
     assert "contents/bench.json?ref=bench" in text
     assert "contents/fleet.json?ref=status" in text
+    assert "set -uo pipefail" in text
     assert "python -m scripts.fleet.automation_watch" in text
     env = job["steps"][-1].get("env", {})
     assert "GITHUB_TOKEN" in env and "FLEET_TOKEN" in env

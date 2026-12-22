@@ -41,11 +41,11 @@ fi
 
 run_git_limited() {
   if command -v timeout >/dev/null 2>&1; then
-    timeout -k 10 "$GIT_TIMEOUT_SECS" "$@" 8>&-
+    timeout -k 10 "$GIT_TIMEOUT_SECS" "$@" < /dev/null 8>&-
     return $?
   fi
   if command -v gtimeout >/dev/null 2>&1; then
-    gtimeout -k 10 "$GIT_TIMEOUT_SECS" "$@" 8>&-
+    gtimeout -k 10 "$GIT_TIMEOUT_SECS" "$@" < /dev/null 8>&-
     return $?
   fi
   "$PY" - "$GIT_TIMEOUT_SECS" "$@" 8>&- <<'PYFALLBACK'
@@ -57,7 +57,8 @@ import sys
 limit = float(sys.argv[1])
 cmd = sys.argv[2:]
 try:
-    proc = subprocess.Popen(cmd, start_new_session=True)
+    proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL,
+                            start_new_session=True)
 except OSError as exc:
     print(exc, file=sys.stderr)
     sys.exit(127)
@@ -94,7 +95,7 @@ running_repo_dir() {  # echoes repo dirs with a live wf-run, one per line
 }
 
 has_commits() {  # true when the repo has at least one commit (unborn HEAD = empty clone)
-  git -C "$1" rev-parse -q --verify HEAD >/dev/null 2>&1
+  git -C "$1" rev-parse -q --verify HEAD < /dev/null >/dev/null 2>&1
 }
 
 # A hijacked/flaky egress clone can "succeed" with zero commits. That is
@@ -139,11 +140,11 @@ while read -r name url; do
     ok=0
     for i in 1 2 3; do
       if run_git_limited git -C "$dest" fetch --quiet origin 2>/dev/null \
-         && { git -C "$dest" merge --ff-only --quiet origin/HEAD 2>/dev/null \
-              || git -C "$dest" merge --ff-only --quiet origin/main 2>/dev/null; }; then
+         && { git -C "$dest" merge --ff-only --quiet origin/HEAD < /dev/null 2>/dev/null \
+              || git -C "$dest" merge --ff-only --quiet origin/main < /dev/null 2>/dev/null; }; then
         ok=1; break
       fi
-      sleep 20
+      if [ "$i" -lt 3 ]; then sleep 20; fi
     done
     if [ "$ok" = 1 ]; then UPDATED=$((UPDATED + 1)); else FAILED=$((FAILED + 1)); log "WARN ff failed: $name"; fi
   elif [ -d "$dest" ]; then
@@ -160,7 +161,7 @@ while read -r name url; do
       # dest did not exist before this tick: any content now is our debris.
       # An empty (hijacked) clone fails the has_commits check and is retried.
       rm -rf "$dest"
-      sleep 20
+      if [ "$i" -lt 3 ]; then sleep 20; fi
     done
     if [ "$ok" = 1 ]; then CLONED=$((CLONED + 1)); log "cloned $name"; else FAILED=$((FAILED + 1)); log "WARN clone failed after 3 tries: $name ($url)"; fi
   fi

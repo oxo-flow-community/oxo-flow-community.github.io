@@ -61,6 +61,7 @@ def _alert(key: str, severity: str, title: str, detail: str,
 def evaluate(*, registry_names: list[str], bench, fleet,
              latest_engine_tag: str | None,
              latest_release_error: str | None = None,
+             registry_total: int | None = None,
              now: datetime.datetime | None = None,
              bench_stale_minutes: float = 30.0,
              status_stale_hours: float = 36.0) -> dict:
@@ -74,6 +75,22 @@ def evaluate(*, registry_names: list[str], bench, fleet,
         if isinstance(name, str) and name
     })
     alerts: list[dict] = []
+    if not registry_names:
+        total = "unknown" if registry_total is None else str(registry_total)
+        alerts.append(_alert(
+            "registry-empty", "critical",
+            "Registry has no valid workflow names",
+            f"Registry produced 0 valid names ({total} raw entries); "
+            "the watchdog would monitor no workflows.",
+            "Inspect data/pipelines.json entries and schema; restore the "
+            "inventory before trusting an all-clear."))
+    elif registry_total is not None and registry_total != len(registry_names):
+        alerts.append(_alert(
+            "registry-malformed", "warning",
+            "Registry has malformed entries",
+            f"Registry has {registry_total} raw entries but only "
+            f"{len(registry_names)} valid string names.",
+            "Inspect data/pipelines.json entries missing a non-empty string name."))
     bench_engine = None
     status_engine = None
     bench_age_min = None
@@ -274,19 +291,21 @@ def evaluate(*, registry_names: list[str], bench, fleet,
             "engine drift and release checks are disabled.",
             "Set BENCH_ENGINE_VERSION to a release version such as 0.38.0 "
             "(not a git-describe string) in etc/host.env."))
-    if isinstance(status_engine, str) and status_engine.strip() and status_version is None:
-        alerts.append(_alert(
-            "status-engine-unparseable", "warning",
-            "Fleet status engine version is not comparable",
-            f"status engine={status_engine!r} is not PEP 440 parseable; "
-            "engine drift checking is disabled.",
-            "Inspect the fleet status engine resolution and status branch."))
-    if isinstance(fleet, dict) and fleet and status_engine is None:
-        alerts.append(_alert(
-            "status-engine-missing", "warning",
-            "Fleet status has no engine version",
-            "fleet.json has no readable engine.version.",
-            "Inspect the fleet aggregate step and status branch."))
+    if isinstance(fleet, dict) and fleet:
+        if not isinstance(status_engine, str) or not status_engine.strip():
+            alerts.append(_alert(
+                "status-engine-missing", "warning",
+                "Fleet status has no engine version",
+                f"fleet engine.version={status_engine!r} is missing or "
+                "not a non-empty string.",
+                "Inspect the fleet aggregate step and status branch."))
+        elif status_version is None:
+            alerts.append(_alert(
+                "status-engine-unparseable", "warning",
+                "Fleet status engine version is not comparable",
+                f"status engine={status_engine!r} is not PEP 440 parseable; "
+                "engine drift checking is disabled.",
+                "Inspect the fleet status engine resolution and status branch."))
     if bench_version and status_version and bench_version != status_version:
         alerts.append(_alert(
             "engine-version-drift", "warning",
@@ -549,6 +568,9 @@ def main(argv: list[str] | None = None) -> int:
             name = entry.get("name")
             if isinstance(name, str) and name:
                 names.append(name)
+    if len(names) != len(registry):
+        print(f"WARN registry has {len(registry) - len(names)} malformed "
+              "entries without a string name", file=sys.stderr)
     bench = _load_json(args.bench)
     fleet = _load_json(args.fleet)
     token = (args.token or os.environ.get("GITHUB_TOKEN")
@@ -564,7 +586,7 @@ def main(argv: list[str] | None = None) -> int:
     report = evaluate(
         registry_names=names, bench=bench, fleet=fleet,
         latest_engine_tag=latest_tag, latest_release_error=release_error,
-        now=now,
+        registry_total=len(registry), now=now,
         bench_stale_minutes=args.bench_stale_minutes,
         status_stale_hours=args.status_stale_hours)
     print(f"automation-watch: checked_at={report['checked_at']} "

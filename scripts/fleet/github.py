@@ -48,13 +48,16 @@ class GitHub:
             headers["Content-Type"] = "application/json"
         req = urllib.request.Request(self.api + path, data=body, method=method,
                                      headers=headers)
-        for attempt in range(2):
+        attempts = (2 if method.upper() in ("GET", "HEAD", "PUT", "DELETE")
+                    else 1)
+        for attempt in range(attempts):
+            retry_left = attempt + 1 < attempts
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     raw = resp.read()
                 return json.loads(raw) if raw else {}
             except urllib.error.HTTPError as exc:
-                if exc.code >= 500 and attempt == 0:
+                if exc.code >= 500 and retry_left:
                     continue
                 try:
                     detail = exc.read().decode("utf-8", "replace")[:500]
@@ -62,12 +65,12 @@ class GitHub:
                     detail = ""
                 raise GitHubHTTPError(exc.code, path, detail) from exc
             except urllib.error.URLError as exc:
-                if attempt == 0:
+                if retry_left:
                     continue
                 raise GitHubError(str(exc)) from exc
             except (TimeoutError, OSError, http.client.HTTPException,
                     json.JSONDecodeError, UnicodeDecodeError) as exc:
-                if attempt == 0:
+                if retry_left:
                     continue
                 raise GitHubError(
                     f"{type(exc).__name__}: {exc}") from exc
