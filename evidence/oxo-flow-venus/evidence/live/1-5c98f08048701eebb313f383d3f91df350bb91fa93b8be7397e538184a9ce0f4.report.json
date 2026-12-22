@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "venus Report",
-  "generated_at": "2026-12-21T07:03:45.267331191Z",
+  "generated_at": "2026-12-22T05:51:58.591157777Z",
   "workflow_name": "venus",
   "workflow_version": "0.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "214.0s",
+            "value": "155.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,25 +49,25 @@
           [
             "ampliconsuite_notrun_Pt01",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "ascat_cohort_notrun",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "bqsr_DNA_Pt01-B",
             "success",
-            "9.0s",
+            "6.0s",
             "0"
           ],
           [
             "bqsr_DNA_Pt01-TD",
             "success",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -85,19 +85,19 @@
           [
             "clinical_biomarkers_paired_Pt01",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "clinical_cnv_genes_Pt01",
             "success",
-            "0.0s",
+            "1.0s",
             "0"
           ],
           [
             "clinical_cohort",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
@@ -109,61 +109,61 @@
           [
             "clinical_oncokb_skip_Pt01",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "clinical_report",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "clinical_snv_annotate_Pt01",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "clinical_sv_fusions_paired_Pt01",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "cnvkit_paired_Pt01",
             "success",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
             "cohort_tables",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "ecdna_cohort",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "fastp_DNA_Pt01-B",
             "success",
-            "22.0s",
+            "17.0s",
             "0"
           ],
           [
             "fastp_DNA_Pt01-TD",
             "success",
-            "22.0s",
+            "17.0s",
             "0"
           ],
           [
             "fastqc_DNA_Pt01-B",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -181,7 +181,7 @@
           [
             "gather_chr_vcfs_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -193,7 +193,7 @@
           [
             "icb_linkage_page",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
@@ -205,19 +205,19 @@
           [
             "manta_paired_Pt01",
             "success",
-            "4.0s",
+            "1.0s",
             "0"
           ],
           [
             "mark_duplicates_DNA_Pt01-B",
             "success",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
             "mark_duplicates_DNA_Pt01-TD",
             "success",
-            "8.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -229,7 +229,7 @@
           [
             "methods_from_rule_runs",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
@@ -259,25 +259,25 @@
           [
             "multiqc",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr10_Pt01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr11_Pt01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr12_Pt01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -313,13 +313,13 @@
           [
             "mutect2_paired_chr_chr18_Pt01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr19_Pt01",
             "success",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -331,49 +331,49 @@
           [
             "mutect2_paired_chr_chr20_Pt01",
             "success",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr21_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr22_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr2_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr3_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr4_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr5_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr6_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -391,19 +391,19 @@
           [
             "mutect2_paired_chr_chr9_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chrX_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chrY_Pt01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -457,13 +457,13 @@
           [
             "tmb_per_pair_Pt01",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "vcf2maf_Pt01",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
@@ -481,7 +481,7 @@
           [
             "wgs_bamstats_DNA_Pt01-B",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
@@ -493,7 +493,7 @@
           [
             "wgs_flagstat_DNA_Pt01-B",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
@@ -517,13 +517,13 @@
           [
             "wgs_verifybamid2_notrun_DNA_Pt01-B",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ],
           [
             "wgs_verifybamid2_notrun_DNA_Pt01-TD",
             "success",
-            "1.0s",
+            "0.0s",
             "0"
           ]
         ]
@@ -545,64 +545,64 @@
         "rows": [
           [
             "ampliconsuite_notrun_Pt01",
-            "1.00s",
-            "1MB",
-            "0.0s",
-            "0"
-          ],
-          [
-            "ascat_cohort_notrun",
-            "1.00s",
-            "1MB",
-            "0.0s",
-            "0"
-          ],
-          [
-            "bqsr_DNA_Pt01-B",
-            "9.00s",
-            "1MB",
-            "19.0s",
-            "0"
-          ],
-          [
-            "bqsr_DNA_Pt01-TD",
-            "9.00s",
-            "1MB",
-            "19.0s",
-            "0"
-          ],
-          [
-            "bwa_mem2_DNA_Pt01-B",
-            "2.00s",
-            "1MB",
-            "10.0s",
-            "0"
-          ],
-          [
-            "bwa_mem2_DNA_Pt01-TD",
-            "2.00s",
-            "1MB",
-            "10.0s",
-            "0"
-          ],
-          [
-            "clinical_biomarkers_paired_Pt01",
-            "1.00s",
-            "1MB",
-            "0.0s",
-            "0"
-          ],
-          [
-            "clinical_cnv_genes_Pt01",
             "0.00s",
             "1MB",
             "0.0s",
             "0"
           ],
           [
-            "clinical_cohort",
+            "ascat_cohort_notrun",
+            "0.00s",
+            "3MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "bqsr_DNA_Pt01-B",
+            "6.00s",
+            "3MB",
+            "15.0s",
+            "0"
+          ],
+          [
+            "bqsr_DNA_Pt01-TD",
+            "7.00s",
+            "3MB",
+            "16.0s",
+            "0"
+          ],
+          [
+            "bwa_mem2_DNA_Pt01-B",
+            "2.00s",
+            "3MB",
+            "7.0s",
+            "0"
+          ],
+          [
+            "bwa_mem2_DNA_Pt01-TD",
+            "2.00s",
+            "3MB",
+            "7.0s",
+            "0"
+          ],
+          [
+            "clinical_biomarkers_paired_Pt01",
+            "0.00s",
+            "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "clinical_cnv_genes_Pt01",
             "1.00s",
             "1MB",
+            "0.0s",
+            "0"
+          ],
+          [
+            "clinical_cohort",
+            "0.00s",
+            "3MB",
             "0.0s",
             "0"
           ],
@@ -615,78 +615,78 @@
           ],
           [
             "clinical_oncokb_skip_Pt01",
-            "1.00s",
+            "0.00s",
             "1MB",
             "0.0s",
             "0"
           ],
           [
             "clinical_report",
-            "1.00s",
+            "0.00s",
             "3MB",
             "0.0s",
             "0"
           ],
           [
             "clinical_snv_annotate_Pt01",
-            "1.00s",
+            "0.00s",
             "3MB",
             "0.0s",
             "0"
           ],
           [
             "clinical_sv_fusions_paired_Pt01",
-            "1.00s",
+            "0.00s",
             "1MB",
             "0.0s",
             "0"
           ],
           [
             "cnvkit_paired_Pt01",
-            "9.00s",
-            "1MB",
-            "22.0s",
+            "7.00s",
+            "3MB",
+            "18.0s",
             "0"
           ],
           [
             "cohort_tables",
-            "1.00s",
+            "0.00s",
             "3MB",
             "0.0s",
             "0"
           ],
           [
             "ecdna_cohort",
-            "1.00s",
+            "0.00s",
             "3MB",
             "0.0s",
             "0"
           ],
           [
             "fastp_DNA_Pt01-B",
-            "22.00s",
-            "1MB",
-            "23.0s",
+            "17.00s",
+            "3MB",
+            "18.0s",
             "0"
           ],
           [
             "fastp_DNA_Pt01-TD",
-            "22.00s",
-            "1MB",
-            "23.0s",
+            "17.00s",
+            "3MB",
+            "17.0s",
             "0"
           ],
           [
             "fastqc_DNA_Pt01-B",
-            "3.00s",
-            "1MB",
+            "4.00s",
+            "3MB",
             "5.0s",
             "0"
           ],
           [
             "fastqc_DNA_Pt01-TD",
             "3.00s",
-            "1MB",
+            "3MB",
             "5.0s",
             "0"
           ],
@@ -694,12 +694,12 @@
             "filter_mutect_Pt01",
             "2.00s",
             "3MB",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "gather_chr_vcfs_Pt01",
-            "3.00s",
+            "2.00s",
             "3MB",
             "3.0s",
             "0"
@@ -713,8 +713,8 @@
           ],
           [
             "icb_linkage_page",
-            "1.00s",
-            "1MB",
+            "0.00s",
+            "3MB",
             "0.0s",
             "0"
           ],
@@ -722,28 +722,28 @@
             "learn_orientation_Pt01",
             "3.00s",
             "3MB",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
             "manta_paired_Pt01",
-            "4.00s",
-            "1MB",
-            "2.0s",
+            "1.00s",
+            "3MB",
+            "1.0s",
             "0"
           ],
           [
             "mark_duplicates_DNA_Pt01-B",
-            "9.00s",
-            "1MB",
-            "15.0s",
+            "7.00s",
+            "3MB",
+            "11.0s",
             "0"
           ],
           [
             "mark_duplicates_DNA_Pt01-TD",
-            "8.00s",
-            "1MB",
-            "15.0s",
+            "7.00s",
+            "3MB",
+            "12.0s",
             "0"
           ],
           [
@@ -755,7 +755,7 @@
           ],
           [
             "methods_from_rule_runs",
-            "1.00s",
+            "0.00s",
             "3MB",
             "0.0s",
             "0"
@@ -763,7 +763,7 @@
           [
             "msi_cohort",
             "0.00s",
-            "1MB",
+            "3MB",
             "0.0s",
             "0"
           ],
@@ -777,190 +777,190 @@
           [
             "msi_paired_Pt01",
             "0.00s",
-            "1MB",
+            "3MB",
             "1.0s",
             "0"
           ],
           [
             "msisensor_scan",
             "0.00s",
-            "1MB",
+            "3MB",
             "0.0s",
             "0"
           ],
           [
             "multiqc",
-            "5.00s",
-            "1MB",
-            "2.0s",
+            "4.00s",
+            "3MB",
+            "1.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr10_Pt01",
-            "4.00s",
+            "3.00s",
             "3MB",
-            "10.0s",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr11_Pt01",
-            "4.00s",
-            "1MB",
-            "9.0s",
+            "3.00s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr12_Pt01",
-            "4.00s",
+            "3.00s",
             "3MB",
-            "10.0s",
+            "8.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr13_Pt01",
             "3.00s",
-            "1MB",
-            "9.0s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr14_Pt01",
             "3.00s",
-            "1MB",
-            "9.0s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr15_Pt01",
             "3.00s",
-            "1MB",
-            "9.0s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr16_Pt01",
             "3.00s",
             "3MB",
-            "8.0s",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr17_Pt01",
             "3.00s",
-            "1MB",
-            "9.0s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr18_Pt01",
-            "4.00s",
-            "1MB",
-            "9.0s",
+            "3.00s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr19_Pt01",
-            "4.00s",
-            "1MB",
-            "9.0s",
+            "2.00s",
+            "3MB",
+            "6.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr1_Pt01",
             "3.00s",
             "3MB",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr20_Pt01",
-            "4.00s",
-            "1MB",
-            "9.0s",
+            "2.00s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr21_Pt01",
-            "3.00s",
-            "1MB",
-            "9.0s",
+            "2.00s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr22_Pt01",
-            "3.00s",
-            "1MB",
-            "9.0s",
+            "2.00s",
+            "3MB",
+            "6.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr2_Pt01",
-            "3.00s",
+            "2.00s",
             "3MB",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr3_Pt01",
-            "3.00s",
-            "1MB",
-            "9.0s",
+            "2.00s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr4_Pt01",
-            "3.00s",
+            "2.00s",
             "3MB",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr5_Pt01",
-            "3.00s",
-            "1MB",
-            "9.0s",
+            "2.00s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr6_Pt01",
-            "3.00s",
+            "2.00s",
             "3MB",
-            "10.0s",
+            "6.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr7_Pt01",
             "3.00s",
-            "1MB",
-            "9.0s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr8_Pt01",
             "3.00s",
-            "1MB",
-            "10.0s",
+            "3MB",
+            "7.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chr9_Pt01",
-            "3.00s",
-            "1MB",
-            "8.0s",
+            "2.00s",
+            "3MB",
+            "6.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chrX_Pt01",
-            "3.00s",
-            "1MB",
-            "9.0s",
+            "2.00s",
+            "3MB",
+            "6.0s",
             "0"
           ],
           [
             "mutect2_paired_chr_chrY_Pt01",
-            "3.00s",
+            "2.00s",
             "3MB",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -987,14 +987,14 @@
           [
             "sbs96_fit_Pt01",
             "1.00s",
-            "1MB",
+            "3MB",
             "0.0s",
             "0"
           ],
           [
             "scrna_integrate_none",
             "0.00s",
-            "1MB",
+            "3MB",
             "0.0s",
             "0"
           ],
@@ -1021,14 +1021,14 @@
           ],
           [
             "tmb_per_pair_Pt01",
-            "1.00s",
-            "1MB",
+            "0.00s",
+            "3MB",
             "0.0s",
             "0"
           ],
           [
             "vcf2maf_Pt01",
-            "1.00s",
+            "0.00s",
             "3MB",
             "0.0s",
             "0"
@@ -1049,8 +1049,8 @@
           ],
           [
             "wgs_bamstats_DNA_Pt01-B",
-            "1.00s",
-            "1MB",
+            "0.00s",
+            "3MB",
             "0.0s",
             "0"
           ],
@@ -1063,7 +1063,7 @@
           ],
           [
             "wgs_flagstat_DNA_Pt01-B",
-            "1.00s",
+            "0.00s",
             "3MB",
             "0.0s",
             "0"
@@ -1091,14 +1091,14 @@
           ],
           [
             "wgs_verifybamid2_notrun_DNA_Pt01-B",
-            "1.00s",
+            "0.00s",
             "1MB",
             "0.0s",
             "0"
           ],
           [
             "wgs_verifybamid2_notrun_DNA_Pt01-TD",
-            "1.00s",
+            "0.00s",
             "1MB",
             "0.0s",
             "0"
@@ -1721,7 +1721,7 @@
                 "bqsr_DNA_Pt01-B",
                 "align/Pt01-B/Pt01-B.markdup.bam",
                 "4.1 MiB",
-                "2026-12-21T07:00:59Z"
+                "2026-12-22T05:21:59Z"
               ],
               [
                 "bqsr_DNA_Pt01-TD",
@@ -1745,7 +1745,7 @@
                 "bqsr_DNA_Pt01-TD",
                 "align/Pt01-TD/Pt01-TD.markdup.bam",
                 "4.1 MiB",
-                "2026-12-21T07:01:01Z"
+                "2026-12-22T05:22:29Z"
               ],
               [
                 "bwa_mem2_DNA_Pt01-B",
@@ -1757,13 +1757,13 @@
                 "bwa_mem2_DNA_Pt01-B",
                 "qc/trim/Pt01-B_R1.trim.fastq.gz",
                 "3.3 MiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:10Z"
               ],
               [
                 "bwa_mem2_DNA_Pt01-B",
                 "qc/trim/Pt01-B_R2.trim.fastq.gz",
                 "3.3 MiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:10Z"
               ],
               [
                 "bwa_mem2_DNA_Pt01-TD",
@@ -1775,55 +1775,55 @@
                 "bwa_mem2_DNA_Pt01-TD",
                 "qc/trim/Pt01-TD_R1.trim.fastq.gz",
                 "3.3 MiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:40Z"
               ],
               [
                 "bwa_mem2_DNA_Pt01-TD",
                 "qc/trim/Pt01-TD_R2.trim.fastq.gz",
                 "3.3 MiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:40Z"
               ],
               [
                 "clinical_biomarkers_paired_Pt01",
                 "deliver/Pt01.msi.tsv",
                 "60 B",
-                "2026-12-21T07:01:30Z"
+                "2026-12-22T05:26:23Z"
               ],
               [
                 "clinical_biomarkers_paired_Pt01",
                 "report/clinical/Pt01.cnv_evidence.tsv",
                 "98 B",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:40:23Z"
               ],
               [
                 "clinical_biomarkers_paired_Pt01",
                 "report/clinical/Pt01.snv_evidence.onco.tsv",
                 "444 B",
-                "2026-12-21T07:02:59Z"
+                "2026-12-22T05:47:53Z"
               ],
               [
                 "clinical_biomarkers_paired_Pt01",
                 "report/clinical/Pt01.sv_evidence.tsv",
                 "125 B",
-                "2026-12-21T07:02:07Z"
+                "2026-12-22T05:44:23Z"
               ],
               [
                 "clinical_biomarkers_paired_Pt01",
                 "report/msi_cohort.tsv",
                 "198 B",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:41:23Z"
               ],
               [
                 "clinical_biomarkers_paired_Pt01",
                 "report/signatures/Pt01.exposures.tsv",
                 "83 B",
-                "2026-12-21T07:02:59Z"
+                "2026-12-22T05:48:23Z"
               ],
               [
                 "clinical_biomarkers_paired_Pt01",
                 "report/tmb/Pt01.tmb.tsv",
                 "156 B",
-                "2026-12-21T07:02:59Z"
+                "2026-12-22T05:48:53Z"
               ],
               [
                 "clinical_biomarkers_paired_Pt01",
@@ -1847,13 +1847,13 @@
                 "clinical_cnv_genes_Pt01",
                 "cnv/Pt01/Pt01.call.cns",
                 "1.9 KiB",
-                "2026-12-21T07:01:37Z"
+                "2026-12-22T05:25:29Z"
               ],
               [
                 "clinical_cnv_genes_Pt01",
                 "ecdna/Pt01/Pt01_gene_list.tsv",
                 "81 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:12:23Z"
               ],
               [
                 "clinical_cnv_genes_Pt01",
@@ -1877,7 +1877,7 @@
                 "clinical_cohort",
                 "report/clinical/Pt01.biomarkers.tsv",
                 "1.3 KiB",
-                "2026-12-21T07:03:09Z"
+                "2026-12-22T05:49:23Z"
               ],
               [
                 "clinical_cohort",
@@ -1919,13 +1919,13 @@
                 "clinical_oncokb_skip_Pt01",
                 "report/clinical/Pt01.snv_evidence.tsv",
                 "444 B",
-                "2026-12-21T07:02:49Z"
+                "2026-12-22T05:46:53Z"
               ],
               [
                 "clinical_report",
                 "ascat/cohort_ascat.tsv",
                 "100 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:12:53Z"
               ],
               [
                 "clinical_report",
@@ -1943,67 +1943,67 @@
                 "clinical_report",
                 "qc/alignqc/wgs_alignqc_summary.tsv",
                 "548 B",
-                "2026-12-21T07:02:07Z"
+                "2026-12-22T05:43:53Z"
               ],
               [
                 "clinical_report",
                 "report/clinical_cohort.tsv",
                 "1.3 KiB",
-                "2026-12-21T07:03:20Z"
+                "2026-12-22T05:50:23Z"
               ],
               [
                 "clinical_report",
                 "report/clinical_therapies_cohort.tsv",
                 "718 B",
-                "2026-12-21T07:03:20Z"
+                "2026-12-22T05:50:23Z"
               ],
               [
                 "clinical_report",
                 "report/cohort_ecdna.tsv",
                 "19 B",
-                "2026-12-21T07:00:20Z"
+                "2026-12-22T05:19:23Z"
               ],
               [
                 "clinical_report",
                 "report/cohort_summary.tsv",
                 "958 B",
-                "2026-12-21T07:03:09Z"
+                "2026-12-22T05:49:53Z"
               ],
               [
                 "clinical_report",
                 "report/fusion_screen_cohort.tsv",
                 "161 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:16:23Z"
               ],
               [
                 "clinical_report",
                 "report/methods_section.md",
                 "24.8 KiB",
-                "2026-12-21T07:03:30Z"
+                "2026-12-22T05:51:23Z"
               ],
               [
                 "clinical_report",
                 "report/msi_cohort.tsv",
                 "198 B",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:41:23Z"
               ],
               [
                 "clinical_report",
                 "report/neoantigen_cohort.tsv",
                 "744 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:15:53Z"
               ],
               [
                 "clinical_report",
                 "report/scrna_metrics.tsv",
                 "71 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:17:53Z"
               ],
               [
                 "clinical_report",
                 "rna/qc/rna_qc_summary.tsv",
                 "174 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:16:53Z"
               ],
               [
                 "clinical_report",
@@ -2045,13 +2045,13 @@
                 "clinical_snv_annotate_Pt01",
                 "deliver/Pt01.somatic.pass.vep.vcf.gz",
                 "6.0 KiB",
-                "2026-12-21T07:02:38Z"
+                "2026-12-22T05:46:23Z"
               ],
               [
                 "clinical_snv_annotate_Pt01",
                 "scripts/clinical_tier.py",
-                "23.4 KiB",
-                "2026-12-20T10:50:37Z"
+                "30.0 KiB",
+                "2026-12-22T05:07:15Z"
               ],
               [
                 "clinical_sv_fusions_paired_Pt01",
@@ -2063,7 +2063,7 @@
                 "clinical_sv_fusions_paired_Pt01",
                 "deliver/Pt01.sv.vcf.gz",
                 "1.4 KiB",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:40:53Z"
               ],
               [
                 "clinical_sv_fusions_paired_Pt01",
@@ -2087,55 +2087,55 @@
                 "cnvkit_paired_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "cnvkit_paired_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "cohort_tables",
                 "ascat/cohort_ascat.tsv",
                 "100 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:12:53Z"
               ],
               [
                 "cohort_tables",
                 "qc/alignqc/wgs_alignqc_summary.tsv",
                 "548 B",
-                "2026-12-21T07:02:07Z"
+                "2026-12-22T05:43:53Z"
               ],
               [
                 "cohort_tables",
                 "report/cohort_ecdna.tsv",
                 "19 B",
-                "2026-12-21T07:00:20Z"
+                "2026-12-22T05:19:23Z"
               ],
               [
                 "cohort_tables",
                 "report/msi_cohort.tsv",
                 "198 B",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:41:23Z"
               ],
               [
                 "cohort_tables",
                 "report/scrna_metrics.tsv",
                 "71 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:17:53Z"
               ],
               [
                 "cohort_tables",
                 "report/tmb/Pt01.tmb.tsv",
                 "156 B",
-                "2026-12-21T07:02:59Z"
+                "2026-12-22T05:48:53Z"
               ],
               [
                 "cohort_tables",
                 "rna/qc/rna_qc_summary.tsv",
                 "174 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:16:53Z"
               ],
               [
                 "cohort_tables",
@@ -2147,19 +2147,19 @@
                 "ecdna_cohort",
                 "ecdna/Pt01/Pt01_ecDNA_counts.tsv",
                 "32 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:12:23Z"
               ],
               [
                 "ecdna_cohort",
                 "ecdna/Pt01/Pt01_gene_list.tsv",
                 "81 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:12:23Z"
               ],
               [
                 "ecdna_cohort",
                 "ecdna/Pt01/Pt01_result_table.tsv",
                 "54 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:12:23Z"
               ],
               [
                 "ecdna_cohort",
@@ -2195,25 +2195,25 @@
                 "fastqc_DNA_Pt01-B",
                 "qc/trim/Pt01-B_R1.trim.fastq.gz",
                 "3.3 MiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:10Z"
               ],
               [
                 "fastqc_DNA_Pt01-B",
                 "qc/trim/Pt01-B_R2.trim.fastq.gz",
                 "3.3 MiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:10Z"
               ],
               [
                 "fastqc_DNA_Pt01-TD",
                 "qc/trim/Pt01-TD_R1.trim.fastq.gz",
                 "3.3 MiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:40Z"
               ],
               [
                 "fastqc_DNA_Pt01-TD",
                 "qc/trim/Pt01-TD_R2.trim.fastq.gz",
                 "3.3 MiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:40Z"
               ],
               [
                 "filter_mutect_Pt01",
@@ -2225,163 +2225,163 @@
                 "filter_mutect_Pt01",
                 "vcf.filtered/Pt01.orientation-bias.tar.gz",
                 "702 B",
-                "2026-12-21T07:02:10Z"
+                "2026-12-22T05:42:26Z"
               ],
               [
                 "filter_mutect_Pt01",
                 "vcf.raw/Pt01.stats",
                 "34 B",
-                "2026-12-21T07:02:08Z"
+                "2026-12-22T05:42:55Z"
               ],
               [
                 "filter_mutect_Pt01",
                 "vcf.raw/Pt01.vcf.gz",
                 "4.6 KiB",
-                "2026-12-21T07:02:09Z"
+                "2026-12-22T05:41:55Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr1.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:53Z"
+                "2026-12-22T05:34:25Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr10.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:34Z"
+                "2026-12-22T05:26:56Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr11.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:36Z"
+                "2026-12-22T05:29:55Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr12.vcf.gz",
                 "4.6 KiB",
-                "2026-12-21T07:01:42Z"
+                "2026-12-22T05:30:26Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr13.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:30:56Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr14.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:31:26Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr15.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:31:56Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr16.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:32:26Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr17.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:32:56Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr18.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:36Z"
+                "2026-12-22T05:33:25Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr19.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:36Z"
+                "2026-12-22T05:33:55Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr2.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:59Z"
+                "2026-12-22T05:34:55Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr20.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:29:25Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr21.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:28:55Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr22.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:28:25Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr3.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:59Z"
+                "2026-12-22T05:35:25Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr4.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:53Z"
+                "2026-12-22T05:35:55Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr5.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:36:25Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr6.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:36:55Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr7.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:37:26Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr8.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:37:55Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chr9.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:38:25Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chrX.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:27:55Z"
               ],
               [
                 "gather_chr_vcfs_Pt01",
                 "vcf.raw/Pt01/chrY.vcf.gz",
                 "4.3 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:27:25Z"
               ],
               [
                 "hla_loh_cohort_none",
@@ -2393,31 +2393,31 @@
                 "icb_linkage_page",
                 "report/clinical_therapies_cohort.tsv",
                 "718 B",
-                "2026-12-21T07:03:20Z"
+                "2026-12-22T05:50:23Z"
               ],
               [
                 "icb_linkage_page",
                 "report/cohort_summary.tsv",
                 "958 B",
-                "2026-12-21T07:03:09Z"
+                "2026-12-22T05:49:53Z"
               ],
               [
                 "icb_linkage_page",
                 "report/hla_loh_cohort.tsv",
                 "96 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:14:53Z"
               ],
               [
                 "icb_linkage_page",
                 "report/msi_cohort.tsv",
                 "198 B",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:41:23Z"
               ],
               [
                 "icb_linkage_page",
                 "report/neoantigen_cohort.tsv",
                 "744 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:15:53Z"
               ],
               [
                 "icb_linkage_page",
@@ -2429,145 +2429,145 @@
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr1.tar.gz",
                 "5.5 KiB",
-                "2026-12-21T07:01:53Z"
+                "2026-12-22T05:34:25Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr10.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:34Z"
+                "2026-12-22T05:26:56Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr11.tar.gz",
                 "5.4 KiB",
-                "2026-12-21T07:01:36Z"
+                "2026-12-22T05:29:55Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr12.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:42Z"
+                "2026-12-22T05:30:26Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr13.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:30:56Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr14.tar.gz",
-                "5.4 KiB",
-                "2026-12-21T07:01:48Z"
+                "5.5 KiB",
+                "2026-12-22T05:31:26Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr15.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:31:56Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr16.tar.gz",
                 "5.5 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:32:26Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr17.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:32:56Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr18.tar.gz",
                 "5.5 KiB",
-                "2026-12-21T07:01:36Z"
+                "2026-12-22T05:33:25Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr19.tar.gz",
-                "5.7 KiB",
-                "2026-12-21T07:01:36Z"
+                "5.6 KiB",
+                "2026-12-22T05:33:55Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr2.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:59Z"
+                "2026-12-22T05:34:55Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr20.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:29:25Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr21.tar.gz",
                 "5.5 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:28:55Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr22.tar.gz",
                 "5.5 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:28:25Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr3.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:59Z"
+                "2026-12-22T05:35:25Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr4.tar.gz",
                 "5.5 KiB",
-                "2026-12-21T07:01:53Z"
+                "2026-12-22T05:35:55Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr5.tar.gz",
                 "5.5 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:36:25Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr6.tar.gz",
                 "5.5 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:36:55Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr7.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:37:26Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr8.tar.gz",
-                "5.6 KiB",
-                "2026-12-21T07:01:48Z"
+                "5.5 KiB",
+                "2026-12-22T05:37:55Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chr9.tar.gz",
                 "5.5 KiB",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:38:25Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chrX.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:27:55Z"
               ],
               [
                 "learn_orientation_Pt01",
                 "vcf.raw/Pt01/chrY.tar.gz",
                 "5.6 KiB",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:27:25Z"
               ],
               [
                 "manta_paired_Pt01",
@@ -2585,169 +2585,169 @@
                 "manta_paired_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "manta_paired_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mark_duplicates_DNA_Pt01-B",
                 "align/Pt01-B/Pt01-B.sorted.bam",
                 "3.9 MiB",
-                "2026-12-21T07:00:43Z"
+                "2026-12-22T05:19:55Z"
               ],
               [
                 "mark_duplicates_DNA_Pt01-TD",
                 "align/Pt01-TD/Pt01-TD.sorted.bam",
                 "3.9 MiB",
-                "2026-12-21T07:00:43Z"
+                "2026-12-22T05:20:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr1.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:53Z"
+                "2026-12-22T05:34:25Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr10.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:26:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr11.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:36Z"
+                "2026-12-22T05:29:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr12.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:42Z"
+                "2026-12-22T05:30:26Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr13.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:30:56Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr14.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:31:25Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr15.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:31:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr16.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:32:25Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr17.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:32:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr18.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:36Z"
+                "2026-12-22T05:33:25Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr19.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:36Z"
+                "2026-12-22T05:33:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr2.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:59Z"
+                "2026-12-22T05:34:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr20.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:29:25Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr21.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:28:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr22.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:28:25Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr3.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:59Z"
+                "2026-12-22T05:35:25Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr4.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:53Z"
+                "2026-12-22T05:35:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr5.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:36:25Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr6.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:36:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr7.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:37:26Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr8.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:37:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chr9.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:48Z"
+                "2026-12-22T05:38:25Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chrX.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:27:55Z"
               ],
               [
                 "merge_mutect_stats_Pt01",
                 "vcf.raw/Pt01/chrY.vcf.gz.stats",
                 "33 B",
-                "2026-12-21T07:01:33Z"
+                "2026-12-22T05:27:25Z"
               ],
               [
                 "methods_from_rule_runs",
@@ -2759,25 +2759,25 @@
                 "methods_from_rule_runs",
                 "report/clinical_cohort.tsv",
                 "1.3 KiB",
-                "2026-12-21T07:03:20Z"
+                "2026-12-22T05:50:23Z"
               ],
               [
                 "methods_from_rule_runs",
                 "report/clinical_therapies_cohort.tsv",
                 "718 B",
-                "2026-12-21T07:03:20Z"
+                "2026-12-22T05:50:23Z"
               ],
               [
                 "methods_from_rule_runs",
                 "report/cohort_summary.tsv",
                 "958 B",
-                "2026-12-21T07:03:09Z"
+                "2026-12-22T05:49:53Z"
               ],
               [
                 "methods_from_rule_runs",
                 "report/neoantigen_cohort.tsv",
                 "744 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:15:53Z"
               ],
               [
                 "methods_from_rule_runs",
@@ -2789,13 +2789,13 @@
                 "msi_cohort",
                 "deliver/Pt01.msi.tsv",
                 "60 B",
-                "2026-12-21T07:01:30Z"
+                "2026-12-22T05:26:23Z"
               ],
               [
                 "msi_cohort",
                 "msi/Pt01_all",
                 "19.3 KiB",
-                "2026-12-21T07:01:30Z"
+                "2026-12-22T05:26:23Z"
               ],
               [
                 "msi_cohort",
@@ -2807,13 +2807,13 @@
                 "msi_frameshift_page",
                 "report/msi_cohort.tsv",
                 "198 B",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:41:23Z"
               ],
               [
                 "msi_frameshift_page",
                 "report/neoantigen_cohort.tsv",
                 "744 B",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:15:53Z"
               ],
               [
                 "msi_frameshift_page",
@@ -2825,19 +2825,19 @@
                 "msi_paired_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "msi_paired_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "msi_paired_Pt01",
                 "msi/reference.list",
                 "20.6 KiB",
-                "2026-12-21T07:00:09Z"
+                "2026-12-22T05:15:23Z"
               ],
               [
                 "msisensor_scan",
@@ -2849,85 +2849,85 @@
                 "multiqc",
                 "align/Pt01-B/Pt01-B.dup_metrics.txt",
                 "3.7 KiB",
-                "2026-12-21T07:00:59Z"
+                "2026-12-22T05:21:59Z"
               ],
               [
                 "multiqc",
                 "align/Pt01-TD/Pt01-TD.dup_metrics.txt",
                 "3.7 KiB",
-                "2026-12-21T07:01:01Z"
+                "2026-12-22T05:22:29Z"
               ],
               [
                 "multiqc",
                 "qc/alignqc/Pt01-B.flagstat",
                 "504 B",
-                "2026-12-21T07:01:24Z"
+                "2026-12-22T05:24:23Z"
               ],
               [
                 "multiqc",
                 "qc/alignqc/Pt01-B.mosdepth.summary.txt",
                 "1.7 KiB",
-                "2026-12-21T07:01:24Z"
+                "2026-12-22T05:24:53Z"
               ],
               [
                 "multiqc",
                 "qc/alignqc/Pt01-B.stats",
                 "52.1 KiB",
-                "2026-12-21T07:01:24Z"
+                "2026-12-22T05:23:53Z"
               ],
               [
                 "multiqc",
                 "qc/alignqc/Pt01-TD.flagstat",
                 "504 B",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:39:23Z"
               ],
               [
                 "multiqc",
                 "qc/alignqc/Pt01-TD.mosdepth.summary.txt",
                 "1.7 KiB",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:39:53Z"
               ],
               [
                 "multiqc",
                 "qc/alignqc/Pt01-TD.stats",
                 "51.3 KiB",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:38:53Z"
               ],
               [
                 "multiqc",
                 "qc/fastqc/Pt01-B_R1.trim_fastqc.html",
                 "165.5 KiB",
-                "2026-12-21T07:00:43Z"
+                "2026-12-22T05:20:25Z"
               ],
               [
                 "multiqc",
                 "qc/fastqc/Pt01-B_R2.trim_fastqc.html",
                 "165.5 KiB",
-                "2026-12-21T07:00:44Z"
+                "2026-12-22T05:20:26Z"
               ],
               [
                 "multiqc",
                 "qc/fastqc/Pt01-TD_R1.trim_fastqc.html",
                 "165.5 KiB",
-                "2026-12-21T07:00:43Z"
+                "2026-12-22T05:21:25Z"
               ],
               [
                 "multiqc",
                 "qc/fastqc/Pt01-TD_R2.trim_fastqc.html",
                 "165.5 KiB",
-                "2026-12-21T07:00:44Z"
+                "2026-12-22T05:21:26Z"
               ],
               [
                 "multiqc",
                 "qc/trim/Pt01-B.fastp.json",
                 "92.3 KiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:10Z"
               ],
               [
                 "multiqc",
                 "qc/trim/Pt01-TD.fastp.json",
                 "92.3 KiB",
-                "2026-12-21T07:00:31Z"
+                "2026-12-22T05:14:40Z"
               ],
               [
                 "mutect2_paired_chr_chr10_Pt01",
@@ -2957,25 +2957,25 @@
                 "mutect2_paired_chr_chr10_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr10_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr10_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr10_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr11_Pt01",
@@ -3005,25 +3005,25 @@
                 "mutect2_paired_chr_chr11_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr11_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr11_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr11_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr12_Pt01",
@@ -3053,25 +3053,25 @@
                 "mutect2_paired_chr_chr12_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr12_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr12_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr12_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr13_Pt01",
@@ -3101,25 +3101,25 @@
                 "mutect2_paired_chr_chr13_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr13_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr13_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr13_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr14_Pt01",
@@ -3149,25 +3149,25 @@
                 "mutect2_paired_chr_chr14_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr14_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr14_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr14_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr15_Pt01",
@@ -3197,25 +3197,25 @@
                 "mutect2_paired_chr_chr15_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr15_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr15_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr15_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr16_Pt01",
@@ -3245,25 +3245,25 @@
                 "mutect2_paired_chr_chr16_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr16_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr16_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr16_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr17_Pt01",
@@ -3293,25 +3293,25 @@
                 "mutect2_paired_chr_chr17_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr17_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr17_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr17_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr18_Pt01",
@@ -3341,25 +3341,25 @@
                 "mutect2_paired_chr_chr18_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr18_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr18_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr18_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr19_Pt01",
@@ -3389,25 +3389,25 @@
                 "mutect2_paired_chr_chr19_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr19_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr19_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr19_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr1_Pt01",
@@ -3437,25 +3437,25 @@
                 "mutect2_paired_chr_chr1_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr1_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr1_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr1_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr20_Pt01",
@@ -3485,25 +3485,25 @@
                 "mutect2_paired_chr_chr20_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr20_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr20_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr20_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr21_Pt01",
@@ -3533,25 +3533,25 @@
                 "mutect2_paired_chr_chr21_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr21_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr21_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr21_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr22_Pt01",
@@ -3581,25 +3581,25 @@
                 "mutect2_paired_chr_chr22_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr22_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr22_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr22_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr2_Pt01",
@@ -3629,25 +3629,25 @@
                 "mutect2_paired_chr_chr2_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr2_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr2_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr2_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr3_Pt01",
@@ -3677,25 +3677,25 @@
                 "mutect2_paired_chr_chr3_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr3_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr3_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr3_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr4_Pt01",
@@ -3725,25 +3725,25 @@
                 "mutect2_paired_chr_chr4_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr4_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr4_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr4_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr5_Pt01",
@@ -3773,25 +3773,25 @@
                 "mutect2_paired_chr_chr5_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr5_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr5_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr5_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr6_Pt01",
@@ -3821,25 +3821,25 @@
                 "mutect2_paired_chr_chr6_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr6_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr6_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr6_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr7_Pt01",
@@ -3869,25 +3869,25 @@
                 "mutect2_paired_chr_chr7_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr7_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr7_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr7_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr8_Pt01",
@@ -3917,25 +3917,25 @@
                 "mutect2_paired_chr_chr8_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr8_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr8_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr8_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr9_Pt01",
@@ -3965,25 +3965,25 @@
                 "mutect2_paired_chr_chr9_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr9_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chr9_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chr9_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chrX_Pt01",
@@ -4013,25 +4013,25 @@
                 "mutect2_paired_chr_chrX_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chrX_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chrX_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chrX_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chrY_Pt01",
@@ -4061,25 +4061,25 @@
                 "mutect2_paired_chr_chrY_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chrY_Pt01",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "mutect2_paired_chr_chrY_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "mutect2_paired_chr_chrY_Pt01",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "neoantigen_cohort_none",
@@ -4115,7 +4115,7 @@
                 "sbs96_fit_Pt01",
                 "deliver/Pt01.maf",
                 "573 B",
-                "2026-12-21T07:02:49Z"
+                "2026-12-22T05:47:23Z"
               ],
               [
                 "sbs96_fit_Pt01",
@@ -4151,13 +4151,13 @@
                 "select_pass_Pt01",
                 "vcf.filtered/Pt01.vcf.gz",
                 "5.7 KiB",
-                "2026-12-21T07:02:20Z"
+                "2026-12-22T05:45:25Z"
               ],
               [
                 "sv_deliver_paired_Pt01",
                 "manta/Pt01/results/variants/somaticSV.vcf.gz",
                 "1.3 KiB",
-                "2026-12-21T07:01:31Z"
+                "2026-12-22T05:25:54Z"
               ],
               [
                 "tmb_per_pair_Pt01",
@@ -4169,7 +4169,7 @@
                 "tmb_per_pair_Pt01",
                 "deliver/Pt01.maf",
                 "573 B",
-                "2026-12-21T07:02:49Z"
+                "2026-12-22T05:47:23Z"
               ],
               [
                 "tmb_per_pair_Pt01",
@@ -4181,13 +4181,13 @@
                 "vcf2maf_Pt01",
                 "deliver/Pt01.somatic.pass.vep.vcf.gz",
                 "6.0 KiB",
-                "2026-12-21T07:02:38Z"
+                "2026-12-22T05:46:23Z"
               ],
               [
                 "vcf2maf_Pt01",
                 "scripts/vcf2maf_light.py",
-                "13.8 KiB",
-                "2026-12-20T10:50:37Z"
+                "15.9 KiB",
+                "2026-12-22T05:07:15Z"
               ],
               [
                 "vep_annotate_Pt01",
@@ -4199,67 +4199,67 @@
                 "vep_annotate_Pt01",
                 "deliver/Pt01.somatic.pass.vcf.gz",
                 "5.3 KiB",
-                "2026-12-21T07:02:29Z"
+                "2026-12-22T05:45:53Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-B.flagstat",
                 "504 B",
-                "2026-12-21T07:01:24Z"
+                "2026-12-22T05:24:23Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-B.mosdepth.summary.txt",
                 "1.7 KiB",
-                "2026-12-21T07:01:24Z"
+                "2026-12-22T05:24:53Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-B.mosdepth.thresholds.bed.gz",
                 "291 B",
-                "2026-12-21T07:01:24Z"
+                "2026-12-22T05:24:53Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-B.selfSM",
                 "42 B",
-                "2026-12-21T07:00:20Z"
+                "2026-12-22T05:18:23Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-B.stats",
                 "52.1 KiB",
-                "2026-12-21T07:01:24Z"
+                "2026-12-22T05:23:53Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-TD.flagstat",
                 "504 B",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:39:23Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-TD.mosdepth.summary.txt",
                 "1.7 KiB",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:39:53Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-TD.mosdepth.thresholds.bed.gz",
                 "297 B",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:39:53Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-TD.selfSM",
                 "42 B",
-                "2026-12-21T07:00:20Z"
+                "2026-12-22T05:18:53Z"
               ],
               [
                 "wgs_alignqc_summary",
                 "qc/alignqc/Pt01-TD.stats",
                 "51.3 KiB",
-                "2026-12-21T07:01:56Z"
+                "2026-12-22T05:38:53Z"
               ],
               [
                 "wgs_alignqc_summary",
@@ -4271,73 +4271,73 @@
                 "wgs_bamstats_DNA_Pt01-B",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "wgs_bamstats_DNA_Pt01-B",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "wgs_bamstats_DNA_Pt01-TD",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "wgs_bamstats_DNA_Pt01-TD",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "wgs_flagstat_DNA_Pt01-B",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "wgs_flagstat_DNA_Pt01-B",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "wgs_flagstat_DNA_Pt01-TD",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "wgs_flagstat_DNA_Pt01-TD",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "wgs_mosdepth_DNA_Pt01-B",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "wgs_mosdepth_DNA_Pt01-B",
                 "bqsr/Pt01-B/Pt01-B.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:15Z"
+                "2026-12-22T05:22:59Z"
               ],
               [
                 "wgs_mosdepth_DNA_Pt01-TD",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bai",
                 "3.2 KiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ],
               [
                 "wgs_mosdepth_DNA_Pt01-TD",
                 "bqsr/Pt01-TD/Pt01-TD.bqsr.bam",
                 "4.6 MiB",
-                "2026-12-21T07:01:20Z"
+                "2026-12-22T05:23:30Z"
               ]
             ]
           },
@@ -8726,7 +8726,7 @@
           ],
           [
             "Workflow git HEAD",
-            "37555a4116e0f8a7bdc9c9422b3da2e9f3bcf6d2"
+            "0351bf8538ac80f9ee17d13f01905433f4475e58"
           ],
           [
             "Env lock ampliconsuite_Pt01",
@@ -11017,5 +11017,5 @@
   "metadata": {},
   "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-venus/.oxo-flow/checkpoint.json",
   "workflow_path": "venus.oxoflow",
-  "workflow_git_sha": "37555a4116e0f8a7bdc9c9422b3da2e9f3bcf6d2"
+  "workflow_git_sha": "0351bf8538ac80f9ee17d13f01905433f4475e58"
 }
