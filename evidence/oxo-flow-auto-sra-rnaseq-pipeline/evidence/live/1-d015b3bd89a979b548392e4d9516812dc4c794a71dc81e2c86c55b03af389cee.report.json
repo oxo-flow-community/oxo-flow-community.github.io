@@ -1,0 +1,2330 @@
+{
+  "schema_version": 1,
+  "command": "report",
+  "title": "oxo-flow-auto-sra-rnaseq-pipeline Report",
+  "generated_at": "2026-12-23T02:48:20.851413590Z",
+  "workflow_name": "oxo-flow-auto-sra-rnaseq-pipeline",
+  "workflow_version": "1.0.0",
+  "sections": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard",
+      "content": {
+        "type": "QcIndicatorGroup",
+        "items": [
+          {
+            "label": "Pipeline Status",
+            "value": "45 tasks succeeded",
+            "status": "info",
+            "description": "No failures recorded"
+          },
+          {
+            "label": "Workflow Rules",
+            "value": "13",
+            "status": "info",
+            "description": "Rule templates in the workflow file (per-sample instances can be more)"
+          },
+          {
+            "label": "Total Runtime",
+            "value": "2184.0s",
+            "status": "info",
+            "description": "Sum of completed rule wall times"
+          }
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Execution Status",
+      "id": "execution-status",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Status",
+          "Wall Time",
+          "Exit Code"
+        ],
+        "rows": [
+          [
+            "DGE_analysis",
+            "success",
+            "12.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Inf_1",
+            "success",
+            "350.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Inf_2",
+            "success",
+            "364.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Inf_3",
+            "success",
+            "363.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Uninf_1",
+            "success",
+            "265.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Uninf_2",
+            "success",
+            "294.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Uninf_3",
+            "success",
+            "345.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Inf_1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Inf_2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Inf_3",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Uninf_1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Uninf_2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Uninf_3",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Inf_1",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Inf_2",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Inf_3",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Uninf_1",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Uninf_2",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Uninf_3",
+            "success",
+            "3.0s",
+            "0"
+          ],
+          [
+            "combine_count",
+            "success",
+            "2.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_3",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_1",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_2",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_3",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "get_sra",
+            "success",
+            "4.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_1",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_2",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_3",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Uninf_1",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Uninf_2",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Uninf_3",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Inf_1",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Inf_2",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Inf_3",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Uninf_1",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Uninf_2",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Uninf_3",
+            "success",
+            "6.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Inf_1",
+            "success",
+            "8.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Inf_2",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Inf_3",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Uninf_1",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Uninf_2",
+            "success",
+            "7.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Uninf_3",
+            "success",
+            "7.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Benchmarks",
+      "id": "benchmarks",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "Wall Time",
+          "Memory",
+          "CPU",
+          "Retries"
+        ],
+        "rows": [
+          [
+            "DGE_analysis",
+            "12.00s",
+            "1MB",
+            "10.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Inf_1",
+            "350.00s",
+            "2291MB",
+            "380.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Inf_2",
+            "364.00s",
+            "2290MB",
+            "403.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Inf_3",
+            "363.00s",
+            "2288MB",
+            "429.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Uninf_1",
+            "265.00s",
+            "2289MB",
+            "264.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Uninf_2",
+            "294.00s",
+            "2289MB",
+            "292.0s",
+            "0"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Uninf_3",
+            "345.00s",
+            "2294MB",
+            "494.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Inf_1",
+            "3.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Inf_2",
+            "3.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Inf_3",
+            "2.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Uninf_1",
+            "4.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Uninf_2",
+            "3.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Uninf_3",
+            "3.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Inf_1",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Inf_2",
+            "3.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Inf_3",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Uninf_1",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Uninf_2",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Uninf_3",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "combine_count",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_2",
+            "4.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_3",
+            "4.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_3",
+            "4.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "get_sra",
+            "4.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_1",
+            "8.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_2",
+            "7.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_3",
+            "7.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Uninf_1",
+            "7.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Uninf_2",
+            "7.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Uninf_3",
+            "8.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Inf_1",
+            "7.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Inf_2",
+            "8.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Inf_3",
+            "8.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Uninf_1",
+            "6.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Uninf_2",
+            "6.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Uninf_3",
+            "6.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Inf_1",
+            "8.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Inf_2",
+            "7.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Inf_3",
+            "7.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Uninf_1",
+            "7.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Uninf_2",
+            "7.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Uninf_3",
+            "7.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Workflow Information",
+      "id": "workflow-info",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "Name",
+            "oxo-flow-auto-sra-rnaseq-pipeline"
+          ],
+          [
+            "Version",
+            "1.0.0"
+          ],
+          [
+            "Total Rules",
+            "13"
+          ],
+          [
+            "Detected Domain",
+            "RnaSequencing"
+          ],
+          [
+            "Description",
+            "SRA-powered RNA-seq from local .sra archives to differential expression: fasterq-dump, fastp trimming, STAR alignment with gene counts, bigWig signal tracks, merged count matrix, DESeq2 with ashr shrinkage — oxo-flow port of xuzhougeng/auto_sra_rnaseq_pipeline"
+          ],
+          [
+            "Author",
+            "oxo-flow-community"
+          ],
+          [
+            "Config Variables",
+            "GTF, bark, bark_api, db_id, effective_genome_size, feishu, feishu_api, index, mail, mail_to, metadata, paired_pairs_count, paired_pairs_list, samples_cohort, samples_list, samples_single, sender, sender_password_file, sra_data_path, srr_separator"
+          ],
+          [
+            "Samples",
+            "6"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Commands",
+      "id": "commands",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "get_sra",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n count-d7523a62 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; python scripts/get_sra.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --sra-data-path \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/sra\" --separator '\\'','\\'''"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Inf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''sra'\\''\npython scripts/dump_sra.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Inf_1\"'"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Inf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''sra'\\''\npython scripts/dump_sra.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Inf_2\"'"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Inf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''sra'\\''\npython scripts/dump_sra.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Inf_3\"'"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Uninf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''sra'\\''\npython scripts/dump_sra.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Uninf_1\"'"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Uninf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''sra'\\''\npython scripts/dump_sra.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Uninf_2\"'"
+          ],
+          [
+            "sra_dump_cohort_HCT116_Uninf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''sra'\\''\npython scripts/dump_sra.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Uninf_3\"'"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Inf_1\" --read 1 --output \"00_raw_data/HCT116_Inf_1_R1.fq\"'"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Inf_2\" --read 1 --output \"00_raw_data/HCT116_Inf_2_R1.fq\"'"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Inf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Inf_3\" --read 1 --output \"00_raw_data/HCT116_Inf_3_R1.fq\"'"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Uninf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Uninf_1\" --read 1 --output \"00_raw_data/HCT116_Uninf_1_R1.fq\"'"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Uninf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Uninf_2\" --read 1 --output \"00_raw_data/HCT116_Uninf_2_R1.fq\"'"
+          ],
+          [
+            "merge_R1_data_cohort_HCT116_Uninf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Uninf_3\" --read 1 --output \"00_raw_data/HCT116_Uninf_3_R1.fq\"'"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Inf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Inf_1\" --read 2 --output \"00_raw_data/HCT116_Inf_1_R2.fq\"'"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Inf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Inf_2\" --read 2 --output \"00_raw_data/HCT116_Inf_2_R2.fq\"'"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Inf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Inf_3\" --read 2 --output \"00_raw_data/HCT116_Inf_3_R2.fq\"'"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Uninf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Uninf_1\" --read 2 --output \"00_raw_data/HCT116_Uninf_1_R2.fq\"'"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Uninf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Uninf_2\" --read 2 --output \"00_raw_data/HCT116_Uninf_2_R2.fq\"'"
+          ],
+          [
+            "merge_R2_data_cohort_HCT116_Uninf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n download-f3b16674 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''00_raw_data'\\''\npython scripts/merge_reads.py --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --separator '\\'','\\'' --sample \"HCT116_Uninf_3\" --read 2 --output \"00_raw_data/HCT116_Uninf_3_R2.fq\"'"
+          ],
+          [
+            "merge_data",
+            "(none) (declared template — no execution record)"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n preprocess-f699132c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''01_clean_data'\\''\nset -eu\nmkdir -p log 01_clean_data\nrm -f -- \"01_clean_data/HCT116_Inf_1_R1.fq\" \"01_clean_data/HCT116_Inf_1_R2.fq\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"01_clean_data/HCT116_Inf_1_R1.fq\" \"01_clean_data/HCT116_Inf_1_R2.fq\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nfastp -w 8 -i \"00_raw_data/HCT116_Inf_1_R1.fq\" -I \"00_raw_data/HCT116_Inf_1_R2.fq\" -o \"01_clean_data/HCT116_Inf_1_R1.fq\" -O \"01_clean_data/HCT116_Inf_1_R2.fq\" \\\n    -j \"log/HCT116_Inf_1.json\" -h \"log/HCT116_Inf_1.html\" > \"log/HCT116_Inf_1_fastp.log\" 2>&1\ntest -s \"01_clean_data/HCT116_Inf_1_R1.fq\"\ntest -s \"01_clean_data/HCT116_Inf_1_R2.fq\"\n'"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n preprocess-f699132c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''01_clean_data'\\''\nset -eu\nmkdir -p log 01_clean_data\nrm -f -- \"01_clean_data/HCT116_Inf_2_R1.fq\" \"01_clean_data/HCT116_Inf_2_R2.fq\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"01_clean_data/HCT116_Inf_2_R1.fq\" \"01_clean_data/HCT116_Inf_2_R2.fq\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nfastp -w 8 -i \"00_raw_data/HCT116_Inf_2_R1.fq\" -I \"00_raw_data/HCT116_Inf_2_R2.fq\" -o \"01_clean_data/HCT116_Inf_2_R1.fq\" -O \"01_clean_data/HCT116_Inf_2_R2.fq\" \\\n    -j \"log/HCT116_Inf_2.json\" -h \"log/HCT116_Inf_2.html\" > \"log/HCT116_Inf_2_fastp.log\" 2>&1\ntest -s \"01_clean_data/HCT116_Inf_2_R1.fq\"\ntest -s \"01_clean_data/HCT116_Inf_2_R2.fq\"\n'"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Inf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n preprocess-f699132c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''01_clean_data'\\''\nset -eu\nmkdir -p log 01_clean_data\nrm -f -- \"01_clean_data/HCT116_Inf_3_R1.fq\" \"01_clean_data/HCT116_Inf_3_R2.fq\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"01_clean_data/HCT116_Inf_3_R1.fq\" \"01_clean_data/HCT116_Inf_3_R2.fq\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nfastp -w 8 -i \"00_raw_data/HCT116_Inf_3_R1.fq\" -I \"00_raw_data/HCT116_Inf_3_R2.fq\" -o \"01_clean_data/HCT116_Inf_3_R1.fq\" -O \"01_clean_data/HCT116_Inf_3_R2.fq\" \\\n    -j \"log/HCT116_Inf_3.json\" -h \"log/HCT116_Inf_3.html\" > \"log/HCT116_Inf_3_fastp.log\" 2>&1\ntest -s \"01_clean_data/HCT116_Inf_3_R1.fq\"\ntest -s \"01_clean_data/HCT116_Inf_3_R2.fq\"\n'"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n preprocess-f699132c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''01_clean_data'\\''\nset -eu\nmkdir -p log 01_clean_data\nrm -f -- \"01_clean_data/HCT116_Uninf_1_R1.fq\" \"01_clean_data/HCT116_Uninf_1_R2.fq\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"01_clean_data/HCT116_Uninf_1_R1.fq\" \"01_clean_data/HCT116_Uninf_1_R2.fq\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nfastp -w 8 -i \"00_raw_data/HCT116_Uninf_1_R1.fq\" -I \"00_raw_data/HCT116_Uninf_1_R2.fq\" -o \"01_clean_data/HCT116_Uninf_1_R1.fq\" -O \"01_clean_data/HCT116_Uninf_1_R2.fq\" \\\n    -j \"log/HCT116_Uninf_1.json\" -h \"log/HCT116_Uninf_1.html\" > \"log/HCT116_Uninf_1_fastp.log\" 2>&1\ntest -s \"01_clean_data/HCT116_Uninf_1_R1.fq\"\ntest -s \"01_clean_data/HCT116_Uninf_1_R2.fq\"\n'"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n preprocess-f699132c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''01_clean_data'\\''\nset -eu\nmkdir -p log 01_clean_data\nrm -f -- \"01_clean_data/HCT116_Uninf_2_R1.fq\" \"01_clean_data/HCT116_Uninf_2_R2.fq\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"01_clean_data/HCT116_Uninf_2_R1.fq\" \"01_clean_data/HCT116_Uninf_2_R2.fq\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nfastp -w 8 -i \"00_raw_data/HCT116_Uninf_2_R1.fq\" -I \"00_raw_data/HCT116_Uninf_2_R2.fq\" -o \"01_clean_data/HCT116_Uninf_2_R1.fq\" -O \"01_clean_data/HCT116_Uninf_2_R2.fq\" \\\n    -j \"log/HCT116_Uninf_2.json\" -h \"log/HCT116_Uninf_2.html\" > \"log/HCT116_Uninf_2_fastp.log\" 2>&1\ntest -s \"01_clean_data/HCT116_Uninf_2_R1.fq\"\ntest -s \"01_clean_data/HCT116_Uninf_2_R2.fq\"\n'"
+          ],
+          [
+            "data_clean_pair_cohort_HCT116_Uninf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n preprocess-f699132c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''01_clean_data'\\''\nset -eu\nmkdir -p log 01_clean_data\nrm -f -- \"01_clean_data/HCT116_Uninf_3_R1.fq\" \"01_clean_data/HCT116_Uninf_3_R2.fq\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"01_clean_data/HCT116_Uninf_3_R1.fq\" \"01_clean_data/HCT116_Uninf_3_R2.fq\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nfastp -w 8 -i \"00_raw_data/HCT116_Uninf_3_R1.fq\" -I \"00_raw_data/HCT116_Uninf_3_R2.fq\" -o \"01_clean_data/HCT116_Uninf_3_R1.fq\" -O \"01_clean_data/HCT116_Uninf_3_R2.fq\" \\\n    -j \"log/HCT116_Uninf_3.json\" -h \"log/HCT116_Uninf_3.html\" > \"log/HCT116_Uninf_3_fastp.log\" 2>&1\ntest -s \"01_clean_data/HCT116_Uninf_3_R1.fq\"\ntest -s \"01_clean_data/HCT116_Uninf_3_R2.fq\"\n'"
+          ],
+          [
+            "data_clean_single",
+            "set -eu\nmkdir -p log 01_clean_data\nrm -f -- \"{output[0]}\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"{output[0]}\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nfastp -w {threads} -i \"{input[0]}\" -o \"{output[0]}\" \\\n    -j \"log/{sample}.json\" -h \"log/{sample}.html\" > \"log/{sample}_fastp.log\" 2>&1\ntest -s \"{output[0]}\"\n (declared template — no execution record)"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Inf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nmkdir -p log 02_read_align benchmark/STAR\nrm -f -- \"02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Inf_1_ReadsPerGene.out.tab\" \"log/HCT116_Inf_1_Log.final.out\"\nrm -rf -- \"02_read_align/HCT116_Inf_1__STARtmp\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Inf_1_ReadsPerGene.out.tab\" \"log/HCT116_Inf_1_Log.final.out\" || :\n        rm -rf -- \"02_read_align/HCT116_Inf_1__STARtmp\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nSTAR --genomeDir \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/star_index\" --runThreadN 20 --readFilesIn \"01_clean_data/HCT116_Inf_1_R1.fq\" \"01_clean_data/HCT116_Inf_1_R2.fq\" --outFileNamePrefix \"02_read_align/HCT116_Inf_1_\" --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 10 --limitBAMsortRAM $((10000 * 1000000)) --quantMode GeneCounts --sjdbGTFfile \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/genes.gtf\" --outTmpKeep None\nmv \"02_read_align/HCT116_Inf_1_Log.final.out\" \"log/HCT116_Inf_1_Log.final.out\"\ntest -s \"02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Inf_1_ReadsPerGene.out.tab\"\ntest -s \"log/HCT116_Inf_1_Log.final.out\"\n'"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Inf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nmkdir -p log 02_read_align benchmark/STAR\nrm -f -- \"02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Inf_2_ReadsPerGene.out.tab\" \"log/HCT116_Inf_2_Log.final.out\"\nrm -rf -- \"02_read_align/HCT116_Inf_2__STARtmp\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Inf_2_ReadsPerGene.out.tab\" \"log/HCT116_Inf_2_Log.final.out\" || :\n        rm -rf -- \"02_read_align/HCT116_Inf_2__STARtmp\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nSTAR --genomeDir \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/star_index\" --runThreadN 20 --readFilesIn \"01_clean_data/HCT116_Inf_2_R1.fq\" \"01_clean_data/HCT116_Inf_2_R2.fq\" --outFileNamePrefix \"02_read_align/HCT116_Inf_2_\" --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 10 --limitBAMsortRAM $((10000 * 1000000)) --quantMode GeneCounts --sjdbGTFfile \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/genes.gtf\" --outTmpKeep None\nmv \"02_read_align/HCT116_Inf_2_Log.final.out\" \"log/HCT116_Inf_2_Log.final.out\"\ntest -s \"02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Inf_2_ReadsPerGene.out.tab\"\ntest -s \"log/HCT116_Inf_2_Log.final.out\"\n'"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Inf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nmkdir -p log 02_read_align benchmark/STAR\nrm -f -- \"02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Inf_3_ReadsPerGene.out.tab\" \"log/HCT116_Inf_3_Log.final.out\"\nrm -rf -- \"02_read_align/HCT116_Inf_3__STARtmp\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Inf_3_ReadsPerGene.out.tab\" \"log/HCT116_Inf_3_Log.final.out\" || :\n        rm -rf -- \"02_read_align/HCT116_Inf_3__STARtmp\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nSTAR --genomeDir \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/star_index\" --runThreadN 20 --readFilesIn \"01_clean_data/HCT116_Inf_3_R1.fq\" \"01_clean_data/HCT116_Inf_3_R2.fq\" --outFileNamePrefix \"02_read_align/HCT116_Inf_3_\" --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 10 --limitBAMsortRAM $((10000 * 1000000)) --quantMode GeneCounts --sjdbGTFfile \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/genes.gtf\" --outTmpKeep None\nmv \"02_read_align/HCT116_Inf_3_Log.final.out\" \"log/HCT116_Inf_3_Log.final.out\"\ntest -s \"02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Inf_3_ReadsPerGene.out.tab\"\ntest -s \"log/HCT116_Inf_3_Log.final.out\"\n'"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Uninf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nmkdir -p log 02_read_align benchmark/STAR\nrm -f -- \"02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Uninf_1_ReadsPerGene.out.tab\" \"log/HCT116_Uninf_1_Log.final.out\"\nrm -rf -- \"02_read_align/HCT116_Uninf_1__STARtmp\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Uninf_1_ReadsPerGene.out.tab\" \"log/HCT116_Uninf_1_Log.final.out\" || :\n        rm -rf -- \"02_read_align/HCT116_Uninf_1__STARtmp\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nSTAR --genomeDir \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/star_index\" --runThreadN 20 --readFilesIn \"01_clean_data/HCT116_Uninf_1_R1.fq\" \"01_clean_data/HCT116_Uninf_1_R2.fq\" --outFileNamePrefix \"02_read_align/HCT116_Uninf_1_\" --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 10 --limitBAMsortRAM $((10000 * 1000000)) --quantMode GeneCounts --sjdbGTFfile \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/genes.gtf\" --outTmpKeep None\nmv \"02_read_align/HCT116_Uninf_1_Log.final.out\" \"log/HCT116_Uninf_1_Log.final.out\"\ntest -s \"02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Uninf_1_ReadsPerGene.out.tab\"\ntest -s \"log/HCT116_Uninf_1_Log.final.out\"\n'"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Uninf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nmkdir -p log 02_read_align benchmark/STAR\nrm -f -- \"02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Uninf_2_ReadsPerGene.out.tab\" \"log/HCT116_Uninf_2_Log.final.out\"\nrm -rf -- \"02_read_align/HCT116_Uninf_2__STARtmp\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Uninf_2_ReadsPerGene.out.tab\" \"log/HCT116_Uninf_2_Log.final.out\" || :\n        rm -rf -- \"02_read_align/HCT116_Uninf_2__STARtmp\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nSTAR --genomeDir \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/star_index\" --runThreadN 20 --readFilesIn \"01_clean_data/HCT116_Uninf_2_R1.fq\" \"01_clean_data/HCT116_Uninf_2_R2.fq\" --outFileNamePrefix \"02_read_align/HCT116_Uninf_2_\" --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 10 --limitBAMsortRAM $((10000 * 1000000)) --quantMode GeneCounts --sjdbGTFfile \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/genes.gtf\" --outTmpKeep None\nmv \"02_read_align/HCT116_Uninf_2_Log.final.out\" \"log/HCT116_Uninf_2_Log.final.out\"\ntest -s \"02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Uninf_2_ReadsPerGene.out.tab\"\ntest -s \"log/HCT116_Uninf_2_Log.final.out\"\n'"
+          ],
+          [
+            "align_and_count_cohort_HCT116_Uninf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nmkdir -p log 02_read_align benchmark/STAR\nrm -f -- \"02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Uninf_3_ReadsPerGene.out.tab\" \"log/HCT116_Uninf_3_Log.final.out\"\nrm -rf -- \"02_read_align/HCT116_Uninf_3__STARtmp\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam\" \"02_read_align/HCT116_Uninf_3_ReadsPerGene.out.tab\" \"log/HCT116_Uninf_3_Log.final.out\" || :\n        rm -rf -- \"02_read_align/HCT116_Uninf_3__STARtmp\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nSTAR --genomeDir \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/star_index\" --runThreadN 20 --readFilesIn \"01_clean_data/HCT116_Uninf_3_R1.fq\" \"01_clean_data/HCT116_Uninf_3_R2.fq\" --outFileNamePrefix \"02_read_align/HCT116_Uninf_3_\" --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 10 --limitBAMsortRAM $((10000 * 1000000)) --quantMode GeneCounts --sjdbGTFfile \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/genes.gtf\" --outTmpKeep None\nmv \"02_read_align/HCT116_Uninf_3_Log.final.out\" \"log/HCT116_Uninf_3_Log.final.out\"\ntest -s \"02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Uninf_3_ReadsPerGene.out.tab\"\ntest -s \"log/HCT116_Uninf_3_Log.final.out\"\n'"
+          ],
+          [
+            "align_and_count_single",
+            "set -eu\nmkdir -p log 02_read_align benchmark/STAR\nrm -f -- \"{output[0]}\" \"{output[1]}\" \"log/{sample}_Log.final.out\"\nrm -rf -- \"02_read_align/{sample}__STARtmp\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"{output[0]}\" \"{output[1]}\" \"log/{sample}_Log.final.out\" || :\n        rm -rf -- \"02_read_align/{sample}__STARtmp\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nSTAR --genomeDir \"{config.index}\" --runThreadN {threads} --readFilesIn \"{input[0]}\" --outFileNamePrefix \"02_read_align/{sample}_\" --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 10 --limitBAMsortRAM $(({params.mem_mb} * 1000000)) --quantMode GeneCounts --sjdbGTFfile \"{config.GTF}\" --outTmpKeep None\nmv \"02_read_align/{sample}_Log.final.out\" \"log/{sample}_Log.final.out\"\ntest -s \"{output[0]}\"\ntest -s \"{output[1]}\"\ntest -s \"log/{sample}_Log.final.out\"\n (declared template — no execution record)"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Inf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nrm -f -- \"02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam.bai\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam.bai\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nsamtools index -@ 4 \"02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam.bai\"\n'"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Inf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nrm -f -- \"02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam.bai\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam.bai\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nsamtools index -@ 4 \"02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam.bai\"\n'"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Inf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nrm -f -- \"02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam.bai\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam.bai\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nsamtools index -@ 4 \"02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam.bai\"\n'"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Uninf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nrm -f -- \"02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam.bai\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam.bai\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nsamtools index -@ 4 \"02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam.bai\"\n'"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Uninf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nrm -f -- \"02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam.bai\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam.bai\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nsamtools index -@ 4 \"02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam.bai\"\n'"
+          ],
+          [
+            "build_bam_index_cohort_HCT116_Uninf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''02_read_align'\\''\nset -eu\nrm -f -- \"02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam.bai\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam.bai\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nsamtools index -@ 4 \"02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam\"\ntest -s \"02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam.bai\"\n'"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Inf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''04_bigwig'\\''\nset -eu\nmkdir -p 04_bigwig\nrm -f -- \"04_bigwig/HCT116_Inf_1.bw\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"04_bigwig/HCT116_Inf_1.bw\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nbamCoverage -p 10 --binSize 50 --effectiveGenomeSize 2913022398 --normalizeUsing BPM -b \"02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam\" -o \"04_bigwig/HCT116_Inf_1.bw\"\ntest -s \"04_bigwig/HCT116_Inf_1.bw\"\n'"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Inf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''04_bigwig'\\''\nset -eu\nmkdir -p 04_bigwig\nrm -f -- \"04_bigwig/HCT116_Inf_2.bw\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"04_bigwig/HCT116_Inf_2.bw\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nbamCoverage -p 10 --binSize 50 --effectiveGenomeSize 2913022398 --normalizeUsing BPM -b \"02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam\" -o \"04_bigwig/HCT116_Inf_2.bw\"\ntest -s \"04_bigwig/HCT116_Inf_2.bw\"\n'"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Inf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''04_bigwig'\\''\nset -eu\nmkdir -p 04_bigwig\nrm -f -- \"04_bigwig/HCT116_Inf_3.bw\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"04_bigwig/HCT116_Inf_3.bw\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nbamCoverage -p 10 --binSize 50 --effectiveGenomeSize 2913022398 --normalizeUsing BPM -b \"02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam\" -o \"04_bigwig/HCT116_Inf_3.bw\"\ntest -s \"04_bigwig/HCT116_Inf_3.bw\"\n'"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Uninf_1",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''04_bigwig'\\''\nset -eu\nmkdir -p 04_bigwig\nrm -f -- \"04_bigwig/HCT116_Uninf_1.bw\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"04_bigwig/HCT116_Uninf_1.bw\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nbamCoverage -p 10 --binSize 50 --effectiveGenomeSize 2913022398 --normalizeUsing BPM -b \"02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam\" -o \"04_bigwig/HCT116_Uninf_1.bw\"\ntest -s \"04_bigwig/HCT116_Uninf_1.bw\"\n'"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Uninf_2",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''04_bigwig'\\''\nset -eu\nmkdir -p 04_bigwig\nrm -f -- \"04_bigwig/HCT116_Uninf_2.bw\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"04_bigwig/HCT116_Uninf_2.bw\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nbamCoverage -p 10 --binSize 50 --effectiveGenomeSize 2913022398 --normalizeUsing BPM -b \"02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam\" -o \"04_bigwig/HCT116_Uninf_2.bw\"\ntest -s \"04_bigwig/HCT116_Uninf_2.bw\"\n'"
+          ],
+          [
+            "bamtobw_cohort_HCT116_Uninf_3",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n align-66666bfc bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''04_bigwig'\\''\nset -eu\nmkdir -p 04_bigwig\nrm -f -- \"04_bigwig/HCT116_Uninf_3.bw\"\non_exit() {\n    rc=$?\n    if [ \"$rc\" -ne 0 ]; then\n        rm -f -- \"04_bigwig/HCT116_Uninf_3.bw\" || :\n    fi\n    exit \"$rc\"\n}\ntrap on_exit EXIT\nbamCoverage -p 10 --binSize 50 --effectiveGenomeSize 2913022398 --normalizeUsing BPM -b \"02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam\" -o \"04_bigwig/HCT116_Uninf_3.bw\"\ntest -s \"04_bigwig/HCT116_Uninf_3.bw\"\n'"
+          ],
+          [
+            "combine_count",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n count-d7523a62 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''03_merged_counts'\\''\nset -eu\npython scripts/combine_count.py --counts-dir 02_read_align --samples-list \"HCT116_Uninf_1,HCT116_Uninf_2,HCT116_Uninf_3,HCT116_Inf_1,HCT116_Inf_2,HCT116_Inf_3\" --metadata \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" --output \"03_merged_counts/HCT116_tiny.tsv\"\n'"
+          ],
+          [
+            "DGE_analysis",
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline' && conda run --no-capture-output -n deseq2-2bbc05c8 bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''05_DGE_analysis'\\''\nset -eu\nrm -f -- \"05_DGE_analysis/HCT116_tiny.Rds\"\nif ! Rscript scripts/DESeq2_diff.R \"03_merged_counts/HCT116_tiny.tsv\" \"/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt\" \"05_DGE_analysis/HCT116_tiny.Rds\"; then\n    rm -f -- \"05_DGE_analysis/HCT116_tiny.Rds\" || :\n    exit 1\nfi\nif [ -d 02_read_align ]; then\n    rm -rf -- 02_read_align\nfi\nif [ \"false\" = \"true\" ]; then\n    python scripts/send_mail.py \\\n        --subject \"snakemake run successful\" \\\n        --content \"snakemake run successful\nFollowing jobs fininished:\n HCT116_tiny.Rds\" \\\n        --sender \"\" \\\n        --to \"\" \\\n        --password-file \"\"\nfi\n'"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "File Manifest",
+      "id": "file-manifest",
+      "content": {
+        "type": "Text",
+        "text": "Files recorded in the checkpoint when each rule completed (input manifests + output checksums). Inputs are listed with snapshot size/mtime; outputs with their recorded sha256 and current on-disk size/mtime. Outputs marked \"cleaned by design\" are transform chunk intermediates the engine deleted at the end of a successful run. No output checksums recorded — run with --provenance to record sha256 for outputs."
+      },
+      "subsections": [
+        {
+          "title": "Input Files",
+          "id": "input-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Rule",
+              "Path",
+              "Size",
+              "Modified"
+            ],
+            "rows": [
+              [
+                "DGE_analysis",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "DGE_analysis",
+                "03_merged_counts/HCT116_tiny.tsv",
+                "14.5 KiB",
+                "2026-12-23T02:47:48Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Inf_1",
+                "01_clean_data/HCT116_Inf_1_R1.fq",
+                "26.1 MiB",
+                "2026-12-23T02:35:52Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Inf_1",
+                "01_clean_data/HCT116_Inf_1_R2.fq",
+                "26.1 MiB",
+                "2026-12-23T02:35:52Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Inf_2",
+                "01_clean_data/HCT116_Inf_2_R1.fq",
+                "26.5 MiB",
+                "2026-12-23T02:35:52Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Inf_2",
+                "01_clean_data/HCT116_Inf_2_R2.fq",
+                "26.5 MiB",
+                "2026-12-23T02:35:52Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Inf_3",
+                "01_clean_data/HCT116_Inf_3_R1.fq",
+                "28.4 MiB",
+                "2026-12-23T02:35:52Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Inf_3",
+                "01_clean_data/HCT116_Inf_3_R2.fq",
+                "28.4 MiB",
+                "2026-12-23T02:35:52Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Uninf_1",
+                "01_clean_data/HCT116_Uninf_1_R1.fq",
+                "19.2 MiB",
+                "2026-12-23T02:35:51Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Uninf_1",
+                "01_clean_data/HCT116_Uninf_1_R2.fq",
+                "19.2 MiB",
+                "2026-12-23T02:35:51Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Uninf_2",
+                "01_clean_data/HCT116_Uninf_2_R1.fq",
+                "20.1 MiB",
+                "2026-12-23T02:35:51Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Uninf_2",
+                "01_clean_data/HCT116_Uninf_2_R2.fq",
+                "20.1 MiB",
+                "2026-12-23T02:35:52Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Uninf_3",
+                "01_clean_data/HCT116_Uninf_3_R1.fq",
+                "34.6 MiB",
+                "2026-12-23T02:35:52Z"
+              ],
+              [
+                "align_and_count_cohort_HCT116_Uninf_3",
+                "01_clean_data/HCT116_Uninf_3_R2.fq",
+                "34.6 MiB",
+                "2026-12-23T02:35:52Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Inf_1",
+                "02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam",
+                "487.7 KiB",
+                "2026-12-23T02:41:52Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Inf_1",
+                "02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam.bai",
+                "23.3 KiB",
+                "2026-12-23T02:42:03Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Inf_2",
+                "02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam",
+                "240.6 KiB",
+                "2026-12-23T02:42:07Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Inf_2",
+                "02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam.bai",
+                "23.4 KiB",
+                "2026-12-23T02:42:16Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Inf_3",
+                "02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam",
+                "221.0 KiB",
+                "2026-12-23T02:42:06Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Inf_3",
+                "02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam.bai",
+                "24.9 KiB",
+                "2026-12-23T02:42:16Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Uninf_1",
+                "02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam",
+                "447.8 KiB",
+                "2026-12-23T02:40:28Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Uninf_1",
+                "02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam.bai",
+                "26.0 KiB",
+                "2026-12-23T02:41:55Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Uninf_2",
+                "02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam",
+                "337.4 KiB",
+                "2026-12-23T02:45:22Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Uninf_2",
+                "02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam.bai",
+                "22.8 KiB",
+                "2026-12-23T02:45:32Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Uninf_3",
+                "02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam",
+                "606.3 KiB",
+                "2026-12-23T02:47:36Z"
+              ],
+              [
+                "bamtobw_cohort_HCT116_Uninf_3",
+                "02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam.bai",
+                "26.4 KiB",
+                "2026-12-23T02:47:48Z"
+              ],
+              [
+                "build_bam_index_cohort_HCT116_Inf_1",
+                "02_read_align/HCT116_Inf_1_Aligned.sortedByCoord.out.bam",
+                "487.7 KiB",
+                "2026-12-23T02:41:52Z"
+              ],
+              [
+                "build_bam_index_cohort_HCT116_Inf_2",
+                "02_read_align/HCT116_Inf_2_Aligned.sortedByCoord.out.bam",
+                "240.6 KiB",
+                "2026-12-23T02:42:07Z"
+              ],
+              [
+                "build_bam_index_cohort_HCT116_Inf_3",
+                "02_read_align/HCT116_Inf_3_Aligned.sortedByCoord.out.bam",
+                "221.0 KiB",
+                "2026-12-23T02:42:06Z"
+              ],
+              [
+                "build_bam_index_cohort_HCT116_Uninf_1",
+                "02_read_align/HCT116_Uninf_1_Aligned.sortedByCoord.out.bam",
+                "447.8 KiB",
+                "2026-12-23T02:40:28Z"
+              ],
+              [
+                "build_bam_index_cohort_HCT116_Uninf_2",
+                "02_read_align/HCT116_Uninf_2_Aligned.sortedByCoord.out.bam",
+                "337.4 KiB",
+                "2026-12-23T02:45:22Z"
+              ],
+              [
+                "build_bam_index_cohort_HCT116_Uninf_3",
+                "02_read_align/HCT116_Uninf_3_Aligned.sortedByCoord.out.bam",
+                "606.3 KiB",
+                "2026-12-23T02:47:36Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Inf_1",
+                "00_raw_data/HCT116_Inf_1_R1.fq",
+                "26.7 MiB",
+                "2026-12-23T02:35:36Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Inf_1",
+                "00_raw_data/HCT116_Inf_1_R2.fq",
+                "26.7 MiB",
+                "2026-12-23T02:35:36Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Inf_2",
+                "00_raw_data/HCT116_Inf_2_R1.fq",
+                "27.2 MiB",
+                "2026-12-23T02:35:36Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Inf_2",
+                "00_raw_data/HCT116_Inf_2_R2.fq",
+                "27.2 MiB",
+                "2026-12-23T02:35:36Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Inf_3",
+                "00_raw_data/HCT116_Inf_3_R1.fq",
+                "29.1 MiB",
+                "2026-12-23T02:35:36Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Inf_3",
+                "00_raw_data/HCT116_Inf_3_R2.fq",
+                "29.1 MiB",
+                "2026-12-23T02:35:36Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Uninf_1",
+                "00_raw_data/HCT116_Uninf_1_R1.fq",
+                "19.9 MiB",
+                "2026-12-23T02:35:35Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Uninf_1",
+                "00_raw_data/HCT116_Uninf_1_R2.fq",
+                "19.9 MiB",
+                "2026-12-23T02:35:35Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Uninf_2",
+                "00_raw_data/HCT116_Uninf_2_R1.fq",
+                "20.9 MiB",
+                "2026-12-23T02:35:35Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Uninf_2",
+                "00_raw_data/HCT116_Uninf_2_R2.fq",
+                "20.9 MiB",
+                "2026-12-23T02:35:35Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Uninf_3",
+                "00_raw_data/HCT116_Uninf_3_R1.fq",
+                "35.6 MiB",
+                "2026-12-23T02:35:36Z"
+              ],
+              [
+                "data_clean_pair_cohort_HCT116_Uninf_3",
+                "00_raw_data/HCT116_Uninf_3_R2.fq",
+                "35.6 MiB",
+                "2026-12-23T02:35:36Z"
+              ],
+              [
+                "get_sra",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R1_data_cohort_HCT116_Inf_1",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R1_data_cohort_HCT116_Inf_2",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R1_data_cohort_HCT116_Inf_3",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R1_data_cohort_HCT116_Uninf_1",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R1_data_cohort_HCT116_Uninf_2",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R1_data_cohort_HCT116_Uninf_3",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R2_data_cohort_HCT116_Inf_1",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R2_data_cohort_HCT116_Inf_2",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R2_data_cohort_HCT116_Inf_3",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R2_data_cohort_HCT116_Uninf_1",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R2_data_cohort_HCT116_Uninf_2",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "merge_R2_data_cohort_HCT116_Uninf_3",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "sra_dump_cohort_HCT116_Inf_1",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "sra_dump_cohort_HCT116_Inf_2",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "sra_dump_cohort_HCT116_Inf_3",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "sra_dump_cohort_HCT116_Uninf_1",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "sra_dump_cohort_HCT116_Uninf_2",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ],
+              [
+                "sra_dump_cohort_HCT116_Uninf_3",
+                "/hpc/home/wangsx/oxo-bench/refdata/auto-sra/metadata/HCT116_tiny.txt",
+                "690 B",
+                "2026-12-16T16:58:20Z"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "Output Files",
+          "id": "output-files",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Path",
+              "SHA-256",
+              "Size",
+              "Modified"
+            ],
+            "rows": []
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Environment",
+      "id": "environment",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.38.0"
+          ],
+          [
+            "Platform",
+            "linux x86_64"
+          ],
+          [
+            "Declared Rule Environments",
+            "conda (13 rules)"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Metrics",
+      "id": "metrics",
+      "content": {
+        "type": "Text",
+        "text": "QC metrics parsed from tool output files in the working directory."
+      },
+      "subsections": [
+        {
+          "title": "star — HCT116_Inf_1",
+          "id": "metrics-star-HCT116-Inf-1",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0.56",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "6.54",
+                "❌ Fail"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — HCT116_Inf_2",
+          "id": "metrics-star-HCT116-Inf-2",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0.79",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "1.38",
+                "❌ Fail"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — HCT116_Inf_3",
+          "id": "metrics-star-HCT116-Inf-3",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0.66",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "1.01",
+                "❌ Fail"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — HCT116_Uninf_1",
+          "id": "metrics-star-HCT116-Uninf-1",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "1.10",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "7.37",
+                "❌ Fail"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — HCT116_Uninf_2",
+          "id": "metrics-star-HCT116-Uninf-2",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0.68",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "5.33",
+                "❌ Fail"
+              ]
+            ]
+          },
+          "subsections": []
+        },
+        {
+          "title": "star — HCT116_Uninf_3",
+          "id": "metrics-star-HCT116-Uninf-3",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Metric",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                "multimapping_pct",
+                "0.97",
+                "—"
+              ],
+              [
+                "uniquely_mapped_pct",
+                "5.26",
+                "❌ Fail"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Sample Matrix",
+      "id": "sample-matrix",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Rule",
+          "GSM4156339",
+          "GSM4156340",
+          "GSM4156341",
+          "GSM4156351",
+          "GSM4156352",
+          "GSM4156353"
+        ],
+        "rows": [
+          [
+            "DGE_analysis",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "align_and_count",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "align_and_count_single",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "bamtobw",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "build_bam_index",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "combine_count",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "data_clean_pair",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "data_clean_single",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "get_sra",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "merge_R1_data",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "merge_R2_data",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "merge_data",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "sra_dump",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Provenance",
+      "id": "provenance",
+      "content": {
+        "type": "KeyValue",
+        "pairs": [
+          [
+            "oxo-flow Version",
+            "0.38.0"
+          ],
+          [
+            "Workflow File",
+            "main.oxoflow"
+          ],
+          [
+            "Workflow Checksum",
+            "sha256:ba361a499206706edfea027c547c9da150e38104da16962b44c3c654b65c115a"
+          ],
+          [
+            "Checkpoint",
+            "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline/.oxo-flow/checkpoint.json"
+          ],
+          [
+            "Workflow git HEAD",
+            "da5ad26d9328ec605b1aba53873857723a092e75"
+          ],
+          [
+            "Env lock DGE_analysis",
+            "conda|sha256:473b0a61bf89da334f853dc1b98788ffd350370be14d324a1c7ec79607c0d148"
+          ],
+          [
+            "Env lock align_and_count_cohort_HCT116_Inf_1",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock align_and_count_cohort_HCT116_Inf_2",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock align_and_count_cohort_HCT116_Inf_3",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock align_and_count_cohort_HCT116_Uninf_1",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock align_and_count_cohort_HCT116_Uninf_2",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock align_and_count_cohort_HCT116_Uninf_3",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock bamtobw_cohort_HCT116_Inf_1",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock bamtobw_cohort_HCT116_Inf_2",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock bamtobw_cohort_HCT116_Inf_3",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock bamtobw_cohort_HCT116_Uninf_1",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock bamtobw_cohort_HCT116_Uninf_2",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock bamtobw_cohort_HCT116_Uninf_3",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock build_bam_index_cohort_HCT116_Inf_1",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock build_bam_index_cohort_HCT116_Inf_2",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock build_bam_index_cohort_HCT116_Inf_3",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock build_bam_index_cohort_HCT116_Uninf_1",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock build_bam_index_cohort_HCT116_Uninf_2",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock build_bam_index_cohort_HCT116_Uninf_3",
+            "conda|sha256:6a5c42e225ce9b418117915eeb0fd9286ea5b1ef122eafc718d8f52cb61ff5a0"
+          ],
+          [
+            "Env lock combine_count",
+            "conda|sha256:b0c611e9aafc6201ebc78ad44bd594b6230e12a09412bbbcf8fb3d7a3860eac8"
+          ],
+          [
+            "Env lock data_clean_pair_cohort_HCT116_Inf_1",
+            "conda|sha256:f5db71e08d7bc1a6a39d74d6daac3b987caaa0b8982a2417ee62f7bf97b6ce2c"
+          ],
+          [
+            "Env lock data_clean_pair_cohort_HCT116_Inf_2",
+            "conda|sha256:f5db71e08d7bc1a6a39d74d6daac3b987caaa0b8982a2417ee62f7bf97b6ce2c"
+          ],
+          [
+            "Env lock data_clean_pair_cohort_HCT116_Inf_3",
+            "conda|sha256:f5db71e08d7bc1a6a39d74d6daac3b987caaa0b8982a2417ee62f7bf97b6ce2c"
+          ],
+          [
+            "Env lock data_clean_pair_cohort_HCT116_Uninf_1",
+            "conda|sha256:f5db71e08d7bc1a6a39d74d6daac3b987caaa0b8982a2417ee62f7bf97b6ce2c"
+          ],
+          [
+            "Env lock data_clean_pair_cohort_HCT116_Uninf_2",
+            "conda|sha256:f5db71e08d7bc1a6a39d74d6daac3b987caaa0b8982a2417ee62f7bf97b6ce2c"
+          ],
+          [
+            "Env lock data_clean_pair_cohort_HCT116_Uninf_3",
+            "conda|sha256:f5db71e08d7bc1a6a39d74d6daac3b987caaa0b8982a2417ee62f7bf97b6ce2c"
+          ],
+          [
+            "Env lock get_sra",
+            "conda|sha256:b0c611e9aafc6201ebc78ad44bd594b6230e12a09412bbbcf8fb3d7a3860eac8"
+          ],
+          [
+            "Env lock merge_R1_data_cohort_HCT116_Inf_1",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R1_data_cohort_HCT116_Inf_2",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R1_data_cohort_HCT116_Inf_3",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R1_data_cohort_HCT116_Uninf_1",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R1_data_cohort_HCT116_Uninf_2",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R1_data_cohort_HCT116_Uninf_3",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R2_data_cohort_HCT116_Inf_1",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R2_data_cohort_HCT116_Inf_2",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R2_data_cohort_HCT116_Inf_3",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R2_data_cohort_HCT116_Uninf_1",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R2_data_cohort_HCT116_Uninf_2",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock merge_R2_data_cohort_HCT116_Uninf_3",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock sra_dump_cohort_HCT116_Inf_1",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock sra_dump_cohort_HCT116_Inf_2",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock sra_dump_cohort_HCT116_Inf_3",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock sra_dump_cohort_HCT116_Uninf_1",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock sra_dump_cohort_HCT116_Uninf_2",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Env lock sra_dump_cohort_HCT116_Uninf_3",
+            "conda|sha256:5a3db19ca75fcd58430b73612e9e17e9fdfa178b735ca8680c650e7a06a6c27f"
+          ],
+          [
+            "Selected backend DGE_analysis",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend align_and_count_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend bamtobw_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend build_bam_index_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend combine_count",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend data_clean_pair_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend get_sra",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R1_data_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend merge_R2_data_cohort_HCT116_Uninf_3",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Inf_1",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Inf_2",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Inf_3",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Uninf_1",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Uninf_2",
+            "conda"
+          ],
+          [
+            "Selected backend sra_dump_cohort_HCT116_Uninf_3",
+            "conda"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Task Summary",
+      "id": "task-summary",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Type",
+          "Inputs",
+          "Outputs",
+          "Environment",
+          "Resources"
+        ],
+        "rows": [
+          [
+            "get_sra",
+            "script",
+            "1",
+            "0",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "sra_dump",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "merge_R1_data",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "merge_R2_data",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "merge_data",
+            "script",
+            "1",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "data_clean_pair",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "data_clean_single",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=8 m=-"
+          ],
+          [
+            "align_and_count",
+            "shell",
+            "2",
+            "2",
+            "conda",
+            "t=20 m=10G"
+          ],
+          [
+            "align_and_count_single",
+            "shell",
+            "1",
+            "2",
+            "conda",
+            "t=20 m=10G"
+          ],
+          [
+            "build_bam_index",
+            "shell",
+            "1",
+            "1",
+            "conda",
+            "t=4 m=-"
+          ],
+          [
+            "bamtobw",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=10 m=-"
+          ],
+          [
+            "combine_count",
+            "shell",
+            "0",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ],
+          [
+            "DGE_analysis",
+            "shell",
+            "2",
+            "1",
+            "conda",
+            "t=1 m=-"
+          ]
+        ]
+      },
+      "subsections": []
+    },
+    {
+      "title": "Software Versions",
+      "id": "software-versions",
+      "content": {
+        "type": "Table",
+        "headers": [
+          "Task",
+          "Key",
+          "Environment",
+          "Declared Software",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "get_sra",
+            "oxo-flow-auto-sra-rnaseq-pipeline:get_sra",
+            "conda",
+            "conda_file=envs/count.yaml, conda_file_sha256=sha256:d7523a624b25c942f134c7e0341a85115e6f044fa6f4e4958f6eb3b03b73f572, conda_env=count",
+            "-"
+          ],
+          [
+            "sra_dump",
+            "oxo-flow-auto-sra-rnaseq-pipeline:sra_dump",
+            "conda",
+            "conda_file=envs/download.yaml, conda_file_sha256=sha256:f3b1667498370821e1fdf4571b5bc1e9166e7ff4ee97fb24c32800083b76a21e, conda_env=download",
+            "-"
+          ],
+          [
+            "merge_R1_data",
+            "oxo-flow-auto-sra-rnaseq-pipeline:merge_R1_data",
+            "conda",
+            "conda_file=envs/download.yaml, conda_file_sha256=sha256:f3b1667498370821e1fdf4571b5bc1e9166e7ff4ee97fb24c32800083b76a21e, conda_env=download",
+            "-"
+          ],
+          [
+            "merge_R2_data",
+            "oxo-flow-auto-sra-rnaseq-pipeline:merge_R2_data",
+            "conda",
+            "conda_file=envs/download.yaml, conda_file_sha256=sha256:f3b1667498370821e1fdf4571b5bc1e9166e7ff4ee97fb24c32800083b76a21e, conda_env=download",
+            "-"
+          ],
+          [
+            "merge_data",
+            "oxo-flow-auto-sra-rnaseq-pipeline:merge_data",
+            "conda",
+            "conda_file=envs/download.yaml, conda_file_sha256=sha256:f3b1667498370821e1fdf4571b5bc1e9166e7ff4ee97fb24c32800083b76a21e, conda_env=download",
+            "-"
+          ],
+          [
+            "data_clean_pair",
+            "oxo-flow-auto-sra-rnaseq-pipeline:data_clean_pair",
+            "conda",
+            "conda_file=envs/preprocess.yaml, conda_file_sha256=sha256:f699132c150207dc9fc650c5f6af15d587ce4acb8e9980c298dd1083235b5139, conda_env=preprocess",
+            "-"
+          ],
+          [
+            "data_clean_single",
+            "oxo-flow-auto-sra-rnaseq-pipeline:data_clean_single",
+            "conda",
+            "conda_file=envs/preprocess.yaml, conda_file_sha256=sha256:f699132c150207dc9fc650c5f6af15d587ce4acb8e9980c298dd1083235b5139, conda_env=preprocess",
+            "-"
+          ],
+          [
+            "align_and_count",
+            "oxo-flow-auto-sra-rnaseq-pipeline:align_and_count",
+            "conda",
+            "conda_file=envs/align.yaml, conda_file_sha256=sha256:66666bfcdc6780de276e3d93bcc7ec7023f4a4fc4456ef89b8029466ee86756f, conda_env=align",
+            "-"
+          ],
+          [
+            "align_and_count_single",
+            "oxo-flow-auto-sra-rnaseq-pipeline:align_and_count_single",
+            "conda",
+            "conda_file=envs/align.yaml, conda_file_sha256=sha256:66666bfcdc6780de276e3d93bcc7ec7023f4a4fc4456ef89b8029466ee86756f, conda_env=align",
+            "-"
+          ],
+          [
+            "build_bam_index",
+            "oxo-flow-auto-sra-rnaseq-pipeline:build_bam_index",
+            "conda",
+            "conda_file=envs/align.yaml, conda_file_sha256=sha256:66666bfcdc6780de276e3d93bcc7ec7023f4a4fc4456ef89b8029466ee86756f, conda_env=align",
+            "-"
+          ],
+          [
+            "bamtobw",
+            "oxo-flow-auto-sra-rnaseq-pipeline:bamtobw",
+            "conda",
+            "conda_file=envs/align.yaml, conda_file_sha256=sha256:66666bfcdc6780de276e3d93bcc7ec7023f4a4fc4456ef89b8029466ee86756f, conda_env=align",
+            "-"
+          ],
+          [
+            "combine_count",
+            "oxo-flow-auto-sra-rnaseq-pipeline:combine_count",
+            "conda",
+            "conda_file=envs/count.yaml, conda_file_sha256=sha256:d7523a624b25c942f134c7e0341a85115e6f044fa6f4e4958f6eb3b03b73f572, conda_env=count",
+            "-"
+          ],
+          [
+            "DGE_analysis",
+            "oxo-flow-auto-sra-rnaseq-pipeline:DGE_analysis",
+            "conda",
+            "conda_file=envs/deseq2.yaml, conda_file_sha256=sha256:2bbc05c8e6ef8e55d093dcd3b01f045bc1d0e8dfae1f2cec4d0f515032fe20a5, conda_env=deseq2",
+            "-"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "title": "About This Section",
+          "id": "software-versions-about",
+          "content": {
+            "type": "Text",
+            "text": "Static declaration extracted from the workflow definition (issue #280): docker image:tag, module tool/version, and env-file content hashes. Resolved runtime package versions depend on the execution environment and are not recorded here. The `--versions-yml` flag writes a machine-readable copy for diffing between revisions in CI."
+          },
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "Aggregate Metrics",
+      "id": "aggregate-metrics",
+      "content": {
+        "type": "Text",
+        "text": "Cross-tool sample matrix and custom content from the working directory."
+      },
+      "subsections": [
+        {
+          "title": "Sample Matrix",
+          "id": "aggregate-sample-matrix",
+          "content": {
+            "type": "Table",
+            "headers": [
+              "Sample",
+              "star.uniquely_mapped_pct",
+              "star.multimapping_pct"
+            ],
+            "rows": [
+              [
+                "HCT116_Inf_1",
+                "6.54",
+                "0.56"
+              ],
+              [
+                "HCT116_Inf_2",
+                "1.38",
+                "0.79"
+              ],
+              [
+                "HCT116_Inf_3",
+                "1.01",
+                "0.66"
+              ],
+              [
+                "HCT116_Uninf_1",
+                "7.37",
+                "1.10"
+              ],
+              [
+                "HCT116_Uninf_2",
+                "5.33",
+                "0.68"
+              ],
+              [
+                "HCT116_Uninf_3",
+                "5.26",
+                "0.97"
+              ]
+            ]
+          },
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "metadata": {},
+  "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-auto-sra-rnaseq-pipeline/.oxo-flow/checkpoint.json",
+  "workflow_path": "main.oxoflow",
+  "workflow_git_sha": "da5ad26d9328ec605b1aba53873857723a092e75"
+}
