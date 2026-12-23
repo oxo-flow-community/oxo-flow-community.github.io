@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-atacseq Report",
-  "generated_at": "2026-12-22T19:44:49.943537744Z",
+  "generated_at": "2026-12-23T04:43:01.821316408Z",
   "workflow_name": "oxo-flow-atacseq",
   "workflow_version": "2.1.2",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "141.0s",
+            "value": "192.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,67 +49,67 @@
           [
             "bamtools_filter_cohort_S1",
             "success",
-            "1.0s",
+            "3.0s",
             "0"
           ],
           [
             "bamtools_filter_cohort_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "bedtools_genomecov_S1",
             "success",
-            "1.0s",
+            "3.0s",
             "0"
           ],
           [
             "bedtools_genomecov_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "bwa_mem_cohort_S1",
             "success",
-            "1.0s",
+            "2.0s",
             "0"
           ],
           [
             "bwa_mem_cohort_S2",
             "success",
-            "1.0s",
+            "2.0s",
             "0"
           ],
           [
             "deeptools_plots_S1",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "deeptools_plots_S2",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "fastqc_cohort_S1",
             "success",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
             "fastqc_cohort_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "frip_score_S1",
             "success",
-            "1.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -121,13 +121,13 @@
           [
             "homer_annotatepeaks_S1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "homer_annotatepeaks_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -139,49 +139,49 @@
           [
             "macs2_callpeak_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "multiqc",
             "success",
-            "19.0s",
+            "24.0s",
             "0"
           ],
           [
             "picard_markduplicates_cohort_S1",
             "success",
-            "4.0s",
+            "6.0s",
             "0"
           ],
           [
             "picard_markduplicates_cohort_S2",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "picard_mergesamfiles_cohort_S1",
             "success",
-            "2.0s",
+            "5.0s",
             "0"
           ],
           [
             "picard_mergesamfiles_cohort_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "plotfingerprint_S1",
             "success",
-            "29.0s",
+            "37.0s",
             "0"
           ],
           [
             "plotfingerprint_S2",
             "success",
-            "27.0s",
+            "36.0s",
             "0"
           ],
           [
@@ -193,7 +193,7 @@
           [
             "samtools_sort_stats_cohort_S2",
             "success",
-            "1.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -205,19 +205,19 @@
           [
             "trimgalore_cohort_S2",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "ucsc_bedgraphtobigwig_S1",
             "success",
-            "1.0s",
+            "2.0s",
             "0"
           ],
           [
             "ucsc_bedgraphtobigwig_S2",
             "success",
-            "1.0s",
+            "2.0s",
             "0"
           ]
         ]
@@ -239,177 +239,177 @@
         "rows": [
           [
             "bamtools_filter_cohort_S1",
-            "1.00s",
-            "3MB",
-            "1.0s",
+            "3.00s",
+            "1MB",
+            "2.0s",
             "0"
           ],
           [
             "bamtools_filter_cohort_S2",
-            "2.00s",
-            "3MB",
+            "3.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "bedtools_genomecov_S1",
-            "1.00s",
-            "3MB",
-            "1.0s",
+            "3.00s",
+            "1MB",
+            "2.0s",
             "0"
           ],
           [
             "bedtools_genomecov_S2",
-            "2.00s",
-            "3MB",
-            "1.0s",
+            "3.00s",
+            "1MB",
+            "2.0s",
             "0"
           ],
           [
             "bwa_mem_cohort_S1",
-            "1.00s",
-            "3MB",
+            "2.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "bwa_mem_cohort_S2",
-            "1.00s",
-            "3MB",
+            "2.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "deeptools_plots_S1",
-            "5.00s",
-            "3MB",
-            "9.0s",
+            "7.00s",
+            "1MB",
+            "12.0s",
             "0"
           ],
           [
             "deeptools_plots_S2",
-            "5.00s",
-            "3MB",
-            "9.0s",
+            "7.00s",
+            "1MB",
+            "12.0s",
             "0"
           ],
           [
             "fastqc_cohort_S1",
-            "4.00s",
+            "2.00s",
             "3MB",
             "3.0s",
             "0"
           ],
           [
             "fastqc_cohort_S2",
-            "2.00s",
+            "3.00s",
             "3MB",
             "3.0s",
             "0"
           ],
           [
             "frip_score_S1",
-            "1.00s",
-            "3MB",
-            "1.0s",
+            "3.00s",
+            "1MB",
+            "2.0s",
             "0"
           ],
           [
             "frip_score_S2",
             "2.00s",
-            "3MB",
-            "1.0s",
+            "1MB",
+            "2.0s",
             "0"
           ],
           [
             "homer_annotatepeaks_S1",
-            "2.00s",
-            "3MB",
-            "2.0s",
+            "3.00s",
+            "1MB",
+            "3.0s",
             "0"
           ],
           [
             "homer_annotatepeaks_S2",
-            "2.00s",
-            "3MB",
-            "2.0s",
+            "3.00s",
+            "1MB",
+            "3.0s",
             "0"
           ],
           [
             "macs2_callpeak_S1",
+            "3.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "macs2_callpeak_S2",
+            "3.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "multiqc",
+            "24.00s",
+            "1MB",
+            "19.0s",
+            "0"
+          ],
+          [
+            "picard_markduplicates_cohort_S1",
+            "6.00s",
+            "1MB",
+            "11.0s",
+            "0"
+          ],
+          [
+            "picard_markduplicates_cohort_S2",
+            "7.00s",
+            "1MB",
+            "11.0s",
+            "0"
+          ],
+          [
+            "picard_mergesamfiles_cohort_S1",
+            "5.00s",
+            "1MB",
+            "5.0s",
+            "0"
+          ],
+          [
+            "picard_mergesamfiles_cohort_S2",
             "3.00s",
             "3MB",
             "4.0s",
             "0"
           ],
           [
-            "macs2_callpeak_S2",
-            "2.00s",
-            "3MB",
-            "4.0s",
-            "0"
-          ],
-          [
-            "multiqc",
-            "19.00s",
-            "3MB",
-            "14.0s",
-            "0"
-          ],
-          [
-            "picard_markduplicates_cohort_S1",
-            "4.00s",
-            "3MB",
-            "8.0s",
-            "0"
-          ],
-          [
-            "picard_markduplicates_cohort_S2",
-            "5.00s",
-            "3MB",
-            "9.0s",
-            "0"
-          ],
-          [
-            "picard_mergesamfiles_cohort_S1",
-            "2.00s",
-            "3MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "picard_mergesamfiles_cohort_S2",
-            "2.00s",
-            "3MB",
-            "3.0s",
-            "0"
-          ],
-          [
             "plotfingerprint_S1",
-            "29.00s",
-            "3MB",
-            "221.0s",
+            "37.00s",
+            "1117MB",
+            "274.0s",
             "0"
           ],
           [
             "plotfingerprint_S2",
-            "27.00s",
-            "3MB",
-            "214.0s",
+            "36.00s",
+            "1117MB",
+            "280.0s",
             "0"
           ],
           [
             "samtools_sort_stats_cohort_S1",
             "2.00s",
-            "3MB",
-            "1.0s",
+            "1MB",
+            "2.0s",
             "0"
           ],
           [
             "samtools_sort_stats_cohort_S2",
-            "1.00s",
-            "3MB",
-            "1.0s",
+            "3.00s",
+            "1MB",
+            "2.0s",
             "0"
           ],
           [
@@ -421,23 +421,23 @@
           ],
           [
             "trimgalore_cohort_S2",
-            "6.00s",
+            "7.00s",
             "3MB",
             "5.0s",
             "0"
           ],
           [
             "ucsc_bedgraphtobigwig_S1",
-            "1.00s",
+            "2.00s",
             "1MB",
-            "1.0s",
+            "2.0s",
             "0"
           ],
           [
             "ucsc_bedgraphtobigwig_S2",
-            "1.00s",
+            "2.00s",
             "1MB",
-            "1.0s",
+            "2.0s",
             "0"
           ]
         ]
@@ -798,13 +798,13 @@
                 "bamtools_filter_cohort_S1",
                 "results/bwa/merged_library/S1.mLb.mkD.sorted.bam",
                 "389.2 KiB",
-                "2026-12-22T19:35:29Z"
+                "2026-12-23T04:41:12Z"
               ],
               [
                 "bamtools_filter_cohort_S1",
                 "results/bwa/merged_library/S1.mLb.mkD.sorted.bam.bai",
                 "488 B",
-                "2026-12-22T19:35:29Z"
+                "2026-12-23T04:41:12Z"
               ],
               [
                 "bamtools_filter_cohort_S2",
@@ -816,43 +816,43 @@
                 "bamtools_filter_cohort_S2",
                 "results/bwa/merged_library/S2.mLb.mkD.sorted.bam",
                 "388.6 KiB",
-                "2026-12-22T19:35:59Z"
+                "2026-12-23T04:41:28Z"
               ],
               [
                 "bamtools_filter_cohort_S2",
                 "results/bwa/merged_library/S2.mLb.mkD.sorted.bam.bai",
                 "488 B",
-                "2026-12-22T19:36:00Z"
+                "2026-12-23T04:41:28Z"
               ],
               [
                 "bedtools_genomecov_S1",
                 "results/bwa/merged_library/S1.mLb.clN.sorted.bam",
                 "335.8 KiB",
-                "2026-12-22T19:36:26Z"
+                "2026-12-23T04:41:24Z"
               ],
               [
                 "bedtools_genomecov_S1",
                 "results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.flagstat",
                 "467 B",
-                "2026-12-22T19:36:26Z"
+                "2026-12-23T04:41:24Z"
               ],
               [
                 "bedtools_genomecov_S2",
                 "results/bwa/merged_library/S2.mLb.clN.sorted.bam",
                 "335.3 KiB",
-                "2026-12-22T19:36:57Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "bedtools_genomecov_S2",
                 "results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.flagstat",
                 "467 B",
-                "2026-12-22T19:36:57Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "bwa_mem_cohort_S1",
                 "results/trimgalore/S1_trimmed.fq.gz",
                 "488.2 KiB",
-                "2026-12-22T19:31:29Z"
+                "2026-12-23T04:40:19Z"
               ],
               [
                 "bwa_mem_cohort_S1",
@@ -894,7 +894,7 @@
                 "bwa_mem_cohort_S2",
                 "results/trimgalore/S2_trimmed.fq.gz",
                 "487.6 KiB",
-                "2026-12-22T19:31:59Z"
+                "2026-12-23T04:40:23Z"
               ],
               [
                 "bwa_mem_cohort_S2",
@@ -936,7 +936,7 @@
                 "deeptools_plots_S1",
                 "results/bwa/merged_library/bigwig/S1.mLb.clN.bigWig",
                 "307.0 KiB",
-                "2026-12-22T19:40:26Z"
+                "2026-12-23T04:41:49Z"
               ],
               [
                 "deeptools_plots_S1",
@@ -954,7 +954,7 @@
                 "deeptools_plots_S2",
                 "results/bwa/merged_library/bigwig/S2.mLb.clN.bigWig",
                 "307.2 KiB",
-                "2026-12-22T19:41:56Z"
+                "2026-12-23T04:41:59Z"
               ],
               [
                 "deeptools_plots_S2",
@@ -984,31 +984,31 @@
                 "frip_score_S1",
                 "results/bwa/merged_library/S1.mLb.clN.sorted.bam",
                 "335.8 KiB",
-                "2026-12-22T19:36:26Z"
+                "2026-12-23T04:41:24Z"
               ],
               [
                 "frip_score_S1",
                 "results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.broadPeak",
                 "17.7 KiB",
-                "2026-12-22T19:37:57Z"
+                "2026-12-23T04:41:38Z"
               ],
               [
                 "frip_score_S2",
                 "results/bwa/merged_library/S2.mLb.clN.sorted.bam",
                 "335.3 KiB",
-                "2026-12-22T19:36:57Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "frip_score_S2",
                 "results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.broadPeak",
                 "18.2 KiB",
-                "2026-12-22T19:39:27Z"
+                "2026-12-23T04:41:50Z"
               ],
               [
                 "homer_annotatepeaks_S1",
                 "results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.broadPeak",
                 "17.7 KiB",
-                "2026-12-22T19:37:57Z"
+                "2026-12-23T04:41:38Z"
               ],
               [
                 "homer_annotatepeaks_S1",
@@ -1026,7 +1026,7 @@
                 "homer_annotatepeaks_S2",
                 "results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.broadPeak",
                 "18.2 KiB",
-                "2026-12-22T19:39:27Z"
+                "2026-12-23T04:41:50Z"
               ],
               [
                 "homer_annotatepeaks_S2",
@@ -1044,163 +1044,163 @@
                 "macs2_callpeak_S1",
                 "results/bwa/merged_library/S1.mLb.clN.sorted.bam",
                 "335.8 KiB",
-                "2026-12-22T19:36:26Z"
+                "2026-12-23T04:41:24Z"
               ],
               [
                 "macs2_callpeak_S2",
                 "results/bwa/merged_library/S2.mLb.clN.sorted.bam",
                 "335.3 KiB",
-                "2026-12-22T19:36:57Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "multiqc",
                 "results/bwa/library/samtools_stats/S1.Lb.sorted.bam.flagstat",
                 "467 B",
-                "2026-12-22T19:33:26Z"
+                "2026-12-23T04:40:41Z"
               ],
               [
                 "multiqc",
                 "results/bwa/library/samtools_stats/S1.Lb.sorted.bam.idxstats",
                 "65 B",
-                "2026-12-22T19:33:26Z"
+                "2026-12-23T04:40:41Z"
               ],
               [
                 "multiqc",
                 "results/bwa/library/samtools_stats/S1.Lb.sorted.bam.stats",
                 "17.2 KiB",
-                "2026-12-22T19:33:26Z"
+                "2026-12-23T04:40:41Z"
               ],
               [
                 "multiqc",
                 "results/bwa/library/samtools_stats/S2.Lb.sorted.bam.flagstat",
                 "467 B",
-                "2026-12-22T19:33:56Z"
+                "2026-12-23T04:40:54Z"
               ],
               [
                 "multiqc",
                 "results/bwa/library/samtools_stats/S2.Lb.sorted.bam.idxstats",
                 "65 B",
-                "2026-12-22T19:33:56Z"
+                "2026-12-23T04:40:54Z"
               ],
               [
                 "multiqc",
                 "results/bwa/library/samtools_stats/S2.Lb.sorted.bam.stats",
                 "17.3 KiB",
-                "2026-12-22T19:33:56Z"
+                "2026-12-23T04:40:54Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/bigwig/S1.mLb.clN.bigWig",
                 "307.0 KiB",
-                "2026-12-22T19:40:26Z"
+                "2026-12-23T04:41:49Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/bigwig/S2.mLb.clN.bigWig",
                 "307.2 KiB",
-                "2026-12-22T19:41:56Z"
+                "2026-12-23T04:41:59Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/macs2/broad_peak/S1.mLb.clN_peaks.broadPeak",
                 "17.7 KiB",
-                "2026-12-22T19:37:57Z"
+                "2026-12-23T04:41:38Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/macs2/broad_peak/S2.mLb.clN_peaks.broadPeak",
                 "18.2 KiB",
-                "2026-12-22T19:39:27Z"
+                "2026-12-23T04:41:50Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/picard_metrics/S1.mLb.mkD.sorted.MarkDuplicates.metrics.txt",
                 "1.8 KiB",
-                "2026-12-22T19:35:29Z"
+                "2026-12-23T04:41:12Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/picard_metrics/S2.mLb.mkD.sorted.MarkDuplicates.metrics.txt",
                 "1.8 KiB",
-                "2026-12-22T19:35:59Z"
+                "2026-12-23T04:41:28Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.flagstat",
                 "467 B",
-                "2026-12-22T19:36:26Z"
+                "2026-12-23T04:41:24Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.idxstats",
                 "63 B",
-                "2026-12-22T19:36:26Z"
+                "2026-12-23T04:41:24Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S1.mLb.clN.sorted.bam.stats",
                 "16.7 KiB",
-                "2026-12-22T19:36:26Z"
+                "2026-12-23T04:41:24Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S1.mLb.mkD.sorted.bam.flagstat",
                 "473 B",
-                "2026-12-22T19:35:29Z"
+                "2026-12-23T04:41:12Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S1.mLb.mkD.sorted.bam.idxstats",
                 "65 B",
-                "2026-12-22T19:35:29Z"
+                "2026-12-23T04:41:12Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S1.mLb.mkD.sorted.bam.stats",
                 "17.2 KiB",
-                "2026-12-22T19:35:29Z"
+                "2026-12-23T04:41:12Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.flagstat",
                 "467 B",
-                "2026-12-22T19:36:57Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.idxstats",
                 "63 B",
-                "2026-12-22T19:36:57Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S2.mLb.clN.sorted.bam.stats",
                 "16.9 KiB",
-                "2026-12-22T19:36:57Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S2.mLb.mkD.sorted.bam.flagstat",
                 "473 B",
-                "2026-12-22T19:36:00Z"
+                "2026-12-23T04:41:28Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S2.mLb.mkD.sorted.bam.idxstats",
                 "65 B",
-                "2026-12-22T19:36:00Z"
+                "2026-12-23T04:41:28Z"
               ],
               [
                 "multiqc",
                 "results/bwa/merged_library/samtools_stats/S2.mLb.mkD.sorted.bam.stats",
                 "17.3 KiB",
-                "2026-12-22T19:36:00Z"
+                "2026-12-23T04:41:28Z"
               ],
               [
                 "picard_markduplicates_cohort_S1",
                 "results/bwa/merged_library/S1.mLb.sorted.bam",
                 "349.4 KiB",
-                "2026-12-22T19:33:26Z"
+                "2026-12-23T04:40:41Z"
               ],
               [
                 "picard_markduplicates_cohort_S1",
@@ -1218,7 +1218,7 @@
                 "picard_markduplicates_cohort_S2",
                 "results/bwa/merged_library/S2.mLb.sorted.bam",
                 "348.8 KiB",
-                "2026-12-22T19:33:56Z"
+                "2026-12-23T04:40:54Z"
               ],
               [
                 "picard_markduplicates_cohort_S2",
@@ -1236,43 +1236,43 @@
                 "picard_mergesamfiles_cohort_S1",
                 "results/bwa/library/S1.Lb.sorted.bam",
                 "349.4 KiB",
-                "2026-12-22T19:33:26Z"
+                "2026-12-23T04:40:41Z"
               ],
               [
                 "picard_mergesamfiles_cohort_S2",
                 "results/bwa/library/S2.Lb.sorted.bam",
                 "348.8 KiB",
-                "2026-12-22T19:33:56Z"
+                "2026-12-23T04:40:54Z"
               ],
               [
                 "plotfingerprint_S1",
                 "results/bwa/merged_library/S1.mLb.clN.sorted.bam",
                 "335.8 KiB",
-                "2026-12-22T19:36:26Z"
+                "2026-12-23T04:41:24Z"
               ],
               [
                 "plotfingerprint_S1",
                 "results/bwa/merged_library/S1.mLb.clN.sorted.bam.bai",
                 "488 B",
-                "2026-12-22T19:36:26Z"
+                "2026-12-23T04:41:24Z"
               ],
               [
                 "plotfingerprint_S2",
                 "results/bwa/merged_library/S2.mLb.clN.sorted.bam",
                 "335.3 KiB",
-                "2026-12-22T19:36:57Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "plotfingerprint_S2",
                 "results/bwa/merged_library/S2.mLb.clN.sorted.bam.bai",
                 "488 B",
-                "2026-12-22T19:36:57Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "samtools_sort_stats_cohort_S1",
                 "results/bwa/library/S1.Lb.bam",
                 "673.7 KiB",
-                "2026-12-22T19:32:26Z"
+                "2026-12-23T04:40:32Z"
               ],
               [
                 "samtools_sort_stats_cohort_S1",
@@ -1284,7 +1284,7 @@
                 "samtools_sort_stats_cohort_S2",
                 "results/bwa/library/S2.Lb.bam",
                 "673.1 KiB",
-                "2026-12-22T19:32:56Z"
+                "2026-12-23T04:40:38Z"
               ],
               [
                 "samtools_sort_stats_cohort_S2",
@@ -1308,7 +1308,7 @@
                 "ucsc_bedgraphtobigwig_S1",
                 "results/bwa/merged_library/bigwig/S1.mLb.clN.bedGraph",
                 "885.4 KiB",
-                "2026-12-22T19:37:26Z"
+                "2026-12-23T04:41:37Z"
               ],
               [
                 "ucsc_bedgraphtobigwig_S1",
@@ -1320,7 +1320,7 @@
                 "ucsc_bedgraphtobigwig_S2",
                 "results/bwa/merged_library/bigwig/S2.mLb.clN.bedGraph",
                 "891.2 KiB",
-                "2026-12-22T19:38:56Z"
+                "2026-12-23T04:41:47Z"
               ],
               [
                 "ucsc_bedgraphtobigwig_S2",
@@ -1904,7 +1904,7 @@
           ],
           [
             "Workflow git HEAD",
-            "6f5cf4f611bfc1ad24979d2e74f1e5f8d4cd1fd5"
+            "dbfa95dbc2812d105a8dbc8e0ab062583a7eb7a1"
           ],
           [
             "Env lock alt::bowtie2_align_cohort_S1",
@@ -3286,5 +3286,5 @@
   "metadata": {},
   "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-atacseq/.oxo-flow/checkpoint.json",
   "workflow_path": "main.oxoflow",
-  "workflow_git_sha": "6f5cf4f611bfc1ad24979d2e74f1e5f8d4cd1fd5"
+  "workflow_git_sha": "dbfa95dbc2812d105a8dbc8e0ab062583a7eb7a1"
 }
