@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-rnaseq-star-deseq2 Report",
-  "generated_at": "2026-12-23T08:23:22.783805576Z",
+  "generated_at": "2026-12-23T12:58:16.843538526Z",
   "workflow_name": "oxo-flow-rnaseq-star-deseq2",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "505.0s",
+            "value": "539.7s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -55,19 +55,19 @@
           [
             "deseq2_init",
             "success",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "deseq2_treatment_1",
             "success",
-            "10.0s",
+            "10.4s",
             "0"
           ],
           [
             "fastp_pe_units_A-lane1",
             "success",
-            "3.0s",
+            "6.1s",
             "0"
           ],
           [
@@ -79,43 +79,43 @@
           [
             "fastp_pe_units_B-lane1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastp_pe_units_C-lane1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastp_pe_units_D-lane1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastp_pe_units_E-lane1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastp_pe_units_F-lane1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastp_pe_units_G-lane1",
             "success",
-            "3.0s",
+            "6.1s",
             "0"
           ],
           [
             "fastp_pe_units_H-lane1",
             "success",
-            "3.0s",
+            "6.1s",
             "0"
           ],
           [
@@ -127,7 +127,7 @@
           [
             "gene_2_symbol_diffexp_treatment_1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -151,7 +151,7 @@
           [
             "multiqc",
             "success",
-            "10.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -187,7 +187,7 @@
           [
             "rseqc_infer_units_A-lane2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -259,25 +259,25 @@
           [
             "rseqc_innerdis_units_D-lane1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_innerdis_units_E-lane1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_innerdis_units_F-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "rseqc_innerdis_units_G-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -313,7 +313,7 @@
           [
             "rseqc_junction_annotation_units_D-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -391,43 +391,43 @@
           [
             "rseqc_junction_saturation_units_H-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "rseqc_readdis_units_A-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "rseqc_readdis_units_A-lane2",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "rseqc_readdis_units_B-lane1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_readdis_units_C-lane1",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "rseqc_readdis_units_D-lane1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "rseqc_readdis_units_E-lane1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -469,31 +469,31 @@
           [
             "rseqc_readdup_units_C-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "rseqc_readdup_units_D-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "rseqc_readdup_units_E-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "rseqc_readdup_units_F-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "rseqc_readdup_units_G-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -529,7 +529,7 @@
           [
             "rseqc_readgc_units_D-lane1",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -541,13 +541,13 @@
           [
             "rseqc_readgc_units_F-lane1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_readgc_units_G-lane1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -559,25 +559,25 @@
           [
             "rseqc_stat_units_A-lane1",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "rseqc_stat_units_A-lane2",
             "success",
-            "7.0s",
+            "4.0s",
             "0"
           ],
           [
             "rseqc_stat_units_B-lane1",
             "success",
-            "7.0s",
+            "4.0s",
             "0"
           ],
           [
             "rseqc_stat_units_C-lane1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -595,7 +595,7 @@
           [
             "rseqc_stat_units_F-lane1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -613,19 +613,19 @@
           [
             "star_align_units_A-lane1",
             "success",
-            "10.0s",
+            "12.0s",
             "0"
           ],
           [
             "star_align_units_A-lane2",
             "success",
-            "10.0s",
+            "11.0s",
             "0"
           ],
           [
             "star_align_units_B-lane1",
             "success",
-            "10.0s",
+            "12.0s",
             "0"
           ],
           [
@@ -637,37 +637,37 @@
           [
             "star_align_units_D-lane1",
             "success",
-            "9.0s",
+            "11.0s",
             "0"
           ],
           [
             "star_align_units_E-lane1",
             "success",
-            "9.0s",
+            "12.0s",
             "0"
           ],
           [
             "star_align_units_F-lane1",
             "success",
-            "9.0s",
+            "12.0s",
             "0"
           ],
           [
             "star_align_units_G-lane1",
             "success",
-            "9.0s",
+            "11.0s",
             "0"
           ],
           [
             "star_align_units_H-lane1",
             "success",
-            "9.0s",
+            "11.0s",
             "0"
           ],
           [
             "star_index",
             "success",
-            "17.0s",
+            "18.0s",
             "0"
           ]
         ]
@@ -696,23 +696,23 @@
           ],
           [
             "deseq2_init",
-            "13.00s",
+            "12.00s",
             "1MB",
-            "12.0s",
+            "10.0s",
             "0"
           ],
           [
             "deseq2_treatment_1",
-            "10.00s",
-            "1MB",
-            "9.0s",
+            "10.39s",
+            "-",
+            "-",
             "0"
           ],
           [
             "fastp_pe_units_A-lane1",
-            "3.00s",
-            "1MB",
-            "2.0s",
+            "6.09s",
+            "-",
+            "-",
             "0"
           ],
           [
@@ -724,51 +724,51 @@
           ],
           [
             "fastp_pe_units_B-lane1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "fastp_pe_units_C-lane1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "fastp_pe_units_D-lane1",
-            "3.00s",
-            "1MB",
+            "4.00s",
+            "3MB",
             "2.0s",
             "0"
           ],
           [
             "fastp_pe_units_E-lane1",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "fastp_pe_units_F-lane1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "fastp_pe_units_G-lane1",
-            "3.00s",
-            "1MB",
-            "2.0s",
+            "6.09s",
+            "-",
+            "-",
             "0"
           ],
           [
             "fastp_pe_units_H-lane1",
-            "3.00s",
-            "1MB",
-            "3.0s",
+            "6.09s",
+            "-",
+            "-",
             "0"
           ],
           [
@@ -780,7 +780,7 @@
           ],
           [
             "gene_2_symbol_diffexp_treatment_1",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -796,21 +796,21 @@
             "get_annotation",
             "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "get_genome",
             "3.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "multiqc",
-            "10.00s",
+            "7.00s",
             "1MB",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -824,7 +824,7 @@
             "pca_treatment_1",
             "9.00s",
             "1MB",
-            "7.0s",
+            "8.0s",
             "0"
           ],
           [
@@ -850,7 +850,7 @@
           ],
           [
             "rseqc_infer_units_A-lane2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -929,33 +929,33 @@
             "rseqc_innerdis_units_C-lane1",
             "4.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_innerdis_units_D-lane1",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
             "rseqc_innerdis_units_E-lane1",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_innerdis_units_F-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "rseqc_innerdis_units_G-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
@@ -997,7 +997,7 @@
           ],
           [
             "rseqc_junction_annotation_units_D-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
@@ -1088,49 +1088,49 @@
           ],
           [
             "rseqc_junction_saturation_units_H-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "rseqc_readdis_units_A-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "rseqc_readdis_units_A-lane2",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_readdis_units_B-lane1",
-            "2.00s",
-            "1MB",
-            "2.0s",
-            "0"
-          ],
-          [
-            "rseqc_readdis_units_C-lane1",
-            "2.00s",
-            "1MB",
-            "2.0s",
-            "0"
-          ],
-          [
-            "rseqc_readdis_units_D-lane1",
             "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
+            "rseqc_readdis_units_C-lane1",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "rseqc_readdis_units_D-lane1",
+            "2.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
             "rseqc_readdis_units_E-lane1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1179,35 +1179,35 @@
           ],
           [
             "rseqc_readdup_units_C-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "rseqc_readdup_units_D-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "rseqc_readdup_units_E-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "rseqc_readdup_units_F-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "rseqc_readdup_units_G-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
@@ -1249,9 +1249,9 @@
           ],
           [
             "rseqc_readgc_units_D-lane1",
-            "5.00s",
+            "4.00s",
             "1MB",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -1263,16 +1263,16 @@
           ],
           [
             "rseqc_readgc_units_F-lane1",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
             "rseqc_readgc_units_G-lane1",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -1284,30 +1284,30 @@
           ],
           [
             "rseqc_stat_units_A-lane1",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_stat_units_A-lane2",
-            "7.00s",
+            "4.00s",
             "1MB",
-            "6.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_stat_units_B-lane1",
-            "7.00s",
+            "4.00s",
             "1MB",
-            "6.0s",
+            "3.0s",
             "0"
           ],
           [
             "rseqc_stat_units_C-lane1",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -1326,7 +1326,7 @@
           ],
           [
             "rseqc_stat_units_F-lane1",
-            "4.00s",
+            "5.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1347,21 +1347,21 @@
           ],
           [
             "star_align_units_A-lane1",
-            "10.00s",
+            "12.00s",
             "1MB",
             "9.0s",
             "0"
           ],
           [
             "star_align_units_A-lane2",
-            "10.00s",
-            "1MB",
+            "11.00s",
+            "3MB",
             "9.0s",
             "0"
           ],
           [
             "star_align_units_B-lane1",
-            "10.00s",
+            "12.00s",
             "1MB",
             "9.0s",
             "0"
@@ -1369,49 +1369,49 @@
           [
             "star_align_units_C-lane1",
             "10.00s",
-            "1MB",
+            "3MB",
             "9.0s",
             "0"
           ],
           [
             "star_align_units_D-lane1",
-            "9.00s",
+            "11.00s",
             "1MB",
-            "8.0s",
+            "9.0s",
             "0"
           ],
           [
             "star_align_units_E-lane1",
-            "9.00s",
+            "12.00s",
             "1MB",
             "8.0s",
             "0"
           ],
           [
             "star_align_units_F-lane1",
-            "9.00s",
+            "12.00s",
             "1MB",
-            "9.0s",
+            "8.0s",
             "0"
           ],
           [
             "star_align_units_G-lane1",
-            "9.00s",
+            "11.00s",
             "1MB",
             "9.0s",
             "0"
           ],
           [
             "star_align_units_H-lane1",
-            "9.00s",
+            "11.00s",
             "1MB",
             "8.0s",
             "0"
           ],
           [
             "star_index",
-            "17.00s",
-            "1MB",
+            "18.00s",
+            "3MB",
             "14.0s",
             "0"
           ]
@@ -1947,55 +1947,55 @@
                 "count_matrix",
                 "results/star/A-lane1/ReadsPerGene.out.tab",
                 "4.6 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "count_matrix",
                 "results/star/A-lane2/ReadsPerGene.out.tab",
                 "4.6 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "count_matrix",
                 "results/star/B-lane1/ReadsPerGene.out.tab",
                 "4.6 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "count_matrix",
                 "results/star/C-lane1/ReadsPerGene.out.tab",
                 "4.6 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "count_matrix",
                 "results/star/D-lane1/ReadsPerGene.out.tab",
                 "4.6 KiB",
-                "2026-12-23T08:21:05Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "count_matrix",
                 "results/star/E-lane1/ReadsPerGene.out.tab",
                 "4.6 KiB",
-                "2026-12-23T08:21:05Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "count_matrix",
                 "results/star/F-lane1/ReadsPerGene.out.tab",
                 "4.6 KiB",
-                "2026-12-23T08:21:05Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "count_matrix",
                 "results/star/G-lane1/ReadsPerGene.out.tab",
                 "4.6 KiB",
-                "2026-12-23T08:21:05Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "count_matrix",
                 "results/star/H-lane1/ReadsPerGene.out.tab",
                 "4.6 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "deseq2_init",
@@ -2007,13 +2007,13 @@
                 "deseq2_init",
                 "results/counts/all.tsv",
                 "9.6 KiB",
-                "2026-12-23T08:22:29Z"
+                "2026-12-23T12:57:19Z"
               ],
               [
                 "deseq2_treatment_1",
                 "results/deseq2/all.rds",
                 "156.6 KiB",
-                "2026-12-23T08:22:49Z"
+                "2026-12-23T12:57:42Z"
               ],
               [
                 "fastp_pe_units_A-lane1",
@@ -2127,19 +2127,19 @@
                 "gene_2_symbol_counts",
                 "results/counts/all.tsv",
                 "9.6 KiB",
-                "2026-12-23T08:22:29Z"
+                "2026-12-23T12:57:19Z"
               ],
               [
                 "gene_2_symbol_diffexp_treatment_1",
                 "results/diffexp/treatment_1.diffexp.tsv",
                 "37.5 KiB",
-                "2026-12-23T08:23:07Z"
+                "2026-12-23T12:58:00Z"
               ],
               [
                 "gene_2_symbol_normcounts",
                 "results/deseq2/normcounts.tsv",
                 "55.4 KiB",
-                "2026-12-23T08:22:49Z"
+                "2026-12-23T12:57:42Z"
               ],
               [
                 "get_annotation",
@@ -2157,565 +2157,565 @@
                 "multiqc",
                 "logs/rseqc/rseqc_junction_annotation/A-lane1.log",
                 "613 B",
-                "2026-12-23T08:21:22Z"
+                "2026-12-23T12:56:21Z"
               ],
               [
                 "multiqc",
                 "logs/rseqc/rseqc_junction_annotation/A-lane2.log",
                 "613 B",
-                "2026-12-23T08:21:22Z"
+                "2026-12-23T12:56:21Z"
               ],
               [
                 "multiqc",
                 "logs/rseqc/rseqc_junction_annotation/B-lane1.log",
                 "613 B",
-                "2026-12-23T08:21:22Z"
+                "2026-12-23T12:56:21Z"
               ],
               [
                 "multiqc",
                 "logs/rseqc/rseqc_junction_annotation/C-lane1.log",
                 "613 B",
-                "2026-12-23T08:21:28Z"
+                "2026-12-23T12:56:24Z"
               ],
               [
                 "multiqc",
                 "logs/rseqc/rseqc_junction_annotation/D-lane1.log",
                 "613 B",
-                "2026-12-23T08:22:01Z"
+                "2026-12-23T12:57:18Z"
               ],
               [
                 "multiqc",
                 "logs/rseqc/rseqc_junction_annotation/E-lane1.log",
                 "613 B",
-                "2026-12-23T08:22:01Z"
+                "2026-12-23T12:56:24Z"
               ],
               [
                 "multiqc",
                 "logs/rseqc/rseqc_junction_annotation/F-lane1.log",
                 "613 B",
-                "2026-12-23T08:22:01Z"
+                "2026-12-23T12:56:24Z"
               ],
               [
                 "multiqc",
                 "logs/rseqc/rseqc_junction_annotation/G-lane1.log",
                 "613 B",
-                "2026-12-23T08:22:01Z"
+                "2026-12-23T12:56:24Z"
               ],
               [
                 "multiqc",
                 "logs/rseqc/rseqc_junction_annotation/H-lane1.log",
                 "613 B",
-                "2026-12-23T08:22:30Z"
+                "2026-12-23T12:56:27Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T08:21:12Z"
+                "2026-12-23T12:56:03Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane1.inner_distance_freq.txt",
                 "1.0 KiB",
-                "2026-12-23T08:21:12Z"
+                "2026-12-23T12:56:06Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane1.junctionanno.junction.bed",
                 "13.4 KiB",
-                "2026-12-23T08:21:22Z"
+                "2026-12-23T12:56:21Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane1.junctionsat.junctionSaturation_plot.pdf",
                 "8.1 KiB",
-                "2026-12-23T08:21:28Z"
+                "2026-12-23T12:56:27Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane1.readdistribution.txt",
                 "1.1 KiB",
-                "2026-12-23T08:21:27Z"
+                "2026-12-23T12:56:37Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane1.readdup.DupRate_plot.pdf",
                 "5.0 KiB",
-                "2026-12-23T08:21:40Z"
+                "2026-12-23T12:56:46Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane1.readgc.GC_plot.pdf",
                 "4.8 KiB",
-                "2026-12-23T08:21:43Z"
+                "2026-12-23T12:56:55Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane1.stats.txt",
                 "797 B",
-                "2026-12-23T08:21:44Z"
+                "2026-12-23T12:57:03Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane2.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T08:21:12Z"
+                "2026-12-23T12:56:05Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane2.inner_distance_freq.txt",
                 "1.0 KiB",
-                "2026-12-23T08:21:12Z"
+                "2026-12-23T12:56:06Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane2.junctionanno.junction.bed",
                 "13.0 KiB",
-                "2026-12-23T08:21:22Z"
+                "2026-12-23T12:56:21Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane2.junctionsat.junctionSaturation_plot.pdf",
-                "8.2 KiB",
-                "2026-12-23T08:21:28Z"
+                "8.1 KiB",
+                "2026-12-23T12:56:33Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane2.readdistribution.txt",
                 "1.1 KiB",
-                "2026-12-23T08:21:26Z"
+                "2026-12-23T12:56:37Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane2.readdup.DupRate_plot.pdf",
                 "4.9 KiB",
-                "2026-12-23T08:21:40Z"
+                "2026-12-23T12:56:46Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane2.readgc.GC_plot.pdf",
                 "4.7 KiB",
-                "2026-12-23T08:21:43Z"
+                "2026-12-23T12:57:01Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/A-lane2.stats.txt",
                 "797 B",
-                "2026-12-23T08:21:48Z"
+                "2026-12-23T12:57:03Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/B-lane1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T08:21:12Z"
+                "2026-12-23T12:56:05Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/B-lane1.inner_distance_freq.txt",
                 "1.0 KiB",
-                "2026-12-23T08:21:12Z"
+                "2026-12-23T12:56:05Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/B-lane1.junctionanno.junction.bed",
                 "12.3 KiB",
-                "2026-12-23T08:21:22Z"
+                "2026-12-23T12:56:21Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/B-lane1.junctionsat.junctionSaturation_plot.pdf",
                 "8.1 KiB",
-                "2026-12-23T08:21:28Z"
+                "2026-12-23T12:56:33Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/B-lane1.readdistribution.txt",
                 "1.1 KiB",
-                "2026-12-23T08:21:32Z"
+                "2026-12-23T12:56:39Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/B-lane1.readdup.DupRate_plot.pdf",
                 "4.8 KiB",
-                "2026-12-23T08:21:40Z"
+                "2026-12-23T12:56:46Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/B-lane1.readgc.GC_plot.pdf",
                 "4.7 KiB",
-                "2026-12-23T08:21:43Z"
+                "2026-12-23T12:57:01Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/B-lane1.stats.txt",
                 "797 B",
-                "2026-12-23T08:21:48Z"
+                "2026-12-23T12:57:03Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/C-lane1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T08:21:12Z"
+                "2026-12-23T12:56:05Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/C-lane1.inner_distance_freq.txt",
                 "1.0 KiB",
-                "2026-12-23T08:21:22Z"
+                "2026-12-23T12:56:12Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/C-lane1.junctionanno.junction.bed",
                 "13.6 KiB",
-                "2026-12-23T08:21:28Z"
+                "2026-12-23T12:56:24Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/C-lane1.junctionsat.junctionSaturation_plot.pdf",
-                "8.0 KiB",
-                "2026-12-23T08:21:28Z"
+                "8.1 KiB",
+                "2026-12-23T12:56:33Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/C-lane1.readdistribution.txt",
                 "1.1 KiB",
-                "2026-12-23T08:21:35Z"
+                "2026-12-23T12:56:40Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/C-lane1.readdup.DupRate_plot.pdf",
                 "4.9 KiB",
-                "2026-12-23T08:21:40Z"
+                "2026-12-23T12:56:50Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/C-lane1.readgc.GC_plot.pdf",
                 "4.8 KiB",
-                "2026-12-23T08:21:43Z"
+                "2026-12-23T12:57:01Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/C-lane1.stats.txt",
                 "797 B",
-                "2026-12-23T08:21:47Z"
+                "2026-12-23T12:57:07Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/D-lane1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T08:21:55Z"
+                "2026-12-23T12:57:13Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/D-lane1.inner_distance_freq.txt",
                 "1.0 KiB",
-                "2026-12-23T08:21:55Z"
+                "2026-12-23T12:57:12Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/D-lane1.junctionanno.junction.bed",
                 "12.7 KiB",
-                "2026-12-23T08:22:01Z"
+                "2026-12-23T12:57:18Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/D-lane1.junctionsat.junctionSaturation_plot.pdf",
-                "8.2 KiB",
-                "2026-12-23T08:22:06Z"
+                "8.1 KiB",
+                "2026-12-23T12:57:18Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/D-lane1.readdistribution.txt",
                 "1.1 KiB",
-                "2026-12-23T08:22:05Z"
+                "2026-12-23T12:57:16Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/D-lane1.readdup.DupRate_plot.pdf",
                 "4.9 KiB",
-                "2026-12-23T08:22:14Z"
+                "2026-12-23T12:57:21Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/D-lane1.readgc.GC_plot.pdf",
                 "4.7 KiB",
-                "2026-12-23T08:22:18Z"
+                "2026-12-23T12:57:20Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/D-lane1.stats.txt",
                 "797 B",
-                "2026-12-23T08:22:18Z"
+                "2026-12-23T12:57:20Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/E-lane1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T08:21:55Z"
+                "2026-12-23T12:56:05Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/E-lane1.inner_distance_freq.txt",
                 "1.0 KiB",
-                "2026-12-23T08:21:55Z"
+                "2026-12-23T12:56:14Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/E-lane1.junctionanno.junction.bed",
                 "12.2 KiB",
-                "2026-12-23T08:22:01Z"
+                "2026-12-23T12:56:24Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/E-lane1.junctionsat.junctionSaturation_plot.pdf",
                 "8.1 KiB",
-                "2026-12-23T08:22:06Z"
+                "2026-12-23T12:56:33Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/E-lane1.readdistribution.txt",
                 "1.1 KiB",
-                "2026-12-23T08:22:07Z"
+                "2026-12-23T12:56:40Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/E-lane1.readdup.DupRate_plot.pdf",
                 "4.9 KiB",
-                "2026-12-23T08:22:14Z"
+                "2026-12-23T12:56:50Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/E-lane1.readgc.GC_plot.pdf",
                 "4.8 KiB",
-                "2026-12-23T08:22:18Z"
+                "2026-12-23T12:57:01Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/E-lane1.stats.txt",
                 "797 B",
-                "2026-12-23T08:22:18Z"
+                "2026-12-23T12:57:07Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/F-lane1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T08:21:55Z"
+                "2026-12-23T12:56:05Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/F-lane1.inner_distance_freq.txt",
                 "1.0 KiB",
-                "2026-12-23T08:21:55Z"
+                "2026-12-23T12:56:19Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/F-lane1.junctionanno.junction.bed",
                 "12.9 KiB",
-                "2026-12-23T08:22:01Z"
+                "2026-12-23T12:56:24Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/F-lane1.junctionsat.junctionSaturation_plot.pdf",
-                "8.1 KiB",
-                "2026-12-23T08:22:06Z"
+                "8.0 KiB",
+                "2026-12-23T12:56:33Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/F-lane1.readdistribution.txt",
                 "1.1 KiB",
-                "2026-12-23T08:22:08Z"
+                "2026-12-23T12:56:46Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/F-lane1.readdup.DupRate_plot.pdf",
                 "4.9 KiB",
-                "2026-12-23T08:22:14Z"
+                "2026-12-23T12:56:50Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/F-lane1.readgc.GC_plot.pdf",
                 "4.6 KiB",
-                "2026-12-23T08:22:18Z"
+                "2026-12-23T12:57:00Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/F-lane1.stats.txt",
                 "797 B",
-                "2026-12-23T08:22:22Z"
+                "2026-12-23T12:57:13Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/G-lane1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T08:21:55Z"
+                "2026-12-23T12:56:05Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/G-lane1.inner_distance_freq.txt",
                 "1.0 KiB",
-                "2026-12-23T08:21:55Z"
+                "2026-12-23T12:56:19Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/G-lane1.junctionanno.junction.bed",
                 "13.9 KiB",
-                "2026-12-23T08:22:01Z"
+                "2026-12-23T12:56:24Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/G-lane1.junctionsat.junctionSaturation_plot.pdf",
                 "8.1 KiB",
-                "2026-12-23T08:22:06Z"
+                "2026-12-23T12:56:33Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/G-lane1.readdistribution.txt",
                 "1.1 KiB",
-                "2026-12-23T08:22:08Z"
+                "2026-12-23T12:56:46Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/G-lane1.readdup.DupRate_plot.pdf",
                 "4.8 KiB",
-                "2026-12-23T08:22:14Z"
+                "2026-12-23T12:56:50Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/G-lane1.readgc.GC_plot.pdf",
                 "4.7 KiB",
-                "2026-12-23T08:22:18Z"
+                "2026-12-23T12:57:03Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/G-lane1.stats.txt",
                 "797 B",
-                "2026-12-23T08:22:22Z"
+                "2026-12-23T12:57:13Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/H-lane1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T08:22:29Z"
+                "2026-12-23T12:56:06Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/H-lane1.inner_distance_freq.txt",
                 "1.0 KiB",
-                "2026-12-23T08:22:30Z"
+                "2026-12-23T12:56:21Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/H-lane1.junctionanno.junction.bed",
                 "13.4 KiB",
-                "2026-12-23T08:22:30Z"
+                "2026-12-23T12:56:27Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/H-lane1.junctionsat.junctionSaturation_plot.pdf",
-                "8.1 KiB",
-                "2026-12-23T08:22:30Z"
+                "8.2 KiB",
+                "2026-12-23T12:56:38Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/H-lane1.readdistribution.txt",
                 "1.1 KiB",
-                "2026-12-23T08:22:30Z"
+                "2026-12-23T12:56:46Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/H-lane1.readdup.DupRate_plot.pdf",
                 "4.9 KiB",
-                "2026-12-23T08:22:30Z"
+                "2026-12-23T12:56:55Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/H-lane1.readgc.GC_plot.pdf",
                 "4.7 KiB",
-                "2026-12-23T08:22:30Z"
+                "2026-12-23T12:57:04Z"
               ],
               [
                 "multiqc",
                 "results/qc/rseqc/H-lane1.stats.txt",
                 "797 B",
-                "2026-12-23T08:22:29Z"
+                "2026-12-23T12:57:13Z"
               ],
               [
                 "multiqc",
                 "results/star/A-lane1/Aligned.sortedByCoord.out.bam",
                 "245.2 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "multiqc",
                 "results/star/A-lane2/Aligned.sortedByCoord.out.bam",
                 "245.3 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "multiqc",
                 "results/star/B-lane1/Aligned.sortedByCoord.out.bam",
                 "243.7 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "multiqc",
                 "results/star/C-lane1/Aligned.sortedByCoord.out.bam",
                 "246.8 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "multiqc",
                 "results/star/D-lane1/Aligned.sortedByCoord.out.bam",
                 "215.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "multiqc",
                 "results/star/E-lane1/Aligned.sortedByCoord.out.bam",
                 "215.1 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "multiqc",
                 "results/star/F-lane1/Aligned.sortedByCoord.out.bam",
                 "246.5 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "multiqc",
                 "results/star/G-lane1/Aligned.sortedByCoord.out.bam",
                 "246.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "multiqc",
                 "results/star/H-lane1/Aligned.sortedByCoord.out.bam",
                 "213.7 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "pca_jointly_handled",
                 "results/deseq2/all.rds",
                 "156.6 KiB",
-                "2026-12-23T08:22:49Z"
+                "2026-12-23T12:57:42Z"
               ],
               [
                 "pca_treatment_1",
                 "results/deseq2/all.rds",
                 "156.6 KiB",
-                "2026-12-23T08:22:49Z"
+                "2026-12-23T12:57:42Z"
               ],
               [
                 "pca_treatment_2",
                 "results/deseq2/all.rds",
                 "156.6 KiB",
-                "2026-12-23T08:22:49Z"
+                "2026-12-23T12:57:42Z"
               ],
               [
                 "rseqc_gtf2bed",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "rseqc_gtf2bed",
@@ -2727,931 +2727,931 @@
                 "rseqc_infer_units_A-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_infer_units_A-lane1",
                 "results/star/A-lane1/Aligned.sortedByCoord.out.bam",
                 "245.2 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_infer_units_A-lane2",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_infer_units_A-lane2",
                 "results/star/A-lane2/Aligned.sortedByCoord.out.bam",
                 "245.3 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_infer_units_B-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_infer_units_B-lane1",
                 "results/star/B-lane1/Aligned.sortedByCoord.out.bam",
                 "243.7 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_infer_units_C-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_infer_units_C-lane1",
                 "results/star/C-lane1/Aligned.sortedByCoord.out.bam",
                 "246.8 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_infer_units_D-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_infer_units_D-lane1",
                 "results/star/D-lane1/Aligned.sortedByCoord.out.bam",
                 "215.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "rseqc_infer_units_E-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_infer_units_E-lane1",
                 "results/star/E-lane1/Aligned.sortedByCoord.out.bam",
                 "215.1 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_infer_units_F-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_infer_units_F-lane1",
                 "results/star/F-lane1/Aligned.sortedByCoord.out.bam",
                 "246.5 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_infer_units_G-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_infer_units_G-lane1",
                 "results/star/G-lane1/Aligned.sortedByCoord.out.bam",
                 "246.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_infer_units_H-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_infer_units_H-lane1",
                 "results/star/H-lane1/Aligned.sortedByCoord.out.bam",
                 "213.7 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_innerdis_units_A-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_innerdis_units_A-lane1",
                 "results/star/A-lane1/Aligned.sortedByCoord.out.bam",
                 "245.2 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_innerdis_units_A-lane2",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_innerdis_units_A-lane2",
                 "results/star/A-lane2/Aligned.sortedByCoord.out.bam",
                 "245.3 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_innerdis_units_B-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_innerdis_units_B-lane1",
                 "results/star/B-lane1/Aligned.sortedByCoord.out.bam",
                 "243.7 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_innerdis_units_C-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_innerdis_units_C-lane1",
                 "results/star/C-lane1/Aligned.sortedByCoord.out.bam",
                 "246.8 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_innerdis_units_D-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_innerdis_units_D-lane1",
                 "results/star/D-lane1/Aligned.sortedByCoord.out.bam",
                 "215.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "rseqc_innerdis_units_E-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_innerdis_units_E-lane1",
                 "results/star/E-lane1/Aligned.sortedByCoord.out.bam",
                 "215.1 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_innerdis_units_F-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_innerdis_units_F-lane1",
                 "results/star/F-lane1/Aligned.sortedByCoord.out.bam",
                 "246.5 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_innerdis_units_G-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_innerdis_units_G-lane1",
                 "results/star/G-lane1/Aligned.sortedByCoord.out.bam",
                 "246.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_innerdis_units_H-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_innerdis_units_H-lane1",
                 "results/star/H-lane1/Aligned.sortedByCoord.out.bam",
                 "213.7 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_junction_annotation_units_A-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_annotation_units_A-lane1",
                 "results/star/A-lane1/Aligned.sortedByCoord.out.bam",
                 "245.2 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_junction_annotation_units_A-lane2",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_annotation_units_A-lane2",
                 "results/star/A-lane2/Aligned.sortedByCoord.out.bam",
                 "245.3 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_junction_annotation_units_B-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_annotation_units_B-lane1",
                 "results/star/B-lane1/Aligned.sortedByCoord.out.bam",
                 "243.7 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_junction_annotation_units_C-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_annotation_units_C-lane1",
                 "results/star/C-lane1/Aligned.sortedByCoord.out.bam",
                 "246.8 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_junction_annotation_units_D-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_annotation_units_D-lane1",
                 "results/star/D-lane1/Aligned.sortedByCoord.out.bam",
                 "215.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "rseqc_junction_annotation_units_E-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_annotation_units_E-lane1",
                 "results/star/E-lane1/Aligned.sortedByCoord.out.bam",
                 "215.1 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_junction_annotation_units_F-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_annotation_units_F-lane1",
                 "results/star/F-lane1/Aligned.sortedByCoord.out.bam",
                 "246.5 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_junction_annotation_units_G-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_annotation_units_G-lane1",
                 "results/star/G-lane1/Aligned.sortedByCoord.out.bam",
                 "246.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_junction_annotation_units_H-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_annotation_units_H-lane1",
                 "results/star/H-lane1/Aligned.sortedByCoord.out.bam",
                 "213.7 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_junction_saturation_units_A-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_saturation_units_A-lane1",
                 "results/star/A-lane1/Aligned.sortedByCoord.out.bam",
                 "245.2 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_junction_saturation_units_A-lane2",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_saturation_units_A-lane2",
                 "results/star/A-lane2/Aligned.sortedByCoord.out.bam",
                 "245.3 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_junction_saturation_units_B-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_saturation_units_B-lane1",
                 "results/star/B-lane1/Aligned.sortedByCoord.out.bam",
                 "243.7 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_junction_saturation_units_C-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_saturation_units_C-lane1",
                 "results/star/C-lane1/Aligned.sortedByCoord.out.bam",
                 "246.8 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_junction_saturation_units_D-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_saturation_units_D-lane1",
                 "results/star/D-lane1/Aligned.sortedByCoord.out.bam",
                 "215.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "rseqc_junction_saturation_units_E-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_saturation_units_E-lane1",
                 "results/star/E-lane1/Aligned.sortedByCoord.out.bam",
                 "215.1 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_junction_saturation_units_F-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_saturation_units_F-lane1",
                 "results/star/F-lane1/Aligned.sortedByCoord.out.bam",
                 "246.5 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_junction_saturation_units_G-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_saturation_units_G-lane1",
                 "results/star/G-lane1/Aligned.sortedByCoord.out.bam",
                 "246.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_junction_saturation_units_H-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_junction_saturation_units_H-lane1",
                 "results/star/H-lane1/Aligned.sortedByCoord.out.bam",
                 "213.7 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readdis_units_A-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_readdis_units_A-lane1",
                 "results/star/A-lane1/Aligned.sortedByCoord.out.bam",
                 "245.2 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readdis_units_A-lane2",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_readdis_units_A-lane2",
                 "results/star/A-lane2/Aligned.sortedByCoord.out.bam",
                 "245.3 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readdis_units_B-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_readdis_units_B-lane1",
                 "results/star/B-lane1/Aligned.sortedByCoord.out.bam",
                 "243.7 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readdis_units_C-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_readdis_units_C-lane1",
                 "results/star/C-lane1/Aligned.sortedByCoord.out.bam",
                 "246.8 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readdis_units_D-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_readdis_units_D-lane1",
                 "results/star/D-lane1/Aligned.sortedByCoord.out.bam",
                 "215.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "rseqc_readdis_units_E-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_readdis_units_E-lane1",
                 "results/star/E-lane1/Aligned.sortedByCoord.out.bam",
                 "215.1 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readdis_units_F-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_readdis_units_F-lane1",
                 "results/star/F-lane1/Aligned.sortedByCoord.out.bam",
                 "246.5 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readdis_units_G-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_readdis_units_G-lane1",
                 "results/star/G-lane1/Aligned.sortedByCoord.out.bam",
                 "246.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readdis_units_H-lane1",
                 "results/qc/rseqc/annotation.bed",
                 "48.3 KiB",
-                "2026-12-23T08:20:24Z"
+                "2026-12-23T12:55:16Z"
               ],
               [
                 "rseqc_readdis_units_H-lane1",
                 "results/star/H-lane1/Aligned.sortedByCoord.out.bam",
                 "213.7 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readdup_units_A-lane1",
                 "results/star/A-lane1/Aligned.sortedByCoord.out.bam",
                 "245.2 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readdup_units_A-lane2",
                 "results/star/A-lane2/Aligned.sortedByCoord.out.bam",
                 "245.3 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readdup_units_B-lane1",
                 "results/star/B-lane1/Aligned.sortedByCoord.out.bam",
                 "243.7 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readdup_units_C-lane1",
                 "results/star/C-lane1/Aligned.sortedByCoord.out.bam",
                 "246.8 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readdup_units_D-lane1",
                 "results/star/D-lane1/Aligned.sortedByCoord.out.bam",
                 "215.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "rseqc_readdup_units_E-lane1",
                 "results/star/E-lane1/Aligned.sortedByCoord.out.bam",
                 "215.1 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readdup_units_F-lane1",
                 "results/star/F-lane1/Aligned.sortedByCoord.out.bam",
                 "246.5 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readdup_units_G-lane1",
                 "results/star/G-lane1/Aligned.sortedByCoord.out.bam",
                 "246.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readdup_units_H-lane1",
                 "results/star/H-lane1/Aligned.sortedByCoord.out.bam",
                 "213.7 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readgc_units_A-lane1",
                 "results/star/A-lane1/Aligned.sortedByCoord.out.bam",
                 "245.2 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readgc_units_A-lane2",
                 "results/star/A-lane2/Aligned.sortedByCoord.out.bam",
                 "245.3 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readgc_units_B-lane1",
                 "results/star/B-lane1/Aligned.sortedByCoord.out.bam",
                 "243.7 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readgc_units_C-lane1",
                 "results/star/C-lane1/Aligned.sortedByCoord.out.bam",
                 "246.8 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_readgc_units_D-lane1",
                 "results/star/D-lane1/Aligned.sortedByCoord.out.bam",
                 "215.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "rseqc_readgc_units_E-lane1",
                 "results/star/E-lane1/Aligned.sortedByCoord.out.bam",
                 "215.1 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readgc_units_F-lane1",
                 "results/star/F-lane1/Aligned.sortedByCoord.out.bam",
                 "246.5 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readgc_units_G-lane1",
                 "results/star/G-lane1/Aligned.sortedByCoord.out.bam",
                 "246.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_readgc_units_H-lane1",
                 "results/star/H-lane1/Aligned.sortedByCoord.out.bam",
                 "213.7 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_stat_units_A-lane1",
                 "results/star/A-lane1/Aligned.sortedByCoord.out.bam",
                 "245.2 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_stat_units_A-lane2",
                 "results/star/A-lane2/Aligned.sortedByCoord.out.bam",
                 "245.3 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_stat_units_B-lane1",
                 "results/star/B-lane1/Aligned.sortedByCoord.out.bam",
                 "243.7 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_stat_units_C-lane1",
                 "results/star/C-lane1/Aligned.sortedByCoord.out.bam",
                 "246.8 KiB",
-                "2026-12-23T08:20:56Z"
+                "2026-12-23T12:55:49Z"
               ],
               [
                 "rseqc_stat_units_D-lane1",
                 "results/star/D-lane1/Aligned.sortedByCoord.out.bam",
                 "215.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:59Z"
               ],
               [
                 "rseqc_stat_units_E-lane1",
                 "results/star/E-lane1/Aligned.sortedByCoord.out.bam",
                 "215.1 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_stat_units_F-lane1",
                 "results/star/F-lane1/Aligned.sortedByCoord.out.bam",
                 "246.5 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_stat_units_G-lane1",
                 "results/star/G-lane1/Aligned.sortedByCoord.out.bam",
                 "246.0 KiB",
-                "2026-12-23T08:21:06Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "rseqc_stat_units_H-lane1",
                 "results/star/H-lane1/Aligned.sortedByCoord.out.bam",
                 "213.7 KiB",
-                "2026-12-23T08:21:18Z"
+                "2026-12-23T12:55:52Z"
               ],
               [
                 "star_align_units_A-lane1",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_A-lane1",
                 "resources/star_genome/genomeParameters.txt",
                 "736 B",
-                "2026-12-23T08:20:34Z"
+                "2026-12-23T12:55:26Z"
               ],
               [
                 "star_align_units_A-lane1",
                 "results/trimmed/A-lane1/A-lane1_R1.fastq.gz",
                 "142.0 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_A-lane1",
                 "results/trimmed/A-lane1/A-lane1_R2.fastq.gz",
                 "142.6 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_A-lane2",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_A-lane2",
                 "resources/star_genome/genomeParameters.txt",
                 "736 B",
-                "2026-12-23T08:20:34Z"
+                "2026-12-23T12:55:26Z"
               ],
               [
                 "star_align_units_A-lane2",
                 "results/trimmed/A-lane2/A-lane2_R1.fastq.gz",
                 "142.6 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_A-lane2",
                 "results/trimmed/A-lane2/A-lane2_R2.fastq.gz",
                 "142.9 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_B-lane1",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_B-lane1",
                 "resources/star_genome/genomeParameters.txt",
                 "736 B",
-                "2026-12-23T08:20:34Z"
+                "2026-12-23T12:55:26Z"
               ],
               [
                 "star_align_units_B-lane1",
                 "results/trimmed/B-lane1/B-lane1_R1.fastq.gz",
                 "142.2 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_B-lane1",
                 "results/trimmed/B-lane1/B-lane1_R2.fastq.gz",
                 "142.5 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_C-lane1",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_C-lane1",
                 "resources/star_genome/genomeParameters.txt",
                 "736 B",
-                "2026-12-23T08:20:34Z"
+                "2026-12-23T12:55:26Z"
               ],
               [
                 "star_align_units_C-lane1",
                 "results/trimmed/C-lane1/C-lane1_R1.fastq.gz",
                 "141.9 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_C-lane1",
                 "results/trimmed/C-lane1/C-lane1_R2.fastq.gz",
                 "142.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_D-lane1",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_D-lane1",
                 "resources/star_genome/genomeParameters.txt",
                 "736 B",
-                "2026-12-23T08:20:34Z"
+                "2026-12-23T12:55:26Z"
               ],
               [
                 "star_align_units_D-lane1",
                 "results/trimmed/D-lane1/D-lane1_R1.fastq.gz",
                 "145.8 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_D-lane1",
                 "results/trimmed/D-lane1/D-lane1_R2.fastq.gz",
                 "146.1 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_E-lane1",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_E-lane1",
                 "resources/star_genome/genomeParameters.txt",
                 "736 B",
-                "2026-12-23T08:20:34Z"
+                "2026-12-23T12:55:26Z"
               ],
               [
                 "star_align_units_E-lane1",
                 "results/trimmed/E-lane1/E-lane1_R1.fastq.gz",
                 "145.9 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_E-lane1",
                 "results/trimmed/E-lane1/E-lane1_R2.fastq.gz",
                 "146.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_F-lane1",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_F-lane1",
                 "resources/star_genome/genomeParameters.txt",
                 "736 B",
-                "2026-12-23T08:20:34Z"
+                "2026-12-23T12:55:26Z"
               ],
               [
                 "star_align_units_F-lane1",
                 "results/trimmed/F-lane1/F-lane1_R1.fastq.gz",
                 "142.2 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_F-lane1",
                 "results/trimmed/F-lane1/F-lane1_R2.fastq.gz",
                 "142.7 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_G-lane1",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_G-lane1",
                 "resources/star_genome/genomeParameters.txt",
                 "736 B",
-                "2026-12-23T08:20:34Z"
+                "2026-12-23T12:55:26Z"
               ],
               [
                 "star_align_units_G-lane1",
                 "results/trimmed/G-lane1/G-lane1_R1.fastq.gz",
                 "142.3 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_G-lane1",
                 "results/trimmed/G-lane1/G-lane1_R2.fastq.gz",
                 "142.7 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_H-lane1",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_H-lane1",
                 "resources/star_genome/genomeParameters.txt",
                 "736 B",
-                "2026-12-23T08:20:34Z"
+                "2026-12-23T12:55:26Z"
               ],
               [
                 "star_align_units_H-lane1",
                 "results/trimmed/H-lane1/H-lane1_R1.fastq.gz",
                 "145.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_align_units_H-lane1",
                 "results/trimmed/H-lane1/H-lane1_R2.fastq.gz",
                 "145.8 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_index",
                 "resources/genome.fasta",
                 "317.7 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ],
               [
                 "star_index",
                 "resources/genome.gtf",
                 "160.4 KiB",
-                "2026-12-23T08:20:09Z"
+                "2026-12-23T12:55:06Z"
               ]
             ]
           },
@@ -4205,7 +4205,7 @@
           ],
           [
             "Workflow git HEAD",
-            "ddf1da560f0a523dafa777a4283dad8fd631df0e"
+            "42f5583ed62e9f76dd34a4c302173912d94914a8"
           ],
           [
             "Env lock bwa_index",
@@ -5824,5 +5824,5 @@
   "metadata": {},
   "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-rnaseq-star-deseq2/.oxo-flow/checkpoint.json",
   "workflow_path": "main.oxoflow",
-  "workflow_git_sha": "ddf1da560f0a523dafa777a4283dad8fd631df0e"
+  "workflow_git_sha": "42f5583ed62e9f76dd34a4c302173912d94914a8"
 }
