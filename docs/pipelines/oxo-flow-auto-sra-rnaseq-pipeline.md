@@ -66,17 +66,17 @@ Downloads public data by accessions (network required); `--resume-failed` retrie
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.15.0 (cluster path requires no localrule/lifecycle hooks in engine 0.36; optional failure-email hook is not declared pending engine support for cluster lifecycle hooks, Traitome/oxo-flow#1599)
+**Engine.** oxo-flow >= 0.38.0 (tested with 0.38.0; CI-pinned release asset with SHA-256; single-end routing needs >= 0.15.0; the upstream failure-email hook is not declared pending engine support for cluster lifecycle hooks, Traitome/oxo-flow#1599)
 
 **Toolchain.** conda envs — pinned
 
 **Requirements.**
 
-- Reference data: STAR index dir and GTF (config index / GTF, e.g. GRCh38)
-- Pre-downloaded .sra files at <sra_data_path>/<SRR>/<SRR>.sra, one metadata TSV row per sample (GSM) with columns: Dataset GSE GSM gene method celline group group_name type platform SRR paired
+- Reference data: STAR index dir and matching GTF (config index / GTF, e.g. GRCh38), and effective_genome_size in bp for bamCoverage BPM normalization (default human GRCh38 2913022398); DGE expects Ensembl ENSG gene IDs
+- Pre-downloaded .sra files at <sra_data_path>/<SRR>/<SRR>.sra and one metadata TSV row per sample (GSM); columns: Dataset GSE GSM gene method celline group group_name type platform SRR paired; SRR joins multiple runs with srr_separator; paired must be PAIRED or SINGLE; group must contain treat and control
 - Sample list in [[sample_groups]] (cohort for PAIRED, single for SINGLE) and config db_id must match the metadata file (see README Usage)
 - ENCODE path (main_encode.oxoflow): pre-downloaded FASTQs in 00_raw_data/ and metadata with sample / R1_file_accession / R2_file_accession / runtype columns
-- Compute: up to 20 threads / 10 GB per rule (align_and_count); 8 (data_clean_pair); 10 (bamtobw); 4 (build_bam_index)
+- Compute: up to 20 threads / 10 GB per rule (align_and_count); 8 (data_clean_pair); 10 (bamtobw); 4 (build_bam_index); at most 2 concurrent STAR alignments, merges and dumps; align 24h and dump 1h time limits
 - Disk: FASTQ, BAM and bigWig intermediates — several tens of GB for a typical cohort
 
 ```bash
@@ -245,7 +245,7 @@ Live verification on the bench covered the paired default path and the single-en
 
 - main_encode.oxoflow (validate + dry-run only; live run requires pre-downloaded ENCODE FASTQs)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/blob/4a2a17516446f050a5dcdb30ee697d3f2542a047/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-auto-sra-rnaseq-pipeline/blob/d34247968b1edca6f4a5c4bae1c8275f58ff2aa7/README.md#test).
 
 ## Fidelity
 

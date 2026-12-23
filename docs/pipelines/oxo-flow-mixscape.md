@@ -8,7 +8,7 @@ description: Pooled CRISPR perturbation analysis with Seurat Mixscape — a snak
 <h1>Pooled CRISPR perturbation analysis with Seurat Mixscape</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-mixscape" data-rating-coverage="full-line">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">crispr</span><span class="ox-tag">scrna-seq</span><span class="ox-tag">mixscape</span><span class="ox-tag">perturbation</span><span class="ox-tag">seurat</span><span class="ox-tag">snakemake</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-mixscape" data-fleet-mode="full"></div>
-<p class="ox-desc">Pooled CRISPR perturbation analysis (scCRISPR-seq / CROP-seq / Perturb-seq) with Seurat Mixscape: per-cell perturbation signatures (CalcPerturbSig), perturbed vs. non-perturbed classification (RunMixscape), LDA + UMAP projection of the perturbed subset, the full visualization suite (classification statistics, perturbation-score density, posterior-probability and optional antibody-expression violin plots via the gated visualize_antibody rule), and reproducibility exports (exact conda envs, runtime config, annotation file). Input is one processed Seurat object per sample.</p>
+<p class="ox-desc">Pooled CRISPR perturbation analysis (scCRISPR-seq / CROP-seq / Perturb-seq) with Seurat Mixscape: per-cell perturbation signatures (CalcPerturbSig), perturbed vs. non-perturbed classification (RunMixscape), LDA + UMAP projection of the perturbed subset, the full visualization suite (classification statistics, perturbation-score density, posterior-probability and optional antibody-expression violin plots via the gated visualize_antibody rule), and reproducibility exports (exact conda envs, runtime config, annotation file). Input is one processed Seurat object per sample carrying the configured assay and perturbation/guide metadata columns (gRNAcall/KOcall by default, remappable).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-mixscape" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-mixscape</code></div>
 </div>
@@ -65,16 +65,16 @@ Point `data_dir=` and `annotation=` at your inputs (see README); the shipped fix
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.12.0
+**Engine.** oxo-flow >= 0.38.0 (tested with 0.38.0; CI-pinned release asset with SHA-256; main.oxoflow declares min_version 0.38.0)
 
 **Toolchain.** conda envs — pinned (r-seurat 4.4.0, r-seuratobject 4.1.4, r-irlba 2.3.5.1, r-matrix 1.6_5, r-mixtools 2.0.0, r-ggplot2 3.5.2, r-scales 1.3.0, r-patchwork 1.2.0, r-data.table 1.14.10, pyyaml 6.0.1); conda/mamba required at runtime, conda binary on PATH for env export
 
 **Requirements.**
 
-- One processed Seurat object per sample, as {data_dir}/{sample}.rds (already normalized/integrated — QC/normalization run upstream)
-- Annotation CSV (name, data columns) mapping sample names to object paths
+- One processed Seurat object per sample, as {data_dir}/{sample}.rds (sample IDs come from [[sample_groups]]; already normalized/integrated — QC/normalization run upstream); the object must carry the configured assay (SCT or RNA) and metadata columns gRNAcall (guide call) and KOcall (target gene / NonTargeting), remappable via grna_col/gene_col/nt_term, with enough non-targeting cells (> n_neighbors) and perturbed cells
+- Annotation CSV (name, data columns) is copied by annot_export as documentation/provenance only; input paths are resolved from {data_dir}/{sample}.rds
 - Optional: 10X Antibody_Capture assay 'AB' for antibody-expression violin plots via the gated visualize_antibody rule
-- Compute: mixscape up to 8 CPUs / 32000 MB (32 GB); lda, visualize and gated visualize_antibody 1 CPU / 32 GB each; export rules 1 CPU / 1 GB; -j controls parallelism
+- Compute: mixscape up to 8 CPUs / 32000 MB (32 GB); lda, visualize and gated visualize_antibody 1 CPU / 32 GB each; export rules 1 CPU / 1 GB; -j controls parallelism and total memory scales as -j x 32 GB
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -297,7 +297,7 @@ Live evidence covers the default-parameters main execution path on the bundled S
 - antibody-expression violin plots (need a CITE-seq AB assay and antibody_capture=AB)
 - upstream r-seurat 4.4.0 fixture generation (bundled fixtures were generated with Seurat 5.4.0)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mixscape/blob/788a5fc23e34e21cec129a0b564e4b4886acfd15/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mixscape/blob/68d46fc5aa76ec049fe4bcd43c53f308a1bff03b/README.md#fidelity).
 
 ## Fidelity
 

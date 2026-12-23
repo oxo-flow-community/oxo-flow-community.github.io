@@ -1,6 +1,6 @@
 ---
 title: "RNA-seq: STAR alignment, DESeq2 differential expression and QC"
-description: "RNA-seq: STAR alignment, DESeq2 differential expression and QC — a snakemake workflow in transcriptomics, 29 rules, 16 tools; run notes and fleet evidence included."
+description: "RNA-seq: STAR alignment, DESeq2 differential expression and QC — a snakemake workflow in transcriptomics, 29 rules, 17 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-rnaseq-star-deseq2</span></div>
 <div class="ox-detail-cols">
@@ -8,7 +8,7 @@ description: "RNA-seq: STAR alignment, DESeq2 differential expression and QC —
 <h1>RNA-seq: STAR alignment, DESeq2 differential expression and QC</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-rnaseq-star-deseq2" data-rating-coverage="default-path">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--sn"><span class="dot" aria-hidden="true"></span>snakemake port</span><span class=ox-tag-sep></span><span class="ox-tag">rna-seq</span><span class="ox-tag">differential-expression</span><span class="ox-tag">deseq2</span><span class="ox-tag">star</span><span class="ox-tag">fastp</span><span class="ox-tag">rseqc</span><span class="ox-tag ox-more-item">multiqc</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+1</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-rnaseq-star-deseq2" data-fleet-mode="full"></div>
-<p class="ox-desc">End-to-end RNA-seq differential-expression analysis with STAR and DESeq2: Ensembl reference download over HTTPS (URLs derived from ref_species/ref_release/ref_build), fastp trimming, STAR alignment with gene counts, RSeQC QC + MultiQC, count matrix with technical-replicate collapse, Ensembl biomaRt gene-symbol annotation, and DESeq2 (normalized counts, PCA plots, per-contrast results with ashr shrinkage and MA plots). Every tool is pinned to an exact conda version for reproducibility (curl included). Per-unit upstream semantics are ported via the engine metadata binding: the units sheet doubles as the metadata table, so per-unit fastp_adapters/fastp_extra overrides and per-unit SRA accessions (the get_sra auto-feed) resolve per unit with the global config as fallback. Config keys are wired end-to-end: samples_file and diffexp_model feed deseq2_init (validated, fail-closed), pca_variables drives the PCA scatter rule, and the multi-contrast contrast_variables/contrast_levels lists are indexed per contrast id. Non-default upstream branches are config-gated and off by default: SRA download (get_sra), single-end mode (fastp_se + star_align_se), raw-read alignment (trimming_activate = false), bwa index and samtools faidx.</p>
+<p class="ox-desc">End-to-end RNA-seq differential-expression analysis with STAR and DESeq2: Ensembl reference download over HTTPS, fastp trimming, STAR alignment with gene counts, RSeQC QC + MultiQC, count matrix with technical-replicate collapse, Ensembl biomaRt or local gene-symbol annotation, and DESeq2 (normalized counts, PCA plots, per-contrast results with ashr shrinkage and MA plots). Per-unit fastp overrides and SRA accessions come from the metadata sheet ([workflow] metadata_file, default config/units.tsv); the count-matrix sample/unit/strandedness mapping comes from [config] units_file (default config/units.tsv); non-default branches (single-end, SRA download, raw-read alignment, bwa index, samtools faidx) are config-gated and off by default. Equivalent analysis steps invoked through oxo-flow; tool-version deviations from upstream are documented in README Fidelity (e.g. biomaRt 2.62.0 vs upstream 2.68).</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-rnaseq-star-deseq2</code></div>
 </div>
@@ -26,7 +26,7 @@ description: "RNA-seq: STAR alignment, DESeq2 differential expression and QC —
 <div class="ox-kv"><span class="k">Ported</span><span class="v">2026-08-15</span></div>
 <div class="ox-kv"><span class="k">License</span><span class="v">Apache-2.0</span></div>
 <div class="ox-kv"><span class="k">Cite</span><span class="v"><a href="https://doi.org/10.48546/workflowhub.workflow.2290.1"><code>10.48546/workflowhub.workflow.2290.1</code></a></span></div>
-<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="star">star</span><span class="tchip" title="fastp">fastp</span><span class="tchip ox-more-item" title="rseqc">rseqc</span><span class="tchip ox-more-item" title="gffutils">gffutils</span><span class="tchip ox-more-item" title="pandas">pandas</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="bioconductor-deseq2">bioconductor-deseq2</span><span class="tchip ox-more-item" title="r-stringr">r-stringr</span><span class="tchip ox-more-item" title="r-ashr">r-ashr</span><span class="tchip ox-more-item" title="bioconductor-biomart">bioconductor-biomart</span><span class="tchip ox-more-item" title="r-tidyverse">r-tidyverse</span><span class="tchip ox-more-item" title="r-dbplyr">r-dbplyr</span><span class="tchip ox-more-item" title="sra-tools">sra-tools</span><span class="tchip ox-more-item" title="bwa">bwa</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="curl">curl</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+14</button></div></div>
+<div class="ox-glance-tools"><span class="k">Tools</span><div class="chips"><span class="tchip" title="star">star</span><span class="tchip" title="fastp">fastp</span><span class="tchip ox-more-item" title="rseqc">rseqc</span><span class="tchip ox-more-item" title="gffutils">gffutils</span><span class="tchip ox-more-item" title="pandas">pandas</span><span class="tchip ox-more-item" title="multiqc">multiqc</span><span class="tchip ox-more-item" title="bioconductor-deseq2">bioconductor-deseq2</span><span class="tchip ox-more-item" title="r-stringr">r-stringr</span><span class="tchip ox-more-item" title="r-ashr">r-ashr</span><span class="tchip ox-more-item" title="bioconductor-biomart">bioconductor-biomart</span><span class="tchip ox-more-item" title="r-tidyverse">r-tidyverse</span><span class="tchip ox-more-item" title="r-dbplyr">r-dbplyr</span><span class="tchip ox-more-item" title="r-cli">r-cli</span><span class="tchip ox-more-item" title="sra-tools">sra-tools</span><span class="tchip ox-more-item" title="bwa">bwa</span><span class="tchip ox-more-item" title="samtools">samtools</span><span class="tchip ox-more-item" title="curl">curl</span><button type="button" class="tchip tchip--more ox-more-toggle" aria-expanded="false" title="Show all tools">+15</button></div></div>
 <p class="cmd">$ oxo-flow pull \
   gh:oxo-flow-community/oxo-flow-rnaseq-star-deseq2</p>
 </div>
@@ -69,12 +69,12 @@ Needs reference genome, annotation and reads — see Requirements.
 
 **Engine.** oxo-flow >= 0.17.0 (the scatter-script substitution used by pca, per-unit fastp_adapters/fastp_extra lookup, the SRA auto-feed {meta.*} binding, and the report = caption annotations all need >= 0.17.0; validated/CI-pinned on v0.38.0)
 
-**Toolchain.** conda envs — pinned
+**Toolchain.** conda envs — pinned; conda or mamba required; oxo-flow auto-creates content-addressed envs on first use
 
 **Requirements.**
 
 - paired-end FASTQ reads per config/units.tsv (raw/<unit-key>_R1.fastq.gz / _R2.fastq.gz) and sample conditions in config/samples.tsv
-- reference genome + annotation downloaded automatically over HTTPS from Ensembl (URLs derived from ref_species/ref_release/ref_build; default GRCh38, release 114) — network access required (also for biomaRt gene-symbol annotation)
+- reference genome + annotation downloaded automatically over HTTPS from Ensembl (URLs derived from ref_species/ref_release/ref_build; default GRCh38, release 114) — network access required (also for biomaRt gene-symbol annotation); for offline runs provide local genome_fasta/annotation_gtf/gene_symbol_map or use --profile tiny (pre-stage conda envs on air-gapped hosts)
 - compute: up to 24 CPUs per rule (star_align); 8 (fastp_pe); 4 (fastp_se, star_index); no per-rule memory limits configured in the workflow
 - disk: several tens of GB — ~30 GB GRCh38 STAR index, plus BAMs and trimmed reads
 
@@ -311,7 +311,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-rnaseq-star-deseq2.svg?v=5347fe2c76" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-rnaseq-star-deseq2.svg?v=5347fe2c76" alt="oxo-flow-rnaseq-star-deseq2 pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-rnaseq-star-deseq2 — End-to-end RNA-seq differential-expression analysis with STAR and DESeq2: Ensembl reference download over HTTPS (URLs derived from ref_species/ref_release/ref_build), fastp trimming, STAR alignment with gene counts, RSeQC QC + MultiQC, count matrix with technical-replicate collapse, Ensembl biomaRt gene-symbol annotation, and DESeq2 (normalized counts, PCA plots, per-contrast results with ashr shrinkage and MA plots).</p>
+<p class="ox-dag-caption">figure · oxo-flow-rnaseq-star-deseq2 — End-to-end RNA-seq differential-expression analysis with STAR and DESeq2: Ensembl reference download over HTTPS, fastp trimming, STAR alignment with gene counts, RSeQC QC + MultiQC, count matrix with technical-replicate collapse, Ensembl biomaRt or local gene-symbol annotation, and DESeq2 (normalized counts, PCA plots, per-contrast results with ashr shrinkage and MA plots).</p>
 
 </div>
 </details>
@@ -383,7 +383,7 @@ The live run executes the default path on the synthetic fixture kit with operato
 - online biomaRt gene-symbol annotation (gene_symbol_map empty by default)
 - gated branches off by default: bwa_index, genome_faidx, fastp_se, get_sra
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2/blob/2fdb74c51fca9971c58f8c91e4f621a96152dad7/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2/blob/42f5583ed62e9f76dd34a4c302173912d94914a8/README.md#fidelity).
 
 ## Fidelity
 

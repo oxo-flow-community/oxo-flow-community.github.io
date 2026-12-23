@@ -8,7 +8,7 @@ description: "ATAC-seq: peak calling and QC — a nextflow workflow in epigenomi
 <h1>ATAC-seq: peak calling and QC</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-atacseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">atac-seq</span><span class="ox-tag">peaks</span><span class="ox-tag">epigenomics</span><span class="ox-tag">single-end</span><span class="ox-tag">paired-end</span><span class="ox-tag">qc</span></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-atacseq" data-fleet-mode="full"></div>
-<p class="ox-desc">ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report. The default plan is the upstream single-end aligner=bwa main path (15 rules, 29 rule instances for the fixture cohort) — the scope of the fleet&#x27;s live-verified run. The 38 further non-default rule names — paired-end, Bowtie2/Chromap/STAR aligners (including the declared Chromap index builder and preflight path-collision guard), prepare_genome convenience rules (gffread/gunzip/untar), reference preparation, khmer genome-size auto-estimation (config.macs_gsize = &quot;&quot;), mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV, R QC plots, and the merged-replicate analysis over _REP\d+ sample groups (53 total) — run only when their config keys are enabled and are covered offline by validate/lint/dry-run and CI.</p>
+<p class="ox-desc">ATAC-seq peak calling and QC for a sample cohort: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM (or Bowtie2/Chromap/STAR) alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and MultiQC. The default single-end aligner=bwa path (15 rules, 29 rule instances for the fixture cohort) is live-verified. The 38 further non-default rule names — paired-end, Bowtie2/Chromap/STAR aligners, prepare-genome convenience rules (gffread/gunzip/untar), reference preparation, khmer genome-size auto-estimation, mitochondrial filtering, consensus peaks/DESeq2, preseq, Picard metrics, ataqv, IGV, R QC plots and merged-replicate analysis over _REP\d+ sample groups (53 total) — run only when their config keys and inputs are enabled and are covered offline by validate/lint/dry-run, executed stub-branch tests and CI. Same tool versions and equivalent analysis steps, invoked through oxo-flow.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-atacseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-atacseq</code></div>
 </div>
@@ -68,16 +68,18 @@ Needs reference genome and peak-calling inputs — see Requirements.
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.36.1 (tested floor; validated on 0.38.0 (CI-pinned; originally 0.36.1+b6702d36)). Uses optional="any" alternative inputs (0.16.0), input_groups (0.17.0), the optional="any" when-gated-producer pruning fix (0.21.2), and expand_inputs gather-pruning behavior (0.32.0); older engines are unsupported. input_groups is active on supported engines; merged-replicate instances run only when merged_samples is non-empty and skip_merge_replicates=false. Relative and absolute config.out_dir (inside or outside the workdir) are supported: input_groups patterns use a zero-width **/ prefix for absolute producer matching, symlink rules resolve absolute inputs, and multiqc runs in scratch with a results symlink plus relative-target cleanup (engine E011-safe).
+**Engine.** oxo-flow >= 0.36.1 (tested floor; validated and CI-pinned on 0.38.0); POSIX host with bash and conda or mamba (no container runtime required).
 
-**Toolchain.** pinned conda envs (envs/*.yaml) for all 53 rules — tool versions mirror the upstream biocontainers tags (multi-tool mulled images decomposed into the tools each rule invokes); envs are created by the engine on first use and pre-built login-side by the bench
+**Toolchain.** pinned conda envs (envs/*.yaml) for all 53 rules (tool versions mirror the upstream biocontainers tags; multi-tool images decomposed into the tools each rule invokes); conda or mamba required; oxo-flow auto-creates content-addressed envs on first use; no container runtime required
 
 **Requirements.**
 
-- reference data: genome FASTA plus a writable .fai path (config.fai; defaults beside the fixture FASTA), BWA index prefix (.amb/.ann/.bwt/.pac/.sa), chrom sizes file, GTF annotation, gene BED, TSS BED (optional blacklist BED); alt-aligner indexes for aligner=bowtie2/chromap/star (Chromap index is built once by alt::chromap_index when aligner=chromap)
-- input: single-end <sample>.fastq.gz reads (default) or <sample>_1/2.fastq.gz (paired=true), declared in [[sample_groups]]; replicate groups use the upstream _REP\d+ suffix and feed config.merged_samples (see README)
+- reference data: genome FASTA plus writable .fai, BWA index prefix (.amb/.ann/.bwt/.pac/.sa), chrom sizes, GTF, gene BED, TSS BED, optional include-regions blacklist BED; alternate aligners need bowtie2_index/chromap_index/star_index
+- input: single-end <raw_dir>/<sample>.fastq.gz (default) or <raw_dir>/<sample>_1/2.fastq.gz (paired=true), sample cohort declared in [[sample_groups]] or overridden with --samples @samples.tsv; replicate groups use _REP\d+ suffixes and feed merged_samples
 - compute: up to 12 CPUs / 72 GB per rule
-- runtime: conda/mamba (the workflow declares envs/*.yaml specs; no Docker/Singularity needed)
+- runtime: conda or mamba for the pinned envs (created automatically on first use; not needed for validate/lint/dry-run); no Docker/Singularity required
+- default macs_gsize=2.7e9 (GRCh37/38 @ 50 bp); set macs_gsize="" for khmer auto-estimation at read_length
+- merged-replicate analysis runs when merged_samples is non-empty and skip_merge_replicates=false; configure merged_samples and out_dir as documented
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -402,7 +404,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-atacseq.svg?v=66c0800618" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-atacseq.svg?v=66c0800618" alt="oxo-flow-atacseq pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-atacseq — ATAC-seq peak calling and QC: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER peak annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and a combined MultiQC report.</p>
+<p class="ox-dag-caption">figure · oxo-flow-atacseq — ATAC-seq peak calling and QC for a sample cohort: FastQC raw-read QC, Trim Galore adapter trimming, BWA-MEM (or Bowtie2/Chromap/STAR) alignment, Picard mark-duplicates, BAMTools filtering, MACS2 broad-peak calling, HOMER annotation, FRiP scoring, normalised bigWig tracks, deepTools QC plots and MultiQC.</p>
 
 </div>
 </details>
@@ -495,7 +497,7 @@ Live evidence covers the default single-end aligner=bwa main path only: 15 rules
 - preseq, Picard metrics, ataqv, peak-QC plots, IGV, consensus peaks/DESeq2 and R QC plots
 - merged-replicate analysis over _REP replicate sample groups (merge_replicates)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-atacseq/blob/e48324c15a0249e368d149af583b1bacf88e4bd3/README.md#gated-branches).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-atacseq/blob/dbfa95dbc2812d105a8dbc8e0ab062583a7eb7a1/README.md#gated-branches).
 
 ## Fidelity
 

@@ -8,7 +8,7 @@ description: "Single-cell RNA-seq: alignment, quantification and QC — a nextfl
 <h1>Single-cell RNA-seq: alignment, quantification and QC</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-scrnaseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">single-cell</span><span class="ox-tag">scrna-seq</span><span class="ox-tag">cellranger</span><span class="ox-tag">cellranger-arc</span><span class="ox-tag">simpleaf</span><span class="ox-tag">alevin-fry</span><span class="ox-tag ox-more-item">kallisto</span><span class="ox-tag ox-more-item">starsolo</span><span class="ox-tag ox-more-item">10x-genomics</span><span class="ox-tag ox-more-item">nf-core</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-scrnaseq" data-fleet-mode="full"></div>
-<p class="ox-desc">Single-cell RNA-seq analysis from raw FASTQ reads to a final MultiQC report, on all six upstream aligner branches of nf-core/scrnaseq 4.2.0: simpleaf (default, matching upstream; index + quant + optional QCatch), kallisto/bustools (standard/lamanno/nac), STARsolo (incl. legacy iGenomes index upgrade), and the proprietary cellranger (count, or multi with per-modality GEX/VDJ/Ab/CRISPR/CMO via the metadata table; BEAM fails closed because upstream does not implement it) and cellrangerarc (multiome ATAC+GEX) branches, which fail fast with a clear diagnostic unless a licensed 10x Genomics binary is on PATH. All rules run from pinned content-addressed conda environments under envs/ (full transitive closure pinned, no Docker/Singularity). Shared downstream path: FastQC, mtx→h5ad conversion per aligner, CellBender ambient-RNA background removal (skipped for cellrangerarc, like upstream), sample-wise h5ad concatenation, optional Seurat/SingleCellExperiment export, workflow summary + methods description, MultiQC. Reference-prep checks fail closed, destructive configured reference paths are restricted to a dedicated refs/ child root, config/input/meta shell path expansions are quoted, STARsolo supports Gene and Gene Velocyto (separate argv tokens, non-empty Velocyto outputs and fail-closed rejection of unsupported features) with Velocyto layer alignment, and combined-h5ad sample metadata is joined without NaN.</p>
+<p class="ox-desc">Single-cell RNA-seq analysis from raw FASTQ reads to a MultiQC report across nf-core/scrnaseq 4.2.0 aligner branches: simpleaf (default; index + quant + optional QCatch), kallisto/bustools (standard/lamanno/nac), STARsolo (including legacy iGenomes index upgrade), and the proprietary Cell Ranger (count or multiome) and cellranger-arc branches, which fail fast with a diagnostic unless a licensed 10x binary is on PATH. Every rule runs from pinned content-addressed conda environments; shared downstream steps convert matrices to h5ad, run CellBender ambient-RNA removal (not cellrangerarc), concatenate samples, export every applicable h5ad to Seurat/SingleCellExperiment RDS objects (default-on; no skip flag), and build MultiQC. Same tool versions and equivalent analysis steps, invoked through oxo-flow.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-scrnaseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-scrnaseq</code></div>
 </div>
@@ -67,22 +67,22 @@ Needs Cell Ranger reference data and reads — see Requirements; preview with `o
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.36.1 (conda environments, when-gated prebuilt-index handling and per-sample metadata placeholders; cellranger_multi metadata binding needs >= 0.17.0)
+**Engine.** oxo-flow >= 0.36.1 (validated and CI-pinned on v0.36.1; conda environments, when-gated prebuilt-index handling and per-sample metadata placeholders; cellranger_multi metadata binding needs >= 0.17.0)
 
-**Toolchain.** conda environments — 15 content-addressed, exactly pinned specs in envs/ with the full transitive closure pinned per package (channel::name=version=build from the linux-64 solve; helper-bundle hashes embedded); no container backend required. Cell Ranger and cellranger-arc rules require proprietary licensed 10x binaries and fail fast with a diagnostic when absent (they are not conda packages and are not verified on a conda-only host).
+**Toolchain.** conda environments — 15 content-addressed, exactly pinned specs in envs/ with the full transitive closure pinned per package (channel::name=version=build from the linux-64 solve; helper-bundle hashes embedded); conda or mamba required; oxo-flow auto-creates content-addressed envs on first use; no container backend required. Cell Ranger and cellranger-arc rules require proprietary licensed 10x binaries and fail fast with a diagnostic when absent (they are not conda packages and are not verified on a conda-only host).
 
 **Requirements.**
 
-- reference genome FASTA, optionally gzipped (config.fasta, default refs/refdata.fa.gz; shipped synthetic fixture padded to 52 kb); destructive reference output paths (transcriptome, cellrangerarc_reference) must resolve under the dedicated refs/ root (validated by scripts/safe_ref_path.py before rm -rf)
+- reference genome FASTA, optionally gzipped (config.fasta, default refs/refdata.fa.gz; shipped synthetic fixture padded to 52 kb); destructive reference output paths (transcriptome, cellrangerarc_reference) must resolve under the dedicated refs/ root (validated by scripts/safe_ref_path.py before removal; cellrangerarc_mkref reuses an existing unmarked reference directory instead of overwriting it and fails closed if it lacks reference.json)
 - reference-prep rules fail closed: gunzip runs gzip -t and nonempty input/output checks; GTF filtering rejects empty/malformed inputs and zero matching feature lines and logs all sorted sequence IDs
 - default aligner is simpleaf with protocol 10XV2 matching the shipped 10x v2 fixtures; other aligners via --arg aligner=... --arg protocol=...
 - gene-annotation GTF, optionally gzipped (config.gtf, default refs/refdata.gtf.gz)
-- raw FASTQ pair per sample: raw/<sample>_R1.fastq.gz and raw/<sample>_R2.fastq.gz (one pair per sample); for aligner=cellrangerarc five pre-named files per sample: raw/<sample>_{gex,atac}_S1_L001_R{1,2,3}_001.fastq.gz
+- raw FASTQ pair per sample: raw/<sample>_R1.fastq.gz and raw/<sample>_R2.fastq.gz (relative raw/ resolves against the workflow dir; the repo's raw entry is a symlink to test/fixtures/raw for fixture samples S1/S2); for aligner=cellrangerarc five pre-named files per sample: raw/<sample>_{gex,atac}_S1_L001_R{1,2,3}_001.fastq.gz
 - for cellranger_multi=true only: per-modality FASTQ pairs (vdj/ab/beam/crispr/cmo) listed in refs/cellranger_multi_metadata.tsv (GEX always comes from raw/<sample>_R{1,2}.fastq.gz); empty cell = modality absent; plus optional cellranger_multi_gex_reference / cellranger_multi_vdj_reference / cellranger_multi_fb_reference / cellranger_multi_barcodes (upstream --cellranger_index / --cellranger_vdj_index / --fb_reference / --cellranger_multi_barcodes)
 - barcode whitelist per protocol for simpleaf/star (config.whitelist; the four upstream whitelists ship under assets/whitelist/)
-- samplesheet.csv with columns sample,fastq_1,fastq_2,protocol,expected_cells (used by the combined-h5ad step)
+- samplesheet.csv with columns sample,fastq_1,fastq_2,protocol,expected_cells (consumed only by CONCAT_H5AD; alignment/quantification use global config.expected_cells and config.protocol — per-sample cells do not override them; default cohort S1/S2, overridden with --samples @cohort.tsv or --samples S1,S2)
 - compute: up to 12 CPUs / 72 GB per rule (index builds and alignments); 6 CPUs / 36 GB for h5ad conversion, CellBender and concat rules; tool-facing flags use effective_threads/effective_memory_mb; concurrent per-sample rules scale with -j
-- optional pre-built indexes to skip building: cellranger (build_cellranger_index=false + transcriptome), simpleaf_index, kallisto_index (+ txp2gene), star_index, cellrangerarc_reference
+- optional pre-built indexes to skip building: cellranger (build_cellranger_index=false + transcriptome), cellrangerarc (build_cellranger_index=false + cellrangerarc_reference; mkref reuses an unmarked existing reference rather than overwriting it), simpleaf_index, kallisto_index (+ txp2gene), star_index
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -443,7 +443,7 @@ Descriptions are the workflow's own `#` comments from its `[config]` section (an
 
 <a href="/assets/dag/oxo-flow-scrnaseq.svg?v=be0d1203ab" target="_blank" rel="noopener" title="Open at native resolution"><img src="/assets/dag/oxo-flow-scrnaseq.svg?v=be0d1203ab" alt="oxo-flow-scrnaseq pipeline overview" loading="lazy"></a>
 
-<p class="ox-dag-caption">figure · oxo-flow-scrnaseq — Single-cell RNA-seq analysis from raw FASTQ reads to a final MultiQC report, on all six upstream aligner branches of nf-core/scrnaseq 4.2.0: simpleaf (default, matching upstream; index + quant + optional QCatch), kallisto/bustools (standard/lamanno/nac), STARsolo (incl.</p>
+<p class="ox-dag-caption">figure · oxo-flow-scrnaseq — Single-cell RNA-seq analysis from raw FASTQ reads to a MultiQC report across nf-core/scrnaseq 4.2.0 aligner branches: simpleaf (default; index + quant + optional QCatch), kallisto/bustools (standard/lamanno/nac), STARsolo (including legacy iGenomes index upgrade), and the proprietary Cell Ranger (count or multiome) and cellranger-arc branches, which fail fast with a diagnostic unless a licensed 10x binary is on PATH.</p>
 
 </div>
 </details>
@@ -522,7 +522,7 @@ Live verification (2026-08-26/27, engine 0.15.0 + apptainer) covered five config
 - aligner=cellrangerarc (validate/lint only)
 - cellranger_multi mode (validate/lint/dry-run/shell-level only; live run queued)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-scrnaseq/blob/93122d0e7395ed272b68ce134b0e0fd99fa8e7d3/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-scrnaseq/blob/9833558f55c22afc1b1ac3225334f836eec02fa1/README.md#fidelity).
 
 ## Fidelity
 
