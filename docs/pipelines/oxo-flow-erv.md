@@ -52,15 +52,15 @@ Rated ◆ — CI proves `validate` + `dry-run` green with the released engine, b
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.13.1
+**Engine.** oxo-flow >= 0.13.1 (tested with 0.36.1; CI-pinned release asset with SHA-256; compat.yml tests the latest release; main.oxoflow declares min_version 0.13.1)
 
 **Toolchain.** conda envs — exact version pins (fastp 0.23.4, STAR 2.7.7a, samtools 1.15.1, samtools 1.18 for Telescope, subread 2.0.1, bedtools 2.31.1, telescope 1.0.3, numpy 1.23.5, tetranscripts 2.2.3, python 3.10.8; SQuIRE 0.9.9.92 at commit 885bf4d39cdb98c13036a9019bad12c52f4fd790 with python 2.7.15, bedtools 2.25.0, samtools 1.15.1, stringtie 1.3.3b, pyfaidx 0.5.9.5, six 1.16.0, pip 20.0.2, plus the complete urllib3[secure] pip closure: urllib3 1.25.8, certifi 2019.9.11, cryptography 2.8, cffi 1.14.0, pycparser 2.19, enum34 1.1.10, idna 2.9, ipaddress 1.0.18, pyOpenSSL 19.1.0, PySocks 1.7.1; conda-forge + bioconda)
 
 **Requirements.**
 
-- GRCh38/hg38 genome FASTA, GENCODE GTF, UCSC hg38_rmsk.txt and the official ERVmap BED with a chr prefix (3,220 proviruses)
-- reads at reads_dir/<sample>_1.fastq.gz (+ _2.fastq.gz for layout = "pe") for every sample in [[sample_groups]]
-- compute: up to 10 threads per rule (STAR), 32 GB for STAR
+- GRCh38/hg38 genome FASTA, GENCODE GTF, UCSC hg38_rmsk.txt and the official ERVmap BED with a chr prefix (3,220 proviruses); the auto-built star_index_dir [[references]] builder follows [config] (source genome_fa, --sjdbGTFfile gene_gtf, output star_index_dir/genomeParameters.txt, parameters star_sjdb_overhang, star_genome_sa_index_nbases and star_build_threads; defaults 99/6/8 are fixture-sized), so for real hg38 set star_sjdb_overhang = read length - 1 (e.g. 149), star_genome_sa_index_nbases = 14 and a larger star_build_threads, or pre-build a STAR 2.7.7a index containing genomeParameters.txt at star_index_dir (the builder is then skipped, also under --rerun)
+- reads at reads_dir/<sample>_1.fastq.gz (+ _2.fastq.gz for layout = "pe") for every sample in [[sample_groups]]; aggregate_samples (comma-separated GROUP/SAMPLE list) must stay in sync with [[sample_groups]]; squire_read_length must match the reads (default 100 matches the 100 bp fixtures; upstream source default 36)
+- compute: up to 10 threads per rule (STAR), 32 GB for STAR and ERVmap STAR; STAR reference builder 8 threads / 16 GB (see README scheduler resources)
 - conda or mamba at runtime to create the exact-pinned envs/*.yaml environments
 
 ```bash
@@ -335,7 +335,7 @@ A full default-config paired-end live run on 2026-12-15 (engine 0.35.1, bench-sl
 - hg38-scale resources (synthetic fixture only; QC flags are LOW_COUNTS)
 - current surface re-verification after the fixture read-length change (the 2026-12-15 run predates it)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/caef5fd4ab93f16cf794b0c951b63430f93f46b0/README.md#verification).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/4815004180c565269584fa1f91ac9bfe330f4c4f/README.md#verification).
 
 ## Fidelity
 
