@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-eager Report",
-  "generated_at": "2026-12-22T19:19:22.981720147Z",
+  "generated_at": "2026-12-23T05:07:17.434671436Z",
   "workflow_name": "oxo-flow-eager",
   "workflow_version": "0.1.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "163.2s",
+            "value": "190.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -61,7 +61,7 @@
           [
             "bwa_aln_cohort_S1",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -73,13 +73,13 @@
           [
             "damageprofiler_cohort_S1",
             "success",
-            "5.0s",
+            "8.0s",
             "0"
           ],
           [
             "damageprofiler_cohort_S2",
             "success",
-            "4.0s",
+            "8.0s",
             "0"
           ],
           [
@@ -91,61 +91,61 @@
           [
             "fastqc_after_clipping_cohort_S2",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "fastqc_cohort_S1",
             "success",
-            "7.0s",
+            "9.0s",
             "0"
           ],
           [
             "fastqc_cohort_S2",
             "success",
-            "7.0s",
+            "9.0s",
             "0"
           ],
           [
             "input_reads_raw_cohort_S1",
             "success",
-            "25.2s",
+            "6.0s",
             "0"
           ],
           [
             "input_reads_raw_cohort_S2",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "make_bwa_index",
             "success",
-            "4.0s",
+            "6.0s",
             "0"
           ],
           [
             "make_fasta_index",
             "success",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
             "make_seq_dict",
             "success",
-            "4.0s",
+            "7.0s",
             "0"
           ],
           [
             "mapping_reads_ar_cohort_S1",
             "success",
-            "3.0s",
+            "7.0s",
             "0"
           ],
           [
             "mapping_reads_ar_cohort_S2",
             "success",
-            "4.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -163,13 +163,13 @@
           [
             "multiqc",
             "success",
-            "24.0s",
+            "29.0s",
             "0"
           ],
           [
             "pre_ar_reads_input_cohort_S1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -181,37 +181,37 @@
           [
             "preseq_cohort_S1",
             "success",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
             "preseq_cohort_S2",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "qualimap_cohort_S1",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "qualimap_cohort_S2",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_S1",
             "success",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_S2",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ]
         ]
@@ -234,197 +234,197 @@
           [
             "adapter_removal_cohort_S1",
             "4.00s",
-            "3MB",
-            "3.0s",
+            "1MB",
+            "4.0s",
             "0"
           ],
           [
             "adapter_removal_cohort_S2",
             "4.00s",
-            "3MB",
-            "3.0s",
+            "1MB",
+            "4.0s",
             "0"
           ],
           [
             "bwa_aln_cohort_S1",
-            "4.00s",
-            "3MB",
-            "3.0s",
+            "5.00s",
+            "1MB",
+            "5.0s",
             "0"
           ],
           [
             "bwa_aln_cohort_S2",
             "4.00s",
-            "3MB",
-            "4.0s",
+            "1MB",
+            "5.0s",
             "0"
           ],
           [
             "damageprofiler_cohort_S1",
-            "5.00s",
+            "8.00s",
             "1MB",
-            "3.0s",
+            "7.0s",
             "0"
           ],
           [
             "damageprofiler_cohort_S2",
-            "4.00s",
+            "8.00s",
             "1MB",
-            "3.0s",
+            "7.0s",
             "0"
           ],
           [
             "fastqc_after_clipping_cohort_S1",
             "7.00s",
             "3MB",
-            "7.0s",
-            "0"
-          ],
-          [
-            "fastqc_after_clipping_cohort_S2",
-            "6.00s",
-            "1MB",
-            "6.0s",
-            "0"
-          ],
-          [
-            "fastqc_cohort_S1",
-            "7.00s",
-            "3MB",
             "8.0s",
             "0"
           ],
           [
-            "fastqc_cohort_S2",
+            "fastqc_after_clipping_cohort_S2",
             "7.00s",
             "3MB",
             "9.0s",
             "0"
           ],
           [
+            "fastqc_cohort_S1",
+            "9.00s",
+            "1MB",
+            "13.0s",
+            "0"
+          ],
+          [
+            "fastqc_cohort_S2",
+            "9.00s",
+            "3MB",
+            "12.0s",
+            "0"
+          ],
+          [
             "input_reads_raw_cohort_S1",
-            "25.18s",
-            "-",
-            "-",
+            "6.00s",
+            "3MB",
+            "4.0s",
             "0"
           ],
           [
             "input_reads_raw_cohort_S2",
-            "3.00s",
+            "6.00s",
             "3MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "make_bwa_index",
-            "4.00s",
+            "6.00s",
             "1MB",
-            "2.0s",
+            "5.0s",
             "0"
           ],
           [
             "make_fasta_index",
-            "3.00s",
+            "5.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "make_seq_dict",
-            "4.00s",
+            "7.00s",
             "1MB",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "mapping_reads_ar_cohort_S1",
-            "3.00s",
+            "7.00s",
             "1MB",
-            "2.0s",
+            "5.0s",
             "0"
           ],
           [
             "mapping_reads_ar_cohort_S2",
-            "4.00s",
+            "7.00s",
             "1MB",
-            "3.0s",
+            "5.0s",
             "0"
           ],
           [
             "markduplicates_cohort_S1",
             "5.00s",
             "3MB",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "markduplicates_cohort_S2",
             "5.00s",
             "3MB",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "multiqc",
-            "24.00s",
+            "29.00s",
             "1MB",
-            "17.0s",
+            "22.0s",
             "0"
           ],
           [
             "pre_ar_reads_input_cohort_S1",
-            "3.00s",
+            "4.00s",
             "3MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "pre_ar_reads_input_cohort_S2",
             "4.00s",
             "3MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "preseq_cohort_S1",
-            "3.00s",
+            "5.00s",
             "1MB",
-            "2.0s",
+            "5.0s",
             "0"
           ],
           [
             "preseq_cohort_S2",
-            "4.00s",
+            "5.00s",
             "1MB",
-            "2.0s",
+            "5.0s",
             "0"
           ],
           [
             "qualimap_cohort_S1",
-            "5.00s",
+            "7.00s",
             "3MB",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "qualimap_cohort_S2",
-            "5.00s",
+            "7.00s",
             "3MB",
-            "6.0s",
+            "8.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_S1",
-            "3.00s",
+            "5.00s",
             "1MB",
-            "2.0s",
+            "5.0s",
             "0"
           ],
           [
             "samtools_flagstat_cohort_S2",
-            "4.00s",
+            "5.00s",
             "1MB",
-            "2.0s",
+            "5.0s",
             "0"
           ]
         ]
@@ -875,133 +875,133 @@
                 "adapter_removal_cohort_S1",
                 "results/pre_ar_reads/S1_R1.fastq.gz",
                 "26.9 KiB",
-                "2026-12-22T19:07:27Z"
+                "2026-12-23T05:05:27Z"
               ],
               [
                 "adapter_removal_cohort_S1",
                 "results/pre_ar_reads/S1_R2.fastq.gz",
                 "29.5 KiB",
-                "2026-12-22T19:07:27Z"
+                "2026-12-23T05:05:27Z"
               ],
               [
                 "adapter_removal_cohort_S2",
                 "results/pre_ar_reads/S2_R1.fastq.gz",
                 "26.7 KiB",
-                "2026-12-22T19:08:27Z"
+                "2026-12-23T05:05:27Z"
               ],
               [
                 "adapter_removal_cohort_S2",
                 "results/pre_ar_reads/S2_R2.fastq.gz",
                 "29.2 KiB",
-                "2026-12-22T19:08:27Z"
+                "2026-12-23T05:05:27Z"
               ],
               [
                 "bwa_aln_cohort_S1",
                 "results/mapping_reads/S1_R1.fastq.gz",
                 "51.6 KiB",
-                "2026-12-22T19:10:57Z"
+                "2026-12-23T05:05:55Z"
               ],
               [
                 "bwa_aln_cohort_S1",
                 "results/mapping_reads/S1_R2.fastq.gz",
                 "0 B",
-                "2026-12-22T19:10:57Z"
+                "2026-12-23T05:05:55Z"
               ],
               [
                 "bwa_aln_cohort_S1",
                 "results/reference_genome/bwa_index/BWAIndex/reference.fa",
                 "2.5 KiB",
-                "2026-12-22T19:08:57Z"
+                "2026-12-23T05:05:28Z"
               ],
               [
                 "bwa_aln_cohort_S2",
                 "results/mapping_reads/S2_R1.fastq.gz",
-                "51.5 KiB",
-                "2026-12-22T19:11:27Z"
+                "51.6 KiB",
+                "2026-12-23T05:05:55Z"
               ],
               [
                 "bwa_aln_cohort_S2",
                 "results/mapping_reads/S2_R2.fastq.gz",
                 "0 B",
-                "2026-12-22T19:11:27Z"
+                "2026-12-23T05:05:55Z"
               ],
               [
                 "bwa_aln_cohort_S2",
                 "results/reference_genome/bwa_index/BWAIndex/reference.fa",
                 "2.5 KiB",
-                "2026-12-22T19:08:57Z"
+                "2026-12-23T05:05:28Z"
               ],
               [
                 "damageprofiler_cohort_S1",
                 "results/deduplication/S1/S1_rmdup.bam",
-                "12.9 KiB",
-                "2026-12-22T19:13:58Z"
+                "13.0 KiB",
+                "2026-12-23T05:06:21Z"
               ],
               [
                 "damageprofiler_cohort_S1",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-22T19:06:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "damageprofiler_cohort_S1",
                 "results/reference_genome/fasta_index/reference.fa.fai",
                 "39 B",
-                "2026-12-22T19:06:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "damageprofiler_cohort_S2",
                 "results/deduplication/S2/S2_rmdup.bam",
                 "11.9 KiB",
-                "2026-12-22T19:15:28Z"
+                "2026-12-23T05:06:21Z"
               ],
               [
                 "damageprofiler_cohort_S2",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-22T19:06:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "damageprofiler_cohort_S2",
                 "results/reference_genome/fasta_index/reference.fa.fai",
                 "39 B",
-                "2026-12-22T19:06:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "fastqc_after_clipping_cohort_S1",
                 "results/mapping_reads/S1_R1.fastq.gz",
                 "51.6 KiB",
-                "2026-12-22T19:10:57Z"
+                "2026-12-23T05:05:55Z"
               ],
               [
                 "fastqc_after_clipping_cohort_S2",
                 "results/mapping_reads/S2_R1.fastq.gz",
-                "51.5 KiB",
-                "2026-12-22T19:11:27Z"
+                "51.6 KiB",
+                "2026-12-23T05:05:55Z"
               ],
               [
                 "fastqc_cohort_S1",
                 "results/read_input/S1_R1.fastq.gz",
                 "26.9 KiB",
-                "2026-12-22T19:05:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "fastqc_cohort_S1",
                 "results/read_input/S1_R2.fastq.gz",
                 "29.5 KiB",
-                "2026-12-22T19:05:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "fastqc_cohort_S2",
                 "results/read_input/S2_R1.fastq.gz",
                 "26.7 KiB",
-                "2026-12-22T19:05:57Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "fastqc_cohort_S2",
                 "results/read_input/S2_R2.fastq.gz",
                 "29.2 KiB",
-                "2026-12-22T19:05:57Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "input_reads_raw_cohort_S1",
@@ -1031,7 +1031,7 @@
                 "make_bwa_index",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-22T19:06:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "make_fasta_index",
@@ -1043,91 +1043,91 @@
                 "make_seq_dict",
                 "results/reference_genome/fasta_index/reference.fa",
                 "2.5 KiB",
-                "2026-12-22T19:06:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "mapping_reads_ar_cohort_S1",
                 "results/adapterremoval/output/S1_R1_L0.pe.combined.fq.gz",
                 "51.6 KiB",
-                "2026-12-22T19:09:58Z"
+                "2026-12-23T05:05:40Z"
               ],
               [
                 "mapping_reads_ar_cohort_S2",
                 "results/adapterremoval/output/S2_R1_L0.pe.combined.fq.gz",
-                "51.5 KiB",
-                "2026-12-22T19:10:27Z"
+                "51.6 KiB",
+                "2026-12-23T05:05:40Z"
               ],
               [
                 "markduplicates_cohort_S1",
                 "results/mapping/bwa/S1_PE.mapped.bam",
                 "71.3 KiB",
-                "2026-12-22T19:11:57Z"
+                "2026-12-23T05:06:09Z"
               ],
               [
                 "markduplicates_cohort_S2",
                 "results/mapping/bwa/S2_PE.mapped.bam",
                 "70.8 KiB",
-                "2026-12-22T19:12:57Z"
+                "2026-12-23T05:06:09Z"
               ],
               [
                 "pre_ar_reads_input_cohort_S1",
                 "results/read_input/S1_R1.fastq.gz",
                 "26.9 KiB",
-                "2026-12-22T19:05:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "pre_ar_reads_input_cohort_S1",
                 "results/read_input/S1_R2.fastq.gz",
                 "29.5 KiB",
-                "2026-12-22T19:05:27Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "pre_ar_reads_input_cohort_S2",
                 "results/read_input/S2_R1.fastq.gz",
                 "26.7 KiB",
-                "2026-12-22T19:05:57Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "pre_ar_reads_input_cohort_S2",
                 "results/read_input/S2_R2.fastq.gz",
                 "29.2 KiB",
-                "2026-12-22T19:05:57Z"
+                "2026-12-23T05:05:08Z"
               ],
               [
                 "preseq_cohort_S1",
                 "results/mapping/bwa/S1_PE.mapped.bam",
                 "71.3 KiB",
-                "2026-12-22T19:11:57Z"
+                "2026-12-23T05:06:09Z"
               ],
               [
                 "preseq_cohort_S2",
                 "results/mapping/bwa/S2_PE.mapped.bam",
                 "70.8 KiB",
-                "2026-12-22T19:12:57Z"
+                "2026-12-23T05:06:09Z"
               ],
               [
                 "qualimap_cohort_S1",
                 "results/deduplication/S1/S1_rmdup.bam",
-                "12.9 KiB",
-                "2026-12-22T19:13:58Z"
+                "13.0 KiB",
+                "2026-12-23T05:06:21Z"
               ],
               [
                 "qualimap_cohort_S2",
                 "results/deduplication/S2/S2_rmdup.bam",
                 "11.9 KiB",
-                "2026-12-22T19:15:28Z"
+                "2026-12-23T05:06:21Z"
               ],
               [
                 "samtools_flagstat_cohort_S1",
                 "results/mapping/bwa/S1_PE.mapped.bam",
                 "71.3 KiB",
-                "2026-12-22T19:11:57Z"
+                "2026-12-23T05:06:09Z"
               ],
               [
                 "samtools_flagstat_cohort_S2",
                 "results/mapping/bwa/S2_PE.mapped.bam",
                 "70.8 KiB",
-                "2026-12-22T19:12:57Z"
+                "2026-12-23T05:06:09Z"
               ]
             ]
           },
@@ -1615,7 +1615,7 @@
           ],
           [
             "Workflow git HEAD",
-            "510139d6b496eb5d194cfa26d8e6a5f30eda5454"
+            "db46a740ea5fd83c6ab70c310e4cd8a47096c8ee"
           ],
           [
             "Env lock adapter_removal_cohort_S1",
@@ -3500,5 +3500,5 @@
   "metadata": {},
   "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-eager/.oxo-flow/checkpoint.json",
   "workflow_path": "main.oxoflow",
-  "workflow_git_sha": "510139d6b496eb5d194cfa26d8e6a5f30eda5454"
+  "workflow_git_sha": "db46a740ea5fd83c6ab70c310e4cd8a47096c8ee"
 }
