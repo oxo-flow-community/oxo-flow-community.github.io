@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-viralrecon Report",
-  "generated_at": "2026-12-23T10:57:55.049740976Z",
+  "generated_at": "2026-12-23T12:27:48.590373573Z",
   "workflow_name": "oxo-flow-viralrecon",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "245.0s",
+            "value": "239.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,25 +49,25 @@
           [
             "abacas_cohort_S1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "abacas_cohort_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "align_bowtie2_cohort_S1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "align_bowtie2_cohort_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -97,37 +97,37 @@
           [
             "bam_sort_index_cohort_S1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "bam_sort_index_cohort_S2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "bam_sort_index_trimmed_cohort_S1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "bam_sort_index_trimmed_cohort_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "bandage_cohort_S1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "bandage_cohort_S2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -145,7 +145,7 @@
           [
             "build_bowtie2_index",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -169,13 +169,13 @@
           [
             "cat_fastq_cohort_S1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "cat_fastq_cohort_S2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -193,13 +193,13 @@
           [
             "cutadapt_cohort_S2",
             "success",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
             "fastp_cohort_S1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -211,25 +211,25 @@
           [
             "fastqc_primers_cohort_S1",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "fastqc_primers_cohort_S2",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "fastqc_raw_cohort_S1",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastqc_raw_cohort_S2",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -271,19 +271,19 @@
           [
             "freyja_variants_cohort_S1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "freyja_variants_cohort_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "get_nextclade_dataset",
             "success",
-            "8.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -307,7 +307,7 @@
           [
             "ivar_trim_cohort_S1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -361,7 +361,7 @@
           [
             "multiqc",
             "success",
-            "17.0s",
+            "18.0s",
             "0"
           ],
           [
@@ -373,25 +373,25 @@
           [
             "picard_metrics_cohort_S1",
             "success",
-            "10.0s",
+            "11.0s",
             "0"
           ],
           [
             "picard_metrics_cohort_S2",
             "success",
-            "10.0s",
+            "11.0s",
             "0"
           ],
           [
             "plot_mosdepth_amplicon",
             "success",
-            "8.0s",
+            "7.0s",
             "0"
           ],
           [
             "plot_mosdepth_genome",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -409,13 +409,13 @@
           [
             "quast_assembly",
             "success",
-            "7.0s",
+            "6.0s",
             "0"
           ],
           [
             "quast_consensus",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -427,7 +427,7 @@
           [
             "sort_vcf_cohort_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -461,28 +461,28 @@
         "rows": [
           [
             "abacas_cohort_S1",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "abacas_cohort_S2",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "align_bowtie2_cohort_S1",
-            "2.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "align_bowtie2_cohort_S2",
-            "2.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -491,14 +491,14 @@
             "assemble_spades_cohort_S1",
             "6.00s",
             "1MB",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "assemble_spades_cohort_S2",
             "6.00s",
             "1MB",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
@@ -517,42 +517,42 @@
           ],
           [
             "bam_sort_index_cohort_S1",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bam_sort_index_cohort_S2",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bam_sort_index_trimmed_cohort_S1",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bam_sort_index_trimmed_cohort_S2",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bandage_cohort_S1",
-            "3.00s",
+            "2.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "bandage_cohort_S2",
-            "3.00s",
+            "2.00s",
             "3MB",
             "2.0s",
             "0"
@@ -573,7 +573,7 @@
           ],
           [
             "build_bowtie2_index",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
@@ -601,22 +601,22 @@
           ],
           [
             "cat_fastq_cohort_S1",
-            "3.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "cat_fastq_cohort_S2",
-            "3.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "collapse_primers",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -629,14 +629,14 @@
           ],
           [
             "cutadapt_cohort_S2",
-            "4.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "fastp_cohort_S1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "2.0s",
             "0"
@@ -650,37 +650,37 @@
           ],
           [
             "fastqc_primers_cohort_S1",
-            "6.00s",
+            "7.00s",
             "1MB",
             "11.0s",
             "0"
           ],
           [
             "fastqc_primers_cohort_S2",
-            "6.00s",
-            "1MB",
+            "7.00s",
+            "3MB",
             "11.0s",
             "0"
           ],
           [
             "fastqc_raw_cohort_S1",
-            "5.00s",
+            "4.00s",
             "1MB",
             "6.0s",
             "0"
           ],
           [
             "fastqc_raw_cohort_S2",
-            "5.00s",
+            "4.00s",
             "1MB",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
             "fastqc_trim_cohort_S1",
             "4.00s",
             "1MB",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -707,7 +707,7 @@
           [
             "freyja_demix_cohort_S1",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -720,21 +720,21 @@
           ],
           [
             "freyja_variants_cohort_S1",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "freyja_variants_cohort_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "get_nextclade_dataset",
-            "8.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
@@ -762,7 +762,7 @@
           ],
           [
             "ivar_trim_cohort_S1",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -777,7 +777,7 @@
           [
             "kraken2_cohort_S1",
             "2.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
@@ -825,7 +825,7 @@
           ],
           [
             "multiqc",
-            "17.00s",
+            "18.00s",
             "1MB",
             "7.0s",
             "0"
@@ -839,28 +839,28 @@
           ],
           [
             "picard_metrics_cohort_S1",
-            "10.00s",
+            "11.00s",
             "1MB",
             "9.0s",
             "0"
           ],
           [
             "picard_metrics_cohort_S2",
-            "10.00s",
+            "11.00s",
             "1MB",
             "9.0s",
             "0"
           ],
           [
             "plot_mosdepth_amplicon",
-            "8.00s",
+            "7.00s",
             "1MB",
-            "7.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_mosdepth_genome",
-            "6.00s",
+            "5.00s",
             "1MB",
             "6.0s",
             "0"
@@ -881,14 +881,14 @@
           ],
           [
             "quast_assembly",
-            "7.00s",
+            "6.00s",
             "1MB",
             "6.0s",
             "0"
           ],
           [
             "quast_consensus",
-            "5.00s",
+            "6.00s",
             "1MB",
             "5.0s",
             "0"
@@ -902,7 +902,7 @@
           ],
           [
             "sort_vcf_cohort_S2",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -1529,7 +1529,7 @@
                 "abacas_cohort_S1",
                 "assembly/spades/rnaviral/S1.scaffolds.fa.gz",
                 "2.1 KiB",
-                "2026-12-23T10:56:20Z"
+                "2026-12-23T12:26:13Z"
               ],
               [
                 "abacas_cohort_S1",
@@ -1541,7 +1541,7 @@
                 "abacas_cohort_S2",
                 "assembly/spades/rnaviral/S2.scaffolds.fa.gz",
                 "2.1 KiB",
-                "2026-12-23T10:56:20Z"
+                "2026-12-23T12:26:13Z"
               ],
               [
                 "abacas_cohort_S2",
@@ -1553,205 +1553,205 @@
                 "align_bowtie2_cohort_S1",
                 "fastp/S1_1.fastp.fastq.gz",
                 "92.5 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "align_bowtie2_cohort_S1",
                 "fastp/S1_2.fastp.fastq.gz",
                 "92.3 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "align_bowtie2_cohort_S1",
                 "reference/bowtie2/genome.fa.1.bt2",
                 "4.0 MiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S1",
                 "reference/bowtie2/genome.fa.2.bt2",
                 "1.5 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S1",
                 "reference/bowtie2/genome.fa.3.bt2",
                 "17 B",
-                "2026-12-23T10:55:18Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S1",
                 "reference/bowtie2/genome.fa.4.bt2",
                 "1.5 KiB",
-                "2026-12-23T10:55:18Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S1",
                 "reference/bowtie2/genome.fa.rev.1.bt2",
                 "4.0 MiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S1",
                 "reference/bowtie2/genome.fa.rev.2.bt2",
                 "1.5 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S2",
                 "fastp/S2_1.fastp.fastq.gz",
                 "91.9 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "align_bowtie2_cohort_S2",
                 "fastp/S2_2.fastp.fastq.gz",
                 "91.7 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "align_bowtie2_cohort_S2",
                 "reference/bowtie2/genome.fa.1.bt2",
                 "4.0 MiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S2",
                 "reference/bowtie2/genome.fa.2.bt2",
                 "1.5 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S2",
                 "reference/bowtie2/genome.fa.3.bt2",
                 "17 B",
-                "2026-12-23T10:55:18Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S2",
                 "reference/bowtie2/genome.fa.4.bt2",
                 "1.5 KiB",
-                "2026-12-23T10:55:18Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S2",
                 "reference/bowtie2/genome.fa.rev.1.bt2",
                 "4.0 MiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "align_bowtie2_cohort_S2",
                 "reference/bowtie2/genome.fa.rev.2.bt2",
                 "1.5 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "assemble_spades_cohort_S1",
                 "assembly/cutadapt/S1_1.trim.fastq.gz",
                 "110.9 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "assemble_spades_cohort_S1",
                 "assembly/cutadapt/S1_2.trim.fastq.gz",
                 "111.0 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "assemble_spades_cohort_S2",
                 "assembly/cutadapt/S2_1.trim.fastq.gz",
                 "110.6 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "assemble_spades_cohort_S2",
                 "assembly/cutadapt/S2_2.trim.fastq.gz",
                 "110.1 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "assembly_kraken2_reads_cohort_S1",
                 "kraken2/S1.unclassified_1.fastq.gz",
                 "78.5 KiB",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "assembly_kraken2_reads_cohort_S1",
                 "kraken2/S1.unclassified_2.fastq.gz",
                 "78.1 KiB",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "assembly_kraken2_reads_cohort_S2",
                 "kraken2/S2.unclassified_1.fastq.gz",
                 "78.4 KiB",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "assembly_kraken2_reads_cohort_S2",
                 "kraken2/S2.unclassified_2.fastq.gz",
                 "78.1 KiB",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "bam_sort_index_cohort_S1",
                 "variants/bowtie2/S1.bam",
-                "213.1 KiB",
-                "2026-12-23T10:55:42Z"
+                "213.2 KiB",
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "bam_sort_index_cohort_S2",
                 "variants/bowtie2/S2.bam",
-                "211.1 KiB",
-                "2026-12-23T10:55:42Z"
+                "211.2 KiB",
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "bam_sort_index_trimmed_cohort_S1",
                 "variants/bowtie2/S1.ivar_trim.bam",
                 "173.8 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "bam_sort_index_trimmed_cohort_S2",
                 "variants/bowtie2/S2.ivar_trim.bam",
-                "173.3 KiB",
-                "2026-12-23T10:56:06Z"
+                "173.2 KiB",
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "bandage_cohort_S1",
                 "assembly/spades/rnaviral/S1.assembly.gfa.gz",
                 "2.1 KiB",
-                "2026-12-23T10:56:20Z"
+                "2026-12-23T12:26:13Z"
               ],
               [
                 "bandage_cohort_S2",
                 "assembly/spades/rnaviral/S2.assembly.gfa.gz",
                 "2.1 KiB",
-                "2026-12-23T10:56:20Z"
+                "2026-12-23T12:26:13Z"
               ],
               [
                 "blast_assembly_cohort_S1",
                 "assembly/spades/rnaviral/S1.scaffolds.fa.gz",
                 "2.1 KiB",
-                "2026-12-23T10:56:20Z"
+                "2026-12-23T12:26:13Z"
               ],
               [
                 "blast_assembly_cohort_S1",
                 "reference/blastdb/genome.fa.nhr",
                 "59 B",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "blast_assembly_cohort_S1",
                 "reference/blastdb/genome.fa.nin",
                 "120 B",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "blast_assembly_cohort_S1",
                 "reference/blastdb/genome.fa.nsq",
                 "1.5 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "blast_assembly_cohort_S1",
@@ -1769,25 +1769,25 @@
                 "blast_assembly_cohort_S2",
                 "assembly/spades/rnaviral/S2.scaffolds.fa.gz",
                 "2.1 KiB",
-                "2026-12-23T10:56:20Z"
+                "2026-12-23T12:26:13Z"
               ],
               [
                 "blast_assembly_cohort_S2",
                 "reference/blastdb/genome.fa.nhr",
                 "59 B",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "blast_assembly_cohort_S2",
                 "reference/blastdb/genome.fa.nin",
                 "120 B",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "blast_assembly_cohort_S2",
                 "reference/blastdb/genome.fa.nsq",
                 "1.5 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "blast_assembly_cohort_S2",
@@ -1835,7 +1835,7 @@
                 "call_variants_ivar_cohort_S1",
                 "variants/bowtie2/S1.ivar_trim.sorted.bam",
                 "173.9 KiB",
-                "2026-12-23T10:56:17Z"
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "call_variants_ivar_cohort_S2",
@@ -1852,8 +1852,8 @@
               [
                 "call_variants_ivar_cohort_S2",
                 "variants/bowtie2/S2.ivar_trim.sorted.bam",
-                "173.2 KiB",
-                "2026-12-23T10:56:17Z"
+                "173.4 KiB",
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "cat_fastq_cohort_S1",
@@ -1889,85 +1889,85 @@
                 "cutadapt_cohort_S1",
                 "assembly/cutadapt/adapters.sub.fa",
                 "202 B",
-                "2026-12-23T10:55:30Z"
+                "2026-12-23T12:25:28Z"
               ],
               [
                 "cutadapt_cohort_S1",
                 "assembly/reads/S1_1.fastq.gz",
                 "78.5 KiB",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "cutadapt_cohort_S1",
                 "assembly/reads/S1_2.fastq.gz",
                 "78.1 KiB",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "cutadapt_cohort_S2",
                 "assembly/cutadapt/adapters.sub.fa",
                 "202 B",
-                "2026-12-23T10:55:30Z"
+                "2026-12-23T12:25:28Z"
               ],
               [
                 "cutadapt_cohort_S2",
                 "assembly/reads/S2_1.fastq.gz",
                 "78.4 KiB",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "cutadapt_cohort_S2",
                 "assembly/reads/S2_2.fastq.gz",
                 "78.1 KiB",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "fastp_cohort_S1",
                 "fastp/S1_1.fastq.gz",
                 "78.5 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "fastp_cohort_S1",
                 "fastp/S1_2.fastq.gz",
                 "78.3 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "fastp_cohort_S2",
                 "fastp/S2_1.fastq.gz",
                 "78.6 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "fastp_cohort_S2",
                 "fastp/S2_2.fastq.gz",
                 "78.6 KiB",
-                "2026-12-23T10:55:19Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "fastqc_primers_cohort_S1",
                 "assembly/cutadapt/S1_1.trim.fastq.gz",
                 "110.9 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "fastqc_primers_cohort_S1",
                 "assembly/cutadapt/S1_2.trim.fastq.gz",
                 "111.0 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "fastqc_primers_cohort_S2",
                 "assembly/cutadapt/S2_1.trim.fastq.gz",
                 "110.6 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "fastqc_primers_cohort_S2",
                 "assembly/cutadapt/S2_2.trim.fastq.gz",
                 "110.1 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "fastqc_raw_cohort_S1",
@@ -1997,25 +1997,25 @@
                 "fastqc_trim_cohort_S1",
                 "fastp/S1_1.fastp.fastq.gz",
                 "92.5 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "fastqc_trim_cohort_S1",
                 "fastp/S1_2.fastp.fastq.gz",
                 "92.3 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "fastqc_trim_cohort_S2",
                 "fastp/S2_1.fastp.fastq.gz",
                 "91.9 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "fastqc_trim_cohort_S2",
                 "fastp/S2_2.fastp.fastq.gz",
                 "91.7 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "freyja_boot_cohort_S1",
@@ -2033,13 +2033,13 @@
                 "freyja_boot_cohort_S1",
                 "variants/freyja/variants/S1.depth.tsv",
                 "127.8 KiB",
-                "2026-12-23T10:56:30Z"
+                "2026-12-23T12:26:23Z"
               ],
               [
                 "freyja_boot_cohort_S1",
                 "variants/freyja/variants/S1.variants.tsv",
                 "99.2 KiB",
-                "2026-12-23T10:56:30Z"
+                "2026-12-23T12:26:23Z"
               ],
               [
                 "freyja_boot_cohort_S2",
@@ -2057,13 +2057,13 @@
                 "freyja_boot_cohort_S2",
                 "variants/freyja/variants/S2.depth.tsv",
                 "127.8 KiB",
-                "2026-12-23T10:56:30Z"
+                "2026-12-23T12:26:23Z"
               ],
               [
                 "freyja_boot_cohort_S2",
                 "variants/freyja/variants/S2.variants.tsv",
                 "94.3 KiB",
-                "2026-12-23T10:56:30Z"
+                "2026-12-23T12:26:23Z"
               ],
               [
                 "freyja_demix_cohort_S1",
@@ -2081,13 +2081,13 @@
                 "freyja_demix_cohort_S1",
                 "variants/freyja/variants/S1.depth.tsv",
                 "127.8 KiB",
-                "2026-12-23T10:56:30Z"
+                "2026-12-23T12:26:23Z"
               ],
               [
                 "freyja_demix_cohort_S1",
                 "variants/freyja/variants/S1.variants.tsv",
                 "99.2 KiB",
-                "2026-12-23T10:56:30Z"
+                "2026-12-23T12:26:23Z"
               ],
               [
                 "freyja_demix_cohort_S2",
@@ -2105,13 +2105,13 @@
                 "freyja_demix_cohort_S2",
                 "variants/freyja/variants/S2.depth.tsv",
                 "127.8 KiB",
-                "2026-12-23T10:56:30Z"
+                "2026-12-23T12:26:23Z"
               ],
               [
                 "freyja_demix_cohort_S2",
                 "variants/freyja/variants/S2.variants.tsv",
                 "94.3 KiB",
-                "2026-12-23T10:56:30Z"
+                "2026-12-23T12:26:23Z"
               ],
               [
                 "freyja_variants_cohort_S1",
@@ -2123,7 +2123,7 @@
                 "freyja_variants_cohort_S1",
                 "variants/bowtie2/S1.ivar_trim.sorted.bam",
                 "173.9 KiB",
-                "2026-12-23T10:56:17Z"
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "freyja_variants_cohort_S2",
@@ -2134,8 +2134,8 @@
               [
                 "freyja_variants_cohort_S2",
                 "variants/bowtie2/S2.ivar_trim.sorted.bam",
-                "173.2 KiB",
-                "2026-12-23T10:56:17Z"
+                "173.4 KiB",
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "get_nextclade_dataset",
@@ -2171,7 +2171,7 @@
                 "ivar_to_vcf_cohort_S1",
                 "variants/ivar/S1.tsv",
                 "146 B",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "ivar_to_vcf_cohort_S2",
@@ -2189,7 +2189,7 @@
                 "ivar_to_vcf_cohort_S2",
                 "variants/ivar/S2.tsv",
                 "146 B",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "ivar_trim_cohort_S1",
@@ -2201,7 +2201,7 @@
                 "ivar_trim_cohort_S1",
                 "variants/bowtie2/S1.sorted.bam",
                 "174.4 KiB",
-                "2026-12-23T10:55:56Z"
+                "2026-12-23T12:25:49Z"
               ],
               [
                 "ivar_trim_cohort_S2",
@@ -2213,19 +2213,19 @@
                 "ivar_trim_cohort_S2",
                 "variants/bowtie2/S2.sorted.bam",
                 "173.4 KiB",
-                "2026-12-23T10:55:56Z"
+                "2026-12-23T12:25:49Z"
               ],
               [
                 "kraken2_cohort_S1",
                 "fastp/S1_1.fastp.fastq.gz",
                 "92.5 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "kraken2_cohort_S1",
                 "fastp/S1_2.fastp.fastq.gz",
                 "92.3 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "kraken2_cohort_S1",
@@ -2249,13 +2249,13 @@
                 "kraken2_cohort_S2",
                 "fastp/S2_1.fastp.fastq.gz",
                 "91.9 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "kraken2_cohort_S2",
                 "fastp/S2_2.fastp.fastq.gz",
                 "91.7 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "kraken2_cohort_S2",
@@ -2285,127 +2285,127 @@
                 "mosdepth_amplicon_cohort_S1",
                 "reference/primers.collapsed.bed",
                 "64 B",
-                "2026-12-23T10:55:18Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "mosdepth_amplicon_cohort_S1",
                 "variants/bowtie2/S1.ivar_trim.sorted.bam",
                 "173.9 KiB",
-                "2026-12-23T10:56:17Z"
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "mosdepth_amplicon_cohort_S2",
                 "reference/primers.collapsed.bed",
                 "64 B",
-                "2026-12-23T10:55:18Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "mosdepth_amplicon_cohort_S2",
                 "variants/bowtie2/S2.ivar_trim.sorted.bam",
-                "173.2 KiB",
-                "2026-12-23T10:56:17Z"
+                "173.4 KiB",
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "mosdepth_genome_cohort_S1",
                 "variants/bowtie2/S1.ivar_trim.sorted.bam",
                 "173.9 KiB",
-                "2026-12-23T10:56:17Z"
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "mosdepth_genome_cohort_S2",
                 "variants/bowtie2/S2.ivar_trim.sorted.bam",
-                "173.2 KiB",
-                "2026-12-23T10:56:17Z"
+                "173.4 KiB",
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "multiqc",
                 "assembly/cutadapt/log/S1.primer_trim.cutadapt.log",
                 "3.2 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "multiqc",
                 "assembly/cutadapt/log/S2.primer_trim.cutadapt.log",
                 "3.2 KiB",
-                "2026-12-23T10:56:06Z"
+                "2026-12-23T12:26:00Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/aligned_stats/NAx_plot.pdf",
                 "13.3 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/aligned_stats/NGAx_plot.pdf",
                 "13.6 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/aligned_stats/cumulative_plot.pdf",
                 "13.8 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/GC_content_plot.pdf",
                 "13.4 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:35Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/NGx_plot.pdf",
                 "13.4 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:35Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/Nx_plot.pdf",
                 "13.1 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:35Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/S1-scaffolds_coverage_histogram.pdf",
                 "14.5 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/S1.scaffolds_GC_content_plot.pdf",
                 "13.4 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:35Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/S2-scaffolds_coverage_histogram.pdf",
                 "15.1 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/S2.scaffolds_GC_content_plot.pdf",
                 "13.4 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:35Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/coverage_histogram.pdf",
                 "15.7 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/cumulative_plot.pdf",
                 "13.8 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:35Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/basic_stats/gc.icarus.txt",
                 "315 B",
-                "2026-12-23T10:56:42Z"
+                "2026-12-23T12:26:35Z"
               ],
               [
                 "multiqc",
@@ -2417,7 +2417,7 @@
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/S1-scaffolds.misassemblies.gff",
                 "16 B",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
@@ -2429,19 +2429,19 @@
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/S2-scaffolds.misassemblies.gff",
                 "16 B",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/all_alignments_S1-scaffolds.tsv",
                 "317 B",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/all_alignments_S2-scaffolds.tsv",
                 "317 B",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
@@ -2459,13 +2459,13 @@
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/contigs_report_S1-scaffolds.stdout",
                 "2.1 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/contigs_report_S1-scaffolds.unaligned.info",
                 "68 B",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
@@ -2483,13 +2483,13 @@
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/contigs_report_S2-scaffolds.stdout",
                 "2.1 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/contigs_report_S2-scaffolds.unaligned.info",
                 "68 B",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
@@ -2501,7 +2501,7 @@
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/minimap_output/S1-scaffolds.coords.filtered",
                 "193 B",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
@@ -2537,7 +2537,7 @@
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/minimap_output/S2-scaffolds.coords.filtered",
                 "193 B",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
@@ -2567,403 +2567,403 @@
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/misassemblies_frcurve_plot.pdf",
                 "14.2 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/misassemblies_plot.pdf",
                 "9.5 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/misassemblies_report.tex",
                 "1.3 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/misassemblies_report.tsv",
                 "544 B",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/misassemblies_report.txt",
                 "1.3 KiB",
-                "2026-12-23T10:56:43Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/transposed_report_misassemblies.tex",
                 "1.1 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/transposed_report_misassemblies.tsv",
                 "544 B",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/transposed_report_misassemblies.txt",
                 "1.5 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/unaligned_report.tex",
                 "613 B",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/unaligned_report.tsv",
                 "167 B",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/contigs_reports/unaligned_report.txt",
                 "507 B",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/genome_stats/S1-scaffolds_gaps.txt",
                 "12 B",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/genome_stats/S1-scaffolds_genomic_features_any.txt",
                 "420 B",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/genome_stats/S2-scaffolds_gaps.txt",
                 "12 B",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/genome_stats/S2-scaffolds_genomic_features_any.txt",
                 "344 B",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/genome_stats/complete_features_histogram.pdf",
                 "11.5 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:37Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/genome_stats/features_cumulative_plot.pdf",
                 "12.7 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/genome_stats/features_frcurve_plot.pdf",
                 "14.8 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:37Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/genome_stats/genome_fraction_histogram.pdf",
                 "10.5 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:37Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/genome_stats/genome_info.txt",
                 "822 B",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:36Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/icarus.html",
                 "52.5 KiB",
-                "2026-12-23T10:56:45Z"
+                "2026-12-23T12:26:38Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/icarus_viewers/alignment_viewer.html",
                 "764.3 KiB",
-                "2026-12-23T10:56:45Z"
+                "2026-12-23T12:26:38Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/icarus_viewers/contig_size_viewer.html",
                 "762.3 KiB",
-                "2026-12-23T10:56:45Z"
+                "2026-12-23T12:26:38Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/quast.log",
                 "8.6 KiB",
-                "2026-12-23T10:56:45Z"
+                "2026-12-23T12:26:38Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/report.html",
                 "366.5 KiB",
-                "2026-12-23T10:56:45Z"
+                "2026-12-23T12:26:38Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/report.pdf",
                 "52.7 KiB",
-                "2026-12-23T10:56:45Z"
+                "2026-12-23T12:26:38Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/report.tex",
                 "2.5 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:37Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/report.tsv",
                 "1.3 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:37Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/report.txt",
                 "3.2 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:37Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/transposed_report.tex",
                 "2.1 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:37Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/transposed_report.tsv",
                 "1.3 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:37Z"
               ],
               [
                 "multiqc",
                 "assembly/spades/rnaviral/quast.spades/transposed_report.txt",
                 "2.8 KiB",
-                "2026-12-23T10:56:44Z"
+                "2026-12-23T12:26:37Z"
               ],
               [
                 "multiqc",
                 "fastp/S1.fastp.json",
                 "104.2 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "multiqc",
                 "fastp/S2.fastp.json",
                 "104.4 KiB",
-                "2026-12-23T10:55:31Z"
+                "2026-12-23T12:25:29Z"
               ],
               [
                 "multiqc",
                 "kraken2/S1.kraken2.report.txt",
                 "69 B",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "multiqc",
                 "kraken2/S2.kraken2.report.txt",
                 "69 B",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S1_1_fastqc.zip",
                 "296.4 KiB",
-                "2026-12-23T10:55:20Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S1_2_fastqc.zip",
                 "290.0 KiB",
-                "2026-12-23T10:55:20Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S2_1_fastqc.zip",
                 "294.7 KiB",
-                "2026-12-23T10:55:20Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S2_2_fastqc.zip",
                 "295.4 KiB",
-                "2026-12-23T10:55:20Z"
+                "2026-12-23T12:25:18Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S1_1_fastqc.zip",
                 "296.5 KiB",
-                "2026-12-23T10:55:43Z"
+                "2026-12-23T12:25:40Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S1_2_fastqc.zip",
                 "290.0 KiB",
-                "2026-12-23T10:55:43Z"
+                "2026-12-23T12:25:40Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S2_1_fastqc.zip",
                 "294.8 KiB",
-                "2026-12-23T10:55:43Z"
+                "2026-12-23T12:25:40Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S2_2_fastqc.zip",
                 "295.4 KiB",
-                "2026-12-23T10:55:43Z"
+                "2026-12-23T12:25:40Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/log/S1.bowtie2.log",
                 "576 B",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/log/S2.bowtie2.log",
                 "578 B",
-                "2026-12-23T10:55:42Z"
+                "2026-12-23T12:25:39Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/mosdepth/amplicon/all_samples.mosdepth.coverage.tsv",
                 "175 B",
-                "2026-12-23T10:56:53Z"
+                "2026-12-23T12:26:47Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/mosdepth/genome/S1.mosdepth.mosdepth.global.dist.txt",
                 "2.4 KiB",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/mosdepth/genome/S1.mosdepth.mosdepth.summary.txt",
                 "174 B",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/mosdepth/genome/S2.mosdepth.mosdepth.global.dist.txt",
                 "2.5 KiB",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/mosdepth/genome/S2.mosdepth.mosdepth.summary.txt",
                 "174 B",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/picard_metrics/S1.CollectMultipleMetrics.alignment_summary_metrics",
                 "2.5 KiB",
-                "2026-12-23T10:56:40Z"
+                "2026-12-23T12:26:33Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/picard_metrics/S2.CollectMultipleMetrics.alignment_summary_metrics",
                 "2.5 KiB",
-                "2026-12-23T10:56:40Z"
+                "2026-12-23T12:26:33Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/samtools_stats/S1.ivar_trim.sorted.bam.flagstat",
                 "481 B",
-                "2026-12-23T10:56:17Z"
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/samtools_stats/S1.sorted.bam.flagstat",
                 "481 B",
-                "2026-12-23T10:55:56Z"
+                "2026-12-23T12:25:49Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/samtools_stats/S2.ivar_trim.sorted.bam.flagstat",
                 "481 B",
-                "2026-12-23T10:56:17Z"
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "multiqc",
                 "variants/bowtie2/samtools_stats/S2.sorted.bam.flagstat",
                 "481 B",
-                "2026-12-23T10:55:56Z"
+                "2026-12-23T12:25:49Z"
               ],
               [
                 "multiqc",
                 "variants/freyja/bootstrap/S1.lineages.csv",
                 "18 B",
-                "2026-12-23T10:56:41Z"
+                "2026-12-23T12:26:34Z"
               ],
               [
                 "multiqc",
                 "variants/freyja/bootstrap/S1_summarized.csv",
                 "18 B",
-                "2026-12-23T10:56:41Z"
+                "2026-12-23T12:26:34Z"
               ],
               [
                 "multiqc",
                 "variants/freyja/bootstrap/S2.lineages.csv",
                 "18 B",
-                "2026-12-23T10:56:41Z"
+                "2026-12-23T12:26:34Z"
               ],
               [
                 "multiqc",
                 "variants/freyja/bootstrap/S2_summarized.csv",
                 "18 B",
-                "2026-12-23T10:56:41Z"
+                "2026-12-23T12:26:34Z"
               ],
               [
                 "multiqc",
                 "variants/freyja/demix/S1.tsv",
                 "18 B",
-                "2026-12-23T10:56:41Z"
+                "2026-12-23T12:26:34Z"
               ],
               [
                 "multiqc",
                 "variants/freyja/demix/S2.tsv",
                 "18 B",
-                "2026-12-23T10:56:45Z"
+                "2026-12-23T12:26:41Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/S1.bcftools_stats.txt",
                 "3.3 KiB",
-                "2026-12-23T10:56:55Z"
+                "2026-12-23T12:26:56Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/S1.variant_counts_mqc.tsv",
                 "466 B",
-                "2026-12-23T10:56:45Z"
+                "2026-12-23T12:26:41Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/S2.bcftools_stats.txt",
                 "3.3 KiB",
-                "2026-12-23T10:57:02Z"
+                "2026-12-23T12:26:56Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/S2.variant_counts_mqc.tsv",
                 "466 B",
-                "2026-12-23T10:56:50Z"
+                "2026-12-23T12:26:44Z"
               ],
               [
                 "multiqc",
@@ -2981,7 +2981,7 @@
                 "multiqc",
                 "variants/ivar/consensus/bcftools/nextclade/nextclade_clade_mqc.tsv",
                 "21 B",
-                "2026-12-23T10:57:27Z"
+                "2026-12-23T12:27:20Z"
               ],
               [
                 "multiqc",
@@ -2999,409 +2999,409 @@
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/aligned_stats/NAx_plot.pdf",
                 "12.6 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/aligned_stats/NGAx_plot.pdf",
                 "13.0 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/aligned_stats/cumulative_plot.pdf",
                 "13.8 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/basic_stats/GC_content_plot.pdf",
                 "13.0 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/basic_stats/NGx_plot.pdf",
                 "12.7 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/basic_stats/Nx_plot.pdf",
                 "12.4 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/basic_stats/S1.consensus_GC_content_plot.pdf",
                 "12.5 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/basic_stats/S2.consensus_GC_content_plot.pdf",
                 "12.5 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/basic_stats/cumulative_plot.pdf",
                 "13.8 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/basic_stats/gc.icarus.txt",
                 "315 B",
-                "2026-12-23T10:57:23Z"
+                "2026-12-23T12:27:15Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/S1-consensus.mis_contigs.fa",
                 "0 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/S1-consensus.misassemblies.gff",
                 "16 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/S2-consensus.mis_contigs.fa",
                 "0 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/S2-consensus.misassemblies.gff",
                 "16 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/all_alignments_S1-consensus.tsv",
                 "120 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/all_alignments_S2-consensus.tsv",
                 "120 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/contigs_report_S1-consensus.mis_contigs.info",
                 "0 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/contigs_report_S1-consensus.stderr",
                 "924 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/contigs_report_S1-consensus.stdout",
                 "1.6 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/contigs_report_S1-consensus.unaligned.info",
                 "68 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/contigs_report_S2-consensus.mis_contigs.info",
                 "0 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/contigs_report_S2-consensus.stderr",
                 "924 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/contigs_report_S2-consensus.stdout",
                 "1.6 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/contigs_report_S2-consensus.unaligned.info",
                 "68 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S1-consensus.coords",
                 "69 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S1-consensus.coords.filtered",
                 "68 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S1-consensus.coords_tmp",
                 "159 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S1-consensus.sf",
                 "158 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S1-consensus.unaligned",
                 "0 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S1-consensus.used_snps",
                 "0 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S2-consensus.coords",
                 "69 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S2-consensus.coords.filtered",
                 "68 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S2-consensus.coords_tmp",
                 "159 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S2-consensus.sf",
                 "158 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S2-consensus.unaligned",
                 "0 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/minimap_output/S2-consensus.used_snps",
                 "0 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/misassemblies_frcurve_plot.pdf",
                 "13.7 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/misassemblies_plot.pdf",
                 "9.4 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/misassemblies_report.tex",
                 "1.3 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/misassemblies_report.tsv",
                 "542 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/misassemblies_report.txt",
                 "1.3 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/transposed_report_misassemblies.tex",
                 "1.1 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/transposed_report_misassemblies.tsv",
                 "542 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/transposed_report_misassemblies.txt",
                 "1.5 KiB",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/unaligned_report.tex",
                 "621 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/unaligned_report.tsv",
                 "169 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/contigs_reports/unaligned_report.txt",
                 "507 B",
-                "2026-12-23T10:57:24Z"
+                "2026-12-23T12:27:16Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/genome_stats/S1-consensus_gaps.txt",
                 "12 B",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/genome_stats/S1-consensus_genomic_features_any.txt",
                 "224 B",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/genome_stats/S2-consensus_gaps.txt",
                 "12 B",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/genome_stats/S2-consensus_genomic_features_any.txt",
                 "224 B",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/genome_stats/complete_features_histogram.pdf",
                 "11.2 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/genome_stats/features_cumulative_plot.pdf",
                 "12.7 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/genome_stats/features_frcurve_plot.pdf",
                 "14.3 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/genome_stats/genome_fraction_histogram.pdf",
                 "11.9 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/genome_stats/genome_info.txt",
                 "822 B",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/icarus.html",
                 "52.5 KiB",
-                "2026-12-23T10:57:26Z"
+                "2026-12-23T12:27:18Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/icarus_viewers/alignment_viewer.html",
                 "763.4 KiB",
-                "2026-12-23T10:57:26Z"
+                "2026-12-23T12:27:18Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/icarus_viewers/contig_size_viewer.html",
                 "761.6 KiB",
-                "2026-12-23T10:57:26Z"
+                "2026-12-23T12:27:18Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/quast.log",
                 "7.6 KiB",
-                "2026-12-23T10:57:26Z"
+                "2026-12-23T12:27:18Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/report.html",
                 "366.4 KiB",
-                "2026-12-23T10:57:26Z"
+                "2026-12-23T12:27:18Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/report.pdf",
                 "46.3 KiB",
-                "2026-12-23T10:57:26Z"
+                "2026-12-23T12:27:18Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/report.tex",
                 "2.5 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/report.tsv",
                 "1.3 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/report.txt",
                 "3.2 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/transposed_report.tex",
                 "2.1 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/transposed_report.tsv",
                 "1.3 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
                 "variants/ivar/consensus/bcftools/quast.consensus/transposed_report.txt",
                 "2.8 KiB",
-                "2026-12-23T10:57:25Z"
+                "2026-12-23T12:27:17Z"
               ],
               [
                 "multiqc",
@@ -3449,7 +3449,7 @@
                 "picard_metrics_cohort_S1",
                 "variants/bowtie2/S1.ivar_trim.sorted.bam",
                 "173.9 KiB",
-                "2026-12-23T10:56:17Z"
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "picard_metrics_cohort_S2",
@@ -3460,8 +3460,8 @@
               [
                 "picard_metrics_cohort_S2",
                 "variants/bowtie2/S2.ivar_trim.sorted.bam",
-                "173.2 KiB",
-                "2026-12-23T10:56:17Z"
+                "173.4 KiB",
+                "2026-12-23T12:26:11Z"
               ],
               [
                 "plot_mosdepth_amplicon",
@@ -3473,13 +3473,13 @@
                 "plot_mosdepth_amplicon",
                 "variants/bowtie2/mosdepth/amplicon/S1.mosdepth.regions.bed.gz",
                 "105 B",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "plot_mosdepth_amplicon",
                 "variants/bowtie2/mosdepth/amplicon/S2.mosdepth.regions.bed.gz",
                 "108 B",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "plot_mosdepth_genome",
@@ -3491,13 +3491,13 @@
                 "plot_mosdepth_genome",
                 "variants/bowtie2/mosdepth/genome/S1.mosdepth.regions.bed.gz",
                 "290 B",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "plot_mosdepth_genome",
                 "variants/bowtie2/mosdepth/genome/S2.mosdepth.regions.bed.gz",
                 "289 B",
-                "2026-12-23T10:56:28Z"
+                "2026-12-23T12:26:22Z"
               ],
               [
                 "prepare_genome",
@@ -3509,19 +3509,19 @@
                 "prepare_primer_fasta",
                 "reference/primers.fa",
                 "198 B",
-                "2026-12-23T10:55:18Z"
+                "2026-12-23T12:25:17Z"
               ],
               [
                 "quast_assembly",
                 "assembly/spades/rnaviral/S1.scaffolds.fa.gz",
                 "2.1 KiB",
-                "2026-12-23T10:56:20Z"
+                "2026-12-23T12:26:13Z"
               ],
               [
                 "quast_assembly",
                 "assembly/spades/rnaviral/S2.scaffolds.fa.gz",
                 "2.1 KiB",
-                "2026-12-23T10:56:20Z"
+                "2026-12-23T12:26:13Z"
               ],
               [
                 "quast_assembly",
@@ -3563,13 +3563,13 @@
                 "sort_vcf_cohort_S1",
                 "variants/ivar/S1.vcf",
                 "1.0 KiB",
-                "2026-12-23T10:56:45Z"
+                "2026-12-23T12:26:41Z"
               ],
               [
                 "sort_vcf_cohort_S2",
                 "variants/ivar/S2.vcf",
                 "1.0 KiB",
-                "2026-12-23T10:56:50Z"
+                "2026-12-23T12:26:44Z"
               ],
               [
                 "untar_kraken2_db",
@@ -3587,13 +3587,13 @@
                 "variants_long_table",
                 "variants/ivar/S1.sorted.vcf.gz",
                 "431 B",
-                "2026-12-23T10:56:55Z"
+                "2026-12-23T12:26:56Z"
               ],
               [
                 "variants_long_table",
                 "variants/ivar/S2.sorted.vcf.gz",
                 "431 B",
-                "2026-12-23T10:57:02Z"
+                "2026-12-23T12:26:56Z"
               ],
               [
                 "variants_long_table",
@@ -4411,7 +4411,7 @@
           ],
           [
             "Workflow git HEAD",
-            "a2eb9189b068444a16e01b685811248416727d99"
+            "0c792cd3130966be201321f5c44ff26fb1562d9c"
           ],
           [
             "Env lock abacas_cohort_S1",
@@ -7077,5 +7077,5 @@
   "metadata": {},
   "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-viralrecon/.oxo-flow/checkpoint.json",
   "workflow_path": "main.oxoflow",
-  "workflow_git_sha": "a2eb9189b068444a16e01b685811248416727d99"
+  "workflow_git_sha": "0c792cd3130966be201321f5c44ff26fb1562d9c"
 }
