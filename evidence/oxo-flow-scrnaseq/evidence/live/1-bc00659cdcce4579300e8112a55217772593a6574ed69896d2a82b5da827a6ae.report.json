@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-scrnaseq Report",
-  "generated_at": "2026-12-22T22:36:07.252512404Z",
+  "generated_at": "2026-12-23T11:02:36.534946035Z",
   "workflow_name": "oxo-flow-scrnaseq",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "198.1s",
+            "value": "235.1s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -55,61 +55,61 @@
           [
             "anndata_barcodes_cohort_S2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "anndatar_convert_cellbender_filter_cohort_S1",
             "success",
-            "11.0s",
+            "15.0s",
             "0"
           ],
           [
             "anndatar_convert_cellbender_filter_cohort_S2",
             "success",
-            "11.0s",
+            "15.0s",
             "0"
           ],
           [
             "anndatar_convert_combined_cellbender_filter",
             "success",
-            "11.0s",
+            "14.0s",
             "0"
           ],
           [
             "cellbender_removebackground_cohort_S1",
             "success",
-            "26.0s",
+            "35.0s",
             "0"
           ],
           [
             "cellbender_removebackground_cohort_S2",
             "success",
-            "25.0s",
+            "32.0s",
             "0"
           ],
           [
             "collect_versions",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "concat_h5ad_cellbender_filter",
             "success",
-            "3.0s",
+            "5.1s",
             "0"
           ],
           [
             "fastqc_cohort_S1",
             "success",
-            "7.0s",
+            "9.0s",
             "0"
           ],
           [
             "fastqc_cohort_S2",
             "success",
-            "7.0s",
+            "9.0s",
             "0"
           ],
           [
@@ -121,73 +121,73 @@
           [
             "gunzip_fasta",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "gunzip_gtf",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "methods_description",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "mtx_to_h5ad_simpleaf_cohort_S1",
             "success",
-            "4.0s",
+            "7.0s",
             "0"
           ],
           [
             "mtx_to_h5ad_simpleaf_cohort_S2",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "multiqc",
             "success",
-            "12.0s",
+            "10.0s",
             "0"
           ],
           [
             "qcatch_cohort_S1",
             "success",
-            "13.0s",
+            "15.0s",
             "0"
           ],
           [
             "qcatch_cohort_S2",
             "success",
-            "17.0s",
+            "14.0s",
             "0"
           ],
           [
             "simpleaf_index",
             "success",
-            "7.0s",
+            "13.0s",
             "0"
           ],
           [
             "simpleaf_quant_cohort_S1",
             "success",
-            "20.1s",
+            "5.0s",
             "0"
           ],
           [
             "simpleaf_quant_cohort_S2",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "workflow_summary",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ]
         ]
@@ -216,163 +216,163 @@
           ],
           [
             "anndata_barcodes_cohort_S2",
+            "4.00s",
+            "1MB",
+            "3.0s",
+            "0"
+          ],
+          [
+            "anndatar_convert_cellbender_filter_cohort_S1",
+            "15.00s",
+            "1MB",
+            "13.0s",
+            "0"
+          ],
+          [
+            "anndatar_convert_cellbender_filter_cohort_S2",
+            "15.00s",
+            "1MB",
+            "13.0s",
+            "0"
+          ],
+          [
+            "anndatar_convert_combined_cellbender_filter",
+            "14.00s",
+            "1MB",
+            "13.0s",
+            "0"
+          ],
+          [
+            "cellbender_removebackground_cohort_S1",
+            "35.00s",
+            "826MB",
+            "101.0s",
+            "0"
+          ],
+          [
+            "cellbender_removebackground_cohort_S2",
+            "32.00s",
+            "447MB",
+            "100.0s",
+            "0"
+          ],
+          [
+            "collect_versions",
             "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
-            "anndatar_convert_cellbender_filter_cohort_S1",
-            "11.00s",
-            "3MB",
-            "12.0s",
-            "0"
-          ],
-          [
-            "anndatar_convert_cellbender_filter_cohort_S2",
-            "11.00s",
-            "3MB",
-            "12.0s",
-            "0"
-          ],
-          [
-            "anndatar_convert_combined_cellbender_filter",
-            "11.00s",
-            "3MB",
-            "12.0s",
-            "0"
-          ],
-          [
-            "cellbender_removebackground_cohort_S1",
-            "26.00s",
-            "3MB",
-            "84.0s",
-            "0"
-          ],
-          [
-            "cellbender_removebackground_cohort_S2",
-            "25.00s",
-            "3MB",
-            "87.0s",
-            "0"
-          ],
-          [
-            "collect_versions",
-            "2.00s",
-            "1MB",
-            "1.0s",
-            "0"
-          ],
-          [
             "concat_h5ad_cellbender_filter",
-            "3.00s",
-            "3MB",
-            "3.0s",
+            "5.10s",
+            "-",
+            "-",
             "0"
           ],
           [
             "fastqc_cohort_S1",
-            "7.00s",
-            "3MB",
-            "9.0s",
+            "9.00s",
+            "1MB",
+            "10.0s",
             "0"
           ],
           [
             "fastqc_cohort_S2",
-            "7.00s",
+            "9.00s",
             "3MB",
-            "8.0s",
+            "10.0s",
             "0"
           ],
           [
             "gtf_gene_filter",
             "2.00s",
             "3MB",
-            "1.0s",
+            "2.0s",
             "0"
           ],
           [
             "gunzip_fasta",
-            "2.00s",
+            "3.00s",
             "1MB",
-            "1.0s",
+            "2.0s",
             "0"
           ],
           [
             "gunzip_gtf",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "1.0s",
+            "3.0s",
             "0"
           ],
           [
             "methods_description",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "1.0s",
+            "3.0s",
             "0"
           ],
           [
             "mtx_to_h5ad_simpleaf_cohort_S1",
-            "4.00s",
-            "3MB",
-            "3.0s",
+            "7.00s",
+            "1MB",
+            "4.0s",
             "0"
           ],
           [
             "mtx_to_h5ad_simpleaf_cohort_S2",
-            "3.00s",
-            "3MB",
-            "3.0s",
+            "6.00s",
+            "1MB",
+            "4.0s",
             "0"
           ],
           [
             "multiqc",
-            "12.00s",
+            "10.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "qcatch_cohort_S1",
-            "13.00s",
-            "3MB",
-            "12.0s",
+            "15.00s",
+            "1MB",
+            "14.0s",
             "0"
           ],
           [
             "qcatch_cohort_S2",
-            "17.00s",
+            "14.00s",
             "3MB",
-            "15.0s",
+            "13.0s",
             "0"
           ],
           [
             "simpleaf_index",
-            "7.00s",
-            "3MB",
-            "8.0s",
+            "13.00s",
+            "1MB",
+            "55.0s",
             "0"
           ],
           [
             "simpleaf_quant_cohort_S1",
-            "20.13s",
-            "-",
-            "-",
+            "5.00s",
+            "1MB",
+            "3.0s",
             "0"
           ],
           [
             "simpleaf_quant_cohort_S2",
-            "2.00s",
-            "3MB",
-            "2.0s",
+            "4.00s",
+            "1MB",
+            "3.0s",
             "0"
           ],
           [
             "workflow_summary",
-            "2.00s",
+            "3.00s",
             "1MB",
-            "1.0s",
+            "2.0s",
             "0"
           ]
         ]
@@ -671,67 +671,67 @@
                 "anndata_barcodes_cohort_S1",
                 "results/simpleaf/S1/cellbender_removebackground/S1_cell_barcodes.csv",
                 "1.4 KiB",
-                "2026-12-22T22:32:41Z"
+                "2026-12-23T11:01:35Z"
               ],
               [
                 "anndata_barcodes_cohort_S1",
                 "results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad",
                 "276.0 KiB",
-                "2026-12-22T22:31:29Z"
+                "2026-12-23T11:01:06Z"
               ],
               [
                 "anndata_barcodes_cohort_S2",
                 "results/simpleaf/S2/cellbender_removebackground/S2_cell_barcodes.csv",
                 "1.5 KiB",
-                "2026-12-22T22:33:10Z"
+                "2026-12-23T11:01:35Z"
               ],
               [
                 "anndata_barcodes_cohort_S2",
                 "results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad",
                 "275.9 KiB",
-                "2026-12-22T22:31:58Z"
+                "2026-12-23T11:01:06Z"
               ],
               [
                 "anndatar_convert_cellbender_filter_cohort_S1",
                 "results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad",
                 "79.0 KiB",
-                "2026-12-22T22:33:29Z"
+                "2026-12-23T11:02:01Z"
               ],
               [
                 "anndatar_convert_cellbender_filter_cohort_S2",
                 "results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad",
                 "81.2 KiB",
-                "2026-12-22T22:33:58Z"
+                "2026-12-23T11:02:01Z"
               ],
               [
                 "anndatar_convert_combined_cellbender_filter",
                 "results/simpleaf/mtx_conversions/combined_cellbender_filter_matrix.h5ad",
                 "147.7 KiB",
-                "2026-12-22T22:35:28Z"
+                "2026-12-23T11:02:15Z"
               ],
               [
                 "cellbender_removebackground_cohort_S1",
                 "results/simpleaf/mtx_conversions/S1/S1_raw_matrix.h5ad",
                 "276.0 KiB",
-                "2026-12-22T22:31:29Z"
+                "2026-12-23T11:01:06Z"
               ],
               [
                 "cellbender_removebackground_cohort_S2",
                 "results/simpleaf/mtx_conversions/S2/S2_raw_matrix.h5ad",
                 "275.9 KiB",
-                "2026-12-22T22:31:58Z"
+                "2026-12-23T11:01:06Z"
               ],
               [
                 "concat_h5ad_cellbender_filter",
                 "results/simpleaf/mtx_conversions/S1/S1_cellbender_filter_matrix.h5ad",
                 "79.0 KiB",
-                "2026-12-22T22:33:29Z"
+                "2026-12-23T11:02:01Z"
               ],
               [
                 "concat_h5ad_cellbender_filter",
                 "results/simpleaf/mtx_conversions/S2/S2_cellbender_filter_matrix.h5ad",
                 "81.2 KiB",
-                "2026-12-22T22:33:58Z"
+                "2026-12-23T11:02:01Z"
               ],
               [
                 "fastqc_cohort_S1",
@@ -761,13 +761,13 @@
                 "gtf_gene_filter",
                 "refs/refdata.fa",
                 "50.8 KiB",
-                "2026-12-22T22:26:57Z"
+                "2026-12-23T11:00:06Z"
               ],
               [
                 "gtf_gene_filter",
                 "refs/refdata.gtf",
                 "2.1 KiB",
-                "2026-12-22T22:27:27Z"
+                "2026-12-23T11:00:07Z"
               ],
               [
                 "gunzip_fasta",
@@ -791,409 +791,409 @@
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants.h5ad",
                 "208.2 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat.mtx",
                 "39.3 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat_cols.txt",
                 "66 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat_rows.txt",
                 "13.3 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/collate.json",
                 "258 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/featureDump.txt",
                 "36.6 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/gene_id_to_name.tsv",
                 "36 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/generate_permit_list.json",
                 "1.3 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/map.collated.rad",
                 "2.9 MiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/permit_freq.bin",
                 "12.5 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/permit_map.bin",
                 "12.5 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/quant.json",
                 "1.4 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/simpleaf_map_info.json",
                 "632 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/unmapped_bc_count_collated.bin",
                 "8 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants.h5ad",
-                "207.5 KiB",
-                "2026-12-22T22:30:27Z"
+                "208.1 KiB",
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat.mtx",
                 "39.2 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat_cols.txt",
                 "66 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat_rows.txt",
                 "13.3 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/collate.json",
                 "258 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/featureDump.txt",
                 "36.5 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/gene_id_to_name.tsv",
                 "36 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/generate_permit_list.json",
                 "1.3 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/map.collated.rad",
                 "2.9 MiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/permit_freq.bin",
                 "12.5 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/permit_map.bin",
                 "12.5 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/quant.json",
                 "1.4 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/simpleaf_map_info.json",
                 "632 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "mtx_to_h5ad_simpleaf_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/unmapped_bc_count_collated.bin",
                 "8 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S1_1_fastqc.html",
                 "471.0 KiB",
-                "2026-12-22T22:26:00Z"
+                "2026-12-23T11:00:10Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S1_1_fastqc.zip",
                 "343.9 KiB",
-                "2026-12-22T22:26:00Z"
+                "2026-12-23T11:00:10Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S1_2_fastqc.html",
                 "670.7 KiB",
-                "2026-12-22T22:26:01Z"
+                "2026-12-23T11:00:12Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S1_2_fastqc.zip",
                 "294.2 KiB",
-                "2026-12-22T22:26:01Z"
+                "2026-12-23T11:00:12Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S2_1_fastqc.html",
                 "470.5 KiB",
-                "2026-12-22T22:26:29Z"
+                "2026-12-23T11:00:09Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S2_1_fastqc.zip",
                 "343.6 KiB",
-                "2026-12-22T22:26:29Z"
+                "2026-12-23T11:00:09Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S2_2_fastqc.html",
                 "670.3 KiB",
-                "2026-12-22T22:26:31Z"
+                "2026-12-23T11:00:11Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/S2_2_fastqc.zip",
                 "293.6 KiB",
-                "2026-12-22T22:26:31Z"
+                "2026-12-23T11:00:11Z"
               ],
               [
                 "multiqc",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants.h5ad",
                 "208.2 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "multiqc",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants.h5ad",
-                "207.5 KiB",
-                "2026-12-22T22:30:27Z"
+                "208.1 KiB",
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants.h5ad",
                 "208.2 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat.mtx",
                 "39.3 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat_cols.txt",
                 "66 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/alevin/quants_mat_rows.txt",
                 "13.3 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/collate.json",
                 "258 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/featureDump.txt",
                 "36.6 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/gene_id_to_name.tsv",
                 "36 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/generate_permit_list.json",
                 "1.3 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/map.collated.rad",
                 "2.9 MiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/permit_freq.bin",
                 "12.5 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/permit_map.bin",
                 "12.5 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/quant.json",
                 "1.4 KiB",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/simpleaf_map_info.json",
                 "632 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S1",
                 "results/simpleaf/S1/simpleaf_quant/af_quant/unmapped_bc_count_collated.bin",
                 "8 B",
-                "2026-12-22T22:29:57Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants.h5ad",
-                "207.5 KiB",
-                "2026-12-22T22:30:27Z"
+                "208.1 KiB",
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat.mtx",
                 "39.2 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat_cols.txt",
                 "66 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/alevin/quants_mat_rows.txt",
                 "13.3 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/collate.json",
                 "258 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/featureDump.txt",
                 "36.5 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/gene_id_to_name.tsv",
                 "36 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/generate_permit_list.json",
                 "1.3 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/map.collated.rad",
                 "2.9 MiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/permit_freq.bin",
                 "12.5 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/permit_map.bin",
                 "12.5 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/quant.json",
                 "1.4 KiB",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/simpleaf_map_info.json",
                 "632 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "qcatch_cohort_S2",
                 "results/simpleaf/S2/simpleaf_quant/af_quant/unmapped_bc_count_collated.bin",
                 "8 B",
-                "2026-12-22T22:30:27Z"
+                "2026-12-23T11:00:47Z"
               ],
               [
                 "simpleaf_index",
                 "refs/refdata.fa",
                 "50.8 KiB",
-                "2026-12-22T22:26:57Z"
+                "2026-12-23T11:00:06Z"
               ],
               [
                 "simpleaf_index",
                 "refs/refdata_genes.gtf",
                 "2.0 KiB",
-                "2026-12-22T22:28:57Z"
+                "2026-12-23T11:00:17Z"
               ],
               [
                 "simpleaf_quant_cohort_S1",
@@ -1531,7 +1531,7 @@
           ],
           [
             "Workflow git HEAD",
-            "5bcdcacd2706fe4468fb85fce9325d661ee57e8c"
+            "9833558f55c22afc1b1ac3225334f836eec02fa1"
           ],
           [
             "Env lock anndata_barcodes_cohort_S1",
@@ -2644,5 +2644,5 @@
   "metadata": {},
   "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-scrnaseq/.oxo-flow/checkpoint.json",
   "workflow_path": "main.oxoflow",
-  "workflow_git_sha": "5bcdcacd2706fe4468fb85fce9325d661ee57e8c"
+  "workflow_git_sha": "9833558f55c22afc1b1ac3225334f836eec02fa1"
 }
