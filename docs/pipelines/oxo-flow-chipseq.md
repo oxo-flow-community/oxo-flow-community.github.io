@@ -600,7 +600,7 @@ Live evidence covers the default configuration (aligner=bwa, paired-end, narrow_
 - gated branches off by default
 - multi-antibody mode (profiles/multi_antibody.toml)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/a0b5e033608c1606d012600dc30c2501959cef46/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/353b8e98a61fc7ba7160e7f60e3b9661536b6935/README.md#fidelity).
 
 ## Fidelity
 
