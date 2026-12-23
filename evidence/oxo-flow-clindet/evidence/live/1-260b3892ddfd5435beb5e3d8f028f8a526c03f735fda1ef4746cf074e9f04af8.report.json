@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-clindet Report",
-  "generated_at": "2026-12-23T03:13:14.664420848Z",
+  "generated_at": "2026-12-23T12:23:03.143953864Z",
   "workflow_name": "oxo-flow-clindet",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "384.7s",
+            "value": "373.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -61,7 +61,7 @@
           [
             "M2_contam_mini",
             "success",
-            "5.7s",
+            "5.0s",
             "0"
           ],
           [
@@ -91,19 +91,19 @@
           [
             "bam_flagstat_normal_mini",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "bam_flagstat_tumor_mini",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "bed_to_interval_list_mini",
             "success",
-            "7.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -115,7 +115,7 @@
           [
             "call_strelka_manta_germline_mini",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -133,31 +133,31 @@
           [
             "combined_multiqc",
             "success",
-            "9.0s",
+            "8.0s",
             "0"
           ],
           [
             "combined_multiqc_prep_multiqc_data",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "fastp_normal_sample_mini",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
             "fastp_tumor_sample_mini",
             "success",
-            "6.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastp_tumor_sample_unpaired_mini2",
             "success",
-            "6.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -169,7 +169,7 @@
           [
             "make_region_bed_list",
             "success",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -187,19 +187,19 @@
           [
             "map_reads_tumor_unpaired_mini2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "mark_duplicates_normal_mini",
             "success",
-            "10.0s",
+            "7.0s",
             "0"
           ],
           [
             "mark_duplicates_tumor_mini",
             "success",
-            "10.0s",
+            "8.0s",
             "0"
           ],
           [
@@ -211,7 +211,7 @@
           [
             "merge_paired_vcf_mini",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -223,13 +223,13 @@
           [
             "merge_strelka_somatic_manta_mini",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "merge_unpaired_vcf_mini2",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -247,7 +247,7 @@
           [
             "mutect2_mini",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -271,13 +271,13 @@
           [
             "prep_multiqc_data_tumor_only_mini2",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
             "recal_link_normal_mini",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -289,7 +289,7 @@
           [
             "recal_link_tumor_unpaired_mini2",
             "success",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -301,13 +301,13 @@
           [
             "reference_index",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
             "target_bed_index",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -349,7 +349,7 @@
           [
             "unpaired_mutect2_call_mini2",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -373,19 +373,19 @@
           [
             "vardict_paired_mode_mini",
             "success",
-            "6.0s",
+            "5.0s",
             "0"
           ],
           [
             "varscan2_call_mini",
             "success",
-            "10.0s",
+            "9.0s",
             "0"
           ],
           [
             "varscan2_call_unpaired_indel_mini2",
             "success",
-            "5.0s",
+            "8.0s",
             "0"
           ],
           [
@@ -397,7 +397,7 @@
           [
             "varscan2_merge_somatic_mini",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -409,7 +409,7 @@
           [
             "varscan2_mpileup_mini",
             "success",
-            "6.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -433,19 +433,19 @@
           [
             "vcf_norm_HaplotypeCaller_mini",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "vcf_norm_Mutect2_mini",
             "success",
-            "3.0s",
+            "6.0s",
             "0"
           ],
           [
             "vcf_norm_germline_strelkamanta_mini",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -457,7 +457,7 @@
           [
             "vcf_norm_vardict_mini",
             "success",
-            "5.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -494,14 +494,14 @@
             "M2_ST_mini",
             "5.00s",
             "1MB",
-            "9.0s",
+            "8.0s",
             "0"
           ],
           [
             "M2_contam_mini",
-            "5.72s",
-            "-",
-            "-",
+            "5.00s",
+            "3MB",
+            "6.0s",
             "0"
           ],
           [
@@ -534,21 +534,21 @@
           ],
           [
             "bam_flagstat_normal_mini",
-            "3.00s",
+            "4.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "bam_flagstat_tumor_mini",
-            "3.00s",
+            "4.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "bed_to_interval_list_mini",
-            "7.00s",
+            "6.00s",
             "1MB",
             "5.0s",
             "0"
@@ -557,12 +557,12 @@
             "call_config_strelka_mini",
             "5.00s",
             "1MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "call_strelka_manta_germline_mini",
-            "6.00s",
+            "5.00s",
             "1MB",
             "2.0s",
             "0"
@@ -578,40 +578,40 @@
             "call_variants_HaplotypeCaller_mini",
             "10.00s",
             "1MB",
-            "26.0s",
+            "27.0s",
             "0"
           ],
           [
             "combined_multiqc",
-            "9.00s",
+            "8.00s",
             "1MB",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "combined_multiqc_prep_multiqc_data",
-            "5.00s",
+            "6.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "fastp_normal_sample_mini",
-            "6.00s",
+            "5.00s",
             "1MB",
             "6.0s",
             "0"
           ],
           [
             "fastp_tumor_sample_mini",
-            "6.00s",
+            "4.00s",
             "1MB",
             "6.0s",
             "0"
           ],
           [
             "fastp_tumor_sample_unpaired_mini2",
-            "6.00s",
+            "4.00s",
             "1MB",
             "6.0s",
             "0"
@@ -620,12 +620,12 @@
             "lofreq_somatic_unpaired_mini2",
             "4.00s",
             "1MB",
-            "14.0s",
+            "15.0s",
             "0"
           ],
           [
             "make_region_bed_list",
-            "5.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -634,7 +634,7 @@
             "map_reads_normal_mini",
             "4.00s",
             "1MB",
-            "11.0s",
+            "10.0s",
             "0"
           ],
           [
@@ -646,23 +646,23 @@
           ],
           [
             "map_reads_tumor_unpaired_mini2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "10.0s",
             "0"
           ],
           [
             "mark_duplicates_normal_mini",
-            "10.00s",
+            "7.00s",
             "1MB",
-            "9.0s",
+            "6.0s",
             "0"
           ],
           [
             "mark_duplicates_tumor_mini",
-            "10.00s",
+            "8.00s",
             "1MB",
-            "9.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -674,7 +674,7 @@
           ],
           [
             "merge_paired_vcf_mini",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -688,23 +688,23 @@
           ],
           [
             "merge_strelka_somatic_manta_mini",
-            "3.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "merge_unpaired_vcf_mini2",
             "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
+            "merge_unpaired_vcf_mini2",
+            "5.00s",
+            "1MB",
+            "4.0s",
+            "0"
+          ],
+          [
             "muse_call_mini",
             "3.00s",
             "1MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -716,7 +716,7 @@
           ],
           [
             "mutect2_mini",
-            "6.00s",
+            "5.00s",
             "1MB",
             "12.0s",
             "0"
@@ -732,7 +732,7 @@
             "picard_collect_wes_tumor_mini",
             "22.00s",
             "1MB",
-            "21.0s",
+            "22.0s",
             "0"
           ],
           [
@@ -744,16 +744,16 @@
           ],
           [
             "prep_multiqc_data_tumor_only_mini2",
-            "6.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "recal_link_normal_mini",
-            "5.00s",
+            "4.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -765,9 +765,9 @@
           ],
           [
             "recal_link_tumor_unpaired_mini2",
-            "5.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -779,14 +779,14 @@
           ],
           [
             "reference_index",
-            "6.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "target_bed_index",
-            "6.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
@@ -809,14 +809,14 @@
             "unpaired_call_strelka_manta_mini2",
             "5.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "unpaired_call_variants_HaplotypeCaller_mini2",
             "5.00s",
             "1MB",
-            "11.0s",
+            "10.0s",
             "0"
           ],
           [
@@ -835,7 +835,7 @@
           ],
           [
             "unpaired_mutect2_call_mini2",
-            "5.00s",
+            "6.00s",
             "1MB",
             "10.0s",
             "0"
@@ -863,23 +863,23 @@
           ],
           [
             "vardict_paired_mode_mini",
-            "6.00s",
+            "5.00s",
             "1MB",
             "15.0s",
             "0"
           ],
           [
             "varscan2_call_mini",
-            "10.00s",
+            "9.00s",
             "1MB",
-            "9.0s",
+            "8.0s",
             "0"
           ],
           [
             "varscan2_call_unpaired_indel_mini2",
-            "5.00s",
+            "8.00s",
             "1MB",
-            "5.0s",
+            "8.0s",
             "0"
           ],
           [
@@ -891,7 +891,7 @@
           ],
           [
             "varscan2_merge_somatic_mini",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -905,7 +905,7 @@
           ],
           [
             "varscan2_mpileup_mini",
-            "6.00s",
+            "4.00s",
             "3MB",
             "5.0s",
             "0"
@@ -913,7 +913,7 @@
           [
             "varscan2_mpileup_unpaired_mini2",
             "5.00s",
-            "1MB",
+            "3MB",
             "4.0s",
             "0"
           ],
@@ -933,21 +933,21 @@
           ],
           [
             "vcf_norm_HaplotypeCaller_mini",
-            "3.00s",
+            "6.00s",
             "1MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "vcf_norm_Mutect2_mini",
-            "3.00s",
+            "6.00s",
             "1MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "vcf_norm_germline_strelkamanta_mini",
-            "5.00s",
+            "4.00s",
             "1MB",
             "4.0s",
             "0"
@@ -961,9 +961,9 @@
           ],
           [
             "vcf_norm_vardict_mini",
-            "5.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -1107,7 +1107,7 @@
           ],
           [
             "mark_duplicates_tumor_mini",
-            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-clindet' && conda run --no-capture-output -n gatk4-f6e6374c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''mini_test/hg38_chr21/results/dedup/paired'\\'' '\\''mini_test/hg38_chr21/results/qc/dedup/paired'\\''\nset -euo pipefail\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/mark_duplicates_tumor.mini.XXXXXX\") || exit 1\ntrap '\\''rm -rf \"$SCRATCH\"'\\'' EXIT\nexport _JAVA_OPTIONS=\"-Djava.io.tmpdir=$SCRATCH\"\ngatk MarkDuplicates --CREATE_INDEX true --VALIDATION_STRINGENCY SILENT -I mini_test/hg38_chr21/results/mapped/paired/mini-T.sorted.bam -O mini_test/hg38_chr21/results/dedup/paired/mini-T.sorted.bam -M mini_test/hg38_chr21/results/qc/dedup/paired/mini-T.metrics.txt'"
+            "cd '/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-clindet' && conda run --no-capture-output -n gatk4-f6e6374c bash -c 'export PATH=\"$CONDA_PREFIX/bin:$PATH\"; mkdir -p '\\''mini_test/hg38_chr21/results/qc/dedup/paired'\\'' '\\''mini_test/hg38_chr21/results/dedup/paired'\\''\nset -euo pipefail\nSCRATCH=$(mktemp -d \"${TMPDIR:-/tmp}/mark_duplicates_tumor.mini.XXXXXX\") || exit 1\ntrap '\\''rm -rf \"$SCRATCH\"'\\'' EXIT\nexport _JAVA_OPTIONS=\"-Djava.io.tmpdir=$SCRATCH\"\ngatk MarkDuplicates --CREATE_INDEX true --VALIDATION_STRINGENCY SILENT -I mini_test/hg38_chr21/results/mapped/paired/mini-T.sorted.bam -O mini_test/hg38_chr21/results/dedup/paired/mini-T.sorted.bam -M mini_test/hg38_chr21/results/qc/dedup/paired/mini-T.metrics.txt'"
           ],
           [
             "mark_duplicates_tumor_unpaired_mini2",
@@ -1881,7 +1881,7 @@
                 "M2_SNC_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "M2_SNC_mini",
@@ -1899,7 +1899,7 @@
                 "M2_ST_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "M2_ST_mini",
@@ -1917,37 +1917,37 @@
                 "M2_contam_mini",
                 "mini_test/hg38_chr21/results/recal/mini/mini-NC_pileupsummaries.table",
                 "121 B",
-                "2026-12-23T03:11:16Z"
+                "2026-12-23T12:21:10Z"
               ],
               [
                 "M2_contam_mini",
                 "mini_test/hg38_chr21/results/recal/mini/mini-T_pileupsummaries.table",
                 "120 B",
-                "2026-12-23T03:11:16Z"
+                "2026-12-23T12:21:20Z"
               ],
               [
                 "M2_filter_mini",
                 "mini_test/hg38_chr21/results/recal/contam/mini/mini_calculatecontamination.table",
                 "58 B",
-                "2026-12-23T03:11:34Z"
+                "2026-12-23T12:21:37Z"
               ],
               [
                 "M2_filter_mini",
                 "mini_test/hg38_chr21/results/recal/contam/mini/mini_segments.table",
                 "64 B",
-                "2026-12-23T03:11:33Z"
+                "2026-12-23T12:21:36Z"
               ],
               [
                 "M2_filter_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "M2_filter_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "M2_filter_mini",
@@ -1959,7 +1959,7 @@
                 "M2_filter_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/Mutect2.vcf",
                 "12.0 KiB",
-                "2026-12-23T03:11:20Z"
+                "2026-12-23T12:21:21Z"
               ],
               [
                 "M2_filter_mini",
@@ -1977,37 +1977,37 @@
                 "M2_filter_unpaired_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/Mutect2_raw.vcf",
                 "11.8 KiB",
-                "2026-12-23T03:11:28Z"
+                "2026-12-23T12:21:33Z"
               ],
               [
                 "all_unpaired_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "all_unpaired_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/merge/mini2.vcf",
                 "34.6 KiB",
-                "2026-12-23T03:12:27Z"
+                "2026-12-23T12:22:27Z"
               ],
               [
                 "all_vcf_mini",
                 "mini_test/hg38_chr21/results/vcf_norm/paired/mini/merge/mini.vcf",
                 "23.1 KiB",
-                "2026-12-23T03:13:00Z"
+                "2026-12-23T12:22:51Z"
               ],
               [
                 "bam_flagstat_normal_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "bam_flagstat_tumor_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "bed_to_interval_list_mini",
@@ -2025,13 +2025,13 @@
                 "call_config_strelka_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "call_config_strelka_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "call_config_strelka_mini",
@@ -2043,19 +2043,19 @@
                 "call_config_strelka_mini",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz",
                 "79 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "call_config_strelka_mini",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz.tbi",
                 "108 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "call_strelka_manta_germline_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "call_strelka_manta_germline_mini",
@@ -2067,31 +2067,31 @@
                 "call_strelka_manta_germline_mini",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz",
                 "79 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "call_strelka_manta_germline_mini",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz.tbi",
                 "108 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "call_strelka_manta_germline_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/Manta/results/variants/candidateSmallIndels.vcf.gz",
                 "1.0 KiB",
-                "2026-12-23T03:11:18Z"
+                "2026-12-23T12:21:20Z"
               ],
               [
                 "call_strelka_somatic_manta_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "call_strelka_somatic_manta_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "call_strelka_somatic_manta_mini",
@@ -2103,31 +2103,31 @@
                 "call_strelka_somatic_manta_mini",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz",
                 "79 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "call_strelka_somatic_manta_mini",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz.tbi",
                 "108 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "call_strelka_somatic_manta_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/Manta/results/variants/candidateSmallIndels.vcf.gz",
                 "1.0 KiB",
-                "2026-12-23T03:11:18Z"
+                "2026-12-23T12:21:20Z"
               ],
               [
                 "call_variants_HaplotypeCaller_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "call_variants_HaplotypeCaller_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "call_variants_HaplotypeCaller_mini",
@@ -2145,19 +2145,19 @@
                 "combined_multiqc",
                 "mini_test/hg38_chr21/results/multiqc/filelist.txt",
                 "381 B",
-                "2026-12-23T03:12:07Z"
+                "2026-12-23T12:22:11Z"
               ],
               [
                 "combined_multiqc_prep_multiqc_data",
                 "mini_test/hg38_chr21/results/multiqc_data/mini/filelist.txt",
                 "252 B",
-                "2026-12-23T03:11:51Z"
+                "2026-12-23T12:21:59Z"
               ],
               [
                 "combined_multiqc_prep_multiqc_data",
                 "mini_test/hg38_chr21/results/multiqc_data/mini2/filelist.txt",
                 "129 B",
-                "2026-12-23T03:11:02Z"
+                "2026-12-23T12:21:06Z"
               ],
               [
                 "fastp_normal_sample_mini",
@@ -2199,7 +2199,7 @@
                 "lofreq_somatic_unpaired_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "lofreq_somatic_unpaired_mini2",
@@ -2223,25 +2223,25 @@
                 "map_reads_normal_mini",
                 "mini_test/hg38_chr21/results/ref/reference/reference.fa.bwt",
                 "20.5 KiB",
-                "2026-12-23T03:10:24Z"
+                "2026-12-23T12:20:22Z"
               ],
               [
                 "map_reads_normal_mini",
                 "mini_test/hg38_chr21/results/ref/reference/reference.fa.fai",
                 "39 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:09Z"
               ],
               [
                 "map_reads_normal_mini",
                 "mini_test/hg38_chr21/results/trimmed/mini-NC_R1.fastq.gz",
                 "256.2 KiB",
-                "2026-12-23T03:10:09Z"
+                "2026-12-23T12:20:07Z"
               ],
               [
                 "map_reads_normal_mini",
                 "mini_test/hg38_chr21/results/trimmed/mini-NC_R2.fastq.gz",
                 "255.2 KiB",
-                "2026-12-23T03:10:09Z"
+                "2026-12-23T12:20:07Z"
               ],
               [
                 "map_reads_tumor_mini",
@@ -2253,25 +2253,25 @@
                 "map_reads_tumor_mini",
                 "mini_test/hg38_chr21/results/ref/reference/reference.fa.bwt",
                 "20.5 KiB",
-                "2026-12-23T03:10:24Z"
+                "2026-12-23T12:20:22Z"
               ],
               [
                 "map_reads_tumor_mini",
                 "mini_test/hg38_chr21/results/ref/reference/reference.fa.fai",
                 "39 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:09Z"
               ],
               [
                 "map_reads_tumor_mini",
                 "mini_test/hg38_chr21/results/trimmed/mini-T_R1.fastq.gz",
                 "252.5 KiB",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:07Z"
               ],
               [
                 "map_reads_tumor_mini",
                 "mini_test/hg38_chr21/results/trimmed/mini-T_R2.fastq.gz",
                 "252.4 KiB",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:07Z"
               ],
               [
                 "map_reads_tumor_unpaired_mini2",
@@ -2283,145 +2283,145 @@
                 "map_reads_tumor_unpaired_mini2",
                 "mini_test/hg38_chr21/results/ref/reference/reference.fa.bwt",
                 "20.5 KiB",
-                "2026-12-23T03:10:24Z"
+                "2026-12-23T12:20:22Z"
               ],
               [
                 "map_reads_tumor_unpaired_mini2",
                 "mini_test/hg38_chr21/results/ref/reference/reference.fa.fai",
                 "39 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:09Z"
               ],
               [
                 "map_reads_tumor_unpaired_mini2",
                 "mini_test/hg38_chr21/results/trimmed/mini2-T_R1.fastq.gz",
                 "252.6 KiB",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:07Z"
               ],
               [
                 "map_reads_tumor_unpaired_mini2",
                 "mini_test/hg38_chr21/results/trimmed/mini2-T_R2.fastq.gz",
                 "252.5 KiB",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:07Z"
               ],
               [
                 "mark_duplicates_normal_mini",
                 "mini_test/hg38_chr21/results/mapped/paired/mini-NC.sorted.bam",
                 "637.9 KiB",
-                "2026-12-23T03:10:34Z"
+                "2026-12-23T12:20:32Z"
               ],
               [
                 "mark_duplicates_tumor_mini",
                 "mini_test/hg38_chr21/results/mapped/paired/mini-T.sorted.bam",
                 "631.9 KiB",
-                "2026-12-23T03:10:34Z"
+                "2026-12-23T12:20:35Z"
               ],
               [
                 "mark_duplicates_tumor_unpaired_mini2",
                 "mini_test/hg38_chr21/results/mapped/unpaired/mini2-T.sorted.bam",
                 "633.7 KiB",
-                "2026-12-23T03:10:34Z"
+                "2026-12-23T12:20:35Z"
               ],
               [
                 "merge_paired_vcf_mini",
                 "mini_test/hg38_chr21/results/vcf_norm/paired/mini/HaplotypeCaller.vcf",
-                "13.2 KiB",
-                "2026-12-23T03:11:50Z"
+                "13.1 KiB",
+                "2026-12-23T12:21:50Z"
               ],
               [
                 "merge_paired_vcf_mini",
                 "mini_test/hg38_chr21/results/vcf_norm/paired/mini/Mutect2.vcf",
                 "12.4 KiB",
-                "2026-12-23T03:11:44Z"
+                "2026-12-23T12:21:49Z"
               ],
               [
                 "merge_paired_vcf_mini",
                 "mini_test/hg38_chr21/results/vcf_norm/paired/mini/muse.vcf",
                 "2.3 KiB",
-                "2026-12-23T03:11:57Z"
+                "2026-12-23T12:21:54Z"
               ],
               [
                 "merge_paired_vcf_mini",
                 "mini_test/hg38_chr21/results/vcf_norm/paired/mini/vardict.vcf",
                 "5.3 KiB",
-                "2026-12-23T03:12:07Z"
+                "2026-12-23T12:22:06Z"
               ],
               [
                 "merge_paired_vcf_mini",
                 "mini_test/hg38_chr21/results/vcf_norm/paired/mini/varscan2.vcf",
                 "2.3 KiB",
-                "2026-12-23T03:12:47Z"
+                "2026-12-23T12:22:41Z"
               ],
               [
                 "merge_strelka_manta_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/StrelkaManta/results/variants/variants.vcf.gz",
                 "1.9 KiB",
-                "2026-12-23T03:11:33Z"
+                "2026-12-23T12:21:36Z"
               ],
               [
                 "merge_strelka_somatic_manta_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/StrelkaSomaticManta/results/variants/somatic.indels.vcf.gz",
                 "1.4 KiB",
-                "2026-12-23T03:11:38Z"
+                "2026-12-23T12:21:41Z"
               ],
               [
                 "merge_strelka_somatic_manta_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/StrelkaSomaticManta/results/variants/somatic.snvs.vcf.gz",
                 "1.5 KiB",
-                "2026-12-23T03:11:38Z"
+                "2026-12-23T12:21:41Z"
               ],
               [
                 "merge_unpaired_vcf_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/HaplotypeCaller.vcf",
                 "12.3 KiB",
-                "2026-12-23T03:11:28Z"
+                "2026-12-23T12:21:22Z"
               ],
               [
                 "merge_unpaired_vcf_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/Mutect2.vcf",
                 "15.9 KiB",
-                "2026-12-23T03:11:51Z"
+                "2026-12-23T12:21:49Z"
               ],
               [
                 "merge_unpaired_vcf_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/freebayes.vcf",
                 "7.8 KiB",
-                "2026-12-23T03:11:25Z"
+                "2026-12-23T12:21:26Z"
               ],
               [
                 "merge_unpaired_vcf_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/lofreq.vcf",
                 "2.3 KiB",
-                "2026-12-23T03:11:38Z"
+                "2026-12-23T12:21:36Z"
               ],
               [
                 "merge_unpaired_vcf_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/strelka.vcf",
                 "5.0 KiB",
-                "2026-12-23T03:12:01Z"
+                "2026-12-23T12:21:59Z"
               ],
               [
                 "merge_unpaired_vcf_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/vardict.vcf",
                 "5.0 KiB",
-                "2026-12-23T03:11:51Z"
+                "2026-12-23T12:21:49Z"
               ],
               [
                 "merge_unpaired_vcf_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/varscan2.vcf",
                 "2.5 KiB",
-                "2026-12-23T03:12:12Z"
+                "2026-12-23T12:22:11Z"
               ],
               [
                 "muse_call_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "muse_call_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "muse_call_mini",
@@ -2433,19 +2433,19 @@
                 "muse_sump_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/mini.MuSE.txt",
                 "668 B",
-                "2026-12-23T03:11:17Z"
+                "2026-12-23T12:21:19Z"
               ],
               [
                 "mutect2_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "mutect2_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "mutect2_mini",
@@ -2457,13 +2457,13 @@
                 "picard_collect_wes_normal_mini",
                 "mini_test/hg38_chr21/picard/mini.interval_list",
                 "174 B",
-                "2026-12-23T03:10:11Z"
+                "2026-12-23T12:20:08Z"
               ],
               [
                 "picard_collect_wes_normal_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "picard_collect_wes_normal_mini",
@@ -2475,13 +2475,13 @@
                 "picard_collect_wes_tumor_mini",
                 "mini_test/hg38_chr21/picard/mini.interval_list",
                 "174 B",
-                "2026-12-23T03:10:11Z"
+                "2026-12-23T12:20:08Z"
               ],
               [
                 "picard_collect_wes_tumor_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "picard_collect_wes_tumor_mini",
@@ -2493,73 +2493,73 @@
                 "prep_multiqc_data_mini",
                 "mini_test/hg38_chr21/results/qc/dedup/paired/mini-T.metrics.txt",
                 "3.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "prep_multiqc_data_mini",
                 "mini_test/hg38_chr21/results/stats/paired/wes_metrics/mini-T.txt",
                 "39.3 KiB",
-                "2026-12-23T03:11:36Z"
+                "2026-12-23T12:21:40Z"
               ],
               [
                 "prep_multiqc_data_mini",
                 "mini_test/hg38_chr21/results/trimmed/fastp/mini-NC-fastp.json",
                 "95.3 KiB",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:07Z"
               ],
               [
                 "prep_multiqc_data_mini",
                 "mini_test/hg38_chr21/results/trimmed/fastp/mini-T-fastp.json",
                 "95.4 KiB",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:07Z"
               ],
               [
                 "prep_multiqc_data_tumor_only_mini2",
                 "mini_test/hg38_chr21/results/qc/dedup/unpaired/mini2-T.metrics.txt",
                 "3.9 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "prep_multiqc_data_tumor_only_mini2",
                 "mini_test/hg38_chr21/results/trimmed/fastp/mini2-T-fastp.json",
                 "95.4 KiB",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:07Z"
               ],
               [
                 "recal_link_normal_mini",
                 "mini_test/hg38_chr21/results/dedup/paired/mini-NC.sorted.bai",
                 "104 B",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "recal_link_normal_mini",
                 "mini_test/hg38_chr21/results/dedup/paired/mini-NC.sorted.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "recal_link_tumor_mini",
                 "mini_test/hg38_chr21/results/dedup/paired/mini-T.sorted.bai",
                 "104 B",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "recal_link_tumor_mini",
                 "mini_test/hg38_chr21/results/dedup/paired/mini-T.sorted.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "recal_link_tumor_unpaired_mini2",
                 "mini_test/hg38_chr21/results/dedup/unpaired/mini2-T.sorted.bai",
                 "104 B",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "recal_link_tumor_unpaired_mini2",
                 "mini_test/hg38_chr21/results/dedup/unpaired/mini2-T.sorted.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "reference_bwa_index",
@@ -2571,7 +2571,7 @@
                 "reference_bwa_index",
                 "mini_test/hg38_chr21/results/ref/reference/reference.fa.fai",
                 "39 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:09Z"
               ],
               [
                 "reference_index",
@@ -2601,13 +2601,13 @@
                 "unpair_lofreq_filter_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/Lofreq/mini2.lofreq.vcf",
                 "2.3 KiB",
-                "2026-12-23T03:11:18Z"
+                "2026-12-23T12:21:20Z"
               ],
               [
                 "unpaired_call_config_strelka_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "unpaired_call_config_strelka_mini2",
@@ -2619,19 +2619,19 @@
                 "unpaired_call_config_strelka_mini2",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz",
                 "79 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "unpaired_call_config_strelka_mini2",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz.tbi",
                 "108 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "unpaired_call_strelka_manta_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "unpaired_call_strelka_manta_mini2",
@@ -2643,25 +2643,25 @@
                 "unpaired_call_strelka_manta_mini2",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz",
                 "79 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "unpaired_call_strelka_manta_mini2",
                 "mini_test/hg38_chr21/results/ref/target_bed/target.bed.gz.tbi",
                 "108 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:10Z"
               ],
               [
                 "unpaired_call_strelka_manta_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/Manta/results/variants/candidateSmallIndels.vcf.gz",
                 "1019 B",
-                "2026-12-23T03:11:19Z"
+                "2026-12-23T12:21:23Z"
               ],
               [
                 "unpaired_call_variants_HaplotypeCaller_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "unpaired_call_variants_HaplotypeCaller_mini2",
@@ -2679,19 +2679,19 @@
                 "unpaired_filter_vardict_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/VarDict/mini2.vardict.vcf",
                 "4.7 KiB",
-                "2026-12-23T03:11:35Z"
+                "2026-12-23T12:21:32Z"
               ],
               [
                 "unpaired_freebayes_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "unpaired_freebayes_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam.bai",
                 "104 B",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "unpaired_freebayes_mini2",
@@ -2709,7 +2709,7 @@
                 "unpaired_mutect2_call_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "unpaired_mutect2_call_mini2",
@@ -2733,13 +2733,13 @@
                 "unpaired_strelka_filter_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/mini2-Strelka.log",
                 "10.3 KiB",
-                "2026-12-23T03:11:40Z"
+                "2026-12-23T12:21:43Z"
               ],
               [
                 "unpaired_vardict_single_mode_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "unpaired_vardict_single_mode_mini2",
@@ -2757,19 +2757,19 @@
                 "vardict_filter_somatic_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/vardict_raw.vcf",
                 "4.4 KiB",
-                "2026-12-23T03:11:35Z"
+                "2026-12-23T12:21:33Z"
               ],
               [
                 "vardict_paired_mode_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "vardict_paired_mode_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "vardict_paired_mode_mini",
@@ -2787,13 +2787,13 @@
                 "varscan2_call_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.mp",
                 "4.4 MiB",
-                "2026-12-23T03:11:34Z"
+                "2026-12-23T12:21:32Z"
               ],
               [
                 "varscan2_call_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.mp",
                 "4.4 MiB",
-                "2026-12-23T03:11:34Z"
+                "2026-12-23T12:21:32Z"
               ],
               [
                 "varscan2_call_mini",
@@ -2811,49 +2811,49 @@
                 "varscan2_call_unpaired_indel_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.mp",
                 "4.4 MiB",
-                "2026-12-23T03:11:34Z"
+                "2026-12-23T12:21:37Z"
               ],
               [
                 "varscan2_call_unpaired_snp_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.mp",
                 "4.4 MiB",
-                "2026-12-23T03:11:34Z"
+                "2026-12-23T12:21:37Z"
               ],
               [
                 "varscan2_merge_somatic_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/varscan2.indel.Somatic.hc.vcf",
                 "1.5 KiB",
-                "2026-12-23T03:12:13Z"
+                "2026-12-23T12:22:08Z"
               ],
               [
                 "varscan2_merge_somatic_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/varscan2.snp.Somatic.hc.filter.vcf",
                 "1.5 KiB",
-                "2026-12-23T03:12:27Z"
+                "2026-12-23T12:22:20Z"
               ],
               [
                 "varscan2_merge_unpaired_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/varscan/varscan2.indel.vcf",
                 "2.1 KiB",
-                "2026-12-23T03:11:52Z"
+                "2026-12-23T12:21:50Z"
               ],
               [
                 "varscan2_merge_unpaired_mini2",
                 "mini_test/hg38_chr21/results/vcf/unpaired/mini2/varscan/varscan2.snp.vcf",
                 "2.1 KiB",
-                "2026-12-23T03:11:59Z"
+                "2026-12-23T12:21:56Z"
               ],
               [
                 "varscan2_mpileup_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-NC.bam",
                 "789.9 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:47Z"
               ],
               [
                 "varscan2_mpileup_mini",
                 "mini_test/hg38_chr21/results/recal/paired/mini-T.bam",
                 "782.2 KiB",
-                "2026-12-23T03:10:50Z"
+                "2026-12-23T12:20:52Z"
               ],
               [
                 "varscan2_mpileup_mini",
@@ -2871,7 +2871,7 @@
                 "varscan2_mpileup_unpaired_mini2",
                 "mini_test/hg38_chr21/results/recal/unpaired/mini2-T.bam",
                 "786.4 KiB",
-                "2026-12-23T03:10:47Z"
+                "2026-12-23T12:20:51Z"
               ],
               [
                 "varscan2_mpileup_unpaired_mini2",
@@ -2889,25 +2889,25 @@
                 "varscan2_processSomatic_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/varscan2.indel.vcf",
                 "1.5 KiB",
-                "2026-12-23T03:11:55Z"
+                "2026-12-23T12:21:50Z"
               ],
               [
                 "varscan2_processSomatic_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/varscan2.snp.vcf",
                 "1.7 KiB",
-                "2026-12-23T03:11:57Z"
+                "2026-12-23T12:21:54Z"
               ],
               [
                 "varscan2_som_filter_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/varscan2.indel.vcf",
                 "1.5 KiB",
-                "2026-12-23T03:11:55Z"
+                "2026-12-23T12:21:50Z"
               ],
               [
                 "varscan2_som_filter_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/varscan2.snp.Somatic.hc.vcf",
                 "1.5 KiB",
-                "2026-12-23T03:12:12Z"
+                "2026-12-23T12:22:07Z"
               ],
               [
                 "vcf_norm_HaplotypeCaller_mini",
@@ -2919,7 +2919,7 @@
                 "vcf_norm_HaplotypeCaller_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/HaplotypeCaller.vcf",
                 "12.7 KiB",
-                "2026-12-23T03:11:24Z"
+                "2026-12-23T12:21:26Z"
               ],
               [
                 "vcf_norm_Mutect2_mini",
@@ -2931,7 +2931,7 @@
                 "vcf_norm_Mutect2_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/Mutect2.vcf",
                 "12.0 KiB",
-                "2026-12-23T03:11:20Z"
+                "2026-12-23T12:21:21Z"
               ],
               [
                 "vcf_norm_germline_strelkamanta_mini",
@@ -2943,7 +2943,7 @@
                 "vcf_norm_germline_strelkamanta_mini",
                 "mini_test/hg38_chr21/results/vcf_germline/paired/mini/strelkamanta.vcf",
                 "5.1 KiB",
-                "2026-12-23T03:11:50Z"
+                "2026-12-23T12:21:53Z"
               ],
               [
                 "vcf_norm_muse_mini",
@@ -2955,7 +2955,7 @@
                 "vcf_norm_muse_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/muse.vcf",
                 "1.8 KiB",
-                "2026-12-23T03:11:37Z"
+                "2026-12-23T12:21:35Z"
               ],
               [
                 "vcf_norm_muse_mini",
@@ -2973,13 +2973,13 @@
                 "vcf_norm_vardict_mini",
                 "mini_test/hg38_chr21/results/ref/reference/reference.fa.fai",
                 "39 B",
-                "2026-12-23T03:10:10Z"
+                "2026-12-23T12:20:09Z"
               ],
               [
                 "vcf_norm_vardict_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/vardict.vcf",
                 "4.7 KiB",
-                "2026-12-23T03:11:52Z"
+                "2026-12-23T12:21:49Z"
               ],
               [
                 "vcf_norm_varscan2_mini",
@@ -2991,7 +2991,7 @@
                 "vcf_norm_varscan2_mini",
                 "mini_test/hg38_chr21/results/vcf/paired/mini/varscan2.vcf",
                 "2.0 KiB",
-                "2026-12-23T03:12:37Z"
+                "2026-12-23T12:22:30Z"
               ]
             ]
           },
@@ -4406,7 +4406,7 @@
           ],
           [
             "Workflow git HEAD",
-            "2cb8fa556e0e1b9a38488e371d6828cce3e9a494"
+            "e234d8870811416b933a6b9f9e55d2241a1d6e45"
           ],
           [
             "Env lock M2_SNC_mini",
@@ -8356,5 +8356,5 @@
   "metadata": {},
   "checkpoint_path": "/hpc/home/wangsx/oxo-bench/runs/repos/oxo-flow-clindet/.oxo-flow/checkpoint.json",
   "workflow_path": "main.oxoflow",
-  "workflow_git_sha": "2cb8fa556e0e1b9a38488e371d6828cce3e9a494"
+  "workflow_git_sha": "e234d8870811416b933a6b9f9e55d2241a1d6e45"
 }
