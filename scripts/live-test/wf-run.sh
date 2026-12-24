@@ -47,10 +47,19 @@ echo "=== $(date -Is) run start: $WF_BASE $* ===" | tee -a "$LOG"
 if [ -z "${BENCH_MAX_LANES:-}" ] && [ -r "$BENCH_HOME/etc/host.env" ]; then
   BENCH_MAX_LANES=$(awk '/^[ \t]*(export[ \t]+)?BENCH_MAX_LANES=/ {
     line = $0
-    sub(/^[^=]*=/, "", line)
-    sub(/[ \t]*#.*$/, "", line)
-    gsub(/[\047"]/, "", line)
-    gsub(/[ \t]/, "", line)
+    sub(/^[ \t]*(export[ \t]+)?BENCH_MAX_LANES=/, "", line)
+    # Strip a trailing comment only when whitespace precedes # (inside an
+    # unquoted value a # is part of the value and will fail digit checks).
+    sub(/[ \t]+#.*$/, "", line)
+    sub(/^[ \t]+/, "", line)
+    sub(/[ \t]+$/, "", line)
+    # Accept one pair of matching quotes around the value, then reject any
+    # remaining whitespace/quotes so malformed text cannot collapse into a
+    # different lane count (e.g. "4 2" must not become 42).
+    if (line ~ /^"[^"]*"$/ || line ~ /^\047[^\047]*\047$/) {
+      line = substr(line, 2, length(line) - 2)
+    }
+    if (line ~ /[ \t"\047]/) line = ""
     v = line
   } END { if (v != "") print v }' "$BENCH_HOME/etc/host.env")
 fi
