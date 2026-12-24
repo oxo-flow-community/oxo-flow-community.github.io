@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "tcasia Report",
-  "generated_at": "2026-12-23T04:56:01.491508670Z",
+  "generated_at": "2026-12-24T14:31:01.600025059Z",
   "workflow_name": "tcasia",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "118.0s",
+            "value": "114.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,25 +49,25 @@
           [
             "alignment::fastp_qc_cohort_sample_01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::fastp_qc_cohort_sample_02",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::featurecounts_cohort_sample_01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "alignment::featurecounts_cohort_sample_02",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -97,7 +97,7 @@
           [
             "alignment::star_align_cohort_sample_01",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -115,25 +115,25 @@
           [
             "as_calling::format_suppa_fields_cohort_sample_02",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "as_calling::rmats_create_input_cohort_sample_01",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "as_calling::rmats_create_input_cohort_sample_02",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "as_calling::rmats_run_cohort_sample_01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -145,43 +145,43 @@
           [
             "as_calling::salmon_quant_cohort_sample_01",
             "success",
-            "11.0s",
+            "10.0s",
             "0"
           ],
           [
             "as_calling::salmon_quant_cohort_sample_02",
             "success",
-            "11.0s",
+            "10.0s",
             "0"
           ],
           [
             "as_calling::select_suppa_fields_cohort_sample_01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "as_calling::select_suppa_fields_cohort_sample_02",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "as_calling::spladder_run_cohort_sample_01",
             "success",
-            "15.0s",
+            "17.0s",
             "0"
           ],
           [
             "as_calling::spladder_run_cohort_sample_02",
             "success",
-            "15.0s",
+            "17.0s",
             "0"
           ],
           [
             "as_calling::suppa_run_cohort_sample_01",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
@@ -209,28 +209,28 @@
         "rows": [
           [
             "alignment::fastp_qc_cohort_sample_01",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "alignment::fastp_qc_cohort_sample_02",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "alignment::featurecounts_cohort_sample_01",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "alignment::featurecounts_cohort_sample_02",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -238,7 +238,7 @@
           [
             "alignment::index_bam_cohort_sample_01",
             "2.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -265,7 +265,7 @@
           ],
           [
             "alignment::star_align_cohort_sample_01",
-            "4.00s",
+            "5.00s",
             "1MB",
             "3.0s",
             "0"
@@ -286,28 +286,28 @@
           ],
           [
             "as_calling::format_suppa_fields_cohort_sample_02",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "as_calling::rmats_create_input_cohort_sample_01",
-            "3.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "as_calling::rmats_create_input_cohort_sample_02",
-            "3.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "as_calling::rmats_run_cohort_sample_01",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -316,54 +316,54 @@
             "as_calling::rmats_run_cohort_sample_02",
             "3.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "as_calling::salmon_quant_cohort_sample_01",
-            "11.00s",
+            "10.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "as_calling::salmon_quant_cohort_sample_02",
-            "11.00s",
+            "10.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "as_calling::select_suppa_fields_cohort_sample_01",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "as_calling::select_suppa_fields_cohort_sample_02",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "as_calling::spladder_run_cohort_sample_01",
-            "15.00s",
+            "17.00s",
             "1MB",
             "26.0s",
             "0"
           ],
           [
             "as_calling::spladder_run_cohort_sample_02",
-            "15.00s",
+            "17.00s",
             "1MB",
-            "26.0s",
+            "27.0s",
             "0"
           ],
           [
             "as_calling::suppa_run_cohort_sample_01",
-            "4.00s",
+            "5.00s",
             "1MB",
             "4.0s",
             "0"
@@ -372,7 +372,7 @@
             "as_calling::suppa_run_cohort_sample_02",
             "4.00s",
             "1MB",
-            "4.0s",
+            "2.0s",
             "0"
           ]
         ]
@@ -599,97 +599,97 @@
                 "alignment::featurecounts_cohort_sample_01",
                 "results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam",
                 "9.2 KiB",
-                "2026-12-23T04:55:31Z"
+                "2026-12-24T14:30:31Z"
               ],
               [
                 "alignment::featurecounts_cohort_sample_02",
                 "results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam",
                 "9.5 KiB",
-                "2026-12-23T04:55:31Z"
+                "2026-12-24T14:30:31Z"
               ],
               [
                 "alignment::index_bam_cohort_sample_01",
                 "results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam",
                 "9.2 KiB",
-                "2026-12-23T04:55:31Z"
+                "2026-12-24T14:30:31Z"
               ],
               [
                 "alignment::index_bam_cohort_sample_02",
                 "results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam",
                 "9.5 KiB",
-                "2026-12-23T04:55:31Z"
+                "2026-12-24T14:30:31Z"
               ],
               [
                 "alignment::sort_bam_cohort_sample_01",
                 "results/alignment/aligned/sample_01/sample_01_Aligned.out.bam",
                 "13.9 KiB",
-                "2026-12-23T04:55:18Z"
+                "2026-12-24T14:30:19Z"
               ],
               [
                 "alignment::sort_bam_cohort_sample_02",
                 "results/alignment/aligned/sample_02/sample_02_Aligned.out.bam",
                 "14.1 KiB",
-                "2026-12-23T04:55:18Z"
+                "2026-12-24T14:30:22Z"
               ],
               [
                 "alignment::star_align_cohort_sample_01",
                 "results/alignment/clean_fastq/sample_01_1.clean.fastq.gz",
                 "3.0 KiB",
-                "2026-12-23T04:55:07Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "alignment::star_align_cohort_sample_01",
                 "results/alignment/clean_fastq/sample_01_2.clean.fastq.gz",
                 "3.0 KiB",
-                "2026-12-23T04:55:07Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "alignment::star_align_cohort_sample_02",
                 "results/alignment/clean_fastq/sample_02_1.clean.fastq.gz",
                 "3.0 KiB",
-                "2026-12-23T04:55:07Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "alignment::star_align_cohort_sample_02",
                 "results/alignment/clean_fastq/sample_02_2.clean.fastq.gz",
                 "3.0 KiB",
-                "2026-12-23T04:55:07Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "as_calling::format_suppa_fields_cohort_sample_01",
                 "results/as_calling/work/suppa2/sample_01/iso_tpm.txt",
                 "140 B",
-                "2026-12-23T04:55:28Z"
+                "2026-12-24T14:30:27Z"
               ],
               [
                 "as_calling::format_suppa_fields_cohort_sample_02",
                 "results/as_calling/work/suppa2/sample_02/iso_tpm.txt",
                 "140 B",
-                "2026-12-23T04:55:28Z"
+                "2026-12-24T14:30:27Z"
               ],
               [
                 "as_calling::rmats_create_input_cohort_sample_01",
                 "results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam",
                 "9.2 KiB",
-                "2026-12-23T04:55:31Z"
+                "2026-12-24T14:30:31Z"
               ],
               [
                 "as_calling::rmats_create_input_cohort_sample_02",
                 "results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam",
                 "9.5 KiB",
-                "2026-12-23T04:55:31Z"
+                "2026-12-24T14:30:31Z"
               ],
               [
                 "as_calling::rmats_run_cohort_sample_01",
                 "results/as_calling/work/rmats/sample_01.txt",
                 "76 B",
-                "2026-12-23T04:55:44Z"
+                "2026-12-24T14:30:45Z"
               ],
               [
                 "as_calling::rmats_run_cohort_sample_02",
                 "results/as_calling/work/rmats/sample_02.txt",
                 "76 B",
-                "2026-12-23T04:55:44Z"
+                "2026-12-24T14:30:45Z"
               ],
               [
                 "as_calling::salmon_quant_cohort_sample_01",
@@ -719,37 +719,37 @@
                 "as_calling::select_suppa_fields_cohort_sample_01",
                 "results/as_calling/work/suppa2/sample_01/quant.sf",
                 "317 B",
-                "2026-12-23T04:55:14Z"
+                "2026-12-24T14:30:14Z"
               ],
               [
                 "as_calling::select_suppa_fields_cohort_sample_02",
                 "results/as_calling/work/suppa2/sample_02/quant.sf",
                 "317 B",
-                "2026-12-23T04:55:14Z"
+                "2026-12-24T14:30:14Z"
               ],
               [
                 "as_calling::spladder_run_cohort_sample_01",
                 "results/alignment/aligned/sample_01/sample_01_Aligned.sortedByCoord.out.bam",
                 "9.2 KiB",
-                "2026-12-23T04:55:31Z"
+                "2026-12-24T14:30:31Z"
               ],
               [
                 "as_calling::spladder_run_cohort_sample_02",
                 "results/alignment/aligned/sample_02/sample_02_Aligned.sortedByCoord.out.bam",
                 "9.5 KiB",
-                "2026-12-23T04:55:31Z"
+                "2026-12-24T14:30:31Z"
               ],
               [
                 "as_calling::suppa_run_cohort_sample_01",
                 "results/as_calling/work/suppa2/sample_01/iso_tpm_formatted.txt",
                 "140 B",
-                "2026-12-23T04:55:38Z"
+                "2026-12-24T14:30:40Z"
               ],
               [
                 "as_calling::suppa_run_cohort_sample_02",
                 "results/as_calling/work/suppa2/sample_02/iso_tpm_formatted.txt",
                 "140 B",
-                "2026-12-23T04:55:38Z"
+                "2026-12-24T14:30:40Z"
               ]
             ]
           },
@@ -780,7 +780,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Platform",
@@ -1107,7 +1107,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Workflow File",
