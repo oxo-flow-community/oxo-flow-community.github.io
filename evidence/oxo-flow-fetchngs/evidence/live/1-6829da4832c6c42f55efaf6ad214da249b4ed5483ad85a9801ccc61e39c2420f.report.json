@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "fetchngs Report",
-  "generated_at": "2026-12-24T14:17:07.253252145Z",
+  "generated_at": "2026-12-24T14:49:02.591670902Z",
   "workflow_name": "fetchngs",
   "workflow_version": "2.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "325.0s",
+            "value": "320.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -73,13 +73,13 @@
           [
             "pride_download_pride_PXD000001",
             "success",
-            "219.0s",
+            "209.0s",
             "0"
           ],
           [
             "pride_files_metadata_pride_PXD000001",
             "success",
-            "10.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -115,7 +115,7 @@
           [
             "sra_fastq_ftp_sra_SRR9984183",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -133,7 +133,7 @@
           [
             "sra_fastq_sratools_fallback_sra_SRR9984183",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -145,49 +145,49 @@
           [
             "sra_ids_to_runinfo_sra_ERR1160846",
             "success",
-            "8.0s",
+            "7.0s",
             "0"
           ],
           [
             "sra_ids_to_runinfo_sra_SRR9984183",
             "success",
-            "8.0s",
+            "13.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_DRR028935",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_ERR1160846",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_SRR9984183",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "sra_run_ownership",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "sra_runinfo_to_ftp_sra_DRR028935",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "sra_runinfo_to_ftp_sra_ERR1160846",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -261,16 +261,16 @@
           ],
           [
             "pride_download_pride_PXD000001",
-            "219.00s",
+            "209.00s",
             "146MB",
             "5.0s",
             "0"
           ],
           [
             "pride_files_metadata_pride_PXD000001",
-            "10.00s",
+            "7.00s",
             "1MB",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -310,7 +310,7 @@
           ],
           [
             "sra_fastq_ftp_sra_SRR9984183",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -318,20 +318,20 @@
           [
             "sra_fastq_sratools_fallback_sra_DRR028935",
             "3.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "sra_fastq_sratools_fallback_sra_ERR1160846",
             "3.00s",
-            "1MB",
+            "3MB",
             "2.0s",
             "0"
           ],
           [
             "sra_fastq_sratools_fallback_sra_SRR9984183",
-            "2.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
@@ -345,56 +345,56 @@
           ],
           [
             "sra_ids_to_runinfo_sra_ERR1160846",
-            "8.00s",
+            "7.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "sra_ids_to_runinfo_sra_SRR9984183",
-            "8.00s",
+            "13.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_DRR028935",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_ERR1160846",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "sra_prefetch_fallback_sra_SRR9984183",
-            "2.00s",
-            "1MB",
-            "2.0s",
-            "0"
-          ],
-          [
-            "sra_run_ownership",
             "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
-            "sra_runinfo_to_ftp_sra_DRR028935",
+            "sra_run_ownership",
             "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
+            "sra_runinfo_to_ftp_sra_DRR028935",
+            "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
             "sra_runinfo_to_ftp_sra_ERR1160846",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -677,157 +677,157 @@
                 "combine_mappings",
                 ".fetchngs/sra_ids.txt",
                 "32 B",
-                "2026-12-24T14:13:01Z"
+                "2026-12-24T14:45:07Z"
               ],
               [
                 "combine_samplesheets",
                 ".fetchngs/sra_ids.txt",
                 "32 B",
-                "2026-12-24T14:13:01Z"
+                "2026-12-24T14:45:07Z"
               ],
               [
                 "multiqc_mappings_config",
                 ".fetchngs/sra_ids.txt",
                 "32 B",
-                "2026-12-24T14:13:01Z"
+                "2026-12-24T14:45:07Z"
               ],
               [
                 "pride_download_pride_PXD000001",
                 "results/proteomics/metadata/PXD000001.files.json",
                 "10.1 KiB",
-                "2026-12-24T14:13:17Z"
+                "2026-12-24T14:45:21Z"
               ],
               [
                 "sra_apply_ownership_sra_DRR028935",
                 ".fetchngs/run_owner.tsv",
                 "91 B",
-                "2026-12-24T14:13:42Z"
+                "2026-12-24T14:45:47Z"
               ],
               [
                 "sra_apply_ownership_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_ftp.tsv",
                 "1.7 KiB",
-                "2026-12-24T14:13:31Z"
+                "2026-12-24T14:45:37Z"
               ],
               [
                 "sra_apply_ownership_sra_ERR1160846",
                 ".fetchngs/run_owner.tsv",
                 "91 B",
-                "2026-12-24T14:13:42Z"
+                "2026-12-24T14:45:47Z"
               ],
               [
                 "sra_apply_ownership_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_ftp.tsv",
                 "1.3 KiB",
-                "2026-12-24T14:13:27Z"
+                "2026-12-24T14:45:32Z"
               ],
               [
                 "sra_apply_ownership_sra_SRR9984183",
                 ".fetchngs/run_owner.tsv",
                 "91 B",
-                "2026-12-24T14:13:42Z"
+                "2026-12-24T14:45:47Z"
               ],
               [
                 "sra_apply_ownership_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_ftp.tsv",
                 "1.5 KiB",
-                "2026-12-24T14:13:26Z"
+                "2026-12-24T14:45:37Z"
               ],
               [
                 "sra_fastq_ftp_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
                 "1.7 KiB",
-                "2026-12-24T14:13:52Z"
+                "2026-12-24T14:45:57Z"
               ],
               [
                 "sra_fastq_ftp_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
                 "1.3 KiB",
-                "2026-12-24T14:13:53Z"
+                "2026-12-24T14:45:58Z"
               ],
               [
                 "sra_fastq_ftp_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
                 "1.5 KiB",
-                "2026-12-24T14:13:53Z"
+                "2026-12-24T14:45:58Z"
               ],
               [
                 "sra_fastq_sratools_fallback_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
                 "1.7 KiB",
-                "2026-12-24T14:13:52Z"
+                "2026-12-24T14:45:57Z"
               ],
               [
                 "sra_fastq_sratools_fallback_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
                 "1.3 KiB",
-                "2026-12-24T14:13:53Z"
+                "2026-12-24T14:45:58Z"
               ],
               [
                 "sra_fastq_sratools_fallback_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
                 "1.5 KiB",
-                "2026-12-24T14:13:53Z"
+                "2026-12-24T14:45:58Z"
               ],
               [
                 "sra_prefetch_fallback_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
                 "1.7 KiB",
-                "2026-12-24T14:13:52Z"
+                "2026-12-24T14:45:57Z"
               ],
               [
                 "sra_prefetch_fallback_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
                 "1.3 KiB",
-                "2026-12-24T14:13:53Z"
+                "2026-12-24T14:45:58Z"
               ],
               [
                 "sra_prefetch_fallback_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
                 "1.5 KiB",
-                "2026-12-24T14:13:53Z"
+                "2026-12-24T14:45:58Z"
               ],
               [
                 "sra_run_ownership",
                 ".fetchngs/sra_ids.txt",
                 "32 B",
-                "2026-12-24T14:13:01Z"
+                "2026-12-24T14:45:07Z"
               ],
               [
                 "sra_runinfo_to_ftp_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo.tsv",
                 "1.4 KiB",
-                "2026-12-24T14:13:18Z"
+                "2026-12-24T14:45:24Z"
               ],
               [
                 "sra_runinfo_to_ftp_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo.tsv",
                 "1.2 KiB",
-                "2026-12-24T14:13:16Z"
+                "2026-12-24T14:45:21Z"
               ],
               [
                 "sra_runinfo_to_ftp_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo.tsv",
                 "1.3 KiB",
-                "2026-12-24T14:13:16Z"
+                "2026-12-24T14:45:27Z"
               ],
               [
                 "sra_to_samplesheet_sra_DRR028935",
                 "results/ngs/metadata/DRR028935.runinfo_owned.tsv",
                 "1.7 KiB",
-                "2026-12-24T14:13:52Z"
+                "2026-12-24T14:45:57Z"
               ],
               [
                 "sra_to_samplesheet_sra_ERR1160846",
                 "results/ngs/metadata/ERR1160846.runinfo_owned.tsv",
                 "1.3 KiB",
-                "2026-12-24T14:13:53Z"
+                "2026-12-24T14:45:58Z"
               ],
               [
                 "sra_to_samplesheet_sra_SRR9984183",
                 "results/ngs/metadata/SRR9984183.runinfo_owned.tsv",
                 "1.5 KiB",
-                "2026-12-24T14:13:53Z"
+                "2026-12-24T14:45:58Z"
               ]
             ]
           },
@@ -858,7 +858,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Platform",
@@ -1051,7 +1051,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Workflow File",
