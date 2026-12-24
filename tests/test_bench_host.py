@@ -2208,10 +2208,57 @@ def test_wf_run_lane_lock_follows_bench_max_lanes(tmp_path):
         runs / "oxo-run.lock")
     assert lock_for({}, host_env="BENCH_MAX_LANES=4\n") == str(
         runs / "oxo-run3.lock")
+    assert lock_for({}, host_env='export BENCH_MAX_LANES="4"  # lanes\n') == str(
+        runs / "oxo-run3.lock")
     assert lock_for({}, host_env="BENCH_MAX_LANES=\n") == str(
         runs / "oxo-run.lock")
     assert lock_for({}, host_env="BENCH_MAX_LANES=nope\n") == str(
         runs / "oxo-run.lock")
+
+
+@pytest.mark.skipif(shutil.which("flock") is None, reason="needs flock(1)")
+def test_wf_run_does_not_source_host_env(tmp_path):
+    """wf-run must extract only BENCH_MAX_LANES from host.env; sourcing it
+    would clobber per-repo launch env (OXO_FLOW_ENV_PASSTHROUGH, PATH,
+    BUSCO_CONFIG_FILE) — regression: fetchngs lost its proxy vars and the
+    PRIDE rule hit the compute node's no-egress timeout."""
+    runs = tmp_path / "runs"
+    repo = runs / "repos" / "oxo-flow-a"
+    repo.mkdir(parents=True)
+    home = tmp_path / "home"
+    (home / "etc").mkdir(parents=True)
+    (home / "etc" / "host.env").write_text(
+        "export OXO_FLOW_ENV_PASSTHROUGH=BUSCO_CONFIG_FILE\n"
+        "export PATH=/host/path:$PATH\n"
+        "export BUSCO_CONFIG_FILE=/host/busco.ini\n"
+        "BENCH_MAX_LANES=4\n"
+    )
+    seen = tmp_path / "engine-env.txt"
+    fake = tmp_path / "fake-oxo"
+    fake.write_text(
+        "#!/bin/bash\n"
+        f'printf "PASSTHROUGH=%s\\nMARKER=%s\\n" "$OXO_FLOW_ENV_PASSTHROUGH" "$LAUNCH_MARKER" > "{seen}"\n'
+        "exit 0\n"
+    )
+    fake.chmod(0o755)
+    log = tmp_path / "flock.log"
+    shims = _wf_run_shims(tmp_path, flock_log=log)
+    env = dict(os.environ, BENCH_HOME=str(home), RUNS_ROOT=str(runs),
+               OXO_BIN=str(fake), OXO_PATH_PREPEND="",
+               OXO_FLOW_ENV_PASSTHROUGH="http_proxy,https_proxy,PYTHONPATH",
+               LAUNCH_MARKER="kept",
+               PATH=f"{shims}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run(
+        ["bash", str(REPO / "scripts" / "live-test" / "wf-run.sh"),
+         "main.oxoflow"],
+        cwd=repo, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, (proc.stdout, proc.stderr)
+    assert log.read_text().splitlines()[-1] == str(runs / "oxo-run3.lock")
+    assert seen.read_text().splitlines() == [
+        "PASSTHROUGH=http_proxy,https_proxy,PYTHONPATH",
+        "MARKER=kept",
+    ]
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
