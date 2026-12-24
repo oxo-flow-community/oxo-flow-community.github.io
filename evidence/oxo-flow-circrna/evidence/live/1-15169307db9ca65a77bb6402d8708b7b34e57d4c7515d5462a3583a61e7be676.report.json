@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "circrna Report",
-  "generated_at": "2026-12-23T08:30:57.118931657Z",
+  "generated_at": "2026-12-24T14:30:49.403623676Z",
   "workflow_name": "circrna",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "47.0s",
+            "value": "48.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,19 +49,19 @@
           [
             "aggregate_auto-discovered_SAMPLE01",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "aggregate_dataset",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "circexplorer2_auto-discovered_SAMPLE01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -73,7 +73,7 @@
           [
             "ciriquant_auto-discovered_SAMPLE01",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -85,13 +85,13 @@
           [
             "find_circ_auto-discovered_SAMPLE01",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "multiqc",
             "success",
-            "10.0s",
+            "12.0s",
             "0"
           ],
           [
@@ -119,21 +119,21 @@
         "rows": [
           [
             "aggregate_auto-discovered_SAMPLE01",
-            "3.00s",
-            "3MB",
+            "4.00s",
+            "1MB",
             "3.0s",
             "0"
           ],
           [
             "aggregate_dataset",
-            "4.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "circexplorer2_auto-discovered_SAMPLE01",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -142,12 +142,12 @@
             "circrna_finder_auto-discovered_SAMPLE01",
             "11.00s",
             "1MB",
-            "8.0s",
+            "9.0s",
             "0"
           ],
           [
             "ciriquant_auto-discovered_SAMPLE01",
-            "4.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -161,14 +161,14 @@
           ],
           [
             "find_circ_auto-discovered_SAMPLE01",
-            "4.00s",
-            "1MB",
-            "4.0s",
+            "5.00s",
+            "3MB",
+            "3.0s",
             "0"
           ],
           [
             "multiqc",
-            "10.00s",
+            "12.00s",
             "1MB",
             "4.0s",
             "0"
@@ -177,7 +177,7 @@
             "report",
             "3.00s",
             "3MB",
-            "2.0s",
+            "3.0s",
             "0"
           ]
         ]
@@ -310,25 +310,25 @@
                 "aggregate_auto-discovered_SAMPLE01",
                 "results/SAMPLE01.CIRI.bed",
                 "0 B",
-                "2026-12-23T08:30:22Z"
+                "2026-12-24T14:30:18Z"
               ],
               [
                 "aggregate_auto-discovered_SAMPLE01",
                 "results/SAMPLE01.circRNA_finder.bed",
                 "0 B",
-                "2026-12-23T08:30:29Z"
+                "2026-12-24T14:30:26Z"
               ],
               [
                 "aggregate_auto-discovered_SAMPLE01",
                 "results/SAMPLE01.circexplorer2.bed",
                 "0 B",
-                "2026-12-23T08:30:22Z"
+                "2026-12-24T14:30:18Z"
               ],
               [
                 "aggregate_auto-discovered_SAMPLE01",
                 "results/SAMPLE01.find_circ.bed",
                 "30 B",
-                "2026-12-23T08:30:25Z"
+                "2026-12-24T14:30:20Z"
               ],
               [
                 "aggregate_auto-discovered_SAMPLE01",
@@ -352,7 +352,7 @@
                 "aggregate_dataset",
                 "results/SAMPLE01.aggr.txt",
                 "44 B",
-                "2026-12-23T08:30:39Z"
+                "2026-12-24T14:30:37Z"
               ],
               [
                 "aggregate_dataset",
@@ -376,25 +376,25 @@
                 "circexplorer2_auto-discovered_SAMPLE01",
                 "trimmed/SAMPLE01_1.fastq.gz",
                 "1.4 KiB",
-                "2026-12-23T08:30:11Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "circexplorer2_auto-discovered_SAMPLE01",
                 "trimmed/SAMPLE01_2.fastq.gz",
                 "1.4 KiB",
-                "2026-12-23T08:30:11Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "circrna_finder_auto-discovered_SAMPLE01",
                 "trimmed/SAMPLE01_1.fastq.gz",
                 "1.4 KiB",
-                "2026-12-23T08:30:11Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "circrna_finder_auto-discovered_SAMPLE01",
                 "trimmed/SAMPLE01_2.fastq.gz",
                 "1.4 KiB",
-                "2026-12-23T08:30:11Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "ciriquant_auto-discovered_SAMPLE01",
@@ -412,13 +412,13 @@
                 "ciriquant_auto-discovered_SAMPLE01",
                 "trimmed/SAMPLE01_1.fastq.gz",
                 "1.4 KiB",
-                "2026-12-23T08:30:11Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "ciriquant_auto-discovered_SAMPLE01",
                 "trimmed/SAMPLE01_2.fastq.gz",
                 "1.4 KiB",
-                "2026-12-23T08:30:11Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "fastp_auto-discovered_SAMPLE01",
@@ -442,25 +442,25 @@
                 "find_circ_auto-discovered_SAMPLE01",
                 "trimmed/SAMPLE01_1.fastq.gz",
                 "1.4 KiB",
-                "2026-12-23T08:30:11Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "find_circ_auto-discovered_SAMPLE01",
                 "trimmed/SAMPLE01_2.fastq.gz",
                 "1.4 KiB",
-                "2026-12-23T08:30:11Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "multiqc",
                 "qc/SAMPLE01_fastp.json",
                 "65.8 KiB",
-                "2026-12-23T08:30:11Z"
+                "2026-12-24T14:30:07Z"
               ],
               [
                 "report",
                 "results/SAMPLE01.aggr.txt",
                 "44 B",
-                "2026-12-23T08:30:39Z"
+                "2026-12-24T14:30:37Z"
               ],
               [
                 "report",
@@ -497,7 +497,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Platform",
@@ -659,7 +659,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Workflow File",
