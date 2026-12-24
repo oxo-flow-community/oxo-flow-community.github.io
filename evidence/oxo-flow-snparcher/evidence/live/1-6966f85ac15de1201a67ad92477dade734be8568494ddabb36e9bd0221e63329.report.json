@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "snparcher Report",
-  "generated_at": "2026-12-23T07:00:57.656971847Z",
+  "generated_at": "2026-12-24T14:56:22.583990914Z",
   "workflow_name": "snparcher",
   "workflow_version": "2.3.1",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "124.4s",
+            "value": "118.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -61,25 +61,25 @@
           [
             "bam_stats_cohort_sample3",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bwa_mem_library_u1_cohort_sample1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "bwa_mem_library_u1_cohort_sample2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "bwa_mem_library_u1_cohort_sample3",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -109,7 +109,7 @@
           [
             "fastp_library_u1_cohort_sample1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -121,19 +121,19 @@
           [
             "fastp_library_u1_cohort_sample3",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "gatk_haplotypecaller_cohort_sample1",
             "success",
-            "13.0s",
+            "14.0s",
             "0"
           ],
           [
             "gatk_haplotypecaller_cohort_sample2",
             "success",
-            "12.0s",
+            "13.0s",
             "0"
           ],
           [
@@ -169,7 +169,7 @@
           [
             "merge_library_bams_library_u1_cohort_sample1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -205,31 +205,31 @@
           [
             "parse_bam_stats_cohort_sample1",
             "success",
-            "5.4s",
+            "4.0s",
             "0"
           ],
           [
             "parse_bam_stats_cohort_sample2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "parse_bam_stats_cohort_sample3",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "prepare_reference",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "resolve_long_contig_mode",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ]
         ]
@@ -265,28 +265,28 @@
           ],
           [
             "bam_stats_cohort_sample3",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "bwa_mem_library_u1_cohort_sample1",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bwa_mem_library_u1_cohort_sample2",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "bwa_mem_library_u1_cohort_sample3",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -321,35 +321,35 @@
           ],
           [
             "fastp_library_u1_cohort_sample1",
-            "4.00s",
-            "3MB",
+            "3.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "fastp_library_u1_cohort_sample2",
             "3.00s",
-            "3MB",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "fastp_library_u1_cohort_sample3",
-            "4.00s",
-            "3MB",
+            "3.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
           [
             "gatk_haplotypecaller_cohort_sample1",
-            "13.00s",
+            "14.00s",
             "1MB",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "gatk_haplotypecaller_cohort_sample2",
-            "12.00s",
+            "13.00s",
             "1MB",
             "12.0s",
             "0"
@@ -391,7 +391,7 @@
           ],
           [
             "merge_library_bams_library_u1_cohort_sample1",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -433,35 +433,35 @@
           ],
           [
             "parse_bam_stats_cohort_sample1",
-            "5.40s",
-            "-",
-            "-",
+            "4.00s",
+            "1MB",
+            "3.0s",
             "0"
           ],
           [
             "parse_bam_stats_cohort_sample2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "parse_bam_stats_cohort_sample3",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "prepare_reference",
-            "3.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "resolve_long_contig_mode",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -1062,163 +1062,163 @@
                 "bam_stats_cohort_sample1",
                 "results/bams/merged/sample1.bam",
                 "1.6 KiB",
-                "2026-12-23T06:56:00Z"
+                "2026-12-24T14:55:50Z"
               ],
               [
                 "bam_stats_cohort_sample2",
                 "results/bams/merged/sample2.bam",
                 "1.4 KiB",
-                "2026-12-23T06:56:00Z"
+                "2026-12-24T14:55:50Z"
               ],
               [
                 "bam_stats_cohort_sample3",
                 "results/bams/merged/sample3.bam",
                 "1.6 KiB",
-                "2026-12-23T06:55:59Z"
+                "2026-12-24T14:55:49Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample1",
                 "results/filtered_fastqs/sample1/sample1/u1_1.fastq.gz",
                 "514 B",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:08Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample1",
                 "results/filtered_fastqs/sample1/sample1/u1_2.fastq.gz",
                 "510 B",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:08Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample1",
                 "results/reference/my_organism.dict",
                 "185 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample1",
                 "results/reference/my_organism.fa.gz",
                 "32.4 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:07Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample1",
                 "results/reference/my_organism.fa.gz.fai",
                 "21 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample2",
                 "results/filtered_fastqs/sample2/sample2/u1_1.fastq.gz",
                 "506 B",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:08Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample2",
                 "results/filtered_fastqs/sample2/sample2/u1_2.fastq.gz",
                 "509 B",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:08Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample2",
                 "results/reference/my_organism.dict",
                 "185 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample2",
                 "results/reference/my_organism.fa.gz",
                 "32.4 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:07Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample2",
                 "results/reference/my_organism.fa.gz.fai",
                 "21 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample3",
                 "results/filtered_fastqs/sample3/sample3/u1_1.fastq.gz",
                 "511 B",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:08Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample3",
                 "results/filtered_fastqs/sample3/sample3/u1_2.fastq.gz",
                 "511 B",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:08Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample3",
                 "results/reference/my_organism.dict",
                 "185 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample3",
                 "results/reference/my_organism.fa.gz",
                 "32.4 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:07Z"
               ],
               [
                 "bwa_mem_library_u1_cohort_sample3",
                 "results/reference/my_organism.fa.gz.fai",
                 "21 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "collect_fastp_stats_cohort_sample1",
                 "results/fastp/sample1/sample1/u1.json",
                 "91.3 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:08Z"
               ],
               [
                 "collect_fastp_stats_cohort_sample2",
                 "results/fastp/sample2/sample2/u1.json",
                 "91.3 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:08Z"
               ],
               [
                 "collect_fastp_stats_cohort_sample3",
                 "results/fastp/sample3/sample3/u1.json",
                 "91.3 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:08Z"
               ],
               [
                 "combine_qc_metrics",
                 "results/qc_metrics/bam/sample1.json",
                 "233 B",
-                "2026-12-23T07:00:46Z"
+                "2026-12-24T14:56:10Z"
               ],
               [
                 "combine_qc_metrics",
                 "results/qc_metrics/bam/sample2.json",
                 "233 B",
-                "2026-12-23T07:00:46Z"
+                "2026-12-24T14:56:10Z"
               ],
               [
                 "combine_qc_metrics",
                 "results/qc_metrics/bam/sample3.json",
                 "233 B",
-                "2026-12-23T07:00:46Z"
+                "2026-12-24T14:56:10Z"
               ],
               [
                 "combine_qc_metrics",
                 "results/qc_metrics/fastp/sample1.json",
                 "134 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "combine_qc_metrics",
                 "results/qc_metrics/fastp/sample2.json",
                 "134 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "combine_qc_metrics",
                 "results/qc_metrics/fastp/sample3.json",
                 "134 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "fastp_library_u1_cohort_sample1",
@@ -1260,187 +1260,187 @@
                 "gatk_haplotypecaller_cohort_sample1",
                 "results/bams/merged/sample1.bam",
                 "1.6 KiB",
-                "2026-12-23T06:56:00Z"
+                "2026-12-24T14:55:50Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample1",
                 "results/bams/merged/sample1.bam.csi",
                 "92 B",
-                "2026-12-23T07:00:32Z"
+                "2026-12-24T14:55:59Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample1",
                 "results/reference/my_organism.dict",
                 "185 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample1",
                 "results/reference/my_organism.fa.gz",
                 "32.4 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:07Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample1",
                 "results/reference/my_organism.fa.gz.fai",
                 "21 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample2",
                 "results/bams/merged/sample2.bam",
                 "1.4 KiB",
-                "2026-12-23T06:56:00Z"
+                "2026-12-24T14:55:50Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample2",
                 "results/bams/merged/sample2.bam.csi",
                 "92 B",
-                "2026-12-23T07:00:32Z"
+                "2026-12-24T14:55:59Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample2",
                 "results/reference/my_organism.dict",
                 "185 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample2",
                 "results/reference/my_organism.fa.gz",
                 "32.4 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:07Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample2",
                 "results/reference/my_organism.fa.gz.fai",
                 "21 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample3",
                 "results/bams/merged/sample3.bam",
                 "1.6 KiB",
-                "2026-12-23T06:55:59Z"
+                "2026-12-24T14:55:49Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample3",
                 "results/bams/merged/sample3.bam.csi",
                 "92 B",
-                "2026-12-23T07:00:32Z"
+                "2026-12-24T14:55:59Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample3",
                 "results/reference/my_organism.dict",
                 "185 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample3",
                 "results/reference/my_organism.fa.gz",
                 "32.4 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:07Z"
               ],
               [
                 "gatk_haplotypecaller_cohort_sample3",
                 "results/reference/my_organism.fa.gz.fai",
                 "21 B",
-                "2026-12-23T06:55:17Z"
+                "2026-12-24T14:55:17Z"
               ],
               [
                 "index_bam_csi_cohort_sample1",
                 "results/bams/merged/sample1.bam",
                 "1.6 KiB",
-                "2026-12-23T06:56:00Z"
+                "2026-12-24T14:55:50Z"
               ],
               [
                 "index_bam_csi_cohort_sample2",
                 "results/bams/merged/sample2.bam",
                 "1.4 KiB",
-                "2026-12-23T06:56:00Z"
+                "2026-12-24T14:55:50Z"
               ],
               [
                 "index_bam_csi_cohort_sample3",
                 "results/bams/merged/sample3.bam",
                 "1.6 KiB",
-                "2026-12-23T06:55:59Z"
+                "2026-12-24T14:55:49Z"
               ],
               [
                 "index_reference",
                 "results/reference/my_organism.fa.gz",
                 "32.4 KiB",
-                "2026-12-23T06:55:06Z"
+                "2026-12-24T14:55:07Z"
               ],
               [
                 "merge_library_bams_library_u1_cohort_sample1",
                 "results/bams/raw/sample1/sample1/u1.bam",
                 "1.5 KiB",
-                "2026-12-23T06:55:29Z"
+                "2026-12-24T14:55:28Z"
               ],
               [
                 "merge_library_bams_library_u1_cohort_sample2",
                 "results/bams/raw/sample2/sample2/u1.bam",
                 "1.3 KiB",
-                "2026-12-23T06:55:29Z"
+                "2026-12-24T14:55:28Z"
               ],
               [
                 "merge_library_bams_library_u1_cohort_sample3",
                 "results/bams/raw/sample3/sample3/u1.bam",
                 "1.5 KiB",
-                "2026-12-23T06:55:29Z"
+                "2026-12-24T14:55:28Z"
               ],
               [
                 "merge_library_level_bams_cohort_sample1",
                 "results/bams/library/sample1/sample1/u1.bam",
                 "1.5 KiB",
-                "2026-12-23T06:55:46Z"
+                "2026-12-24T14:55:38Z"
               ],
               [
                 "merge_library_level_bams_cohort_sample2",
                 "results/bams/library/sample2/sample2/u1.bam",
                 "1.4 KiB",
-                "2026-12-23T06:55:46Z"
+                "2026-12-24T14:55:38Z"
               ],
               [
                 "merge_library_level_bams_cohort_sample3",
                 "results/bams/library/sample3/sample3/u1.bam",
                 "1.6 KiB",
-                "2026-12-23T06:55:45Z"
+                "2026-12-24T14:55:37Z"
               ],
               [
                 "parse_bam_stats_cohort_sample1",
                 "results/qc_metrics/bam/sample1_coverage.txt",
                 "126 B",
-                "2026-12-23T07:00:32Z"
+                "2026-12-24T14:55:59Z"
               ],
               [
                 "parse_bam_stats_cohort_sample1",
                 "results/qc_metrics/bam/sample1_flagstat.txt",
                 "472 B",
-                "2026-12-23T07:00:32Z"
+                "2026-12-24T14:55:59Z"
               ],
               [
                 "parse_bam_stats_cohort_sample2",
                 "results/qc_metrics/bam/sample2_coverage.txt",
                 "126 B",
-                "2026-12-23T07:00:32Z"
+                "2026-12-24T14:55:59Z"
               ],
               [
                 "parse_bam_stats_cohort_sample2",
                 "results/qc_metrics/bam/sample2_flagstat.txt",
                 "472 B",
-                "2026-12-23T07:00:32Z"
+                "2026-12-24T14:55:59Z"
               ],
               [
                 "parse_bam_stats_cohort_sample3",
                 "results/qc_metrics/bam/sample3_coverage.txt",
                 "126 B",
-                "2026-12-23T07:00:32Z"
+                "2026-12-24T14:55:59Z"
               ],
               [
                 "parse_bam_stats_cohort_sample3",
                 "results/qc_metrics/bam/sample3_flagstat.txt",
                 "472 B",
-                "2026-12-23T07:00:32Z"
+                "2026-12-24T14:55:59Z"
               ]
             ]
           },
@@ -1471,7 +1471,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Platform",
@@ -2239,7 +2239,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Workflow File",
