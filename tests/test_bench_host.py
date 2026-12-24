@@ -2166,7 +2166,8 @@ def test_wf_run_forces_full_computation_with_rerun(tmp_path):
 def test_wf_run_lane_lock_follows_bench_max_lanes(tmp_path):
     """Lane locks scale with BENCH_MAX_LANES (from env or host.env): repo
     oxo-flow-a hashes to lane 2 of 4 (oxo-run3.lock) but lane 0 of 2
-    (oxo-run.lock); invalid values fall back to 2 lanes."""
+    (oxo-run.lock); explicit env wins over host.env; malformed/invalid
+    values fall back to 2 lanes."""
     runs = tmp_path / "runs"
     repo = runs / "repos" / "oxo-flow-a"
     repo.mkdir(parents=True)
@@ -2179,6 +2180,8 @@ def test_wf_run_lane_lock_follows_bench_max_lanes(tmp_path):
     base_env = dict(os.environ, BENCH_HOME=str(tmp_path), RUNS_ROOT=str(runs),
                     OXO_BIN=str(fake), OXO_PATH_PREPEND="",
                     PATH=f"{shims}{os.pathsep}{os.environ['PATH']}")
+    # Keep these tests hermetic when the invoking shell exports the knob.
+    base_env.pop("BENCH_MAX_LANES", None)
 
     def lock_for(extra_env, host_env=None):
         if log.exists():
@@ -2206,12 +2209,92 @@ def test_wf_run_lane_lock_follows_bench_max_lanes(tmp_path):
     assert lock_for({"BENCH_MAX_LANES": "65"}) == str(runs / "oxo-run.lock")
     assert lock_for({"BENCH_MAX_LANES": "9" * 20}) == str(
         runs / "oxo-run.lock")
+    assert lock_for({"BENCH_MAX_LANES": "4 2"}) == str(
+        runs / "oxo-run.lock")
+    # An exported value wins even when host.env names a different lane count.
+    assert lock_for({"BENCH_MAX_LANES": "2"},
+                    host_env="BENCH_MAX_LANES=4\n") == str(
+        runs / "oxo-run.lock")
+    assert lock_for({"BENCH_MAX_LANES": "4"},
+                    host_env="BENCH_MAX_LANES=2\n") == str(
+        runs / "oxo-run3.lock")
     assert lock_for({}, host_env="BENCH_MAX_LANES=4\n") == str(
+        runs / "oxo-run3.lock")
+    assert lock_for({}, host_env="  export BENCH_MAX_LANES=4  # lanes\n") == str(
+        runs / "oxo-run3.lock")
+    assert lock_for({}, host_env='export BENCH_MAX_LANES="4"  # lanes\n') == str(
+        runs / "oxo-run3.lock")
+    assert lock_for({}, host_env="export BENCH_MAX_LANES='4'\n") == str(
         runs / "oxo-run3.lock")
     assert lock_for({}, host_env="BENCH_MAX_LANES=\n") == str(
         runs / "oxo-run.lock")
     assert lock_for({}, host_env="BENCH_MAX_LANES=nope\n") == str(
         runs / "oxo-run.lock")
+    assert lock_for({}, host_env="BENCH_MAX_LANES='4 2'\n") == str(
+        runs / "oxo-run.lock")
+    assert lock_for({}, host_env="BENCH_MAX_LANES=\"4 2\"\n") == str(
+        runs / "oxo-run.lock")
+    assert lock_for({}, host_env="BENCH_MAX_LANES=4#comment\n") == str(
+        runs / "oxo-run.lock")
+
+
+@pytest.mark.skipif(shutil.which("flock") is None, reason="needs flock(1)")
+def test_wf_run_does_not_source_host_env(tmp_path):
+    """wf-run must extract only BENCH_MAX_LANES from host.env; sourcing it
+    would clobber per-repo launch env (OXO_FLOW_ENV_PASSTHROUGH, PATH,
+    BUSCO_CONFIG_FILE, proxies) — regression: fetchngs lost its proxy vars
+    and the PRIDE rule hit the compute node's no-egress timeout."""
+    runs = tmp_path / "runs"
+    repo = runs / "repos" / "oxo-flow-a"
+    repo.mkdir(parents=True)
+    home = tmp_path / "home"
+    (home / "etc").mkdir(parents=True)
+    (home / "etc" / "host.env").write_text(
+        "export OXO_FLOW_ENV_PASSTHROUGH=BUSCO_CONFIG_FILE\n"
+        "export PATH=/host/path:$PATH\n"
+        "export BUSCO_CONFIG_FILE=/host/busco.ini\n"
+        "BENCH_MAX_LANES=4\n"
+    )
+    seen = tmp_path / "engine-env.txt"
+    fake = tmp_path / "fake-oxo"
+    fake.write_text(
+        "#!/bin/bash\n"
+        f'env > "{seen}"\n'
+        "exit 0\n"
+    )
+    fake.chmod(0o755)
+    log = tmp_path / "flock.log"
+    shims = _wf_run_shims(tmp_path, flock_log=log)
+    env = dict(os.environ, BENCH_HOME=str(home), RUNS_ROOT=str(runs),
+               OXO_BIN=str(fake), OXO_PATH_PREPEND="",
+               OXO_FLOW_ENV_PASSTHROUGH="http_proxy,https_proxy,PYTHONPATH",
+               LAUNCH_MARKER="kept",
+               BUSCO_CONFIG_FILE="/launch/busco.ini",
+               http_proxy="http://proxy.example:3128",
+               https_proxy="http://proxy.example:3129",
+               PATH=f"{shims}{os.pathsep}{os.environ['PATH']}")
+    # Keep this test hermetic when the invoking shell exports the knob.
+    env.pop("BENCH_MAX_LANES", None)
+    proc = subprocess.run(
+        ["bash", str(REPO / "scripts" / "live-test" / "wf-run.sh"),
+         "main.oxoflow"],
+        cwd=repo, env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, (proc.stdout, proc.stderr)
+    assert log.read_text().splitlines()[-1] == str(runs / "oxo-run3.lock")
+    engine_env = dict(
+        line.split("=", 1) for line in seen.read_text().splitlines()
+        if "=" in line
+    )
+    assert engine_env["OXO_FLOW_ENV_PASSTHROUGH"] == (
+        "http_proxy,https_proxy,PYTHONPATH")
+    assert engine_env["LAUNCH_MARKER"] == "kept"
+    assert engine_env["BUSCO_CONFIG_FILE"] == "/launch/busco.ini"
+    assert engine_env["http_proxy"] == "http://proxy.example:3128"
+    assert engine_env["https_proxy"] == "http://proxy.example:3129"
+    engine_path = engine_env["PATH"].split(os.pathsep)
+    assert str(shims) in engine_path
+    assert "/host/path" not in engine_path
 
 
 @pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")

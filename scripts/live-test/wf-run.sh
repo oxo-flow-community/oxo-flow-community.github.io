@@ -37,12 +37,31 @@ LOGDIR="$RUNS_ROOT/logs"
 mkdir -p "$LOGDIR"
 LOG="$LOGDIR/$REPO_NAME.log"
 echo "=== $(date -Is) run start: $WF_BASE $* ===" | tee -a "$LOG"
-# Lane count comes from host.env (the single per-host config) so direct
-# callers and autolaunch agree on lane numbering; autolaunch also passes
-# BENCH_MAX_LANES explicitly. Invalid values fall back to 2.
-if [ -r "$BENCH_HOME/etc/host.env" ]; then
-  # shellcheck disable=SC1091
-  . "$BENCH_HOME/etc/host.env"
+# Lane count comes from BENCH_MAX_LANES (autolaunch passes it explicitly;
+# direct callers fall back to host.env). Extract ONLY that one value from
+# host.env — never source the file here: per-repo launch env (etc/profiles/
+# <repo>.env) and autolaunch's exported environment must reach the engine
+# intact, and sourcing host.env would clobber OXO_FLOW_ENV_PASSTHROUGH,
+# PATH, BUSCO_CONFIG_FILE and other launch-time settings. Invalid values
+# fall back to 2.
+if [ -z "${BENCH_MAX_LANES:-}" ] && [ -r "$BENCH_HOME/etc/host.env" ]; then
+  BENCH_MAX_LANES=$(awk '/^[ \t]*(export[ \t]+)?BENCH_MAX_LANES=/ {
+    line = $0
+    sub(/^[ \t]*(export[ \t]+)?BENCH_MAX_LANES=/, "", line)
+    # Strip a trailing comment only when whitespace precedes # (inside an
+    # unquoted value a # is part of the value and will fail digit checks).
+    sub(/[ \t]+#.*$/, "", line)
+    sub(/^[ \t]+/, "", line)
+    sub(/[ \t]+$/, "", line)
+    # Accept one pair of matching quotes around the value, then reject any
+    # remaining whitespace/quotes so malformed text cannot collapse into a
+    # different lane count (e.g. "4 2" must not become 42).
+    if (line ~ /^"[^"]*"$/ || line ~ /^\047[^\047]*\047$/) {
+      line = substr(line, 2, length(line) - 2)
+    }
+    if (line ~ /[ \t"\047]/) line = ""
+    v = line
+  } END { if (v != "") print v }' "$BENCH_HOME/etc/host.env")
 fi
 LANES_RAW="${BENCH_MAX_LANES:-2}"
 case "$LANES_RAW" in ''|*[!0-9]*) LANES_RAW=2 ;; esac
