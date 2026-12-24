@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-unsupervised Report",
-  "generated_at": "2026-12-23T15:57:26.571791222Z",
+  "generated_at": "2026-12-24T15:07:32.270939763Z",
   "workflow_name": "oxo-flow-unsupervised",
   "workflow_version": "0.11.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "573.0s",
+            "value": "579.0s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -67,7 +67,7 @@
           [
             "annot_export",
             "success",
-            "0.0s",
+            "1.0s",
             "0"
           ],
           [
@@ -85,7 +85,7 @@
           [
             "clustree_analysis_metadata_cohort_digits",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
@@ -109,13 +109,13 @@
           [
             "distance_matrix_features_cosine_cohort_digits",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "distance_matrix_observations_correlation_cohort_digits",
             "success",
-            "7.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -133,7 +133,7 @@
           [
             "env_export_clusterCrit",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -145,7 +145,7 @@
           [
             "env_export_ggplot",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -169,37 +169,37 @@
           [
             "leiden_ModularityVertexPartition_NA_cohort_digits",
             "success",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
             "success",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_1_cohort_digits",
             "success",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
             "success",
-            "15.0s",
+            "12.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_2_cohort_digits",
             "success",
-            "15.0s",
+            "12.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_4_cohort_digits",
             "success",
-            "16.0s",
+            "12.0s",
             "0"
           ],
           [
@@ -211,43 +211,43 @@
           [
             "plot_dimred_clustering_densmap_cohort_digits",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_dimred_clustering_pca_cohort_digits",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "plot_dimred_clustering_umap_cohort_digits",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_dimred_interactive_densmap_2d_cohort_digits",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "plot_dimred_interactive_densmap_3d_cohort_digits",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "plot_dimred_interactive_pca_2d_cohort_digits",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "plot_dimred_interactive_pca_3d_cohort_digits",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -271,43 +271,43 @@
           [
             "plot_dimred_metadata_pca_cohort_digits",
             "success",
-            "5.0s",
+            "4.0s",
             "0"
           ],
           [
             "plot_dimred_metadata_umap_cohort_digits",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "plot_heatmap_correlation_cohort_digits",
             "success",
-            "47.0s",
+            "52.0s",
             "0"
           ],
           [
             "plot_heatmap_cosine_cohort_digits",
             "success",
-            "47.0s",
+            "48.0s",
             "0"
           ],
           [
             "plot_indices_external_cohort_digits",
             "success",
-            "5.0s",
+            "7.0s",
             "0"
           ],
           [
             "plot_indices_internal_cohort_digits",
             "success",
-            "4.0s",
+            "5.0s",
             "0"
           ],
           [
             "plot_pca_diagnostics_cohort_digits",
             "success",
-            "39.0s",
+            "38.0s",
             "0"
           ],
           [
@@ -331,19 +331,19 @@
           [
             "plot_umap_diagnostics_umap_cohort_digits",
             "success",
-            "13.0s",
+            "14.0s",
             "0"
           ],
           [
             "prep_feature_plot_cohort_digits",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "umap_embed_2d_cohort_digits",
             "success",
-            "17.0s",
+            "15.0s",
             "0"
           ],
           [
@@ -355,7 +355,7 @@
           [
             "umap_graph_cohort_digits",
             "success",
-            "25.0s",
+            "31.0s",
             "0"
           ],
           [
@@ -397,7 +397,7 @@
           [
             "validation_internal_Silhouette_cohort_digits",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ]
         ]
@@ -440,7 +440,7 @@
           ],
           [
             "annot_export",
-            "0.00s",
+            "1.00s",
             "3MB",
             "0.0s",
             "0"
@@ -461,7 +461,7 @@
           ],
           [
             "clustree_analysis_metadata_cohort_digits",
-            "6.00s",
+            "7.00s",
             "3MB",
             "5.0s",
             "0"
@@ -489,22 +489,22 @@
           ],
           [
             "distance_matrix_features_cosine_cohort_digits",
-            "4.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "distance_matrix_observations_correlation_cohort_digits",
-            "7.00s",
-            "3MB",
+            "6.00s",
+            "1MB",
             "5.0s",
             "0"
           ],
           [
             "distance_matrix_observations_cosine_cohort_digits",
             "6.00s",
-            "1MB",
+            "3MB",
             "5.0s",
             "0"
           ],
@@ -517,7 +517,7 @@
           ],
           [
             "env_export_clusterCrit",
-            "3.00s",
+            "4.00s",
             "3MB",
             "3.0s",
             "0"
@@ -531,7 +531,7 @@
           ],
           [
             "env_export_ggplot",
-            "3.00s",
+            "4.00s",
             "3MB",
             "3.0s",
             "0"
@@ -546,8 +546,8 @@
           [
             "env_export_pymcdm",
             "3.00s",
-            "1MB",
-            "3.0s",
+            "3MB",
+            "2.0s",
             "0"
           ],
           [
@@ -559,44 +559,44 @@
           ],
           [
             "leiden_ModularityVertexPartition_NA_cohort_digits",
-            "13.00s",
+            "12.00s",
             "3MB",
             "11.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
-            "13.00s",
+            "12.00s",
             "3MB",
             "11.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_1_cohort_digits",
-            "13.00s",
+            "12.00s",
             "3MB",
             "11.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
-            "15.00s",
+            "12.00s",
             "3MB",
-            "13.0s",
+            "11.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_2_cohort_digits",
-            "15.00s",
+            "12.00s",
             "3MB",
-            "14.0s",
+            "11.0s",
             "0"
           ],
           [
             "leiden_RBConfigurationVertexPartition_4_cohort_digits",
-            "16.00s",
+            "12.00s",
             "3MB",
-            "15.0s",
+            "11.0s",
             "0"
           ],
           [
@@ -608,49 +608,49 @@
           ],
           [
             "plot_dimred_clustering_densmap_cohort_digits",
-            "5.00s",
+            "6.00s",
             "3MB",
             "5.0s",
             "0"
           ],
           [
             "plot_dimred_clustering_pca_cohort_digits",
-            "5.00s",
+            "7.00s",
             "3MB",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
             "plot_dimred_clustering_umap_cohort_digits",
-            "5.00s",
+            "6.00s",
             "3MB",
             "5.0s",
             "0"
           ],
           [
             "plot_dimred_interactive_densmap_2d_cohort_digits",
-            "4.00s",
-            "3MB",
-            "4.0s",
+            "5.00s",
+            "1MB",
+            "3.0s",
             "0"
           ],
           [
             "plot_dimred_interactive_densmap_3d_cohort_digits",
-            "4.00s",
-            "1MB",
+            "5.00s",
+            "3MB",
             "3.0s",
             "0"
           ],
           [
             "plot_dimred_interactive_pca_2d_cohort_digits",
-            "4.00s",
-            "1MB",
+            "3.00s",
+            "3MB",
             "3.0s",
             "0"
           ],
           [
             "plot_dimred_interactive_pca_3d_cohort_digits",
-            "4.00s",
+            "3.00s",
             "3MB",
             "3.0s",
             "0"
@@ -678,64 +678,64 @@
           ],
           [
             "plot_dimred_metadata_pca_cohort_digits",
-            "5.00s",
-            "1MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "plot_dimred_metadata_umap_cohort_digits",
-            "3.00s",
-            "3MB",
-            "3.0s",
-            "0"
-          ],
-          [
-            "plot_heatmap_correlation_cohort_digits",
-            "47.00s",
-            "4770MB",
-            "31.0s",
-            "0"
-          ],
-          [
-            "plot_heatmap_cosine_cohort_digits",
-            "47.00s",
-            "4771MB",
-            "30.0s",
-            "0"
-          ],
-          [
-            "plot_indices_external_cohort_digits",
-            "5.00s",
+            "4.00s",
             "3MB",
             "4.0s",
             "0"
           ],
           [
-            "plot_indices_internal_cohort_digits",
+            "plot_dimred_metadata_umap_cohort_digits",
             "4.00s",
             "3MB",
             "3.0s",
             "0"
           ],
           [
+            "plot_heatmap_correlation_cohort_digits",
+            "52.00s",
+            "4636MB",
+            "41.0s",
+            "0"
+          ],
+          [
+            "plot_heatmap_cosine_cohort_digits",
+            "48.00s",
+            "4651MB",
+            "36.0s",
+            "0"
+          ],
+          [
+            "plot_indices_external_cohort_digits",
+            "7.00s",
+            "3MB",
+            "4.0s",
+            "0"
+          ],
+          [
+            "plot_indices_internal_cohort_digits",
+            "5.00s",
+            "3MB",
+            "3.0s",
+            "0"
+          ],
+          [
             "plot_pca_diagnostics_cohort_digits",
-            "39.00s",
-            "362MB",
-            "46.0s",
+            "38.00s",
+            "357MB",
+            "45.0s",
             "0"
           ],
           [
             "plot_umap_connectivity_densmap_cohort_digits",
             "35.00s",
-            "539MB",
+            "541MB",
             "44.0s",
             "0"
           ],
           [
             "plot_umap_connectivity_umap_cohort_digits",
             "33.00s",
-            "531MB",
+            "532MB",
             "41.0s",
             "0"
           ],
@@ -748,22 +748,22 @@
           ],
           [
             "plot_umap_diagnostics_umap_cohort_digits",
-            "13.00s",
+            "14.00s",
             "3MB",
             "13.0s",
             "0"
           ],
           [
             "prep_feature_plot_cohort_digits",
-            "2.00s",
+            "3.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "umap_embed_2d_cohort_digits",
-            "17.00s",
-            "1MB",
+            "15.00s",
+            "3MB",
             "15.0s",
             "0"
           ],
@@ -776,9 +776,9 @@
           ],
           [
             "umap_graph_cohort_digits",
-            "25.00s",
-            "3MB",
-            "24.0s",
+            "31.00s",
+            "458MB",
+            "30.0s",
             "0"
           ],
           [
@@ -791,7 +791,7 @@
           [
             "validation_internal_BIC_cohort_digits",
             "3.00s",
-            "1MB",
+            "3MB",
             "3.0s",
             "0"
           ],
@@ -819,13 +819,13 @@
           [
             "validation_internal_Dunn_cohort_digits",
             "3.00s",
-            "1MB",
+            "3MB",
             "3.0s",
             "0"
           ],
           [
             "validation_internal_Silhouette_cohort_digits",
-            "4.00s",
+            "3.00s",
             "3MB",
             "3.0s",
             "0"
@@ -1158,43 +1158,43 @@
                 "aggregate_all_clustering_results_cohort_digits",
                 "results/unsupervised_analysis/digits/Leiden/Leiden_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:21Z"
+                "2026-12-24T15:06:20Z"
               ],
               [
                 "aggregate_clustering_results_cohort_digits",
                 "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_ModularityVertexPartition_NA_clustering.csv",
                 "11.4 KiB",
-                "2026-12-23T15:56:02Z"
+                "2026-12-24T15:06:08Z"
               ],
               [
                 "aggregate_clustering_results_cohort_digits",
                 "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_0.5_clustering.csv",
                 "11.4 KiB",
-                "2026-12-23T15:56:02Z"
+                "2026-12-24T15:06:08Z"
               ],
               [
                 "aggregate_clustering_results_cohort_digits",
                 "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_1.5_clustering.csv",
                 "11.6 KiB",
-                "2026-12-23T15:56:04Z"
+                "2026-12-24T15:06:08Z"
               ],
               [
                 "aggregate_clustering_results_cohort_digits",
                 "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_1_clustering.csv",
                 "11.4 KiB",
-                "2026-12-23T15:56:02Z"
+                "2026-12-24T15:06:08Z"
               ],
               [
                 "aggregate_clustering_results_cohort_digits",
                 "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_2_clustering.csv",
                 "11.9 KiB",
-                "2026-12-23T15:56:05Z"
+                "2026-12-24T15:06:08Z"
               ],
               [
                 "aggregate_clustering_results_cohort_digits",
                 "results/unsupervised_analysis/digits/Leiden/Leiden_euclidean_15_RBConfigurationVertexPartition_4_clustering.csv",
                 "12.3 KiB",
-                "2026-12-23T15:56:05Z"
+                "2026-12-24T15:06:08Z"
               ],
               [
                 "aggregate_clustering_results_cohort_digits",
@@ -1206,37 +1206,37 @@
                 "aggregate_rank_internal_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/internal_index_BIC.csv",
                 "526 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "aggregate_rank_internal_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/internal_index_C_index.csv",
                 "538 B",
-                "2026-12-23T15:57:03Z"
+                "2026-12-24T15:07:02Z"
               ],
               [
                 "aggregate_rank_internal_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/internal_index_Calinski_Harabasz.csv",
                 "540 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "aggregate_rank_internal_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/internal_index_Davies_Bouldin.csv",
                 "537 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "aggregate_rank_internal_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/internal_index_Dunn.csv",
                 "541 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "aggregate_rank_internal_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/internal_index_Silhouette.csv",
                 "539 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:07:05Z"
               ],
               [
                 "annot_export",
@@ -1248,7 +1248,7 @@
                 "clustree_analysis_custom_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "clustree_analysis_custom_cohort_digits",
@@ -1260,7 +1260,7 @@
                 "clustree_analysis_default_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "clustree_analysis_default_cohort_digits",
@@ -1272,7 +1272,7 @@
                 "clustree_analysis_metadata_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "clustree_analysis_metadata_cohort_digits",
@@ -1284,7 +1284,7 @@
                 "densmap_embed_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "densmap_embed_2d_cohort_digits",
@@ -1296,7 +1296,7 @@
                 "densmap_embed_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "densmap_embed_3d_cohort_digits",
@@ -1356,7 +1356,7 @@
                 "leiden_ModularityVertexPartition_NA_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "leiden_ModularityVertexPartition_NA_cohort_digits",
@@ -1368,7 +1368,7 @@
                 "leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "leiden_RBConfigurationVertexPartition_0p5_cohort_digits",
@@ -1380,7 +1380,7 @@
                 "leiden_RBConfigurationVertexPartition_1_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "leiden_RBConfigurationVertexPartition_1_cohort_digits",
@@ -1392,7 +1392,7 @@
                 "leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "leiden_RBConfigurationVertexPartition_1p5_cohort_digits",
@@ -1404,7 +1404,7 @@
                 "leiden_RBConfigurationVertexPartition_2_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "leiden_RBConfigurationVertexPartition_2_cohort_digits",
@@ -1416,7 +1416,7 @@
                 "leiden_RBConfigurationVertexPartition_4_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "leiden_RBConfigurationVertexPartition_4_cohort_digits",
@@ -1440,79 +1440,79 @@
                 "plot_dimred_clustering_densmap_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_axes.csv",
                 "29 B",
-                "2026-12-23T15:56:10Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_dimred_clustering_densmap_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv",
                 "42.7 KiB",
-                "2026-12-23T15:56:10Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_dimred_clustering_densmap_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "plot_dimred_clustering_pca_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
                 "481 B",
-                "2026-12-23T15:55:20Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_dimred_clustering_pca_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
                 "349.3 KiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_dimred_clustering_pca_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "plot_dimred_clustering_umap_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_axes.csv",
                 "23 B",
-                "2026-12-23T15:56:06Z"
+                "2026-12-24T15:06:12Z"
               ],
               [
                 "plot_dimred_clustering_umap_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv",
                 "43.0 KiB",
-                "2026-12-23T15:56:06Z"
+                "2026-12-24T15:06:12Z"
               ],
               [
                 "plot_dimred_clustering_umap_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "plot_dimred_interactive_densmap_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_axes.csv",
                 "29 B",
-                "2026-12-23T15:56:10Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_dimred_interactive_densmap_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv",
                 "42.7 KiB",
-                "2026-12-23T15:56:10Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_dimred_interactive_densmap_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "plot_dimred_interactive_densmap_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_features.csv",
                 "81.8 KiB",
-                "2026-12-23T15:55:18Z"
+                "2026-12-24T15:05:18Z"
               ],
               [
                 "plot_dimred_interactive_densmap_2d_cohort_digits",
@@ -1524,25 +1524,25 @@
                 "plot_dimred_interactive_densmap_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_3_axes.csv",
                 "40 B",
-                "2026-12-23T15:56:09Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_dimred_interactive_densmap_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_3_data.csv",
                 "59.4 KiB",
-                "2026-12-23T15:56:09Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_dimred_interactive_densmap_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "plot_dimred_interactive_densmap_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_features.csv",
                 "81.8 KiB",
-                "2026-12-23T15:55:18Z"
+                "2026-12-24T15:05:18Z"
               ],
               [
                 "plot_dimred_interactive_densmap_3d_cohort_digits",
@@ -1554,25 +1554,25 @@
                 "plot_dimred_interactive_pca_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
                 "481 B",
-                "2026-12-23T15:55:20Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_dimred_interactive_pca_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
                 "349.3 KiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_dimred_interactive_pca_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "plot_dimred_interactive_pca_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_features.csv",
                 "81.8 KiB",
-                "2026-12-23T15:55:18Z"
+                "2026-12-24T15:05:18Z"
               ],
               [
                 "plot_dimred_interactive_pca_2d_cohort_digits",
@@ -1584,25 +1584,25 @@
                 "plot_dimred_interactive_pca_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
                 "481 B",
-                "2026-12-23T15:55:20Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_dimred_interactive_pca_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
                 "349.3 KiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_dimred_interactive_pca_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "plot_dimred_interactive_pca_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_features.csv",
                 "81.8 KiB",
-                "2026-12-23T15:55:18Z"
+                "2026-12-24T15:05:18Z"
               ],
               [
                 "plot_dimred_interactive_pca_3d_cohort_digits",
@@ -1614,25 +1614,25 @@
                 "plot_dimred_interactive_umap_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_axes.csv",
                 "23 B",
-                "2026-12-23T15:56:06Z"
+                "2026-12-24T15:06:12Z"
               ],
               [
                 "plot_dimred_interactive_umap_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv",
                 "43.0 KiB",
-                "2026-12-23T15:56:06Z"
+                "2026-12-24T15:06:12Z"
               ],
               [
                 "plot_dimred_interactive_umap_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "plot_dimred_interactive_umap_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_features.csv",
                 "81.8 KiB",
-                "2026-12-23T15:55:18Z"
+                "2026-12-24T15:05:18Z"
               ],
               [
                 "plot_dimred_interactive_umap_2d_cohort_digits",
@@ -1644,25 +1644,25 @@
                 "plot_dimred_interactive_umap_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_3_axes.csv",
                 "31 B",
-                "2026-12-23T15:56:28Z"
+                "2026-12-24T15:06:29Z"
               ],
               [
                 "plot_dimred_interactive_umap_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_3_data.csv",
                 "59.6 KiB",
-                "2026-12-23T15:56:28Z"
+                "2026-12-24T15:06:29Z"
               ],
               [
                 "plot_dimred_interactive_umap_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "plot_dimred_interactive_umap_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_features.csv",
                 "81.8 KiB",
-                "2026-12-23T15:55:18Z"
+                "2026-12-24T15:05:18Z"
               ],
               [
                 "plot_dimred_interactive_umap_3d_cohort_digits",
@@ -1674,13 +1674,13 @@
                 "plot_dimred_metadata_densmap_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_axes.csv",
                 "29 B",
-                "2026-12-23T15:56:10Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_dimred_metadata_densmap_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_data.csv",
                 "42.7 KiB",
-                "2026-12-23T15:56:10Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_dimred_metadata_densmap_cohort_digits",
@@ -1692,13 +1692,13 @@
                 "plot_dimred_metadata_pca_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
                 "481 B",
-                "2026-12-23T15:55:20Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_dimred_metadata_pca_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
                 "349.3 KiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_dimred_metadata_pca_cohort_digits",
@@ -1710,13 +1710,13 @@
                 "plot_dimred_metadata_umap_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_axes.csv",
                 "23 B",
-                "2026-12-23T15:56:06Z"
+                "2026-12-24T15:06:12Z"
               ],
               [
                 "plot_dimred_metadata_umap_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_data.csv",
                 "43.0 KiB",
-                "2026-12-23T15:56:06Z"
+                "2026-12-24T15:06:12Z"
               ],
               [
                 "plot_dimred_metadata_umap_cohort_digits",
@@ -1728,13 +1728,13 @@
                 "plot_heatmap_correlation_cohort_digits",
                 "results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_correlation_features.csv",
                 "19.0 KiB",
-                "2026-12-23T15:55:07Z"
+                "2026-12-24T15:05:07Z"
               ],
               [
                 "plot_heatmap_correlation_cohort_digits",
                 "results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_correlation_observations.csv",
                 "58.9 MiB",
-                "2026-12-23T15:55:10Z"
+                "2026-12-24T15:05:10Z"
               ],
               [
                 "plot_heatmap_correlation_cohort_digits",
@@ -1752,13 +1752,13 @@
                 "plot_heatmap_cosine_cohort_digits",
                 "results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_cosine_features.csv",
                 "19.5 KiB",
-                "2026-12-23T15:55:07Z"
+                "2026-12-24T15:05:07Z"
               ],
               [
                 "plot_heatmap_cosine_cohort_digits",
                 "results/unsupervised_analysis/digits/Heatmap/DistanceMatrix_cosine_observations.csv",
                 "59.9 MiB",
-                "2026-12-23T15:55:10Z"
+                "2026-12-24T15:05:10Z"
               ],
               [
                 "plot_heatmap_cosine_cohort_digits",
@@ -1776,67 +1776,67 @@
                 "plot_indices_external_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/external_index_AMI.csv",
                 "506 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "plot_indices_external_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/external_index_ARI.csv",
                 "506 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "plot_indices_external_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/external_index_Completeness.csv",
                 "505 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "plot_indices_external_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/external_index_FMI.csv",
                 "503 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "plot_indices_external_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/external_index_Homogeneity.csv",
                 "500 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "plot_indices_external_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/external_index_V.csv",
                 "506 B",
-                "2026-12-23T15:57:00Z"
+                "2026-12-24T15:06:59Z"
               ],
               [
                 "plot_indices_internal_cohort_digits",
                 "results/unsupervised_analysis/digits/cluster_validation/internal_indices_ranked.csv",
                 "1.2 KiB",
-                "2026-12-23T15:57:15Z"
+                "2026-12-24T15:07:15Z"
               ],
               [
                 "plot_pca_diagnostics_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_axes.csv",
                 "481 B",
-                "2026-12-23T15:55:20Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_pca_diagnostics_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data_small.csv",
                 "349.3 KiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_pca_diagnostics_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_loadings_small.csv",
                 "13.3 KiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_pca_diagnostics_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
                 "723 B",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "plot_pca_diagnostics_cohort_digits",
@@ -1848,25 +1848,25 @@
                 "plot_umap_connectivity_densmap_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_object.pickle",
                 "4.4 MiB",
-                "2026-12-23T15:56:10Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_umap_connectivity_umap_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_object.pickle",
                 "2.5 MiB",
-                "2026-12-23T15:56:06Z"
+                "2026-12-24T15:06:12Z"
               ],
               [
                 "plot_umap_diagnostics_densmap_cohort_digits",
                 "results/unsupervised_analysis/digits/densMAP/densMAP_euclidean_15_0.1_2_object.pickle",
                 "4.4 MiB",
-                "2026-12-23T15:56:10Z"
+                "2026-12-24T15:06:15Z"
               ],
               [
                 "plot_umap_diagnostics_umap_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_0.1_2_object.pickle",
                 "2.5 MiB",
-                "2026-12-23T15:56:06Z"
+                "2026-12-24T15:06:12Z"
               ],
               [
                 "prep_feature_plot_cohort_digits",
@@ -1878,7 +1878,7 @@
                 "umap_embed_2d_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "umap_embed_2d_cohort_digits",
@@ -1890,7 +1890,7 @@
                 "umap_embed_3d_cohort_digits",
                 "results/unsupervised_analysis/digits/UMAP/UMAP_euclidean_15_graph.pickle",
                 "1.7 MiB",
-                "2026-12-23T15:55:41Z"
+                "2026-12-24T15:05:46Z"
               ],
               [
                 "umap_embed_3d_cohort_digits",
@@ -1914,7 +1914,7 @@
                 "validation_external_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "validation_external_cohort_digits",
@@ -1926,19 +1926,19 @@
                 "validation_internal_BIC_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
                 "1.1 MiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_BIC_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
                 "723 B",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_BIC_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "validation_internal_BIC_cohort_digits",
@@ -1950,19 +1950,19 @@
                 "validation_internal_C_index_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
                 "1.1 MiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_C_index_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
                 "723 B",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_C_index_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "validation_internal_C_index_cohort_digits",
@@ -1974,19 +1974,19 @@
                 "validation_internal_Calinski_Harabasz_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
                 "1.1 MiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_Calinski_Harabasz_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
                 "723 B",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_Calinski_Harabasz_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "validation_internal_Calinski_Harabasz_cohort_digits",
@@ -1998,19 +1998,19 @@
                 "validation_internal_Davies_Bouldin_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
                 "1.1 MiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_Davies_Bouldin_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
                 "723 B",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_Davies_Bouldin_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "validation_internal_Davies_Bouldin_cohort_digits",
@@ -2022,19 +2022,19 @@
                 "validation_internal_Dunn_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
                 "1.1 MiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_Dunn_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
                 "723 B",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_Dunn_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "validation_internal_Dunn_cohort_digits",
@@ -2046,19 +2046,19 @@
                 "validation_internal_Silhouette_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_data.csv",
                 "1.1 MiB",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_Silhouette_cohort_digits",
                 "results/unsupervised_analysis/digits/PCA/PCA_auto_0.9_var.csv",
                 "723 B",
-                "2026-12-23T15:55:19Z"
+                "2026-12-24T15:05:19Z"
               ],
               [
                 "validation_internal_Silhouette_cohort_digits",
                 "results/unsupervised_analysis/digits/metadata_clusterings.csv",
                 "31.6 KiB",
-                "2026-12-23T15:56:30Z"
+                "2026-12-24T15:06:32Z"
               ],
               [
                 "validation_internal_Silhouette_cohort_digits",
@@ -2095,7 +2095,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Platform",
@@ -2375,7 +2375,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Workflow File",
