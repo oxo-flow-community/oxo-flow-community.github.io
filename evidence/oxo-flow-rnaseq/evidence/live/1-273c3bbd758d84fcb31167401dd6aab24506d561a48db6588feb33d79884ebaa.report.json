@@ -2,7 +2,7 @@
   "schema_version": 1,
   "command": "report",
   "title": "oxo-flow-rnaseq Report",
-  "generated_at": "2026-12-23T03:20:57.981704704Z",
+  "generated_at": "2026-12-24T14:26:18.769971612Z",
   "workflow_name": "oxo-flow-rnaseq",
   "workflow_version": "1.0.0",
   "sections": [
@@ -26,7 +26,7 @@
           },
           {
             "label": "Total Runtime",
-            "value": "388.0s",
+            "value": "394.7s",
             "status": "info",
             "description": "Sum of completed rule wall times"
           }
@@ -49,31 +49,31 @@
           [
             "alignment::picard_markduplicates_samples_S1",
             "success",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "alignment::picard_markduplicates_samples_S2",
             "success",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "alignment::samtools_flagstat_markdup_samples_S1",
             "success",
-            "4.0s",
+            "2.0s",
             "0"
           ],
           [
             "alignment::samtools_flagstat_markdup_samples_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::samtools_flagstat_sorted_samples_S1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -97,37 +97,37 @@
           [
             "alignment::samtools_idxstats_sorted_samples_S1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::samtools_idxstats_sorted_samples_S2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::samtools_index_markdup_samples_S1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::samtools_index_markdup_samples_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::samtools_index_sorted_samples_S1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "alignment::samtools_index_sorted_samples_S2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -145,25 +145,25 @@
           [
             "alignment::samtools_stats_markdup_samples_S1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::samtools_stats_markdup_samples_S2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::samtools_stats_sorted_samples_S1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "alignment::samtools_stats_sorted_samples_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -175,19 +175,19 @@
           [
             "alignment::star_align_samples_S2",
             "success",
-            "15.0s",
+            "14.0s",
             "0"
           ],
           [
             "bam_qc::biotype_multiqc_samples_S1",
             "success",
-            "2.0s",
+            "4.0s",
             "0"
           ],
           [
             "bam_qc::biotype_multiqc_samples_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -217,7 +217,7 @@
           [
             "bam_qc::qualimap_rnaseq_samples_S1",
             "success",
-            "5.0s",
+            "6.0s",
             "0"
           ],
           [
@@ -229,25 +229,25 @@
           [
             "bam_qc::rseqc_bam_stat_samples_S1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_bam_stat_samples_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_infer_experiment_samples_S1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_infer_experiment_samples_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -271,7 +271,7 @@
           [
             "bam_qc::rseqc_junction_annotation_samples_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -283,19 +283,19 @@
           [
             "bam_qc::rseqc_junction_saturation_samples_S2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_read_distribution_samples_S1",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_read_distribution_samples_S2",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -307,13 +307,13 @@
           [
             "bam_qc::rseqc_read_duplication_samples_S2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "bam_qc::samtools_sort_qualimap_samples_S1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -349,7 +349,7 @@
           [
             "bigwig::genomecov_combined_samples_S1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -367,31 +367,31 @@
           [
             "fastq_qc::cat_reads_S2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastq_qc::fastqc_raw_samples_S1",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "fastq_qc::fastqc_raw_samples_S2",
             "success",
-            "6.0s",
+            "7.0s",
             "0"
           ],
           [
             "fastq_qc::fq_lint_raw_samples_S1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastq_qc::fq_lint_raw_samples_S2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
@@ -403,7 +403,7 @@
           [
             "fastq_qc::fq_lint_trimmed_samples_S2",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -421,19 +421,19 @@
           [
             "fastq_qc::trimmed_read_gate_samples_S1",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "fastq_qc::trimmed_read_gate_samples_S2",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "multiqc",
             "success",
-            "40.0s",
+            "41.0s",
             "0"
           ],
           [
@@ -445,19 +445,19 @@
           [
             "prepare_genome::chrom_sizes",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "prepare_genome::chrom_sizes_path_guard",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "prepare_genome::fa_gunzip",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
@@ -475,13 +475,13 @@
           [
             "prepare_genome::gtf_filter",
             "success",
-            "3.0s",
+            "4.0s",
             "0"
           ],
           [
             "prepare_genome::gtf_gunzip",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -499,19 +499,19 @@
           [
             "prepare_genome::star_index_path_guard",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "prepare_genome::transcript_fasta",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "prepare_genome::transcript_fasta_path_guard",
             "success",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -523,19 +523,19 @@
           [
             "quantification::salmon_quant_samples_S1",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "quantification::salmon_quant_samples_S2",
             "success",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "quantification::stringtie_samples_S1",
             "success",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -547,7 +547,7 @@
           [
             "quantification::summarizedexperiment",
             "success",
-            "12.0s",
+            "13.0s",
             "0"
           ],
           [
@@ -559,7 +559,7 @@
           [
             "quantification::tximport",
             "success",
-            "9.0s",
+            "10.7s",
             "0"
           ],
           [
@@ -593,35 +593,35 @@
         "rows": [
           [
             "alignment::picard_markduplicates_samples_S1",
-            "13.00s",
+            "12.00s",
             "1MB",
-            "17.0s",
+            "15.0s",
             "0"
           ],
           [
             "alignment::picard_markduplicates_samples_S2",
-            "13.00s",
-            "1MB",
-            "17.0s",
+            "12.00s",
+            "3MB",
+            "15.0s",
             "0"
           ],
           [
             "alignment::samtools_flagstat_markdup_samples_S1",
-            "4.00s",
+            "2.00s",
             "1MB",
-            "3.0s",
+            "2.0s",
             "0"
           ],
           [
             "alignment::samtools_flagstat_markdup_samples_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "alignment::samtools_flagstat_sorted_samples_S1",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -637,54 +637,54 @@
             "alignment::samtools_idxstats_markdup_samples_S1",
             "3.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::samtools_idxstats_markdup_samples_S2",
             "3.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::samtools_idxstats_sorted_samples_S1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "alignment::samtools_idxstats_sorted_samples_S2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "alignment::samtools_index_markdup_samples_S1",
-            "2.00s",
-            "3MB",
-            "2.0s",
-            "0"
-          ],
-          [
-            "alignment::samtools_index_markdup_samples_S2",
-            "2.00s",
-            "3MB",
-            "2.0s",
-            "0"
-          ],
-          [
-            "alignment::samtools_index_sorted_samples_S1",
             "3.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
-            "alignment::samtools_index_sorted_samples_S2",
+            "alignment::samtools_index_markdup_samples_S2",
             "3.00s",
+            "1MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::samtools_index_sorted_samples_S1",
+            "2.00s",
+            "3MB",
+            "2.0s",
+            "0"
+          ],
+          [
+            "alignment::samtools_index_sorted_samples_S2",
+            "2.00s",
             "3MB",
             "2.0s",
             "0"
@@ -705,28 +705,28 @@
           ],
           [
             "alignment::samtools_stats_markdup_samples_S1",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::samtools_stats_markdup_samples_S2",
-            "3.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "alignment::samtools_stats_sorted_samples_S1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "alignment::samtools_stats_sorted_samples_S2",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -735,28 +735,28 @@
             "alignment::star_align_samples_S1",
             "15.00s",
             "1MB",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "alignment::star_align_samples_S2",
-            "15.00s",
+            "14.00s",
             "1MB",
-            "13.0s",
+            "12.0s",
             "0"
           ],
           [
             "bam_qc::biotype_multiqc_samples_S1",
-            "2.00s",
+            "4.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "bam_qc::biotype_multiqc_samples_S2",
-            "2.00s",
+            "3.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -770,7 +770,7 @@
             "bam_qc::dupradar_samples_S2",
             "5.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -789,7 +789,7 @@
           ],
           [
             "bam_qc::qualimap_rnaseq_samples_S1",
-            "5.00s",
+            "6.00s",
             "1MB",
             "7.0s",
             "0"
@@ -803,30 +803,30 @@
           ],
           [
             "bam_qc::rseqc_bam_stat_samples_S1",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_bam_stat_samples_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_infer_experiment_samples_S1",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_infer_experiment_samples_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -852,7 +852,7 @@
           ],
           [
             "bam_qc::rseqc_junction_annotation_samples_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
             "5.0s",
             "0"
@@ -866,23 +866,23 @@
           ],
           [
             "bam_qc::rseqc_junction_saturation_samples_S2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "5.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_read_distribution_samples_S1",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
             "bam_qc::rseqc_read_distribution_samples_S2",
-            "4.00s",
+            "3.00s",
             "1MB",
-            "4.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -894,14 +894,14 @@
           ],
           [
             "bam_qc::rseqc_read_duplication_samples_S2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "4.0s",
             "0"
           ],
           [
             "bam_qc::samtools_sort_qualimap_samples_S1",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
@@ -943,16 +943,16 @@
           ],
           [
             "bigwig::genomecov_combined_samples_S1",
-            "2.00s",
+            "3.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
             "bigwig::genomecov_combined_samples_S2",
             "3.00s",
             "1MB",
-            "2.0s",
+            "3.0s",
             "0"
           ],
           [
@@ -964,35 +964,35 @@
           ],
           [
             "fastq_qc::cat_reads_S2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "fastq_qc::fastqc_raw_samples_S1",
-            "6.00s",
-            "3MB",
+            "7.00s",
+            "1MB",
             "6.0s",
             "0"
           ],
           [
             "fastq_qc::fastqc_raw_samples_S2",
-            "6.00s",
-            "3MB",
+            "7.00s",
+            "1MB",
             "6.0s",
             "0"
           ],
           [
             "fastq_qc::fq_lint_raw_samples_S1",
-            "3.00s",
+            "4.00s",
             "3MB",
             "2.0s",
             "0"
           ],
           [
             "fastq_qc::fq_lint_raw_samples_S2",
-            "3.00s",
+            "2.00s",
             "3MB",
             "2.0s",
             "0"
@@ -1006,8 +1006,8 @@
           ],
           [
             "fastq_qc::fq_lint_trimmed_samples_S2",
-            "2.00s",
-            "3MB",
+            "3.00s",
+            "1MB",
             "2.0s",
             "0"
           ],
@@ -1027,22 +1027,22 @@
           ],
           [
             "fastq_qc::trimmed_read_gate_samples_S1",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "fastq_qc::trimmed_read_gate_samples_S2",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "multiqc",
-            "40.00s",
-            "718MB",
+            "41.00s",
+            "720MB",
             "9.0s",
             "0"
           ],
@@ -1055,21 +1055,21 @@
           ],
           [
             "prepare_genome::chrom_sizes",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "prepare_genome::chrom_sizes_path_guard",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "prepare_genome::fa_gunzip",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1090,14 +1090,14 @@
           ],
           [
             "prepare_genome::gtf_filter",
-            "3.00s",
+            "4.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "prepare_genome::gtf_gunzip",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1118,21 +1118,21 @@
           ],
           [
             "prepare_genome::star_index_path_guard",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "prepare_genome::transcript_fasta",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
           ],
           [
             "prepare_genome::transcript_fasta_path_guard",
-            "4.00s",
+            "3.00s",
             "1MB",
             "3.0s",
             "0"
@@ -1146,21 +1146,21 @@
           ],
           [
             "quantification::salmon_quant_samples_S1",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "quantification::salmon_quant_samples_S2",
-            "3.00s",
+            "2.00s",
             "1MB",
             "2.0s",
             "0"
           ],
           [
             "quantification::stringtie_samples_S1",
-            "2.00s",
+            "3.00s",
             "1MB",
             "2.0s",
             "0"
@@ -1174,9 +1174,9 @@
           ],
           [
             "quantification::summarizedexperiment",
-            "12.00s",
+            "13.00s",
             "1MB",
-            "14.0s",
+            "13.0s",
             "0"
           ],
           [
@@ -1188,9 +1188,9 @@
           ],
           [
             "quantification::tximport",
-            "9.00s",
-            "1MB",
-            "9.0s",
+            "10.68s",
+            "-",
+            "-",
             "0"
           ],
           [
@@ -2163,337 +2163,337 @@
                 "alignment::picard_markduplicates_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::picard_markduplicates_samples_S1",
                 "results/reference/genome.fa",
                 "4.1 MiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "alignment::picard_markduplicates_samples_S1",
                 "results/star_salmon/S1.sorted.bam",
                 "38.8 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::picard_markduplicates_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::picard_markduplicates_samples_S2",
                 "results/reference/genome.fa",
                 "4.1 MiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "alignment::picard_markduplicates_samples_S2",
                 "results/star_salmon/S2.sorted.bam",
                 "33.3 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::samtools_flagstat_markdup_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_flagstat_markdup_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "alignment::samtools_flagstat_markdup_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "alignment::samtools_flagstat_markdup_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_flagstat_markdup_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "alignment::samtools_flagstat_markdup_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "alignment::samtools_flagstat_sorted_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_flagstat_sorted_samples_S1",
                 "results/star_salmon/S1.sorted.bam",
                 "38.8 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::samtools_flagstat_sorted_samples_S1",
                 "results/star_salmon/S1.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:27Z"
+                "2026-12-24T14:22:54Z"
               ],
               [
                 "alignment::samtools_flagstat_sorted_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_flagstat_sorted_samples_S2",
                 "results/star_salmon/S2.sorted.bam",
                 "33.3 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::samtools_flagstat_sorted_samples_S2",
                 "results/star_salmon/S2.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:27Z"
+                "2026-12-24T14:22:54Z"
               ],
               [
                 "alignment::samtools_idxstats_markdup_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_idxstats_markdup_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "alignment::samtools_idxstats_markdup_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "alignment::samtools_idxstats_markdup_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_idxstats_markdup_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "alignment::samtools_idxstats_markdup_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "alignment::samtools_idxstats_sorted_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_idxstats_sorted_samples_S1",
                 "results/star_salmon/S1.sorted.bam",
                 "38.8 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::samtools_idxstats_sorted_samples_S1",
                 "results/star_salmon/S1.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:27Z"
+                "2026-12-24T14:22:54Z"
               ],
               [
                 "alignment::samtools_idxstats_sorted_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_idxstats_sorted_samples_S2",
                 "results/star_salmon/S2.sorted.bam",
                 "33.3 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::samtools_idxstats_sorted_samples_S2",
                 "results/star_salmon/S2.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:27Z"
+                "2026-12-24T14:22:54Z"
               ],
               [
                 "alignment::samtools_index_markdup_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_index_markdup_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "alignment::samtools_index_markdup_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_index_markdup_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "alignment::samtools_index_sorted_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_index_sorted_samples_S1",
                 "results/star_salmon/S1.sorted.bam",
                 "38.8 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::samtools_index_sorted_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_index_sorted_samples_S2",
                 "results/star_salmon/S2.sorted.bam",
                 "33.3 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::samtools_sort_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_sort_samples_S1",
                 "results/star_salmon/S1.Aligned.out.bam",
                 "60.1 KiB",
-                "2026-12-23T03:17:03Z"
+                "2026-12-24T14:22:29Z"
               ],
               [
                 "alignment::samtools_sort_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_sort_samples_S2",
                 "results/star_salmon/S2.Aligned.out.bam",
                 "48.5 KiB",
-                "2026-12-23T03:17:03Z"
+                "2026-12-24T14:22:29Z"
               ],
               [
                 "alignment::samtools_stats_markdup_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_stats_markdup_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "alignment::samtools_stats_markdup_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "alignment::samtools_stats_markdup_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_stats_markdup_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "alignment::samtools_stats_markdup_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "alignment::samtools_stats_sorted_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_stats_sorted_samples_S1",
                 "results/star_salmon/S1.sorted.bam",
                 "38.8 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::samtools_stats_sorted_samples_S1",
                 "results/star_salmon/S1.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:27Z"
+                "2026-12-24T14:22:54Z"
               ],
               [
                 "alignment::samtools_stats_sorted_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::samtools_stats_sorted_samples_S2",
                 "results/star_salmon/S2.sorted.bam",
                 "33.3 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "alignment::samtools_stats_sorted_samples_S2",
                 "results/star_salmon/S2.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:27Z"
+                "2026-12-24T14:22:54Z"
               ],
               [
                 "alignment::star_align_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::star_align_samples_S1",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "alignment::star_align_samples_S1",
@@ -2505,25 +2505,25 @@
                 "alignment::star_align_samples_S1",
                 "results/trimgalore/S1_trimmed_1_val_1.fq.gz",
                 "67.3 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "alignment::star_align_samples_S1",
                 "results/trimgalore/S1_trimmed_2_val_2.fq.gz",
                 "67.4 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "alignment::star_align_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "alignment::star_align_samples_S2",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "alignment::star_align_samples_S2",
@@ -2535,13 +2535,13 @@
                 "alignment::star_align_samples_S2",
                 "results/trimgalore/S2_trimmed_1_val_1.fq.gz",
                 "64.2 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "alignment::star_align_samples_S2",
                 "results/trimgalore/S2_trimmed_2_val_2.fq.gz",
                 "64.2 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "bam_qc::biotype_multiqc_samples_S1",
@@ -2553,13 +2553,13 @@
                 "bam_qc::biotype_multiqc_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::biotype_multiqc_samples_S1",
                 "results/star_salmon/featurecounts/S1.featureCounts.tsv",
                 "3.9 KiB",
-                "2026-12-23T03:18:09Z"
+                "2026-12-24T14:23:34Z"
               ],
               [
                 "bam_qc::biotype_multiqc_samples_S2",
@@ -2571,163 +2571,163 @@
                 "bam_qc::biotype_multiqc_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::biotype_multiqc_samples_S2",
                 "results/star_salmon/featurecounts/S2.featureCounts.tsv",
                 "3.9 KiB",
-                "2026-12-23T03:18:09Z"
+                "2026-12-24T14:23:36Z"
               ],
               [
                 "bam_qc::dupradar_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::dupradar_samples_S1",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "bam_qc::dupradar_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::dupradar_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::dupradar_samples_S2",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "bam_qc::dupradar_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::featurecounts_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::featurecounts_samples_S1",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "bam_qc::featurecounts_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::featurecounts_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::featurecounts_samples_S2",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "bam_qc::featurecounts_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::qualimap_rnaseq_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::qualimap_rnaseq_samples_S1",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "bam_qc::qualimap_rnaseq_samples_S1",
                 "results/star_salmon/qualimap/S1.namesorted.bam",
                 "58.8 KiB",
-                "2026-12-23T03:18:15Z"
+                "2026-12-24T14:23:42Z"
               ],
               [
                 "bam_qc::qualimap_rnaseq_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::qualimap_rnaseq_samples_S2",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "bam_qc::qualimap_rnaseq_samples_S2",
                 "results/star_salmon/qualimap/S2.namesorted.bam",
                 "48.5 KiB",
-                "2026-12-23T03:18:20Z"
+                "2026-12-24T14:23:45Z"
               ],
               [
                 "bam_qc::rseqc_bam_stat_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_bam_stat_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_bam_stat_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_bam_stat_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_bam_stat_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_bam_stat_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_infer_experiment_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_infer_experiment_samples_S1",
@@ -2739,19 +2739,19 @@
                 "bam_qc::rseqc_infer_experiment_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_infer_experiment_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_infer_experiment_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_infer_experiment_samples_S2",
@@ -2763,19 +2763,19 @@
                 "bam_qc::rseqc_infer_experiment_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_infer_experiment_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_inner_distance_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_inner_distance_samples_S1",
@@ -2787,19 +2787,19 @@
                 "bam_qc::rseqc_inner_distance_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_inner_distance_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_inner_distance_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_inner_distance_samples_S2",
@@ -2811,19 +2811,19 @@
                 "bam_qc::rseqc_inner_distance_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_inner_distance_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_junction_annotation_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_junction_annotation_samples_S1",
@@ -2835,19 +2835,19 @@
                 "bam_qc::rseqc_junction_annotation_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_junction_annotation_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_junction_annotation_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_junction_annotation_samples_S2",
@@ -2859,19 +2859,19 @@
                 "bam_qc::rseqc_junction_annotation_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_junction_annotation_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_junction_saturation_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_junction_saturation_samples_S1",
@@ -2883,19 +2883,19 @@
                 "bam_qc::rseqc_junction_saturation_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_junction_saturation_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_junction_saturation_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_junction_saturation_samples_S2",
@@ -2907,19 +2907,19 @@
                 "bam_qc::rseqc_junction_saturation_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_junction_saturation_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_read_distribution_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_read_distribution_samples_S1",
@@ -2931,19 +2931,19 @@
                 "bam_qc::rseqc_read_distribution_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_read_distribution_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_read_distribution_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_read_distribution_samples_S2",
@@ -2955,79 +2955,79 @@
                 "bam_qc::rseqc_read_distribution_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_read_distribution_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_read_duplication_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_read_duplication_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_read_duplication_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::rseqc_read_duplication_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::rseqc_read_duplication_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::rseqc_read_duplication_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam.bai",
                 "2.5 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "bam_qc::samtools_sort_qualimap_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::samtools_sort_qualimap_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bam_qc::samtools_sort_qualimap_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bam_qc::samtools_sort_qualimap_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bigwig::bedclip_combined_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bigwig::bedclip_combined_samples_S1",
@@ -3039,13 +3039,13 @@
                 "bigwig::bedclip_combined_samples_S1",
                 "results/star_salmon/S1.bedGraph",
                 "42.9 KiB",
-                "2026-12-23T03:18:20Z"
+                "2026-12-24T14:23:46Z"
               ],
               [
                 "bigwig::bedclip_combined_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bigwig::bedclip_combined_samples_S2",
@@ -3057,13 +3057,13 @@
                 "bigwig::bedclip_combined_samples_S2",
                 "results/star_salmon/S2.bedGraph",
                 "35.1 KiB",
-                "2026-12-23T03:18:27Z"
+                "2026-12-24T14:23:46Z"
               ],
               [
                 "bigwig::bigwig_combined_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bigwig::bigwig_combined_samples_S1",
@@ -3075,13 +3075,13 @@
                 "bigwig::bigwig_combined_samples_S1",
                 "results/star_salmon/S1.clip.bedGraph",
                 "42.9 KiB",
-                "2026-12-23T03:19:46Z"
+                "2026-12-24T14:25:04Z"
               ],
               [
                 "bigwig::bigwig_combined_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bigwig::bigwig_combined_samples_S2",
@@ -3093,31 +3093,31 @@
                 "bigwig::bigwig_combined_samples_S2",
                 "results/star_salmon/S2.clip.bedGraph",
                 "35.1 KiB",
-                "2026-12-23T03:19:49Z"
+                "2026-12-24T14:25:04Z"
               ],
               [
                 "bigwig::genomecov_combined_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bigwig::genomecov_combined_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "bigwig::genomecov_combined_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "bigwig::genomecov_combined_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "fastq_qc::cat_reads_S1",
@@ -3147,121 +3147,121 @@
                 "fastq_qc::fastqc_raw_samples_S1",
                 "results/read_merging/S1_1.merged.fastq.gz",
                 "32.0 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::fastqc_raw_samples_S1",
                 "results/read_merging/S1_2.merged.fastq.gz",
                 "31.5 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::fastqc_raw_samples_S2",
                 "results/read_merging/S2_1.merged.fastq.gz",
                 "30.9 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::fastqc_raw_samples_S2",
                 "results/read_merging/S2_2.merged.fastq.gz",
                 "30.0 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::fq_lint_raw_samples_S1",
                 "results/read_merging/S1_1.merged.fastq.gz",
                 "32.0 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::fq_lint_raw_samples_S1",
                 "results/read_merging/S1_2.merged.fastq.gz",
                 "31.5 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::fq_lint_raw_samples_S2",
                 "results/read_merging/S2_1.merged.fastq.gz",
                 "30.9 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::fq_lint_raw_samples_S2",
                 "results/read_merging/S2_2.merged.fastq.gz",
                 "30.0 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::fq_lint_trimmed_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "fastq_qc::fq_lint_trimmed_samples_S1",
                 "results/trimgalore/S1_trimmed_1_val_1.fq.gz",
                 "67.3 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "fastq_qc::fq_lint_trimmed_samples_S1",
                 "results/trimgalore/S1_trimmed_2_val_2.fq.gz",
                 "67.4 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "fastq_qc::fq_lint_trimmed_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "fastq_qc::fq_lint_trimmed_samples_S2",
                 "results/trimgalore/S2_trimmed_1_val_1.fq.gz",
                 "64.2 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "fastq_qc::fq_lint_trimmed_samples_S2",
                 "results/trimgalore/S2_trimmed_2_val_2.fq.gz",
                 "64.2 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "fastq_qc::trimgalore_samples_S1",
                 "results/read_merging/S1_1.merged.fastq.gz",
                 "32.0 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::trimgalore_samples_S1",
                 "results/read_merging/S1_2.merged.fastq.gz",
                 "31.5 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::trimgalore_samples_S2",
                 "results/read_merging/S2_1.merged.fastq.gz",
                 "30.9 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::trimgalore_samples_S2",
                 "results/read_merging/S2_2.merged.fastq.gz",
                 "30.0 KiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "fastq_qc::trimmed_read_gate_samples_S1",
                 "results/trimgalore/S1_trimmed_2_val_2.fq.gz",
                 "67.4 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "fastq_qc::trimmed_read_gate_samples_S2",
                 "results/trimgalore/S2_trimmed_2_val_2.fq.gz",
                 "64.2 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "multiqc",
@@ -3273,265 +3273,265 @@
                 "multiqc",
                 "results/fastqc/raw/S1_raw_1_fastqc.html",
                 "150.0 KiB",
-                "2026-12-23T03:16:01Z"
+                "2026-12-24T14:21:13Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S1_raw_1_fastqc.zip",
                 "163.5 KiB",
-                "2026-12-23T03:16:01Z"
+                "2026-12-24T14:21:13Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S1_raw_2_fastqc.html",
                 "152.4 KiB",
-                "2026-12-23T03:16:02Z"
+                "2026-12-24T14:21:14Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S1_raw_2_fastqc.zip",
                 "165.1 KiB",
-                "2026-12-23T03:16:02Z"
+                "2026-12-24T14:21:14Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S2_raw_1_fastqc.html",
                 "153.4 KiB",
-                "2026-12-23T03:16:01Z"
+                "2026-12-24T14:21:13Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S2_raw_1_fastqc.zip",
                 "168.2 KiB",
-                "2026-12-23T03:16:01Z"
+                "2026-12-24T14:21:13Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S2_raw_2_fastqc.html",
                 "155.5 KiB",
-                "2026-12-23T03:16:02Z"
+                "2026-12-24T14:21:14Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/raw/S2_raw_2_fastqc.zip",
                 "167.8 KiB",
-                "2026-12-23T03:16:02Z"
+                "2026-12-24T14:21:14Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S1_trimmed_1_val_1_fastqc.html",
                 "265.9 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:27Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S1_trimmed_1_val_1_fastqc.zip",
                 "306.9 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:27Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S1_trimmed_2_val_2_fastqc.html",
                 "270.0 KiB",
-                "2026-12-23T03:16:15Z"
+                "2026-12-24T14:21:27Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S1_trimmed_2_val_2_fastqc.zip",
                 "311.9 KiB",
-                "2026-12-23T03:16:15Z"
+                "2026-12-24T14:21:27Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S2_trimmed_1_val_1_fastqc.html",
                 "275.6 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:27Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S2_trimmed_1_val_1_fastqc.zip",
                 "316.8 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:27Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S2_trimmed_2_val_2_fastqc.html",
                 "278.5 KiB",
-                "2026-12-23T03:16:15Z"
+                "2026-12-24T14:21:27Z"
               ],
               [
                 "multiqc",
                 "results/fastqc/trim/S2_trimmed_2_val_2_fastqc.zip",
                 "320.3 KiB",
-                "2026-12-23T03:16:15Z"
+                "2026-12-24T14:21:27Z"
               ],
               [
                 "multiqc",
                 "results/fq_lint/raw/S1.fq_lint.txt",
                 "1.4 KiB",
-                "2026-12-23T03:16:09Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "multiqc",
                 "results/fq_lint/raw/S2.fq_lint.txt",
                 "1.4 KiB",
-                "2026-12-23T03:16:09Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "multiqc",
                 "results/fq_lint/trimmed/S1.fq_lint.txt",
                 "1.4 KiB",
-                "2026-12-23T03:16:40Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "multiqc",
                 "results/fq_lint/trimmed/S2.fq_lint.txt",
                 "1.4 KiB",
-                "2026-12-23T03:16:40Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "multiqc",
                 "results/multiqc/fail_mapped_samples_mqc.tsv",
                 "205 B",
-                "2026-12-23T03:20:00Z"
+                "2026-12-24T14:25:22Z"
               ],
               [
                 "multiqc",
                 "results/multiqc/fail_trimmed_samples_mqc.tsv",
                 "28 B",
-                "2026-12-23T03:20:00Z"
+                "2026-12-24T14:25:22Z"
               ],
               [
                 "multiqc",
                 "results/multiqc/methods_description_mqc.yaml",
                 "3.0 KiB",
-                "2026-12-23T03:20:00Z"
+                "2026-12-24T14:25:22Z"
               ],
               [
                 "multiqc",
                 "results/multiqc/multiqc_sample_merge.yml",
                 "232 B",
-                "2026-12-23T03:20:00Z"
+                "2026-12-24T14:25:22Z"
               ],
               [
                 "multiqc",
                 "results/multiqc/name_replacement.txt",
                 "44 B",
-                "2026-12-23T03:20:00Z"
+                "2026-12-24T14:25:22Z"
               ],
               [
                 "multiqc",
                 "results/multiqc/nf_core_rnaseq_software_mqc_versions.yml",
                 "1.8 KiB",
-                "2026-12-23T03:20:00Z"
+                "2026-12-24T14:25:22Z"
               ],
               [
                 "multiqc",
                 "results/multiqc/strand_check_composition_mqc.json",
                 "997 B",
-                "2026-12-23T03:20:00Z"
+                "2026-12-24T14:25:22Z"
               ],
               [
                 "multiqc",
                 "results/multiqc/strand_check_summary_mqc.json",
                 "9.5 KiB",
-                "2026-12-23T03:20:00Z"
+                "2026-12-24T14:25:22Z"
               ],
               [
                 "multiqc",
                 "results/multiqc/workflow_summary_mqc.yaml",
                 "1.3 KiB",
-                "2026-12-23T03:20:00Z"
+                "2026-12-24T14:25:22Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/S1/quant.sf",
                 "2.4 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/S2/quant.sf",
                 "2.4 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/deseq2_qc/star_salmon.pca.vals_mqc.tsv",
                 "846 B",
-                "2026-12-23T03:20:03Z"
+                "2026-12-24T14:25:23Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/deseq2_qc/star_salmon.sample.dists_mqc.tsv",
                 "854 B",
-                "2026-12-23T03:20:03Z"
+                "2026-12-24T14:25:23Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/dupradar/multiqc/S1_dup_intercept_mqc.txt",
                 "295 B",
-                "2026-12-23T03:18:01Z"
+                "2026-12-24T14:23:26Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/dupradar/multiqc/S1_duprateExpDensCurve_mqc.txt",
                 "1.1 KiB",
-                "2026-12-23T03:18:01Z"
+                "2026-12-24T14:23:26Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/dupradar/multiqc/S2_dup_intercept_mqc.txt",
                 "296 B",
-                "2026-12-23T03:18:11Z"
+                "2026-12-24T14:23:36Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/dupradar/multiqc/S2_duprateExpDensCurve_mqc.txt",
                 "1.1 KiB",
-                "2026-12-23T03:18:11Z"
+                "2026-12-24T14:23:36Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/featurecounts/S1.biotype_counts_mqc.tsv",
                 "478 B",
-                "2026-12-23T03:19:34Z"
+                "2026-12-24T14:24:55Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/featurecounts/S1.biotype_counts_rrna_mqc.tsv",
                 "299 B",
-                "2026-12-23T03:19:34Z"
+                "2026-12-24T14:24:55Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/featurecounts/S1.featureCounts.tsv.summary",
                 "381 B",
-                "2026-12-23T03:18:09Z"
+                "2026-12-24T14:23:34Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/featurecounts/S2.biotype_counts_mqc.tsv",
                 "478 B",
-                "2026-12-23T03:19:40Z"
+                "2026-12-24T14:24:55Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/featurecounts/S2.biotype_counts_rrna_mqc.tsv",
                 "301 B",
-                "2026-12-23T03:19:40Z"
+                "2026-12-24T14:24:55Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/featurecounts/S2.featureCounts.tsv.summary",
                 "380 B",
-                "2026-12-23T03:18:09Z"
+                "2026-12-24T14:23:36Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/log/S1.Log.final.out",
                 "1.9 KiB",
-                "2026-12-23T03:17:03Z"
+                "2026-12-24T14:22:29Z"
               ],
               [
                 "multiqc",
@@ -3543,7 +3543,7 @@
                 "multiqc",
                 "results/star_salmon/log/S2.Log.final.out",
                 "1.9 KiB",
-                "2026-12-23T03:17:03Z"
+                "2026-12-24T14:22:29Z"
               ],
               [
                 "multiqc",
@@ -3555,205 +3555,205 @@
                 "multiqc",
                 "results/star_salmon/picard_metrics/S1.markdup.sorted.metrics.txt",
                 "3.7 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/picard_metrics/S2.markdup.sorted.metrics.txt",
                 "3.7 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/qualimap/S1/rnaseq_qc_results.txt",
                 "1.1 KiB",
-                "2026-12-23T03:19:42Z"
+                "2026-12-24T14:25:06Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/qualimap/S2/rnaseq_qc_results.txt",
                 "1.1 KiB",
-                "2026-12-23T03:19:42Z"
+                "2026-12-24T14:25:06Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/bam_stat/S1.bam_stat.txt",
                 "792 B",
-                "2026-12-23T03:18:58Z"
+                "2026-12-24T14:24:18Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/bam_stat/S2.bam_stat.txt",
                 "788 B",
-                "2026-12-23T03:18:58Z"
+                "2026-12-24T14:24:18Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/infer_experiment/S1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T03:19:03Z"
+                "2026-12-24T14:24:23Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/infer_experiment/S2.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T03:19:07Z"
+                "2026-12-24T14:24:23Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/inner_distance/txt/S1.inner_distance_freq.txt",
                 "1022 B",
-                "2026-12-23T03:19:07Z"
+                "2026-12-24T14:24:27Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/inner_distance/txt/S2.inner_distance_freq.txt",
                 "1022 B",
-                "2026-12-23T03:19:07Z"
+                "2026-12-24T14:24:27Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/junction_annotation/log/S1.junction_annotation.log",
                 "539 B",
-                "2026-12-23T03:19:14Z"
+                "2026-12-24T14:24:34Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/junction_annotation/log/S2.junction_annotation.log",
                 "539 B",
-                "2026-12-23T03:19:18Z"
+                "2026-12-24T14:24:34Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/junction_saturation/rscript/S1.junctionSaturation_plot.r",
                 "667 B",
-                "2026-12-23T03:19:18Z"
+                "2026-12-24T14:24:40Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/junction_saturation/rscript/S2.junctionSaturation_plot.r",
                 "667 B",
-                "2026-12-23T03:19:18Z"
+                "2026-12-24T14:24:40Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/read_distribution/S1.read_distribution.txt",
                 "1.1 KiB",
-                "2026-12-23T03:19:24Z"
+                "2026-12-24T14:24:43Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/read_distribution/S2.read_distribution.txt",
                 "1.1 KiB",
-                "2026-12-23T03:19:29Z"
+                "2026-12-24T14:24:43Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/read_duplication/xls/S1.pos.DupRate.xls",
                 "54 B",
-                "2026-12-23T03:19:28Z"
+                "2026-12-24T14:24:54Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/rseqc/read_duplication/xls/S2.pos.DupRate.xls",
                 "46 B",
-                "2026-12-23T03:19:28Z"
+                "2026-12-24T14:24:54Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S1.markdup.sorted.bam.flagstat",
                 "486 B",
-                "2026-12-23T03:18:43Z"
+                "2026-12-24T14:23:58Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S1.markdup.sorted.bam.idxstats",
                 "42 B",
-                "2026-12-23T03:18:42Z"
+                "2026-12-24T14:24:08Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S1.markdup.sorted.bam.stats",
                 "85.9 KiB",
-                "2026-12-23T03:18:51Z"
+                "2026-12-24T14:24:12Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S1.sorted.bam.flagstat",
                 "482 B",
-                "2026-12-23T03:17:38Z"
+                "2026-12-24T14:23:04Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S1.sorted.bam.idxstats",
                 "42 B",
-                "2026-12-23T03:17:49Z"
+                "2026-12-24T14:23:14Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S1.sorted.bam.stats",
                 "85.9 KiB",
-                "2026-12-23T03:17:49Z"
+                "2026-12-24T14:23:14Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S2.markdup.sorted.bam.flagstat",
                 "477 B",
-                "2026-12-23T03:18:43Z"
+                "2026-12-24T14:24:01Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S2.markdup.sorted.bam.idxstats",
                 "41 B",
-                "2026-12-23T03:18:45Z"
+                "2026-12-24T14:24:08Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S2.markdup.sorted.bam.stats",
                 "85.4 KiB",
-                "2026-12-23T03:18:57Z"
+                "2026-12-24T14:24:12Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S2.sorted.bam.flagstat",
                 "475 B",
-                "2026-12-23T03:17:49Z"
+                "2026-12-24T14:23:14Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S2.sorted.bam.idxstats",
                 "41 B",
-                "2026-12-23T03:17:49Z"
+                "2026-12-24T14:23:14Z"
               ],
               [
                 "multiqc",
                 "results/star_salmon/samtools_stats/S2.sorted.bam.stats",
                 "85.4 KiB",
-                "2026-12-23T03:17:59Z"
+                "2026-12-24T14:23:24Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/S1_trimmed_1.fastq.gz_trimming_report.txt",
                 "1.7 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/S1_trimmed_2.fastq.gz_trimming_report.txt",
                 "2.0 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/S2_trimmed_1.fastq.gz_trimming_report.txt",
                 "1.7 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "multiqc",
                 "results/trimgalore/S2_trimmed_2.fastq.gz_trimming_report.txt",
                 "2.0 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "multiqc_custom_content",
@@ -3783,31 +3783,31 @@
                 "multiqc_custom_content",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "multiqc_custom_content",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "multiqc_custom_content",
                 "results/multiqc/strandedness/S1.strandedness.txt",
                 "11 B",
-                "2026-12-23T03:16:00Z"
+                "2026-12-24T14:21:11Z"
               ],
               [
                 "multiqc_custom_content",
                 "results/multiqc/strandedness/S2.strandedness.txt",
                 "11 B",
-                "2026-12-23T03:16:00Z"
+                "2026-12-24T14:21:11Z"
               ],
               [
                 "multiqc_custom_content",
                 "results/star_salmon/log/S1.Log.final.out",
                 "1.9 KiB",
-                "2026-12-23T03:17:03Z"
+                "2026-12-24T14:22:29Z"
               ],
               [
                 "multiqc_custom_content",
@@ -3819,7 +3819,7 @@
                 "multiqc_custom_content",
                 "results/star_salmon/log/S2.Log.final.out",
                 "1.9 KiB",
-                "2026-12-23T03:17:03Z"
+                "2026-12-24T14:22:29Z"
               ],
               [
                 "multiqc_custom_content",
@@ -3831,31 +3831,31 @@
                 "multiqc_custom_content",
                 "results/star_salmon/rseqc/infer_experiment/S1.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T03:19:03Z"
+                "2026-12-24T14:24:23Z"
               ],
               [
                 "multiqc_custom_content",
                 "results/star_salmon/rseqc/infer_experiment/S2.infer_experiment.txt",
                 "183 B",
-                "2026-12-23T03:19:07Z"
+                "2026-12-24T14:24:23Z"
               ],
               [
                 "multiqc_custom_content",
                 "results/trimgalore/S1_trimmed_1.fastq.gz_trimming_report.txt",
                 "1.7 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "multiqc_custom_content",
                 "results/trimgalore/S2_trimmed_1.fastq.gz_trimming_report.txt",
                 "1.7 KiB",
-                "2026-12-23T03:16:14Z"
+                "2026-12-24T14:21:26Z"
               ],
               [
                 "prepare_genome::chrom_sizes",
                 "results/reference/genome.fa",
                 "4.1 MiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "prepare_genome::fa_gunzip",
@@ -3867,13 +3867,13 @@
                 "prepare_genome::gene_bed",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "prepare_genome::gtf_filter",
                 "results/reference/gtf.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:15:49Z"
+                "2026-12-24T14:20:57Z"
               ],
               [
                 "prepare_genome::gtf_filter",
@@ -3891,31 +3891,31 @@
                 "prepare_genome::gtf_pass",
                 "results/reference/gtf.filtered.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:21Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "prepare_genome::star_index",
                 "results/reference/genome.fa",
                 "4.1 MiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "prepare_genome::star_index",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "prepare_genome::transcript_fasta",
                 "results/reference/genome.fa",
                 "4.1 MiB",
-                "2026-12-23T03:15:38Z"
+                "2026-12-24T14:20:41Z"
               ],
               [
                 "prepare_genome::transcript_fasta",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "quantification::deseq2_qc",
@@ -3933,7 +3933,7 @@
                 "quantification::deseq2_qc",
                 "results/star_salmon/salmon.merged.gene_counts_length_scaled.tsv",
                 "1.9 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::deseq2_qc",
@@ -3945,13 +3945,13 @@
                 "quantification::salmon_quant_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "quantification::salmon_quant_samples_S1",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "quantification::salmon_quant_samples_S1",
@@ -3963,19 +3963,19 @@
                 "quantification::salmon_quant_samples_S1",
                 "results/star_salmon/S1.Aligned.toTranscriptome.out.bam",
                 "54.9 KiB",
-                "2026-12-23T03:17:03Z"
+                "2026-12-24T14:22:29Z"
               ],
               [
                 "quantification::salmon_quant_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "quantification::salmon_quant_samples_S2",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "quantification::salmon_quant_samples_S2",
@@ -3987,139 +3987,139 @@
                 "quantification::salmon_quant_samples_S2",
                 "results/star_salmon/S2.Aligned.toTranscriptome.out.bam",
                 "43.7 KiB",
-                "2026-12-23T03:17:03Z"
+                "2026-12-24T14:22:29Z"
               ],
               [
                 "quantification::stringtie_samples_S1",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "quantification::stringtie_samples_S1",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "quantification::stringtie_samples_S1",
                 "results/star_salmon/S1.markdup.sorted.bam",
                 "40.8 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "quantification::stringtie_samples_S2",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "quantification::stringtie_samples_S2",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "quantification::stringtie_samples_S2",
                 "results/star_salmon/S2.markdup.sorted.bam",
                 "34.9 KiB",
-                "2026-12-23T03:17:36Z"
+                "2026-12-24T14:23:00Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.gene_counts.tsv",
                 "1.1 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.gene_counts_length_scaled.tsv",
                 "1.9 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.gene_counts_scaled.tsv",
                 "1.9 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.gene_lengths.tsv",
                 "1.8 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.gene_tpm.tsv",
                 "1.7 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.transcript_counts.tsv",
                 "1.3 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.transcript_lengths.tsv",
                 "1.9 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.transcript_tpm.tsv",
                 "1.8 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.tx2gene.tsv",
                 "1.4 KiB",
-                "2026-12-23T03:17:38Z"
+                "2026-12-24T14:23:04Z"
               ],
               [
                 "quantification::summarizedexperiment",
                 "results/star_salmon/salmon.merged.tx2gene_augmented.tsv",
                 "1.4 KiB",
-                "2026-12-23T03:18:35Z"
+                "2026-12-24T14:24:03Z"
               ],
               [
                 "quantification::tx2gene",
                 "results/reference/gtf.processed.gtf",
                 "36.2 KiB",
-                "2026-12-23T03:16:30Z"
+                "2026-12-24T14:21:56Z"
               ],
               [
                 "quantification::tximport",
                 "logs/trim_gate/S1.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "quantification::tximport",
                 "logs/trim_gate/S2.pass",
                 "2 B",
-                "2026-12-23T03:16:27Z"
+                "2026-12-24T14:21:42Z"
               ],
               [
                 "quantification::tximport",
                 "results/star_salmon/S1/quant.sf",
                 "2.4 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "quantification::tximport",
                 "results/star_salmon/S2/quant.sf",
                 "2.4 KiB",
-                "2026-12-23T03:17:16Z"
+                "2026-12-24T14:22:42Z"
               ],
               [
                 "quantification::tximport",
                 "results/star_salmon/salmon.merged.tx2gene.tsv",
                 "1.4 KiB",
-                "2026-12-23T03:17:38Z"
+                "2026-12-24T14:23:04Z"
               ]
             ]
           },
@@ -4150,7 +4150,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Platform",
@@ -5351,7 +5351,7 @@
         "pairs": [
           [
             "oxo-flow Version",
-            "0.38.0"
+            "0.38.1"
           ],
           [
             "Workflow File",
