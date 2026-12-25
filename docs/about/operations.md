@@ -391,6 +391,19 @@ a helper-bundle hash so helper edits change the content-addressed env key and
 trigger a rebuild (the spec's embedded hash must be updated; tests fail on a
 stale hash).
 
+### Environment ownership and cleanup safety
+
+Environment names are content-addressed: `<stem>-<sha256(spec)[:8]>`, where
+`stem` comes from the spec's top-level `name:` when present and otherwise
+from the spec filename (the engine and `check_env_pins.py --env-name` use
+this same fallback). Older checkouts may also carry symlink aliases to plain
+env names. A keep-set computed by an ad-hoc regex expecting a literal
+`name:` can therefore keep dangling symlinks while deleting live
+environments. For any pruning, resolve each declared spec with
+`check_env_pins.py --env-name`, remove only entries not owned by any current
+spec (including dangling symlinks), then run `env-prebuild.sh` and require
+`built=0 failed=0` with every repo ready.
+
 ### Per-repo launch args, env allowlists, launch env files and prelaunch hook
 
 Four optional operator-side files under `etc/profiles/` customize one repo

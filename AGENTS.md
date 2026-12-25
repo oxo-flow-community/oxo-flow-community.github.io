@@ -267,6 +267,21 @@ without an independent review.
     error-to-empty-output behavior into nonzero fail-closed behavior, exercise
     every gated branch with deterministic fixtures, and require an independent
     reviewer to verify the executed test matrix before merge.
+19. **Never prune environments by name regex**: specs may omit top-level
+    `name:` (the engine and `env-prebuild` fall back to the filename stem),
+    and legacy envs can be symlinks to plain names. A naive keep-set regex
+    deleted live envs and left dangling symlink aliases. Resolve names with
+    `check_env_pins.py --env-name`, remove only truly unowned entries
+    (including dangling symlinks), and finish with `env-prebuild` reporting
+    `built=0 failed=0`.
+20. **`wf-run.sh` must never source `host.env`**: extract only
+    `BENCH_MAX_LANES` (explicit env wins; malformed values fall back to 2).
+    Sourcing `host.env` clobbers per-repo launch env
+    (`OXO_FLOW_ENV_PASSTHROUGH`, `PATH`, proxy vars) and breaks compute-node
+    egress; keep launch env scoped in autolaunch's `<repo>.env` subshell.
+21. **Clean staging temp dirs in every publisher**: a `mkdtemp` staging dir
+    left behind leaks one directory per cron tick. Wrap writes and publish
+    in `TemporaryDirectory` and test cleanup on both success and failure.
 
 ## 7. Local checks before pushing (site changes)
 
