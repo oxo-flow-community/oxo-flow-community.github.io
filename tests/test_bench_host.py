@@ -69,6 +69,46 @@ def test_publisher_defaults_without_bench_home(monkeypatch):
     assert mod.default_runs_root().endswith(os.sep + "oxo-bench" + os.sep + "runs")
 
 
+def test_publisher_cleans_heartbeat_temp_dir(tmp_path, monkeypatch):
+    """The heartbeat staging dir must be removed on success and on publish
+    failure so five-minute cron ticks do not leak /tmp/oxo-bench-* dirs."""
+    mod = _publisher_module()
+    runs = tmp_path / "runs"
+    (runs / "logs").mkdir(parents=True)
+    temp_root = tmp_path / "temp"
+    temp_root.mkdir()
+    seen = []
+    monkeypatch.setattr(mod, "_running_lanes", lambda _runs: [])
+    monkeypatch.setattr(mod.tempfile, "tempdir", str(temp_root))
+    args = ["--runs-root", str(runs), "--park-file",
+            str(tmp_path / "parked.txt"), "--host", "h",
+            "--engine", "0.38.1", "--token", "x"]
+
+    def fake_publish(status_dir, branch, message, **kwargs):
+        path = pathlib.Path(status_dir)
+        seen.append(path)
+        assert (path / "bench.json").is_file()
+        assert json.loads((path / "bench.json").read_text())[
+            "engine"] == "0.38.1"
+
+    monkeypatch.setattr(mod, "publish_status_tree", fake_publish)
+    assert mod.main(args) == 0
+    assert len(seen) == 1
+    assert not seen[0].exists()
+    assert list(temp_root.iterdir()) == []
+
+    def failing_publish(status_dir, branch, message, **kwargs):
+        seen.append(pathlib.Path(status_dir))
+        raise RuntimeError("push failed")
+
+    monkeypatch.setattr(mod, "publish_status_tree", failing_publish)
+    with pytest.raises(RuntimeError, match="push failed"):
+        mod.main(args)
+    assert len(seen) == 2
+    assert not seen[1].exists()
+    assert list(temp_root.iterdir()) == []
+
+
 def test_publisher_running_lanes_counts_orphaned_flock(tmp_path, monkeypatch):
     mod = _publisher_module()
     runs = tmp_path / "runs"
