@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:45:31.256763+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:45:31.200322+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 31
+    },
+    "repo_ci": {
+      "sha": "2b66a6ab8615e9dfce79b92bf47fa611b01b7f8e",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-nanoseq/actions/runs/51199789956/job/158139638448"
+    },
+    "validate": {
+      "at": "2026-12-26T11:45:31.156703+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "2b66a6ab8615e9dfce79b92bf47fa611b01b7f8e"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "2b66a6ab8615e9dfce79b92bf47fa611b01b7f8e",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-fabf13463c11df318f8eff10bf0c01f63b31d07b060418b9bcdafa32d5c97660.report.json",
+      "report_sha256": "4b8cd59c4959fa39c25c475feeb0ebf442aa2ea0657a91b28082d76df0fd147e",
+      "surface_hash": "sha256:fabf13463c11df318f8eff10bf0c01f63b31d07b060418b9bcdafa32d5c97660"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-nanoseq",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-nanoseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:fabf13463c11df318f8eff10bf0c01f63b31d07b060418b9bcdafa32d5c97660",
+    "rule_count": 55,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "3.1.0",
+    "latest_tag_raw": "3.1.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "6e563e54362cddb8e48d15c156251708c22d0e8d",
+    "pinned_tag": "3.1.0",
+    "pushed_at": "2026-11-11T13:42:16Z",
+    "repo": "nf-core/nanoseq",
+    "state": "current"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:46:22.353519+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:46:22.315367+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 12
+    },
+    "repo_ci": {
+      "sha": "569fbce01edcdefdb8e560a8a4d6ae1d02c3594a",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-genome-tracks/actions/runs/51314984893/job/158523513554"
+    },
+    "validate": {
+      "at": "2026-12-26T11:46:22.289538+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "569fbce01edcdefdb8e560a8a4d6ae1d02c3594a"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "569fbce01edcdefdb8e560a8a4d6ae1d02c3594a",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-42a2c221c966ccb30b960f465f1bc732643fa1eda62d0c48268e3e09db194c6b.report.json",
+      "report_sha256": "f8c591c9ebff212dfc7defd6662c6772537ca078286645daa6045be6dce7fc83",
+      "surface_hash": "sha256:42a2c221c966ccb30b960f465f1bc732643fa1eda62d0c48268e3e09db194c6b"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-genome-tracks",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-genome-tracks",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:42a2c221c966ccb30b960f465f1bc732643fa1eda62d0c48268e3e09db194c6b",
+    "rule_count": 18,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "2.0.5",
+    "latest_tag_raw": "v2.0.5",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "e7016b746d98be1e824ed6a3b767574458ce7cf7",
+    "pinned_tag": "v2.0.5",
+    "pushed_at": "2025-08-05T11:13:48Z",
+    "repo": "epigen/genome_tracks",
+    "state": "current"
+  }
+}

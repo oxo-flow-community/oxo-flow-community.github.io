@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:46:14.798693+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:46:14.718021+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 272
+    },
+    "repo_ci": {
+      "sha": "c76a115fba2f8aeb75f3366d51480e899c14f491",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-snparcher/actions/runs/51264668981/job/158354793138"
+    },
+    "validate": {
+      "at": "2026-12-26T11:46:14.610733+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "c76a115fba2f8aeb75f3366d51480e899c14f491"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "c76a115fba2f8aeb75f3366d51480e899c14f491",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-6966f85ac15de1201a67ad92477dade734be8568494ddabb36e9bd0221e63329.report.json",
+      "report_sha256": "c21a9e2f36baa2f5d3997a618f1c4dc326c485e65916b34d93f03dc81049c47e",
+      "surface_hash": "sha256:6966f85ac15de1201a67ad92477dade734be8568494ddabb36e9bd0221e63329"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-snparcher",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-snparcher",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:6966f85ac15de1201a67ad92477dade734be8568494ddabb36e9bd0221e63329",
+    "rule_count": 110,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "2.3.1",
+    "latest_tag_raw": "v2.3.1",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "f05b766591731551dce6053a1674e8d76ad566c0",
+    "pinned_tag": "v2.3.1",
+    "pushed_at": "2026-12-11T19:57:06Z",
+    "repo": "harvardinformatics/snparcher",
+    "state": "current"
+  }
+}

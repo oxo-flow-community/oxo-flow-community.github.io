@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:46:33.745572+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:46:33.727009+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 0
+    },
+    "repo_ci": {
+      "sha": "68d46fc5aa76ec049fe4bcd43c53f308a1bff03b",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-mixscape/actions/runs/51244502705/job/158288675479"
+    },
+    "validate": {
+      "at": "2026-12-26T11:46:33.708329+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "68d46fc5aa76ec049fe4bcd43c53f308a1bff03b"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "68d46fc5aa76ec049fe4bcd43c53f308a1bff03b",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-56157122b96d498e90e50410a65430fe9c94c16a6de33fc7cf96a565a3ee5089.report.json",
+      "report_sha256": "8b70bfb6c00985960980e49978040fccfe698e4eaafbace841a905410d6e6ba6",
+      "surface_hash": "sha256:56157122b96d498e90e50410a65430fe9c94c16a6de33fc7cf96a565a3ee5089"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-mixscape",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mixscape",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:56157122b96d498e90e50410a65430fe9c94c16a6de33fc7cf96a565a3ee5089",
+    "rule_count": 8,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "2.0.3",
+    "latest_tag_raw": "v2.0.3",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "bcf72d5769e2fc7246ba9813892fb438288b6160",
+    "pinned_tag": "v2.0.3",
+    "pushed_at": "2025-12-07T12:58:32Z",
+    "repo": "epigen/mixscape_seurat",
+    "state": "current"
+  }
+}

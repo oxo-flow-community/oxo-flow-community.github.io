@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:45:11.051492+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:45:10.940698+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 129
+    },
+    "repo_ci": {
+      "sha": "4e900bb62d972bfab588faf1d4689d72f1ebda2d",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-ampliseq/actions/runs/51200051893/job/158140537414"
+    },
+    "validate": {
+      "at": "2026-12-26T11:45:10.819582+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.21.1"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-26T11:45:11.843226+00:00",
+    "latest_state": "pass",
+    "pinned": "0.21.1"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "4e900bb62d972bfab588faf1d4689d72f1ebda2d"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "4e900bb62d972bfab588faf1d4689d72f1ebda2d",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-b018df3f65e8c3b2493a80c8707626c2223356d133d3e73b608e86a352702356.report.json",
+      "report_sha256": "599cb9c695d1954fc746510232b856ef4e1edf4a63823f26944c6a0257973229",
+      "surface_hash": "sha256:b018df3f65e8c3b2493a80c8707626c2223356d133d3e73b608e86a352702356"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-ampliseq",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-ampliseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:b018df3f65e8c3b2493a80c8707626c2223356d133d3e73b608e86a352702356",
+    "rule_count": 100,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "3.2.0",
+    "latest_tag_raw": "3.2.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "b9bd579c0480ee23ecf24655f51c0c67777cd6b3",
+    "pinned_tag": "3.1.0",
+    "pushed_at": "2026-12-19T12:34:16Z",
+    "repo": "nf-core/ampliseq",
+    "state": "behind"
+  }
+}

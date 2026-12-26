@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:46:04.759323+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:46:04.730183+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 64
+    },
+    "repo_ci": {
+      "sha": "42f5583ed62e9f76dd34a4c302173912d94914a8",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2/actions/runs/51331731813/job/158580395809"
+    },
+    "validate": {
+      "at": "2026-12-26T11:46:04.697597+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "42f5583ed62e9f76dd34a4c302173912d94914a8"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "42f5583ed62e9f76dd34a4c302173912d94914a8",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-75f859f95a4bdc3b23cff7f164444f526f2455f24aa5510960b008a09ae5027b.report.json",
+      "report_sha256": "a5090465841681249cad18f94b41f0f2a6cb31b027585ad69fac4ad7942ff7b0",
+      "surface_hash": "sha256:75f859f95a4bdc3b23cff7f164444f526f2455f24aa5510960b008a09ae5027b"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-rnaseq-star-deseq2",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-rnaseq-star-deseq2",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:75f859f95a4bdc3b23cff7f164444f526f2455f24aa5510960b008a09ae5027b",
+    "rule_count": 29,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "3.1.2",
+    "latest_tag_raw": "v3.1.2",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "b9617cfe8945b5747a0e93ef3b94833807c844c7",
+    "pinned_tag": "v3.1.2",
+    "pushed_at": "2026-11-03T13:27:34Z",
+    "repo": "snakemake-workflows/rna-seq-star-deseq2",
+    "state": "current"
+  }
+}

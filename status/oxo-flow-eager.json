@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:45:52.920526+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:45:52.705300+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 114
+    },
+    "repo_ci": {
+      "sha": "7d523506e36497ceaa39a5ba82e2799225dc1b4c",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-eager/actions/runs/51318790542/job/158536376130"
+    },
+    "validate": {
+      "at": "2026-12-26T11:45:52.535022+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "7d523506e36497ceaa39a5ba82e2799225dc1b4c"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "7d523506e36497ceaa39a5ba82e2799225dc1b4c",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-71760558c9c27040d6c7148a79d37e6d130487dde85d7ca0e1c57a55765d5915.report.json",
+      "report_sha256": "c5889bb008a68d7644a68600868361a4cb36635f140d406d5e4b1f7f2779ccaa",
+      "surface_hash": "sha256:71760558c9c27040d6c7148a79d37e6d130487dde85d7ca0e1c57a55765d5915"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-eager",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-eager",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:71760558c9c27040d6c7148a79d37e6d130487dde85d7ca0e1c57a55765d5915",
+    "rule_count": 77,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "2.5.3",
+    "latest_tag_raw": "2.5.3",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "3f9d64ced5e287391bcd5517a0c40153a01268e5",
+    "pinned_tag": "2.5.3",
+    "pushed_at": "2026-12-16T21:21:25Z",
+    "repo": "nf-core/eager",
+    "state": "current"
+  }
+}

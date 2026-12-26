@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:45:12.890550+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:45:12.554005+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 54
+    },
+    "repo_ci": {
+      "sha": "dbfa95dbc2812d105a8dbc8e0ab062583a7eb7a1",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-atacseq/actions/runs/51202093424/job/158147437991"
+    },
+    "validate": {
+      "at": "2026-12-26T11:45:12.481649+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "dbfa95dbc2812d105a8dbc8e0ab062583a7eb7a1"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "dbfa95dbc2812d105a8dbc8e0ab062583a7eb7a1",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-714b367cb1f6d18b01983ef1ea084b365549f796fc6c2808cc277e7ea66183bc.report.json",
+      "report_sha256": "445cab58fbcefe714df1ad8abd563e41c0268bd7a9276a53a07ee645222bb25d",
+      "surface_hash": "sha256:714b367cb1f6d18b01983ef1ea084b365549f796fc6c2808cc277e7ea66183bc"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-atacseq",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-atacseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:714b367cb1f6d18b01983ef1ea084b365549f796fc6c2808cc277e7ea66183bc",
+    "rule_count": 53,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "2.1.2",
+    "latest_tag_raw": "2.1.2",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "1a1dbe52ffbd82256c941a032b0e22abbd925b8a",
+    "pinned_tag": "2.1.2",
+    "pushed_at": "2026-12-14T09:24:29Z",
+    "repo": "nf-core/atacseq",
+    "state": "current"
+  }
+}

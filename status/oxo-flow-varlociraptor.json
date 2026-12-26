@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:46:10.268837+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:46:10.198937+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 165
+    },
+    "repo_ci": {
+      "sha": "3109de3c5d9fdd75fbf4ed97804a3a97906f9456",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-varlociraptor/actions/runs/51330226248/job/158575240287"
+    },
+    "validate": {
+      "at": "2026-12-26T11:46:09.910712+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.31.0"
+  },
+  "engine_compat": {
+    "checked_at": "2026-12-26T11:46:10.757811+00:00",
+    "latest_state": "pass",
+    "pinned": "0.31.0"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "3109de3c5d9fdd75fbf4ed97804a3a97906f9456"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "3109de3c5d9fdd75fbf4ed97804a3a97906f9456",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-e247b788bacd031b5b7cc2bc19362c50b2f8722519f2ca98c193629761b04037.report.json",
+      "report_sha256": "cc22b0e0a617e5762ce4757bd61d46d4556b50719e0fa71f222746b4bff2b1cc",
+      "surface_hash": "sha256:e247b788bacd031b5b7cc2bc19362c50b2f8722519f2ca98c193629761b04037"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-varlociraptor",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-varlociraptor",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:e247b788bacd031b5b7cc2bc19362c50b2f8722519f2ca98c193629761b04037",
+    "rule_count": 215,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "6.13.1",
+    "latest_tag_raw": "v6.13.1",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "42164f27228d23c8abfbce0d64c784666e82e385",
+    "pinned_tag": "v6.13.1",
+    "pushed_at": "2026-12-20T00:36:54Z",
+    "repo": "snakemake-workflows/dna-seq-varlociraptor",
+    "state": "current"
+  }
+}

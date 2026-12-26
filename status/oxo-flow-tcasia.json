@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:47:04.089784+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:47:04.066004+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 18
+    },
+    "repo_ci": {
+      "sha": "6058fcd57528e7535a6441e3be4f734b25f8afa7",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-tcasia/actions/runs/51245715099/job/158292693072"
+    },
+    "validate": {
+      "at": "2026-12-26T11:47:04.049718+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "6058fcd57528e7535a6441e3be4f734b25f8afa7"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "6058fcd57528e7535a6441e3be4f734b25f8afa7",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-c7afa0425a0aa085710c1ed8f5a320b19e7ad48a8db3a376c496994c6ed0b72c.report.json",
+      "report_sha256": "d3eed95c4e1c842a709a75545512499d831159bb07817ed0e010da717588cea1",
+      "surface_hash": "sha256:c7afa0425a0aa085710c1ed8f5a320b19e7ad48a8db3a376c496994c6ed0b72c"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-tcasia",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-tcasia",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:c7afa0425a0aa085710c1ed8f5a320b19e7ad48a8db3a376c496994c6ed0b72c",
+    "rule_count": 17,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": null,
+    "latest_tag_raw": null,
+    "license": "NOASSERTION",
+    "license_drift": true,
+    "pinned_sha": "06564ff19e7f5d952f5d98175ee6b5d86c08ec49",
+    "pinned_tag": "main@06564ff1",
+    "pushed_at": "2026-08-02T10:19:10Z",
+    "repo": "OncoHarmony-Network/TCASIA_pipeline",
+    "state": "current"
+  }
+}

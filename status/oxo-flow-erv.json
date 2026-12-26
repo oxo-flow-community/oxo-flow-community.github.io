@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:47:23.983376+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:47:23.952316+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 17
+    },
+    "repo_ci": {
+      "sha": "4815004180c565269584fa1f91ac9bfe330f4c4f",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-erv/actions/runs/51870634272/job/160366740172"
+    },
+    "validate": {
+      "at": "2026-12-26T11:47:23.930961+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "4815004180c565269584fa1f91ac9bfe330f4c4f"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "4815004180c565269584fa1f91ac9bfe330f4c4f",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-9c058a2e7c47800affb281d7208731c9d38aafb00951ba0d7d098c64015cd860.report.json",
+      "report_sha256": "ea0c040877dfb0b2b5a86b80d895db9060f06b9c55a96fcc8f73e339ecff4385",
+      "surface_hash": "sha256:9c058a2e7c47800affb281d7208731c9d38aafb00951ba0d7d098c64015cd860"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-erv",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-erv",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:9c058a2e7c47800affb281d7208731c9d38aafb00951ba0d7d098c64015cd860",
+    "rule_count": 22,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": null,
+    "latest_tag_raw": null,
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "9075e96d3dbc285b778315ff23ad0db82893b55e",
+    "pinned_tag": "main@9075e96",
+    "pushed_at": "2026-12-13T16:49:22Z",
+    "repo": "SunPast/ERV-pipeline",
+    "state": "current"
+  }
+}

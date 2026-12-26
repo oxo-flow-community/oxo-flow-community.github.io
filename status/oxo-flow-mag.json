@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-26T11:48:20Z",
+  "checks": {
+    "dry_run": {
+      "at": "2026-12-26T11:44:54.091146+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2026-12-26T11:44:53.801614+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 478
+    },
+    "repo_ci": {
+      "sha": "7fc3fd06afd320bd37d27f32fd66f070df2bd970",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-mag/actions/runs/51313089378/job/158517036194"
+    },
+    "validate": {
+      "at": "2026-12-26T11:44:53.465405+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "381e45a3522f63b3a999715e6068f667c67d0e2dbe248d50b6c10425a9958e04",
+    "version": "0.38.1"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "7fc3fd06afd320bd37d27f32fd66f070df2bd970"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "7fc3fd06afd320bd37d27f32fd66f070df2bd970",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-5f2b6f3c73135548306bd6a2bbdc83d46798ace8f8f3638caf03f53580d77872.report.json",
+      "report_sha256": "32b516d2ce3284be908d91eb0dbc700fe6afc8a69c6a461cbf96041bb0241b39",
+      "surface_hash": "sha256:5f2b6f3c73135548306bd6a2bbdc83d46798ace8f8f3638caf03f53580d77872"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-mag",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2026-12-26T11:48:20Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-mag",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:5f2b6f3c73135548306bd6a2bbdc83d46798ace8f8f3638caf03f53580d77872",
+    "rule_count": 389,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2026-12-26T11:48:20Z",
+    "latest_tag": "5.5.0",
+    "latest_tag_raw": "5.5.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "56abab5b023ce953c9c43fe21090d156ad0e18af",
+    "pinned_tag": "5.5.0",
+    "pushed_at": "2026-12-10T16:51:08Z",
+    "repo": "nf-core/mag",
+    "state": "current"
+  }
+}
