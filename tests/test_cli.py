@@ -401,6 +401,27 @@ def test_publish_force_single_commit_and_removal(tmp_path):
     assert before == after
 
 
+def test_publish_cleans_temp_dir_when_worktree_add_fails(tmp_path, monkeypatch):
+    from scripts.fleet import publish as publish_mod
+    origin, work = _make_remote(tmp_path)
+    tree = tmp_path / "tree"
+    write_json(tree / "fleet.json", {"schema_version": 1})
+    temp_root = tmp_path / "temp"
+    temp_root.mkdir()
+    monkeypatch.setattr(publish_mod.tempfile, "tempdir", str(temp_root))
+    real_git = publish_mod._git
+
+    def failing_git(args, cwd, check=True, timeout=publish_mod.GIT_TIMEOUT):
+        if list(args[:2]) == ["worktree", "add"]:
+            raise RuntimeError("worktree add failed")
+        return real_git(args, cwd, check=check, timeout=timeout)
+
+    monkeypatch.setattr(publish_mod, "_git", failing_git)
+    with pytest.raises(RuntimeError, match="worktree add failed"):
+        publish_mod.publish_status_tree(tree, "status", "first", cwd=work)
+    assert list(temp_root.iterdir()) == []
+
+
 def test_publish_recovers_from_stale_worktree(tmp_path):
     origin, work = _make_remote(tmp_path)
     tree = tmp_path / "tree"

@@ -214,6 +214,31 @@ def test_decide_skips_parked_and_failed(tmp_path):
     assert "did not pass" in failed["reason"]
 
 
+def test_publish_file_tree_cleans_temp_dir_when_worktree_add_fails(
+        tmp_path, monkeypatch):
+    import pytest
+    from scripts.fleet import publish as publish_mod
+    bare, site = _bare_and_site(tmp_path)
+    stage = tmp_path / "stage"
+    stage.mkdir()
+    (stage / "1-abc.json").write_text("{}\n")
+    temp_root = tmp_path / "temp"
+    temp_root.mkdir()
+    monkeypatch.setattr(publish_mod.tempfile, "tempdir", str(temp_root))
+    real_git = publish_mod._git
+
+    def failing_git(args, cwd, check=True, timeout=publish_mod.GIT_TIMEOUT):
+        if list(args[:2]) == ["worktree", "add"]:
+            raise RuntimeError("worktree add failed")
+        return real_git(args, cwd, check=check, timeout=timeout)
+
+    monkeypatch.setattr(publish_mod, "_git", failing_git)
+    with pytest.raises(RuntimeError, match="worktree add failed"):
+        publish_file_tree(stage, "evidence/wf/evidence/live", "evidence",
+                          "msg", cwd=site)
+    assert list(temp_root.iterdir()) == []
+
+
 def test_publish_file_tree_merges_and_is_idempotent(tmp_path):
     bare, site = _bare_and_site(tmp_path)
     seed = tmp_path / "seed"

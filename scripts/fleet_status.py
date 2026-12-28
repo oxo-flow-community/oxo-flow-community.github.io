@@ -8,6 +8,7 @@ Run as a module from the repository root:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import pathlib
@@ -237,21 +238,29 @@ def seed_attestations(registry: list[dict], download_root: pathlib.Path,
     return data
 
 
-def _fetch_evidence_store() -> pathlib.Path | None:
+@contextlib.contextmanager
+def _fetch_evidence_store():
     """Fetch the site repo's evidence branch into a temp dir (once per
-    verify invocation). None when the branch does not exist yet or the
-    fetch fails — callers then fall back to legacy in-repo evidence."""
+    verify invocation) and remove it when the context exits. Yields None
+    when the branch does not exist yet or the fetch fails — callers then
+    fall back to legacy in-repo evidence."""
     try:
         subprocess.run(["git", "fetch", "--quiet", "origin", "evidence"],
                        check=True, capture_output=True, timeout=120)
-        store = pathlib.Path(tempfile.mkdtemp(prefix="evidence-store-"))
-        archive = subprocess.run(["git", "archive", "origin/evidence"],
-                                 check=True, capture_output=True, timeout=120)
-        subprocess.run(["tar", "-x", "-C", str(store)],
-                       input=archive.stdout, check=True, timeout=120)
-        return store
     except (OSError, subprocess.SubprocessError):
-        return None
+        yield None
+        return
+    with tempfile.TemporaryDirectory(prefix="evidence-store-") as tmp:
+        try:
+            archive = subprocess.run(["git", "archive", "origin/evidence"],
+                                     check=True, capture_output=True,
+                                     timeout=120)
+            subprocess.run(["tar", "-x", "-C", tmp],
+                           input=archive.stdout, check=True, timeout=120)
+        except (OSError, subprocess.SubprocessError):
+            yield None
+            return
+        yield pathlib.Path(tmp)
 
 
 def run_verify(name: str, repo_dir: pathlib.Path, engine_bin: pathlib.Path,
@@ -683,15 +692,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"planned {len(result['matrix']['include'])} entries")
         return 0
     if args.command == "verify":
-        verdict = run_verify(
-            args.name, pathlib.Path(args.repo_dir),
-            pathlib.Path(args.engine_bin), args.head_sha,
-            entry=args.entry, head_ref=args.head_ref, repo_url=args.repo_url,
-            compat_engine_bin=(pathlib.Path(args.compat_engine_bin)
-                               if args.compat_engine_bin else None),
-            evidence_store=_fetch_evidence_store(),
-            allow_missing_sources=args.data_gated,
-        )
+        with _fetch_evidence_store() as evidence_store:
+            verdict = run_verify(
+                args.name, pathlib.Path(args.repo_dir),
+                pathlib.Path(args.engine_bin), args.head_sha,
+                entry=args.entry, head_ref=args.head_ref,
+                repo_url=args.repo_url,
+                compat_engine_bin=(pathlib.Path(args.compat_engine_bin)
+                                   if args.compat_engine_bin else None),
+                evidence_store=evidence_store,
+                allow_missing_sources=args.data_gated,
+            )
         _dump(pathlib.Path(args.out), verdict)
         print(f"verified {args.name}: health={verdict['checks']['health']}")
         return 0

@@ -158,3 +158,54 @@ def test_store_publish_first_time_and_idempotent(tmp_path, monkeypatch):
         capture_output=True, text=True, check=True).stdout
     assert "evidence/wf/evidence/live/1-abc.json" in listed
     assert mod.main(argv) == 0  # idempotent re-publish
+
+
+def test_store_publish_cleans_temp_dir_on_all_paths(tmp_path, monkeypatch):
+    """Every --store invocation must remove its evidence-pub-* checkout,
+    including the idempotent early return and a failed push."""
+    import subprocess
+
+    temp_root = tmp_path / "temp"
+    temp_root.mkdir()
+    bare = tmp_path / "remote.git"
+    subprocess.run(["git", "init", "--quiet", "--bare", str(bare)],
+                   check=True)
+    site = tmp_path / "site"
+    subprocess.run(["git", "init", "--quiet", str(site)], check=True)
+    subprocess.run(["git", "-C", str(site), "remote", "add", "origin",
+                    str(bare)], check=True)
+    repo_dir = tmp_path / "wf"
+    (repo_dir / "evidence" / "live").mkdir(parents=True)
+    (repo_dir / "evidence" / "live" / "1-abc.json").write_text("{}\n")
+    report = repo_dir / "report.json"
+    report.write_text("report\n")
+
+    mod = _load_publisher()
+    from scripts.fleet.surface import Surface
+    monkeypatch.setattr(
+        mod, "compute_surface",
+        lambda _p: Surface(version=1, hash="sha256:cc4c3d9b", files=()))
+    monkeypatch.setattr(
+        mod, "build_evidence",
+        lambda **_kwargs: ({"surface_hash": "sha256:cc4c3d9b"}, report))
+    monkeypatch.setattr(mod.tempfile, "tempdir", str(temp_root))
+    argv = ["--repo-dir", str(repo_dir), "--commit", "abc",
+            "--engine-version", "0.35.0", "--report", str(report),
+            "--operator", "test", "--store", "--site-checkout", str(site)]
+    assert mod.main(argv) == 0
+    assert list(temp_root.iterdir()) == []
+    assert mod.main(argv) == 0  # idempotent early return
+    assert list(temp_root.iterdir()) == []
+
+    broken = tmp_path / "broken-site"
+    subprocess.run(["git", "init", "--quiet", str(broken)], check=True)
+    subprocess.run(["git", "-C", str(broken), "remote", "add", "origin",
+                    str(tmp_path / "missing.git")], check=True)
+    bad_argv = [str(broken) if arg == str(site) else arg for arg in argv]
+    failed = False
+    try:
+        mod.main(bad_argv)
+    except subprocess.CalledProcessError:
+        failed = True
+    assert failed, "expected the missing-remote push to fail"
+    assert list(temp_root.iterdir()) == []
