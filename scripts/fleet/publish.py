@@ -134,10 +134,11 @@ def _publish_locked(status_dir: pathlib.Path, branch: str, message: str, *,
     status_dir = pathlib.Path(status_dir)
     temp = pathlib.Path(tempfile.mkdtemp(prefix="oxo-status-"))
     worktree = temp / "worktree"
-    _git(["fetch", "origin", branch], repo_root, check=False)
-    remote_sha = _remote_sha(repo_root, branch)
-    _git(["worktree", "add", "--detach", str(worktree), "HEAD"], repo_root)
     try:
+        _git(["fetch", "origin", branch], repo_root, check=False)
+        remote_sha = _remote_sha(repo_root, branch)
+        _git(["worktree", "add", "--detach", str(worktree), "HEAD"],
+             repo_root)
         if remote_sha and not force:
             _git(["checkout", "-B", branch, f"origin/{branch}"], worktree)
         else:
@@ -220,10 +221,11 @@ def _publish_file_tree_locked(staging: pathlib.Path,
                               repo_root: pathlib.Path) -> bool:
     temp = pathlib.Path(tempfile.mkdtemp(prefix="oxo-evidence-"))
     worktree = temp / "worktree"
-    _git(["fetch", "origin", branch], repo_root, check=False)
-    remote_sha = _remote_sha(repo_root, branch)
-    _git(["worktree", "add", "--detach", str(worktree), "HEAD"], repo_root)
     try:
+        _git(["fetch", "origin", branch], repo_root, check=False)
+        remote_sha = _remote_sha(repo_root, branch)
+        _git(["worktree", "add", "--detach", str(worktree), "HEAD"],
+             repo_root)
         _release_stale_worktrees(repo_root, branch, worktree)
         if remote_sha:
             _git(["checkout", "-B", branch, f"origin/{branch}"], worktree)

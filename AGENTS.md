@@ -268,12 +268,12 @@ without an independent review.
     every gated branch with deterministic fixtures, and require an independent
     reviewer to verify the executed test matrix before merge.
 19. **Never prune environments by name regex**: specs may omit top-level
-    `name:` (the engine and `env-prebuild` fall back to the filename stem),
-    and legacy envs can be symlinks to plain names. A naive keep-set regex
-    deleted live envs and left dangling symlink aliases. Resolve names with
-    `check_env_pins.py --env-name`, remove only truly unowned entries
-    (including dangling symlinks), and finish with `env-prebuild` reporting
-    `built=0 failed=0`.
+    `name:` or carry an invalid value (the engine and `env-prebuild` fall
+    back to the filename stem), and legacy envs can be symlinks to plain
+    names. A naive keep-set regex deleted live envs and left dangling symlink
+    aliases. Resolve names with `check_env_pins.py --env-name`, remove only
+    truly unowned entries (including dangling symlinks), and finish with
+    `env-prebuild` reporting `built=0 failed=0`.
 20. **`wf-run.sh` must never source `host.env`**: extract only
     `BENCH_MAX_LANES` (explicit env wins; malformed values fall back to 2).
     Sourcing `host.env` clobbers per-repo launch env

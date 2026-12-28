@@ -394,11 +394,12 @@ stale hash).
 ### Environment ownership and cleanup safety
 
 Environment names are content-addressed: `<stem>-<sha256(spec)[:8]>`, where
-`stem` comes from the spec's top-level `name:` when present and otherwise
-from the spec filename (the engine and `check_env_pins.py --env-name` use
-this same fallback). Older checkouts may also carry symlink aliases to plain
-env names. A keep-set computed by an ad-hoc regex expecting a literal
-`name:` can therefore keep dangling symlinks while deleting live
+`stem` is the spec's top-level `name:` (trimmed, one pair of surrounding
+quotes stripped, and matching `[A-Za-z0-9_-]+`) when present and valid, and
+otherwise the spec filename stem — the same rule the engine and
+`check_env_pins.py --env-name` use. Older checkouts may also carry symlink
+aliases to plain env names. A keep-set computed by an ad-hoc regex expecting
+a literal `name:` can therefore keep dangling symlinks while deleting live
 environments. For any pruning, resolve each declared spec with
 `check_env_pins.py --env-name`, remove only entries not owned by any current
 spec (including dangling symlinks), then run `env-prebuild.sh` and require
