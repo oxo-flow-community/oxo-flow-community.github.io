@@ -269,7 +269,9 @@ without an independent review.
     reviewer to verify the executed test matrix before merge.
 19. **Never prune environments by name regex**: specs may omit top-level
     `name:` or carry an invalid value (the engine and `env-prebuild` fall
-    back to the filename stem), and legacy envs can be symlinks to plain
+    back to the filename stem; the exact rule — trimmed top-level `name:`,
+    one quote pair stripped, matching `[A-Za-z0-9_-]+`, else filename stem
+    — is in `docs/about/operations.md`), and legacy envs can be symlinks to plain
     names. A naive keep-set regex deleted live envs and left dangling symlink
     aliases. Resolve names with `check_env_pins.py --env-name`, remove only
     truly unowned entries (including dangling symlinks), and finish with
