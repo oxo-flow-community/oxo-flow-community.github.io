@@ -213,7 +213,10 @@ the queue:
   lane — blocked runners form a FIFO; only that many repositories execute at
   any moment (`wf-run.sh` hashes repo names with
   `cksum % BENCH_MAX_LANES`; lane 0 uses `oxo-run.lock`, lane k uses
-  `oxo-run<k+1>.lock`).
+  `oxo-run<k+1>.lock`). An explicit `BENCH_MAX_LANES` env wins; otherwise
+  `wf-run.sh` extracts only that key from `etc/host.env` without sourcing
+  the file, so per-repo launch env exported by `autolaunch.sh` reaches the
+  engine and compute jobs intact; malformed values fall back to 2 lanes.
 - **Fresh report per run** — before invoking the engine, `wf-run.sh`
   clears stale `.oxo-flow/checkpoint.json`, its `.status` marker, and older
   `.oxo-flow/reports/report-*.json` files under the lane lock, so a report
