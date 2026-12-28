@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import pathlib
 import subprocess
-import tempfile
 import threading
 import time
 
@@ -430,7 +429,12 @@ def test_publish_recovers_from_stale_worktree(tmp_path):
     # A publisher killed between `worktree add` and its cleanup leaves a temp
     # worktree holding the target branch, so `branch -D` fails from the next
     # run's worktree and every later publish aborts. Reclaim it instead.
-    stale = pathlib.Path(tempfile.mkdtemp(prefix="oxo-status-")) / "worktree"
+    # Keep the fake stale worktree under pytest's tmp_path (inside the system
+    # temp dir, so stale detection still applies) instead of leaking an
+    # oxo-status-* parent in TMPDIR after every run.
+    stale_parent = tmp_path / "oxo-status-stale"
+    stale_parent.mkdir()
+    stale = stale_parent / "worktree"
     _git("worktree", "add", str(stale), "status", cwd=work)
     # The leftover must genuinely hold the branch: created with `--detach` it
     # would not, `branch -D` would then succeed on its own, and the final
