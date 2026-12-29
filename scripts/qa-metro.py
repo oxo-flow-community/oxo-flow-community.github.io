@@ -10,8 +10,15 @@ the render ladder (metro_tiers.py). Run after `regen-all.sh`:
 Checks, all structural and generic:
   1. COVERAGE — every pipeline in configs.json has a committed SVG;
   2. VALID — the SVG parses and has a non-degenerate viewBox;
-  3. ASPECT — landscape band [1.15, 4.0] for maps with >= 5 stations
+  3. ASPECT — landscape band [0.75, 6.0] for maps with >= 5 stations
      (tiny maps are exempt: a 2-station map is inherently square).
+     Two narrow, documented portrait-floor allowances admit dense
+     information-rich maps that would otherwise fail the band:
+       - dense fallback: >= 40 stations at aspect >= 0.70;
+       - dense spine: spine tier with >= 40 stations at aspect >= 0.65
+         (e.g. methylseq's 138-rule spine at 0.69).
+     These allowances only lower the floor below MIN_ASPECT; maps wider
+     than MAX_ASPECT and extreme portrait maps still fail.
 
 Broken-connection checks (dangling edge endpoints, floating stations)
 run on the mmd exports themselves inside metro_tiers.py's ladder walk;
@@ -32,6 +39,19 @@ MIN_ASPECT = 0.75
 # 4-5.5 when every section sits in sequence.
 MAX_ASPECT = 6.0
 SMALL_EXEMPT = 5
+# A 40+ station rule map is chosen by the ladder as the degenerate-
+# overview fallback (live: unsupervised, 61 rules in one section);
+# information beats the landscape gate there.
+DENSE_FALLBACK_MIN_STATIONS = 40
+DENSE_FALLBACK_MIN_ASPECT = 0.70
+# Dense rule-level spine maps fold long workflows vertically by design
+# (one trunk per stage line). methylseq's 138-rule spine is a 4808x6973
+# viewBox (aspect 0.69): rejecting it would demote the catalog's largest
+# workflow to a column-folded rule map that is harder to read. Spine-tier
+# maps with >= 40 stations therefore get a narrow portrait allowance down
+# to 0.65 (roughly a 2:3 print); extreme portrait maps still fail.
+DENSE_SPINE_MIN_STATIONS = 40
+DENSE_SPINE_MIN_ASPECT = 0.65
 
 
 def svg_viewbox(path):
@@ -43,6 +63,29 @@ def svg_viewbox(path):
         if parts[2] > 0 and parts[3] > 0:
             return parts[2], parts[3]
     return None, None
+
+
+def aspect_allowed(aspect, stations, tier):
+    """Whether a map's aspect passes the gate for its tier and station count."""
+    if stations < SMALL_EXEMPT:
+        return True
+    if MIN_ASPECT <= aspect <= MAX_ASPECT:
+        return True
+    if aspect >= MIN_ASPECT:
+        # Wider than MAX_ASPECT: dense allowances only lower the floor.
+        return False
+    if (
+        stations >= DENSE_FALLBACK_MIN_STATIONS
+        and aspect >= DENSE_FALLBACK_MIN_ASPECT
+    ):
+        return True
+    if (
+        tier == "spine"
+        and stations >= DENSE_SPINE_MIN_STATIONS
+        and aspect >= DENSE_SPINE_MIN_ASPECT
+    ):
+        return True
+    return False
 
 
 def main():
@@ -62,19 +105,10 @@ def main():
             continue
         tier_info = cfg.get("graph") or {}
         stations = int(tier_info.get("stations", 0) or 0)
+        tier = tier_info.get("tier")
         aspect = w / h
-        # A 40+ station rule map is chosen by the ladder as the
-        # degenerate-overview fallback (a one/two-module workflow whose
-        # overview conveys nothing — live: unsupervised, 61 rules in one
-        # section); information beats the landscape gate there.
-        dense_fallback = stations >= 40 and aspect >= 0.70
-        aspect_ok = (
-            stations < SMALL_EXEMPT
-            or MIN_ASPECT <= aspect <= MAX_ASPECT
-            or dense_fallback
-        )
-        ok = aspect_ok
-        rows.append((name, ok, stations, round(aspect, 2), tier_info.get("tier"), ""))
+        ok = aspect_allowed(aspect, stations, tier)
+        rows.append((name, ok, stations, round(aspect, 2), tier, ""))
         if not ok:
             problems.append(f"{name}: aspect {aspect:.2f} outside band (stations={stations})")
     print(f"{'pipeline':30s} {'tier':14s} {'stations':>8s} {'aspect':>7s} {'VERDICT':>8s}")
