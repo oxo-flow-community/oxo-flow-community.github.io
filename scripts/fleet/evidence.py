@@ -252,6 +252,49 @@ def report_is_clean(report: dict | pathlib.Path | str) -> bool:
     return not report_problems(report)
 
 
+def report_skipped(report: dict | pathlib.Path | str) -> dict:
+    """Skipped Execution Status rows from a report (visibility metadata).
+
+    Returns {"count": row count, "rules": unique rule labels capped at 20}.
+    Malformed or unparseable reports yield count 0 rather than crashing;
+    report_problems() remains the fail-closed validator.
+    """
+    payload, error = _report_payload(report)
+    if error or not isinstance(payload, dict):
+        return {"count": 0, "rules": []}
+    labels: list[str] = []
+    sections = payload.get("sections")
+    if not isinstance(sections, list):
+        return {"count": 0, "rules": []}
+    for section in sections:
+        if (not isinstance(section, dict)
+                or not _section_matches(section, "execution status",
+                                        "execution-status")):
+            continue
+        content = section.get("content")
+        if not isinstance(content, dict):
+            continue
+        headers = content.get("headers")
+        rows = content.get("rows")
+        if not isinstance(headers, list) or not isinstance(rows, list):
+            continue
+        status_idx = _header_index(headers, {"status"})
+        if status_idx is None:
+            continue
+        for row_no, row in enumerate(rows, 1):
+            if not isinstance(row, (list, tuple, dict)):
+                continue
+            status = _row_cell(row, headers, status_idx)
+            status_text = "" if status is None else str(status).strip()
+            if status_text.lower().startswith("skipped"):
+                labels.append(_row_label(row, headers, row_no))
+    unique: list[str] = []
+    for label in labels:
+        if label not in unique:
+            unique.append(label)
+    return {"count": len(labels), "rules": unique[:20]}
+
+
 def _hash_hex(surface: Surface) -> str:
     return surface.hash.split(":", 1)[-1]
 
@@ -370,9 +413,15 @@ def store_has_current(store_root: pathlib.Path, repo: str, surface: Surface,
 
 
 def _summary(data: dict) -> dict:
-    return {key: data.get(key) for key in
-            ("date", "engine", "commit", "surface_hash", "operator",
-             "report_path", "report_sha256")}
+    summary = {key: data.get(key) for key in
+               ("date", "engine", "commit", "surface_hash", "operator",
+                "report_path", "report_sha256")}
+    # Additive: older evidence pairs predate skip metadata; omit the keys
+    # rather than emitting nulls so legacy summaries keep their shape.
+    for key in ("skipped", "skipped_rules"):
+        if key in data:
+            summary[key] = data[key]
+    return summary
 
 
 def load_live(repo_dir: pathlib.Path, surface: Surface,
@@ -435,6 +484,13 @@ def build_evidence(*, repo_dir: pathlib.Path, surface: Surface, commit: str,
         "report_sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
         "operator": operator,
     }
+    # Additive visibility metadata: skipped rows are already allowed by
+    # report_problems; existing pairs without these keys stay valid and
+    # store_has_current does not require them, so no re-publish is needed.
+    skipped = report_skipped(dest)
+    if skipped["count"]:
+        data["skipped"] = skipped["count"]
+        data["skipped_rules"] = skipped["rules"]
     evidence_path = repo_dir / evidence_relpath(surface)
     evidence_path.parent.mkdir(parents=True, exist_ok=True)
     evidence_path.write_text(json.dumps(data, indent=2) + "\n")

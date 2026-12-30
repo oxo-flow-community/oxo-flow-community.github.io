@@ -227,4 +227,49 @@ def test_build_evidence_accepts_healthy_report(tmp_path):
         engine="0.35.1", date="2026-12-22", fixture="test/fixtures",
         report_path=report, operator="tester")
     assert data["exit"] == 0 and dest.is_file()
-    assert load_live(repo, surface, None)["state"] == "valid"
+    live = load_live(repo, surface, None)
+    assert live["state"] == "valid"
+    # Additive visibility metadata derived from the report's skipped rows.
+    assert data["skipped"] == 1
+    assert data["skipped_rules"] == ["qc::optional"]
+    assert live["evidence"]["skipped"] == 1
+    assert live["evidence"]["skipped_rules"] == ["qc::optional"]
+
+
+def test_evidence_without_skip_metadata_stays_valid_and_summary_shaped(
+        tmp_path):
+    """Old evidence pairs predate the additive skip fields: they must stay
+    valid and their summary must not grow null keys."""
+    from scripts.fleet.evidence import _summary, report_skipped
+
+    repo = make_repo_with_evidence(tmp_path)
+    surface = compute_surface(repo)
+    live = load_live(repo, surface, None)
+    assert live["state"] == "valid"
+    assert "skipped" not in live["evidence"]
+    assert "skipped_rules" not in live["evidence"]
+    # New healthy report without skipped rows also omits the fields.
+    report = tmp_path / "plain.json"
+    report.write_text(json.dumps(healthy_report()))
+    data, _ = build_evidence(
+        repo_dir=repo, surface=surface, commit="a" * 40,
+        engine="0.35.1", date="2026-12-22", fixture="test/fixtures",
+        report_path=report, operator="tester")
+    assert "skipped" not in data and "skipped_rules" not in data
+    # report_skipped fails open to count 0 on malformed input and counts
+    # duplicate/extra skipped rows while capping unique rule labels.
+    assert report_skipped("not json") == {"count": 0, "rules": []}
+    payload = healthy_report(skipped=True)
+    rows = payload["sections"][1]["content"]["rows"]
+    for i in range(25):
+        rows.append([f"opt::r{i}", "skipped (when false)", "-", "-"])
+    rows.append(["qc::optional", "skipped (when false)", "-", "-"])
+    counted = report_skipped(payload)
+    assert counted["count"] == 27
+    assert len(counted["rules"]) == 20
+    assert counted["rules"][0] == "qc::optional"
+    # _summary keeps legacy shape when skip keys are absent.
+    legacy = {"schema_version": 1, "engine": "0.35.0"}
+    assert set(_summary(legacy)) == {
+        "date", "engine", "commit", "surface_hash", "operator",
+        "report_path", "report_sha256"}

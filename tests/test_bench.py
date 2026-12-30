@@ -185,3 +185,134 @@ def test_rule_stdout_containing_run_start_not_treated_as_new_run(tmp_path):
     running = collect_tests(runs, parked=set(), running={"active"})
     assert running["active"]["verdict"] == "running"
     assert running["active"]["started_at"] == "2026-12-22T18:25:02+08:00"
+
+
+def _skip_warn(path: str) -> str:
+    return (
+        "WARN expand_inputs-baked input absent at snapshot time (producer "
+        f"gated off under the active config?); entry skipped input={path}\n"
+    )
+
+
+def test_repo_test_reports_skipped_summary_and_inputs(tmp_path):
+    """Viralrecon-style gated-off inputs: exit 0 stays pass, but the
+    Cluster summary count and unique skipped inputs are published."""
+    runs = tmp_path / "runs"
+    (runs / "repos" / "oxo-flow-viralrecon").mkdir(parents=True)
+    (runs / "logs").mkdir()
+    log = (
+        "=== 2026-12-23T10:00:00Z run start: main.oxoflow ===\n"
+        + _skip_warn("results/assembly/s1.fa")
+        + _skip_warn("results/assembly/s2.fa")
+        + _skip_warn("results/assembly/s1.fa")  # duplicate input
+        + "Cluster: 66 succeeded, 14 skipped, 0 failed\n"
+        "=== 2026-12-23T10:05:00Z run end: exit=0 ===\n"
+    )
+    (runs / "logs" / "oxo-flow-viralrecon.log").write_text(log)
+    entry = collect_tests(runs, parked=set())["oxo-flow-viralrecon"]
+    assert entry["verdict"] == "pass"
+    assert entry["exit"] == 0
+    assert entry["skipped"] == 14
+    assert entry["skipped_inputs"] == [
+        "results/assembly/s1.fa", "results/assembly/s2.fa"]
+    assert entry["skipped_entries"] == 2
+
+
+def test_repo_test_without_summary_or_with_zero_skips_has_no_skip_list(
+        tmp_path):
+    runs = tmp_path / "runs"
+    for name in ("old", "clean"):
+        (runs / "repos" / name).mkdir(parents=True)
+    (runs / "logs").mkdir()
+    (runs / "logs" / "old.log").write_text(
+        "=== 2026-12-23T10:00:00Z run start: main.oxoflow ===\n"
+        "Cluster: submitting up to 45 jobs to slurm\n"
+        "=== 2026-12-23T10:05:00Z run end: exit=0 ===\n")
+    (runs / "logs" / "clean.log").write_text(
+        "=== 2026-12-23T10:00:00Z run start: main.oxoflow ===\n"
+        + _skip_warn("ignored-when-zero.fa")
+        + "Cluster: 5 succeeded, 0 skipped, 0 failed\n"
+        "=== 2026-12-23T10:05:00Z run end: exit=0 ===\n")
+    tests = collect_tests(runs, parked=set())
+    assert "skipped" not in tests["old"]
+    assert "skipped_inputs" not in tests["old"]
+    assert tests["clean"]["verdict"] == "pass"
+    assert tests["clean"]["skipped"] == 0
+    assert "skipped_inputs" not in tests["clean"]
+    assert "skipped_entries" not in tests["clean"]
+
+
+def test_repo_test_reads_skips_from_last_run_window_only(tmp_path):
+    runs = tmp_path / "runs"
+    (runs / "repos" / "chained").mkdir(parents=True)
+    (runs / "logs").mkdir()
+    log = (
+        "=== 2026-12-22T09:00:00Z run start: main.oxoflow ===\n"
+        + _skip_warn("old/stale.fa")
+        + "Cluster: 1 succeeded, 7 skipped, 0 failed\n"
+        "=== 2026-12-22T09:05:00Z run end: exit=0 ===\n"
+        "=== 2026-12-23T10:00:00Z run start: main.oxoflow ===\n"
+        + _skip_warn("new/only.fa")
+        + "Cluster: 9 succeeded, 1 skipped, 0 failed\n"
+        "=== 2026-12-23T10:05:00Z run end: exit=0 ===\n")
+    (runs / "logs" / "chained.log").write_text(log)
+    entry = collect_tests(runs, parked=set())["chained"]
+    assert entry["skipped"] == 1
+    assert entry["skipped_inputs"] == ["new/only.fa"]
+    # Older skipped lines must not leak when the newest run has no summary.
+    (runs / "logs" / "chained.log").write_text(
+        log + "=== 2026-12-24T10:00:00Z run start: main.oxoflow ===\n"
+        "=== 2026-12-24T10:05:00Z run end: exit=0 ===\n")
+    entry = collect_tests(runs, parked=set())["chained"]
+    assert "skipped" not in entry
+    assert "skipped_inputs" not in entry
+
+
+def test_repo_test_dedupes_and_bounds_skipped_inputs(tmp_path):
+    runs = tmp_path / "runs"
+    (runs / "repos" / "many").mkdir(parents=True)
+    (runs / "logs").mkdir()
+    lines = [_skip_warn(f"input-{i:02d}.fa") for i in range(25)]
+    lines.append(_skip_warn("input-03.fa"))  # duplicate
+    log = (
+        "=== 2026-12-23T10:00:00Z run start: main.oxoflow ===\n"
+        + "".join(lines)
+        + "Cluster: 0 succeeded, 25 skipped, 0 failed\n"
+        "=== 2026-12-23T10:05:00Z run end: exit=0 ===\n")
+    (runs / "logs" / "many.log").write_text(log)
+    entry = collect_tests(runs, parked=set())["many"]
+    assert entry["verdict"] == "pass"
+    assert entry["skipped"] == 25
+    assert len(entry["skipped_inputs"]) == 20
+    assert entry["skipped_inputs"] == [f"input-{i:02d}.fa" for i in range(20)]
+    assert entry["skipped_entries"] == 25
+
+
+def test_repo_test_parses_summary_variants_and_fail_logs(tmp_path):
+    runs = tmp_path / "runs"
+    logs = {
+        "reordered": ("Cluster: 3 skipped, 5 succeeded, 1 failed.\n"),
+        "fail": ("Cluster: 0 succeeded, 4 failed, 15 skipped\n"),
+        "malformed": ("Cluster: 66 succeeded, banana failed\n"),
+        "botched": ("Cluster: no numbers here\n"),
+    }
+    (runs / "logs").mkdir(parents=True)
+    for name, summary in logs.items():
+        (runs / "repos" / name).mkdir(parents=True)
+        exit_code = 1 if name == "fail" else 0
+        (runs / "logs" / f"{name}.log").write_text(
+            "=== 2026-12-23T10:00:00Z run start: main.oxoflow ===\n"
+            + _skip_warn(f"{name}/input.fa")
+            + summary
+            + f"=== 2026-12-23T10:05:00Z run end: exit={exit_code} ===\n")
+    tests = collect_tests(runs, parked=set())
+    assert tests["reordered"]["skipped"] == 3
+    assert tests["reordered"]["skipped_inputs"] == ["reordered/input.fa"]
+    assert tests["fail"]["verdict"] == "fail"
+    assert tests["fail"]["exit"] == 1
+    assert tests["fail"]["skipped"] == 15
+    assert tests["fail"]["skipped_inputs"] == ["fail/input.fa"]
+    for name in ("malformed", "botched"):
+        assert "skipped" not in tests[name]
+        assert "skipped_inputs" not in tests[name]
+        assert tests[name]["verdict"] == "pass"

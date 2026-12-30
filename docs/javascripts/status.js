@@ -171,6 +171,23 @@
     pass: "✔", fail: "✘", running: "↻", parked: "⏸", never_run: "…",
   };
 
+  function skippedCell(t) {
+    const count = t.skipped;
+    const inputs = Array.isArray(t.skipped_inputs) ? t.skipped_inputs : [];
+    const total = Number.isFinite(Number(t.skipped_entries))
+      ? Number(t.skipped_entries) : inputs.length;
+    let text = "—";
+    if (typeof count === "number" || /^\d+$/.test(String(count ?? ""))) {
+      text = String(count);
+    }
+    let title = "";
+    if (inputs.length) {
+      title = inputs.join("\n");
+      if (total > inputs.length) title += `\n(+${total - inputs.length} more)`;
+    }
+    return `<td title="${esc(title)}">${esc(text)}</td>`;
+  }
+
   function renderTests(bench) {
     const testsMount = document.getElementById("ox-bench-tests");
     if (!testsMount) return;
@@ -194,6 +211,7 @@
         `<td><span class="ox-status-health ${badge}">` +
           `${esc(TEST_GLYPH[verdict] || "?")} ${esc(verdict)}</span></td>`,
         `<td>${esc(t.exit != null ? `exit ${esc(t.exit)}` : "—")}</td>`,
+        skippedCell(t),
         `<td>${esc(at || "—")}</td>`,
         `<td title="${esc(rule)}">${esc(rule || "—")}</td>`,
         `<td title="${esc(cause)}">${esc(cause || "—")}</td>`,
@@ -202,19 +220,25 @@
     });
     const count = (v) => names.filter(
       (r) => (tests[r] || {}).verdict === v).length;
+    const skippedTotal = names.reduce((sum, repo) => {
+      const value = Number((tests[repo] || {}).skipped);
+      return sum + (Number.isFinite(value) && value > 0 ? value : 0);
+    }, 0);
     testsMount.innerHTML =
       '<div class="ox-status-scroll" tabindex="0" role="region" ' +
       'aria-label="Bench test results table"><table class="ox-status-table">' +
       "<thead><tr><th scope=\"col\">Workflow</th>" +
       '<th scope="col">Verdict</th><th scope="col">Exit</th>' +
-      '<th scope="col">Last run</th><th scope="col">Failing rule</th>' +
+      '<th scope="col">Skipped</th><th scope="col">Last run</th>' +
+      '<th scope="col">Failing rule</th>' +
       "<th scope=\"col\">Root cause</th></tr></thead><tbody>" +
       rows.join("") +
       "</tbody></table></div>" +
       `<p class="ox-status-hint">` +
       `${count("pass")} pass · ${count("fail")} fail · ` +
       `${count("running")} running · ` +
-      `${count("parked")} parked · ${count("never_run")} never run · ` +
+      `${count("parked")} parked · ${count("never_run")} never run` +
+      `${skippedTotal ? ` · ${skippedTotal} skipped` : ""} · ` +
       `published ${(bench.heartbeat_at || "unknown")} (every 5 min)</p>`;
   }
 

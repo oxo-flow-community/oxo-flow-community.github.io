@@ -137,6 +137,67 @@ def _run_started_at(window: str) -> str:
     return ""
 
 
+_SKIPPED_INPUTS_CAP = 20
+_CLUSTER_SUMMARY_RE = re.compile(r"\bCluster:\s*(.*)$")
+_CLUSTER_COUNT_RE = re.compile(
+    r"(\d+)\s+(?:tasks?\s+)?(succeeded|skipped|failed)\b",
+    re.IGNORECASE)
+_SKIP_LINE_RE = re.compile(r"entry skipped|expand_inputs-baked",
+                           re.IGNORECASE)
+_SKIP_INPUT_RE = re.compile(r"\binput=(\"[^\"]*\"|'[^']*'|\S+)")
+
+
+def _cluster_summary(window: str) -> dict[str, int] | None:
+    """Final `Cluster: N succeeded, M skipped, K failed` counts, if any.
+
+    Tolerates category order, optional task wording and trailing
+    punctuation; ignores non-summary `Cluster:` lines (e.g. job submission
+    notices) and malformed lines rather than inventing counts.
+    """
+    found: dict[str, int] | None = None
+    for line in window.splitlines():
+        match = _CLUSTER_SUMMARY_RE.search(line)
+        if not match:
+            continue
+        counts = {kind.lower(): int(number) for number, kind in
+                  _CLUSTER_COUNT_RE.findall(match.group(1))}
+        if "succeeded" in counts and ("failed" in counts
+                                      or "skipped" in counts):
+            found = counts
+    return found
+
+
+def _skipped_entries(window: str, cap: int = _SKIPPED_INPUTS_CAP
+                     ) -> tuple[list[str], int]:
+    """Unique skipped input/reason strings from the window's skip lines.
+
+    Returns (bounded list in first-seen order, total unique count).
+    """
+    unique: list[str] = []
+    seen: set[str] = set()
+    for line in window.splitlines():
+        if not _SKIP_LINE_RE.search(line):
+            continue
+        match = _SKIP_INPUT_RE.search(line)
+        if match:
+            token = match.group(1).strip().strip("\"'").rstrip(",;.")
+        else:
+            text = line.strip()
+            lower = text.lower()
+            for marker in ("expand_inputs-baked", "entry skipped"):
+                index = lower.find(marker)
+                if index != -1:
+                    text = text[index:]
+                    break
+            token = text[:200]
+        token = token.strip()
+        if not token or token in seen:
+            continue
+        seen.add(token)
+        unique.append(token)
+    return unique[:cap], len(unique)
+
+
 def _repo_test(log_path: pathlib.Path, running: bool = False) -> dict | None:
     window = _last_run(log_path)
     if not window:
@@ -177,6 +238,21 @@ def _repo_test(log_path: pathlib.Path, running: bool = False) -> dict | None:
         entry["failed_rule"] = failed_rule[:120]
     if root_cause:
         entry["root_cause"] = root_cause[:160]
+    # Skipped work is published for visibility only: gated-off inputs do
+    # not change the exit-based verdict. `skipped` comes from the final
+    # Cluster summary (always emitted when a valid summary is present, 0
+    # included); skipped inputs/reasons are collected only when the summary
+    # reports skipped > 0, bounded to _SKIPPED_INPUTS_CAP with the total
+    # unique count in `skipped_entries`.
+    summary = _cluster_summary(window)
+    if summary is not None:
+        skipped = max(0, summary.get("skipped", 0))
+        entry["skipped"] = skipped
+        if skipped > 0:
+            inputs, total = _skipped_entries(window)
+            if inputs:
+                entry["skipped_inputs"] = inputs
+                entry["skipped_entries"] = total
     return entry
 
 

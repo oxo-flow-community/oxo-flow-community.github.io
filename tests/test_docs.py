@@ -106,6 +106,17 @@ def test_status_hint_follows_actual_overflow():
     assert "position: sticky" in css
 
 
+def test_status_page_surfaces_skipped_work():
+    page = pathlib.Path("docs/status.md").read_text()
+    js = pathlib.Path("docs/javascripts/status.js").read_text()
+    assert "Skipped" in page and "gated-off inputs appear as skipped" in page
+    assert "does not by itself" in page and "Live-test profile" in page
+    assert '<th scope="col">Skipped</th>' in js
+    assert "skipped_inputs" in js and "skippedCell" in js
+    assert "esc(title)" in js and "esc(text)" in js
+    assert "skippedTotal" in js
+
+
 def test_architecture_and_operations_are_current_docs():
     architecture = pathlib.Path("docs/about/architecture.md")
     operations = pathlib.Path("docs/about/operations.md")
