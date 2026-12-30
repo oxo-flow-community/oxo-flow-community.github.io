@@ -75,10 +75,10 @@ Point the `[config]` fasta / bwa_index / dbsnp / known_indels paths at your GRCh
 
 - paired-end FASTQ reads at raw/{sample}_R1.fastq.gz / raw/{sample}_R2.fastq.gz; sample cohort from [[sample_groups]] (fixture test/test2) or --samples @samples.tsv
 - GRCh38 reference bundle: genome FASTA + .fai + .dict, BWA index directory (or bwa_mem2_index_dir for aligner=bwa-mem2), dbSNP VCF + .tbi, known-indels VCFs + .tbi; defaults are clearly marked REPLACE_WITH_GRCh38_BUNDLE placeholders and must be overridden via [config] or --arg; prepare_reference=true can build index/dict/fai
-- VEP cache (GRCh38, homo_sapiens, cache version 112 matching envs/vep.yaml) at vep_dir_cache with vep_cache_ready=true; VEP rules stay skipped while vep_cache_ready=false
-- optional branches: known_snps + .tbi for joint VQSR; contamination_resource + .tbi for Mutect2 contamination estimation; ngscheckmate_bed for NGSCheckMate; snpEff data dir for annotate_snpeff; ASCAT G1000 allele/loci, MSIsensor2 models tarball, MSIsensor-pro scan list as documented
+- VEP cache (GRCh38, homo_sapiens, cache version 112 matching envs/vep.yaml; upstream 3.12.0 pins ensembl-vep 116.3/cache 116, a documented deviation) at vep_dir_cache with vep_cache_ready=true; VEP rules stay skipped while vep_cache_ready=false
+- known_snps + .tbi (1000G omni2.5) are required by the default FilterVariantTranches resource set and joint VQSR; optional branches: contamination_resource + .tbi for Mutect2 contamination estimation; ngscheckmate_bed for NGSCheckMate; snpEff data dir for annotate_snpeff; ASCAT G1000 allele/loci, MSIsensor2 models tarball, MSIsensor-pro scan list as documented
 - somatic callers use config/somatic_pairs.tsv (pair_id, experiment=tumor, control=normal; empty control = tumor-only) and force_call_alleles for Mutect2 forced alleles; Varlociraptor tumor-only leg requires mutect2 + empty-control rows
-- filtervarianttranches: empty vqsr_* resource lists keep Broad dbSNP + known-indels defaults; synthetic fixture runs use test/fixtures/filtervarianttranches_fixture_resources.vcf.gz (+ .tbi)
+- filtervarianttranches: empty vqsr_* resource lists keep Broad dbSNP + known-indels + known_snps defaults; synthetic fixture runs use test/fixtures/filtervarianttranches_fixture_resources.vcf.gz (+ .tbi)
 - compute: up to 24 CPUs / 72 GB per rule (BWA-MEM/BWA-MEM2 24 threads/30G; MuSE call/sump, LoFreq, MSIsensor-pro and MSIsensor2 12 threads/72G; VEP/snpEff 6 threads/36G)
 - input size: split_parts=true (default) discovers and aligns every fastp part (no input cap; requires mapped_bam='sorted'); split_parts=false aligns only part 0001 (~50M-pair single-part cap) and requires mapped_bam='0001'
 - coupled settings (not auto-adjusted): save_output_as_bam=true requires alignment_ext='bam' and recal_index_ext='bam.bai'; split_parts=false requires mapped_bam='0001'; umi_read_structure requires split_parts=false and mapped_bam='0001' (unsupported with split_parts=true)
@@ -692,7 +692,7 @@ The default-path live run exercised the 35 scheduled default rules against a sta
 - VEP annotation (vep_cache_ready=false; cache unstaged)
 - gated callers and CNV branches off by default (e.g. joint germline VQSR, ASCAT, Control-FREEC, CNVkit, MuSE, MSIsensor-pro, LoFreq, Varlociraptor, scatter_gatk)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-sarek/blob/f5d3fa7f82cfb65b92e49e33dca1dbd20dfa7a36/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-sarek/blob/b81ea084bde262489cb9e1a0cfc7175c1201e319/README.md#test).
 
 ## Fidelity
 

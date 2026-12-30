@@ -157,7 +157,7 @@ Live evidence covers the default-parameters path on the shipped synthetic fixtur
 
 - full-scale RNA-seq caller behaviour (CIRIquant statistical filters are designed for full-scale data)
 
-Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-circrna/blob/eea45d65e0a002c41569011c8800df60f97e2ee1/README.md#test).
+Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-circrna/blob/de03433fed01125f45642992cd081d74aaa417e7/README.md#test).
 
 ## Links
 

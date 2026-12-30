@@ -557,10 +557,10 @@
    "requirements": [
     "paired-end FASTQ reads at raw/{sample}_R1.fastq.gz / raw/{sample}_R2.fastq.gz; sample cohort from [[sample_groups]] (fixture test/test2) or --samples @samples.tsv",
     "GRCh38 reference bundle: genome FASTA + .fai + .dict, BWA index directory (or bwa_mem2_index_dir for aligner=bwa-mem2), dbSNP VCF + .tbi, known-indels VCFs + .tbi; defaults are clearly marked REPLACE_WITH_GRCh38_BUNDLE placeholders and must be overridden via [config] or --arg; prepare_reference=true can build index/dict/fai",
-    "VEP cache (GRCh38, homo_sapiens, cache version 112 matching envs/vep.yaml) at vep_dir_cache with vep_cache_ready=true; VEP rules stay skipped while vep_cache_ready=false",
-    "optional branches: known_snps + .tbi for joint VQSR; contamination_resource + .tbi for Mutect2 contamination estimation; ngscheckmate_bed for NGSCheckMate; snpEff data dir for annotate_snpeff; ASCAT G1000 allele/loci, MSIsensor2 models tarball, MSIsensor-pro scan list as documented",
+    "VEP cache (GRCh38, homo_sapiens, cache version 112 matching envs/vep.yaml; upstream 3.12.0 pins ensembl-vep 116.3/cache 116, a documented deviation) at vep_dir_cache with vep_cache_ready=true; VEP rules stay skipped while vep_cache_ready=false",
+    "known_snps + .tbi (1000G omni2.5) are required by the default FilterVariantTranches resource set and joint VQSR; optional branches: contamination_resource + .tbi for Mutect2 contamination estimation; ngscheckmate_bed for NGSCheckMate; snpEff data dir for annotate_snpeff; ASCAT G1000 allele/loci, MSIsensor2 models tarball, MSIsensor-pro scan list as documented",
     "somatic callers use config/somatic_pairs.tsv (pair_id, experiment=tumor, control=normal; empty control = tumor-only) and force_call_alleles for Mutect2 forced alleles; Varlociraptor tumor-only leg requires mutect2 + empty-control rows",
-    "filtervarianttranches: empty vqsr_* resource lists keep Broad dbSNP + known-indels defaults; synthetic fixture runs use test/fixtures/filtervarianttranches_fixture_resources.vcf.gz (+ .tbi)",
+    "filtervarianttranches: empty vqsr_* resource lists keep Broad dbSNP + known-indels + known_snps defaults; synthetic fixture runs use test/fixtures/filtervarianttranches_fixture_resources.vcf.gz (+ .tbi)",
     "compute: up to 24 CPUs / 72 GB per rule (BWA-MEM/BWA-MEM2 24 threads/30G; MuSE call/sump, LoFreq, MSIsensor-pro and MSIsensor2 12 threads/72G; VEP/snpEff 6 threads/36G)",
     "input size: split_parts=true (default) discovers and aligns every fastp part (no input cap; requires mapped_bam='sorted'); split_parts=false aligns only part 0001 (~50M-pair single-part cap) and requires mapped_bam='0001'",
     "coupled settings (not auto-adjusted): save_output_as_bam=true requires alignment_ext='bam' and recal_index_ext='bam.bai'; split_parts=false requires mapped_bam='0001'; umi_read_structure requires split_parts=false and mapped_bam='0001' (unsupported with split_parts=true)",
@@ -600,10 +600,10 @@
   },
   "updated": "2026-11-20",
   "repo_head": {
-   "sha": "f5d3fa7f82cfb65b92e49e33dca1dbd20dfa7a36",
+   "sha": "b81ea084bde262489cb9e1a0cfc7175c1201e319",
    "ref": "main"
   },
-  "synced_at": "2026-12-23"
+  "synced_at": "2026-12-30"
  },
  {
   "name": "oxo-flow-scrnaseq",
@@ -1631,10 +1631,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2283.1"
   },
   "repo_head": {
-   "sha": "353b8e98a61fc7ba7160e7f60e3b9661536b6935",
+   "sha": "0afed991730f5c27b2945bb95cdd4abb39bb7059",
    "ref": "main"
   },
-  "synced_at": "2026-12-23"
+  "synced_at": "2026-12-30"
  },
  {
   "name": "oxo-flow-atacseq",
@@ -2434,10 +2434,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2287.1"
   },
   "repo_head": {
-   "sha": "0c792cd3130966be201321f5c44ff26fb1562d9c",
+   "sha": "84ab03845de23aea9a6acc438e0a8c35d1d9f7a4",
    "ref": "main"
   },
-  "synced_at": "2026-12-23"
+  "synced_at": "2026-12-30"
  },
  {
   "name": "oxo-flow-eager",
@@ -2484,12 +2484,18 @@
    "eigenstrat_snp_coverage",
    "eigenstrat_snp_coverage_single",
    "endor_spy",
+   "endor_spy_filtered",
    "fastp",
    "fastqc",
    "fastqc_after_clipping",
    "genotyping_angsd",
    "genotyping_freebayes",
    "genotyping_hc",
+   "genotyping_input_invalid",
+   "genotyping_input_pmd",
+   "genotyping_input_rescaled",
+   "genotyping_input_rmdup",
+   "genotyping_input_trimmed",
    "genotyping_pileupcaller",
    "genotyping_pileupcaller_single",
    "genotyping_ug",
@@ -2536,16 +2542,18 @@
    "preseq_filtered",
    "print_nuclear_contamination",
    "qualimap",
+   "qualimap_trimmed",
    "samtools_filter",
    "samtools_flagstat",
    "samtools_flagstat_after_filter",
    "sexdeterrmine",
    "sexdeterrmine_prep",
+   "sexdeterrmine_prep_trimmed",
    "unzip_reference",
    "vcf2genome"
   ],
   "excluded": [],
-  "rule_count": 77,
+  "rule_count": 85,
   "tools": [
    "fastqc",
    "adapterremoval",
@@ -2569,17 +2577,17 @@
    "rename",
    "python"
   ],
-  "description": "Ancient DNA (aDNA) analysis in one run: FastQC raw QC, optional fastp poly-G filtering (2-colour chemistry), AdapterRemoval clipping and paired-end merging, BWA aln mapping with aDNA parameters, MarkDuplicates or DeDup deduplication, preseq complexity curves, DamageProfiler damage estimation, Qualimap BAM QC, and a final MultiQC report. Optional config-gated branches cover alternate mappers (bwa mem, Bowtie2, circularmapper), BAM input/convert, multi-lane merge, mapDamage/PMDTools, pileupCaller/GATK/FreeBayes/ANGSD genotyping with MultiVCFAnalyzer/VCF2Genome/bcftools stats, sex determination, contamination/mt/nuclear ratios, and Kraken2/MALT/MaltExtract metagenomic screening. The default path is pinned to nf-core/eager 2.5.3 tool versions in a single conda environment (envs/eager.yaml). Same tool versions and equivalent analysis steps, invoked through oxo-flow.",
+  "description": "Ancient DNA (aDNA) analysis in one run: FastQC raw QC, optional fastp poly-G filtering (2-colour chemistry), AdapterRemoval clipping and paired-end merging, BWA aln mapping with aDNA parameters, MarkDuplicates or DeDup deduplication, preseq complexity curves, DamageProfiler damage estimation, Qualimap BAM QC, Endogenous DNA estimation (endorSpy, unconditional like upstream), and a final MultiQC report. Optional config-gated branches cover alternate mappers (bwa mem, Bowtie2, circularmapper), BAM input/convert, multi-lane merge, mapDamage/PMDTools, pileupCaller/GATK/FreeBayes/ANGSD genotyping with MultiVCFAnalyzer/VCF2Genome/bcftools stats, sex determination, contamination/mt/nuclear ratios, and Kraken2/MALT/MaltExtract metagenomic screening. The default path uses the nf-core/eager 2.5.3 top-level package pins in a single conda environment (envs/eager.yaml; not a full transitive lock). Same tool versions and equivalent analysis steps, invoked through oxo-flow.",
   "installation": {
    "engine": "oxo-flow >= 0.12.0 (default single-pair path; validated and CI-pinned on v0.38.0); the gated multi-lane mode run_lanemerge=true additionally requires oxo-flow >= 0.16.0 (input_groups support); on older engines the gate is inert and the default path is unchanged",
-   "toolchain": "conda — single pinned environment from envs/eager.yaml (upstream nf-core/eager 2.5.3 environment.yml package pins; env name eager) for the default path; optional branches use tools in the same env (angsd, contamination, samtools, sexdeterrmine) plus bundled scripts/assets; endor_spy and hostremoval extract_map_reads.py resolve helpers from PATH and fail fast if absent; conda or mamba required; oxo-flow auto-creates the content-addressed env on first use",
+   "toolchain": "conda — single pinned environment from envs/eager.yaml (upstream nf-core/eager 2.5.3 environment.yml package pins; env name eager) for the default path; optional branches use tools in the same env (angsd, contamination, samtools, sexdeterrmine) plus bundled scripts/assets; upstream helpers (scripts/endorS.py, scripts/extract_map_reads.py using env-pinned pysam/xopen, scripts/print_x_contamination.py, scripts/parse_snp_cov.py, scripts/kraken_parse.py, scripts/merge_kraken_res.py) are bundled verbatim under their MIT licenses and invoked directly; no helper is resolved from external PATH; conda or mamba required; oxo-flow auto-creates the content-addressed env on first use",
    "requirements": [
     "reference genome FASTA; plain by default, or gzip-compressed with unzip_reference=true (decompressed + faidx'd into results/reference_genome/fasta_index/reference.fa); the workflow builds the .fai/.dict/BWA indices itself",
     "paired-end FASTQ pairs named <sample>_R1.fastq.gz / <sample>_R2.fastq.gz in raw_reads_dir (default test/fixtures/raw; sample = text before the _R1/_R2 suffix); inputs are staged into results/read_input/ by config-gated rules; single_end=true fails fast (paired-end only)",
     "optional — BAM input: bam_input=true + input_bam=<path>; default pass-through copies/indexes the BAM as results/mapping/bwa/<sample>_PE.mapped.bam; run_convertinputbam=true converts the BAM to a paired FASTQ pair first. input_bam is one path per run; run one sample at a time or provide a per-sample BAM",
     "optional — multi-lane input: name pairs <sample>_L<lane>_R1.fastq.gz / _R2.fastq.gz and set run_lanemerge=true (all selected samples must be lane-tagged; requires oxo-flow >= 0.16.0 with input_groups)",
     "multi-library samples: the port keys everything by sample (one library per sample); analyse multiple libraries of one sample by declaring each library as its own sample or pre-merging upstream",
-    "optional — pileupCaller genotyping (run_genotyping=true genotyping_tool='pileupcaller') requires pileupcaller_snpfile and pileupcaller_bedfile; pileupcaller_method (randomHaploid|randomDiploid|majorityCall), pileupcaller_transitions_mode (AllSites|SkipTransitions|TransitionsMissing) and single_stranded twins (double/single pileupcaller.{snp,geno,ind} + eigenstrat coverage) are wired; genotyping_source other than raw fails fast",
+    "optional — pileupCaller genotyping (run_genotyping=true genotyping_tool='pileupcaller') requires pileupcaller_snpfile and pileupcaller_bedfile; pileupcaller_method (randomHaploid|randomDiploid|majorityCall), pileupcaller_transitions_mode (AllSites|SkipTransitions|TransitionsMissing) and single_stranded twins (double/single pileupcaller.{snp,geno,ind} + eigenstrat coverage) are wired; genotyping_source supports raw/trimmed (bamutils channel: trimmed BAM when run_trim_bam=true and udg_type is none/half, otherwise deduplicated BAM; trimmed requires run_trim_bam=true), pmd (requires run_pmdtools=true), and rescaled (requires run_mapdamage_rescaling=true); invalid combinations fail fast",
     "optional — metagenomic screening (run_metagenomic_screening=true, bam_unmapped_type='fastq') requires metagenomic_tool='kraken' with kraken2_db (directory or .tar.gz bundle) or metagenomic_tool='malt' with malt_db; maltextract additionally requires maltextract_taxon_list and maltextract_ncbifiles; for large MALT databases use malt_memory_mode='map'",
     "compute: up to 4 CPUs / 8 GB RAM per rule (bwa_aln, kraken; upstream mc_huge is 32 CPUs / 256 GB, tune via CLI overrides); reference-index and MultiQC rules up to 8 GB; base default 1 CPU / 7 GB / 24 h",
     "conda or mamba for the pinned environment from envs/eager.yaml (created automatically on first use; not needed for validate/lint/dry-run); no Docker/Singularity required on the default path",
@@ -2615,10 +2623,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2288.1"
   },
   "repo_head": {
-   "sha": "7d523506e36497ceaa39a5ba82e2799225dc1b4c",
+   "sha": "e4866837ef3c4c30e506aaaf61f92e7fc6162d41",
    "ref": "main"
   },
-  "synced_at": "2026-12-23"
+  "synced_at": "2026-12-30"
  },
  {
   "name": "oxo-flow-fetchngs",
@@ -4129,10 +4137,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2297.1"
   },
   "repo_head": {
-   "sha": "64e74d40578411809f8c1772da29500ba0631580",
+   "sha": "ac28d464d1209fddc736b7a057e63b0013002dff",
    "ref": "main"
   },
-  "synced_at": "2026-12-23"
+  "synced_at": "2026-12-30"
  },
  {
   "name": "oxo-flow-circrna",
@@ -4210,10 +4218,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2298.1"
   },
   "repo_head": {
-   "sha": "eea45d65e0a002c41569011c8800df60f97e2ee1",
+   "sha": "de03433fed01125f45642992cd081d74aaa417e7",
    "ref": "main"
   },
-  "synced_at": "2026-12-23"
+  "synced_at": "2026-12-30"
  },
  {
   "name": "oxo-flow-clindet",
@@ -4601,10 +4609,10 @@
    }
   ],
   "repo_head": {
-   "sha": "55d0dc2a75b67e0e4cf892feb108158553db9c22",
+   "sha": "2ab4960d60558a1428ec6e22f771f6f1c896a625",
    "ref": "main"
   },
-  "synced_at": "2026-12-29",
+  "synced_at": "2026-12-30",
   "updated": "2026-12-12"
  },
  {
