@@ -591,14 +591,17 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live evidence covers the default configuration (aligner=bwa, paired-end, narrow_peak=false broad peaks, single-antibody) on the shipped fixtures. Alternative aligners (bowtie2/chromap/star), narrow-peak mode, the gated reference/QC/consensus branches and the optional multi-antibody mode (profiles/multi_antibody.toml) are not part of the default live evidence.
+Published live bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the shipped-fixture default path: 144 tasks succeeded across 84 rules with aligner=bwa, paired-end, narrow_peak=false (broad peaks), single-antibody (H3K4me3), single library (Lb), multiple_groups=false and multi_antibody=false. Executed paths include per-library FastQC, Trim Galore, BWA-MEM, sort/index/stats/flagstat/idxstats, MergeSamFiles, MarkDuplicates, BAM filtering and orphan removal, phantompeakqualtools, preseq, Picard CollectMultipleMetrics, MACS3 broad peak calling with HOMER annotation/FRiP/QC plots, consensus peaks with HOMER/boolean annotation and featureCounts, deepTools/bedGraph/bigWig tracks, khmer, IGV, MultiQC and the workflow summary. DESeq2 QC is gated on multiple_groups=true (shipped default false) and did not execute.
 
 **Not exercised by the live run**
 
-- alternative aligners (aligner=bowtie2|chromap|star)
-- narrow_peak=true branch
-- gated branches off by default
-- multi-antibody mode (profiles/multi_antibody.toml)
+- alternative aligners (aligner=bowtie2|chromap|star; bowtie2_align, chromap_index_build/chromap_align, star_align)
+- narrow_peak=true branch (*_narrow rules for peak calling, consensus, annotation, IGV, MultiQC and DESeq2)
+- multi-antibody mode (profiles/multi_antibody.toml; *_multi and *_narrow_multi rules)
+- multiple_groups=true (DESeq2 QC; shipped default multiple_groups=false)
+- multi-library runs (library_ids with more than one library; the live run used the default single library Lb)
+- gated reference builders (make_bwa_index, make_bowtie2_index, make_chromap_index, make_star_index, make_gene_bed, make_blacklist_regions, make_chrom_sizes)
+- skip_* flags set to true (all skip flags default false; the live run exercised the default producers)
 
 Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/0afed991730f5c27b2945bb95cdd4abb39bb7059/README.md#fidelity).
 

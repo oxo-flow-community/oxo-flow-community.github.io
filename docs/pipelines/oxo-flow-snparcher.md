@@ -516,7 +516,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 **Not exercised by the live run**
 
 - default-off branches: mark_duplicates, joint_genotyping_enabled, generate_filtered_vcf, callable_sites_enabled, modules_postprocess_enabled, modules_qc_enabled, intervals_enabled
-- DeepVariant branch (variant_tool=deepvariant; needs a docker backend)
+- DeepVariant branch (variant_tool=deepvariant; uses envs/deepvariant.yaml with pinned DeepVariant 1.10.0 prebuilt binaries/models fetched at environment-build time, no Docker backend; host blocker: the prebuilt native modules require GLIBC >= 2.34, and on older hosts make_examples/call_variants/postprocess_variants/vcf_stats_report exit with an explicit GLIBC >= 2.34 message)
 
 Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-snparcher/blob/c76a115fba2f8aeb75f3366d51480e899c14f491/README.md#verification-notes).
 

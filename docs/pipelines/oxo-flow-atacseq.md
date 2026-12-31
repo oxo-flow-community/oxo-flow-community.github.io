@@ -486,7 +486,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live evidence covers the default single-end aligner=bwa main path only: 15 rules, 29 rule instances on the shipped fixture cohort. The 34 further when-gated rule names are covered offline by validate/lint/dry-run and CI, not by the live run. Several branches that run by default upstream (ataqv, Picard metrics, IGV, consensus peaks/DESeq2, R QC plots) ship gated off so the default plan stays minimal.
+Live evidence covers the default single-end aligner=bwa main path only: 15 of 53 rule names (29 rule instances on the shipped fixture cohort). The README's 38 non-default rule names (including merge_replicates) are covered offline by validate/lint/dry-run and deterministic-stub branch tests in CI, not by the live run. Several branches that run by default upstream (ataqv, Picard metrics, IGV, consensus peaks/DESeq2, R QC plots) ship gated off so the default plan stays minimal.
 
 **Not exercised by the live run**
 

@@ -792,7 +792,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Published bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the default WES paired and tumor-only paths: 73 tasks succeeded across 207 rules with skip_caveman=true and the shipped default vep_cache_ready=false. CaVEMan (CM_*), the VEP/vcf2maf/MAF/case-report tail, opt-in BQSR/CNV and the WGS/RNA trees are not exercised by that run; the WGS/RNA trees carry legacy evidence only.
+Published bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the default WES paired and tumor-only paths: 73 tasks succeeded across 207 rules with skip_caveman=true and the shipped default vep_cache_ready=false. CaVEMan (CM_*), the VEP/vcf2maf/MAF/case-report tail, opt-in BQSR/CNV and the WGS/RNA trees are not exercised by that published run. The repository's docs/verification.md separately records 2026-12-30 live branch verification runs (WES VEP/vcf2maf + full MAF/report tail 94/94 rules; WES CNV with cnv_fixture_fallback=true 87/87; WGS CNV 76/76; RNA with VEP 69/69) that are not published as fleet evidence.
 
 **Profile overrides**
 
@@ -803,11 +803,11 @@ Published bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the defaul
 
 **Not exercised by the live run**
 
-- CaVEMan branch (CM_*; default skip_caveman=false needs Docker/Singularity)
-- VEP / vcf2maf / MAF merge / region flagging / cancer-report tail (gated off at vep_cache_ready=false)
+- CaVEMan branch (CM_*; no container directives: envs/caveman.yaml installs dependencies and envs/caveman.post-deploy.sh builds the pinned upstream CaVEMan sources one time; requires x86_64 host with 32-bit ELF support; default skip_caveman=false keeps the branch on once the post-deploy hook succeeds)
+- VEP / vcf2maf / MAF merge / region flagging / cancer-report tail (gated off at vep_cache_ready=false; repo docs/verification.md records a separate 2026-12-30 94/94 live branch verification run)
 - opt-in BQSR (recal_bqsr=true)
-- opt-in CNV (cnv_enabled=true)
-- WGS tree (run_type=wgs) and RNA tree (run_type=rna); legacy evidence only
+- opt-in CNV (cnv_enabled=true; repo docs/verification.md records separate 2026-12-30 87/87 WES CNV and 76/76 WGS CNV live branch runs)
+- WGS tree (run_type=wgs) and RNA tree (run_type=rna); repo docs/verification.md records separate 2026-12-30 live branch runs (WGS CNV 76/76, RNA with VEP 69/69), not published as fleet evidence
 
 Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-clindet/blob/2ab4960d60558a1428ec6e22f771f6f1c896a625/README.md#verified-scope-and-limitations).
 
