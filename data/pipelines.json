@@ -2566,7 +2566,7 @@
    "vcf2genome_named_outfile"
   ],
   "excluded": [],
-  "rule_count": 90,
+  "rule_count": 93,
   "tools": [
    "fastqc",
    "adapterremoval",

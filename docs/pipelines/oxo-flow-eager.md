@@ -1,6 +1,6 @@
 ---
 title: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping"
-description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping — a nextflow workflow in genomics, 90 rules, 21 tools; run notes and fleet evidence included."
+description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping — a nextflow workflow in genomics, 93 rules, 21 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-eager</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping 
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-eager" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">90</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">93</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 4 CPUs / 8 GB per rule (bwa_aln)">up to 4 CPUs / 8 GB per rule (bwa_aln)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
