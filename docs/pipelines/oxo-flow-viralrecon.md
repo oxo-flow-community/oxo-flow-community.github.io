@@ -661,7 +661,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - consensus calling, Pangolin and Nextclade lineage calling, and snpEff annotation (no consensus/variant-dependent tasks ran on the tiny fixtures; get_nextclade_dataset and build_snpeff_db ran, quast_consensus/nextclade_clade_mqc ran their zero-input paths, and pango_database remained the shipped fixture default)
 - gated branches: bcftools caller, ivar consensus, metagenomic (wgs) protocol, alternative assemblers, MarkDuplicates, plasmidID, kraken2/freyja/pangolin DB downloads, additional annotation, gz-reference gunzip steps, nanopore ARTIC chain
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/84ab03845de23aea9a6acc438e0a8c35d1d9f7a4/README.md#3-requirements).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/11ee5ee8ce28e2cd2a187fc5aa32debee01ffd14/README.md#3-requirements).
 
 ## Fidelity
 

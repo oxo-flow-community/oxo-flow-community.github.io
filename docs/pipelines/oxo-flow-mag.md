@@ -968,7 +968,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - GTDB-Tk classification (run_gtdbtk=true; needs the ~100 GB GTDB R232 database)
 - optional non-default branches documented in the README (alternative clippers, bbnorm, bin refinement, CheckM/CheckM2, GUNC, CAT, viral identification, MetaEuk, long-read modes); not exercised by this default-path live run
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/7fc3fd06afd320bd37d27f32fd66f070df2bd970/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/f96853b095d26903e2349e9b452d38d5167d6530/README.md#test).
 
 ## Fidelity
 

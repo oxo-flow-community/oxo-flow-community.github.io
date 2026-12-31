@@ -1,6 +1,6 @@
 ---
 title: "Bisulfite methylation analysis: alignment, methylation calls and QC"
-description: "Bisulfite methylation analysis: alignment, methylation calls and QC — a nextflow workflow in genomics, 139 rules, 26 tools; run notes and fleet evidence included."
+description: "Bisulfite methylation analysis: alignment, methylation calls and QC — a nextflow workflow in genomics, 142 rules, 26 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-methylseq</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "Bisulfite methylation analysis: alignment, methylation calls and Q
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-methylseq" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">139</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">142</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule (genome preparation, index builds, trimgalore, aligners, deduplicate, extractor)">up to 12 CPUs / 72 GB per rule (genome preparation, index bui…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -69,7 +69,7 @@ Needs reference genome and reads — see Requirements.
 
 **Engine.** oxo-flow >= 0.35.0 (metadata binding, input_groups, expand_inputs and rule extends); validated and CI-pinned on v0.36.1. Single-end mode additionally relies on the metadata binding (available at the floor). Supported on local CLI and Slurm; see README for the Web symlink boundary.
 
-**Toolchain.** pinned conda environments for all 139 rules from exact linux-64 closure lockfiles (envs/*.lock.yml; direct pins in envs/upstream/*.yaml): bismark 3.6.0, trim-galore 2.7.0, fastqc 0.12.1, samtools/htslib 1.25 (BWA-MEM env 1.22.1), picard 3.5.0/3.4.0, multiqc 1.35, bwameth 0.2.10, bwa 0.7.19, bwa-mem3 0.18.0, dupblaster 0.3.1, fg-mako 0.1.8, methyldackel 0.6.1, rastair 0.8.2, rastair 2.2.0 (htslib 1.24), bcftools 1.25, qualimap 2.3, preseq 3.2.0, bedtools 2.31.1, gawk 5.3.1, riker 0.5.0, methurator 2.2.0, methylsieve 0.3.0, fgumi 0.9.0, coreutils 9.5, tar 1.34, gzip 1.13 (1.14 in the fgumi env, 1.15 in the methylation-summary/methylsieve/bedtools envs), r-base 4.4.0/4.4.3; conda or mamba required; oxo-flow auto-creates content-addressed envs on first use; no container runtime required
+**Toolchain.** pinned conda environments for all 142 rules from exact linux-64 closure lockfiles (envs/*.lock.yml; direct pins in envs/upstream/*.yaml): bismark 3.6.0, trim-galore 2.7.0, fastqc 0.12.1, samtools/htslib 1.25 (BWA-MEM env 1.22.1), picard 3.5.0/3.4.0, multiqc 1.35, bwameth 0.2.10, bwa 0.7.19, bwa-mem3 0.18.0, dupblaster 0.3.1, fg-mako 0.1.8, methyldackel 0.6.1, rastair 0.8.2, rastair 2.2.0 (htslib 1.24), bcftools 1.25, qualimap 2.3, preseq 3.2.0, bedtools 2.31.1, gawk 5.3.1, riker 0.5.0, methurator 2.2.0, methylsieve 0.3.0, fgumi 0.9.0, coreutils 9.5, tar 1.34, gzip 1.13 (1.14 in the fgumi env, 1.15 in the methylation-summary/methylsieve/bedtools envs), r-base 4.4.0/4.4.3; conda or mamba required; oxo-flow auto-creates content-addressed envs on first use; no container runtime required
 
 **Requirements.**
 
@@ -668,6 +668,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - bwamem3_align_sorted
 - samtools_sort
 - samtools_sort_alignment
+- samtools_sort_preseq
 - samtools_index
 - samtools_index_alignment
 - samtools_flagstat
@@ -694,10 +695,12 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - methyldackel_extract
 - methyldackel_extract_allcontexts
 - methyldackel_extract_methylkit
+- methyldackel_extract_methylkit_allcontexts
 - methyldackel_mbias
 - methyldackel_extract_bwamem3
 - methyldackel_extract_allcontexts_bwamem3
 - methyldackel_extract_methylkit_bwamem3
+- methyldackel_extract_methylkit_allcontexts_bwamem3
 - methyldackel_mbias_bwamem3
 - rastair_mbias_bwameth
 - rastair_mbias_bwamem
@@ -805,7 +808,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - upstream mouse test_taps dataset and riker PDF/RNA/BigWig extras (excluded)
 - upstream-container byte-comparison runs (live/offline checks are execution checks against the bundled fixture)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-methylseq/blob/2240bedfc1b28889b09a723b5ca94e7ac486e25f/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-methylseq/blob/b62ddea8e0cd6d6d49065293c3bdca17ad1a536b/README.md#fidelity).
 
 ## Fidelity
 

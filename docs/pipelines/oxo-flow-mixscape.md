@@ -297,7 +297,7 @@ Live evidence covers the default-parameters main execution path on the bundled S
 - antibody-expression violin plots (need a CITE-seq AB assay and antibody_capture=AB)
 - upstream r-seurat 4.4.0 fixture generation (bundled fixtures were generated with Seurat 5.4.0)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mixscape/blob/68d46fc5aa76ec049fe4bcd43c53f308a1bff03b/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mixscape/blob/8d8162347891c6956fdefff4bfa6c4ca1edb2c65/README.md#fidelity).
 
 ## Fidelity
 

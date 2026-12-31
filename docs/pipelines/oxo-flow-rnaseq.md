@@ -694,7 +694,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - upstream automatic strandedness inference (auto is not ported; auto/empty metadata values fall back to config.strandedness, default unstranded)
 - gated branches off by default: UMI, BBSplit, rRNA removal, alternate aligners and pseudo-alignment (RSEM/HISAT2/bowtie2, pseudo_aligner salmon/kallisto), contaminant screening
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/9fbb39098ef0e19e6f31244385824da524d9e6cf/README.md#running-on-your-own-data).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/c8407978b234c7556d91755de4a38148428ef4f6/README.md#running-on-your-own-data).
 
 ## Fidelity
 

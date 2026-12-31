@@ -492,7 +492,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - optional run_* branches not enabled in this live run (e.g. seqfu, mash, fastani, roary, checkm, amrfinderplus, plus resource-gated branches gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo); README Verification notes record earlier optional-branch checks and offline stub tests, but they are not part of this live evidence
 - metabase/warehouse chain (excluded from the main workflow; separate upstream entrypoints, toolchain verified separately)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/9a9e8693d4d12934f8a0c7559acb6d8ea8877261/README.md).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/8d01d1fd9adc54b0943c6a29f73bc78b397f9676/README.md).
 
 ## Fidelity
 
