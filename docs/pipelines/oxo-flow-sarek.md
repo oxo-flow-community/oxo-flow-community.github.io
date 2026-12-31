@@ -677,7 +677,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the single-part default germline path against a staged Broad GRCh38 reference supplied through operator profile overrides: 35 tasks succeeded across 171 rules. GATK FilterVariantTranches uses the bundled test/fixtures/filtervarianttranches_fixture_resources.vcf.gz SNP resource while the indel resource overrides are empty; split_parts=false with mapped_bam=0001 selects the single-part path, and VEP is unstaged (vep_cache_ready=false).
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the single-part default germline path against a staged Broad GRCh38 reference supplied through operator profile overrides: 36 tasks succeeded across 172 rules. GATK FilterVariantTranches uses the bundled test/fixtures/filtervarianttranches_fixture_resources.vcf.gz SNP resource while the indel resource overrides are empty; split_parts=false with mapped_bam=0001 selects the single-part path, and VEP is unstaged (vep_cache_ready=false).
 
 **Profile overrides**
 
