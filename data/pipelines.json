@@ -286,14 +286,13 @@
   "quickstart_note": "The default config ships with `test/fixtures/` so the plan previews with no data; a real run needs your reads plus the reference artifacts under Requirements (STAR index, GTF, transcriptome, gene BED, chrom.sizes). Preview first: `oxo-flow dry-run oxo-flow-rnaseq/main.oxoflow --samples first:1`.",
   "coverage": "161 rules across the default star_salmon path + gated branches: rRNA-removal variants (bbsplit / sortmerna / bowtie2 / ribodetector), UMI, pseudo-alignment (salmon/kallisto), RSEM/HISAT2/bowtie2_salmon, prepare_genome builders, and the contaminant module (contaminant::kraken2/bracken + sylph/sylphtax with seqkit QC) — the latter on when config.contaminant_screening is set, off by default. The 2026-11-20/21 re-port to upstream 3.28.0 is validate/lint/dry-run green in CI under the deterministic engine pin v0.21.1: 0 errors, 253 warnings accepted by the repo gate policy (test/run.sh: `lint (warnings are acceptable, errors are not)`), 2771 dry-run plan lines, DAG/ribo/contaminant suite assertions PASS (0.31.0-era builds prune the MultiQC chain — engine-side regression, follow-up filed; hence the pin). The historical live-verified bench runs (engine 0.15.0, 2026-08-27) predate the 3.26.0→3.28.0 re-ports, so the badge rests at Verified per the ratings policy until the community test bench re-confirms end-to-end.",
   "live_profile": {
-   "summary": "The live bench profile supplies a pre-built STAR index through the star_index config key (the workflow's [[references]] STAR builder only builds from the shipped fixture paths; real-data runs pre-build the index). The shipped default strandedness is unstranded, unlike upstream nf-core/rnaseq's automatic inference (auto): strand-specific libraries need strandedness=forward|reverse or a metadata_file strandedness column. The 2026-11-20/21 re-port to upstream 3.28.0 is validate/lint/dry-run green; historical live-verified runs (2026-08-27, engine 0.15.0) predate that re-port and the badge rests at Verified until the bench re-confirms.",
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default paired-end STAR/Salmon path on the shipped fixtures: 88 tasks succeeded across 178 rules. The operator profile supplies a pre-built STAR index through star_index; the shipped default strandedness is unstranded, with per-sample values via the metadata_file strandedness column (upstream automatic 'auto' inference is not ported).",
    "overrides": [
     "star_index=… (pre-built STAR index directory supplied by the bench profile)"
    ],
    "not_verified": [
-    "upstream auto strandedness inference without a metadata_file column (auto/empty falls back to config.strandedness)",
-    "gated branches off by default: UMI, pseudo-alignment (salmon/kallisto), RSEM/HISAT2/bowtie2_salmon, rRNA-removal variants, contaminant screening",
-    "current 3.28.0 surface live re-verification (historical live runs predate the re-port)"
+    "upstream automatic strandedness inference (auto is not ported; auto/empty metadata values fall back to config.strandedness, default unstranded)",
+    "gated branches off by default: UMI, BBSplit, rRNA removal, alternate aligners and pseudo-alignment (RSEM/HISAT2/bowtie2, pseudo_aligner salmon/kallisto), contaminant screening"
    ],
    "source": "README.md#running-on-your-own-data"
   },
@@ -578,12 +577,12 @@
   "quickstart_note": "Point the `[config]` fasta / bwa_index / dbsnp / known_indels paths at your GRCh38 bundle and place reads as `raw/<sample>_R1.fastq.gz` / `_R2.fastq.gz`; `oxo-flow dry-run oxo-flow-sarek/main.oxoflow` previews the plan.",
   "coverage": "165 rules spanning the germline and somatic (paired + tumor-only) chains: Mutect2 with the force_call_alleles co-writer gates (gatk_mutect2_paired_alleles / gatk_mutect2_tumor_only_alleles), msis_scan_stage MSI scanning, freebayes/strelka/manta/svdb-tiddit/lofreq/varlociraptor fan-outs, cnvkit/ascat/controlfreec CNV chains and VEP/snpeff annotation, with gated branch modules off by default. The 2026-11-20 re-port to upstream 3.12.0 is validate/lint/dry-run green in CI at the merge commit 62b687e2 (push run) under the pinned release tarball engine oxo-flow 0.31.0 (ci.yml pins v0.31.0): ✓ main.oxoflow — 165 rules, 285 dependencies; lint Summary: 0 errors, 83 warnings, 211 info with warnings accepted by the repo gate policy (test/run.sh: `lint (warnings are acceptable, errors are not)`); the branch dry-run suites (somatic cnvkit, lofreq, varlociraptor, ascat/controlfreec/msisensor2, force_call_alleles) PASS. The earlier live-verified bench runs covered the pre-3.12.0 rule table and no longer back the badge — the re-port materially changes the rule/tool surface (165 rules, 30 tools, new Mutect2 paired/tumor-only alleles co-writer chain) — so per the ratings policy the badge rests at Verified until the community test bench re-confirms end-to-end.",
   "live_profile": {
-   "summary": "The default-path live run exercised the 35 scheduled default rules against a staged Broad GRCh38 reference supplied through operator profile overrides. Under strict per-rule staging, GATK FilterVariantTranches failed on the synthetic chr21 calls because they do not overlap the Broad known-sites resources; vqsr_snp_resources/vqsr_indel_resources (+ _tbi) overrides point fixture runs at the bundled chr21 fixture resources, and the full re-run is pending the operator profile adding those fixture args. The operator profile also runs the single-part path (split_parts=false, mapped_bam=0001) with VEP unstaged, so the default split_parts=true fan-out and VEP annotation are not exercised by that live run.",
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the single-part default germline path against a staged Broad GRCh38 reference supplied through operator profile overrides: 36 tasks succeeded across 172 rules. GATK FilterVariantTranches uses the bundled test/fixtures/filtervarianttranches_fixture_resources.vcf.gz SNP resource while the indel resource overrides are empty; split_parts=false with mapped_bam=0001 selects the single-part path, and VEP is unstaged (vep_cache_ready=false).",
    "overrides": [
     "profile: fasta, fasta_fai, dict, bwa_index_dir, dbsnp, dbsnp_tbi, known_indels, known_indels_tbi (staged Broad GRCh38 bundle)",
     "profile: split_parts=false, mapped_bam=0001",
     "vep_cache_ready=false (shipped default)",
-    "fixture runs: vqsr_snp_resources / vqsr_indel_resources (+ _tbi) pointing at test/fixtures/filtervarianttranches_fixture_resources.vcf.gz"
+    "fixture runs: vqsr_snp_resources / vqsr_snp_resources_tbi point at test/fixtures/filtervarianttranches_fixture_resources.vcf.gz and its .tbi; vqsr_indel_resources / vqsr_indel_resources_tbi are empty"
    ],
    "not_verified": [
     "default split_parts=true runtime-discovered multi-part fan-out",
@@ -735,10 +734,10 @@
   "quickstart_note": "Needs Cell Ranger reference data and reads — see Requirements; preview with `oxo-flow dry-run oxo-flow-scrnaseq/main.oxoflow`.",
   "coverage": "five live-verified configurations on tx-ubuntu (engine 0.15.0, apptainer) 2026-08-27: aligner=cellranger, simpleaf, kallisto, star (10X), star+dropseq; the cellrangerarc branch is ported and validate/lint-clean but was not live-run; the cellranger_multi branch is ported and validate/lint/dry-run-clean with the expanded per-sample config.csv verified shell-level (needs the same cellranger container the count branch uses — live run queued for the next container wave)",
   "live_profile": {
-   "summary": "Live verification (2026-08-26/27, engine 0.15.0 + apptainer) covered five configurations end-to-end: aligner=cellranger, simpleaf, kallisto, star (10X) and star with protocol=dropseq on the bundled synthetic fixtures. cellrangerarc is validate/lint-clean but not live-run; cellranger_multi is validate/lint/dry-run/shell-level verified only (live run queued for the cellranger container wave).",
+   "summary": "Published live bench evidence (2026-12-24, oxo-flow 0.38.1, exit 0) covers the default aligner=simpleaf, protocol=10XV2 path on the shipped synthetic fixtures: 24 tasks succeeded across 46 rules, including simpleaf indexing/quantification, CellBender, qcatch, anndataR conversion and MultiQC. The default path is conda-only; cellranger and cellrangerarc are proprietary and not exercised.",
    "not_verified": [
-    "aligner=cellrangerarc (validate/lint only)",
-    "cellranger_multi mode (validate/lint/dry-run/shell-level only; live run queued)"
+    "aligner=cellranger and aligner=cellrangerarc (proprietary 10x Genomics binaries; fail fast without a licensed binary and are not verified on a conda-only host)",
+    "non-default conda aligner branches (kallisto, STAR) and Cell Ranger multi mode (README records offline branch/stub tests, not this live run)"
    ],
    "source": "README.md#fidelity"
   },
@@ -1206,13 +1205,13 @@
   "quickstart_note": "Download the GTDB-Tk database (~100 GB), set `config.gtdb_db`, then run — the default config otherwise points at committed test fixtures.",
   "coverage": "default-path",
   "live_profile": {
-   "summary": "Live verification ran on real metagenome reference data with run_gtdbtk=false, plus a full run_gtdbtk=true end-to-end run on 30 KB mock bins with the verified GTDB r232 tarball (146 rules succeeded, 0 failed). The live queue also passed clip_tool=trimmomatic, bbnorm, refine_bins_dastool, run_checkm, bin_domain_classification, run_checkm2, run_gunc, cat_db, run_virus_identification and metaeuk_mmseqs_db. Remaining when-gated branches are statically verified only (validate/lint/dry-run per gate).",
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default run_gtdbtk=false path on the shipped fixtures: 234 tasks succeeded; the default plan covers 120 of the 389 workflow rules, including fastp/FastQC/phiX removal, SPAdes and MEGAHIT assembly, six binners, BUSCO/QUAST/PROKKA/ALE/depths QC and MultiQC. GTDB-Tk is off in this run.",
    "overrides": [
-    "run_gtdbtk=false on the real-reference run; run_gtdbtk=true on 30 KB mock bins"
+    "run_gtdbtk=false (shipped default; GTDB-Tk and its database are not staged)"
    ],
    "not_verified": [
-    "remaining when-gated branches beyond the live queue (validate/lint/dry-run only)",
-    "default run on real metagenome data with run_gtdbtk=true at production scale"
+    "GTDB-Tk classification (run_gtdbtk=true; needs the ~100 GB GTDB R232 database)",
+    "optional non-default branches documented in the README (alternative clippers, bbnorm, bin refinement, CheckM/CheckM2, GUNC, CAT, viral identification, MetaEuk, long-read modes); not exercised by this default-path live run"
    ],
    "source": "README.md#test"
   },
@@ -1415,7 +1414,7 @@
   "quickstart_note": "Default config runs the DADA2 path (denoising, taxonomy against the auto-downloaded SBDI-GTDB reference, read-tracking summary, MultiQC); the QIIME2 (barplot + downstream diversity/ANCOM/classifier), ITS, multi-run and PICRUSt branches are opt-in toggles — see Fidelity. Preview with `oxo-flow dry-run oxo-flow-ampliseq/main.oxoflow`.",
   "coverage": "100 rules (85 branch-gated). The 2026-11-18 re-port to upstream 3.1.0 is validate/lint/dry-run green in CI with the pinned engine 0.21.1; the registry now records the alternative classification chains (PPLACE gappa/clustalo/epa-ng, Kraken2, SINTAX, VSEARCH LCA) and the full SIDLE suite that the port already carried (the entry had been lagging). The historical live-verified run (tx-ubuntu, default path 25/25 rules, exit 0, singularity; qiime2 via quay.io/qiime2/amplicon:2026.1) predates the re-port, so the badge rests at Verified per the ratings policy until the community test bench re-confirms end-to-end.",
   "live_profile": {
-   "summary": "The offline bench profile gates off the taxonomy and QIIME2 layers; the live run exercises the default path through DADA2 denoising, the ASV table, the read-tracking summary and MultiQC. The historical live-verified run (default path, 25/25 rules) predates the 2026-11-18 re-port to upstream 3.1.0, so the badge rests at Verified until the bench re-confirms the current surface.",
+   "summary": "Published live bench evidence (2026-12-24, oxo-flow 0.38.1, exit 0) covers the offline default path on the shipped fixtures: 23 tasks succeeded across 100 rules, spanning cutadapt, DADA2 filtering/denoising/merging/ASV statistics and MultiQC. Taxonomy and QIIME2 layers are gated off by the offline profile.",
    "overrides": [
     "--arg skip_taxonomy=true",
     "--arg skip_dada_taxonomy=true",
@@ -1425,9 +1424,10 @@
     "download_taxonomy_db (figshare reference download; requires network)",
     "format_taxonomy (reference database reformatting)",
     "dada2_taxonomy and dada2_taxonomy_its (assignTaxonomy + addSpecies, including chunked taxonomy)",
-    "all QIIME2 rules (qiime2_inasv, qiime2_intax, qiime2_barplot, ...)"
+    "all QIIME2 rules (qiime2_inasv, qiime2_intax, qiime2_barplot, ...)",
+    "other opt-in branches documented in the README (ITS, multi-run merge, PICRUSt2, SBDI export, R objects/report, alternative taxonomy chains, PPLACE, SIDLE) are not exercised by this live run"
    ],
-   "source": "README.md#live-test-scope-and-offline-profile"
+   "source": "README.md#verification-scope-and-offline-runs"
   },
   "updated": "2026-11-18",
   "not_applicable": [
@@ -1609,12 +1609,15 @@
   "quickstart_note": "Runs the default path on the shipped fixtures — about 153 instances (212-rule DAG; 59 rules gated off). Multi-antibody runs: `oxo-flow run gh:oxo-flow-community/oxo-flow-chipseq --profile multi_antibody` (consensus chain once per antibody). Preview with `oxo-flow dry-run oxo-flow-chipseq/main.oxoflow`.",
   "coverage": "default-path",
   "live_profile": {
-   "summary": "Live evidence covers the default configuration (aligner=bwa, paired-end, narrow_peak=false broad peaks, single-antibody) on the shipped fixtures. Alternative aligners (bowtie2/chromap/star), narrow-peak mode, the gated reference/QC/consensus branches and the optional multi-antibody mode (profiles/multi_antibody.toml) are not part of the default live evidence.",
+   "summary": "Published live bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the shipped-fixture default path: 144 tasks succeeded across 84 rules with aligner=bwa, paired-end, narrow_peak=false (broad peaks), single-antibody (H3K4me3), single library (Lb), multiple_groups=false and multi_antibody=false. Executed paths include per-library FastQC, Trim Galore, BWA-MEM, sort/index/stats/flagstat/idxstats, MergeSamFiles, MarkDuplicates, BAM filtering and orphan removal, phantompeakqualtools, preseq, Picard CollectMultipleMetrics, MACS3 broad peak calling with HOMER annotation/FRiP/QC plots, consensus peaks with HOMER/boolean annotation and featureCounts, deepTools/bedGraph/bigWig tracks, khmer, IGV, MultiQC and the workflow summary. DESeq2 QC is gated on multiple_groups=true (shipped default false) and did not execute.",
    "not_verified": [
-    "alternative aligners (aligner=bowtie2|chromap|star)",
-    "narrow_peak=true branch",
-    "gated branches off by default",
-    "multi-antibody mode (profiles/multi_antibody.toml)"
+    "alternative aligners (aligner=bowtie2|chromap|star; bowtie2_align, chromap_index_build/chromap_align, star_align)",
+    "narrow_peak=true branch (*_narrow rules for peak calling, consensus, annotation, IGV, MultiQC and DESeq2)",
+    "multi-antibody mode (profiles/multi_antibody.toml; *_multi and *_narrow_multi rules)",
+    "multiple_groups=true (DESeq2 QC; shipped default multiple_groups=false)",
+    "multi-library runs (library_ids with more than one library; the live run used the default single library Lb)",
+    "gated reference builders (make_bwa_index, make_bowtie2_index, make_chromap_index, make_star_index, make_gene_bed, make_blacklist_regions, make_chrom_sizes)",
+    "skip_* flags set to true (all skip flags default false; the live run exercised the default producers)"
    ],
    "source": "README.md#fidelity"
   },
@@ -1760,7 +1763,7 @@
   "quickstart_note": "Needs reference genome and peak-calling inputs — see Requirements.",
   "coverage": "full-line: default single-end aligner=bwa path + 27 when-gated branch rules (paired-end, bowtie2/chromap/star aligners, reference prep, mito filter, consensus peaks/DESeq2, preseq/picard/ataqv/IGV/R QC) — 14/14 gate live-tests PASS on bioinfo-wsx (2026-08-26, engine 0.14.1, fixture from generate_fixtures.py)",
   "live_profile": {
-   "summary": "Live evidence covers the default single-end aligner=bwa main path only: 15 rules, 29 rule instances on the shipped fixture cohort. The 34 further when-gated rule names are covered offline by validate/lint/dry-run and CI, not by the live run. Several branches that run by default upstream (ataqv, Picard metrics, IGV, consensus peaks/DESeq2, R QC plots) ship gated off so the default plan stays minimal.",
+   "summary": "Live evidence covers the default single-end aligner=bwa main path only: 15 of 53 rule names (29 rule instances on the shipped fixture cohort). The README's 38 non-default rule names (including merge_replicates) are covered offline by validate/lint/dry-run and deterministic-stub branch tests in CI, not by the live run. Several branches that run by default upstream (ataqv, Picard metrics, IGV, consensus peaks/DESeq2, R QC plots) ship gated off so the default plan stays minimal.",
    "not_verified": [
     "paired-end path (paired=true)",
     "alternative aligners (aligner=bowtie2|chromap|star)",
@@ -2021,17 +2024,16 @@
   "quickstart_note": "Needs reference genome and reads — see Requirements.",
   "coverage": "Phase 3 completes the nf-core/methylseq 5.0.0 refresh: riker and methurator QC, methylsieve conversion/M-bias metrics on the whole BAM and on panel/control regions, the general methylation summary with spike-in control alignment, UMI/fgumi deduplication on the Bismark, bwa-meth and bwa-mem/bwa-mem3 routes, multi-panel targeted sequencing with per-panel HsMetrics/MultiQC/methylation summaries, --unmapped publication and canonical staging for skip-deduplication/rrbs. 138 rules; validate/lint/dry-run are green and every new branch was exercised live on the bundled fixtures. The independent review blocked the merge twice on scientific-correctness issues (UMI+skip_trimming, UMI+skip-deduplication, riker+targeted, per-panel CHG/CHH classification and absolute out_dir) and passed only after they were fixed. No surface-bound evidence pair exists for this surface yet, so the rating is Verified, not Live-tested. Excluded: the upstream mouse test_taps dataset (a synthetic C->T fixture exercises the TAPS paths; no upstream-data comparison claimed), riker PDF/RNA/BigWig extras, and methurator's upstream error-ignore policy (the port fails loudly).",
   "live_profile": {
-   "summary": "Live verification in the README records branch execution checks (oxo-flow 0.35.0, engine-managed conda envs, macOS arm64 development machine, bundled 2 kb fixture) rather than upstream-container byte comparisons: Phase 2 covered bwa-mem3, Bismark 5-Base/TAPS, targeted filters, rastair 2 and rastair 0.8; Phase 3 covered riker, methurator and methylsieve panels. Bismark is the only end-to-end single-end live-tested branch; the bwamem branch is exercised with the unconverted raw_emseq fixture; MultiQC can be skipped on ultra-small fixtures with skip_multiqc=true.",
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default paired-end Bismark path on the shipped fixtures: 19 tasks succeeded, including Trim Galore, Bismark genome preparation/alignment/deduplication/extraction/report/summary, samtools sort/index and MultiQC. The run uses the shipped fixture inputs and default aligner/branch settings.",
    "overrides": [
-    "aligner=bwamem raw_dir=test/fixtures/raw_emseq",
-    "skip_multiqc=true (recommended on ultra-small fixtures)",
-    "rastair2 requires accept_rastair2_license=true"
+    "aligner=bismark, raw_dir=test/fixtures/raw (shipped fixture defaults; no operator reference overrides)"
    ],
    "not_verified": [
+    "non-default aligners, protocols and optional-QC branches (bwa-meth/MethylDackel, bwa-mem3, BWA-MEM/rastair, rastair 2, Bismark 5-Base/TAPS, targeted panels, UMI, methylation summary/spike-in, riker/methurator/methylsieve); the README branch-coverage verification records stub-executed branch tests, not live cluster runs",
     "upstream mouse test_taps dataset and riker PDF/RNA/BigWig extras (excluded)",
-    "upstream-container byte-comparison runs (live checks are execution checks against the bundled fixture)"
+    "upstream-container byte-comparison runs (live/offline checks are execution checks against the bundled fixture)"
    ],
-   "source": "README.md#phase-2-live-verification"
+   "source": "README.md#fidelity"
   },
   "workflowhub": {
    "id": 2285,
@@ -2414,14 +2416,14 @@
   "quickstart_note": "Needs a reference genome bundle — see Requirements; `--samples first:1` runs a single sample.",
   "coverage": "default amplicon path + 49 gated branch rules (96 total): bcftools variant caller, ivar consensus, metagenomic (wgs) protocol, alternative assemblers (any comma-separated spades/unicycler/minia combination), MarkDuplicates, plasmidID, kraken2/freyja/pangolin DB downloads, additional annotation, gz-reference gunzip steps — all dry-run-verified per branch — nanopore ARTIC chain ported as gated branch rules (see Excluded); default plan unchanged",
   "live_profile": {
-   "summary": "Live evidence covers the default amplicon path on the shipped fixtures. Because the bench node is offline, the operator profile stages a local Nextclade dataset (nextclade_dataset) instead of the default network download, and the bundled Pangolin database plus Freyja fixture barcodes/lineages are used as fixture references. The 49 when-gated branch rules are dry-run-verified per branch and are not part of the default live evidence.",
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default amplicon path on the shipped fixtures: 66 tasks succeeded across 104 rules, including fastp/FastQC, Kraken2, Bowtie2, iVar trimming and variant calling, Freyja, SPAdes assembly with Bandage/BLAST/QUAST/ABACAS, variant long-table, and MultiQC. Reference/database-prep paths ran: get_nextclade_dataset copied the operator-staged local dataset, build_snpeff_db succeeded, and quast_consensus/nextclade_clade_mqc ran their zero-input paths. Shipped fixture Freyja barcode/lineage references were used; pango_database stayed at the shipped fixture default. Variant-dependent consensus, Pangolin and Nextclade lineage calling, and snpEff annotation did not execute on the tiny fixtures.",
    "overrides": [
-    "--arg nextclade_dataset=… (staged local dataset directory)",
-    "pango_database=test/fixtures/refs/pangolin_db (shipped fixture database)",
-    "freyja_barcodes / freyja_lineages = shipped fixture CSVs/JSON"
+    "--arg nextclade_dataset=… (staged local dataset directory; copied by get_nextclade_dataset)",
+    "freyja_barcodes / freyja_lineages = test/fixtures/refs/freyja_barcodes.csv / test/fixtures/refs/freyja_lineages.json (shipped fixture defaults; used by the run)"
    ],
    "not_verified": [
-    "default Nextclade dataset download (get_nextclade_dataset with empty nextclade_dataset)",
+    "default Nextclade dataset download (get_nextclade_dataset with empty nextclade_dataset; the operator profile stages a local dataset)",
+    "consensus calling, Pangolin and Nextclade lineage calling, and snpEff annotation (no consensus/variant-dependent tasks ran on the tiny fixtures; get_nextclade_dataset and build_snpeff_db ran, quast_consensus/nextclade_clade_mqc ran their zero-input paths, and pango_database remained the shipped fixture default)",
     "gated branches: bcftools caller, ivar consensus, metagenomic (wgs) protocol, alternative assemblers, MarkDuplicates, plasmidID, kraken2/freyja/pangolin DB downloads, additional annotation, gz-reference gunzip steps, nanopore ARTIC chain"
    ],
    "source": "README.md#3-requirements"
@@ -2604,11 +2606,11 @@
   "quickstart_note": "Needs reference genome and reads — see Requirements.",
   "coverage": "default-path + run_bam_filtering (bwaaln) branches live-verified on tx-ubuntu (eager docker 2.5.3); metagenomic chain (bam_unmapped_type=fastq, kraken, malt) validate/dry-run-tested — live-verification pending; lanemerge gated multi-lane mode (run_lanemerge=true): merged-content E2E passed locally 2026-08-27 (byte-identical to single-pair inputs), full container run queued for tx-ubuntu",
   "live_profile": {
-   "summary": "Live verification (engine 0.14.1, eager 2.5.3 Docker image) passed all 14 branch smoke steps on the mini fixture, in addition to a default-path regression; separate live runs verified the metagenomic kraken branch and the MALT/MaltExtract chain. The port runs one library per sample and is paired-end only; lanemerge and other gated modes are not part of the default live run.",
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default paired-end bwaaln path on the shipped fixtures: 30 tasks succeeded, including FastQC, adapter removal, BWA alignment, MarkDuplicates, preseq, DamageProfiler, Qualimap, endorSpy, samtools flagstat, index preparation and MultiQC. The port runs one library per sample and is paired-end only.",
    "not_verified": [
     "single-end input (unsupported; paired-end only) and multi-library samples (one library per sample)",
-    "full container run of run_lanemerge=true (merged-content E2E passed locally; full container run queued)",
-    "metagenomic chain as a single full-config run (kraken and MALT/MaltExtract live-verified separately with synthetic DB recipes)"
+    "gated branches off in this run: lanemerge, fastp, alternative mappers (bwamem, bowtie2, circularmapper), BAM input, genotyping, sex/mtDNA/contamination, BAM filtering/trimming, damage rescaling, and metagenomic screening (Kraken2/MALT/MaltExtract); the README records offline stub tests for gated branches",
+    "upstream Docker-image execution (the port runs from a single conda environment; no container run is claimed)"
    ],
    "source": "README.md"
   },
@@ -2712,6 +2714,15 @@
   "compute": "up to 2 CPUs / 12 GB per rule (download)",
   "quickstart_note": "Downloads public data by SRA/ENA accessions (network required) — configure your IDs first.",
   "coverage": "nf-core/fetchngs 2.0.0 default path: ngs/{fastq,fastq/md5,metadata,samplesheet,custom} plus proteomics/{metadata,files}; skip_download; mag 5.x columns; ENA retry/empty-reply handling; PRIDE metadata/download; sample_names/GEO lookup; on-by-default per-run sra-tools fallback; overlapping-accession dedup. validate/lint/dry-run are green and the FTP, skip_download+PRIDE, sample_names/GEO, PRIDE-only, mag ONT+Illumina, sratools and overlap paths were exercised live. No new surface-bound evidence pair was committed, so the rating is Verified, not Live-tested. --download_method aws is the only ported-branch exclusion, documented in the README/metadata.",
+  "live_profile": {
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default configuration (download_method=ftp, skip_download=false, no sample_names) on the shipped fixture accessions (three SRA runs plus PRIDE PXD000001): 28 tasks succeeded across 22 rules, including ENA metadata lookups, FTP downloads, per-run sra-tools prefetch/fasterq-dump fallbacks, PRIDE metadata/download, and samplesheet/mapping outputs.",
+   "not_verified": [
+    "non-default download methods and branches: download_method=aspera, fastq-dl and explicitly selected sratools; dbgap_key certificate path",
+    "skip_download=true and sample_names/GEO lookup branches",
+    "download_method=aws (excluded upstream branch, not ported)"
+   ],
+   "source": "README.md#fidelity"
+  },
   "updated": "2026-12-13",
   "workflowhub": {
    "id": 2289,
@@ -3177,7 +3188,7 @@
   "quickstart_note": "Needs reference data — see Requirements; preview with `oxo-flow dry-run oxo-flow-varlociraptor/main.oxoflow --samples first:1`.",
   "coverage": "189 rules (default path: pangenome mapping, freebayes + delly candidates, Varlociraptor calling, VEP annotation, oncoprint report; somalier sample-swap detection is ported but opt-in via config.sample_swaps_activate; gated modules/twins behind config toggles, incl. atomize/preprocess/scatter call modes). The 2026-12-12 re-port to upstream v6.13.1 is validate/lint/dry-run green: repo CI (oxo-flow 0.35.0) reports 0 errors and 111 warnings, and the fleet check (pinned engine 0.31.0) reports 0 errors and 112 warnings. The historical live-verified bench runs (on the v6.10.0-era port) predate the v6.11.4 and v6.13.1 re-ports, so the badge rests at Verified per the ratings policy until the community test bench re-confirms end-to-end.",
   "live_profile": {
-   "summary": "The published live bench run (2026-12-15, oxo-flow 0.35.1, exit 0) covered the default path with offline-staged references supplied through operator profile overrides: 80/80 scheduled rules (88 default-path rules minus the reference-download and pangenome-autoindex rules gated off by the profile). No gated branch module or non-default caller mode was active, so no live-parity claim is made for those branches.",
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default germline path with offline-staged references supplied through operator profile overrides: 81 tasks succeeded across 215 rules, including mapping, Delly/FreeBayes candidate calling, Varlociraptor preprocessing/calling, filtering and datavzrd reporting. No gated branch module or non-default caller mode was active, so no live-parity claim is made for those branches.",
    "overrides": [
     "--arg skip_ref_downloads=true",
     "--arg skip_pangenome_autoindex=true",
@@ -3188,7 +3199,7 @@
     "reference downloads and pangenome autoindex (gated off by the offline profile; index outputs pre-staged)",
     "gated branch modules and opt-in modes (fusions, target_regions, umi_read, datatype=rna, consensus_activate, sample_swaps_activate, calling_atomize, non-default caller flags)"
    ],
-   "source": "README.md#offline--air-gapped-deployment-bench-profile"
+   "source": "README.md#4-offline--pre-staged-references"
   },
   "workflowhub": {
    "id": 2291,
@@ -3384,13 +3395,12 @@
   "quickstart_note": "Set your reference genome as shown; preview with `oxo-flow dry-run oxo-flow-snparcher/main.oxoflow`.",
   "coverage": "108 rules. The 2026-12-14 refresh to upstream v2.3.1 (f05b766) is validate/lint/dry-run green with the deterministic engine pin: qc_plink passes --grm-maf (0.25/sqrt(N) floor) and caps PCs at N-1, plink2 is pinned >=2.0.0b1, and fastp/genmap/GenomicsDB outputs follow upstream's temp markers (GenomicsDB archives remain retained by the twin gate; documented). Live N=10/N=3/N=2 plink runs and the temp sweep were reproduced on engine 0.35; the test suite covers the flags, pin and twin gate. The historical live-verified bench runs predate this refresh, so the rating rests at Verified until the community bench re-confirms end-to-end.",
   "live_profile": {
-   "summary": "The README Live verification section records focused live runs on gated branches and QC gates (external-gVCF cohort, bcftools caller, interval scatter, v2.3.1 qc_plink --grm-maf floor, temp-sweep gate). The default plan runs the same 12 rules the port has always run: mark_duplicates and joint_genotyping default off (upstream defaults true), and the remaining optional branches are gated off. Historical full live-verified bench runs predate the 2026-12-14 v2.3.1 refresh, so the badge rests at Verified.",
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default shipped-fixture path: 31 tasks succeeded across 110 rules, including fastp, BWA-MEM alignment, library BAM merging, reference preparation/indexing, GATK HaplotypeCaller, BAM stats parsing and combined QC metrics. mark_duplicates and joint_genotyping_enabled default off (upstream defaults true); the README's Verification notes point to separate historical gated-branch records (external gVCF cohort, bcftools caller, interval scatter, QC --grm-maf, temp sweep), not this default-path live run.",
    "not_verified": [
     "default-off branches: mark_duplicates, joint_genotyping_enabled, generate_filtered_vcf, callable_sites_enabled, modules_postprocess_enabled, modules_qc_enabled, intervals_enabled",
-    "DeepVariant branch (variant_tool=deepvariant; needs a docker backend)",
-    "current v2.3.1 surface full live re-verification (historical live bench runs predate the refresh)"
+    "DeepVariant branch (variant_tool=deepvariant; uses envs/deepvariant.yaml with pinned DeepVariant 1.10.0 prebuilt binaries/models fetched at environment-build time, no Docker backend; host blocker: the prebuilt native modules require GLIBC >= 2.34, and on older hosts make_examples/call_variants/postprocess_variants/vcf_stats_report exit with an explicit GLIBC >= 2.34 message)"
    ],
-   "source": "README.md#live-verification"
+   "source": "README.md#verification-notes"
   },
   "not_applicable": [
    "denovo — no such step in upstream v2.2",
@@ -3635,9 +3645,8 @@
   "quickstart_note": "Lightweight; `--samples first:1` keeps the first run small.",
   "coverage": "default-path",
   "live_profile": {
-   "summary": "Live evidence covers the shipped-fixture default path and the original single-stage single-cell chain (split_sc_bam -> merge_sc_bams -> coverage_sc) live-run on 2026-08-23. The race-fix two-stage split now in the workflow (split_sc_bam_sinto -> split_sc_bam) is validate/lint/dry-run/debug verified on oxo-flow 0.35.1 (2026-12-16) but has not been live-run yet. plot_tracks, igv_report and env_export are gated off by default and not live-covered.",
+   "summary": "Published live bench evidence (2026-12-24, oxo-flow 0.38.1, exit 0) covers the shipped-fixture default path including the two-stage single-cell split (split_sc_bam_sinto -> split_sc_bam -> merge_sc_bams -> coverage_sc): 21 tasks succeeded across 18 rules, plus the bulk coverage and annotation/UCSC hub path. plot_tracks, igv_report and env_export are gated off by default and not live-covered.",
    "not_verified": [
-    "current two-stage single-cell split (split_sc_bam_sinto -> split_sc_bam); pending a live run",
     "plot_tracks (gated off by default; needs gene-named bigWigs)",
     "igv_report (opt-in off by default) and env_export rules (opt-in off by default)"
    ],
@@ -3959,9 +3968,9 @@
   "quickstart_note": "Needs input genomes and the antiSMASH database — see Requirements.",
   "coverage": "default-path + branch module (42 rules, gated off by default); default path + tier-1 (seqfu/mash/fastani/roary) + tier-2 (checkm/amrfinderplus) branches live-verified on bioinfo-wsx (engine 0.14.1)",
   "live_profile": {
-   "summary": "Live verification (engine 0.14.1, conda envs) covered the S1/S2 mini-fixture default path and tier-1/tier-2 branches (run_seqfu + run_mash + run_fastani + run_roary; run_checkm and run_amrfinderplus with DB install). roary uses a header-only summary fallback on the tiny synthetic genomes; resource-gated branches were not live-run here, and the metabase/warehouse chain stays excluded from the workflow.",
+   "summary": "Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default mini-fixture path with optional run_* gates off: 26 tasks succeeded across 126 rules, spanning Prokka annotation, antiSMASH and summary/overview, BGC counting, MIBiG table copy/lookup, CSV-to-Parquet and GTDB preparation, and downstream BGC preparation. A pre-staged local antiSMASH database is supplied through the operator profile (no antismash_db_setup task ran).",
    "not_verified": [
-    "resource-gated branches not live-run: gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo",
+    "optional run_* branches not enabled in this live run (e.g. seqfu, mash, fastani, roary, checkm, amrfinderplus, plus resource-gated branches gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo); README Verification notes record earlier optional-branch checks and offline stub tests, but they are not part of this live evidence",
     "metabase/warehouse chain (excluded from the main workflow; separate upstream entrypoints, toolchain verified separately)"
    ],
    "source": "README.md"
@@ -4124,7 +4133,7 @@
   "quickstart_note": "Real sklearn `digits` data is committed under `test/fixtures/` — fully runnable out of the box.",
   "coverage": "default-path",
   "live_profile": {
-   "summary": "Live evidence covers the default-parameters path (61 ported rules) on the bundled sklearn digits fixture set. plot_dimred_features_{pca,umap} are when-gated on config.plot_dimred_features (default false, matching upstream's empty features_to_plot), so that branch is skipped by default.",
+   "summary": "Published live bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the default-parameters path on the bundled sklearn digits fixture set: 59 tasks succeeded across 61 rules. plot_dimred_features_{pca,umap} are when-gated on config.plot_dimred_features (default false, matching upstream's empty features_to_plot), so that branch is skipped by default.",
    "not_verified": [
     "plot_dimred_features_{pca,umap} (when-gated off by default; enable config.plot_dimred_features and supply features_to_plot)"
    ],
@@ -4547,7 +4556,7 @@
   "quickstart_note": "Needs clinical sequencing inputs — see Requirements.",
   "coverage": "single entry (upstream Snakefile form): run_type wes/wgs/rna; paired vs unpaired WES derived per pair from the sample sheet. Merged form live-verified on tx-ubuntu (PR #187 engine): wes (paired+tumor-only in one DAG), wgs (paired-only), rna (default stages). The vcf2maf/VEP chain was live-verified in the 4-entry era and runs identical commands here. That live evidence predates the current fleet evidence schema (legacy); the badge stays at Verified until the bench re-test.",
   "live_profile": {
-   "summary": "Published bench evidence (2026-12-15, oxo-flow 0.35.1, exit 0) covers the default WES paired + tumor-only tree only: 67 rules with skip_caveman=true and the shipped default vep_cache_ready=false. CaVEMan (CM_*), the VEP/vcf2maf/MAF/case-report tail, opt-in BQSR/CNV and the WGS/RNA trees are not exercised by that run; the WGS/RNA trees carry legacy evidence only.",
+   "summary": "Published bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the default WES paired and tumor-only paths: 73 tasks succeeded across 207 rules with skip_caveman=true and the shipped default vep_cache_ready=false. CaVEMan (CM_*), the VEP/vcf2maf/MAF/case-report tail, opt-in BQSR/CNV and the WGS/RNA trees are not exercised by that published run. The repository's docs/verification.md separately records 2026-12-30 live branch verification runs (WES VEP/vcf2maf + full MAF/report tail 94/94 rules; WES CNV with cnv_fixture_fallback=true 87/87; WGS CNV 76/76; RNA with VEP 69/69) that are not published as fleet evidence.",
    "overrides": [
     "--arg skip_caveman=true",
     "vep_cache_ready=false (shipped default)",
@@ -4555,13 +4564,13 @@
     "cnv_enabled=false (default; opt-in off)"
    ],
    "not_verified": [
-    "CaVEMan branch (CM_*; default skip_caveman=false needs Docker/Singularity)",
-    "VEP / vcf2maf / MAF merge / region flagging / cancer-report tail (gated off at vep_cache_ready=false)",
+    "CaVEMan branch (CM_*; no container directives: envs/caveman.yaml installs dependencies and envs/caveman.post-deploy.sh builds the pinned upstream CaVEMan sources one time; requires x86_64 host with 32-bit ELF support; default skip_caveman=false keeps the branch on once the post-deploy hook succeeds)",
+    "VEP / vcf2maf / MAF merge / region flagging / cancer-report tail (gated off at vep_cache_ready=false; repo docs/verification.md records a separate 2026-12-30 94/94 live branch verification run)",
     "opt-in BQSR (recal_bqsr=true)",
-    "opt-in CNV (cnv_enabled=true)",
-    "WGS tree (run_type=wgs) and RNA tree (run_type=rna); legacy evidence only"
+    "opt-in CNV (cnv_enabled=true; repo docs/verification.md records separate 2026-12-30 87/87 WES CNV and 76/76 WGS CNV live branch runs)",
+    "WGS tree (run_type=wgs) and RNA tree (run_type=rna); repo docs/verification.md records separate 2026-12-30 live branch runs (WGS CNV 76/76, RNA with VEP 69/69), not published as fleet evidence"
    ],
-   "source": "README.md#live-verification"
+   "source": "README.md#verified-scope-and-limitations"
   },
   "not_applicable": [
    "sansa-annotation (SV_sansa_*) + svaba svanno — gated on an upstream sansa config absent from the mini test (svanno additionally needs the GTF, empty in the mini test)",
@@ -4913,11 +4922,10 @@
   "fidelity_md": "Ported at upstream `main@9075e96` (15 commits after the original `main@02ae748`\npin). The three commits after the previous pin — `8c313db` (config/preflight),\n`9dee9fb` (excluded external-counts import) and `9075e96` (docs) — changed no\nported rule. `-O` (upstream `44a6673`), the SQuIRE runtime patch and the\nfour-tool long/QC/subfamily products were already present. The one\noutput-schema gap — the aggregation column was named `group` — is fixed here to\nmatch upstream's `cohort`.\n\nThe 2026-12 review also corrected the ERV family default: five names in the\nsource dictionary have an uncertain RepeatMasker family (`ERV1?` or `ERVL?`),\nso filtering only the four certain families produced 545 subfamilies / 689,691\nloci instead of the canonical 550 / 693,078. The default now passes all six\nfamilies (see Tools table).\n\n| Upstream rule (Snakemake) | oxo-flow rule | Tool (version) | Notes |\n|---|---|---|---|\n| `fastp` | `alignment::fastp_pe` / `fastp_se` | fastp 0.23.4 | same flags; the port splits paired/single-end and gates on `layout` (upstream branches on `fq2`) |\n| `star_align` | `alignment::star_align_pe` / `star_align_se` | STAR 2.7.7a | same flags; upstream pins `--limitBAMsortRAM` (~39 GB), the port passes it only when `star_limit_bam_sort_ram > 0` |\n| `samtools_sort` | `alignment::samtools_sort` | samtools 1.15 | same `sort -m 2G` + index in one rule |\n| `gene_counts` | `alignment::featurecounts_pe` / `featurecounts_se` | subread 2.0.1 | same flags incl. `-O` (upstream `44a6673`; a read counts for every gene it overlaps); `-p` only for paired-end, `-s 0` explicit |\n| `build_locus_gtf` | `annotation::build_locus_gtf` | python 3.10 | six-family filter instead of the 550-name dictionary (see Deviations); one rmsk fragment = one locus |\n| `build_full_locus_map` | `annotation::build_full_locus_map` | python 3.10 | identical |\n| `squire_clean_folder` | `annotation::squire_clean_folder` | python 3.10 | identical clean_folder written from the unfiltered repeat map, not SQuIRE's native `Build` output |\n| `annotation_check` | — | — | diagnostic overlap report over the private provirus GTF; not ported (the port does not depend on that GTF) |\n| `ervmap_import` | `ervmap::ervmap_normalize` | python 3.10 | port computes ERVmap instead of importing; same normalized provirus table with subfamily |\n| `ervmap_provirus_map` | `annotation::ervmap_annotate` | python 3.10 | max-overlap assignment to rmsk fragments instead of the private `int_model` catalog |\n| — (new) | `annotation::ervmap_bed_sorted` | bedtools 2.31.1 | contig-name guard + BED sort into BAM order |\n| `telescope_assign` | `telescope::telescope_assign` | telescope 1.0.3 + samtools 1.18 | identical command; `--attribute` is not passed (its default `locus` equals `gene_id`) |\n| `tetranscripts_locus` | `tetranscripts::tetranscripts_count` | TEtranscripts 2.2.3 | identical command |\n| `squire_count` | `squire::squire_count` | SQuIRE 0.9.9.92 | same `Count` call on `annotation/squire_clean`; conda instead of the container; `squire_patch` mirrors the shipped upstream patch (`6adb30e`) |\n| `aggregate_shard` + `aggregate_expression` | `aggregate::aggregate_sample` + `merge_aggregate` | python 3.10 | port shards per sample (finer than the upstream per-cohort shard), then merges; both write the upstream `cohort` column |\n| `export_standard` | — | — | excluded; upstream writes seven standard CSVs (including `telescope_subf_standard.csv`, `73fbced`), while the unified long table is the deliverable here; its telescope subfamily rows already carry the same sums |\n| `merge_gene_counts` / `compute_gene_factors` | — | — | excluded; gene counts stay per sample. Upstream's per-cohort median-ratio factors (`3a153c2`) belong to this excluded layer |\n| `import_external_gene_counts` | — | — | excluded (precomputed cohort matrices are out of scope). Upstream `9dee9fb` makes the importer fail on an unparseable cell; that hardening is not ported because this workflow ships no importer and never reads an external matrix |\n| `squire_map` | — | — | excluded (would rebuild a STAR index per sample) |\n| `rule all` | — (DAG targets) | — | every output above is a default target of the chained DAG |",
   "coverage": "Refreshed to upstream main@9075e96: the three commits since the previous pin changed no ported rule (config/preflight, the excluded external-counts importer, and docs). The audit also corrected the ERV family default so the canonical 693,078 loci / 550 subfamilies are reproduced (the four certain families alone give 689,691/545; the five ERV1?/ERVL? dictionary subfamilies are now included). 22 rules; validate/lint/dry-run green and the test suite passes, including a family-filter regression test. Rating remains Dry-run verified: no fidelity attestation or surface-bound live evidence exists for this port yet.",
   "live_profile": {
-   "summary": "A full default-config paired-end live run on 2026-12-15 (engine 0.35.1, bench-slurm cluster profile) succeeded: 37 rules resolved, 29 Slurm jobs, exit 0; both fixture cohorts passed all four quantification tools (ERVmap, Telescope, TEtranscripts, SQuIRE with squire_patch=on), featureCounts and aggregation. The run predates the squire_read_length=100 fixture read-length change, so the bench will re-test the new surface once merged.",
+   "summary": "Published live bench evidence (2026-12-24, oxo-flow 0.38.1, exit 0) covers the full default paired-end configuration on the shipped fixtures: 29 tasks succeeded across 22 rules; both fixture cohorts passed ERVmap, Telescope, TEtranscripts and SQuIRE (squire_patch=on), featureCounts and aggregation.",
    "not_verified": [
     "single-end branch (layout=se; validate/lint/dry-run verified, not live-run)",
-    "hg38-scale resources (synthetic fixture only; QC flags are LOW_COUNTS)",
-    "current surface re-verification after the fixture read-length change (the 2026-12-15 run predates it)"
+    "hg38-scale resources (synthetic fixture only; QC flags are LOW_COUNTS)"
    ],
    "source": "README.md#verification"
   },

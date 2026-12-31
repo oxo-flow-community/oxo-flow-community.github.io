@@ -677,14 +677,14 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-The default-path live run exercised the 35 scheduled default rules against a staged Broad GRCh38 reference supplied through operator profile overrides. Under strict per-rule staging, GATK FilterVariantTranches failed on the synthetic chr21 calls because they do not overlap the Broad known-sites resources; vqsr_snp_resources/vqsr_indel_resources (+ _tbi) overrides point fixture runs at the bundled chr21 fixture resources, and the full re-run is pending the operator profile adding those fixture args. The operator profile also runs the single-part path (split_parts=false, mapped_bam=0001) with VEP unstaged, so the default split_parts=true fan-out and VEP annotation are not exercised by that live run.
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the single-part default germline path against a staged Broad GRCh38 reference supplied through operator profile overrides: 36 tasks succeeded across 172 rules. GATK FilterVariantTranches uses the bundled test/fixtures/filtervarianttranches_fixture_resources.vcf.gz SNP resource while the indel resource overrides are empty; split_parts=false with mapped_bam=0001 selects the single-part path, and VEP is unstaged (vep_cache_ready=false).
 
 **Profile overrides**
 
 - profile: fasta, fasta_fai, dict, bwa_index_dir, dbsnp, dbsnp_tbi, known_indels, known_indels_tbi (staged Broad GRCh38 bundle)
 - profile: split_parts=false, mapped_bam=0001
 - vep_cache_ready=false (shipped default)
-- fixture runs: vqsr_snp_resources / vqsr_indel_resources (+ _tbi) pointing at test/fixtures/filtervarianttranches_fixture_resources.vcf.gz
+- fixture runs: vqsr_snp_resources / vqsr_snp_resources_tbi point at test/fixtures/filtervarianttranches_fixture_resources.vcf.gz and its .tbi; vqsr_indel_resources / vqsr_indel_resources_tbi are empty
 
 **Not exercised by the live run**
 

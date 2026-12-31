@@ -957,16 +957,16 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live verification ran on real metagenome reference data with run_gtdbtk=false, plus a full run_gtdbtk=true end-to-end run on 30 KB mock bins with the verified GTDB r232 tarball (146 rules succeeded, 0 failed). The live queue also passed clip_tool=trimmomatic, bbnorm, refine_bins_dastool, run_checkm, bin_domain_classification, run_checkm2, run_gunc, cat_db, run_virus_identification and metaeuk_mmseqs_db. Remaining when-gated branches are statically verified only (validate/lint/dry-run per gate).
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default run_gtdbtk=false path on the shipped fixtures: 234 tasks succeeded; the default plan covers 120 of the 389 workflow rules, including fastp/FastQC/phiX removal, SPAdes and MEGAHIT assembly, six binners, BUSCO/QUAST/PROKKA/ALE/depths QC and MultiQC. GTDB-Tk is off in this run.
 
 **Profile overrides**
 
-- run_gtdbtk=false on the real-reference run; run_gtdbtk=true on 30 KB mock bins
+- run_gtdbtk=false (shipped default; GTDB-Tk and its database are not staged)
 
 **Not exercised by the live run**
 
-- remaining when-gated branches beyond the live queue (validate/lint/dry-run only)
-- default run on real metagenome data with run_gtdbtk=true at production scale
+- GTDB-Tk classification (run_gtdbtk=true; needs the ~100 GB GTDB R232 database)
+- optional non-default branches documented in the README (alternative clippers, bbnorm, bin refinement, CheckM/CheckM2, GUNC, CAT, viral identification, MetaEuk, long-read modes); not exercised by this default-path live run
 
 Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/7fc3fd06afd320bd37d27f32fd66f070df2bd970/README.md#test).
 

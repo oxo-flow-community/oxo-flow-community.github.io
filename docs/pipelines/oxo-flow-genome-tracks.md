@@ -288,11 +288,10 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live evidence covers the shipped-fixture default path and the original single-stage single-cell chain (split_sc_bam -> merge_sc_bams -> coverage_sc) live-run on 2026-08-23. The race-fix two-stage split now in the workflow (split_sc_bam_sinto -> split_sc_bam) is validate/lint/dry-run/debug verified on oxo-flow 0.35.1 (2026-12-16) but has not been live-run yet. plot_tracks, igv_report and env_export are gated off by default and not live-covered.
+Published live bench evidence (2026-12-24, oxo-flow 0.38.1, exit 0) covers the shipped-fixture default path including the two-stage single-cell split (split_sc_bam_sinto -> split_sc_bam -> merge_sc_bams -> coverage_sc): 21 tasks succeeded across 18 rules, plus the bulk coverage and annotation/UCSC hub path. plot_tracks, igv_report and env_export are gated off by default and not live-covered.
 
 **Not exercised by the live run**
 
-- current two-stage single-cell split (split_sc_bam_sinto -> split_sc_bam); pending a live run
 - plot_tracks (gated off by default; needs gene-named bigWigs)
 - igv_report (opt-in off by default) and env_export rules (opt-in off by default)
 

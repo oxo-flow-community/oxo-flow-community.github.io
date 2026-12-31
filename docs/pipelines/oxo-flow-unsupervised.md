@@ -387,7 +387,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live evidence covers the default-parameters path (61 ported rules) on the bundled sklearn digits fixture set. plot_dimred_features_{pca,umap} are when-gated on config.plot_dimred_features (default false, matching upstream's empty features_to_plot), so that branch is skipped by default.
+Published live bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the default-parameters path on the bundled sklearn digits fixture set: 59 tasks succeeded across 61 rules. plot_dimred_features_{pca,umap} are when-gated on config.plot_dimred_features (default false, matching upstream's empty features_to_plot), so that branch is skipped by default.
 
 **Not exercised by the live run**
 
