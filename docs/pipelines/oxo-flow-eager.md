@@ -1,6 +1,6 @@
 ---
 title: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping"
-description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping — a nextflow workflow in genomics, 85 rules, 21 tools; run notes and fleet evidence included."
+description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping — a nextflow workflow in genomics, 90 rules, 21 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-eager</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "Ancient DNA (aDNA): QC, mapping, damage estimation and genotyping 
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-eager" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">85</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">90</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 4 CPUs / 8 GB per rule (bwa_aln)">up to 4 CPUs / 8 GB per rule (bwa_aln)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -69,7 +69,7 @@ Needs reference genome and reads — see Requirements.
 
 **Engine.** oxo-flow >= 0.12.0 (default single-pair path; validated and CI-pinned on v0.38.0); the gated multi-lane mode run_lanemerge=true additionally requires oxo-flow >= 0.16.0 (input_groups support); on older engines the gate is inert and the default path is unchanged
 
-**Toolchain.** conda — single pinned environment from envs/eager.yaml (upstream nf-core/eager 2.5.3 environment.yml package pins; env name eager) for the default path; optional branches use tools in the same env (angsd, contamination, samtools, sexdeterrmine) plus bundled scripts/assets; upstream helpers (scripts/endorS.py, scripts/extract_map_reads.py using env-pinned pysam/xopen, scripts/print_x_contamination.py, scripts/parse_snp_cov.py, scripts/kraken_parse.py, scripts/merge_kraken_res.py) are bundled verbatim under their MIT licenses and invoked directly; no helper is resolved from external PATH; conda or mamba required; oxo-flow auto-creates the content-addressed env on first use
+**Toolchain.** conda — single pinned environment from envs/eager.yaml (upstream nf-core/eager 2.5.3 environment.yml package pins; env name eager) for the default path; optional branches use tools in the same env (angsd, contamination, samtools, sexdeterrmine) plus bundled scripts/assets; upstream helpers (scripts/endorS.py, scripts/extract_map_reads.py using env-pinned pysam/xopen, scripts/filter_bam_fragment_length.py using env-pinned pysam, scripts/print_x_contamination.py, scripts/parse_snp_cov.py, scripts/kraken_parse.py, scripts/merge_kraken_res.py) are bundled verbatim under their MIT licenses and invoked directly; no helper is resolved from external PATH; conda or mamba required; oxo-flow auto-creates the content-addressed env on first use
 
 **Requirements.**
 
@@ -84,6 +84,12 @@ Needs reference genome and reads — see Requirements.
 - conda or mamba for the pinned environment from envs/eager.yaml (created automatically on first use; not needed for validate/lint/dry-run); no Docker/Singularity required on the default path
 - disk: results/ holds reference indices, mapped BAMs and reports — size grows with the reference genome and number of samples
 - optional — MultiVCFAnalyzer cohort selection: multivcf_samples defaults to ["S1", "S2"] and must be overridden for a different selected cohort; multivcfanalyzer is gated on gatk_ploidy=2 like upstream
+- optional — AdapterRemoval adapter list: clip_adapters_list=<path> overrides clip_forward_adaptor/clip_reverse_adaptor via --adapter-list in trim branches (ignored with skip_trim=true); missing/empty path fails fast
+- optional — Qualimap SNP-capture on-target metrics: snpcapture_bed=<bed> passes -gff to Qualimap bamqc; missing/empty path fails fast
+- optional — BAM fragment-length filtering: bam_filter_minreadlength=N (>0) runs bundled scripts/filter_bam_fragment_length.py on the mapped-alignment stream for the discard/fastq bam_unmapped_type branches (0 = off)
+- optional — GATK dbSNP annotation: gatk_dbsnp=<vcf> adds --dbsnp to UnifiedGenotyper and HaplotypeCaller; gatk_ug_keep_realign_bam=true keeps results/genotyping/<sample>.realign.bam (+ .bam.bai) beside the UG VCF
+- optional — VCF2Genome naming: vcf2genome_outfile=<suffix> selects the gated vcf2genome_named_outfile twin producing <sample>_<suffix>.fasta{,_refmod,_uncertainty}.gz (safe filename component only); vcf2genome_header=<text> sets -draftname
+- optional — MultiVCFAnalyzer extra VCFs: additional_vcf_files=<path-or-glob> includes extra .vcf.gz/.vcf files alongside the UG sample VCFs; no match/collision fails fast
 
 ```bash
 # 1. install oxo-flow (release binary, recommended)
@@ -1096,6 +1102,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 **In scope**
 
 - adapter_removal
+- adapter_removal_fastp
 - bam_trim
 - bcftools_stats
 - bedtools_coverage
@@ -1117,6 +1124,8 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - fastp
 - fastqc
 - fastqc_after_clipping
+- fastqc_after_clipping_fastp
+- fastqc_after_clipping_postar
 - genotyping_angsd
 - genotyping_freebayes
 - genotyping_hc
@@ -1128,7 +1137,9 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - genotyping_pileupcaller
 - genotyping_pileupcaller_single
 - genotyping_ug
+- genotyping_ug_keep_realign
 - genotyping_ug_rg
+- genotyping_ug_rg_keep_realign
 - hostremoval_input_fastq
 - indexinputbam
 - input_reads_convert
@@ -1148,6 +1159,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - mapdamage_calculation
 - mapdamage_rescaling
 - mapping_reads_ar
+- mapping_reads_ar_fastp
 - mapping_reads_postar
 - mapping_reads_postar_noar
 - mapping_reads_prear
@@ -1163,6 +1175,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - pmdtools
 - pmdtools_masked
 - post_ar_fastq_trimming
+- post_ar_fastq_trimming_fastp
 - post_ar_fastq_trimming_noar
 - pre_ar_reads_fastp
 - pre_ar_reads_input
@@ -1180,6 +1193,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - sexdeterrmine_prep_trimmed
 - unzip_reference
 - vcf2genome
+- vcf2genome_named_outfile
 
 **Excluded**
 
@@ -1200,7 +1214,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - gated branches off in this run: lanemerge, fastp, alternative mappers (bwamem, bowtie2, circularmapper), BAM input, genotyping, sex/mtDNA/contamination, BAM filtering/trimming, damage rescaling, and metagenomic screening (Kraken2/MALT/MaltExtract); the README records offline stub tests for gated branches
 - upstream Docker-image execution (the port runs from a single conda environment; no container run is claimed)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-eager/blob/e4866837ef3c4c30e506aaaf61f92e7fc6162d41/README.md).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-eager/blob/68cceb3a257ca9d566063536bae35d866adabdf1/README.md).
 
 ## Fidelity
 

@@ -1,6 +1,6 @@
 ---
 title: WGS/WES germline and somatic variant calling
-description: WGS/WES germline and somatic variant calling — a nextflow workflow in genomics, 171 rules, 30 tools; run notes and fleet evidence included.
+description: WGS/WES germline and somatic variant calling — a nextflow workflow in genomics, 172 rules, 30 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-sarek</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: WGS/WES germline and somatic variant calling — a nextflow workflo
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-sarek" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">171</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">172</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 24 CPUs / 36 GB per rule (BWA-MEM)">up to 24 CPUs / 36 GB per rule (BWA-MEM)</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -692,7 +692,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the s
 - VEP annotation (vep_cache_ready=false; cache unstaged)
 - gated callers and CNV branches off by default (e.g. joint germline VQSR, ASCAT, Control-FREEC, CNVkit, MuSE, MSIsensor-pro, LoFreq, Varlociraptor, scatter_gatk)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-sarek/blob/b81ea084bde262489cb9e1a0cfc7175c1201e319/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-sarek/blob/95753fced318188ed44a71044bf102c1bfe32de7/README.md#test).
 
 ## Fidelity
 

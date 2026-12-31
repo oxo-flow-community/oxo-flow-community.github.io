@@ -717,7 +717,7 @@ Live evidence covers the default-path configuration on the bundled Corces demo d
 - RcisTarget rules (rankings/motif annotation empty by default)
 - data beyond the static ATAC/RNA demo groups and databases (requires module edits)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-enrichment/blob/e911955e374a3c6e29f604b7c350b0abf0221074/README.md).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-enrichment/blob/0a576dfa2c3be1cd8b5e525c3646d6a3c7bf4515/README.md).
 
 ## Fidelity
 

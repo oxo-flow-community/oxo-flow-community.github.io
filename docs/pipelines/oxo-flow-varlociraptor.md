@@ -531,7 +531,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - reference downloads and pangenome autoindex (gated off by the offline profile; index outputs pre-staged)
 - gated branch modules and opt-in modes (fusions, target_regions, umi_read, datatype=rna, consensus_activate, sample_swaps_activate, calling_atomize, non-default caller flags)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-varlociraptor/blob/3109de3c5d9fdd75fbf4ed97804a3a97906f9456/README.md#4-offline--pre-staged-references).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-varlociraptor/blob/a777f9befb5eb5efeabb1200b25c7e31fdcf0766/README.md#4-offline--pre-staged-references).
 
 ## Fidelity
 
