@@ -55,6 +55,20 @@ def apply_fleet_rating(registry_rating: str, derived: str,
     return registry_rating
 
 
+def _fleet_matches_head(fleet_entry: dict, head: str | None) -> bool:
+    """Return True only when the fleet snapshot was computed at the synced head.
+
+    Fleet entries record the repository head they were checked at. A snapshot
+    from a different head (for example the previous commit before a rule-count
+    change) is stale for the freshly synced metadata and must not override it;
+    entries without head provenance are treated the same way.
+    """
+    if not isinstance(head, str) or not head:
+        return False
+    fleet_head = (fleet_entry.get("head") or {}).get("sha")
+    return isinstance(fleet_head, str) and fleet_head == head
+
+
 def _metadata_offline(root: pathlib.Path, name: str) -> tuple[dict | None, str | None, str | None]:
     file = root / name / "metadata.json"
     if not file.is_file():
@@ -138,14 +152,18 @@ def sync_registry(registry: list[dict], metadata_root: pathlib.Path | None = Non
             merged = dict(entry)
         if name in fleet_entries:
             fleet_entry = fleet_entries[name]
-            surface_count = (fleet_entry.get("surface") or {}).get("rule_count")
-            if isinstance(surface_count, int) and surface_count > 0:
-                merged["rule_count"] = surface_count
-            merged["rating"] = apply_fleet_rating(
-                entry.get("rating", "community"),
-                (fleet_entry.get("rating") or {}).get("derived", ""),
-                approved.get(name), policy,
-            )
+            # Both fields are derived from the fleet snapshot's checked head:
+            # applying them when the snapshot lags the fresh metadata would
+            # clobber newer rule counts and ratings with stale values.
+            if _fleet_matches_head(fleet_entry, head):
+                surface_count = (fleet_entry.get("surface") or {}).get("rule_count")
+                if isinstance(surface_count, int) and surface_count > 0:
+                    merged["rule_count"] = surface_count
+                merged["rating"] = apply_fleet_rating(
+                    entry.get("rating", "community"),
+                    (fleet_entry.get("rating") or {}).get("derived", ""),
+                    approved.get(name), policy,
+                )
         if merged != entry:
             changes.append(f"{name}: registry fields updated")
         output.append(merged)
