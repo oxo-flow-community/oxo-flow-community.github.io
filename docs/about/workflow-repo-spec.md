@@ -120,7 +120,9 @@ The mechanism is GitHub's documented per-repository override; see
    tier also needs the attestation surface fields refreshed after re-review.
 2. `rule_count` must equal `oxo-flow graph`'s node count of the resolved entry
    file. The fleet records the verified count under `surface.rule_count`, and
-   the daily sync applies it to the registry; this is not a PR CI gate.
+   the daily sync applies it to the registry only when the fleet snapshot was
+   computed at the current default-branch head (a stale snapshot never
+   overrides fresh `metadata.json`); this is not a PR CI gate.
 3. Semantic overviews (`scripts/semantic_maps/oxo-flow-<name>.md`)
    name only **real rules of the current workflow** — this is machine-gated
    (any unknown name fails regeneration). When rules change, update both the
