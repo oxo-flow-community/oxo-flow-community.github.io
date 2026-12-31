@@ -593,7 +593,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-The offline bench profile gates off the taxonomy and QIIME2 layers; the live run exercises the default path through DADA2 denoising, the ASV table, the read-tracking summary and MultiQC. The historical live-verified run (default path, 25/25 rules) predates the 2026-11-18 re-port to upstream 3.1.0, so the badge rests at Verified until the bench re-confirms the current surface.
+Published live bench evidence (2026-12-24, oxo-flow 0.38.1, exit 0) covers the offline default path on the shipped fixtures: 23 tasks succeeded across 100 rules, spanning cutadapt, DADA2 filtering/denoising/merging/ASV statistics and MultiQC. Taxonomy and QIIME2 layers are gated off by the offline profile.
 
 **Profile overrides**
 
@@ -607,8 +607,9 @@ The offline bench profile gates off the taxonomy and QIIME2 layers; the live run
 - format_taxonomy (reference database reformatting)
 - dada2_taxonomy and dada2_taxonomy_its (assignTaxonomy + addSpecies, including chunked taxonomy)
 - all QIIME2 rules (qiime2_inasv, qiime2_intax, qiime2_barplot, ...)
+- other opt-in branches documented in the README (ITS, multi-run merge, PICRUSt2, SBDI export, R objects/report, alternative taxonomy chains, PPLACE, SIDLE) are not exercised by this live run
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-ampliseq/blob/4e900bb62d972bfab588faf1d4689d72f1ebda2d/README.md#live-test-scope-and-offline-profile).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-ampliseq/blob/4e900bb62d972bfab588faf1d4689d72f1ebda2d/README.md#verification-scope-and-offline-runs).
 
 ## Fidelity
 

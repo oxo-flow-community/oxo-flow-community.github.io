@@ -485,11 +485,11 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live verification (engine 0.14.1, conda envs) covered the S1/S2 mini-fixture default path and tier-1/tier-2 branches (run_seqfu + run_mash + run_fastani + run_roary; run_checkm and run_amrfinderplus with DB install). roary uses a header-only summary fallback on the tiny synthetic genomes; resource-gated branches were not live-run here, and the metabase/warehouse chain stays excluded from the workflow.
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default mini-fixture path with optional run_* gates off: 26 tasks succeeded across 126 rules, spanning Prokka annotation, antiSMASH and summary/overview, BGC counting, MIBiG table copy/lookup, CSV-to-Parquet and GTDB preparation, and downstream BGC preparation. A pre-staged local antiSMASH database is supplied through the operator profile (no antismash_db_setup task ran).
 
 **Not exercised by the live run**
 
-- resource-gated branches not live-run: gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo
+- optional run_* branches not enabled in this live run (e.g. seqfu, mash, fastani, roary, checkm, amrfinderplus, plus resource-gated branches gtdbtk, eggnog, gecco/cblaster/arts/bigscape, bigslice, automlst, deeptfactor, lsabgc, alleleome, ppanggolin, clinker/interproscan/mmseqs2/getphylo); README Verification notes record earlier optional-branch checks and offline stub tests, but they are not part of this live evidence
 - metabase/warehouse chain (excluded from the main workflow; separate upstream entrypoints, toolchain verified separately)
 
 Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-bgcflow/blob/9a9e8693d4d12934f8a0c7559acb6d8ea8877261/README.md).

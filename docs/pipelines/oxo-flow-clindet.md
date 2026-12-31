@@ -792,7 +792,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Published bench evidence (2026-12-15, oxo-flow 0.35.1, exit 0) covers the default WES paired + tumor-only tree only: 67 rules with skip_caveman=true and the shipped default vep_cache_ready=false. CaVEMan (CM_*), the VEP/vcf2maf/MAF/case-report tail, opt-in BQSR/CNV and the WGS/RNA trees are not exercised by that run; the WGS/RNA trees carry legacy evidence only.
+Published bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the default WES paired and tumor-only paths: 73 tasks succeeded across 207 rules with skip_caveman=true and the shipped default vep_cache_ready=false. CaVEMan (CM_*), the VEP/vcf2maf/MAF/case-report tail, opt-in BQSR/CNV and the WGS/RNA trees are not exercised by that run; the WGS/RNA trees carry legacy evidence only.
 
 **Profile overrides**
 
@@ -809,7 +809,7 @@ Published bench evidence (2026-12-15, oxo-flow 0.35.1, exit 0) covers the defaul
 - opt-in CNV (cnv_enabled=true)
 - WGS tree (run_type=wgs) and RNA tree (run_type=rna); legacy evidence only
 
-Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-clindet/blob/2ab4960d60558a1428ec6e22f771f6f1c896a625/README.md#live-verification).
+Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-clindet/blob/2ab4960d60558a1428ec6e22f771f6f1c896a625/README.md#verified-scope-and-limitations).
 
 ## Fidelity
 

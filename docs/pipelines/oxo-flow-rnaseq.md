@@ -683,7 +683,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-The live bench profile supplies a pre-built STAR index through the star_index config key (the workflow's [[references]] STAR builder only builds from the shipped fixture paths; real-data runs pre-build the index). The shipped default strandedness is unstranded, unlike upstream nf-core/rnaseq's automatic inference (auto): strand-specific libraries need strandedness=forward|reverse or a metadata_file strandedness column. The 2026-11-20/21 re-port to upstream 3.28.0 is validate/lint/dry-run green; historical live-verified runs (2026-08-27, engine 0.15.0) predate that re-port and the badge rests at Verified until the bench re-confirms.
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default paired-end STAR/Salmon path on the shipped fixtures: 88 tasks succeeded across 178 rules. The operator profile supplies a pre-built STAR index through star_index; the shipped default strandedness is unstranded, with per-sample values via the metadata_file strandedness column (upstream automatic 'auto' inference is not ported).
 
 **Profile overrides**
 
@@ -691,9 +691,8 @@ The live bench profile supplies a pre-built STAR index through the star_index co
 
 **Not exercised by the live run**
 
-- upstream auto strandedness inference without a metadata_file column (auto/empty falls back to config.strandedness)
-- gated branches off by default: UMI, pseudo-alignment (salmon/kallisto), RSEM/HISAT2/bowtie2_salmon, rRNA-removal variants, contaminant screening
-- current 3.28.0 surface live re-verification (historical live runs predate the re-port)
+- upstream automatic strandedness inference (auto is not ported; auto/empty metadata values fall back to config.strandedness, default unstranded)
+- gated branches off by default: UMI, BBSplit, rRNA removal, alternate aligners and pseudo-alignment (RSEM/HISAT2/bowtie2, pseudo_aligner salmon/kallisto), contaminant screening
 
 Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-rnaseq/blob/9fbb39098ef0e19e6f31244385824da524d9e6cf/README.md#running-on-your-own-data).
 

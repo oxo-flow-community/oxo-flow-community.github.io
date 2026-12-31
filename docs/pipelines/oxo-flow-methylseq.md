@@ -793,20 +793,19 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live verification in the README records branch execution checks (oxo-flow 0.35.0, engine-managed conda envs, macOS arm64 development machine, bundled 2 kb fixture) rather than upstream-container byte comparisons: Phase 2 covered bwa-mem3, Bismark 5-Base/TAPS, targeted filters, rastair 2 and rastair 0.8; Phase 3 covered riker, methurator and methylsieve panels. Bismark is the only end-to-end single-end live-tested branch; the bwamem branch is exercised with the unconverted raw_emseq fixture; MultiQC can be skipped on ultra-small fixtures with skip_multiqc=true.
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default paired-end Bismark path on the shipped fixtures: 19 tasks succeeded, including Trim Galore, Bismark genome preparation/alignment/deduplication/extraction/report/summary, samtools sort/index and MultiQC. The run uses the shipped fixture inputs and default aligner/branch settings.
 
 **Profile overrides**
 
-- aligner=bwamem raw_dir=test/fixtures/raw_emseq
-- skip_multiqc=true (recommended on ultra-small fixtures)
-- rastair2 requires accept_rastair2_license=true
+- aligner=bismark, raw_dir=test/fixtures/raw (shipped fixture defaults; no operator reference overrides)
 
 **Not exercised by the live run**
 
+- non-default aligners, protocols and optional-QC branches (bwa-meth/MethylDackel, bwa-mem3, BWA-MEM/rastair, rastair 2, Bismark 5-Base/TAPS, targeted panels, UMI, methylation summary/spike-in, riker/methurator/methylsieve); the README branch-coverage verification records stub-executed branch tests, not live cluster runs
 - upstream mouse test_taps dataset and riker PDF/RNA/BigWig extras (excluded)
-- upstream-container byte-comparison runs (live checks are execution checks against the bundled fixture)
+- upstream-container byte-comparison runs (live/offline checks are execution checks against the bundled fixture)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-methylseq/blob/2240bedfc1b28889b09a723b5ca94e7ac486e25f/README.md#phase-2-live-verification).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-methylseq/blob/2240bedfc1b28889b09a723b5ca94e7ac486e25f/README.md#fidelity).
 
 ## Fidelity
 

@@ -515,12 +515,12 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live verification (2026-08-26/27, engine 0.15.0 + apptainer) covered five configurations end-to-end: aligner=cellranger, simpleaf, kallisto, star (10X) and star with protocol=dropseq on the bundled synthetic fixtures. cellrangerarc is validate/lint-clean but not live-run; cellranger_multi is validate/lint/dry-run/shell-level verified only (live run queued for the cellranger container wave).
+Published live bench evidence (2026-12-24, oxo-flow 0.38.1, exit 0) covers the default aligner=simpleaf, protocol=10XV2 path on the shipped synthetic fixtures: 24 tasks succeeded across 46 rules, including simpleaf indexing/quantification, CellBender, qcatch, anndataR conversion and MultiQC. The default path is conda-only; cellranger and cellrangerarc are proprietary and not exercised.
 
 **Not exercised by the live run**
 
-- aligner=cellrangerarc (validate/lint only)
-- cellranger_multi mode (validate/lint/dry-run/shell-level only; live run queued)
+- aligner=cellranger and aligner=cellrangerarc (proprietary 10x Genomics binaries; fail fast without a licensed binary and are not verified on a conda-only host)
+- non-default conda aligner branches (kallisto, STAR) and Cell Ranger multi mode (README records offline branch/stub tests, not this live run)
 
 Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-scrnaseq/blob/9833558f55c22afc1b1ac3225334f836eec02fa1/README.md#fidelity).
 

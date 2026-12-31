@@ -511,15 +511,14 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-The README Live verification section records focused live runs on gated branches and QC gates (external-gVCF cohort, bcftools caller, interval scatter, v2.3.1 qc_plink --grm-maf floor, temp-sweep gate). The default plan runs the same 12 rules the port has always run: mark_duplicates and joint_genotyping default off (upstream defaults true), and the remaining optional branches are gated off. Historical full live-verified bench runs predate the 2026-12-14 v2.3.1 refresh, so the badge rests at Verified.
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default shipped-fixture path: 31 tasks succeeded across 110 rules, including fastp, BWA-MEM alignment, library BAM merging, reference preparation/indexing, GATK HaplotypeCaller, BAM stats parsing and combined QC metrics. mark_duplicates and joint_genotyping_enabled default off (upstream defaults true); the README's Verification notes point to separate historical gated-branch records (external gVCF cohort, bcftools caller, interval scatter, QC --grm-maf, temp sweep), not this default-path live run.
 
 **Not exercised by the live run**
 
 - default-off branches: mark_duplicates, joint_genotyping_enabled, generate_filtered_vcf, callable_sites_enabled, modules_postprocess_enabled, modules_qc_enabled, intervals_enabled
 - DeepVariant branch (variant_tool=deepvariant; needs a docker backend)
-- current v2.3.1 surface full live re-verification (historical live bench runs predate the refresh)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-snparcher/blob/c76a115fba2f8aeb75f3366d51480e899c14f491/README.md#live-verification).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-snparcher/blob/c76a115fba2f8aeb75f3366d51480e899c14f491/README.md#verification-notes).
 
 ## Fidelity
 

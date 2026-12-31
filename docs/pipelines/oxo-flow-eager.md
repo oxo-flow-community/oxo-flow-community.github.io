@@ -1192,13 +1192,13 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live verification (engine 0.14.1, eager 2.5.3 Docker image) passed all 14 branch smoke steps on the mini fixture, in addition to a default-path regression; separate live runs verified the metagenomic kraken branch and the MALT/MaltExtract chain. The port runs one library per sample and is paired-end only; lanemerge and other gated modes are not part of the default live run.
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default paired-end bwaaln path on the shipped fixtures: 30 tasks succeeded, including FastQC, adapter removal, BWA alignment, MarkDuplicates, preseq, DamageProfiler, Qualimap, endorSpy, samtools flagstat, index preparation and MultiQC. The port runs one library per sample and is paired-end only.
 
 **Not exercised by the live run**
 
 - single-end input (unsupported; paired-end only) and multi-library samples (one library per sample)
-- full container run of run_lanemerge=true (merged-content E2E passed locally; full container run queued)
-- metagenomic chain as a single full-config run (kraken and MALT/MaltExtract live-verified separately with synthetic DB recipes)
+- gated branches off in this run: lanemerge, fastp, alternative mappers (bwamem, bowtie2, circularmapper), BAM input, genotyping, sex/mtDNA/contamination, BAM filtering/trimming, damage rescaling, and metagenomic screening (Kraken2/MALT/MaltExtract); the README records offline stub tests for gated branches
+- upstream Docker-image execution (the port runs from a single conda environment; no container run is claimed)
 
 Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-eager/blob/e4866837ef3c4c30e506aaaf61f92e7fc6162d41/README.md).
 

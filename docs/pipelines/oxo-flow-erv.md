@@ -327,13 +327,12 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-A full default-config paired-end live run on 2026-12-15 (engine 0.35.1, bench-slurm cluster profile) succeeded: 37 rules resolved, 29 Slurm jobs, exit 0; both fixture cohorts passed all four quantification tools (ERVmap, Telescope, TEtranscripts, SQuIRE with squire_patch=on), featureCounts and aggregation. The run predates the squire_read_length=100 fixture read-length change, so the bench will re-test the new surface once merged.
+Published live bench evidence (2026-12-24, oxo-flow 0.38.1, exit 0) covers the full default paired-end configuration on the shipped fixtures: 29 tasks succeeded across 22 rules; both fixture cohorts passed ERVmap, Telescope, TEtranscripts and SQuIRE (squire_patch=on), featureCounts and aggregation.
 
 **Not exercised by the live run**
 
 - single-end branch (layout=se; validate/lint/dry-run verified, not live-run)
 - hg38-scale resources (synthetic fixture only; QC flags are LOW_COUNTS)
-- current surface re-verification after the fixture read-length change (the 2026-12-15 run predates it)
 
 Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-erv/blob/4815004180c565269584fa1f91ac9bfe330f4c4f/README.md#verification).
 

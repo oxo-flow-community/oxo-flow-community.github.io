@@ -34,7 +34,7 @@ description: "Fetching public sequencing data: FastQ download, metadata and samp
 </div>
 </div>
 
-<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#fidelity">Fidelity</a></nav>
+<nav class="ox-tabs" aria-label="Page sections"><a href="#semantic-overview">Introduction</a><a href="#run-it">Run it</a><a href="#installation">Installation</a><a href="#parameters">Parameters</a><a href="#workflow-graph">Workflow graph</a><a href="#scope">Scope</a><a href="#live-test-profile">Live profile</a><a href="#fidelity">Fidelity</a></nav>
 
 <details class="ox-flow-view" open id="semantic-overview">
 <summary>Semantic overview — plain-language walkthrough <span class="ox-badge ox-badge--sem">text</span></summary>
@@ -252,6 +252,18 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - adaptivecard/slackreport webhook assets + hook_url/imNotification: removed by upstream in 1.13.0, so there is nothing to port (see the README fidelity table)
 - softwareVersionsToYAML + pipeline_info/nf_core_fetchngs_software_versions.yml: nf-core plugin/topic boilerplate; covered by the engine-native `oxo-flow report --versions-yml` export, not by a runtime rule (see README)
 - deprecated --skip_fastq_download alias: upstream 2.0.0 keeps the old name only as a hidden deprecated parameter that accepts false. The port does not declare it; use --skip_download.
+
+## Live-test profile
+
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default configuration (download_method=ftp, skip_download=false, no sample_names) on the shipped fixture accessions (three SRA runs plus PRIDE PXD000001): 28 tasks succeeded across 22 rules, including ENA metadata lookups, FTP downloads, per-run sra-tools prefetch/fasterq-dump fallbacks, PRIDE metadata/download, and samplesheet/mapping outputs.
+
+**Not exercised by the live run**
+
+- non-default download methods and branches: download_method=aspera, fastq-dl and explicitly selected sratools; dbgap_key certificate path
+- skip_download=true and sample_names/GEO lookup branches
+- download_method=aws (excluded upstream branch, not ported)
+
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-fetchngs/blob/a6f30c0f9e39606defa40e95612bc504305f8b19/README.md#fidelity).
 
 ## Fidelity
 

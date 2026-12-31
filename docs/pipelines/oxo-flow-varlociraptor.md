@@ -517,7 +517,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-The published live bench run (2026-12-15, oxo-flow 0.35.1, exit 0) covered the default path with offline-staged references supplied through operator profile overrides: 80/80 scheduled rules (88 default-path rules minus the reference-download and pangenome-autoindex rules gated off by the profile). No gated branch module or non-default caller mode was active, so no live-parity claim is made for those branches.
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default germline path with offline-staged references supplied through operator profile overrides: 81 tasks succeeded across 215 rules, including mapping, Delly/FreeBayes candidate calling, Varlociraptor preprocessing/calling, filtering and datavzrd reporting. No gated branch module or non-default caller mode was active, so no live-parity claim is made for those branches.
 
 **Profile overrides**
 
@@ -531,7 +531,7 @@ The published live bench run (2026-12-15, oxo-flow 0.35.1, exit 0) covered the d
 - reference downloads and pangenome autoindex (gated off by the offline profile; index outputs pre-staged)
 - gated branch modules and opt-in modes (fusions, target_regions, umi_read, datatype=rna, consensus_activate, sample_swaps_activate, calling_atomize, non-default caller flags)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-varlociraptor/blob/3109de3c5d9fdd75fbf4ed97804a3a97906f9456/README.md#offline--air-gapped-deployment-bench-profile).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-varlociraptor/blob/3109de3c5d9fdd75fbf4ed97804a3a97906f9456/README.md#4-offline--pre-staged-references).
 
 ## Fidelity
 

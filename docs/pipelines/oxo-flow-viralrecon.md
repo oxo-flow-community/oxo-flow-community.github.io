@@ -648,17 +648,18 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 ## Live-test profile
 
-Live evidence covers the default amplicon path on the shipped fixtures. Because the bench node is offline, the operator profile stages a local Nextclade dataset (nextclade_dataset) instead of the default network download, and the bundled Pangolin database plus Freyja fixture barcodes/lineages are used as fixture references. The 49 when-gated branch rules are dry-run-verified per branch and are not part of the default live evidence.
+Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the default amplicon path on the shipped fixtures: 66 tasks succeeded across 104 rules, including fastp/FastQC, Kraken2, Bowtie2, iVar trimming and variant calling, Freyja, SPAdes assembly with Bandage/BLAST/QUAST/ABACAS, variant long-table, snpEff database preparation and MultiQC. The operator profile stages a local Nextclade dataset; shipped fixture Freyja barcode/lineage references are used. Variant-dependent consensus, Pangolin, Nextclade and snpEff annotation rules did not execute on the tiny fixtures.
 
 **Profile overrides**
 
-- --arg nextclade_dataset=… (staged local dataset directory)
-- pango_database=test/fixtures/refs/pangolin_db (shipped fixture database)
+- --arg nextclade_dataset=… (staged local dataset directory; copied by get_nextclade_dataset)
+- pango_database=test/fixtures/refs/pangolin_db (shipped fixture database; not exercised by this run)
 - freyja_barcodes / freyja_lineages = shipped fixture CSVs/JSON
 
 **Not exercised by the live run**
 
-- default Nextclade dataset download (get_nextclade_dataset with empty nextclade_dataset)
+- default Nextclade dataset download (get_nextclade_dataset with empty nextclade_dataset; the operator profile stages a local dataset)
+- consensus calling, Pangolin and Nextclade lineage calling, and snpEff annotation (no consensus/variant-dependent tasks ran on the tiny fixtures; quast_consensus and nextclade_clade_mqc ran zero-input paths; build_snpeff_db ran)
 - gated branches: bcftools caller, ivar consensus, metagenomic (wgs) protocol, alternative assemblers, MarkDuplicates, plasmidID, kraken2/freyja/pangolin DB downloads, additional annotation, gz-reference gunzip steps, nanopore ARTIC chain
 
 Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/84ab03845de23aea9a6acc438e0a8c35d1d9f7a4/README.md#3-requirements).
