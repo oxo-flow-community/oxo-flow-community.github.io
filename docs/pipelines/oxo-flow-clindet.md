@@ -809,7 +809,7 @@ Published bench evidence (2026-12-15, oxo-flow 0.35.1, exit 0) covers the defaul
 - opt-in CNV (cnv_enabled=true)
 - WGS tree (run_type=wgs) and RNA tree (run_type=rna); legacy evidence only
 
-Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-clindet/blob/55d0dc2a75b67e0e4cf892feb108158553db9c22/README.md#live-verification).
+Source: [workflow repository README](https://github.com/WangLabCSU/oxo-flow-clindet/blob/2ab4960d60558a1428ec6e22f771f6f1c896a625/README.md#live-verification).
 
 ## Fidelity
 
