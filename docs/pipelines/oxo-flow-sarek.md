@@ -76,8 +76,8 @@ Point the `[config]` fasta / bwa_index / dbsnp / known_indels paths at your GRCh
 - paired-end FASTQ reads at raw/{sample}_R1.fastq.gz / raw/{sample}_R2.fastq.gz; sample cohort from [[sample_groups]] (fixture test/test2) or --samples @samples.tsv
 - GRCh38 reference bundle: genome FASTA + .fai + .dict, BWA index directory (or bwa_mem2_index_dir for aligner=bwa-mem2), dbSNP VCF + .tbi, known-indels VCFs + .tbi; defaults are clearly marked REPLACE_WITH_GRCh38_BUNDLE placeholders and must be overridden via [config] or --arg; prepare_reference=true can build index/dict/fai
 - VEP cache (GRCh38, homo_sapiens, cache version 112 matching envs/vep.yaml; upstream 3.12.0 pins ensembl-vep 116.3/cache 116, a documented deviation) at vep_dir_cache with vep_cache_ready=true; VEP rules stay skipped while vep_cache_ready=false
-- known_snps + .tbi (1000G omni2.5) are required by the default FilterVariantTranches resource set and joint VQSR; optional branches: contamination_resource + .tbi for Mutect2 contamination estimation; ngscheckmate_bed for NGSCheckMate; snpEff data dir for annotate_snpeff; ASCAT G1000 allele/loci, MSIsensor2 models tarball, MSIsensor-pro scan list as documented
-- somatic callers use config/somatic_pairs.tsv (pair_id, experiment=tumor, control=normal; empty control = tumor-only) and force_call_alleles for Mutect2 forced alleles; Varlociraptor tumor-only leg requires mutect2 + empty-control rows
+- known_snps + .tbi (1000G omni2.5) are required by the default FilterVariantTranches resource set and joint VQSR; optional branches: contamination_resource + .tbi for Mutect2 contamination estimation; ngscheckmate_bed for NGSCheckMate; snpEff data dir for annotate_snpeff; ASCAT G1000 allele/loci plus optional ascat_loci_gc/ascat_loci_rt corrections (rt requires gc), MSIsensor2 models tarball, MSIsensor-pro scan list as documented
+- somatic callers use config/somatic_pairs.tsv (pair_id, experiment=tumor, control=normal; empty control = tumor-only) and force_call_alleles for Mutect2 forced alleles; Varlociraptor tumor-only leg requires mutect2 + empty-control rows and takes varlociraptor_contamination (0..1; sex from config.sex XX=female/XY=male, other values fail closed)
 - filtervarianttranches: empty vqsr_* resource lists keep Broad dbSNP + known-indels + known_snps defaults; synthetic fixture runs use test/fixtures/filtervarianttranches_fixture_resources.vcf.gz (+ .tbi)
 - compute: up to 24 CPUs / 72 GB per rule (BWA-MEM/BWA-MEM2 24 threads/30G; MuSE call/sump, LoFreq, MSIsensor-pro and MSIsensor2 12 threads/72G; VEP/snpEff 6 threads/36G)
 - input size: split_parts=true (default) discovers and aligns every fastp part (no input cap; requires mapped_bam='sorted'); split_parts=false aligns only part 0001 (~50M-pair single-part cap) and requires mapped_bam='0001'
@@ -606,6 +606,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - muse_call
 - muse_sump
 - ngscheckmate_ncm
+- prepare_intervals
 - samtools_bam2fq_consensus
 - samtools_bam2fq_umi
 - samtools_faidx
@@ -673,7 +674,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - Sentieon / Parabricks / DRAGMAP — commercial accelerators (licensed binaries), out of scope
 - Annotation beyond VEP: SnpSift annmem databases and upstream merge / bcftools annotate (bcfann) options; the port annotates every caller VCF with VEP or snpEff
 - Non-default I/O and prep paths not ported: gatk4spark Spark BQSR/ApplyBQSR/MarkDuplicates, bbsplit/bbmap contaminant split, SPRING compressed FASTQ input, and untar-based reference download in prepare_genome
-- Partial branch exclusions: CNVkit generate_pon/reference cnn and SNV-VCF B-allele feed; LoFreq interval scatter/MergeVcfs; Control-FREEC FREEC2CIRCOS/MAKEGRAPH2; Varlociraptor somatic tumor/normal pair leg and yte templating
+- Partial branch exclusions: CNVkit generate_pon/reference cnn and SNV-VCF B-allele feed; LoFreq interval scatter/MergeVcfs; Control-FREEC FREEC2CIRCOS/MAKEGRAPH2; Varlociraptor somatic tumor/normal pair leg (only the germline and tumor-only legs exist; assets/varlociraptor_somatic.yaml ships for upstream parity but is unused, and the joint somatic call is uncovered); yte CLI (upstream scenario templates ship verbatim and are rendered in the rule shell)
 
 ## Live-test profile
 
@@ -692,7 +693,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the s
 - VEP annotation (vep_cache_ready=false; cache unstaged)
 - gated callers and CNV branches off by default (e.g. joint germline VQSR, ASCAT, Control-FREEC, CNVkit, MuSE, MSIsensor-pro, LoFreq, Varlociraptor, scatter_gatk)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-sarek/blob/95753fced318188ed44a71044bf102c1bfe32de7/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-sarek/blob/36fae3fc88788209bcd4d332fda54fa335c6d525/README.md#test).
 
 ## Fidelity
 

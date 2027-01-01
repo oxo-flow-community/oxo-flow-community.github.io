@@ -1,6 +1,6 @@
 ---
 title: Viral assembly and intrahost variant calling for Illumina and Oxford Nanopore amplicon data
-description: Viral assembly and intrahost variant calling for Illumina and Oxford Nanopore amplicon data — a nextflow workflow in genomics, 104 rules, 33 tools; run notes and fleet evidence included.
+description: Viral assembly and intrahost variant calling for Illumina and Oxford Nanopore amplicon data — a nextflow workflow in genomics, 115 rules, 33 tools; run notes and fleet evidence included.
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-viralrecon</span></div>
 <div class="ox-detail-cols">
@@ -8,7 +8,7 @@ description: Viral assembly and intrahost variant calling for Illumina and Oxfor
 <h1>Viral assembly and intrahost variant calling for Illumina and Oxford Nanopore amplicon data</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-viralrecon">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">viral</span><span class="ox-tag">sars-cov-2</span><span class="ox-tag">amplicon</span><span class="ox-tag">metagenomic</span><span class="ox-tag">variant-calling</span><span class="ox-tag">assembly</span><span class="ox-tag ox-more-item">nf-core</span><span class="ox-tag ox-more-item">illumina</span><span class="ox-tag ox-more-item">nanopore</span><span class="ox-tag ox-more-item">ont</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+4</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-viralrecon" data-fleet-mode="full"></div>
-<p class="ox-desc">Turns paired-end Illumina amplicon reads or Oxford Nanopore barcode reads into a complete viral genomics report: FastQC/fastp trimming, Kraken2 host removal, Bowtie2 alignment, iVar primer trimming, iVar or bcftools variant calling with snpEff/SnpSift annotation, bcftools/ivar consensus, Pangolin/Nextclade lineage calling, Freyja deconvolution, de novo assembly (SPAdes/Unicycler/minia with QC), and MultiQC. The Illumina amplicon + iVar path is the default; the bcftools caller, iVar consensus, metagenomic protocol, alternative assemblers, MarkDuplicates, plasmidID, extra annotation, opt-in database updates and the nanopore ARTIC chain (pre-basecalled reads) are config-gated branches off by default. Same tool versions and equivalent analysis steps, invoked through oxo-flow.</p>
+<p class="ox-desc">Turns paired-end Illumina amplicon reads or Oxford Nanopore barcode reads into a complete viral genomics report: FastQC/fastp trimming, Kraken2 host removal, Bowtie2 alignment, iVar primer trimming, iVar or bcftools variant calling with snpEff/SnpSift annotation, bcftools/ivar consensus, Pangolin/Nextclade lineage calling, Freyja deconvolution, de novo assembly (SPAdes/Unicycler/minia with QC), and MultiQC. The Illumina amplicon + iVar path is the default; the bcftools caller, iVar consensus, metagenomic protocol, alternative assemblers, MarkDuplicates, plasmidID, extra annotation, opt-in database updates and the nanopore ARTIC chain (pre-basecalled reads) are config-gated branches off by default. Default-path commands and analysis steps follow upstream 3.0.0, invoked through oxo-flow; environment pin, resource, output/path and unported-parameter deviations are documented in README &quot;Fidelity and deviations&quot;.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-viralrecon" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-viralrecon --samples first:1</code></div>
 </div>
@@ -16,7 +16,7 @@ description: Viral assembly and intrahost variant calling for Illumina and Oxfor
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-viralrecon" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">104</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">115</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule">up to 12 CPUs / 72 GB per rule</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -70,18 +70,18 @@ Needs a reference genome bundle — see Requirements; `--samples first:1` runs a
 
 **Engine.** oxo-flow >= 0.21.2 (per-sample runtime when gates require reads_count/regex_extract; validated and CI-pinned on v0.36.1)
 
-**Toolchain.** conda envs — pinned versions (envs/*.yaml, conda-forge + bioconda channels; exact channel-qualified pins; no containers); conda or mamba required; oxo-flow auto-creates content-addressed envs on first use
+**Toolchain.** conda envs — channel-qualified pinned versions (envs/*.yaml, conda-forge + bioconda channels; no containers) based on upstream 3.0.0 module pins with documented runtime deviations and merged closures in README "Fidelity and deviations"; conda or mamba required; oxo-flow auto-creates content-addressed envs on first use
 
 **Requirements.**
 
-- reference genome FASTA and annotation GFF (config.fasta / config.gff) — uncompressed by default, or set fasta_ends_gz / gff_ends_gz
-- primer scheme BED for the amplicon protocol (config.primer_bed; primer_bed_ends_gz for gzip input)
-- Kraken2 host-removal database as a tar.gz (config.kraken2_db); the fixture default is a stub
-- Pangolin data directory (config.pango_database) and Freyja barcodes/lineages files (config.freyja_barcodes / config.freyja_lineages; fixture defaults are placeholders)
+- reference genome FASTA and annotation GFF/GTF (config.fasta / config.gff, default fixtures under reference/fixtures/) — configured sources are validated and staged to reference/genome.fa and reference/genome.gff by stage_fasta/stage_gff; set fasta_ends_gz / gff_ends_gz to gunzip configured .gz sources instead
+- primer scheme BED for the amplicon protocol (config.primer_bed, default fixture under reference/fixtures/; staged by stage_primer_bed; primer_bed_ends_gz for gzip input)
+- Kraken2 host-removal database as a tar.gz or an extracted plain directory (config.kraken2_db); the fixture default is a stub
+- Pangolin data directory (config.pango_database) and Freyja barcodes/lineages files (config.freyja_barcodes / config.freyja_lineages; fixture defaults are minimal real-schema tables for tests, not full databases)
 - Nextclade dataset: downloaded automatically by default; set config.nextclade_dataset to a local dataset directory (copied into reference/nextclade_db) for offline/air-gapped runs
 - paired-end Illumina FASTQs at <raw_dir>/<sample>_R1.fastq.gz and _R2.fastq.gz (config.raw_dir), or nanopore reads as <fastq_dir>/<barcode>/reads.fastq.gz (config.fastq_dir) with a sample->barcode TSV in metadata_file; ONT reads must be basecalled externally (guppy_basecaller is a commercial ONT GPU tool)
 - compute: up to 12 CPUs / 72 GB per rule (resource pool queues rather than oversubscribes)
-- disk: outputs grow with input size; 98 of 104 rules write workflow-relative directories under the engine workdir (fastp/, kraken2/, variants/, assembly/, reference/, ...), freyja_update writes under freyja_db_name, and only the 5 FastQC/MultiQC rules (fastqc_raw, fastqc_trim, fastqc_primers, multiqc, multiqc_nanopore) honor out_dir (default results/)
+- disk: outputs grow with input size; 109 of 115 rules write workflow-relative directories under the engine workdir (fastp/, kraken2/, variants/, assembly/, reference/, ...), freyja_update writes under freyja_db_name, and only the 5 FastQC/MultiQC rules (fastqc_raw, fastqc_trim, fastqc_primers, multiqc, multiqc_nanopore) honor out_dir (default results/)
 - conda or mamba to build the pinned per-rule environments (auto-created on first use; not needed for validate/lint/dry-run)
 
 ```bash
@@ -536,110 +536,121 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **In scope**
 
+- abacas
+- abacas_minia
+- abacas_unicycler
+- additional_annotation
+- align_bowtie2
+- align_bowtie2_hostfiltered
+- artic_guppyplex
+- artic_minion
+- assemble_minia
+- assemble_spades
+- assemble_unicycler
+- assembly_fastq
+- assembly_kraken2_reads
+- bam_sort_index
+- bam_sort_index_trimmed
+- bandage
+- bandage_unicycler
+- barcode_qc_manifest
+- barcode_read_count
+- bcftools_stats_nanopore
+- blast_assembly
+- blast_assembly_minia
+- blast_assembly_unicycler
+- build_bowtie2_index
+- build_snpeff_db
+- build_snpeff_db_additional
+- call_variants_bcftools
+- call_variants_bcftools_wgs
+- call_variants_ivar
+- cat_fastq
+- collapse_primers
+- consensus_call
+- consensus_call_wgs
+- consensus_filter
+- consensus_filter_bcftools
+- consensus_ivar
+- consensus_ivar_wgs
+- cutadapt
+- fastp
+- fastp_passthrough
+- fastqc_primers
+- fastqc_raw
+- fastqc_trim
+- filter_bam_samtools_nanopore
+- freyja_boot
+- freyja_boot_updated
+- freyja_demix
+- freyja_demix_updated
+- freyja_update
+- freyja_variants
+- freyja_variants_nanopore
+- freyja_variants_wgs
+- get_nextclade_dataset
+- get_primer_fasta
 - gunzip_fasta
 - gunzip_gff
 - gunzip_primer_bed
-- prepare_genome
-- untar_kraken2_db
-- kraken2_build
-- collapse_primers
-- get_primer_fasta
-- build_bowtie2_index
-- get_nextclade_dataset
-- make_blast_db
-- build_snpeff_db
-- cat_fastq
-- fastqc_raw
-- fastp
-- fastp_passthrough
-- fastqc_trim
-- kraken2
-- align_bowtie2
-- align_bowtie2_hostfiltered
-- bam_sort_index
+- guppyplex_qc
+- ivar_to_vcf
 - ivar_trim
-- bam_sort_index_trimmed
+- kraken2
+- kraken2_build
+- kraken2_nanopore
+- make_blast_db
 - markduplicates
 - markduplicates_wgs
-- picard_metrics
-- picard_metrics_wgs
-- mosdepth_genome
-- mosdepth_genome_wgs
-- plot_mosdepth_genome
 - mosdepth_amplicon
-- plot_mosdepth_amplicon
-- freyja_variants
-- freyja_variants_wgs
-- freyja_demix
-- freyja_boot
-- freyja_update
-- freyja_demix_updated
-- freyja_boot_updated
-- call_variants_ivar
-- ivar_to_vcf
-- sort_vcf
-- call_variants_bcftools
-- call_variants_bcftools_wgs
-- norm_vcf_bcftools
-- snpeff_ann
-- snpsift_extract
-- consensus_filter
-- consensus_filter_bcftools
-- consensus_call
-- consensus_call_wgs
-- consensus_ivar
-- consensus_ivar_wgs
-- quast_consensus
-- pangolin
-- pangolin_updatedata
-- pangolin_run_updated
-- nextclade
-- plot_base_density
-- nextclade_clade_mqc
-- variants_long_table
-- variants_long_table_bcftools
-- build_snpeff_db_additional
-- additional_annotation
-- assembly_fastq
-- assembly_kraken2_reads
-- prepare_primer_fasta
-- cutadapt
-- fastqc_primers
-- assemble_spades
-- bandage
-- blast_assembly
-- quast_assembly
-- abacas
-- assemble_unicycler
-- bandage_unicycler
-- blast_assembly_unicycler
-- quast_assembly_unicycler
-- abacas_unicycler
-- assemble_minia
-- blast_assembly_minia
-- quast_assembly_minia
-- abacas_minia
-- plasmidid
-- plasmidid_unicycler
-- plasmidid_minia
-- barcode_qc_manifest
-- pycoqc
-- artic_guppyplex
-- kraken2_nanopore
-- nanopore_variants_reads_raw
-- nanopore_variants_reads_kraken2
-- nanoplot
-- artic_minion
-- vcfuniq_nanopore
-- bcftools_stats_nanopore
-- filter_bam_samtools_nanopore
-- mosdepth_genome_nanopore
 - mosdepth_amplicon_nanopore
-- plot_mosdepth_genome_nanopore
-- plot_mosdepth_amplicon_nanopore
-- freyja_variants_nanopore
+- mosdepth_genome
+- mosdepth_genome_nanopore
+- mosdepth_genome_wgs
 - multiqc
 - multiqc_nanopore
+- nanoplot
+- nanopore_variants_reads_kraken2
+- nanopore_variants_reads_raw
+- nextclade
+- nextclade_clade_mqc
+- norm_vcf_bcftools
+- pangolin
+- pangolin_run_updated
+- pangolin_updatedata
+- picard_metrics
+- picard_metrics_wgs
+- plasmidid
+- plasmidid_minia
+- plasmidid_unicycler
+- plot_base_density
+- plot_mosdepth_amplicon
+- plot_mosdepth_amplicon_nanopore
+- plot_mosdepth_genome
+- plot_mosdepth_genome_nanopore
+- prepare_genome
+- prepare_primer_fasta
+- pycoqc
+- quast_assembly
+- quast_assembly_minia
+- quast_assembly_unicycler
+- quast_consensus
+- route_analysis_markdup
+- route_analysis_plain
+- route_pre_markdup_trimmed
+- route_pre_markdup_untrimmed
+- save_mpileup_bcftools
+- save_mpileup_ivar
+- snpeff_ann
+- snpsift_extract
+- sort_vcf
+- stage_fasta
+- stage_gff
+- stage_primer_bed
+- untar_kraken2_db
+- variants_long_table
+- variants_long_table_bcftools
+- vcfuniq_nanopore
 
 **Excluded**
 
@@ -661,7 +672,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - consensus calling, Pangolin and Nextclade lineage calling, and snpEff annotation (no consensus/variant-dependent tasks ran on the tiny fixtures; get_nextclade_dataset and build_snpeff_db ran, quast_consensus/nextclade_clade_mqc ran their zero-input paths, and pango_database remained the shipped fixture default)
 - gated branches: bcftools caller, ivar consensus, metagenomic (wgs) protocol, alternative assemblers, MarkDuplicates, plasmidID, kraken2/freyja/pangolin DB downloads, additional annotation, gz-reference gunzip steps, nanopore ARTIC chain
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/11ee5ee8ce28e2cd2a187fc5aa32debee01ffd14/README.md#3-requirements).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-viralrecon/blob/b89f1687150fd69702669edfd2118155ee5a76c5/README.md#3-requirements).
 
 ## Fidelity
 

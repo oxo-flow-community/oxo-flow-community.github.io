@@ -593,7 +593,10 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - ale_spades
 - ancient_consensus_megahit
 - ancient_consensus_spades
+- assembly_select_megahit
+- assembly_select_spades
 - bbnorm
+- bbnorm_single_sheet
 - bigmag_summary
 - bin_summary
 - bowtie2_align_megahit
@@ -652,18 +655,12 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - catpack_summarise_spades_metabat2
 - catpack_summarise_spades_metabinner
 - catpack_summarise_spades_semibin2
-- catpack_unbinned_megahit_comebin
-- catpack_unbinned_megahit_concoct
 - catpack_unbinned_megahit_maxbin2
 - catpack_unbinned_megahit_metabat2
 - catpack_unbinned_megahit_metabinner
-- catpack_unbinned_megahit_semibin2
-- catpack_unbinned_spades_comebin
-- catpack_unbinned_spades_concoct
 - catpack_unbinned_spades_maxbin2
 - catpack_unbinned_spades_metabat2
 - catpack_unbinned_spades_metabinner
-- catpack_unbinned_spades_semibin2
 - checkm2_megahit_comebin
 - checkm2_megahit_concoct
 - checkm2_megahit_maxbin2
@@ -700,6 +697,8 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - checkm_qa_spades_metabat2
 - checkm_qa_spades_metabinner
 - checkm_qa_spades_semibin2
+- chopper_lr
+- cohort_samples_guard
 - comebin_megahit
 - comebin_spades
 - concat_busco
@@ -707,6 +706,8 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - concat_checkm_tsv
 - concat_gunc_checkm_tsv
 - concat_gunc_tsv
+- concat_lane_mate1
+- concat_lane_mate2
 - concat_quast
 - concat_tiara_tsv
 - concoct_cutup_megahit
@@ -751,6 +752,8 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - dastool_rename_pre_spades_metabat2
 - dastool_rename_pre_spades_metabinner
 - dastool_rename_pre_spades_semibin2
+- depths_lr_flye
+- depths_lr_metamdbg
 - depths_megahit
 - depths_megahit_sheet
 - depths_spades
@@ -780,6 +783,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - fastqc_raw_sheet
 - fastqc_trimmed
 - fastqc_trimmed_sheet
+- filtlong_lr
 - flye_lr
 - genomad_db_preparation
 - genomad_megahit
@@ -826,6 +830,9 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - gunzip_spades
 - host_removal_align
 - host_removal_build
+- host_removal_lr
+- host_removal_lr_index
+- lane_sheet_contract_guard
 - mag_depths_megahit_comebin
 - mag_depths_megahit_concoct
 - mag_depths_megahit_maxbin2
@@ -844,7 +851,10 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - maxbin2_megahit
 - maxbin2_spades
 - megahit
+- megahit_bbnorm
+- megahit_interleaved_bbnorm_sheet
 - megahit_interleaved_sheet
+- megahit_single_bbnorm_sheet
 - megahit_single_sheet
 - metabat2_lr_flye
 - metabat2_lr_metamdbg
@@ -865,11 +875,18 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - minimap2_align_lr_flye
 - minimap2_align_lr_metamdbg
 - multiqc
+- nanolyse_lr
+- nanoplot_filtered_lr
+- nanoplot_raw_lr
+- nanoq_lr
 - phix_align
 - phix_align_sheet
 - phix_build
+- porechop_abi_lr
+- porechop_lr
 - prodigal_megahit
 - prodigal_spades
+- prokka_compliance_guard
 - prokka_megahit_comebin
 - prokka_megahit_concoct
 - prokka_megahit_maxbin2
@@ -887,6 +904,19 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - pydamage_bins_summary
 - pydamage_filter_megahit
 - pydamage_filter_spades
+- pypolca
+- pypolca_concoct_flye
+- pypolca_concoct_metamdbg
+- pypolca_depths_flye
+- pypolca_depths_metamdbg
+- pypolca_maxbin2_flye
+- pypolca_maxbin2_metamdbg
+- pypolca_metabat2_flye
+- pypolca_metabat2_metamdbg
+- pypolca_minimap2_flye
+- pypolca_minimap2_metamdbg
+- pypolca_quast_flye
+- pypolca_quast_metamdbg
 - quast_bins_megahit_comebin
 - quast_bins_megahit_concoct
 - quast_bins_megahit_maxbin2
@@ -916,6 +946,9 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - seqkit_spades_metabinner
 - seqkit_spades_semibin
 - spades
+- spades_bbnorm
+- spades_hybrid
+- spades_interleaved_bbnorm_sheet
 - spades_interleaved_sheet
 - split_fasta_maxbin2_megahit
 - split_fasta_maxbin2_spades
@@ -968,7 +1001,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - GTDB-Tk classification (run_gtdbtk=true; needs the ~100 GB GTDB R232 database)
 - optional non-default branches documented in the README (alternative clippers, bbnorm, bin refinement, CheckM/CheckM2, GUNC, CAT, viral identification, MetaEuk, long-read modes); not exercised by this default-path live run
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/f96853b095d26903e2349e9b452d38d5167d6530/README.md#test).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-mag/blob/62aaf8a1531e2727382b0c1ccb15fdb721616c94/README.md#test).
 
 ## Fidelity
 
