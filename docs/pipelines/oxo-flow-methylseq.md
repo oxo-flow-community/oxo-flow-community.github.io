@@ -1,6 +1,6 @@
 ---
 title: "Bisulfite methylation analysis: alignment, methylation calls and QC"
-description: "Bisulfite methylation analysis: alignment, methylation calls and QC — a nextflow workflow in genomics, 142 rules, 26 tools; run notes and fleet evidence included."
+description: "Bisulfite methylation analysis: alignment, methylation calls and QC — a nextflow workflow in genomics, 143 rules, 26 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-methylseq</span></div>
 <div class="ox-detail-cols">
@@ -8,7 +8,7 @@ description: "Bisulfite methylation analysis: alignment, methylation calls and Q
 <h1>Bisulfite methylation analysis: alignment, methylation calls and QC</h1>
 <div class="ox-page-badges"><span class="ox-badge ox-badge--pending" data-rating-badge="oxo-flow-methylseq">Fleet evidence …</span> <span class="ox-badge ox-badge--origin">Official port</span> <span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span><span class=ox-tag-sep></span><span class="ox-tag">bisulfite-seq</span><span class="ox-tag">wgbs</span><span class="ox-tag">dna-methylation</span><span class="ox-tag">bismark</span><span class="ox-tag">bwameth</span><span class="ox-tag">bwamem</span><span class="ox-tag ox-more-item">taps</span><span class="ox-tag ox-more-item">nf-core</span><span class="ox-tag ox-more-item">bwa-mem3</span><span class="ox-tag ox-more-item">rastair2</span><span class="ox-tag ox-more-item">illumina-5base</span><span class="ox-tag ox-more-item">umi</span><span class="ox-tag ox-more-item">fgumi</span><span class="ox-tag ox-more-item">methylsieve</span><span class="ox-tag ox-more-item">riker</span><span class="ox-tag ox-more-item">methurator</span><span class="ox-tag ox-more-item">targeted-sequencing</span><button type="button" class="ox-tag ox-more-toggle" aria-expanded="false" title="Show all tags">+11</button></div>
 <div class="ox-fleet-line" data-fleet-name="oxo-flow-methylseq" data-fleet-mode="full"></div>
-<p class="ox-desc">End-to-end bisulfite, EM-seq, Illumina 5-Base and TAPS methylation analysis for paired-end (default) and single-end cohorts: FastQC/Trim Galore trimming, five aligners (Bismark default, Bismark HISAT2, bwameth, BWA-MEM, bwa-mem3), duplicate marking, methylation calls (Bismark, MethylDackel, rastair 0.8/2 or Bismark 5-Base/TAPS), reports and MultiQC 1.35. Coverage follows nf-core/methylseq 5.0.0, including targeted sequencing (single BED or multi-panel manifest), QualiMap, preseq, riker, methurator, methylsieve, the general methylation summary with spike-in controls, UMI-aware duplicate marking (fgumi or deduplicate_bismark --barcode) and unmapped FASTQ publication. Exclusions are the upstream mouse test_taps dataset (a deterministic synthetic TAPS fixture is shipped instead), riker PDF/RNA/BigWig extras and the upstream methurator error-ignore policy (the port fails loudly). Same tool versions and equivalent analysis steps, invoked through oxo-flow.</p>
+<p class="ox-desc">End-to-end bisulfite, EM-seq, Illumina 5-Base and TAPS methylation analysis for paired-end (default) and single-end cohorts: FastQC/Trim Galore trimming, five aligners (Bismark default, Bismark HISAT2, bwameth, BWA-MEM, bwa-mem3), duplicate marking, methylation calls (Bismark, MethylDackel, rastair 0.8/2 or Bismark 5-Base/TAPS), reports and MultiQC 1.35. Coverage follows nf-core/methylseq 5.0.0, including targeted sequencing (single BED or multi-panel manifest), QualiMap, preseq, riker, methurator, methylsieve, the general methylation summary with spike-in controls, UMI-aware duplicate marking (fgumi or deduplicate_bismark --barcode) and unmapped FASTQ publication. Exclusions are the upstream mouse test_taps dataset (a deterministic synthetic TAPS fixture is shipped instead), riker PDF/RNA/BigWig extras and the upstream methurator error-ignore policy (the port fails loudly). Per-sample endedness comes from metadata/samples.tsv (active by default, schema-validated SE/PE) and endedness_guard fails closed on missing/invalid rows or endedness that disagrees with the reads. Same tool versions and equivalent analysis steps, invoked through oxo-flow.</p>
 <button type="button" class="ox-desc-toggle" aria-expanded="false" hidden>Read full description</button>
 <div class="ox-hero-cta"><a class="ox-btn ox-btn--run" href="#run-it">▶ Run it</a><a class="ox-btn" href="https://github.com/oxo-flow-community/oxo-flow-methylseq" rel="noopener">GitHub ↗</a><code class="ox-hero-cmd">$ oxo-flow run gh:oxo-flow-community/oxo-flow-methylseq</code></div>
 </div>
@@ -16,7 +16,7 @@ description: "Bisulfite methylation analysis: alignment, methylation calls and Q
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-methylseq" data-rating-style="text">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">142</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">143</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule (genome preparation, index builds, trimgalore, aligners, deduplicate, extractor)">up to 12 CPUs / 72 GB per rule (genome preparation, index bui…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -69,12 +69,12 @@ Needs reference genome and reads — see Requirements.
 
 **Engine.** oxo-flow >= 0.35.0 (metadata binding, input_groups, expand_inputs and rule extends); validated and CI-pinned on v0.36.1. Single-end mode additionally relies on the metadata binding (available at the floor). Supported on local CLI and Slurm; see README for the Web symlink boundary.
 
-**Toolchain.** pinned conda environments for all 142 rules from exact linux-64 closure lockfiles (envs/*.lock.yml; direct pins in envs/upstream/*.yaml): bismark 3.6.0, trim-galore 2.7.0, fastqc 0.12.1, samtools/htslib 1.25 (BWA-MEM env 1.22.1), picard 3.5.0/3.4.0, multiqc 1.35, bwameth 0.2.10, bwa 0.7.19, bwa-mem3 0.18.0, dupblaster 0.3.1, fg-mako 0.1.8, methyldackel 0.6.1, rastair 0.8.2, rastair 2.2.0 (htslib 1.24), bcftools 1.25, qualimap 2.3, preseq 3.2.0, bedtools 2.31.1, gawk 5.3.1, riker 0.5.0, methurator 2.2.0, methylsieve 0.3.0, fgumi 0.9.0, coreutils 9.5, tar 1.34, gzip 1.13 (1.14 in the fgumi env, 1.15 in the methylation-summary/methylsieve/bedtools envs), r-base 4.4.0/4.4.3; conda or mamba required; oxo-flow auto-creates content-addressed envs on first use; no container runtime required
+**Toolchain.** pinned conda environments for the 142 tool-backed rules (endedness_guard is a shell-only metadata/read consistency guard with no conda environment) from exact linux-64 closure lockfiles (envs/*.lock.yml; direct pins in envs/upstream/*.yaml): bismark 3.6.0, trim-galore 2.7.0, fastqc 0.12.1, samtools/htslib 1.25 (BWA-MEM env 1.22.1), picard 3.5.0/3.4.0, multiqc 1.35, bwameth 0.2.10, bwa 0.7.19, bwa-mem3 0.18.0, dupblaster 0.3.1, fg-mako 0.1.8, methyldackel 0.6.1, rastair 0.8.2, rastair 2.2.0 (htslib 1.24), bcftools 1.25, qualimap 2.3, preseq 3.2.0, bedtools 2.31.1, gawk 5.3.1, riker 0.5.0, methurator 2.2.0, methylsieve 0.3.0, fgumi 0.9.0, coreutils 9.5, tar 1.34, gzip 1.13 (1.14 in the fgumi env, 1.15 in the methylation-summary/methylsieve/bedtools envs), r-base 4.4.0/4.4.3; conda or mamba required; oxo-flow auto-creates content-addressed envs on first use; no container runtime required
 
 **Requirements.**
 
 - reference genome FASTA (a .gz FASTA is decompressed automatically before indexing); the Bismark bowtie2 index is built automatically on first run (combined CT+GA by default) or supplied prebuilt via bismark_index; bwa-mem3 --meth index is built from the FASTA or supplied via bwamem3_index
-- paired-end reads <raw_dir>/<sample>_R1.fastq.gz and _R2.fastq.gz; multi-pair samples <raw_dir>/<sample>_<unit>_R{1,2}.fastq.gz (concatenated by cat_fastq); single-end samples <raw_dir>/<sample>_R1.fastq.gz only, routed by metadata/samples.tsv with [workflow] metadata_file uncommented and single_end_mode=true
+- paired-end reads <raw_dir>/<sample>_R1.fastq.gz and _R2.fastq.gz; multi-pair samples <raw_dir>/<sample>_<unit>_R{1,2}.fastq.gz (concatenated by cat_fastq); single-end samples <raw_dir>/<sample>_R1.fastq.gz only, listed as SE in metadata/samples.tsv (active by default) with single_end_mode=true; every sample must have a valid SE/PE row or endedness_guard fails closed before any tool runs
 - compute: up to 12 CPUs / 72 GB RAM per rule; bwa-mem3 index for human/mouse-scale references needs bwamem3_index_high_memory=true (192 GB rule) or a prebuilt index
 - conda or mamba to create the pinned Linux x86_64 environments automatically on first use; other platforms can recreate from envs/upstream/*.yaml; no container runtime required
 - targeted multi-panel runs need target_panels_manifest (panel<TAB>bed header, unique [A-Za-z0-9._-] panel names, existing non-empty BEDs); spike-in controls use control_contigs / control_fasta / control_reads; rastair 2 requires accept_rastair2_license=true (non-commercial research use only)
@@ -641,6 +641,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 
 **In scope**
 
+- endedness_guard
 - config_guard
 - bismark_genomepreparation
 - bismark_untar
@@ -808,7 +809,7 @@ Published live bench evidence (2026-12-31, oxo-flow 0.38.1, exit 0) covers the d
 - upstream mouse test_taps dataset and riker PDF/RNA/BigWig extras (excluded)
 - upstream-container byte-comparison runs (live/offline checks are execution checks against the bundled fixture)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-methylseq/blob/b62ddea8e0cd6d6d49065293c3bdca17ad1a536b/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-methylseq/blob/c3ab53a58b6af65c5215a8c2e74b8e794fe7b559/README.md#fidelity).
 
 ## Fidelity
 
