@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "heartbeat_at": "2027-01-02T19:00:01.569578+00:00",
+  "host": "csu-bioinfo-login01",
+  "engine": "0.38.1",
+  "state": "online",
+  "lanes": [],
+  "queue": [
+    "oxo-flow-ampliseq",
+    "oxo-flow-atacseq",
+    "oxo-flow-auto-sra-rnaseq-pipeline",
+    "oxo-flow-bgcflow",
+    "oxo-flow-chipseq",
+    "oxo-flow-circrna",
+    "oxo-flow-clindet",
+    "oxo-flow-eager",
+    "oxo-flow-enrichment",
+    "oxo-flow-erv",
+    "oxo-flow-fetchngs",
+    "oxo-flow-genome-tracks",
+    "oxo-flow-immune-repertoire",
+    "oxo-flow-mag",
+    "oxo-flow-methylseq",
+    "oxo-flow-mixscape",
+    "oxo-flow-nanoseq",
+    "oxo-flow-rnaseq",
+    "oxo-flow-rnaseq-star-deseq2",
+    "oxo-flow-sarek",
+    "oxo-flow-scrnaseq",
+    "oxo-flow-snparcher",
+    "oxo-flow-tcasia",
+    "oxo-flow-unsupervised",
+    "oxo-flow-varlociraptor",
+    "oxo-flow-venus",
+    "oxo-flow-viralrecon"
+  ],
+  "disk_free_gb": 5192,
+  "load1": 1.86,
+  "tests": {
+    "oxo-flow-ampliseq": {
+      "verdict": "pass",
+      "at": "2026-12-24T23:23:06+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-atacseq": {
+      "verdict": "pass",
+      "at": "2026-12-24T22:27:44+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-auto-sra-rnaseq-pipeline": {
+      "verdict": "pass",
+      "at": "2026-12-24T22:47:25+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-bgcflow": {
+      "verdict": "pass",
+      "at": "2026-12-31T00:56:36+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-chipseq": {
+      "verdict": "pass",
+      "at": "2027-01-02T09:25:41+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-circrna": {
+      "verdict": "pass",
+      "at": "2026-12-30T17:00:49+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-clindet": {
+      "verdict": "pass",
+      "at": "2026-12-30T15:57:58+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-eager": {
+      "verdict": "pass",
+      "at": "2026-12-31T22:58:08+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-enrichment": {
+      "verdict": "pass",
+      "at": "2026-12-31T10:56:35+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-erv": {
+      "verdict": "pass",
+      "at": "2026-12-24T23:16:07+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-fetchngs": {
+      "verdict": "pass",
+      "at": "2026-12-31T22:58:47+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-genome-tracks": {
+      "verdict": "pass",
+      "at": "2026-12-24T22:55:55+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-immune-repertoire": {
+      "verdict": "pass",
+      "at": "2026-12-24T22:21:07+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-mag": {
+      "verdict": "pass",
+      "at": "2027-01-01T16:24:08+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-methylseq": {
+      "verdict": "pass",
+      "at": "2027-01-01T12:56:52+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-mixscape": {
+      "verdict": "pass",
+      "at": "2026-12-31T12:00:33+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-nanoseq": {
+      "verdict": "pass",
+      "at": "2026-12-24T22:26:58+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-rnaseq": {
+      "verdict": "pass",
+      "at": "2027-01-01T22:17:48+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-rnaseq-star-deseq2": {
+      "verdict": "pass",
+      "at": "2026-12-24T22:43:10+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-sarek": {
+      "verdict": "pass",
+      "at": "2027-01-01T11:07:45+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-scrnaseq": {
+      "verdict": "pass",
+      "at": "2026-12-24T22:27:42+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-snparcher": {
+      "verdict": "pass",
+      "at": "2026-12-31T03:01:21+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-tcasia": {
+      "verdict": "pass",
+      "at": "2026-12-24T22:31:01+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-unsupervised": {
+      "verdict": "pass",
+      "at": "2026-12-30T12:07:15+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-varlociraptor": {
+      "verdict": "pass",
+      "at": "2026-12-31T09:57:19+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-venus": {
+      "verdict": "pass",
+      "at": "2026-12-24T23:28:33+08:00",
+      "exit": 0,
+      "skipped": 0
+    },
+    "oxo-flow-viralrecon": {
+      "verdict": "pass",
+      "at": "2027-01-01T22:01:33+08:00",
+      "exit": 0,
+      "skipped": 14,
+      "skipped_inputs": [
+        "variants/bowtie2/samtools_stats/S1.markduplicates.sorted.bam.flagstat",
+        "variants/bowtie2/samtools_stats/S2.markduplicates.sorted.bam.flagstat",
+        "assembly/unicycler/quast.unicycler",
+        "assembly/minia/quast.minia",
+        "qc/fail_barcodes_no_sample_mqc.tsv",
+        "qc/fail_no_barcode_samples_mqc.tsv",
+        "qc/fail_barcode_count_samples_mqc.tsv",
+        "qc/fail_guppyplex_count_samples_mqc.tsv",
+        "pycoqc/pycoqc.json",
+        "variants/bowtie2/samtools_stats/S1.mapped.sorted.bam.flagstat",
+        "variants/bowtie2/samtools_stats/S2.mapped.sorted.bam.flagstat",
+        "variants/mosdepth/S1.reference.mosdepth.global.dist.txt",
+        "variants/mosdepth/S2.reference.mosdepth.global.dist.txt",
+        "variants/mosdepth/all_samples_amplicon_coverage_mqc.tsv"
+      ],
+      "skipped_entries": 14
+    }
+  }
+}
