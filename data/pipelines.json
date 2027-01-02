@@ -1562,6 +1562,8 @@
    "index_align",
    "index_filter",
    "index_markdup",
+   "ip_cleanup",
+   "ip_cleanup_narrow",
    "khmer",
    "macs3_callpeak",
    "macs3_callpeak_narrow",
@@ -1579,6 +1581,12 @@
    "multiqc_narrow",
    "multiqc_narrow_multi",
    "multiqc_workflow_summary",
+   "pair_cleanup",
+   "peak_aggregate_gate",
+   "peak_aggregate_gate_narrow",
+   "peak_consensus_gate_multi",
+   "peak_consensus_gate_multi_narrow",
+   "peak_input_gate",
    "phantompeakqualtools",
    "picard_collectmultiplemetrics",
    "plot_homer_annotatepeaks",
@@ -1598,11 +1606,12 @@
    "subread_featurecounts_multi",
    "subread_featurecounts_narrow",
    "subread_featurecounts_narrow_multi",
+   "trim_filter",
    "trimgalore",
    "ucsc_bedgraphtobigwig"
   ],
   "excluded": [],
-  "rule_count": 84,
+  "rule_count": 93,
   "tools": [
    "fastqc",
    "trim-galore",
@@ -1629,10 +1638,10 @@
   ],
   "description": "ChIP-seq peak calling, QC and differential analysis for paired-end reads: FastQC and Trim Galore read QC, BWA-MEM (default), Bowtie2, Chromap or STAR alignment, library merge and Picard mark-duplicates, BAMTools blacklist/orphan filtering, preseq and phantompeakqualtools complexity QC, bigWig tracks, deepTools QC plots, MACS3 broad/narrow peak calling with input controls, HOMER annotation, FRiP scoring, consensus peaks with featureCounts/DESeq2 QC, an IGV session and MultiQC. Per-library inputs, optional multi-antibody consensus and gated reference/index builders are configurable. Equivalent analysis steps with pinned conda environments, invoked through oxo-flow; see README Fidelity and Known divergences for pinned version differences from upstream (e.g. bwa 0.7.17 vs 0.7.18, samtools 1.17 vs upstream 1.20/1.15.1 chains, preseq 3.2.0 vs 3.1.2).",
   "installation": {
-   "engine": "oxo-flow >= 0.38.0",
+   "engine": "oxo-flow >= 0.38.1",
    "toolchain": "conda environments (envs/*.yaml, direct dependencies version-pinned; see README Fidelity and Known divergences); conda or mamba required; oxo-flow auto-creates content-addressed envs on first use; no containers required",
    "requirements": [
-    "genome FASTA (fasta) and its FASTA index (fai; required on the default path: align::markduplicates and filter::picard_collectmultiplemetrics declare it as a hard input, and make_star_index uses it; derive with make_chrom_sizes=true)",
+    "genome FASTA (fasta) and its FASTA index (fai; required on the default path as a hard input of the non-optional tracks::khmer and report::multiqc_workflow_summary rules; also declared by the optional Picard rules align::markduplicates and filter::picard_collectmultiplemetrics and used by make_star_index; derive with make_chrom_sizes=true)",
     "annotation GTF (gtf)",
     "gene-body regions BED, derived upstream via GTF2BED (gene_bed, or derive with make_gene_bed=true)",
     "chromosome sizes file (chrom_sizes, or derive with make_chrom_sizes=true)",
@@ -1678,10 +1687,10 @@
    "doi_url": "https://doi.org/10.48546/workflowhub.workflow.2283.1"
   },
   "repo_head": {
-   "sha": "0afed991730f5c27b2945bb95cdd4abb39bb7059",
+   "sha": "b4a5fae21b16df768c39d29d9d623675ec661e12",
    "ref": "main"
   },
-  "synced_at": "2026-12-30"
+  "synced_at": "2027-01-02"
  },
  {
   "name": "oxo-flow-atacseq",
