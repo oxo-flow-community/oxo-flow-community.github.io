@@ -1,0 +1,83 @@
+{
+  "checked_at": "2027-01-02T12:22:40Z",
+  "checks": {
+    "dry_run": {
+      "at": "2027-01-02T12:20:04.088083+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2027-01-02T12:20:03.645939+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 231
+    },
+    "repo_ci": {
+      "sha": "36fae3fc88788209bcd4d332fda54fa335c6d525",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-sarek/actions/runs/53076247130/job/164355182781"
+    },
+    "validate": {
+      "at": "2027-01-02T12:20:03.515773+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "29560b67fe02ebd908802768ae2e5059fd864fc81922c95baba05ff285473df6",
+    "version": "0.31.0"
+  },
+  "engine_compat": {
+    "checked_at": "2027-01-02T12:20:05.743010+00:00",
+    "latest_state": "pass",
+    "pinned": "0.31.0"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "36fae3fc88788209bcd4d332fda54fa335c6d525"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "36fae3fc88788209bcd4d332fda54fa335c6d525",
+      "date": "2027-01-01",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-6153fef2da8f2e662e937ab095b855d40892953cc003b536cfc46137226208c4.report.json",
+      "report_sha256": "176803fe3cd06721231a63e1ff61c3a37feccfbd5be7f2a3b869be7bf8569187",
+      "surface_hash": "sha256:6153fef2da8f2e662e937ab095b855d40892953cc003b536cfc46137226208c4"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-sarek",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2027-01-02T12:22:40Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-sarek",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:6153fef2da8f2e662e937ab095b855d40892953cc003b536cfc46137226208c4",
+    "rule_count": 172,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2027-01-02T12:22:40Z",
+    "latest_tag": "3.12.0",
+    "latest_tag_raw": "3.12.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "786a11bb4f989751d1c4bb87908ffc6096635ff3",
+    "pinned_tag": "3.12.0",
+    "pushed_at": "2026-12-30T03:52:20Z",
+    "repo": "nf-core/sarek",
+    "state": "current"
+  }
+}

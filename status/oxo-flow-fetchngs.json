@@ -1,0 +1,83 @@
+{
+  "checked_at": "2027-01-02T12:22:40Z",
+  "checks": {
+    "dry_run": {
+      "at": "2027-01-02T12:20:55.292053+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2027-01-02T12:20:55.277808+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 11
+    },
+    "repo_ci": {
+      "sha": "fd24de44ecf12eee8e9c2e8128d110883eb52432",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-fetchngs/actions/runs/52981741058/job/164042332034"
+    },
+    "validate": {
+      "at": "2027-01-02T12:20:55.260886+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "29560b67fe02ebd908802768ae2e5059fd864fc81922c95baba05ff285473df6",
+    "version": "0.35.0"
+  },
+  "engine_compat": {
+    "checked_at": "2027-01-02T12:20:55.380301+00:00",
+    "latest_state": "pass",
+    "pinned": "0.35.0"
+  },
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "fd24de44ecf12eee8e9c2e8128d110883eb52432"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "fd24de44ecf12eee8e9c2e8128d110883eb52432",
+      "date": "2026-12-31",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-725cabf62e9f3cd1a04a3dda3dcfaa01f1d3cd4a3b0837ee4ee943f66e6a14be.report.json",
+      "report_sha256": "3f856a848f6395874f9e633c8f1aa644eb2e8d89443ba9b3c9d8871949685705",
+      "surface_hash": "sha256:725cabf62e9f3cd1a04a3dda3dcfaa01f1d3cd4a3b0837ee4ee943f66e6a14be"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-fetchngs",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2027-01-02T12:22:40Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-fetchngs",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:725cabf62e9f3cd1a04a3dda3dcfaa01f1d3cd4a3b0837ee4ee943f66e6a14be",
+    "rule_count": 22,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2027-01-02T12:22:40Z",
+    "latest_tag": "2.0.0",
+    "latest_tag_raw": "2.0.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "a41a9e370a3731188c713ac1a374ea10084f2491",
+    "pinned_tag": "2.0.0",
+    "pushed_at": "2026-12-11T12:09:19Z",
+    "repo": "nf-core/fetchngs",
+    "state": "current"
+  }
+}

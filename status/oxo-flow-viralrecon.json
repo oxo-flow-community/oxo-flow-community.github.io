@@ -1,0 +1,79 @@
+{
+  "checked_at": "2027-01-02T12:22:40Z",
+  "checks": {
+    "dry_run": {
+      "at": "2027-01-02T12:20:29.157345+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2027-01-02T12:20:25.682344+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 148
+    },
+    "repo_ci": {
+      "sha": "b89f1687150fd69702669edfd2118155ee5a76c5",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-viralrecon/actions/runs/53145588713/job/164572922421"
+    },
+    "validate": {
+      "at": "2027-01-02T12:20:25.497042+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "29560b67fe02ebd908802768ae2e5059fd864fc81922c95baba05ff285473df6",
+    "version": "0.39.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "b89f1687150fd69702669edfd2118155ee5a76c5"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "b89f1687150fd69702669edfd2118155ee5a76c5",
+      "date": "2027-01-01",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-a6680ee68d5b9192973885e664242eaf987b3d0b3d3e96b7cb215990ea259d2f.report.json",
+      "report_sha256": "e79a2ba18c06736c22b30dec42285b1c2d53441d9b58ce5c7d0d75d9225903ec",
+      "surface_hash": "sha256:a6680ee68d5b9192973885e664242eaf987b3d0b3d3e96b7cb215990ea259d2f"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-viralrecon",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2027-01-02T12:22:40Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-viralrecon",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:a6680ee68d5b9192973885e664242eaf987b3d0b3d3e96b7cb215990ea259d2f",
+    "rule_count": 115,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2027-01-02T12:22:40Z",
+    "latest_tag": "4.0.0",
+    "latest_tag_raw": "4.0.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "395079f1d24dce731ac22e03d7a5e71f110103fc",
+    "pinned_tag": "3.0.0",
+    "pushed_at": "2026-12-29T08:34:25Z",
+    "repo": "nf-core/viralrecon",
+    "state": "behind"
+  }
+}

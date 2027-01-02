@@ -1,0 +1,79 @@
+{
+  "checked_at": "2027-01-02T12:22:40Z",
+  "checks": {
+    "dry_run": {
+      "at": "2027-01-02T12:19:35.101144+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2027-01-02T12:19:35.031040+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 31
+    },
+    "repo_ci": {
+      "sha": "9833558f55c22afc1b1ac3225334f836eec02fa1",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-scrnaseq/actions/runs/51313125905/job/158517159357"
+    },
+    "validate": {
+      "at": "2027-01-02T12:19:34.988832+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "29560b67fe02ebd908802768ae2e5059fd864fc81922c95baba05ff285473df6",
+    "version": "0.39.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "9833558f55c22afc1b1ac3225334f836eec02fa1"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "9833558f55c22afc1b1ac3225334f836eec02fa1",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-bc00659cdcce4579300e8112a55217772593a6574ed69896d2a82b5da827a6ae.report.json",
+      "report_sha256": "ecf494183fa81270130f5f41facf3955c47f59643b27788eec03a4d7390afa2f",
+      "surface_hash": "sha256:bc00659cdcce4579300e8112a55217772593a6574ed69896d2a82b5da827a6ae"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-scrnaseq",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2027-01-02T12:22:40Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-scrnaseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:bc00659cdcce4579300e8112a55217772593a6574ed69896d2a82b5da827a6ae",
+    "rule_count": 46,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2027-01-02T12:22:40Z",
+    "latest_tag": "4.2.0",
+    "latest_tag_raw": "4.2.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "3fc17b4f971a89e47c88337de71d0e777ffad8cc",
+    "pinned_tag": "4.2.0",
+    "pushed_at": "2026-12-30T13:45:17Z",
+    "repo": "nf-core/scrnaseq",
+    "state": "current"
+  }
+}

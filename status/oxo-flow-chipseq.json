@@ -1,0 +1,79 @@
+{
+  "checked_at": "2027-01-02T12:22:40Z",
+  "checks": {
+    "dry_run": {
+      "at": "2027-01-02T12:19:57.953656+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2027-01-02T12:19:55.308866+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 114
+    },
+    "repo_ci": {
+      "sha": "b4a5fae21b16df768c39d29d9d623675ec661e12",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-chipseq/actions/runs/53221452589/job/164812850140"
+    },
+    "validate": {
+      "at": "2027-01-02T12:19:54.900635+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "29560b67fe02ebd908802768ae2e5059fd864fc81922c95baba05ff285473df6",
+    "version": "0.39.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "b4a5fae21b16df768c39d29d9d623675ec661e12"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "b4a5fae21b16df768c39d29d9d623675ec661e12",
+      "date": "2027-01-02",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-d5533702e213f27bc4cd9e8ea004a5def394750c7a07986a272013bd84973748.report.json",
+      "report_sha256": "e2c984abd92f6b45d2d09af7fef3397eed070605c828ea6f0fa83fb1c7e66ae2",
+      "surface_hash": "sha256:d5533702e213f27bc4cd9e8ea004a5def394750c7a07986a272013bd84973748"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-chipseq",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2027-01-02T12:22:40Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-chipseq",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:d5533702e213f27bc4cd9e8ea004a5def394750c7a07986a272013bd84973748",
+    "rule_count": 93,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2027-01-02T12:22:40Z",
+    "latest_tag": "2.1.0",
+    "latest_tag_raw": "2.1.0",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "76e2382b6d443db4dc2396e6831d1243256d80b0",
+    "pinned_tag": "2.1.0",
+    "pushed_at": "2026-12-14T21:50:36Z",
+    "repo": "nf-core/chipseq",
+    "state": "current"
+  }
+}

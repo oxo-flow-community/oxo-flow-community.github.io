@@ -1,0 +1,78 @@
+{
+  "checked_at": "2027-01-02T12:22:40Z",
+  "checks": {
+    "dry_run": {
+      "at": "2027-01-02T12:22:24.436488+00:00",
+      "detail": "data-gated: 22 missing-source input(s) on clean checkout",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2027-01-02T12:22:23.904768+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 143
+    },
+    "repo_ci": {
+      "sha": "8bca73211d0515f042661dce46105b3b8efb9313",
+      "state": "pass",
+      "url": "https://github.com/WangLabCSU/oxo-flow-venus/actions/runs/51484172286/job/159103826217"
+    },
+    "validate": {
+      "at": "2027-01-02T12:22:19.174842+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "29560b67fe02ebd908802768ae2e5059fd864fc81922c95baba05ff285473df6",
+    "version": "0.39.0"
+  },
+  "engine_compat": null,
+  "entry": "venus.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "8bca73211d0515f042661dce46105b3b8efb9313"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "8bca73211d0515f042661dce46105b3b8efb9313",
+      "date": "2026-12-24",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-2a61c68996983509b2c77dd683c35722ebccf4d5952a68b08dbef8b1125f14c9.report.json",
+      "report_sha256": "0124b5707d0e22113c7c72bc4fe2dc3c26b8a071dd36cddc3e86525710d1c085",
+      "surface_hash": "sha256:2a61c68996983509b2c77dd683c35722ebccf4d5952a68b08dbef8b1125f14c9"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-venus",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2027-01-02T12:22:40Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/WangLabCSU/oxo-flow-venus",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:2a61c68996983509b2c77dd683c35722ebccf4d5952a68b08dbef8b1125f14c9",
+    "rule_count": 96,
+    "version": 1
+  },
+  "upstream": {
+    "archived": null,
+    "checked_at": "2027-01-02T12:22:40Z",
+    "latest_tag": null,
+    "license": null,
+    "license_drift": false,
+    "pinned_sha": "5f8d16853cb5cbb6613049cb2df898d2eaca4813",
+    "pinned_tag": "v0.5.0",
+    "pushed_at": null,
+    "repo": "WangLabCSU/oxo-flow-venus",
+    "state": "untracked"
+  }
+}

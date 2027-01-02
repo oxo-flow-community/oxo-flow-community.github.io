@@ -1,0 +1,79 @@
+{
+  "checked_at": "2027-01-02T12:22:40Z",
+  "checks": {
+    "dry_run": {
+      "at": "2027-01-02T12:21:16.513480+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2027-01-02T12:21:16.417749+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 93
+    },
+    "repo_ci": {
+      "sha": "8d01d1fd9adc54b0943c6a29f73bc78b397f9676",
+      "state": "pass",
+      "url": "https://github.com/oxo-flow-community/oxo-flow-bgcflow/actions/runs/52792655449/job/163409635261"
+    },
+    "validate": {
+      "at": "2027-01-02T12:21:16.358988+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "29560b67fe02ebd908802768ae2e5059fd864fc81922c95baba05ff285473df6",
+    "version": "0.39.0"
+  },
+  "engine_compat": null,
+  "entry": "main.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "8d01d1fd9adc54b0943c6a29f73bc78b397f9676"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "8d01d1fd9adc54b0943c6a29f73bc78b397f9676",
+      "date": "2026-12-31",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-184640b430e44e9fcfc1bf28ba7e69becbf51a08324d151533367de48cb74ea7.report.json",
+      "report_sha256": "e42cd2603f17654cea2e809bfe7b4802859256991396f4a7be3fd47e83132b8e",
+      "surface_hash": "sha256:184640b430e44e9fcfc1bf28ba7e69becbf51a08324d151533367de48cb74ea7"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-bgcflow",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2027-01-02T12:22:40Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/oxo-flow-community/oxo-flow-bgcflow",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:184640b430e44e9fcfc1bf28ba7e69becbf51a08324d151533367de48cb74ea7",
+    "rule_count": 126,
+    "version": 1
+  },
+  "upstream": {
+    "archived": false,
+    "checked_at": "2027-01-02T12:22:40Z",
+    "latest_tag": "1.1.2",
+    "latest_tag_raw": "v1.1.2",
+    "license": "MIT",
+    "license_drift": false,
+    "pinned_sha": "f668687aca98a7651eb0cb5a29e55286270c318d",
+    "pinned_tag": "v1.1.2",
+    "pushed_at": "2026-05-16T12:11:18Z",
+    "repo": "NBChub/bgcflow",
+    "state": "current"
+  }
+}

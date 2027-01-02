@@ -1,0 +1,82 @@
+{
+  "checked_at": "2027-01-02T12:22:40Z",
+  "checks": {
+    "dry_run": {
+      "at": "2027-01-02T12:21:32.982925+00:00",
+      "detail": "",
+      "state": "pass"
+    },
+    "lint": {
+      "at": "2027-01-02T12:21:32.971729+00:00",
+      "detail": "",
+      "errors": 0,
+      "state": "pass",
+      "warnings": 10
+    },
+    "repo_ci": {
+      "sha": "de03433fed01125f45642992cd081d74aaa417e7",
+      "state": "pass",
+      "url": "https://github.com/WangLabCSU/oxo-flow-circrna/actions/runs/52710025521/job/163129682624"
+    },
+    "validate": {
+      "at": "2027-01-02T12:21:32.958805+00:00",
+      "detail": "",
+      "state": "pass"
+    }
+  },
+  "engine": {
+    "asset_sha256": "29560b67fe02ebd908802768ae2e5059fd864fc81922c95baba05ff285473df6",
+    "version": "0.30.1"
+  },
+  "engine_compat": {
+    "checked_at": "2027-01-02T12:21:33.045058+00:00",
+    "latest_state": "fail",
+    "pinned": "0.30.1"
+  },
+  "entry": "circrna.oxoflow",
+  "entry_source": "convention",
+  "head": {
+    "metadata_valid": true,
+    "ref": "main",
+    "sha": "de03433fed01125f45642992cd081d74aaa417e7"
+  },
+  "health": "ok",
+  "live": {
+    "evidence": {
+      "commit": "de03433fed01125f45642992cd081d74aaa417e7",
+      "date": "2026-12-30",
+      "engine": "0.38.1",
+      "operator": "oxo-bench-fleet",
+      "report_path": "evidence/live/1-5b9faaa21382bac016f568adb0b24774c2b88da723ac70c3024469036725b4de.report.json",
+      "report_sha256": "17a7e9dd8da615f3bb10ea77f8b7adc23dde06cd95a0ca8359f5e97021c0ecce",
+      "surface_hash": "sha256:5b9faaa21382bac016f568adb0b24774c2b88da723ac70c3024469036725b4de"
+    },
+    "state": "valid"
+  },
+  "name": "oxo-flow-circrna",
+  "rating": {
+    "derived": "live-verified",
+    "derived_at": "2027-01-02T12:22:40Z",
+    "reason": "live evidence matches the current surface",
+    "registry": "live-verified"
+  },
+  "repo_url": "https://github.com/WangLabCSU/oxo-flow-circrna",
+  "schema_version": 1,
+  "surface": {
+    "hash": "sha256:5b9faaa21382bac016f568adb0b24774c2b88da723ac70c3024469036725b4de",
+    "rule_count": 9,
+    "version": 1
+  },
+  "upstream": {
+    "archived": null,
+    "checked_at": "2027-01-02T12:22:40Z",
+    "latest_tag": null,
+    "license": null,
+    "license_drift": false,
+    "pinned_sha": "e7d72bd0cd288fd284ca983c73a92cf51535d447",
+    "pinned_tag": "main",
+    "pushed_at": null,
+    "repo": "WangLabCSU/oxo-flow-circrna",
+    "state": "untracked"
+  }
+}
