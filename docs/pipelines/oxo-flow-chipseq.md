@@ -1,6 +1,6 @@
 ---
 title: "ChIP-seq: peak calling, QC and differential analysis"
-description: "ChIP-seq: peak calling, QC and differential analysis — a nextflow workflow in genomics, 84 rules, 22 tools; run notes and fleet evidence included."
+description: "ChIP-seq: peak calling, QC and differential analysis — a nextflow workflow in genomics, 93 rules, 22 tools; run notes and fleet evidence included."
 ---
 <div class="ox-crumb"><a href="/pipelines/">Catalog</a> / <span>oxo-flow-chipseq</span></div>
 <div class="ox-detail-cols">
@@ -16,7 +16,7 @@ description: "ChIP-seq: peak calling, QC and differential analysis — a nextflo
 <div class="ox-glance">
 <div class="ox-glance-title">At a glance</div>
 <div class="ox-kv"><span class="k">Rating</span><span class="v live"><span class="ox-rating-pending" data-rating-badge="oxo-flow-chipseq" data-rating-style="text" data-rating-coverage="default-path">Fleet evidence</span></span></div>
-<div class="ox-kv"><span class="k">Rules</span><span class="v">84</span></div>
+<div class="ox-kv"><span class="k">Rules</span><span class="v">93</span></div>
 <div class="ox-kv"><span class="k">Compute</span><span class="v"><span title="up to 12 CPUs / 72 GB per rule (bwa_mem, bowtie2_align, star_align, trimgalore, star_genomegenerate); bowtie2_index_build 12 CPUs / 36 GB; most rules request 6 CPUs / 36 GB (chromap_align, chromap_index_build included)">up to 12 CPUs / 72 GB per rule (bwa_mem, bowtie2_align, star_…</span></span></div>
 <div class="ox-kv"><span class="k">Engine</span><span class="v"><span class="ox-badge ox-badge--nf"><span class="dot" aria-hidden="true"></span>nf-core port</span></span></div>
 <div class="ox-kv"><span class="k">Origin</span><span class="v">Official port</span></div>
@@ -67,13 +67,13 @@ Runs the default path on the shipped fixtures — about 153 instances (212-rule 
 
 ## Installation
 
-**Engine.** oxo-flow >= 0.38.0
+**Engine.** oxo-flow >= 0.38.1
 
 **Toolchain.** conda environments (envs/*.yaml, direct dependencies version-pinned; see README Fidelity and Known divergences); conda or mamba required; oxo-flow auto-creates content-addressed envs on first use; no containers required
 
 **Requirements.**
 
-- genome FASTA (fasta) and its FASTA index (fai; required on the default path: align::markduplicates and filter::picard_collectmultiplemetrics declare it as a hard input, and make_star_index uses it; derive with make_chrom_sizes=true)
+- genome FASTA (fasta) and its FASTA index (fai; required on the default path as a hard input of the non-optional tracks::khmer and report::multiqc_workflow_summary rules; also declared by the optional Picard rules align::markduplicates and filter::picard_collectmultiplemetrics and used by make_star_index; derive with make_chrom_sizes=true)
 - annotation GTF (gtf)
 - gene-body regions BED, derived upstream via GTF2BED (gene_bed, or derive with make_gene_bed=true)
 - chromosome sizes file (chrom_sizes, or derive with make_chrom_sizes=true)
@@ -540,6 +540,8 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - index_align
 - index_filter
 - index_markdup
+- ip_cleanup
+- ip_cleanup_narrow
 - khmer
 - macs3_callpeak
 - macs3_callpeak_narrow
@@ -557,6 +559,12 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - multiqc_narrow
 - multiqc_narrow_multi
 - multiqc_workflow_summary
+- pair_cleanup
+- peak_aggregate_gate
+- peak_aggregate_gate_narrow
+- peak_consensus_gate_multi
+- peak_consensus_gate_multi_narrow
+- peak_input_gate
 - phantompeakqualtools
 - picard_collectmultiplemetrics
 - plot_homer_annotatepeaks
@@ -576,6 +584,7 @@ The default-parameters main path of the source pipeline was ported rule-for-rule
 - subread_featurecounts_multi
 - subread_featurecounts_narrow
 - subread_featurecounts_narrow_multi
+- trim_filter
 - trimgalore
 - ucsc_bedgraphtobigwig
 
@@ -603,7 +612,7 @@ Published live bench evidence (2026-12-30, oxo-flow 0.38.1, exit 0) covers the s
 - gated reference builders (make_bwa_index, make_bowtie2_index, make_chromap_index, make_star_index, make_gene_bed, make_blacklist_regions, make_chrom_sizes)
 - skip_* flags set to true (all skip flags default false; the live run exercised the default producers)
 
-Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/0afed991730f5c27b2945bb95cdd4abb39bb7059/README.md#fidelity).
+Source: [workflow repository README](https://github.com/oxo-flow-community/oxo-flow-chipseq/blob/b4a5fae21b16df768c39d29d9d623675ec661e12/README.md#fidelity).
 
 ## Fidelity
 
